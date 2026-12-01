@@ -1674,31 +1674,21 @@ export async function generarDocumentoCurricularCore(
     const propositosNormalizados =
       Array.isArray(parsedInput.propositosAprendizaje) &&
       parsedInput.propositosAprendizaje.length > 0
-        ? parsedInput.propositosAprendizaje.map((item, idx) => {
-            const fb =
-              baseContingencia.propositosAprendizaje[
-                idx % baseContingencia.propositosAprendizaje.length
-              ];
+        ? parsedInput.propositosAprendizaje.map((item) => {
+            const claveCompetencia = (item?.competencia || '').normalize('NFD')
+              .replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+            const fb = baseContingencia.propositosAprendizaje.find((base) =>
+              base.competencia.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim() === claveCompetencia
+            );
+            // Nunca completar una competencia con datos de otra por posición.
             return {
-              competencia: textoSeguro(item?.competencia, fb.competencia),
-              capacidades: arrayTextoSeguro(item?.capacidades, fb.capacidades),
-              estandarCiclo: textoSeguro(item?.estandarCiclo, fb.estandarCiclo),
-              desempenosPrecisados: arrayTextoSeguro(
-                item?.desempenosPrecisados,
-                fb.desempenosPrecisados
-              ),
-              criteriosEvaluacion: arrayTextoSeguro(
-                item?.criteriosEvaluacion,
-                fb.criteriosEvaluacion
-              ),
-              evidenciaAprendizaje: textoSeguro(
-                item?.evidenciaAprendizaje,
-                fb.evidenciaAprendizaje
-              ),
-              instrumentoEvaluacion: textoSeguro(
-                item?.instrumentoEvaluacion,
-                fb.instrumentoEvaluacion
-              ),
+              competencia: textoSeguro(item?.competencia, fb?.competencia ?? ''),
+              capacidades: arrayTextoSeguro(item?.capacidades, fb?.capacidades ?? []),
+              estandarCiclo: textoSeguro(item?.estandarCiclo, fb?.estandarCiclo ?? ''),
+              desempenosPrecisados: arrayTextoSeguro(item?.desempenosPrecisados, fb?.desempenosPrecisados ?? []),
+              criteriosEvaluacion: arrayTextoSeguro(item?.criteriosEvaluacion, fb?.criteriosEvaluacion ?? []),
+              evidenciaAprendizaje: textoSeguro(item?.evidenciaAprendizaje, fb?.evidenciaAprendizaje ?? ''),
+              instrumentoEvaluacion: textoSeguro(item?.instrumentoEvaluacion, fb?.instrumentoEvaluacion ?? ''),
             };
           })
         : baseContingencia.propositosAprendizaje;
@@ -1900,7 +1890,7 @@ export async function generarDocumentoCurricularCore(
       descripcionGeneralYCaracterizacion: textoSeguro(
         parsedInput.descripcionGeneralYCaracterizacion,
         baseContingencia.descripcionGeneralYCaracterizacion
-      ).replace(/!/g, '→'),
+      ),
       situacionSignificativa: {
         contextoReal: textoSeguro(
           parsedInput.situacionSignificativa?.contextoReal,

@@ -183,9 +183,10 @@ function textoTieneDesempeno(texto?: string): boolean {
   const limpio = texto
     .replace(/DESEMPEÑOS?\s+DE\s+(PRIMER|SEGUNDO|TERCER|CUARTO|QUINTO|SEXTO)\s+GRADO/gi, '')
     .trim();
+  // La longitud no demuestra que un fragmento sea un desempeño curricular.
+  // Solo se acepta estructura de viñeta o la fórmula descriptiva reconocible.
   return /[•●▪]\s*\S/.test(limpio) ||
-    /Cuando el estudiante/i.test(limpio) ||
-    limpio.length > 100;
+    /Cuando el estudiante/i.test(limpio);
 }
 
 export const CATALOGO_CNEB_V38 = CATALOGO;
