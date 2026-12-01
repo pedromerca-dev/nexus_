@@ -14,20 +14,31 @@
 import React, { useState, useEffect, useRef } from 'react';
 import {
   AlertCircle,
+  ArrowRight,
   BookOpen,
+  Building2,
+  Calendar,
+  Check,
   CheckCircle2,
+  ChevronDown,
   Download,
+  Eye,
   FileSpreadsheet,
   FileText,
   FolderOpen,
+  GraduationCap,
   Layers,
   Lightbulb,
   Loader2,
   MessageSquarePlus,
+  MoreVertical,
   PanelLeft,
+  Plus,
   Send,
   SlidersHorizontal,
+  Sparkles,
   Upload,
+  User,
   X,
 } from 'lucide-react';
 import {
@@ -77,9 +88,13 @@ import {
   construirArbolDeRamas,
 } from './components/SidebarArbolProyectos';
 import { TarjetaDocumentoRama } from './components/TarjetaDocumentoRama';
+import { PanelDocumentoCurricular } from './components/PanelDocumentoCurricular';
 import { ModalEditorCurricular } from './components/ModalEditorCurricular';
 import { ModalRetroalimentacionBeta } from './components/ModalRetroalimentacionBeta';
 import { ModalRetroalimentacionObligatoria } from './components/ModalRetroalimentacionObligatoria';
+import { ModalConfiguradorCurricular } from './components/ModalConfiguradorCurricular';
+import { ModalSeleccionProyectoRama } from './components/ModalSeleccionProyectoRama';
+import { NexusLogo } from './components/NexusLogo';
 
 const MENSAJE_BLOQUEO_MULTITAREA =
   'Hay una generación en curso. Por favor espera unos segundos a que finalice para cambiar de proyecto o sección.';
@@ -281,15 +296,15 @@ export default function PlanificadorCurricularPage() {
       'Dr. Jorge Luis Mendoza Castro'
   );
 
-  // Opción A ('solo_pca') vs Opción B ('proyecto_completo')
-  const [modoGeneracionProyecto, setModoGeneracionProyecto] = useState<
-    'solo_pca' | 'proyecto_completo'
-  >('solo_pca');
+  // 2.1. Estado del Asistente Progresivo de Configuración Curricular y Selección de Proyecto
+  const [modalConfiguradorAbierto, setModalConfiguradorAbierto] = useState<boolean>(false);
+  const [tareaEnfoqueModal, setTareaEnfoqueModal] = useState<'pca' | 'unidad' | 'sesion' | null>('pca');
+  const [modalSeleccionRama, setModalSeleccionRama] = useState<'unidad' | 'sesion' | null>(null);
 
   // 3. Estado Conversacional, Carga Interactiva (isGenerating) y Control de Multitarea
   const [promptChatInput, setPromptChatInput] = useState<string>('');
   const [isGenerating, setIsGenerating] = useState<boolean>(false);
-  const [progresoLoteTexto, setProgresoLoteTexto] = useState<string | null>(null);
+  const [progresoGeneracionTexto, setProgresoGeneracionTexto] = useState<string | null>(null);
   const [indiceRecomendacionCarga, setIndiceRecomendacionCarga] = useState<number>(0);
   const [alertaMultitarea, setAlertaMultitarea] = useState<string | null>(null);
   const [errorNotificacion, setErrorNotificacion] = useState<string | null>(null);
@@ -312,9 +327,79 @@ export default function PlanificadorCurricularPage() {
   const [avisoGuardadoExito, setAvisoGuardadoExito] = useState<string | null>(null);
   const [instruccionRegeneracionModal, setInstruccionRegeneracionModal] = useState<string>('');
 
+  // 5. Estado del Panel de Documento Curricular (Canvas / Inspector de Artefacto)
+  const [panelDocumentoAbierto, setPanelDocumentoAbierto] = useState<boolean>(true);
+  const [panelDocumentoExpandido, setPanelDocumentoExpandido] = useState<boolean>(false);
+  const [vistaMovilActiva, setVistaMovilActiva] = useState<'chat' | 'documento'>('chat');
+  const [anchoPanelDoc, setAnchoPanelDoc] = useState<number>(50); // Porcentaje de 30% a 70%
+  const [isDraggingSplitter, setIsDraggingSplitter] = useState<boolean>(false);
+
+  const [menuOpcionesAbierto, setMenuOpcionesAbierto] = useState<boolean>(false);
+  const menuOpcionesRef = useRef<HTMLDivElement | null>(null);
+
   const chatBottomRef = useRef<HTMLDivElement | null>(null);
   const toastTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const mainFileInputRef = useRef<HTMLInputElement | null>(null);
+  const workspaceContainerRef = useRef<HTMLDivElement | null>(null);
+
+  // Cerrar menú de opciones al hacer clic afuera
+  useEffect(() => {
+    if (!menuOpcionesAbierto) return;
+    const handleClickAfuera = (e: MouseEvent) => {
+      if (menuOpcionesRef.current && !menuOpcionesRef.current.contains(e.target as Node)) {
+        setMenuOpcionesAbierto(false);
+      }
+    };
+    document.addEventListener('mousedown', handleClickAfuera);
+    return () => document.removeEventListener('mousedown', handleClickAfuera);
+  }, [menuOpcionesAbierto]);
+
+  // Control interactivo del divisor de ancho de paneles (Split Resizer táctil y mouse)
+  useEffect(() => {
+    if (!isDraggingSplitter) return;
+
+    const actualizarAnchoPorPosicion = (clientX: number) => {
+      if (!workspaceContainerRef.current) return;
+      const rect = workspaceContainerRef.current.getBoundingClientRect();
+      const x = clientX - rect.left;
+      const newChatPercent = (x / rect.width) * 100;
+      // Límites ergonómicos: el panel documental oscila entre 28% y 72%
+      const newDocPercent = Math.min(72, Math.max(28, 100 - newChatPercent));
+      setAnchoPanelDoc(Math.round(newDocPercent));
+    };
+
+    const handleMouseMove = (e: MouseEvent) => {
+      actualizarAnchoPorPosicion(e.clientX);
+    };
+
+    const handleTouchMove = (e: TouchEvent) => {
+      if (e.touches[0]) {
+        actualizarAnchoPorPosicion(e.touches[0].clientX);
+      }
+    };
+
+    const finalizarArrastre = () => {
+      setIsDraggingSplitter(false);
+      document.body.style.userSelect = '';
+      document.body.style.cursor = '';
+    };
+
+    document.body.style.userSelect = 'none';
+    document.body.style.cursor = 'col-resize';
+
+    window.addEventListener('mousemove', handleMouseMove);
+    window.addEventListener('mouseup', finalizarArrastre);
+    window.addEventListener('touchmove', handleTouchMove);
+    window.addEventListener('touchend', finalizarArrastre);
+    return () => {
+      document.body.style.userSelect = '';
+      document.body.style.cursor = '';
+      window.removeEventListener('mousemove', handleMouseMove);
+      window.removeEventListener('mouseup', finalizarArrastre);
+      window.removeEventListener('touchmove', handleTouchMove);
+      window.removeEventListener('touchend', finalizarArrastre);
+    };
+  }, [isDraggingSplitter]);
 
   // Rotación automática de recomendaciones pedagógicas CNEB cada 5 segundos mientras isGenerating sea true
   useEffect(() => {
@@ -466,12 +551,14 @@ export default function PlanificadorCurricularPage() {
 
     if (docIdOpcional) {
       setDocumentoEnfocadoId(docIdOpcional);
+      setPanelDocumentoAbierto(true);
       setTimeout(() => {
         const el = document.getElementById(`doc-card-${docIdOpcional}`);
         if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
       }, 90);
     } else if (conv.ultimoDocumento) {
       setDocumentoEnfocadoId(conv.ultimoDocumento.id);
+      setPanelDocumentoAbierto(true);
     }
   };
 
@@ -485,13 +572,14 @@ export default function PlanificadorCurricularPage() {
       return;
     }
     setDocumentoEnfocadoId(documentoId);
+    setPanelDocumentoAbierto(true);
     const conv = historial.find((c) => c.id === proyectoId);
     const msg = conv?.mensajes.find((m) => m.documento?.id === documentoId);
     if (msg?.documento) {
       setAvisoExito(
-        `Rama activa seleccionada: ${
+        `Rama activa: ${
           msg.etiquetaRama || msg.documento.tituloDocumento
-        }. Puedes continuar desde este punto con total continuidad pedagógica.`
+        }. Documento sincronizado en el panel derecho.`
       );
       setTimeout(() => setAvisoExito(null), 3500);
     }
@@ -499,6 +587,12 @@ export default function PlanificadorCurricularPage() {
       const el = document.getElementById(`doc-card-${documentoId}`);
       if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }, 60);
+  };
+
+  const handleAbrirDocumentoEnPanel = (documentoId: string) => {
+    setDocumentoEnfocadoId(documentoId);
+    setPanelDocumentoAbierto(true);
+    setVistaMovilActiva('documento');
   };
 
   const handleToggleExpandirProyecto = (proyectoId: string, e: React.MouseEvent) => {
@@ -522,6 +616,41 @@ export default function PlanificadorCurricularPage() {
     setDocumentoEnfocadoId(null);
     setPromptChatInput('');
     setErrorNotificacion(null);
+  };
+
+  const handleAbrirConfiguradorPCA = () => {
+    if (isGenerating) {
+      mostrarAvisoBloqueoMultitarea();
+      return;
+    }
+    setTareaEnfoqueModal('pca');
+    setModalConfiguradorAbierto(true);
+  };
+
+  const handleAbrirConfiguradorUnidad = () => {
+    if (isGenerating) {
+      mostrarAvisoBloqueoMultitarea();
+      return;
+    }
+    if (historial.length > 0) {
+      setModalSeleccionRama('unidad');
+    } else {
+      setTareaEnfoqueModal('unidad');
+      setModalConfiguradorAbierto(true);
+    }
+  };
+
+  const handleAbrirConfiguradorSesion = () => {
+    if (isGenerating) {
+      mostrarAvisoBloqueoMultitarea();
+      return;
+    }
+    if (historial.length > 0) {
+      setModalSeleccionRama('sesion');
+    } else {
+      setTareaEnfoqueModal('sesion');
+      setModalConfiguradorAbierto(true);
+    }
   };
 
   const handleEliminarProyecto = (id: string, e: React.MouseEvent) => {
@@ -781,7 +910,7 @@ export default function PlanificadorCurricularPage() {
         result = await response.json();
       } catch {
         setIsGenerating(false);
-        setProgresoLoteTexto(null);
+        setProgresoGeneracionTexto(null);
         throw new Error(MENSAJE_ALTA_DEMANDA_503);
       }
 
@@ -791,14 +920,14 @@ export default function PlanificadorCurricularPage() {
 
       if (response.status === 503 || response.status === 429) {
         setIsGenerating(false);
-        setProgresoLoteTexto(null);
+        setProgresoGeneracionTexto(null);
         throw new Error(result.error || result.message || MENSAJE_ALTA_DEMANDA_503);
       }
 
       const docRecibido = result.documento || result.data;
       if (!response.ok || (!result.ok && !result.success) || !docRecibido) {
         setIsGenerating(false);
-        setProgresoLoteTexto(null);
+        setProgresoGeneracionTexto(null);
         throw new Error(
           result.error ||
             result.message ||
@@ -811,7 +940,7 @@ export default function PlanificadorCurricularPage() {
       return docRecibido;
     } catch (error: unknown) {
       setIsGenerating(false);
-      setProgresoLoteTexto(null);
+      setProgresoGeneracionTexto(null);
       if (
         error instanceof Error &&
         (error.name === 'AbortError' || error.message.toUpperCase().includes('ABORT'))
@@ -922,9 +1051,9 @@ export default function PlanificadorCurricularPage() {
   };
 
   /**
-   * Crear un Nuevo Proyecto PCA desde el formulario inicial:
-   * - Opción A ('solo_pca'): Genera la Matriz Maestra PCA Anual.
-   * - Opción B ('proyecto_completo'): Genera en lote continuo la PCA + Unidades + Sesiones integradas.
+   * Crear un Nuevo Proyecto PCA desde el configurador curricular:
+   * Genera la Matriz Maestra PCA Anual individualmente con IA para iniciar
+   * la planificación curricular progresiva (PCA -> Unidad Didáctica -> Sesión).
    */
   const handleCrearNuevoProyectoPCA = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -939,7 +1068,9 @@ export default function PlanificadorCurricularPage() {
 
     setIsGenerating(true);
     setErrorNotificacion(null);
-    setProgresoLoteTexto('Diseñando la Matriz Maestra de tu PCA Anual con las 8 Unidades Didácticas...');
+    setProgresoGeneracionTexto(
+      'Diseñando la Matriz Maestra de tu PCA Anual con las 8 Unidades Didácticas...'
+    );
 
     const payloadBase: ParametrosPlanificacionCNEB = {
       tipoDocumento: 'PCA',
@@ -958,7 +1089,6 @@ export default function PlanificadorCurricularPage() {
       ugel: ugel.trim() || 'UGEL 05',
       docente: docente.trim() || 'Docente de Aula de Educación Primaria',
       director: director.trim() || 'Director(a) de la I.E.',
-      modoLoteRapido: modoGeneracionProyecto === 'proyecto_completo',
     };
 
     try {
@@ -972,10 +1102,7 @@ export default function PlanificadorCurricularPage() {
       const msgUsuario: MensajeChatCNEB = {
         id: `msg-u-${Date.now()}`,
         rol: 'user',
-        contenidoTexto:
-          modoGeneracionProyecto === 'proyecto_completo'
-            ? `Generar Proyecto Completo en 1 Clic (PCA Matriz Maestra + Unidades + Sesiones integradas) para ${grado} en el área de ${area}.`
-            : `Generar Matriz Maestra de Planificación Curricular Anual (PCA) para ${grado} en el área de ${area}.`,
+        contenidoTexto: `Generar Matriz Maestra de Planificación Curricular Anual (PCA) para ${grado} en el área de ${area}.`,
         fecha: `Hoy, ${horaActual}`,
       };
 
@@ -988,157 +1115,29 @@ export default function PlanificadorCurricularPage() {
         etiquetaRama: 'PCA Anual (Matriz Maestra)',
       };
 
-      const mensajesAcumulados: MensajeChatCNEB[] = [msgUsuario, msgPCA];
-      let ultimoDocGenerado: DocumentoCurricularCNEB = docPCA;
-
       const nuevaConvInicial: ConversacionPlanificacion = {
         id: nuevoProyectoId,
         tituloSidebar: construirTituloProyectoPCA(grado, area),
         fechaActualizacion: `Hoy, ${horaActual}`,
         parametrosBase: payloadBase,
-        mensajes: mensajesAcumulados,
-        ultimoDocumento: ultimoDocGenerado,
+        mensajes: [msgUsuario, msgPCA],
+        ultimoDocumento: docPCA,
       };
 
       setHistorial((prev) => [nuevaConvInicial, ...prev]);
       setConversacionActivaId(nuevoProyectoId);
       setProyectosExpandidos((prev) => ({ ...prev, [nuevoProyectoId]: true }));
       setDocumentoEnfocadoId(docPCA.id);
+      setModalConfiguradorAbierto(false);
 
-      const bloqueadoTrasPCA = registrarDocumentoNuevoConControlFeedback(docPCA);
-      if (bloqueadoTrasPCA) {
-        return;
-      }
-
-      // Si eligió Opción B ("Generar Proyecto Completo en 1 Clic"), generar en lote continuo las Unidades y Sesiones
-      if (modoGeneracionProyecto === 'proyecto_completo') {
-        const unidadesCatalogo = docPCA.secuenciaDidactica.slice(0, 8);
-
-        for (let i = 0; i < unidadesCatalogo.length; i++) {
-          const itemU = unidadesCatalogo[i];
-          const numU = i + 1;
-          setProgresoLoteTexto(
-            `Estructurando Unidad Didáctica ${numU} de ${unidadesCatalogo.length}: "${itemU.titulo}"...`
-          );
-
-          const docUnidad = await invocarMotorCurricularAPI({
-            ...payloadBase,
-            tipoDocumento: 'UNIDAD',
-            unidadNumero: numU,
-            periodo: `${itemU.faseOMomento || 'Bimestre'} — Unidad Didáctica ${numU} (${itemU.duracion})`,
-            sesionesSugeridasContexto: itemU.sesionesSugeridas,
-            modoLoteRapido: true,
-            tituloPersonalizado: `Unidad Didáctica N.° ${numU}: ${itemU.titulo} — Propósito: ${
-              itemU.proposito || itemU.actividadesEstrategicas.join(' ')
-            }`,
-          });
-
-          const docUnidadConRama: DocumentoCurricularCNEB = {
-            ...docUnidad,
-            unidadNumero: numU,
-          };
-
-          const msgUnidad: MensajeChatCNEB = {
-            id: `msg-a-u${numU}-${Date.now()}`,
-            rol: 'assistant',
-            contenidoTexto: `Aquí tienes la Unidad Didáctica ${numU} (${docUnidadConRama.tituloDocumento}), alineada con tu Matriz PCA.`,
-            fecha: `Hoy, ${horaActual}`,
-            documento: docUnidadConRama,
-            parentDocumentoId: docPCA.id,
-            etiquetaRama: `Unidad Didáctica ${numU}`,
-            unidadNumero: numU,
-          };
-
-          mensajesAcumulados.push(msgUnidad);
-          ultimoDocGenerado = docUnidadConRama;
-
-          setHistorial((prev) =>
-            prev.map((c) =>
-              c.id === nuevoProyectoId
-                ? {
-                    ...c,
-                    mensajes: [...mensajesAcumulados],
-                    ultimoDocumento: ultimoDocGenerado,
-                  }
-                : c
-            )
-          );
-          setDocumentoEnfocadoId(docUnidadConRama.id);
-
-          const bloqueadoTrasUnidad = registrarDocumentoNuevoConControlFeedback(docUnidadConRama);
-          if (bloqueadoTrasUnidad) {
-            return;
-          }
-
-          // Generar Sesiones iniciales para las primeras Unidades del lote
-          if (numU <= 2) {
-            const sesionesParaLote = (itemU.sesionesSugeridas || []).slice(0, 2);
-            for (let sIdx = 0; sIdx < sesionesParaLote.length; sIdx++) {
-              const itemS = sesionesParaLote[sIdx];
-              const numS = sIdx + 1;
-              setProgresoLoteTexto(
-                `Desarrollando Sesión ${numS} de la Unidad Didáctica ${numU}: "${itemS.titulo}"...`
-              );
-
-              const docSesion = await invocarMotorCurricularAPI({
-                ...payloadBase,
-                tipoDocumento: 'SESION',
-                unidadNumero: numU,
-                sesionNumero: numS,
-                periodo: `Unidad ${numU} — Sesión ${numS} (${itemS.duracion || '90 minutos'})`,
-                modoLoteRapido: true,
-                tituloPersonalizado: `Sesión de Aprendizaje N.° ${numS} (Unidad ${numU}): ${itemS.titulo} — Propósito: ${itemS.proposito}`,
-              });
-
-              const docSesionConRama: DocumentoCurricularCNEB = {
-                ...docSesion,
-                unidadNumero: numU,
-                sesionNumero: numS,
-              };
-
-              const msgSesion: MensajeChatCNEB = {
-                id: `msg-a-u${numU}-s${numS}-${Date.now()}`,
-                rol: 'assistant',
-                contenidoTexto: `Aquí tienes la Sesión de Aprendizaje ${numS} de la Unidad Didáctica ${numU}, lista con su secuencia de Inicio, Desarrollo y Cierre.`,
-                fecha: `Hoy, ${horaActual}`,
-                documento: docSesionConRama,
-                parentDocumentoId: docUnidadConRama.id,
-                etiquetaRama: `Sesión ${numS}`,
-                unidadNumero: numU,
-                sesionNumero: numS,
-              };
-
-              mensajesAcumulados.push(msgSesion);
-              ultimoDocGenerado = docSesionConRama;
-
-              setHistorial((prev) =>
-                prev.map((c) =>
-                  c.id === nuevoProyectoId
-                    ? {
-                        ...c,
-                        mensajes: [...mensajesAcumulados],
-                        ultimoDocumento: ultimoDocGenerado,
-                      }
-                    : c
-                )
-              );
-              setDocumentoEnfocadoId(docSesionConRama.id);
-
-              const bloqueadoTrasSesion = registrarDocumentoNuevoConControlFeedback(docSesionConRama);
-              if (bloqueadoTrasSesion) {
-                return;
-              }
-            }
-          }
-        }
-      }
+      registrarDocumentoNuevoConControlFeedback(docPCA);
     } catch (err) {
       setErrorNotificacion(
         err instanceof Error ? err.message : MENSAJE_ALTA_DEMANDA_503
       );
     } finally {
       setIsGenerating(false);
-      setProgresoLoteTexto(null);
+      setProgresoGeneracionTexto(null);
     }
   };
 
@@ -1162,7 +1161,7 @@ export default function PlanificadorCurricularPage() {
 
     setIsGenerating(true);
     setErrorNotificacion(null);
-    setProgresoLoteTexto(
+    setProgresoGeneracionTexto(
       `Desarrollando la Unidad Didáctica ${unidadNumero} con sus propósitos de aprendizaje y secuencia de sesiones...`
     );
 
@@ -1280,7 +1279,7 @@ export default function PlanificadorCurricularPage() {
       return true;
     } catch (err) {
       setIsGenerating(false);
-      setProgresoLoteTexto(null);
+      setProgresoGeneracionTexto(null);
       setHistorial((prev) =>
         prev.map((c) =>
           c.id === conversacionActiva.id
@@ -1294,7 +1293,7 @@ export default function PlanificadorCurricularPage() {
       return false;
     } finally {
       setIsGenerating(false);
-      setProgresoLoteTexto(null);
+      setProgresoGeneracionTexto(null);
     }
   };
 
@@ -1319,7 +1318,7 @@ export default function PlanificadorCurricularPage() {
 
     setIsGenerating(true);
     setErrorNotificacion(null);
-    setProgresoLoteTexto(
+    setProgresoGeneracionTexto(
       `Diseñando la Sesión de Aprendizaje ${sesionNumero} (Unidad ${unidadNumero}) con momentos de Inicio, Desarrollo y Cierre...`
     );
 
@@ -1451,7 +1450,7 @@ export default function PlanificadorCurricularPage() {
       return true;
     } catch (err) {
       setIsGenerating(false);
-      setProgresoLoteTexto(null);
+      setProgresoGeneracionTexto(null);
       setHistorial((prev) =>
         prev.map((c) =>
           c.id === conversacionActiva.id
@@ -1465,7 +1464,7 @@ export default function PlanificadorCurricularPage() {
       return false;
     } finally {
       setIsGenerating(false);
-      setProgresoLoteTexto(null);
+      setProgresoGeneracionTexto(null);
     }
   };
 
@@ -1502,7 +1501,7 @@ export default function PlanificadorCurricularPage() {
     // Regenerar PCA Matriz Maestra in-place
     setIsGenerating(true);
     setErrorNotificacion(null);
-    setProgresoLoteTexto('Actualizando la Matriz Maestra de tu PCA Anual...');
+    setProgresoGeneracionTexto('Actualizando la Matriz Maestra de tu PCA Anual...');
     const horaActual = new Date().toLocaleTimeString('es-PE', {
       hour: '2-digit',
       minute: '2-digit',
@@ -1544,14 +1543,14 @@ export default function PlanificadorCurricularPage() {
       return true;
     } catch (err) {
       setIsGenerating(false);
-      setProgresoLoteTexto(null);
+      setProgresoGeneracionTexto(null);
       setErrorNotificacion(
         err instanceof Error ? err.message : MENSAJE_ALTA_DEMANDA_503
       );
       return false;
     } finally {
       setIsGenerating(false);
-      setProgresoLoteTexto(null);
+      setProgresoGeneracionTexto(null);
     }
   };
 
@@ -1788,10 +1787,12 @@ export default function PlanificadorCurricularPage() {
       )}
 
       {/* SIDEBAR IZQUIERDO: ÁRBOL DESPLEGABLE DE PROYECTOS PCA (TREE VIEW EN ESCRITORIO Y CAJÓN EN MÓVIL) */}
+      {/* SIDEBAR IZQUIERDO: ÁRBOL DESPLEGABLE DE PROYECTOS PCA (TREE VIEW EN ESCRITORIO Y CAJÓN EN MÓVIL) */}
       <SidebarArbolProyectos
         abierto={sidebarAbierto}
         abiertoMovil={sidebarMovilAbierto}
         onCerrarMovil={() => setSidebarMovilAbierto(false)}
+        onToggleColapsarEscritorio={() => setSidebarAbierto((prev) => !prev)}
         workspaceId={workspaceId}
         historial={historial}
         conversacionActivaId={conversacionActivaId}
@@ -1811,88 +1812,254 @@ export default function PlanificadorCurricularPage() {
       />
 
       {/* ÁREA PRINCIPAL CONVERSACIONAL */}
-      <div className="flex-1 flex flex-col min-w-0 w-full h-full bg-white">
+      <div className="flex-1 flex flex-col min-w-0 w-full h-full bg-[#F6F8FC]">
         {/* TOPBAR INSTITUCIONAL RESPONSIVE */}
-        <header className="min-h-14 border-b border-slate-200 px-3 sm:px-4 py-2 flex items-center justify-between gap-2 shrink-0 bg-white z-10">
-          <div className="flex items-center gap-2 sm:gap-2.5 min-w-0 flex-1">
+        <header className="min-h-14 border-b border-[#E5EAF3] px-3 sm:px-5 py-2 flex items-center justify-between gap-3 shrink-0 bg-white z-10 shadow-nexus-sm">
+          <div className="flex items-center gap-2.5 sm:gap-3 min-w-0 flex-1">
             {/* Botón para abrir/cerrar cajón del árbol en móvil (<768px) */}
             <button
               type="button"
               onClick={() => setSidebarMovilAbierto((prev) => !prev)}
               aria-expanded={sidebarMovilAbierto}
-              className="md:hidden min-h-[38px] px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold flex items-center gap-1.5 shrink-0 cursor-pointer"
+              className="md:hidden min-h-[38px] px-2.5 py-1.5 rounded-xl bg-[#F6F8FC] hover:bg-[#E5EAF3] text-[#101D49] text-xs font-semibold flex items-center gap-1.5 shrink-0 cursor-pointer shadow-2xs"
               title="Abrir o cerrar el árbol de proyectos PCA"
             >
-              <PanelLeft className="w-4 h-4 text-[#991B1B]" />
-              <span>Árbol</span>
+              <PanelLeft className="w-4 h-4 text-[#2457E8]" />
+              <span className="hidden xs:inline">Árbol</span>
             </button>
 
             {/* Botón para ocultar/mostrar panel lateral en escritorio (>=768px) */}
             <button
               type="button"
               onClick={() => setSidebarAbierto(!sidebarAbierto)}
-              className="hidden md:inline-flex p-2 rounded-lg text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition-colors cursor-pointer shrink-0"
-              title={sidebarAbierto ? 'Ocultar árbol de proyectos' : 'Mostrar árbol de proyectos'}
+              className="hidden md:inline-flex p-2 rounded-xl text-slate-600 hover:text-[#101D49] hover:bg-[#F6F8FC] transition-colors cursor-pointer shrink-0 border border-transparent hover:border-[#E5EAF3]"
+              title={sidebarAbierto ? 'Contraer panel lateral' : 'Mostrar panel lateral'}
             >
-              <PanelLeft className="w-4 h-4" />
+              <PanelLeft className="w-4 h-4 text-[#2457E8]" />
             </button>
 
-            <div className="flex items-center gap-1.5 sm:gap-2 min-w-0 truncate">
-              <span className="hidden sm:inline-flex items-center px-2 py-0.5 rounded text-[11px] font-bold bg-[#991B1B] text-white tracking-wide shrink-0">
-                MINEDU · CNEB
+            {/* Logo en topbar cuando el sidebar está cerrado en escritorio */}
+            {!sidebarAbierto && (
+              <div className="hidden md:flex items-center shrink-0 pr-2 border-r border-[#E5EAF3]">
+                <NexusLogo size="sm" onClick={() => handleNuevaPlanificacion()} />
+              </div>
+            )}
+
+            <div className="flex items-center gap-2 min-w-0 truncate">
+              <span className="hidden sm:inline-flex items-center px-2 py-0.5 rounded text-[11px] font-bold bg-[#101D49] text-white tracking-wide shrink-0">
+                CNEB · PRIMARIA
               </span>
               <span
-                className="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-mono font-bold uppercase tracking-wider bg-amber-100 text-amber-900 border border-amber-300 shrink-0"
+                className="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-mono font-bold uppercase tracking-wider bg-[#2457E8]/10 text-[#2457E8] border border-[#2457E8]/20 shrink-0"
                 title="Versión Beta en fase de prueba y mejora continua"
               >
                 BETA
               </span>
-              <h1 className="text-xs sm:text-sm font-bold text-slate-900 truncate font-editorial">
+              <h1 className="text-xs sm:text-sm font-bold text-[#101D49] truncate font-display">
                 {conversacionActiva
                   ? conversacionActiva.tituloSidebar
-                  : 'Planificador Curricular CNEB — Educación Primaria'}
+                  : 'Nuevo Proyecto de Planificación Curricular'}
               </h1>
             </div>
           </div>
 
           <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
-            <a
-              href={GOOGLE_FORMS_FEEDBACK_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={handleAbrirFormularioFeedback}
-              className="min-h-[36px] px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-semibold border bg-white text-slate-700 border-slate-300 hover:bg-slate-50 transition-colors flex items-center gap-1.5 cursor-pointer"
-              title="Enviar retroalimentación sobre los documentos generados o el funcionamiento de la herramienta (se abre en una nueva pestaña)"
-            >
-              <MessageSquarePlus className="w-3.5 h-3.5 text-[#991B1B] shrink-0" />
-              <span className="hidden lg:inline">Enviar retroalimentación</span>
-              <span className="hidden sm:inline lg:hidden">Retroalimentación</span>
-            </a>
+            {/* Si no hay proyecto activo: Botón de retroalimentación directo en la bienvenida */}
+            {!conversacionActiva && (
+              <button
+                type="button"
+                onClick={() => setModalFeedbackAbierto(true)}
+                className="min-h-[36px] px-2.5 sm:px-3.5 py-1.5 rounded-xl text-xs font-semibold border bg-white text-[#101D49] border-[#E5EAF3] hover:border-[#2457E8]/40 hover:bg-[#F6F8FC] transition-all flex items-center gap-1.5 cursor-pointer shadow-nexus-sm"
+                title="Enviar retroalimentación sobre la plataforma o sugerir mejoras"
+              >
+                <MessageSquarePlus className="w-3.5 h-3.5 text-[#2457E8] shrink-0" />
+                <span className="hidden sm:inline">Retroalimentación</span>
+              </button>
+            )}
 
+            {/* Acciones principales cuando hay un proyecto activo */}
             {conversacionActiva && (
               <>
+                {/* Switcher móvil: Chat vs Documento */}
+                {docRamaActiva && (
+                  <div className="flex lg:hidden items-center bg-[#F6F8FC] border border-[#E5EAF3] rounded-xl p-0.5 text-xs font-bold shrink-0 shadow-2xs">
+                    <button
+                      type="button"
+                      onClick={() => setVistaMovilActiva('chat')}
+                      className={`px-2.5 py-1 rounded-lg transition-all ${
+                        vistaMovilActiva === 'chat'
+                          ? 'bg-white text-[#101D49] shadow-xs'
+                          : 'text-[#64748B] hover:text-[#101D49]'
+                      }`}
+                    >
+                      Chat
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setVistaMovilActiva('documento')}
+                      className={`px-2.5 py-1 rounded-lg transition-all ${
+                        vistaMovilActiva === 'documento'
+                          ? 'bg-[#2457E8] text-white shadow-xs'
+                          : 'text-[#64748B] hover:text-[#101D49]'
+                      }`}
+                    >
+                      Doc
+                    </button>
+                  </div>
+                )}
+
+                {/* Botón primario: "+ Nuevo Proyecto" */}
                 <button
                   type="button"
-                  onClick={(e) => handleExportarProyectoJson(conversacionActiva.id, e)}
-                  className="min-h-[36px] px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-semibold border bg-white text-slate-700 border-slate-300 hover:bg-slate-50 transition-colors flex items-center gap-1.5 cursor-pointer"
-                  title="Exportar este proyecto completo (PCA, Unidades y Sesiones) a un archivo .json"
+                  onClick={handleNuevaPlanificacion}
+                  disabled={isGenerating}
+                  className="min-h-[36px] px-2.5 sm:px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-gradient-to-r from-[#2457E8] to-[#101D49] hover:from-[#1b46bf] hover:to-[#0c1638] text-white transition-all flex items-center gap-1.5 cursor-pointer shadow-nexus-sm disabled:opacity-50"
+                  title="Crear un nuevo proyecto de planificación curricular"
                 >
-                  <Download className="w-3.5 h-3.5 text-slate-600 shrink-0" />
-                  <span className="hidden md:inline">Exportar .json</span>
+                  <Plus className="w-3.5 h-3.5" />
+                  <span className="hidden sm:inline">Nuevo Proyecto</span>
                 </button>
-                <button
-                  type="button"
-                  onClick={() => setMostrarAjustesContexto(!mostrarAjustesContexto)}
-                  className={`min-h-[36px] px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-semibold border transition-colors flex items-center gap-1.5 cursor-pointer ${
-                    mostrarAjustesContexto
-                      ? 'bg-slate-900 text-white border-slate-900'
-                      : 'bg-white text-slate-700 border-slate-300 hover:bg-slate-50'
-                  }`}
-                  title="Configurar parámetros institucionales del proyecto"
-                >
-                  <SlidersHorizontal className="w-3.5 h-3.5 shrink-0" />
-                  <span className="hidden sm:inline">Parámetros</span>
-                </button>
+
+                {/* Botón rápido para abrir / ocultar panel de documento en escritorio */}
+                {docRamaActiva && (
+                  <button
+                    type="button"
+                    onClick={() => setPanelDocumentoAbierto((prev) => !prev)}
+                    className={`min-h-[36px] px-2.5 sm:px-3 py-1.5 rounded-xl text-xs font-semibold border transition-all hidden lg:flex items-center gap-1.5 cursor-pointer shadow-nexus-sm ${
+                      panelDocumentoAbierto
+                        ? 'bg-[#2457E8] text-white border-[#2457E8]'
+                        : 'bg-white text-[#101D49] border-[#E5EAF3] hover:bg-[#F6F8FC]'
+                    }`}
+                    title={panelDocumentoAbierto ? 'Ocultar panel de documento' : 'Ver documento en panel lateral'}
+                  >
+                    <FileText className="w-3.5 h-3.5" />
+                    <span>{panelDocumentoAbierto ? 'Ocultar Doc' : 'Ver Doc'}</span>
+                  </button>
+                )}
+
+                {/* Menú Desplegable de Acciones Secundarias (Opciones del Proyecto) */}
+                <div className="relative" ref={menuOpcionesRef}>
+                  <button
+                    type="button"
+                    onClick={() => setMenuOpcionesAbierto((prev) => !prev)}
+                    aria-expanded={menuOpcionesAbierto}
+                    className={`min-h-[36px] px-2.5 sm:px-3 py-1.5 rounded-xl text-xs font-semibold border transition-all flex items-center gap-1.5 cursor-pointer shadow-nexus-sm ${
+                      menuOpcionesAbierto
+                        ? 'bg-[#101D49] text-white border-[#101D49]'
+                        : 'bg-white text-[#101D49] border-[#E5EAF3] hover:bg-[#F6F8FC]'
+                    }`}
+                    title="Opciones y herramientas del proyecto"
+                  >
+                    <MoreVertical className="w-3.5 h-3.5" />
+                    <span className="hidden sm:inline">Opciones</span>
+                    <ChevronDown className={`w-3 h-3 text-[#64748B] transition-transform ${menuOpcionesAbierto ? 'rotate-180 text-white' : ''}`} />
+                  </button>
+
+                  {menuOpcionesAbierto && (
+                    <div className="absolute right-0 top-full mt-1.5 w-64 bg-white border border-[#E5EAF3] rounded-2xl shadow-nexus-lg py-2 z-50 text-xs animate-in fade-in zoom-in-95 duration-150">
+                      <div className="px-3.5 py-1.5 text-[10px] font-bold text-[#64748B] uppercase tracking-wider border-b border-[#E5EAF3]/70">
+                        Opciones del Proyecto
+                      </div>
+
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          setMenuOpcionesAbierto(false);
+                          handleExportarProyectoJson(conversacionActiva.id, e);
+                        }}
+                        className="w-full px-3.5 py-2.5 text-left text-slate-700 hover:text-[#101D49] hover:bg-[#F6F8FC] flex items-center gap-2.5 transition-colors cursor-pointer"
+                      >
+                        <Download className="w-4 h-4 text-[#2457E8] shrink-0" />
+                        <div>
+                          <span className="font-semibold block text-slate-900">Exportar proyecto (.json)</span>
+                          <span className="text-[10px] text-[#64748B] block">Descarga copia de seguridad completa</span>
+                        </div>
+                      </button>
+
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setMenuOpcionesAbierto(false);
+                          setMostrarAjustesContexto(!mostrarAjustesContexto);
+                        }}
+                        className="w-full px-3.5 py-2.5 text-left text-slate-700 hover:text-[#101D49] hover:bg-[#F6F8FC] flex items-center gap-2.5 transition-colors cursor-pointer"
+                      >
+                        <SlidersHorizontal className="w-4 h-4 text-[#5935D8] shrink-0" />
+                        <div>
+                          <span className="font-semibold block text-slate-900">
+                            {mostrarAjustesContexto ? 'Ocultar Parámetros' : 'Parámetros del proyecto'}
+                          </span>
+                          <span className="text-[10px] text-[#64748B] block">I.E., UGEL, DRE y docente</span>
+                        </div>
+                      </button>
+
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setMenuOpcionesAbierto(false);
+                          setModalFeedbackAbierto(true);
+                        }}
+                        className="w-full px-3.5 py-2.5 text-left text-slate-700 hover:text-[#101D49] hover:bg-[#F6F8FC] flex items-center gap-2.5 transition-colors cursor-pointer"
+                      >
+                        <MessageSquarePlus className="w-4 h-4 text-[#00A9CF] shrink-0" />
+                        <div>
+                          <span className="font-semibold block text-slate-900">Enviar retroalimentación</span>
+                          <span className="text-[10px] text-[#64748B] block">Reportar sugerencia o mejora</span>
+                        </div>
+                      </button>
+
+                      {/* Proporción de paneles en pantalla dividida */}
+                      {docRamaActiva && panelDocumentoAbierto && !panelDocumentoExpandido && (
+                        <div className="pt-2 mt-1 border-t border-[#E5EAF3]/70 px-3.5 pb-1">
+                          <span className="text-[10px] font-bold text-[#64748B] uppercase tracking-wider block mb-1.5">
+                            Proporción de Pantalla
+                          </span>
+                          <div className="grid grid-cols-3 gap-1 bg-[#F6F8FC] p-1 rounded-xl border border-[#E5EAF3] text-center">
+                            <button
+                              type="button"
+                              onClick={() => {
+                                setAnchoPanelDoc(40);
+                                setMenuOpcionesAbierto(false);
+                              }}
+                              className={`py-1 text-[11px] rounded-lg font-semibold transition-all cursor-pointer ${
+                                anchoPanelDoc === 40 ? 'bg-white text-[#2457E8] shadow-2xs font-bold' : 'text-[#64748B] hover:text-[#101D49]'
+                              }`}
+                              title="Chat 60% / Documento 40%"
+                            >
+                              60:40
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => {
+                                setAnchoPanelDoc(50);
+                                setMenuOpcionesAbierto(false);
+                              }}
+                              className={`py-1 text-[11px] rounded-lg font-semibold transition-all cursor-pointer ${
+                                anchoPanelDoc === 50 ? 'bg-white text-[#2457E8] shadow-2xs font-bold' : 'text-[#64748B] hover:text-[#101D49]'
+                              }`}
+                              title="50% Chat / 50% Documento"
+                            >
+                              50:50
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => {
+                                setAnchoPanelDoc(60);
+                                setMenuOpcionesAbierto(false);
+                              }}
+                              className={`py-1 text-[11px] rounded-lg font-semibold transition-all cursor-pointer ${
+                                anchoPanelDoc === 60 ? 'bg-white text-[#2457E8] shadow-2xs font-bold' : 'text-[#64748B] hover:text-[#101D49]'
+                              }`}
+                              title="Chat 40% / Documento 60%"
+                            >
+                              40:60
+                            </button>
+                          </div>
+                        </div>
+                      )}
+                    </div>
+                  )}
+                </div>
               </>
             )}
           </div>
@@ -1906,7 +2073,7 @@ export default function PlanificadorCurricularPage() {
             className="bg-amber-50/90 border-b border-amber-200 px-3 sm:px-6 py-2 flex items-start sm:items-center justify-between gap-3 text-[11px] sm:text-xs text-amber-950 shrink-0"
           >
             <p className="leading-snug flex-1 min-w-0">
-              <span className="font-mono font-bold uppercase tracking-wider text-[#991B1B] mr-1.5">
+              <span className="font-mono font-bold uppercase tracking-wider text-[#2457E8] mr-1.5">
                 [BETA]
               </span>
               {TEXTO_AVISO_VERSION_BETA}
@@ -1917,7 +2084,7 @@ export default function PlanificadorCurricularPage() {
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={handleAbrirFormularioFeedback}
-                className="hidden sm:inline-flex text-[11px] font-semibold text-[#991B1B] hover:underline cursor-pointer"
+                className="hidden sm:inline-flex text-[11px] font-semibold text-[#2457E8] hover:underline cursor-pointer"
               >
                 Enviar retroalimentación
               </a>
@@ -2025,525 +2192,873 @@ export default function PlanificadorCurricularPage() {
           </div>
         )}
 
-        {/* CONTENIDO CENTRAL: FORMULARIO DE NUEVO PROYECTO O FLUJO CONVERSACIONAL DE RAMAS */}
-        <main className="flex-1 overflow-y-auto px-4 sm:px-6 py-6">
-          {!conversacionActiva ? (
-            /* VISTA DE CREACIÓN DE NUEVO PROYECTO PCA (OPCIÓN A MANUAL VS OPCIÓN B 1 CLIC) */
-            <div className="max-w-3xl mx-auto space-y-5">
-              <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3">
-                <div>
-                  <span className="inline-block text-xs font-bold uppercase tracking-wider text-[#991B1B] mb-1">
-                    Programa Curricular de Educación Primaria · R.M. N.° 649-2016-MINEDU
-                  </span>
-                  <h2 className="text-2xl font-bold text-slate-900 font-editorial">
-                    Nuevo Proyecto de Planificación Curricular Anual (PCA)
-                  </h2>
-                  <p className="text-sm text-slate-600 mt-1">
-                    Configura los datos de tu aula para estructurar la Matriz Maestra con las 8 Unidades Didácticas del año escolar y sus Sesiones Sugeridas.
-                  </p>
+        {/* CONTENIDO CENTRAL: FORMULARIO DE NUEVO PROYECTO O WORKSPACE CONVERSACIONAL */}
+        {!conversacionActiva ? (
+          <main className="flex-1 overflow-y-auto px-4 sm:px-6 lg:px-8 py-3 sm:py-5 flex flex-col justify-center">
+            {/* VISTA DE BIENVENIDA COMPACTA Y SIN SCROLL VERTICAL (FASE 3.3 OPTIMIZACIÓN) */}
+            <div className="w-full max-w-6xl mx-auto space-y-4 sm:space-y-5 my-auto">
+              {/* Cabecera Hero Compacta (sin logo central grande) */}
+              <div className="flex flex-col items-center text-center space-y-2">
+                <div className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full text-[11px] font-semibold bg-[#2457E8]/10 text-[#2457E8] border border-[#2457E8]/20 shadow-2xs">
+                  <Sparkles className="w-3 h-3 text-[#2457E8]" />
+                  <span>Planificador Curricular Inteligente · CNEB Primaria</span>
                 </div>
+                <h1 className="text-2xl sm:text-3xl font-extrabold text-[#101D49] font-display tracking-tight leading-tight">
+                  ¿Qué vamos a planificar hoy?
+                </h1>
+                <p className="text-xs sm:text-sm text-[#64748B] max-w-xl mx-auto leading-normal">
+                  Tu asistente inteligente para crear planificaciones curriculares alineadas al CNEB.
+                </p>
+              </div>
 
-                {/* Acciones rápidas de importación JSON o carga de ejemplo local */}
-                <div className="flex flex-wrap items-center gap-2 shrink-0">
-                  <button
-                    type="button"
-                    disabled={isGenerating}
-                    onClick={() => mainFileInputRef.current?.click()}
-                    className="px-3 py-1.5 bg-white hover:bg-slate-50 border border-slate-300 rounded-lg text-xs font-semibold text-slate-700 flex items-center gap-1.5 transition-colors cursor-pointer disabled:opacity-50"
-                  >
-                    <Upload className="w-3.5 h-3.5 text-slate-600" />
-                    <span>Importar proyecto (.json)</span>
-                  </button>
-                  {historial.length === 0 && (
+              {/* 4 TARJETAS EN UNA SOLA FILA EN ESCRITORIO (ALTURA ~225-245PX) */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 w-full text-left">
+                {/* Tarjeta 1: Planificación Curricular Anual (PCA) */}
+                <div
+                  onClick={handleAbrirConfiguradorPCA}
+                  className="h-[225px] sm:h-[235px] p-4 sm:p-4.5 rounded-2xl bg-white border border-[#E5EAF3] shadow-nexus-sm hover:shadow-nexus-md hover:border-[#2457E8]/50 transition-all flex flex-col justify-between group cursor-pointer relative overflow-hidden"
+                >
+                  <div className="flex items-center justify-between gap-2">
+                    <div className="w-9 h-9 rounded-xl bg-[#2457E8]/10 border border-[#2457E8]/20 flex items-center justify-center text-[#2457E8] group-hover:bg-[#2457E8] group-hover:text-white transition-all shadow-2xs shrink-0">
+                      <FileText className="w-4.5 h-4.5" />
+                    </div>
+                    <span className="text-[9px] font-mono font-bold uppercase tracking-wider text-[#2457E8] bg-[#2457E8]/10 border border-[#2457E8]/20 px-2 py-0.5 rounded-full truncate">
+                      Matriz Anual
+                    </span>
+                  </div>
+
+                  <div className="my-auto pt-1">
+                    <h2 className="text-xs sm:text-sm font-extrabold text-[#101D49] font-display group-hover:text-[#2457E8] transition-colors line-clamp-1">
+                      Planificación Anual
+                    </h2>
+                    <p className="text-[11px] text-[#64748B] mt-1 leading-snug line-clamp-3">
+                      Matriz Maestra para todo el año lectivo con 8 unidades didácticas y distribución de competencias CNEB.
+                    </p>
+                  </div>
+
+                  <div className="pt-2.5 border-t border-[#E5EAF3] flex items-center justify-between gap-1">
+                    <span className="text-[10px] font-medium text-[#64748B] truncate">
+                      Año 2026
+                    </span>
                     <button
                       type="button"
-                      disabled={isGenerating}
-                      onClick={handleCargarProyectoDemostrativo}
-                      className="px-3 py-1.5 bg-slate-100 hover:bg-slate-200 border border-slate-200 rounded-lg text-xs font-semibold text-slate-700 transition-colors cursor-pointer disabled:opacity-50"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        handleAbrirConfiguradorPCA();
+                      }}
+                      className="px-2.5 py-1 bg-[#2457E8] hover:bg-[#1b46bf] text-white text-[11px] font-bold rounded-lg transition-all inline-flex items-center gap-1 shadow-2xs group-hover:scale-102 shrink-0 cursor-pointer"
                     >
-                      Ver proyecto de ejemplo
+                      <span>Configurar PCA</span>
+                      <ArrowRight className="w-3 h-3" />
                     </button>
-                  )}
+                  </div>
+                </div>
+
+                {/* Tarjeta 2: Unidad Didáctica */}
+                <div
+                  onClick={handleAbrirConfiguradorUnidad}
+                  className="h-[225px] sm:h-[235px] p-4 sm:p-4.5 rounded-2xl bg-white border border-[#E5EAF3] shadow-nexus-sm hover:shadow-nexus-md hover:border-[#00A9CF]/50 transition-all flex flex-col justify-between group cursor-pointer relative overflow-hidden"
+                >
+                  <div className="flex items-center justify-between gap-2">
+                    <div className="w-9 h-9 rounded-xl bg-[#00A9CF]/10 border border-[#00A9CF]/20 flex items-center justify-center text-[#00A9CF] group-hover:bg-[#00A9CF] group-hover:text-white transition-all shadow-2xs shrink-0">
+                      <Layers className="w-4.5 h-4.5" />
+                    </div>
+                    <span className="text-[9px] font-mono font-bold uppercase tracking-wider text-[#00A9CF] bg-[#00A9CF]/10 border border-[#00A9CF]/20 px-2 py-0.5 rounded-full truncate">
+                      Unidad Didáctica
+                    </span>
+                  </div>
+
+                  <div className="my-auto pt-1">
+                    <h2 className="text-xs sm:text-sm font-extrabold text-[#101D49] font-display group-hover:text-[#00A9CF] transition-colors line-clamp-1">
+                      Unidad Didáctica
+                    </h2>
+                    <p className="text-[11px] text-[#64748B] mt-1 leading-snug line-clamp-3">
+                      Situación significativa contextualizada, retos pedagógicos, criterios de evaluación y secuencia de sesiones.
+                    </p>
+                  </div>
+
+                  <div className="pt-2.5 border-t border-[#E5EAF3] flex items-center justify-between gap-1">
+                    <span className="text-[10px] font-medium text-[#64748B] truncate">
+                      {historial.length > 0 ? `${historial.length} proyecto(s)` : 'Base PCA'}
+                    </span>
+                    <button
+                      type="button"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        handleAbrirConfiguradorUnidad();
+                      }}
+                      className="px-2.5 py-1 bg-[#00A9CF] hover:bg-[#0092b3] text-white text-[11px] font-bold rounded-lg transition-all inline-flex items-center gap-1 shadow-2xs group-hover:scale-102 shrink-0 cursor-pointer"
+                    >
+                      <span>Planificar unidad</span>
+                      <ArrowRight className="w-3 h-3" />
+                    </button>
+                  </div>
+                </div>
+
+                {/* Tarjeta 3: Sesión de Aprendizaje */}
+                <div
+                  onClick={handleAbrirConfiguradorSesion}
+                  className="h-[225px] sm:h-[235px] p-4 sm:p-4.5 rounded-2xl bg-white border border-[#E5EAF3] shadow-nexus-sm hover:shadow-nexus-md hover:border-[#5935D8]/50 transition-all flex flex-col justify-between group cursor-pointer relative overflow-hidden"
+                >
+                  <div className="flex items-center justify-between gap-2">
+                    <div className="w-9 h-9 rounded-xl bg-[#5935D8]/10 border border-[#5935D8]/20 flex items-center justify-center text-[#5935D8] group-hover:bg-[#5935D8] group-hover:text-white transition-all shadow-2xs shrink-0">
+                      <BookOpen className="w-4.5 h-4.5" />
+                    </div>
+                    <span className="text-[9px] font-mono font-bold uppercase tracking-wider text-[#5935D8] bg-[#5935D8]/10 border border-[#5935D8]/20 px-2 py-0.5 rounded-full truncate">
+                      Sesión de Clase
+                    </span>
+                  </div>
+
+                  <div className="my-auto pt-1">
+                    <h2 className="text-xs sm:text-sm font-extrabold text-[#101D49] font-display group-hover:text-[#5935D8] transition-colors line-clamp-1">
+                      Sesión de Aprendizaje
+                    </h2>
+                    <p className="text-[11px] text-[#64748B] mt-1 leading-snug line-clamp-3">
+                      Secuencias didácticas completas (Inicio, Desarrollo y Cierre) con procesos cognitivos y evaluación formativa.
+                    </p>
+                  </div>
+
+                  <div className="pt-2.5 border-t border-[#E5EAF3] flex items-center justify-between gap-1">
+                    <span className="text-[10px] font-medium text-[#64748B] truncate">
+                      {historial.length > 0 ? `${historial.length} proyecto(s)` : 'Base PCA'}
+                    </span>
+                    <button
+                      type="button"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        handleAbrirConfiguradorSesion();
+                      }}
+                      className="px-2.5 py-1 bg-[#5935D8] hover:bg-[#4323b5] text-white text-[11px] font-bold rounded-lg transition-all inline-flex items-center gap-1 shadow-2xs group-hover:scale-102 shrink-0 cursor-pointer"
+                    >
+                      <span>Diseñar sesión</span>
+                      <ArrowRight className="w-3 h-3" />
+                    </button>
+                  </div>
+                </div>
+
+                {/* Tarjeta 4: Mejorar una planificación existente */}
+                <div
+                  onClick={() => mainFileInputRef.current?.click()}
+                  className="h-[225px] sm:h-[235px] p-4 sm:p-4.5 rounded-2xl bg-white border border-[#E5EAF3] shadow-nexus-sm hover:shadow-nexus-md hover:border-[#101D49]/50 transition-all flex flex-col justify-between group cursor-pointer relative overflow-hidden"
+                >
+                  <div className="flex items-center justify-between gap-2">
+                    <div className="w-9 h-9 rounded-xl bg-[#101D49]/10 border border-[#101D49]/20 flex items-center justify-center text-[#101D49] group-hover:bg-[#101D49] group-hover:text-white transition-all shadow-2xs shrink-0">
+                      <Sparkles className="w-4.5 h-4.5" />
+                    </div>
+                    <span className="text-[9px] font-mono font-bold uppercase tracking-wider text-[#101D49] bg-[#101D49]/10 border border-[#101D49]/20 px-2 py-0.5 rounded-full truncate">
+                      Auditoría
+                    </span>
+                  </div>
+
+                  <div className="my-auto pt-1">
+                    <h2 className="text-xs sm:text-sm font-extrabold text-[#101D49] font-display group-hover:text-[#2457E8] transition-colors line-clamp-1">
+                      Mejorar planificación
+                    </h2>
+                    <p className="text-[11px] text-[#64748B] mt-1 leading-snug line-clamp-3">
+                      Importa un archivo .json de un proyecto previo para auditarlo, continuar su edición o expandirlo con IA.
+                    </p>
+                  </div>
+
+                  <div className="pt-2.5 border-t border-[#E5EAF3] flex items-center justify-between gap-1">
+                    <span className="text-[10px] font-medium text-[#64748B] truncate">
+                      JSON CNEB
+                    </span>
+                    <button
+                      type="button"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        mainFileInputRef.current?.click();
+                      }}
+                      className="px-2.5 py-1 bg-[#101D49] hover:bg-[#1a2d70] text-white text-[11px] font-bold rounded-lg transition-all inline-flex items-center gap-1 shadow-2xs group-hover:scale-102 shrink-0 cursor-pointer"
+                    >
+                      <Upload className="w-3 h-3" />
+                      <span>Importar doc</span>
+                    </button>
+                  </div>
                 </div>
               </div>
 
-              <form
-                onSubmit={handleCrearNuevoProyectoPCA}
-                className="bg-white border border-slate-200 rounded-2xl p-6 shadow-2xs space-y-5"
-              >
-                {/* Selector de Modalidad de Generación: Opción A vs Opción B */}
-                <div>
-                  <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-2">
-                    Modalidad de Generación del Proyecto Curricular
-                  </label>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                    <button
-                      type="button"
-                      disabled={isGenerating}
-                      onClick={() => setModoGeneracionProyecto('solo_pca')}
-                      className={`p-3.5 rounded-xl border text-left transition-all cursor-pointer ${
-                        modoGeneracionProyecto === 'solo_pca'
-                          ? 'border-[#991B1B] bg-[#991B1B]/5 ring-1 ring-[#991B1B]/30'
-                          : 'border-slate-200 hover:border-slate-300 bg-white'
-                      }`}
-                    >
-                      <div className="flex items-center justify-between mb-1">
-                        <span className="text-xs font-bold text-slate-900">
-                          [ Opción A ] Generar solo PCA Anual
-                        </span>
-                        <FileText className="w-4 h-4 text-[#991B1B]" />
-                      </div>
-                      <p className="text-[11px] text-slate-600 leading-relaxed">
-                        Crea la Matriz Maestra con las 8 Unidades y permite ir generando manualmente cada Unidad y Sesión a tu propio ritmo en cascada.
-                      </p>
-                    </button>
-
-                    <button
-                      type="button"
-                      disabled={isGenerating}
-                      onClick={() => setModoGeneracionProyecto('proyecto_completo')}
-                      className={`p-3.5 rounded-xl border text-left transition-all cursor-pointer ${
-                        modoGeneracionProyecto === 'proyecto_completo'
-                          ? 'border-[#991B1B] bg-[#991B1B]/5 ring-1 ring-[#991B1B]/30'
-                          : 'border-slate-200 hover:border-slate-300 bg-white'
-                      }`}
-                    >
-                      <div className="flex items-center justify-between mb-1">
-                        <span className="text-xs font-bold text-slate-900">
-                          [ Opción B ] Generar Proyecto Completo en 1 Clic
-                        </span>
-                        <Layers className="w-4 h-4 text-[#991B1B]" />
-                      </div>
-                      <p className="text-[11px] text-slate-600 leading-relaxed">
-                        Genera en lote continuo la Matriz PCA + sus Unidades Didácticas + Sesiones vinculadas y organiza todo automáticamente en el árbol lateral.
-                      </p>
-                    </button>
-                  </div>
-                </div>
-
-                {/* Grado y Área Curricular */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <div>
-                    <label className="block text-xs font-semibold text-slate-700 mb-1.5">
-                      Grado de Educación Primaria
-                    </label>
-                    <select
-                      value={grado}
-                      disabled={isGenerating}
-                      onChange={(e) => setGrado(e.target.value)}
-                      className="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg text-sm text-slate-900 focus:outline-none focus:border-[#991B1B] disabled:opacity-60"
-                    >
-                      {GRADOS_CNEB.map((g) => (
-                        <option key={g.valor} value={g.valor}>
-                          {g.etiqueta} ({g.edadesReferencia})
-                        </option>
-                      ))}
-                    </select>
-                  </div>
-
-                  <div>
-                    <label className="block text-xs font-semibold text-slate-700 mb-1.5">
-                      Área Curricular Oficial (CNEB)
-                    </label>
-                    <select
-                      value={area}
-                      disabled={isGenerating}
-                      onChange={(e) => setArea(e.target.value)}
-                      className="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg text-sm text-slate-900 focus:outline-none focus:border-[#991B1B] disabled:opacity-60"
-                    >
-                      {AREAS_CURRICULARES_CNEB.map((a) => (
-                        <option key={a.area} value={a.area}>
-                          {a.area}
-                        </option>
-                      ))}
-                    </select>
-                  </div>
-                </div>
-
-                {/* Datos Institucionales */}
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                  <div>
-                    <label className="block text-xs font-semibold text-slate-700 mb-1">
-                      Institución Educativa (I.E.)
-                    </label>
-                    <input
-                      type="text"
-                      disabled={isGenerating}
-                      value={institucion}
-                      onChange={(e) => setInstitucion(e.target.value)}
-                      className="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg text-xs text-slate-900 disabled:opacity-60"
-                    />
-                  </div>
-                  <div>
-                    <label className="block text-xs font-semibold text-slate-700 mb-1">
-                      UGEL
-                    </label>
-                    <input
-                      type="text"
-                      disabled={isGenerating}
-                      value={ugel}
-                      onChange={(e) => setUgel(e.target.value)}
-                      className="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg text-xs text-slate-900 disabled:opacity-60"
-                    />
-                  </div>
-                  <div>
-                    <label className="block text-xs font-semibold text-slate-700 mb-1">
-                      Docente Responsable
-                    </label>
-                    <input
-                      type="text"
-                      disabled={isGenerating}
-                      value={docente}
-                      onChange={(e) => setDocente(e.target.value)}
-                      className="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg text-xs text-slate-900 disabled:opacity-60"
-                    />
-                  </div>
-                </div>
-
-                {/* Diagnóstico y Contexto Sociocultural */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <div>
-                    <label className="block text-xs font-semibold text-slate-700 mb-1">
-                      Diagnóstico de Aprendizajes del Aula (SIAGIE / Evaluación Diagnóstica)
-                    </label>
-                    <textarea
-                      rows={3}
-                      disabled={isGenerating}
-                      value={diagnostico}
-                      onChange={(e) => setDiagnostico(e.target.value)}
-                      className="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg text-xs text-slate-900 disabled:opacity-60"
-                    />
-                  </div>
-                  <div>
-                    <label className="block text-xs font-semibold text-slate-700 mb-1">
-                      Caracterización del Contexto Escolar / Local y Problemática
-                    </label>
-                    <textarea
-                      rows={3}
-                      disabled={isGenerating}
-                      value={contexto}
-                      onChange={(e) => setContexto(e.target.value)}
-                      className="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg text-xs text-slate-900 disabled:opacity-60"
-                    />
-                  </div>
-                </div>
-
-                <div className="pt-2 flex items-center justify-end gap-3">
+              {/* Acciones Secundarias con Menor Protagonismo Visual */}
+              <div className="flex flex-wrap items-center justify-center gap-2 pt-1">
+                <button
+                  type="button"
+                  disabled={isGenerating}
+                  onClick={() => mainFileInputRef.current?.click()}
+                  className="px-3.5 py-1.5 bg-white hover:bg-[#F6F8FC] border border-[#E5EAF3] hover:border-[#2457E8]/40 rounded-xl text-xs font-semibold text-[#64748B] hover:text-[#101D49] flex items-center gap-1.5 transition-all cursor-pointer disabled:opacity-50 shadow-2xs"
+                >
+                  <Upload className="w-3.5 h-3.5 text-[#2457E8]" />
+                  <span>Importar proyecto JSON</span>
+                </button>
+                {historial.length === 0 && (
                   <button
-                    type="submit"
-                    disabled={isGenerating || bloqueoRetroalimentacionActivo}
-                    className="px-5 py-2.5 bg-[#991B1B] hover:bg-[#7F1D1D] disabled:opacity-60 text-white text-xs font-bold rounded-xl transition-colors flex items-center gap-2 shadow-xs cursor-pointer"
+                    type="button"
+                    disabled={isGenerating}
+                    onClick={handleCargarProyectoDemostrativo}
+                    className="px-3.5 py-1.5 bg-transparent hover:bg-[#E5EAF3]/60 border border-[#E5EAF3] rounded-xl text-xs font-semibold text-[#64748B] hover:text-[#101D49] transition-colors cursor-pointer disabled:opacity-50 flex items-center gap-1.5"
                   >
-                    {isGenerating ? (
-                      <>
-                        <Loader2 className="w-4 h-4 animate-spin" />
-                        <span>{progresoLoteTexto || 'Estructurando Proyecto PCA...'}</span>
-                      </>
-                    ) : modoGeneracionProyecto === 'proyecto_completo' ? (
-                      <>
-                        <Layers className="w-4 h-4" />
-                        <span>Generar Proyecto Completo en 1 Clic</span>
-                      </>
-                    ) : (
-                      <>
-                        <FileText className="w-4 h-4" />
-                        <span>Generar Matriz Maestra PCA Anual</span>
-                      </>
-                    )}
+                    <BookOpen className="w-3.5 h-3.5 text-[#2457E8]" />
+                    <span>Cargar proyecto de ejemplo</span>
                   </button>
-                </div>
-              </form>
+                )}
+              </div>
 
               {/* Burbuja de carga interactiva con recomendaciones CNEB durante creación inicial */}
               {isGenerating && (
-                <div className="bg-white border border-slate-200 rounded-2xl p-5 shadow-2xs space-y-3">
-                  <div className="flex items-center gap-3 text-xs font-semibold text-slate-900">
-                    <Loader2 className="w-4 h-4 animate-spin text-[#991B1B] shrink-0" />
+                <div className="bg-white border border-[#E5EAF3] rounded-2xl p-4 shadow-nexus-sm space-y-2.5">
+                  <div className="flex items-center gap-3 text-xs font-semibold text-[#101D49]">
+                    <Loader2 className="w-4 h-4 animate-spin text-[#2457E8] shrink-0" />
                     <span>
-                      {progresoLoteTexto ||
+                      {progresoGeneracionTexto ||
                         'Elaborando tu planificación curricular alineada al CNEB...'}
                     </span>
                   </div>
-                  <div className="p-3.5 rounded-xl bg-amber-50/80 border border-amber-200/80 flex items-start gap-2.5 text-xs text-slate-800 transition-all duration-300">
-                    <Lightbulb className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
+                  <div className="p-3 rounded-xl bg-[#2457E8]/5 border border-[#2457E8]/20 flex items-start gap-2.5 text-xs text-[#101D49] transition-all duration-300">
+                    <Lightbulb className="w-4 h-4 text-[#2457E8] shrink-0 mt-0.5" />
                     <div className="space-y-0.5">
-                      <span className="block text-[10px] font-bold uppercase tracking-wider text-amber-800">
+                      <span className="block text-[10px] font-bold uppercase tracking-wider text-[#2457E8]">
                         Recomendación Pedagógica CNEB ({indiceRecomendacionCarga + 1}/
                         {RECOMENDACIONES_CNEB_CARGA.length})
                       </span>
-                      <p className="leading-relaxed">{recomendacionActual}</p>
+                      <p className="leading-relaxed text-xs">{recomendacionActual}</p>
                     </div>
                   </div>
                 </div>
               )}
             </div>
-          ) : (
-            /* FLUJO CONVERSACIONAL ESTILO CHATGPT / GEMINI POR RAMAS */
-            <div className="max-w-4xl mx-auto space-y-6 pb-8">
-              {conversacionActiva.mensajes.map((msg) => {
-                if (msg.rol === 'user') {
-                  /* MENSAJE DEL USUARIO: Alineado a la derecha, fondo oscuro/azul */
-                  return (
-                    <div key={msg.id} className="flex justify-end">
-                      <div className="max-w-2xl bg-slate-900 text-white rounded-2xl rounded-tr-xs px-4 py-3 shadow-2xs">
-                        <p className="text-xs leading-relaxed">{msg.contenidoTexto}</p>
-                        <span className="block text-[10px] text-slate-400 mt-1 text-right">
-                          Docente · {msg.fecha}
-                        </span>
+          </main>
+        ) : (
+          /* WORKSPACE CONVERSACIONAL DE IA NEXUS (SPLIT-SCREEN CHAT + PANEL DOCUMENTAL) */
+          <div ref={workspaceContainerRef} className="flex-1 flex overflow-hidden min-h-0 relative select-none">
+            {/* ÁREA DE CHAT CONVERSACIONAL (Columna Izquierda / Principal) */}
+            <div
+              style={
+                panelDocumentoAbierto && docRamaActiva && !panelDocumentoExpandido
+                  ? { width: `${100 - anchoPanelDoc}%` }
+                  : undefined
+              }
+              className={`flex flex-col min-w-0 h-full overflow-hidden select-text transition-[width] duration-75 ${
+                !panelDocumentoAbierto || !docRamaActiva ? 'flex-1 w-full' : 'shrink-0'
+              } ${
+                vistaMovilActiva === 'documento' ? 'hidden lg:flex' : 'flex w-full lg:w-auto'
+              }`}
+            >
+              {/* Flujo de Mensajes Conversacionales con Scroll Independiente */}
+              <div className="flex-1 overflow-y-auto px-3 sm:px-6 py-4 sm:py-6">
+                <div className="max-w-3xl mx-auto space-y-5 pb-6">
+                  {/* PANTALLA INICIAL DEL CHAT (Cuando aún no hay mensajes en el proyecto) */}
+                  {conversacionActiva.mensajes.length === 0 && (
+                    <div className="flex flex-col items-center justify-center text-center py-8 sm:py-12 px-2 space-y-6 max-w-2xl mx-auto my-auto animate-in fade-in duration-300">
+                      <NexusLogo size="lg" />
+                      <div className="space-y-1.5">
+                        <h2 className="text-xl sm:text-2xl font-extrabold text-[#101D49] font-display">
+                          Hola, soy NEXUS. ¿Qué vamos a planificar hoy?
+                        </h2>
+                        <p className="text-xs sm:text-sm text-[#64748B] max-w-lg mx-auto leading-relaxed">
+                          Tu asistente inteligente para desarrollar planificaciones curriculares alineadas al CNEB.
+                        </p>
+                      </div>
+
+                      {/* 4 Sugerencias de Primeros Pasos Conectadas a Funciones Reales */}
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 w-full text-left pt-2">
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setPromptChatInput('Generar la Planificación Curricular Anual (PCA) completa para el año lectivo alineada al CNEB');
+                          }}
+                          className="p-3.5 rounded-xl bg-white hover:bg-[#F6F8FC] border border-[#E5EAF3] hover:border-[#2457E8]/40 shadow-nexus-sm transition-all text-left flex items-start gap-3 cursor-pointer group"
+                        >
+                          <div className="w-8 h-8 rounded-lg bg-[#2457E8]/10 text-[#2457E8] flex items-center justify-center shrink-0 group-hover:bg-[#2457E8] group-hover:text-white transition-all shadow-2xs">
+                            <FileText className="w-4 h-4" />
+                          </div>
+                          <div className="min-w-0">
+                            <span className="text-xs font-bold text-[#101D49] block group-hover:text-[#2457E8] transition-colors">
+                              Crear planificación anual
+                            </span>
+                            <span className="text-[11px] text-[#64748B] leading-tight block mt-0.5">
+                              Matriz PCA con 8 unidades didácticas y competencias.
+                            </span>
+                          </div>
+                        </button>
+
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setPromptChatInput('Generar la Unidad Didáctica 1 con situación significativa retadora y criterios formativos');
+                          }}
+                          className="p-3.5 rounded-xl bg-white hover:bg-[#F6F8FC] border border-[#E5EAF3] hover:border-[#00A9CF]/40 shadow-nexus-sm transition-all text-left flex items-start gap-3 cursor-pointer group"
+                        >
+                          <div className="w-8 h-8 rounded-lg bg-[#00A9CF]/10 text-[#00A9CF] flex items-center justify-center shrink-0 group-hover:bg-[#00A9CF] group-hover:text-white transition-all shadow-2xs">
+                            <FileSpreadsheet className="w-4 h-4" />
+                          </div>
+                          <div className="min-w-0">
+                            <span className="text-xs font-bold text-[#101D49] block group-hover:text-[#00A9CF] transition-colors">
+                              Desarrollar una unidad didáctica
+                            </span>
+                            <span className="text-[11px] text-[#64748B] leading-tight block mt-0.5">
+                              Situación significativa, retos y productos integradores.
+                            </span>
+                          </div>
+                        </button>
+
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setPromptChatInput('Generar la Sesión de Aprendizaje 1 con secuencia didáctica de inicio, desarrollo y cierre');
+                          }}
+                          className="p-3.5 rounded-xl bg-white hover:bg-[#F6F8FC] border border-[#E5EAF3] hover:border-[#5935D8]/40 shadow-nexus-sm transition-all text-left flex items-start gap-3 cursor-pointer group"
+                        >
+                          <div className="w-8 h-8 rounded-lg bg-[#5935D8]/10 text-[#5935D8] flex items-center justify-center shrink-0 group-hover:bg-[#5935D8] group-hover:text-white transition-all shadow-2xs">
+                            <BookOpen className="w-4 h-4" />
+                          </div>
+                          <div className="min-w-0">
+                            <span className="text-xs font-bold text-[#101D49] block group-hover:text-[#5935D8] transition-colors">
+                              Generar una sesión de aprendizaje
+                            </span>
+                            <span className="text-[11px] text-[#64748B] leading-tight block mt-0.5">
+                              Momentos pedagógicos, procesos cognitivos y recursos.
+                            </span>
+                          </div>
+                        </button>
+
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setPromptChatInput('Mejorar y profundizar los criterios de evaluación formativa y rúbrica del documento actual');
+                          }}
+                          className="p-3.5 rounded-xl bg-white hover:bg-[#F6F8FC] border border-[#E5EAF3] hover:border-[#2457E8]/40 shadow-nexus-sm transition-all text-left flex items-start gap-3 cursor-pointer group"
+                        >
+                          <div className="w-8 h-8 rounded-lg bg-[#2457E8]/10 text-[#2457E8] flex items-center justify-center shrink-0 group-hover:bg-[#2457E8] group-hover:text-white transition-all shadow-2xs">
+                            <Sparkles className="w-4 h-4" />
+                          </div>
+                          <div className="min-w-0">
+                            <span className="text-xs font-bold text-[#101D49] block group-hover:text-[#2457E8] transition-colors">
+                              Mejorar un documento curricular
+                            </span>
+                            <span className="text-[11px] text-[#64748B] leading-tight block mt-0.5">
+                              Desempeños precisados y evaluación formativa continua.
+                            </span>
+                          </div>
+                        </button>
                       </div>
                     </div>
-                  );
-                }
+                  )}
 
-                /* MENSAJE DEL ASISTENTE CON DOCUMENTO CURRICULAR: Alineado a la izquierda, avatar minimalista CNEB */
-                if (msg.documento) {
-                  return (
-                    <TarjetaDocumentoRama
-                      key={msg.id}
-                      msg={msg}
-                      doc={msg.documento}
-                      estaEnfocado={documentoEnfocadoId === msg.documento.id}
-                      arbolProyecto={arbolProyectoActivo}
-                      cargandoIA={isGenerating || bloqueoRetroalimentacionActivo}
-                      onIntentoAccionDuranteCarga={
-                        bloqueoRetroalimentacionActivo
-                          ? mostrarAvisoBloqueoRetroalimentacion
-                          : mostrarAvisoBloqueoMultitarea
-                      }
-                      onAbrirArbolMovil={() => setSidebarMovilAbierto(true)}
-                      onAbrirModal={abrirModalDocumento}
-                      onNavegarADocumento={(docId) =>
-                        handleNavegarARama(conversacionActiva.id, docId)
-                      }
-                      onGenerarORegenerarUnidad={handleGenerarORegenerarUnidad}
-                      onGenerarORegenerarSesion={handleGenerarORegenerarSesion}
-                      onRegenerarDocumentoActual={handleRegenerarDocumentoActual}
-                    />
-                  );
-                }
+                  {conversacionActiva.mensajes.map((msg) => {
+                    if (msg.rol === 'user') {
+                      /* MENSAJE DEL DOCENTE: Burbuja elegante y alineada a la derecha */
+                      return (
+                        <div key={msg.id} className="flex justify-end items-start gap-2.5 animate-in fade-in duration-200">
+                          <div className="max-w-2xl bg-gradient-to-br from-[#101D49] to-[#1e293b] text-white rounded-2xl rounded-tr-xs p-3.5 sm:p-4 shadow-nexus-sm border border-[#2457E8]/20 space-y-1">
+                            <div className="flex items-center justify-between gap-3 text-[10px] text-slate-300/80 pb-1 border-b border-white/10">
+                              <span className="font-bold tracking-wide uppercase flex items-center gap-1.5 text-[#00A9CF]">
+                                <User className="w-3.5 h-3.5" />
+                                <span>Docente</span>
+                              </span>
+                              {msg.fecha && <span>{msg.fecha}</span>}
+                            </div>
+                            <p className="text-xs sm:text-sm leading-relaxed text-slate-100 whitespace-pre-wrap">{msg.contenidoTexto}</p>
+                          </div>
+                        </div>
+                      );
+                    }
 
-                return (
-                  <div key={msg.id} className="flex items-start gap-3">
-                    <div className="h-7 px-2 rounded-md bg-slate-100 border border-slate-300 text-slate-800 flex items-center justify-center shrink-0 mt-1 font-mono font-bold text-[10px] tracking-wider">
-                      CNEB
-                    </div>
-                    <div className="bg-white border border-slate-200 rounded-2xl px-4 py-3 text-xs text-slate-800">
-                      {msg.contenidoTexto}
-                    </div>
-                  </div>
-                );
-              })}
+                    /* MENSAJE DEL ASISTENTE CON ARTEFACTO CURRICULAR */
+                    if (msg.documento) {
+                      return (
+                        <TarjetaDocumentoRama
+                          key={msg.id}
+                          msg={msg}
+                          doc={msg.documento}
+                          estaEnfocado={documentoEnfocadoId === msg.documento.id}
+                          arbolProyecto={arbolProyectoActivo}
+                          cargandoIA={isGenerating || bloqueoRetroalimentacionActivo}
+                          onIntentoAccionDuranteCarga={
+                            bloqueoRetroalimentacionActivo
+                              ? mostrarAvisoBloqueoRetroalimentacion
+                              : mostrarAvisoBloqueoMultitarea
+                          }
+                          onAbrirEnPanel={handleAbrirDocumentoEnPanel}
+                          onAbrirArbolMovil={() => setSidebarMovilAbierto(true)}
+                          onAbrirModal={abrirModalDocumento}
+                          onNavegarADocumento={(docId) =>
+                            handleNavegarARama(conversacionActiva.id, docId)
+                          }
+                          onGenerarORegenerarUnidad={handleGenerarORegenerarUnidad}
+                          onGenerarORegenerarSesion={handleGenerarORegenerarSesion}
+                          onRegenerarDocumentoActual={handleRegenerarDocumentoActual}
+                        />
+                      );
+                    }
 
-              {/* PANTALLA DE CARGA INTERACTIVA CON RECOMENDACIONES CNEB ROTANDO CADA 5 SEGUNDOS */}
-              {isGenerating && (
-                <div className="flex items-start gap-3.5">
-                  <div className="hidden sm:flex h-7 px-2 rounded-md bg-slate-100 border border-slate-300 text-slate-800 items-center justify-center shrink-0 mt-1 font-mono font-bold text-[10px] tracking-wider">
-                    CNEB
-                  </div>
-                  <div className="flex-1 max-w-2xl bg-white border border-slate-200 rounded-2xl p-4 space-y-3 shadow-2xs">
-                    <div className="flex items-center justify-between gap-3 text-xs font-semibold text-slate-900">
-                      <div className="flex items-center gap-2.5">
-                        <Loader2 className="w-4 h-4 animate-spin text-[#991B1B] shrink-0" />
-                        <span>
-                          {progresoLoteTexto ||
-                            'Elaborando documento curricular alineado al CNEB y sincronizando con el árbol del proyecto...'}
-                        </span>
+                    /* RESPUESTA CONVERSACIONAL DE NEXUS */
+                    return (
+                      <div key={msg.id} className="flex items-start gap-3 animate-in fade-in duration-200">
+                        <div className="shrink-0 mt-1">
+                          <NexusLogo size="sm" />
+                        </div>
+                        <div className="bg-white border border-[#E5EAF3] rounded-2xl px-4 py-3 text-xs sm:text-sm text-[#101D49] shadow-nexus-sm space-y-1 max-w-2xl">
+                          <div className="flex items-center gap-1.5 text-[10px] font-bold text-[#2457E8] uppercase tracking-wider">
+                            <span>NEXUS · Asistente Curricular</span>
+                          </div>
+                          <p className="leading-relaxed whitespace-pre-wrap">{msg.contenidoTexto}</p>
+                        </div>
                       </div>
-                      <span className="text-[10px] font-mono text-slate-400 shrink-0">
-                        Máx. 30s
+                    );
+                  })}
+
+                  {/* PANTALLA DE CARGA INTERACTIVA CON RECOMENDACIONES CNEB ROTATIVAS */}
+                  {isGenerating && (
+                    <div className="flex items-start gap-3.5 animate-in fade-in duration-300">
+                      <div className="shrink-0 mt-1">
+                        <NexusLogo size="sm" />
+                      </div>
+                      <div className="flex-1 max-w-2xl bg-white border border-[#2457E8]/30 rounded-2xl p-4 sm:p-5 space-y-3.5 shadow-nexus-md ring-2 ring-[#2457E8]/10 overflow-hidden relative">
+                        <div className="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-[#2457E8] via-[#00A9CF] to-[#5935D8] animate-pulse" />
+
+                        <div className="flex items-center justify-between gap-3 text-xs sm:text-sm font-bold text-[#101D49]">
+                          <div className="flex items-center gap-2.5 min-w-0">
+                            <Loader2 className="w-4 h-4 animate-spin text-[#2457E8] shrink-0" />
+                            <span className="truncate">
+                              {progresoGeneracionTexto ||
+                                'Elaborando documento curricular alineado al CNEB y sincronizando con el árbol...'}
+                            </span>
+                          </div>
+                          <span className="text-[10px] font-mono font-semibold px-2 py-0.5 rounded bg-[#F6F8FC] border border-[#E5EAF3] text-[#64748B] shrink-0">
+                            En proceso
+                          </span>
+                        </div>
+
+                        <div className="p-3.5 rounded-xl bg-gradient-to-br from-[#2457E8]/5 to-[#5935D8]/5 border border-[#2457E8]/15 flex items-start gap-2.5 text-xs text-[#101D49] transition-all duration-300">
+                          <Lightbulb className="w-4 h-4 text-[#2457E8] shrink-0 mt-0.5" />
+                          <div className="space-y-0.5 min-w-0 flex-1">
+                            <span className="block text-[10px] font-bold uppercase tracking-wider text-[#2457E8]">
+                              Recomendación Pedagógica CNEB ({indiceRecomendacionCarga + 1}/
+                              {RECOMENDACIONES_CNEB_CARGA.length})
+                            </span>
+                            <p className="leading-relaxed text-slate-700">{recomendacionActual}</p>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  )}
+
+                  <div ref={chatBottomRef} />
+                </div>
+              </div>
+
+              {/* COMPOSER INTELIGENTE DE INTERACCIÓN CON IA (Fijo al fondo del Chat) */}
+              <footer className="border-t border-[#E5EAF3] bg-white/95 backdrop-blur-sm px-3 sm:px-6 py-2.5 sm:py-3 shrink-0 shadow-lg">
+                <div className="max-w-3xl mx-auto space-y-2">
+                  {/* Indicador de Rama Activa + Botones de Continuidad Inmediata */}
+                  {docRamaActiva && (
+                    <div className="flex flex-wrap items-center justify-between gap-2 px-3 py-1.5 bg-[#F6F8FC] border border-[#E5EAF3] rounded-xl text-xs">
+                      <div className="flex items-center gap-2 min-w-0 flex-1">
+                        <button
+                          type="button"
+                          onClick={() => setSidebarMovilAbierto(true)}
+                          className="md:hidden px-2 py-0.5 rounded bg-white border border-[#E5EAF3] text-[#101D49] font-semibold flex items-center gap-1 shrink-0 cursor-pointer shadow-2xs"
+                          title="Abrir árbol de proyectos"
+                        >
+                          <FolderOpen className="w-3 h-3 text-[#2457E8]" />
+                          <span>Árbol</span>
+                        </button>
+                        <span className="w-2 h-2 rounded-full bg-[#2457E8] animate-pulse shrink-0" />
+                        <span className="text-[#64748B] text-[11px] hidden sm:inline">Rama Activa:</span>
+                        <span className="font-bold text-[#101D49] truncate font-mono text-[11px] sm:text-xs">
+                          {mensajeRamaActiva?.etiquetaRama || docRamaActiva.tituloDocumento}
+                        </span>
+                        <button
+                          type="button"
+                          onClick={() => handleAbrirDocumentoEnPanel(docRamaActiva.id)}
+                          className="ml-1 inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-bold text-[#2457E8] hover:bg-[#2457E8]/10 cursor-pointer transition-colors"
+                          title="Abrir este documento en el panel lateral"
+                        >
+                          <Eye className="w-3 h-3" />
+                          <span className="hidden sm:inline">Ver en Panel</span>
+                        </button>
+                      </div>
+
+                      <div className="flex flex-wrap items-center gap-1.5">
+                        {docRamaActiva.tipoDocumento === 'SESION' && (
+                          <>
+                            <button
+                              type="button"
+                              aria-disabled={isGenerating || bloqueoRetroalimentacionActivo}
+                              onClick={() =>
+                                handleGenerarORegenerarSesion(
+                                  unidadActivaBarra,
+                                  sesionActivaBarra + 1
+                                )
+                              }
+                              className={`min-h-[30px] px-2.5 py-1 bg-[#101D49] hover:bg-[#1a2d70] text-white text-[11px] sm:text-xs font-bold rounded-lg transition-all flex items-center gap-1 shadow-2xs ${
+                                isGenerating || bloqueoRetroalimentacionActivo
+                                  ? 'opacity-50 cursor-not-allowed'
+                                  : 'cursor-pointer active:scale-95'
+                              }`}
+                            >
+                              <BookOpen className="w-3.5 h-3.5 text-[#00A9CF] shrink-0" />
+                              <span className="sm:hidden">+ Sesión {sesionActivaBarra + 1}</span>
+                              <span className="hidden sm:inline">
+                                + Generar Sesión {sesionActivaBarra + 1}
+                              </span>
+                            </button>
+                            {unidadActivaBarra < 8 && (
+                              <button
+                                type="button"
+                                aria-disabled={isGenerating || bloqueoRetroalimentacionActivo}
+                                onClick={() =>
+                                  handleGenerarORegenerarUnidad(unidadActivaBarra + 1)
+                                }
+                                className={`min-h-[30px] px-2.5 py-1 bg-white hover:bg-[#F6F8FC] text-[#101D49] border border-[#E5EAF3] text-[11px] sm:text-xs font-semibold rounded-lg transition-colors flex items-center gap-1 shadow-2xs ${
+                                  isGenerating || bloqueoRetroalimentacionActivo
+                                    ? 'opacity-50 cursor-not-allowed'
+                                    : 'cursor-pointer'
+                                }`}
+                              >
+                                <FileSpreadsheet className="w-3.5 h-3.5 text-[#2457E8] shrink-0" />
+                                <span className="sm:hidden">+ U{unidadActivaBarra + 1}</span>
+                                <span className="hidden sm:inline">
+                                  + Crear Unidad {unidadActivaBarra + 1}
+                                </span>
+                              </button>
+                            )}
+                          </>
+                        )}
+
+                        {docRamaActiva.tipoDocumento === 'UNIDAD' && (
+                          <>
+                            <button
+                              type="button"
+                              aria-disabled={isGenerating || bloqueoRetroalimentacionActivo}
+                              onClick={() =>
+                                handleGenerarORegenerarSesion(unidadActivaBarra, 1)
+                              }
+                              className={`min-h-[30px] px-2.5 py-1 bg-[#101D49] hover:bg-[#1a2d70] text-white text-[11px] sm:text-xs font-bold rounded-lg transition-all flex items-center gap-1 shadow-2xs ${
+                                isGenerating || bloqueoRetroalimentacionActivo
+                                  ? 'opacity-50 cursor-not-allowed'
+                                  : 'cursor-pointer active:scale-95'
+                              }`}
+                            >
+                              <BookOpen className="w-3.5 h-3.5 text-[#00A9CF] shrink-0" />
+                              <span className="sm:hidden">+ Sesión 1 (U{unidadActivaBarra})</span>
+                              <span className="hidden sm:inline">
+                                + Generar Sesión 1 de la Unidad {unidadActivaBarra}
+                              </span>
+                            </button>
+                            {unidadActivaBarra < 8 && (
+                              <button
+                                type="button"
+                                aria-disabled={isGenerating || bloqueoRetroalimentacionActivo}
+                                onClick={() =>
+                                  handleGenerarORegenerarUnidad(unidadActivaBarra + 1)
+                                }
+                                className={`min-h-[30px] px-2.5 py-1 bg-white hover:bg-[#F6F8FC] text-[#101D49] border border-[#E5EAF3] text-[11px] sm:text-xs font-semibold rounded-lg transition-colors flex items-center gap-1 shadow-2xs ${
+                                  isGenerating || bloqueoRetroalimentacionActivo
+                                    ? 'opacity-50 cursor-not-allowed'
+                                    : 'cursor-pointer'
+                                }`}
+                              >
+                                <FileSpreadsheet className="w-3.5 h-3.5 text-[#2457E8] shrink-0" />
+                                <span className="sm:hidden">+ Unidad {unidadActivaBarra + 1}</span>
+                                <span className="hidden sm:inline">
+                                  + Generar Unidad {unidadActivaBarra + 1}
+                                </span>
+                              </button>
+                            )}
+                          </>
+                        )}
+
+                        {docRamaActiva.tipoDocumento === 'PCA' && (
+                          <button
+                            type="button"
+                            aria-disabled={isGenerating || bloqueoRetroalimentacionActivo}
+                            onClick={() => handleGenerarORegenerarUnidad(1)}
+                            className={`min-h-[30px] px-3 py-1 bg-[#101D49] hover:bg-[#1a2d70] text-white text-[11px] sm:text-xs font-bold rounded-lg transition-all flex items-center gap-1 shadow-2xs ${
+                              isGenerating || bloqueoRetroalimentacionActivo
+                                ? 'opacity-50 cursor-not-allowed'
+                                : 'cursor-pointer active:scale-95'
+                            }`}
+                          >
+                            <FileSpreadsheet className="w-3.5 h-3.5 text-[#00A9CF] shrink-0" />
+                            <span>+ Generar Unidad Didáctica 1</span>
+                          </button>
+                        )}
+                      </div>
+                    </div>
+                  )}
+
+                  {/* Sugerencias Rápidas de Instrucción Contextuales (Adaptables sin Scroll Horizontal) */}
+                  {(() => {
+                    const sugerenciasContextuales =
+                      docRamaActiva?.tipoDocumento === 'PCA'
+                        ? [
+                            {
+                              label: '+ Unidad Didáctica 1',
+                              prompt: 'Generar la Unidad Didáctica 1 articulada con esta Matriz PCA',
+                            },
+                            {
+                              label: '+ Ajustar competencias',
+                              prompt: 'Ajustar la distribución de competencias, capacidades y estándares CNEB',
+                            },
+                            {
+                              label: '+ Precisar desempeños',
+                              prompt: 'Profundizar los desempeños precisados y evidencias de aprendizaje',
+                            },
+                            {
+                              label: '+ Completar matriz',
+                              prompt: 'Generar la Planificación Curricular Anual (PCA) completa para el año lectivo',
+                            },
+                          ]
+                        : docRamaActiva?.tipoDocumento === 'UNIDAD'
+                        ? [
+                            {
+                              label: '+ Sesión de Aprendizaje 1',
+                              prompt: `Generar la Sesión de Aprendizaje 1 de la Unidad ${unidadActivaBarra || 1}`,
+                            },
+                            {
+                              label: '+ Situación significativa',
+                              prompt: 'Mejorar la situación significativa con un reto pedagógico más desafiante',
+                            },
+                            {
+                              label: '+ Criterios formativos',
+                              prompt: 'Precisar los criterios de evaluación formativa y productos integradores',
+                            },
+                            {
+                              label: `+ Unidad ${Math.min(8, (unidadActivaBarra || 1) + 1)}`,
+                              prompt: `Generar la Unidad Didáctica ${Math.min(8, (unidadActivaBarra || 1) + 1)} articulada al PCA`,
+                            },
+                          ]
+                        : docRamaActiva?.tipoDocumento === 'SESION'
+                        ? [
+                            {
+                              label: `+ Sesión ${sesionActivaBarra + 1}`,
+                              prompt: `Generar la Sesión de Aprendizaje ${sesionActivaBarra + 1} de la Unidad ${unidadActivaBarra || 1}`,
+                            },
+                            {
+                              label: '+ Momentos pedagógicos',
+                              prompt: 'Detallar las actividades estratégicas de Inicio, Desarrollo y Cierre con procesos cognitivos',
+                            },
+                            {
+                              label: '+ Rúbrica formativa',
+                              prompt: 'Elaborar rúbrica de evaluación formativa con escala de logro (AD, A, B, C)',
+                            },
+                            {
+                              label: '+ Atención diferenciada',
+                              prompt: 'Incorporar adaptaciones pedagógicas para estudiantes con ritmos diversos de aprendizaje',
+                            },
+                          ]
+                        : [
+                            {
+                              label: '+ Planificación anual',
+                              prompt: 'Generar la Planificación Curricular Anual (PCA) completa para el año lectivo alineada al CNEB',
+                            },
+                            {
+                              label: '+ Unidad didáctica',
+                              prompt: 'Desarrollar una unidad didáctica con situación significativa retadora',
+                            },
+                            {
+                              label: '+ Sesión de aprendizaje',
+                              prompt: 'Generar una sesión de aprendizaje con secuencia didáctica completa',
+                            },
+                            {
+                              label: '+ Criterios CNEB',
+                              prompt: 'Mejorar y precisar los criterios de evaluación y desempeños',
+                            },
+                          ];
+
+                    return (
+                      <div className="flex flex-wrap items-center gap-1.5 text-[11px] pb-0.5">
+                        <span className="text-[#64748B] font-bold text-[10px] uppercase tracking-wider shrink-0 flex items-center gap-1">
+                          <Sparkles className="w-3 h-3 text-[#2457E8]" />
+                          <span>Sugerencias:</span>
+                        </span>
+                        {sugerenciasContextuales.map((sug, sIdx) => (
+                          <button
+                            key={sIdx}
+                            type="button"
+                            disabled={isGenerating || bloqueoRetroalimentacionActivo}
+                            onClick={() => setPromptChatInput(sug.prompt)}
+                            className="px-2.5 py-1 rounded-lg bg-[#F6F8FC] hover:bg-[#2457E8]/10 text-slate-700 hover:text-[#2457E8] border border-[#E5EAF3] transition-colors shrink-0 cursor-pointer disabled:opacity-50 font-medium shadow-2xs"
+                          >
+                            {sug.label}
+                          </button>
+                        ))}
+                      </div>
+                    );
+                  })()}
+
+                  {/* Input de Instrucción / Continuación Conversacional Sin Desbordamientos */}
+                  <form onSubmit={handleEnviarMensajeChat} className="flex items-center gap-2 w-full min-w-0">
+                    <div className="relative flex-1 min-w-0">
+                      <input
+                        type="text"
+                        value={promptChatInput}
+                        onChange={(e) => setPromptChatInput(e.target.value)}
+                        disabled={isGenerating || bloqueoRetroalimentacionActivo}
+                        placeholder={
+                          bloqueoRetroalimentacionActivo
+                            ? 'Completa la retroalimentación pendiente en el modal para seguir generando...'
+                            : isGenerating
+                            ? 'Generación en curso... espera unos segundos.'
+                            : docRamaActiva?.tipoDocumento === 'SESION'
+                            ? `Continuar desde ${
+                                mensajeRamaActiva?.etiquetaRama || 'esta Sesión'
+                              } (ej. "Generar Sesión ${
+                                sesionActivaBarra + 1
+                              }", "Añadir rúbrica de evaluación")...`
+                            : docRamaActiva?.tipoDocumento === 'UNIDAD'
+                            ? `Continuar desde Unidad ${unidadActivaBarra} (ej. "Generar Sesión 1", "Ajusta el reto")...`
+                            : 'Escribe una instrucción (ej. "Genera la Unidad 3" o "Ajusta la situación significativa")...'
+                        }
+                        className="w-full min-h-[44px] sm:min-h-[46px] px-3.5 sm:px-4 py-2 bg-white border border-[#E5EAF3] rounded-xl text-xs sm:text-sm text-[#101D49] placeholder:text-[#64748B] focus:outline-none focus:border-[#2457E8] focus:ring-2 focus:ring-[#2457E8]/20 disabled:opacity-60 transition-all shadow-nexus-sm"
+                      />
+                      <span className="hidden lg:block absolute right-3 top-1/2 -translate-y-1/2 text-[10px] font-mono text-[#64748B] pointer-events-none">
+                        Enter ↵
                       </span>
                     </div>
-
-                    {/* Recomendación pedagógica dinámica que rota cada 5 segundos */}
-                    <div className="p-3 rounded-xl bg-amber-50/80 border border-amber-200/80 flex items-start gap-2.5 text-xs text-slate-800 transition-all duration-300">
-                      <Lightbulb className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
-                      <div className="space-y-0.5">
-                        <span className="block text-[10px] font-bold uppercase tracking-wider text-amber-800">
-                          Recomendación CNEB en espera ({indiceRecomendacionCarga + 1}/
-                          {RECOMENDACIONES_CNEB_CARGA.length})
-                        </span>
-                        <p className="leading-relaxed">{recomendacionActual}</p>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              )}
-
-              <div ref={chatBottomRef} />
-            </div>
-          )}
-        </main>
-
-        {/* BARRA INFERIOR CONVERSACIONAL CON CONTEXTO DE LA RAMA SELECCIONADA EN EL ÁRBOL */}
-        {conversacionActiva && (
-          <footer className="border-t border-slate-200 bg-white px-3 sm:px-6 py-2.5 sm:py-3 shrink-0">
-            <div className="max-w-4xl mx-auto space-y-2">
-              {/* Indicador de Rama Activa + Botones de Continuidad Inmediata desde el nodo seleccionado */}
-              {docRamaActiva && (
-                <div className="flex flex-wrap items-center justify-between gap-1.5 sm:gap-2 px-2.5 sm:px-3 py-1.5 bg-slate-50 border border-slate-200/90 rounded-xl text-[11px]">
-                  <div className="flex items-center gap-1.5 min-w-0 flex-1">
                     <button
-                      type="button"
-                      onClick={() => setSidebarMovilAbierto(true)}
-                      className="md:hidden px-2 py-0.5 rounded bg-white border border-slate-300 text-slate-800 font-semibold flex items-center gap-1 shrink-0 cursor-pointer"
-                      title="Abrir árbol de proyectos"
+                      type="submit"
+                      disabled={isGenerating || bloqueoRetroalimentacionActivo}
+                      className="min-h-[44px] sm:min-h-[46px] px-4 sm:px-5 py-2 bg-gradient-to-r from-[#2457E8] via-[#101D49] to-[#5935D8] hover:from-[#1b46bf] hover:to-[#4323b5] disabled:opacity-50 text-white text-xs sm:text-sm font-bold rounded-xl transition-all flex items-center justify-center gap-1.5 shrink-0 cursor-pointer shadow-nexus-sm active:scale-95"
                     >
-                      <FolderOpen className="w-3 h-3 text-[#991B1B]" />
-                      <span>Árbol</span>
+                      <Send className="w-3.5 h-3.5" />
+                      <span className="hidden xs:inline">Enviar</span>
                     </button>
-                    <FolderOpen className="hidden md:block w-3.5 h-3.5 text-[#991B1B] shrink-0" />
-                    <span className="hidden sm:inline text-slate-500">Rama:</span>
-                    <span className="font-bold text-slate-900 truncate">
-                      {mensajeRamaActiva?.etiquetaRama || docRamaActiva.tituloDocumento}
-                    </span>
-                  </div>
-
-                  <div className="flex flex-wrap items-center gap-1.5">
-                    {docRamaActiva.tipoDocumento === 'SESION' && (
-                      <>
-                        <button
-                          type="button"
-                          aria-disabled={isGenerating || bloqueoRetroalimentacionActivo}
-                          onClick={() =>
-                            handleGenerarORegenerarSesion(
-                              unidadActivaBarra,
-                              sesionActivaBarra + 1
-                            )
-                          }
-                          className={`min-h-[32px] px-2.5 py-1 bg-slate-900 hover:bg-slate-800 text-white font-semibold rounded-md transition-colors flex items-center gap-1 ${
-                            isGenerating || bloqueoRetroalimentacionActivo
-                              ? 'opacity-50 cursor-not-allowed'
-                              : 'cursor-pointer'
-                          }`}
-                        >
-                          <BookOpen className="w-3 h-3 shrink-0" />
-                          <span className="sm:hidden">+ Sesión {sesionActivaBarra + 1}</span>
-                          <span className="hidden sm:inline">
-                            + Generar Sesión {sesionActivaBarra + 1} de esta Unidad
-                          </span>
-                        </button>
-                        {unidadActivaBarra < 8 && (
-                          <button
-                            type="button"
-                            aria-disabled={isGenerating || bloqueoRetroalimentacionActivo}
-                            onClick={() =>
-                              handleGenerarORegenerarUnidad(unidadActivaBarra + 1)
-                            }
-                            className={`min-h-[32px] px-2.5 py-1 bg-white hover:bg-slate-100 text-slate-800 border border-slate-300 font-semibold rounded-md transition-colors flex items-center gap-1 ${
-                              isGenerating || bloqueoRetroalimentacionActivo
-                                ? 'opacity-50 cursor-not-allowed'
-                                : 'cursor-pointer'
-                            }`}
-                          >
-                            <FileSpreadsheet className="w-3 h-3 text-[#991B1B] shrink-0" />
-                            <span className="sm:hidden">+ Unidad {unidadActivaBarra + 1}</span>
-                            <span className="hidden sm:inline">
-                              + Crear Siguiente Unidad Didáctica
-                            </span>
-                          </button>
-                        )}
-                      </>
-                    )}
-
-                    {docRamaActiva.tipoDocumento === 'UNIDAD' && (
-                      <>
-                        <button
-                          type="button"
-                          aria-disabled={isGenerating || bloqueoRetroalimentacionActivo}
-                          onClick={() =>
-                            handleGenerarORegenerarSesion(unidadActivaBarra, 1)
-                          }
-                          className={`min-h-[32px] px-2.5 py-1 bg-slate-900 hover:bg-slate-800 text-white font-semibold rounded-md transition-colors flex items-center gap-1 ${
-                            isGenerating || bloqueoRetroalimentacionActivo
-                              ? 'opacity-50 cursor-not-allowed'
-                              : 'cursor-pointer'
-                          }`}
-                        >
-                          <BookOpen className="w-3 h-3 shrink-0" />
-                          <span className="sm:hidden">+ Sesión 1 (U{unidadActivaBarra})</span>
-                          <span className="hidden sm:inline">
-                            + Generar Sesión 1 de la Unidad {unidadActivaBarra}
-                          </span>
-                        </button>
-                        {unidadActivaBarra < 8 && (
-                          <button
-                            type="button"
-                            aria-disabled={isGenerating || bloqueoRetroalimentacionActivo}
-                            onClick={() =>
-                              handleGenerarORegenerarUnidad(unidadActivaBarra + 1)
-                            }
-                            className={`min-h-[32px] px-2.5 py-1 bg-white hover:bg-slate-100 text-slate-800 border border-slate-300 font-semibold rounded-md transition-colors flex items-center gap-1 ${
-                              isGenerating || bloqueoRetroalimentacionActivo
-                                ? 'opacity-50 cursor-not-allowed'
-                                : 'cursor-pointer'
-                            }`}
-                          >
-                            <FileSpreadsheet className="w-3 h-3 text-[#991B1B] shrink-0" />
-                            <span className="sm:hidden">+ Unidad {unidadActivaBarra + 1}</span>
-                            <span className="hidden sm:inline">
-                              + Generar Unidad {unidadActivaBarra + 1}
-                            </span>
-                          </button>
-                        )}
-                      </>
-                    )}
-
-                    {docRamaActiva.tipoDocumento === 'PCA' && (
-                      <button
-                        type="button"
-                        aria-disabled={isGenerating || bloqueoRetroalimentacionActivo}
-                        onClick={() => handleGenerarORegenerarUnidad(1)}
-                        className={`min-h-[32px] px-2.5 py-1 bg-slate-900 hover:bg-slate-800 text-white font-semibold rounded-md transition-colors flex items-center gap-1 ${
-                          isGenerating || bloqueoRetroalimentacionActivo
-                            ? 'opacity-50 cursor-not-allowed'
-                            : 'cursor-pointer'
-                        }`}
-                      >
-                        <FileSpreadsheet className="w-3 h-3 shrink-0" />
-                        <span>+ Generar Unidad Didáctica 1</span>
-                      </button>
-                    )}
-                  </div>
+                  </form>
                 </div>
-              )}
-
-              {/* Input de Instrucción / Continuación Conversacional */}
-              <form onSubmit={handleEnviarMensajeChat} className="flex items-center gap-2">
-                <input
-                  type="text"
-                  value={promptChatInput}
-                  onChange={(e) => setPromptChatInput(e.target.value)}
-                  disabled={isGenerating || bloqueoRetroalimentacionActivo}
-                  placeholder={
-                    bloqueoRetroalimentacionActivo
-                      ? 'Completa la retroalimentación pendiente en el modal para seguir generando...'
-                      : isGenerating
-                      ? 'Generación en curso... espera unos segundos.'
-                      : docRamaActiva?.tipoDocumento === 'SESION'
-                      ? `Continuar desde ${
-                          mensajeRamaActiva?.etiquetaRama || 'esta Sesión'
-                        } (ej. "Generar Sesión ${
-                          sesionActivaBarra + 1
-                        }", "Usa material concreto")...`
-                      : docRamaActiva?.tipoDocumento === 'UNIDAD'
-                      ? `Continuar desde Unidad ${unidadActivaBarra} (ej. "Generar Sesión 1", "Ajusta el reto")...`
-                      : 'Escribe una instrucción (ej. "Genera la Unidad 3" o "Ajusta la situación significativa")...'
-                  }
-                  className="flex-1 min-w-0 min-h-[40px] px-3.5 py-2 bg-slate-50 border border-slate-300 rounded-xl text-xs text-slate-900 focus:outline-none focus:bg-white focus:border-[#991B1B] disabled:opacity-60"
-                />
-                <button
-                  type="submit"
-                  disabled={isGenerating || bloqueoRetroalimentacionActivo}
-                  className="min-h-[40px] px-3.5 sm:px-4 py-2 bg-[#991B1B] hover:bg-[#7F1D1D] disabled:opacity-50 text-white text-xs font-semibold rounded-xl transition-colors flex items-center gap-1.5 shrink-0 cursor-pointer"
-                >
-                  <Send className="w-3.5 h-3.5" />
-                  <span>Enviar</span>
-                </button>
-              </form>
+              </footer>
             </div>
-          </footer>
+
+            {/* DIVIDER RESIZER ARRASTRABLE ENTRE CHAT Y DOCUMENTO (Táctil y Mouse) */}
+            {docRamaActiva && panelDocumentoAbierto && !panelDocumentoExpandido && (
+              <div
+                onMouseDown={(e) => {
+                  e.preventDefault();
+                  setIsDraggingSplitter(true);
+                }}
+                onTouchStart={() => setIsDraggingSplitter(true)}
+                onDoubleClick={() => setAnchoPanelDoc(50)}
+                title="Arrastra para ajustar proporción (28% a 72%) · Doble clic para 50:50"
+                className={`hidden lg:flex w-2.5 hover:w-3.5 bg-[#E5EAF3] hover:bg-[#2457E8]/40 cursor-col-resize shrink-0 transition-all items-center justify-center relative group z-20 select-none ${
+                  isDraggingSplitter ? 'bg-[#2457E8] w-3.5 shadow-md ring-2 ring-[#2457E8]/20' : ''
+                }`}
+              >
+                <div className="w-1 h-12 bg-slate-400 group-hover:bg-[#2457E8] group-hover:h-16 rounded-full transition-all flex flex-col items-center justify-center gap-1">
+                  <div className="w-0.5 h-0.5 rounded-full bg-white opacity-80" />
+                  <div className="w-0.5 h-0.5 rounded-full bg-white opacity-80" />
+                  <div className="w-0.5 h-0.5 rounded-full bg-white opacity-80" />
+                </div>
+              </div>
+            )}
+
+            {/* PANEL DE DOCUMENTO (Canvas / Inspector de Artefacto - Columna Derecha) */}
+            {docRamaActiva && (
+              <div
+                style={
+                  !panelDocumentoExpandido
+                    ? { width: `${anchoPanelDoc}%` }
+                    : undefined
+                }
+                className={`h-full select-text transition-[width] duration-75 ${
+                  panelDocumentoExpandido
+                    ? 'fixed inset-0 z-50 w-full'
+                    : vistaMovilActiva === 'documento'
+                    ? 'flex w-full'
+                    : panelDocumentoAbierto
+                    ? 'hidden lg:flex shrink-0'
+                    : 'hidden'
+                }`}
+              >
+                <PanelDocumentoCurricular
+                  abierto={panelDocumentoAbierto || vistaMovilActiva === 'documento'}
+                  expandido={panelDocumentoExpandido}
+                  doc={docRamaActiva}
+                  mensajeId={mensajeRamaActiva?.id}
+                  arbolProyecto={arbolProyectoActivo}
+                  cargandoIA={isGenerating || bloqueoRetroalimentacionActivo}
+                  onCerrar={() => {
+                    setPanelDocumentoAbierto(false);
+                    setVistaMovilActiva('chat');
+                  }}
+                  onToggleExpandir={() => setPanelDocumentoExpandido((prev) => !prev)}
+                  onAbrirModal={abrirModalDocumento}
+                  onNavegarADocumento={(docId) =>
+                    handleNavegarARama(conversacionActiva.id, docId)
+                  }
+                  onGenerarORegenerarUnidad={handleGenerarORegenerarUnidad}
+                  onGenerarORegenerarSesion={handleGenerarORegenerarSesion}
+                  onRegenerarDocumentoActual={handleRegenerarDocumentoActual}
+                />
+              </div>
+            )}
+
+            {/* BOTÓN FLOTANTE PARA REABRIR PANEL DOCUMENTAL SI ESTÁ OCULTO */}
+            {!panelDocumentoAbierto && docRamaActiva && (
+              <button
+                type="button"
+                onClick={() => setPanelDocumentoAbierto(true)}
+                className="hidden lg:flex fixed right-4 bottom-24 z-30 px-3.5 py-2 bg-[#101D49] hover:bg-[#1a2d70] text-white text-xs font-bold rounded-xl shadow-nexus-md border border-[#2457E8]/30 items-center gap-2 cursor-pointer transition-all hover:scale-105"
+                title="Abrir panel de documento"
+              >
+                <FileText className="w-4 h-4 text-[#00A9CF]" />
+                <span>Ver Documento</span>
+              </button>
+            )}
+          </div>
         )}
       </div>
+
+      {/* ASISTENTE PROGRESIVO DE CONFIGURACIÓN CURRICULAR (FASE 3.3) */}
+      <ModalConfiguradorCurricular
+        abierto={modalConfiguradorAbierto}
+        onCerrar={() => setModalConfiguradorAbierto(false)}
+        grado={grado}
+        setGrado={setGrado}
+        area={area}
+        setArea={setArea}
+        periodo={periodo}
+        setPeriodo={setPeriodo}
+        institucion={institucion}
+        setInstitucion={setInstitucion}
+        ugel={ugel}
+        setUgel={setUgel}
+        docente={docente}
+        setDocente={setDocente}
+        dre={dre}
+        setDre={setDre}
+        director={director}
+        setDirector={setDirector}
+        diagnostico={diagnostico}
+        setDiagnostico={setDiagnostico}
+        contexto={contexto}
+        setContexto={setContexto}
+        onSubmit={handleCrearNuevoProyectoPCA}
+        isGenerating={isGenerating}
+        bloqueoRetroalimentacionActivo={bloqueoRetroalimentacionActivo}
+        progresoGeneracionTexto={progresoGeneracionTexto}
+        recomendacionActual={recomendacionActual}
+        indiceRecomendacionCarga={indiceRecomendacionCarga}
+        totalRecomendaciones={RECOMENDACIONES_CNEB_CARGA.length}
+        tareaEnfoque={tareaEnfoqueModal}
+      />
+
+      {/* MODAL PARA SELECCIONAR PROYECTO O CREAR NUEVO PARA UNIDADES/SESIONES */}
+      <ModalSeleccionProyectoRama
+        abierto={Boolean(modalSeleccionRama)}
+        tipoRama={modalSeleccionRama}
+        historial={historial}
+        onCerrar={() => setModalSeleccionRama(null)}
+        onSeleccionarProyecto={(proyectoId) => {
+          handleSeleccionarProyecto(proyectoId);
+          setModalSeleccionRama(null);
+        }}
+        onCrearNuevoProyecto={() => {
+          const tipo = modalSeleccionRama;
+          setModalSeleccionRama(null);
+          setTareaEnfoqueModal(tipo);
+          setModalConfiguradorAbierto(true);
+        }}
+      />
 
       {/* MODAL DE DESCARGA PDF PERSONALIZADA Y EDICIÓN SINCRONIZADA */}
       <ModalEditorCurricular

@@ -103,24 +103,26 @@ export function ModalRetroalimentacionBeta({
       aria-labelledby="titulo-modal-retroalimentacion"
       className="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-[1px] flex items-end sm:items-center justify-center p-0 sm:p-4"
     >
-      <div className="bg-white border border-slate-200 rounded-t-2xl sm:rounded-2xl w-full max-w-xl max-h-[92vh] flex flex-col shadow-xl overflow-hidden">
+      <div className="bg-white border border-[#E5EAF3] rounded-t-2xl sm:rounded-2xl w-full max-w-xl max-h-[92vh] flex flex-col shadow-xl overflow-hidden">
         {/* Cabecera */}
-        <div className="px-4 sm:px-5 py-3.5 border-b border-slate-200 flex items-center justify-between gap-3 bg-slate-50 shrink-0">
-          <div className="flex items-center gap-2 min-w-0">
-            <MessageSquarePlus className="w-4 h-4 text-[#991B1B] shrink-0" />
+        <div className="px-4 sm:px-5 py-3.5 border-b border-[#E5EAF3] flex items-center justify-between gap-3 bg-[#F6F8FC] shrink-0">
+          <div className="flex items-center gap-2.5 min-w-0">
+            <div className="w-8 h-8 rounded-lg bg-[#2457E8]/10 border border-[#2457E8]/20 flex items-center justify-center shrink-0">
+              <MessageSquarePlus className="w-4 h-4 text-[#2457E8]" />
+            </div>
             <div className="min-w-0">
               <div className="flex items-center gap-2">
                 <h2
                   id="titulo-modal-retroalimentacion"
-                  className="text-sm sm:text-base font-bold text-slate-900 font-editorial truncate"
+                  className="text-sm sm:text-base font-bold text-[#101D49] font-editorial truncate"
                 >
                   Enviar retroalimentación
                 </h2>
-                <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#991B1B]">
+                <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#2457E8] bg-[#2457E8]/10 px-2 py-0.5 rounded-full border border-[#2457E8]/20">
                   BETA
                 </span>
               </div>
-              <p className="text-[11px] text-slate-500 truncate">
+              <p className="text-[11px] text-[#64748B] truncate">
                 Ayúdanos a mejorar el Planificador Curricular CNEB para Educación Primaria
               </p>
             </div>
@@ -150,7 +152,7 @@ export function ModalRetroalimentacionBeta({
               id="feedback-tipo-reporte"
               value={tipoReporte}
               onChange={(e) => setTipoReporte(e.target.value as TipoReporteFeedback)}
-              className="w-full min-h-[42px] px-3 py-2 bg-white border border-slate-300 rounded-lg text-xs text-slate-900 focus:outline-none focus:border-[#991B1B]"
+              className="w-full min-h-[42px] px-3 py-2 bg-white border border-[#E5EAF3] rounded-lg text-xs text-[#101D49] focus:outline-none focus:border-[#2457E8] focus:ring-1 focus:ring-[#2457E8]/20"
             >
               {TIPOS_REPORTE_FEEDBACK.map((tipo) => (
                 <option key={tipo} value={tipo}>
@@ -164,7 +166,7 @@ export function ModalRetroalimentacionBeta({
           <div>
             <label
               htmlFor="feedback-documento-relacionado"
-              className="block font-bold text-slate-800 mb-1.5"
+              className="block font-bold text-[#101D49] mb-1.5"
             >
               2. Documento relacionado
             </label>
@@ -181,8 +183,8 @@ export function ModalRetroalimentacionBeta({
                     onClick={() => setDocumentoRelacionado(docItem)}
                     className={`min-h-[40px] px-3 py-2 rounded-lg border text-left font-medium transition-colors cursor-pointer ${
                       activo
-                        ? 'border-[#991B1B] bg-[#991B1B]/10 text-[#991B1B] font-semibold'
-                        : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
+                        ? 'border-[#2457E8] bg-[#2457E8]/10 text-[#2457E8] font-semibold'
+                        : 'border-[#E5EAF3] bg-white text-slate-700 hover:bg-[#F6F8FC]'
                     }`}
                   >
                     {docItem}
@@ -194,7 +196,7 @@ export function ModalRetroalimentacionBeta({
 
           {/* 3. Valoración de la experiencia (1 al 5) */}
           <div>
-            <label className="block font-bold text-slate-800 mb-1.5">
+            <label className="block font-bold text-[#101D49] mb-1.5">
               3. Valoración de la experiencia (del 1 al 5)
             </label>
             <div className="flex items-center gap-2">
@@ -210,10 +212,10 @@ export function ModalRetroalimentacionBeta({
                     aria-pressed={esExacto}
                     className={`flex-1 min-h-[42px] py-2 px-2.5 rounded-lg border font-semibold flex items-center justify-center gap-1.5 transition-colors cursor-pointer ${
                       esExacto
-                        ? 'border-[#991B1B] bg-[#991B1B] text-white'
+                        ? 'border-[#2457E8] bg-[#2457E8] text-white'
                         : seleccionado
                         ? 'border-amber-300 bg-amber-50 text-amber-900'
-                        : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-50'
+                        : 'border-[#E5EAF3] bg-white text-slate-600 hover:bg-[#F6F8FC]'
                     }`}
                   >
                     <Star
@@ -230,7 +232,7 @@ export function ModalRetroalimentacionBeta({
                 );
               })}
             </div>
-            <p className="text-[11px] text-slate-500 mt-1">
+            <p className="text-[11px] text-[#64748B] mt-1">
               1 = Necesita muchas mejoras · 5 = Muy útil para mi labor docente
             </p>
           </div>
@@ -239,7 +241,7 @@ export function ModalRetroalimentacionBeta({
           <div>
             <label
               htmlFor="feedback-descripcion"
-              className="block font-bold text-slate-800 mb-1.5"
+              className="block font-bold text-[#101D49] mb-1.5"
             >
               4. Descripción del problema o sugerencia
             </label>
@@ -249,7 +251,7 @@ export function ModalRetroalimentacionBeta({
               value={descripcion}
               onChange={(e) => setDescripcion(e.target.value)}
               placeholder="Describe qué ocurrió, qué elemento curricular debe ajustarse o qué mejora te gustaría ver..."
-              className="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg text-xs text-slate-900 focus:outline-none focus:border-[#991B1B]"
+              className="w-full px-3 py-2 bg-white border border-[#E5EAF3] rounded-lg text-xs text-[#101D49] focus:outline-none focus:border-[#2457E8] focus:ring-1 focus:ring-[#2457E8]/20"
             />
           </div>
 
@@ -257,10 +259,10 @@ export function ModalRetroalimentacionBeta({
           <div>
             <label
               htmlFor="feedback-correo"
-              className="block font-bold text-slate-800 mb-1"
+              className="block font-bold text-[#101D49] mb-1"
             >
               5. Correo electrónico para seguimiento{' '}
-              <span className="font-normal text-slate-500">(opcional)</span>
+              <span className="font-normal text-[#64748B]">(opcional)</span>
             </label>
             <input
               id="feedback-correo"
@@ -268,7 +270,7 @@ export function ModalRetroalimentacionBeta({
               value={correoContacto}
               onChange={(e) => setCorreoContacto(e.target.value)}
               placeholder="docente@minedu.gob.pe (opcional)"
-              className="w-full min-h-[40px] px-3 py-2 bg-white border border-slate-300 rounded-lg text-xs text-slate-900 focus:outline-none focus:border-[#991B1B]"
+              className="w-full min-h-[40px] px-3 py-2 bg-white border border-[#E5EAF3] rounded-lg text-xs text-[#101D49] focus:outline-none focus:border-[#2457E8] focus:ring-1 focus:ring-[#2457E8]/20"
             />
           </div>
 
@@ -300,7 +302,7 @@ export function ModalRetroalimentacionBeta({
               </div>
             </div>
           ) : (
-            <div className="p-3 rounded-xl bg-slate-50 border border-slate-200 text-[11px] text-slate-600 leading-relaxed">
+            <div className="p-3 rounded-xl bg-[#F6F8FC] border border-[#E5EAF3] text-[11px] text-[#64748B] leading-relaxed">
               Al continuar, se abrirá el formulario oficial en Google Forms (vinculado a Google
               Sheets) en una nueva pestaña para registrar tu respuesta sin interrumpir tu sesión de
               trabajo.
@@ -309,11 +311,11 @@ export function ModalRetroalimentacionBeta({
         </div>
 
         {/* Pie de acciones */}
-        <div className="px-4 sm:px-5 py-3.5 border-t border-slate-200 bg-slate-50 flex flex-wrap items-center justify-between gap-2 shrink-0">
+        <div className="px-4 sm:px-5 py-3.5 border-t border-[#E5EAF3] bg-[#F6F8FC] flex flex-wrap items-center justify-between gap-2 shrink-0">
           <button
             type="button"
             onClick={handleCopiarResumen}
-            className="min-h-[40px] px-3 py-2 bg-white hover:bg-slate-100 border border-slate-300 text-slate-700 text-xs font-semibold rounded-lg transition-colors flex items-center gap-1.5 cursor-pointer"
+            className="min-h-[40px] px-3 py-2 bg-white hover:bg-[#F6F8FC] border border-[#E5EAF3] text-[#101D49] text-xs font-semibold rounded-lg transition-colors flex items-center gap-1.5 cursor-pointer shadow-2xs"
             title="Copiar los datos ingresados al portapapeles"
           >
             {copiadoExito ? (
@@ -333,7 +335,7 @@ export function ModalRetroalimentacionBeta({
             <button
               type="button"
               onClick={onCerrar}
-              className="min-h-[40px] px-3.5 py-2 bg-white hover:bg-slate-100 border border-slate-300 text-slate-700 text-xs font-semibold rounded-lg transition-colors cursor-pointer"
+              className="min-h-[40px] px-3.5 py-2 bg-white hover:bg-[#F6F8FC] border border-[#E5EAF3] text-[#101D49] text-xs font-semibold rounded-lg transition-colors cursor-pointer shadow-2xs"
             >
               Cerrar
             </button>
@@ -346,7 +348,7 @@ export function ModalRetroalimentacionBeta({
                 onClick={() => {
                   handleCopiarResumen();
                 }}
-                className="min-h-[40px] px-4 py-2 bg-[#991B1B] hover:bg-[#7F1D1D] text-white text-xs font-semibold rounded-lg transition-colors inline-flex items-center gap-1.5 shadow-2xs"
+                className="min-h-[40px] px-4 py-2 bg-gradient-to-r from-[#2457E8] to-[#101D49] hover:from-[#1b46bf] hover:to-[#0c1638] text-white text-xs font-bold rounded-lg transition-all inline-flex items-center gap-1.5 shadow-sm hover:shadow-md cursor-pointer"
               >
                 <span>Abrir Google Forms</span>
                 <ExternalLink className="w-3.5 h-3.5" />

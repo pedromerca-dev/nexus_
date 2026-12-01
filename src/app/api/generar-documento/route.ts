@@ -5,7 +5,7 @@
  * alineada al Programa Curricular de Educación Primaria (R.M. N.° 649-2016-MINEDU).
  * Soporta:
  * - PCA como Matriz Maestra de 8 Unidades Didácticas con lista ordenada de Sesiones Sugeridas.
- * - Generación manual en cascada y generación de Proyecto Completo en 1 Clic (lote continuo).
+ * - Generación curricular progresiva en cascada (PCA -> Unidad Didáctica -> Sesión de Aprendizaje).
  * - Regeneración inteligente contextualizada por rama (PCA, Unidad o Sesión).
  * - Manejo de errores 503 (UNAVAILABLE), retry con delay y fallback automático de modelos.
  */
@@ -20,6 +20,14 @@ import {
   sanitizarDocumentoCurricular,
   seleccionarCompetenciaParaSesion,
 } from '../../../lib/prompts.ts';
+import {
+  obtenerAreaCurricular,
+  obtenerCompetencia,
+  obtenerDesempenosPorGrado,
+  obtenerEstandaresPorGrado,
+  validarAreaCurricular,
+} from '../../../lib/cneb-catalog.ts';
+
 import type {
   DocumentoCurricularCNEB,
   ParametrosPlanificacionCNEB,
@@ -31,6 +39,47 @@ export interface ValidacionResultado {
   valido: boolean;
   errores: string[];
   datos?: ParametrosPlanificacionCNEB;
+}
+
+
+type AreaMetodologica = (typeof AREAS_CURRICULARES_CNEB)[number];
+
+/**
+ * Resuelve primero el área oficial del catálogo v3.8. Para áreas que no estaban
+ * en el catálogo metodológico histórico, crea un adaptador mínimo usando datos
+ * curriculares de la fuente; no inventa procesos didácticos específicos.
+ */
+function resolverAreaMetodologica(areaSolicitada: string): AreaMetodologica {
+  const areaFuente = obtenerAreaCurricular(areaSolicitada);
+  if (!areaFuente) {
+    throw new Error(`Área curricular no reconocida en el catálogo CNEB v3.8: ${areaSolicitada}`);
+  }
+
+  const areaHistorica = AREAS_CURRICULARES_CNEB.find(
+    (item) => item.area.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase() ===
+      areaFuente.nombre.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
+  );
+  if (areaHistorica) return areaHistorica;
+
+  return {
+    area: areaFuente.nombre,
+    enfoqueArea: 'Aplicar el enfoque del área establecido en el Programa Curricular de Educación Primaria; verificar su concreción en la planificación docente.',
+    procesosDidacticosPrimaria: ['Seleccionar y secuenciar procesos didácticos pertinentes a cada competencia, sin atribuir una secuencia no documentada como oficial.'],
+    materialesMineduPrimaria: ['Seleccionar materiales y recursos pertinentes al propósito, grado y contexto; verificar disponibilidad en la institución educativa.'],
+    competencias: areaFuente.competencias.map((competencia) => {
+      const estandares = {
+        'Ciclo III': competencia.estandares_por_ciclo?.III?.map((x) => x.texto).join(' ') || 'No registrado en la fuente para este ciclo.',
+        'Ciclo IV': competencia.estandares_por_ciclo?.IV?.map((x) => x.texto).join(' ') || 'No registrado en la fuente para este ciclo.',
+        'Ciclo V': competencia.estandares_por_ciclo?.V?.map((x) => x.texto).join(' ') || 'No registrado en la fuente para este ciclo.',
+      };
+      return {
+        nombre: competencia.nombre,
+        capacidades: competencia.capacidades_oficiales ?? [],
+        procesosDidacticosCompetencia: ['Definir la secuencia didáctica a partir de la competencia, propósito y orientaciones curriculares del área; no presentarla como cita oficial si no está documentada.'],
+        estandaresPorCiclo: estandares,
+      };
+    }),
+  };
 }
 
 /**
@@ -371,6 +420,8 @@ export function validarPayloadCurricular(body: unknown): ValidacionResultado {
 
   if (!area || area.length < 3) {
     errores.push('El campo "area" curricular de Educación Primaria es obligatorio.');
+  } else if (!validarAreaCurricular(area)) {
+    errores.push(`El área "${area}" no pertenece al catálogo CNEB v3.8 de Educación Primaria. Verifica el nombre del área.`);
   }
   if (!periodo || periodo.length < 3) {
     errores.push('El campo "periodo" lectivo es obligatorio (ej. "Año Lectivo 2026 - I Bimestre").');
@@ -460,7 +511,6 @@ export function validarPayloadCurricular(body: unknown): ValidacionResultado {
         typeof raw.instruccionRegeneracion === 'string' && raw.instruccionRegeneracion.trim()
           ? raw.instruccionRegeneracion.trim()
           : undefined,
-      modoLoteRapido: Boolean(raw.modoLoteRapido),
       sesionesSugeridasContexto,
       contextoContinuidadRama:
         typeof raw.contextoContinuidadRama === 'string' && raw.contextoContinuidadRama.trim()
@@ -1005,7 +1055,7 @@ function construirCatalogo8UnidadesPCA(
 }
 
 /**
- * Generador determinista de respaldo (Contingencia Pedagógica CNEB y Modo Lote Rápido)
+ * Generador determinista de respaldo (Contingencia Pedagógica CNEB - Prioridad 5)
  * garantizando que la PCA (8 Unidades con 4 Sesiones Sugeridas), Unidades y Sesiones
  * cumplan rigurosamente la estructura oficial del Minedu y nunca fallen por errores 503.
  */
@@ -1013,8 +1063,7 @@ function construirRespaldoContingenciaCNEB(
   params: ParametrosPlanificacionCNEB
 ): Omit<DocumentoCurricularCNEB, 'id' | 'fechaGeneracion' | 'tipoDocumento'> {
   const gradoInfo = GRADOS_CNEB.find((g) => g.valor === params.grado) ?? GRADOS_CNEB[4];
-  const areaInfo =
-    AREAS_CURRICULARES_CNEB.find((a) => a.area === params.area) ?? AREAS_CURRICULARES_CNEB[0];
+  const areaInfo = resolverAreaMetodologica(params.area);
   const tipo = params.tipoDocumento || 'PCA';
   const numUnidad = params.unidadNumero || 1;
   const numSesion = params.sesionNumero || 1;
@@ -1244,14 +1293,24 @@ function construirRespaldoContingenciaCNEB(
           ? `Evidencia tangible de la Sesión ${numSesion}: Producción individual y en equipo en la competencia "${competenciaFocalizadaSesion.nombre}" empleando ${materialesTexto}, verificada con lista de cotejo.`
           : `Producción integradora y evidencia tangible de ${areaInfo.area} elaborada colaborativamente por los estudiantes de ${gradoInfo.valor} aplicando los procesos didácticos del área y socializada con criterios de evaluación formativa.`,
     },
-    propositosAprendizaje: competenciasParaPropósitos.map((comp) => ({
-      competencia: comp.nombre,
-      capacidades: comp.capacidades,
-      estandarCiclo: comp.estandaresPorCiclo[gradoInfo.ciclo],
-      desempenosPrecisados: comp.capacidades.slice(0, 3).map(
-        (cap, cIdx) =>
-          `Desempeño precisado ${cIdx + 1} (${cap}): Emplea estrategias, recursos y procedimientos pertinentes a ${gradoInfo.valor} al resolver situaciones del contexto local con apoyo de ${materialesTexto}, respondiendo a las necesidades identificadas en el diagnóstico del aula.${notaRegeneracion}`
-      ),
+    propositosAprendizaje: competenciasParaPropósitos.map((comp) => {
+      const competenciaFuente = obtenerCompetencia(areaInfo.area, comp.nombre);
+      const desempenosFuente = competenciaFuente
+        ? obtenerDesempenosPorGrado(competenciaFuente, gradoInfo.valor)
+        : undefined;
+      const estandaresFuente = competenciaFuente
+        ? obtenerEstandaresPorGrado(competenciaFuente, gradoInfo.valor)
+        : [];
+      const desempenosOficiales = desempenosFuente?.registros.map((registro) =>
+        `${registro.texto}${registro.compartidoPorFuente ? ' [BLOQUE COMPARTIDO POR LA FUENTE]' : ''}`
+      ) ?? [];
+      return {
+      competencia: competenciaFuente?.nombre ?? comp.nombre,
+      capacidades: competenciaFuente?.capacidades_oficiales ?? comp.capacidades,
+      estandarCiclo: estandaresFuente.map((x) => x.texto).join(' ') || comp.estandaresPorCiclo[gradoInfo.ciclo],
+      desempenosPrecisados: desempenosOficiales.length > 0
+        ? desempenosOficiales
+        : [`Propuesta pedagógica de IA (NO es desempeño oficial ni cita del CNEB): contextualizar las capacidades de la competencia "${comp.nombre}" en una actuación observable para ${gradoInfo.valor}, considerando el diagnóstico y el contexto del aula. Validar y precisar con criterio docente.${notaRegeneracion}`],
       criteriosEvaluacion: comp.capacidades.slice(0, 3).map(
         (cap) =>
           `Aplica y sustenta procedimientos vinculados a "${cap}" al elaborar su evidencia de ${areaInfo.area}, utilizando adecuadamente el material concreto y verificando la coherencia de sus resultados.`
@@ -1263,8 +1322,9 @@ function construirRespaldoContingenciaCNEB(
       instrumentoEvaluacion:
         tipo === 'SESION'
           ? 'Lista de cotejo / Escala de valoración de la sesión (AD, A, B, C)'
-          : 'Rúbrica analítica por criterios CNEB y Lista de cotejo de evaluación formativa',
-    })),
+          : 'Rúbrica analítica por criterios de evaluación y Lista de cotejo de evaluación formativa',
+    };
+    }),
     competenciasTransversales: [
       {
         competencia: 'Gestiona su aprendizaje de manera autónoma',
@@ -1594,8 +1654,7 @@ export async function generarDocumentoCurricularCore(
   params: ParametrosPlanificacionCNEB
 ): Promise<DocumentoCurricularCNEB> {
   const gradoInfo = GRADOS_CNEB.find((g) => g.valor === params.grado) ?? GRADOS_CNEB[4];
-  const areaInfo =
-    AREAS_CURRICULARES_CNEB.find((a) => a.area === params.area) ?? AREAS_CURRICULARES_CNEB[0];
+  const areaInfo = resolverAreaMetodologica(params.area);
   const baseContingencia = construirRespaldoContingenciaCNEB(params);
 
   const formatearDocumentoFinal = (
@@ -1874,11 +1933,6 @@ export async function generarDocumentoCurricularCore(
     };
     return sanitizarDocumentoCurricular(docConDatos);
   };
-
-  // Si se solicita síntesis rápida en lote continuo (1 Clic) para sub-ramas derivadas de la PCA
-  if (params.modoLoteRapido) {
-    return formatearDocumentoFinal(baseContingencia);
-  }
 
   const geminiApiKey = (process.env.GEMINI_API_KEY || '').trim().replace(/^["']|["']$/g, '');
   const groqApiKey = (process.env.GROQ_API_KEY || '').trim().replace(/^["']|["']$/g, '');

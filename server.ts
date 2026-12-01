@@ -119,45 +119,23 @@ async function startServer() {
     }
   });
 
-  // 3. Servir los archivos estáticos compilados de React ('dist/') e 'index.html' en '/' y cualquier ruta web
+  // 3. Servir interfaz SPA: Vite middleware en desarrollo y dist/ en producción
   const distPath = path.resolve(__dirname, 'dist');
   const distIndexHtml = path.join(distPath, 'index.html');
 
-  // Servir recursos estáticos de 'dist' (JS, CSS, assets)
-  app.use(express.static(distPath));
-
-  // Fallback para servir siempre la interfaz completa de la SPA ('index.html') en '/' y rutas cliente
-  let viteMiddleware: express.RequestHandler | null = null;
-
-  app.get('*', async (req, res, next) => {
-    if (fs.existsSync(distIndexHtml) && process.env.NODE_ENV === 'production') {
+  if (process.env.NODE_ENV !== 'production') {
+    const { createServer: createViteServer } = await import('vite');
+    const vite = await createViteServer({
+      server: { middlewareMode: true },
+      appType: 'spa',
+    });
+    app.use(vite.middlewares);
+  } else {
+    app.use(express.static(distPath));
+    app.get('*', (_req, res) => {
       res.sendFile(distIndexHtml);
-      return;
-    }
-
-    if (viteMiddleware) {
-      viteMiddleware(req, res, next);
-      return;
-    }
-
-    if (fs.existsSync(distIndexHtml)) {
-      res.sendFile(distIndexHtml);
-      return;
-    }
-
-    // Si en desarrollo aún no existe dist/index.html, inicializar Vite bajo demanda
-    try {
-      const { createServer: createViteServer } = await import('vite');
-      const vite = await createViteServer({
-        server: { middlewareMode: true },
-        appType: 'spa',
-      });
-      viteMiddleware = vite.middlewares;
-      viteMiddleware(req, res, next);
-    } catch (err) {
-      next(err);
-    }
-  });
+    });
+  }
 
   // 4. Escuchar explícitamente en 0.0.0.0 y process.env.PORT || 3000 de forma inmediata
   app.listen(PORT, HOST, () => {

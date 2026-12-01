@@ -1,25 +1,106 @@
 @import "tailwindcss";
 
 @theme {
-  --font-display: "Fraunces", Georgia, serif;
+  --font-display: "Outfit", "Plus Jakarta Sans", sans-serif;
   --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* Paleta Oficial NEXUS */
+  --color-nexus-deep: #101D49;
+  --color-nexus-electric: #2457E8;
+  --color-nexus-celeste: #00A9CF;
+  --color-nexus-violet: #5935D8;
+  --color-nexus-bg: #F6F8FC;
+  --color-nexus-border: #E5EAF3;
+  --color-nexus-muted: #64748B;
 }
 
 @layer base {
-  body {
-    font-family: var(--font-sans);
-    color: #0F172A;
-    background-color: #F8FAFC;
+  :root {
+    --nexus-deep: #101D49;
+    --nexus-electric: #2457E8;
+    --nexus-celeste: #00A9CF;
+    --nexus-violet: #5935D8;
+    --nexus-bg: #F6F8FC;
+    --nexus-border: #E5EAF3;
+    --nexus-muted: #64748B;
   }
 
-  h1, h2, .font-editorial {
+  body {
+    font-family: var(--font-sans);
+    color: #101D49;
+    background-color: #F6F8FC;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, .font-display {
     font-family: var(--font-display);
     text-wrap: balance;
   }
 }
 
+/* Gradientes Oficiales NEXUS inspirados en Gemini y ChatGPT */
+.bg-nexus-gradient {
+  background: linear-gradient(135deg, #2457E8 0%, #00A9CF 100%);
+}
+
+.bg-nexus-gradient-hero {
+  background: linear-gradient(135deg, #101D49 0%, #2457E8 52%, #5935D8 100%);
+}
+
+.bg-nexus-gradient-subtle {
+  background: linear-gradient(135deg, rgba(36, 87, 232, 0.06) 0%, rgba(0, 169, 207, 0.05) 50%, rgba(89, 53, 216, 0.06) 100%);
+}
+
+.text-nexus-gradient {
+  background: linear-gradient(135deg, #2457E8 0%, #00A9CF 50%, #5935D8 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.text-nexus-gradient-subtle {
+  background: linear-gradient(135deg, #101D49 0%, #2457E8 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Bordes y Sombras SaaS Premium */
+.border-nexus {
+  border-color: #E5EAF3;
+}
+
+.shadow-nexus-sm {
+  box-shadow: 0 1px 2px 0 rgba(16, 29, 73, 0.04);
+}
+
+.shadow-nexus-md {
+  box-shadow: 0 4px 16px -2px rgba(16, 29, 73, 0.06), 0 2px 6px -1px rgba(16, 29, 73, 0.03);
+}
+
+.shadow-nexus-lg {
+  box-shadow: 0 12px 30px -4px rgba(16, 29, 73, 0.08), 0 4px 12px -2px rgba(16, 29, 73, 0.04);
+}
+
 .tabular-nums {
   font-variant-numeric: tabular-nums;
+}
+
+/* Scrollbars sutiles para experiencia fluida */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #F6F8FC;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #CBD5E1;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94A3B8;
 }
 

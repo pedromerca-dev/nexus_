@@ -7,6 +7,11 @@
  * arquitectura de proyectos por ramas y regeneración inteligente contextualizada.
  */
 
+import {
+  construirContextoCurricular,
+  obtenerAreaCurricular,
+} from './cneb-catalog';
+
 export type TipoDocumentoCurricular = 'PCA' | 'UNIDAD' | 'SESION';
 
 export type NivelEducativoCNEB = 'Primaria';
@@ -37,7 +42,6 @@ export interface ParametrosPlanificacionCNEB {
   unidadNumero?: number;
   sesionNumero?: number;
   instruccionRegeneracion?: string;
-  modoLoteRapido?: boolean;
   sesionesSugeridasContexto?: SesionSugeridaItem[];
   contextoContinuidadRama?: string;
 }
@@ -1171,6 +1175,29 @@ export function buildMasterPedagogicalPrompt(params: ParametrosPlanificacionCNEB
 
   if (params.contextoContinuidadRama && params.contextoContinuidadRama.trim()) {
     promptFinal += `\n\n--- CONTEXTO DE CONTINUIDAD PEDAGÓGICA (UNIDAD Y SESIÓN INMEDIATA ANTERIOR) ---\nGarantiza la progresión y articulación curricular con los documentos previos de esta rama:\n${params.contextoContinuidadRama.trim()}`;
+  }
+
+  // Fuente curricular prioritaria: catálogo CNEB v3.8. Se conserva el catálogo
+  // metodológico existente para procesos didácticos y materiales, mientras que
+  // competencias, capacidades, estándares y desempeños se recuperan de la fuente.
+  const areaCatalogo = obtenerAreaCurricular(params.area);
+  if (areaCatalogo) {
+    const competenciaCatalogo =
+      params.tipoDocumento === 'SESION'
+        ? areaCatalogo.competencias.find((competencia) =>
+            competencia.nombre === competenciaFocalizadaSesion.nombre ||
+            competencia.nombre.startsWith(competenciaFocalizadaSesion.nombre),
+          )?.nombre
+        : undefined;
+    const contextoCatalogo = construirContextoCurricular({
+      area: areaCatalogo.nombre,
+      grado: gradoObj.valor,
+      ...(competenciaCatalogo ? { competencia: competenciaCatalogo } : {}),
+    });
+
+    promptFinal += `\n\n--- CONTEXTO CURRICULAR OFICIAL RECUPERADO DEL CATÁLOGO CNEB v3.8 ---\n${contextoCatalogo}\n\nREGLAS DE FIDELIDAD A LA FUENTE:\n- Trata el contenido anterior como fuente curricular prioritaria para competencias, capacidades, estándares y desempeños.\n- No sustituyas, resumas ni alteres la denominación de las competencias y capacidades oficiales.\n- Usa únicamente los desempeños que la fuente identifica para el grado solicitado. Si el catálogo indica que no existe texto individualizado, no inventes ni atribuyas desempeños a MINEDU; cualquier formulación didáctica adicional debe rotularse como propuesta pedagógica de IA.\n- Si un desempeño está marcado como compartido por la fuente, conserva esa condición y no lo dividas artificialmente entre grados.\n- Mantén los procesos didácticos propios de la competencia y el enfoque del área incluidos en el catálogo metodológico existente; este bloque complementa la metodología, no la reemplaza.\n- No agregues competencias de otras áreas al documento, salvo que el tipo de documento y la solicitud del docente lo justifiquen explícitamente.`;
+  } else {
+    promptFinal += `\n\n--- ALERTA DE VALIDACIÓN CURRICULAR ---\nEl área "${params.area}" no se encontró en el catálogo CNEB v3.8. No presentes como oficiales competencias, capacidades, estándares ni desempeños tomados de memoria. Solicita validación del área antes de atribuir contenido al CNEB.`;
   }
 
   if (params.instruccionRegeneracion && params.instruccionRegeneracion.trim()) {

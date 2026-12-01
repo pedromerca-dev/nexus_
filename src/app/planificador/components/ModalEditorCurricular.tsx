@@ -59,14 +59,14 @@ export function ModalEditorCurricular({
 
   return (
     <div className="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-[1px] flex items-center justify-center p-3 sm:p-6">
-      <div className="bg-white border border-slate-200 rounded-2xl w-full max-w-4xl max-h-[90vh] flex flex-col shadow-xl overflow-hidden">
+      <div className="bg-white border border-[#E5EAF3] rounded-2xl w-full max-w-4xl max-h-[90vh] flex flex-col shadow-xl overflow-hidden">
         {/* Cabecera del Modal */}
-        <div className="px-5 py-4 border-b border-slate-200 flex items-center justify-between gap-3 bg-slate-50">
+        <div className="px-5 py-4 border-b border-[#E5EAF3] flex items-center justify-between gap-3 bg-[#F6F8FC]">
           <div>
-            <h2 className="text-sm sm:text-base font-bold text-slate-900 font-editorial">
+            <h2 className="text-sm sm:text-base font-bold text-[#101D49] font-editorial">
               Edición Inteligente y Exportación PDF Oficial Minedu
             </h2>
-            <p className="text-[11px] text-slate-500 mt-0.5">
+            <p className="text-[11px] text-[#64748B] mt-0.5">
               Los cambios guardados actualizan el documento en su misma rama del árbol y sincronizan
               los datos institucionales del proyecto.
             </p>
@@ -81,11 +81,11 @@ export function ModalEditorCurricular({
         </div>
 
         {/* Nombre Personalizado del Archivo PDF + Selector de Pestañas */}
-        <div className="px-5 py-3.5 border-b border-slate-200 bg-white space-y-3">
+        <div className="px-5 py-3.5 border-b border-[#E5EAF3] bg-white space-y-3">
           <div>
             <label
               htmlFor="input-nombre-pdf"
-              className="block text-xs font-bold text-slate-800 mb-1"
+              className="block text-xs font-bold text-[#101D49] mb-1"
             >
               Nombre personalizado del archivo PDF:
             </label>
@@ -96,14 +96,14 @@ export function ModalEditorCurricular({
                 value={nombreArchivoPDF}
                 onChange={(e) => setNombreArchivoPDF(e.target.value)}
                 placeholder="PCA_5to_Primaria_Comunicacion_2026.pdf"
-                className="flex-1 px-3 py-2 text-xs font-mono bg-slate-50 border border-slate-300 rounded-lg text-slate-900 focus:outline-none focus:bg-white focus:border-[#991B1B]"
+                className="flex-1 px-3 py-2 text-xs font-mono bg-[#F6F8FC] border border-[#E5EAF3] rounded-lg text-[#101D49] focus:outline-none focus:bg-white focus:border-[#2457E8] focus:ring-1 focus:ring-[#2457E8]/20"
               />
               <button
                 type="button"
                 onClick={() =>
                   setNombreArchivoPDF(generarNombreArchivoPorDefectoPDF(documentoBorrador))
                 }
-                className="px-3 py-2 text-[11px] font-medium text-slate-600 hover:text-slate-900 bg-slate-100 hover:bg-slate-200 rounded-lg transition-colors shrink-0 cursor-pointer"
+                className="px-3 py-2 text-[11px] font-medium text-slate-600 hover:text-slate-900 bg-[#F6F8FC] hover:bg-[#E5EAF3] border border-[#E5EAF3] rounded-lg transition-colors shrink-0 cursor-pointer shadow-2xs"
               >
                 Restaurar nombre sugerido
               </button>
@@ -116,11 +116,11 @@ export function ModalEditorCurricular({
               onClick={() => setPestanaModal('descargar')}
               className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors flex items-center gap-1.5 cursor-pointer ${
                 pestanaModal === 'descargar'
-                  ? 'bg-slate-900 text-white'
-                  : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+                  ? 'bg-[#101D49] text-white shadow-2xs'
+                  : 'bg-[#F6F8FC] text-slate-700 hover:bg-[#E5EAF3]'
               }`}
             >
-              <Download className="w-3.5 h-3.5" />
+              <Download className="w-3.5 h-3.5 text-[#00A9CF]" />
               <span>Resumen y Regeneración Inteligente</span>
             </button>
 
@@ -129,11 +129,11 @@ export function ModalEditorCurricular({
               onClick={() => setPestanaModal('formulario')}
               className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors flex items-center gap-1.5 cursor-pointer ${
                 pestanaModal === 'formulario'
-                  ? 'bg-slate-900 text-white'
-                  : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+                  ? 'bg-[#101D49] text-white shadow-2xs'
+                  : 'bg-[#F6F8FC] text-slate-700 hover:bg-[#E5EAF3]'
               }`}
             >
-              <Edit3 className="w-3.5 h-3.5" />
+              <Edit3 className="w-3.5 h-3.5 text-[#2457E8]" />
               <span>Editar Contenido (Formulario)</span>
             </button>
 
@@ -145,11 +145,11 @@ export function ModalEditorCurricular({
               }}
               className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors flex items-center gap-1.5 cursor-pointer ${
                 pestanaModal === 'json'
-                  ? 'bg-slate-900 text-white'
-                  : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+                  ? 'bg-[#101D49] text-white shadow-2xs'
+                  : 'bg-[#F6F8FC] text-slate-700 hover:bg-[#E5EAF3]'
               }`}
             >
-              <Code2 className="w-3.5 h-3.5" />
+              <Code2 className="w-3.5 h-3.5 text-[#5935D8]" />
               <span>Editor JSON Avanzado</span>
             </button>
           </div>
@@ -159,8 +159,8 @@ export function ModalEditorCurricular({
         <div className="flex-1 overflow-y-auto p-5 space-y-5 text-xs">
           {pestanaModal === 'descargar' && (
             <div className="space-y-4">
-              <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
-                <div className="text-[11px] font-semibold text-[#991B1B]">
+              <div className="p-4 rounded-xl bg-[#F6F8FC] border border-[#E5EAF3] space-y-2">
+                <div className="text-[11px] font-bold text-[#2457E8] tracking-wide">
                   DOCUMENTO LISTO PARA EXPORTACIÓN OFICIAL MINEDU
                 </div>
                 <h3 className="text-sm font-bold text-slate-900">
@@ -205,13 +205,13 @@ export function ModalEditorCurricular({
                     value={instruccionRegeneracionModal}
                     onChange={(e) => setInstruccionRegeneracionModal(e.target.value)}
                     placeholder="Ej.: Enfoca las actividades en el uso de regletas de Cuisenaire y trabajo en parejas..."
-                    className="flex-1 px-3 py-2 bg-slate-50 border border-slate-300 rounded-lg text-slate-900 focus:outline-none focus:bg-white focus:border-[#991B1B]"
+                    className="flex-1 px-3 py-2 bg-[#F6F8FC] border border-[#E5EAF3] rounded-lg text-[#101D49] focus:outline-none focus:bg-white focus:border-[#2457E8] focus:ring-1 focus:ring-[#2457E8]/20"
                   />
                   <button
                     type="button"
                     disabled={cargandoIA}
                     onClick={onRegenerarEnMismaRama}
-                    className="px-3.5 py-2 bg-slate-900 hover:bg-slate-800 disabled:opacity-50 text-white font-semibold rounded-lg transition-colors flex items-center justify-center gap-1.5 shrink-0 cursor-pointer"
+                    className="px-3.5 py-2 bg-[#101D49] hover:bg-[#1a2d70] disabled:opacity-50 text-white font-semibold rounded-lg transition-colors flex items-center justify-center gap-1.5 shrink-0 cursor-pointer shadow-2xs"
                   >
                     <RefreshCw className={`w-3.5 h-3.5 ${cargandoIA ? 'animate-spin' : ''}`} />
                     <span>Regenerar esta Rama</span>
@@ -378,9 +378,9 @@ export function ModalEditorCurricular({
                   {documentoBorrador.propositosAprendizaje.map((prop, pIdx) => (
                     <div
                       key={pIdx}
-                      className="p-3.5 bg-white border border-slate-200 rounded-lg space-y-2.5"
+                      className="p-3.5 bg-white border border-[#E5EAF3] rounded-lg space-y-2.5"
                     >
-                      <div className="font-bold text-[#991B1B]">{prop.competencia}</div>
+                      <div className="font-bold text-[#2457E8]">{prop.competencia}</div>
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                         <div>
                           <label className="block text-[11px] font-semibold text-slate-700 mb-1">
@@ -527,7 +527,7 @@ export function ModalEditorCurricular({
         </div>
 
         {/* Pie del Modal */}
-        <div className="px-3.5 sm:px-5 py-3 border-t border-slate-200 bg-slate-50 flex flex-wrap items-center justify-between gap-2.5">
+        <div className="px-3.5 sm:px-5 py-3 border-t border-[#E5EAF3] bg-[#F6F8FC] flex flex-wrap items-center justify-between gap-2.5">
           <div className="text-xs text-emerald-700 font-medium flex items-center gap-1.5">
             {avisoGuardadoExito && (
               <>
@@ -541,7 +541,7 @@ export function ModalEditorCurricular({
             <button
               type="button"
               onClick={onCerrar}
-              className="min-h-[38px] px-3 py-2 text-xs font-semibold text-slate-600 hover:text-slate-900 bg-white border border-slate-300 rounded-lg transition-colors cursor-pointer"
+              className="min-h-[38px] px-3 py-2 text-xs font-semibold text-slate-600 hover:text-[#101D49] bg-white hover:bg-[#F6F8FC] border border-[#E5EAF3] rounded-lg transition-colors cursor-pointer shadow-2xs"
             >
               Cancelar
             </button>
@@ -549,7 +549,7 @@ export function ModalEditorCurricular({
             <button
               type="button"
               onClick={onGuardarCambios}
-              className="min-h-[38px] px-3 py-2 text-xs font-semibold text-slate-800 bg-white hover:bg-slate-100 border border-slate-300 rounded-lg transition-colors flex items-center gap-1.5 cursor-pointer"
+              className="min-h-[38px] px-3 py-2 text-xs font-semibold text-[#101D49] bg-white hover:bg-[#F6F8FC] border border-[#E5EAF3] rounded-lg transition-colors flex items-center gap-1.5 cursor-pointer shadow-2xs"
             >
               <Check className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
               <span>Guardar y Sincronizar</span>
@@ -558,7 +558,7 @@ export function ModalEditorCurricular({
             <button
               type="button"
               onClick={onConfirmarExportacionPDF}
-              className="min-h-[38px] px-3.5 py-2 text-xs font-semibold text-white bg-[#991B1B] hover:bg-[#7F1D1D] rounded-lg transition-colors flex items-center gap-1.5 shadow-xs cursor-pointer max-w-full"
+              className="min-h-[38px] px-3.5 py-2 text-xs font-bold text-white bg-gradient-to-r from-[#2457E8] to-[#101D49] hover:from-[#1b46bf] hover:to-[#0c1638] rounded-lg transition-all flex items-center gap-1.5 shadow-sm hover:shadow-md cursor-pointer max-w-full"
             >
               <Download className="w-3.5 h-3.5 shrink-0" />
               <span className="truncate">

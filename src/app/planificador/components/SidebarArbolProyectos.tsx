@@ -17,6 +17,7 @@ import {
   FolderOpen,
   HardDrive,
   MessageSquarePlus,
+  PanelLeft,
   Plus,
   RotateCcw,
   Trash2,
@@ -26,6 +27,7 @@ import {
 } from 'lucide-react';
 import { DocumentoCurricularCNEB, ParametrosPlanificacionCNEB } from '../../../lib/prompts';
 import { GOOGLE_FORMS_FEEDBACK_URL } from '../../../lib/feedback-config';
+import { NexusLogo } from './NexusLogo';
 
 export interface MensajeChatCNEB {
   id: string;
@@ -138,6 +140,7 @@ export interface SidebarArbolProyectosProps {
   abierto: boolean;
   abiertoMovil?: boolean;
   onCerrarMovil?: () => void;
+  onToggleColapsarEscritorio?: () => void;
   workspaceId?: string;
   historial: ConversacionPlanificacion[];
   conversacionActivaId: string | null;
@@ -160,6 +163,7 @@ export function SidebarArbolProyectos({
   abierto,
   abiertoMovil = false,
   onCerrarMovil,
+  onToggleColapsarEscritorio,
   workspaceId,
   historial,
   conversacionActivaId,
@@ -208,27 +212,45 @@ export function SidebarArbolProyectos({
 
       <aside
         aria-label="Árbol de proyectos curriculares PCA"
-        className={`fixed inset-y-0 left-0 z-40 w-[86vw] max-w-[320px] bg-slate-50 border-r border-slate-200 shadow-2xl transition-transform duration-200 flex flex-col shrink-0 overflow-hidden ${
+        className={`fixed inset-y-0 left-0 z-40 w-[86vw] max-w-[300px] bg-white border-r border-[#E5EAF3] shadow-2xl transition-transform duration-200 flex flex-col shrink-0 overflow-hidden ${
           abiertoMovil ? 'translate-x-0' : '-translate-x-full'
         } md:static md:z-auto md:shadow-none md:translate-x-0 md:transition-all ${
-          abierto ? 'md:w-80 md:border-r md:border-slate-200' : 'md:w-0 md:border-r-0'
+          abierto ? 'md:w-[260px] lg:w-[275px] md:border-r md:border-[#E5EAF3]' : 'md:w-0 md:border-r-0'
         }`}
       >
-        {/* Barra superior exclusiva para móvil para cerrar el árbol fácilmente */}
-        <div className="flex md:hidden items-center justify-between gap-2 px-3.5 py-2.5 border-b border-slate-200 bg-white shrink-0">
-          <div className="flex items-center gap-2 min-w-0">
-            <FolderOpen className="w-4 h-4 text-[#991B1B] shrink-0" />
-            <span className="text-xs font-bold text-slate-900 truncate">
-              Árbol de Proyectos PCA
+        {/* Cabecera de Marca Oficial NEXUS (Visible en Escritorio) con botón para colapsar */}
+        <div className="hidden md:flex items-center justify-between gap-2 px-3.5 py-3 border-b border-[#E5EAF3] bg-white shrink-0">
+          <div className="flex items-center gap-1.5 min-w-0">
+            <NexusLogo size="sm" conSubtitulo={true} onClick={onNuevaPlanificacion} />
+            <span className="inline-flex items-center px-1.5 py-0.5 rounded text-[9px] font-mono font-bold uppercase tracking-wider bg-[#2457E8]/10 text-[#2457E8] border border-[#2457E8]/20 shrink-0">
+              BETA
             </span>
-            <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#991B1B]">
+          </div>
+          {onToggleColapsarEscritorio && (
+            <button
+              type="button"
+              onClick={onToggleColapsarEscritorio}
+              className="p-1.5 rounded-lg text-slate-400 hover:text-[#101D49] hover:bg-[#F6F8FC] transition-colors cursor-pointer shrink-0"
+              title="Contraer barra lateral"
+              aria-label="Contraer barra lateral"
+            >
+              <PanelLeft className="w-4 h-4" />
+            </button>
+          )}
+        </div>
+
+        {/* Barra superior exclusiva para móvil para cerrar el árbol fácilmente */}
+        <div className="flex md:hidden items-center justify-between gap-2 px-3.5 py-2.5 border-b border-[#E5EAF3] bg-white shrink-0">
+          <div className="flex items-center gap-2 min-w-0">
+            <NexusLogo size="sm" onClick={onNuevaPlanificacion} />
+            <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#2457E8]">
               BETA
             </span>
           </div>
           <button
             type="button"
             onClick={onCerrarMovil}
-            className="min-h-[38px] px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold flex items-center gap-1 cursor-pointer"
+            className="min-h-[38px] px-2.5 py-1 rounded-lg bg-[#F6F8FC] hover:bg-[#E5EAF3] text-[#101D49] text-xs font-semibold flex items-center gap-1 cursor-pointer"
             aria-label="Cerrar árbol de proyectos"
           >
             <X className="w-3.5 h-3.5" />
@@ -237,7 +259,7 @@ export function SidebarArbolProyectos({
         </div>
 
         {/* Controles del Espacio de Trabajo Local: Nuevo Proyecto, Importar .JSON, Exportar .JSON y Limpiar */}
-        <div className="p-3.5 border-b border-slate-200 space-y-2 shrink-0">
+        <div className="p-3.5 border-b border-[#E5EAF3] space-y-2 shrink-0 bg-[#F6F8FC]/50">
           <button
             type="button"
             aria-disabled={isGenerating}
@@ -247,10 +269,10 @@ export function SidebarArbolProyectos({
                 onCerrarMovil?.();
               }, e)
             }
-            className={`w-full min-h-[40px] py-2.5 px-3.5 bg-[#991B1B] text-white text-xs font-semibold rounded-lg transition-colors flex items-center justify-center gap-2 shadow-xs whitespace-nowrap ${
+            className={`w-full min-h-[42px] py-2.5 px-3.5 bg-gradient-to-r from-[#2457E8] to-[#101D49] hover:from-[#1b46bf] hover:to-[#0c1638] text-white text-xs font-semibold rounded-xl transition-all flex items-center justify-center gap-2 shadow-nexus-sm hover:shadow-nexus-md whitespace-nowrap ${
               isGenerating
                 ? 'opacity-60 cursor-not-allowed'
-                : 'hover:bg-[#7F1D1D] cursor-pointer'
+                : 'cursor-pointer active:scale-[0.99]'
             }`}
           >
             <Plus className="w-4 h-4" />
@@ -268,12 +290,12 @@ export function SidebarArbolProyectos({
                   onCerrarMovil?.();
                 }, e)
               }
-              className={`min-h-[36px] py-1.5 px-2 bg-white border border-slate-200 hover:border-slate-300 hover:bg-slate-100 text-slate-700 text-[11px] font-semibold rounded-lg transition-colors flex items-center justify-center gap-1 ${
+              className={`min-h-[36px] py-1.5 px-2 bg-white border border-[#E5EAF3] hover:border-[#2457E8]/40 hover:bg-[#F6F8FC] text-[#101D49] text-[11px] font-semibold rounded-lg transition-all flex items-center justify-center gap-1.5 shadow-2xs ${
                 isGenerating ? 'opacity-60 cursor-not-allowed' : 'cursor-pointer'
               }`}
               title="Importar un proyecto desde un archivo .json válido"
             >
-              <Upload className="w-3 h-3 text-slate-600 shrink-0" />
+              <Upload className="w-3.5 h-3.5 text-[#2457E8] shrink-0" />
               <span className="truncate">Importar</span>
             </button>
 
@@ -288,14 +310,14 @@ export function SidebarArbolProyectos({
                   e
                 )
               }
-              className={`min-h-[36px] py-1.5 px-2 bg-white border border-slate-200 hover:border-slate-300 hover:bg-slate-100 text-slate-700 text-[11px] font-semibold rounded-lg transition-colors flex items-center justify-center gap-1 ${
+              className={`min-h-[36px] py-1.5 px-2 bg-white border border-[#E5EAF3] hover:border-[#2457E8]/40 hover:bg-[#F6F8FC] text-[#101D49] text-[11px] font-semibold rounded-lg transition-all flex items-center justify-center gap-1.5 shadow-2xs ${
                 isGenerating || !proyectoActivo
                   ? 'opacity-50 cursor-not-allowed'
                   : 'cursor-pointer'
               }`}
               title="Exportar el proyecto actual como archivo .json"
             >
-              <Download className="w-3 h-3 text-slate-600 shrink-0" />
+              <Download className="w-3.5 h-3.5 text-[#2457E8] shrink-0" />
               <span className="truncate">Exportar</span>
             </button>
 
@@ -308,12 +330,12 @@ export function SidebarArbolProyectos({
                   e
                 )
               }
-              className={`min-h-[36px] py-1.5 px-2 bg-white border border-slate-200 hover:border-red-300 hover:bg-red-50 text-slate-700 hover:text-red-700 text-[11px] font-semibold rounded-lg transition-colors flex items-center justify-center gap-1 ${
+              className={`min-h-[36px] py-1.5 px-2 bg-white border border-[#E5EAF3] hover:border-red-300 hover:bg-red-50/70 text-slate-700 hover:text-red-700 text-[11px] font-semibold rounded-lg transition-all flex items-center justify-center gap-1.5 shadow-2xs ${
                 isGenerating ? 'opacity-60 cursor-not-allowed' : 'cursor-pointer'
               }`}
-              title="Limpiar el espacio de trabajo actual de este navegador"
+              title="Limpiar el espacio de trabajo local"
             >
-              <RotateCcw className="w-3 h-3 shrink-0" />
+              <RotateCcw className="w-3.5 h-3.5 text-slate-500 shrink-0" />
               <span className="truncate">Limpiar</span>
             </button>
           </div>
@@ -358,16 +380,16 @@ export function SidebarArbolProyectos({
 
         {/* Historial de Proyectos PCA en Árbol Desplegable (Tree View) */}
         <div className="flex-1 overflow-y-auto p-2.5 space-y-2">
-          <div className="px-2 py-1 flex items-center justify-between text-[11px] font-semibold text-slate-400 uppercase tracking-wider">
-            <span>Proyectos PCA ({historial.length})</span>
+          <div className="px-2 py-1 flex items-center justify-between text-[11px] font-bold text-[#64748B] uppercase tracking-wider">
+            <span>Proyectos recientes ({historial.length})</span>
           </div>
 
           {historial.length === 0 ? (
-            <div className="px-3 py-6 text-center text-xs text-slate-500 bg-white/60 border border-dashed border-slate-200 rounded-xl space-y-1.5">
-              <p className="font-semibold text-slate-700">
+            <div className="px-3 py-6 text-center text-xs text-slate-500 bg-white/60 border border-dashed border-[#E5EAF3] rounded-xl space-y-1.5">
+              <p className="font-semibold text-[#101D49]">
                 Tu espacio de trabajo está vacío
               </p>
-              <p className="text-[11px] text-slate-500 leading-relaxed">
+              <p className="text-[11px] text-[#64748B] leading-relaxed">
                 Crea un nuevo Proyecto PCA o importa un archivo <span className="font-mono">.json</span> para comenzar.
               </p>
             </div>
@@ -384,10 +406,10 @@ export function SidebarArbolProyectos({
               return (
                 <div
                   key={proyecto.id}
-                  className={`rounded-xl border transition-colors ${
+                  className={`rounded-xl border transition-all ${
                     esProyectoActivo
-                      ? 'bg-white border-slate-300 shadow-2xs'
-                      : 'bg-white/70 border-slate-200/80 hover:border-slate-300'
+                      ? 'bg-white border-[#2457E8]/40 ring-1 ring-[#2457E8]/10 shadow-nexus-sm'
+                      : 'bg-white/80 border-[#E5EAF3] hover:border-[#2457E8]/30 hover:bg-white'
                   } ${isGenerating ? 'opacity-75' : ''}`}
                 >
                   {/* Nodo Raíz: Proyecto PCA */}
@@ -408,7 +430,7 @@ export function SidebarArbolProyectos({
                       isGenerating ? 'cursor-not-allowed' : 'cursor-pointer'
                     }`}
                   >
-                    <div className="flex items-center gap-1.5 min-w-0">
+                    <div className="flex items-center gap-1.5 min-w-0 flex-1">
                       <button
                         type="button"
                         onClick={(e) =>
@@ -417,7 +439,7 @@ export function SidebarArbolProyectos({
                             e
                           )
                         }
-                        className="p-1 rounded hover:bg-slate-200/70 text-slate-500 shrink-0"
+                        className="p-1 rounded hover:bg-[#F6F8FC] text-slate-500 shrink-0"
                         title={expandido ? 'Contraer árbol' : 'Desplegar árbol'}
                       >
                         {expandido ? (
@@ -428,14 +450,16 @@ export function SidebarArbolProyectos({
                       </button>
                       <FolderOpen
                         className={`w-4 h-4 shrink-0 ${
-                          esProyectoActivo ? 'text-[#991B1B]' : 'text-slate-500'
+                          esProyectoActivo ? 'text-[#2457E8]' : 'text-slate-500'
                         }`}
                       />
-                      <div className="truncate">
-                        <span className="block text-xs font-bold text-slate-900 truncate">
+                      <div className="truncate flex-1">
+                        <span className={`block text-xs font-bold truncate ${
+                          esProyectoActivo ? 'text-[#101D49]' : 'text-slate-800'
+                        }`}>
                           {proyecto.tituloSidebar}
                         </span>
-                        <span className="block text-[10px] text-slate-400">
+                        <span className="block text-[10px] text-[#64748B]">
                           PCA · {arbol.unidades.length} Unidad(es) · {totalSesiones} Sesión(es)
                         </span>
                       </div>
@@ -495,16 +519,16 @@ export function SidebarArbolProyectos({
                               e
                             )
                           }
-                          className={`w-full min-h-[36px] flex items-center gap-2 px-2 py-1.5 rounded-lg text-left transition-colors ${
+                          className={`w-full min-h-[36px] flex items-center gap-2 px-2.5 py-1.5 rounded-lg text-left transition-colors ${
                             isGenerating ? 'cursor-not-allowed' : 'cursor-pointer'
                           } ${
                             esProyectoActivo &&
                             documentoEnfocadoId === arbol.pcaPrincipal.documento.id
-                              ? 'bg-[#991B1B]/10 text-[#991B1B] font-semibold'
-                              : 'text-slate-700 hover:bg-slate-100'
+                              ? 'bg-[#2457E8]/10 text-[#2457E8] font-semibold border-l-2 border-[#2457E8]'
+                              : 'text-slate-700 hover:bg-[#F6F8FC]'
                           }`}
                         >
-                          <FileText className="w-3.5 h-3.5 shrink-0 text-[#991B1B]" />
+                          <FileText className="w-3.5 h-3.5 shrink-0 text-[#2457E8]" />
                           <span className="truncate">{arbol.pcaPrincipal.etiqueta}</span>
                         </button>
                       )}
@@ -534,14 +558,14 @@ export function SidebarArbolProyectos({
                                 isGenerating ? 'cursor-not-allowed' : 'cursor-pointer'
                               } ${
                                 unidadActiva
-                                  ? 'bg-[#991B1B]/10 text-[#991B1B] font-semibold'
-                                  : 'text-slate-800 hover:bg-slate-100'
+                                  ? 'bg-[#2457E8]/10 text-[#2457E8] font-semibold border-l-2 border-[#2457E8]'
+                                  : 'text-slate-800 hover:bg-[#F6F8FC]'
                               }`}
                             >
                               <span className="font-mono text-[10px] text-slate-400 shrink-0">
                                 {conectorUnidad}
                               </span>
-                              <FileSpreadsheet className="w-3.5 h-3.5 shrink-0 text-[#991B1B]" />
+                              <FileSpreadsheet className="w-3.5 h-3.5 shrink-0 text-[#00A9CF]" />
                               <span className="truncate">{unidad.etiqueta}</span>
                             </button>
 
@@ -577,14 +601,14 @@ export function SidebarArbolProyectos({
                                         isGenerating ? 'cursor-not-allowed' : 'cursor-pointer'
                                       } ${
                                         sesionActiva
-                                          ? 'bg-slate-900 text-white font-semibold'
-                                          : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
+                                          ? 'bg-[#101D49] text-white font-semibold shadow-xs'
+                                          : 'text-slate-600 hover:bg-[#F6F8FC] hover:text-[#101D49]'
                                       }`}
                                     >
                                       <span className="font-mono text-[10px] opacity-60 shrink-0">
                                         {esUltimaUnidad ? '   ' : '│  '} {conectorSesion}
                                       </span>
-                                      <BookOpen className="w-3 h-3 shrink-0" />
+                                      <BookOpen className="w-3 h-3 shrink-0 text-[#5935D8]" />
                                       <span className="truncate">{sesion.etiqueta}</span>
                                     </button>
                                   );
@@ -603,7 +627,7 @@ export function SidebarArbolProyectos({
         </div>
 
         {/* Pie del sidebar con botón Enviar retroalimentación e identificador de espacio de trabajo */}
-        <div className="p-3 border-t border-slate-200 space-y-2.5 text-[11px] text-slate-500 shrink-0 bg-slate-50">
+        <div className="p-3 border-t border-[#E5EAF3] space-y-2.5 text-[11px] text-[#64748B] shrink-0 bg-[#F6F8FC]">
           <a
             href={GOOGLE_FORMS_FEEDBACK_URL}
             target="_blank"
@@ -612,30 +636,30 @@ export function SidebarArbolProyectos({
               onAbrirRetroalimentacion?.();
               onCerrarMovil?.();
             }}
-            className="w-full min-h-[38px] px-3 py-2 rounded-lg bg-white hover:bg-slate-100 border border-slate-300 text-slate-800 text-xs font-semibold transition-colors flex items-center justify-center gap-2 cursor-pointer"
+            className="w-full min-h-[38px] px-3 py-2 rounded-xl bg-white hover:bg-slate-50 border border-[#E5EAF3] hover:border-[#2457E8]/40 text-[#101D49] text-xs font-semibold transition-all flex items-center justify-center gap-2 cursor-pointer shadow-nexus-sm"
             title="Abrir formulario de retroalimentación en una nueva pestaña"
           >
-            <MessageSquarePlus className="w-3.5 h-3.5 text-[#991B1B] shrink-0" />
+            <MessageSquarePlus className="w-3.5 h-3.5 text-[#2457E8] shrink-0" />
             <span>Enviar retroalimentación</span>
-            <ExternalLink className="w-3 h-3 text-slate-400 shrink-0" />
+            <ExternalLink className="w-3 h-3 text-[#64748B] shrink-0" />
           </a>
 
           <div className="space-y-1">
             <div className="flex items-center justify-between gap-2">
-              <span className="inline-flex items-center gap-1.5 font-medium text-slate-700">
-                <HardDrive className="w-3.5 h-3.5 text-[#991B1B] shrink-0" />
+              <span className="inline-flex items-center gap-1.5 font-medium text-[#101D49]">
+                <HardDrive className="w-3.5 h-3.5 text-[#2457E8] shrink-0" />
                 <span>Espacio local de navegador</span>
               </span>
               <span
-                className="font-mono text-[10px] text-slate-600"
+                className="font-mono text-[10px] text-[#64748B]"
                 title={workspaceId || 'Espacio de trabajo local'}
               >
                 #{idCortoWorkspace}
               </span>
             </div>
-            <div className="flex items-center justify-between text-[10px] text-slate-400">
-              <span>Planificador Curricular CNEB</span>
-              <span className="font-mono font-bold text-[#991B1B]">BETA</span>
+            <div className="flex items-center justify-between text-[10px] text-[#64748B]">
+              <span>NEXUS · Planificador CNEB</span>
+              <span className="font-mono font-bold text-[#2457E8]">BETA</span>
             </div>
           </div>
         </div>

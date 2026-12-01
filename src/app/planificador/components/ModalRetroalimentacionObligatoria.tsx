@@ -50,15 +50,15 @@ export function ModalRetroalimentacionObligatoria({
       aria-describedby="descripcion-modal-feedback-obligatorio"
       className="fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-[1px] flex items-center justify-center p-4 overflow-y-auto"
     >
-      <div className="bg-white border border-slate-200 rounded-2xl w-full max-w-lg shadow-xl overflow-hidden my-auto">
+      <div className="bg-white border border-[#E5EAF3] rounded-2xl w-full max-w-lg shadow-xl overflow-hidden my-auto">
         {/* Cabecera institucional sin botón de cierre (X) */}
-        <div className="px-5 py-4 border-b border-slate-200 bg-slate-50 flex items-center gap-3">
-          <div className="w-9 h-9 rounded-xl bg-[#991B1B]/10 border border-[#991B1B]/20 flex items-center justify-center shrink-0">
-            <MessageSquarePlus className="w-4 h-4 text-[#991B1B]" />
+        <div className="px-5 py-4 border-b border-[#E5EAF3] bg-[#F6F8FC] flex items-center gap-3">
+          <div className="w-9 h-9 rounded-xl bg-[#2457E8]/10 border border-[#2457E8]/20 flex items-center justify-center shrink-0">
+            <MessageSquarePlus className="w-4 h-4 text-[#2457E8]" />
           </div>
           <div className="min-w-0 flex-1">
-            <div className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#991B1B]">
-              Planificador Curricular CNEB · Fase Beta ({Math.max(
+            <div className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#2457E8]">
+              NEXUS · Planificador Curricular CNEB ({Math.max(
                 documentosGeneradosCount,
                 UMBRAL_DOCUMENTOS_RETROALIMENTACION_OBLIGATORIA
               )}{' '}
@@ -66,7 +66,7 @@ export function ModalRetroalimentacionObligatoria({
             </div>
             <h2
               id="titulo-modal-feedback-obligatorio"
-              className="text-base sm:text-lg font-bold text-slate-900 font-editorial leading-snug mt-0.5"
+              className="text-base sm:text-lg font-bold text-[#101D49] font-editorial leading-snug mt-0.5"
             >
               {TITULO_MODAL_RETROALIMENTACION_OBLIGATORIA}
             </h2>
@@ -77,7 +77,7 @@ export function ModalRetroalimentacionObligatoria({
         <div className="p-5 space-y-4 text-xs sm:text-sm text-slate-700 leading-relaxed">
           <p id="descripcion-modal-feedback-obligatorio" className="text-slate-800">
             Has generado{' '}
-            <span className="font-bold text-slate-900">
+            <span className="font-bold text-[#101D49]">
               {Math.max(
                 documentosGeneradosCount,
                 UMBRAL_DOCUMENTOS_RETROALIMENTACION_OBLIGATORIA
@@ -90,8 +90,8 @@ export function ModalRetroalimentacionObligatoria({
           </p>
 
           {tituloUltimoDocumento && (
-            <div className="px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-600">
-              <span className="font-semibold text-slate-800">
+            <div className="px-3.5 py-2.5 rounded-xl bg-[#F6F8FC] border border-[#E5EAF3] text-xs text-slate-600">
+              <span className="font-semibold text-[#101D49]">
                 Documento recién generado conservado en pantalla:
               </span>{' '}
               «{tituloUltimoDocumento}»
@@ -129,11 +129,11 @@ export function ModalRetroalimentacionObligatoria({
         </div>
 
         {/* Botones de acción obligatorios (sin opción de cerrar o saltar) */}
-        <div className="px-5 py-4 border-t border-slate-200 bg-slate-50 flex flex-col sm:flex-row items-stretch sm:items-center justify-end gap-2.5">
+        <div className="px-5 py-4 border-t border-[#E5EAF3] bg-[#F6F8FC] flex flex-col sm:flex-row items-stretch sm:items-center justify-end gap-2.5">
           <button
             type="button"
             onClick={onConfirmarRetroalimentacionEnviada}
-            className="min-h-[42px] px-4 py-2.5 bg-white hover:bg-slate-100 border border-slate-300 text-slate-800 text-xs sm:text-sm font-semibold rounded-xl transition-colors inline-flex items-center justify-center gap-2 cursor-pointer order-2 sm:order-1"
+            className="min-h-[42px] px-4 py-2.5 bg-white hover:bg-[#F6F8FC] border border-[#E5EAF3] text-[#101D49] text-xs sm:text-sm font-semibold rounded-xl transition-colors inline-flex items-center justify-center gap-2 cursor-pointer order-2 sm:order-1 shadow-2xs"
           >
             <CheckCircle2 className="w-4 h-4 text-emerald-700 shrink-0" />
             <span>Ya envié mi retroalimentación</span>
@@ -144,7 +144,7 @@ export function ModalRetroalimentacionObligatoria({
             target="_blank"
             rel="noopener noreferrer"
             onClick={onAbrirFormulario}
-            className="min-h-[42px] px-4 py-2.5 bg-[#991B1B] hover:bg-[#7F1D1D] text-white text-xs sm:text-sm font-bold rounded-xl transition-colors inline-flex items-center justify-center gap-2 shadow-2xs cursor-pointer order-1 sm:order-2"
+            className="min-h-[42px] px-4 py-2.5 bg-gradient-to-r from-[#2457E8] to-[#101D49] hover:from-[#1b46bf] hover:to-[#0c1638] text-white text-xs sm:text-sm font-bold rounded-xl transition-all inline-flex items-center justify-center gap-2 shadow-sm hover:shadow-md cursor-pointer order-1 sm:order-2"
           >
             <span>Enviar retroalimentación</span>
             <ExternalLink className="w-4 h-4 shrink-0" />
