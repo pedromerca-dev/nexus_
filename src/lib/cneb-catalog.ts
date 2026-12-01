@@ -77,16 +77,34 @@ export interface RegistroDesempenoGrupo {
   [key: string]: unknown;
 }
 
+export interface FuenteCurricularV38 {
+  documento?: string;
+  archivo?: string;
+  pdf_paginas?: number[];
+  paginas_pdf?: number[];
+  paginas_impresas?: number[];
+  [key: string]: unknown;
+}
+
+export interface EstadoNormalizacionV38 {
+  definicion?: string;
+  capacidades?: string;
+  estandares_por_ciclo?: Partial<Record<CicloPrimaria, string>>;
+  desempenos_por_grado_agrupado?: Partial<Record<GrupoGrados, string>>;
+  desempenos_por_grupo_de_grados?: Partial<Record<GrupoGrados, string>>;
+  [key: string]: unknown;
+}
+
 export interface CompetenciaCurricularV38 {
   id: string | number;
   area_id?: string | number;
   area?: string | number;
   nombre: string;
-  fuente?: string;
+  fuente?: FuenteCurricularV38;
   paginas_con_estandares?: number[];
   paginas_con_desempenos?: number[];
   contenido_por_pagina?: unknown[];
-  estado_normalizacion?: string;
+  estado_normalizacion?: EstadoNormalizacionV38;
   paginas_por_ciclo?: Record<string, number[]>;
   paginas_por_grado?: Record<string, number[]>;
   definicion_oficial?: string;
