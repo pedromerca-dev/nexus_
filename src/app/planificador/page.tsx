@@ -969,6 +969,7 @@ export default function PlanificadorCurricularPage() {
     sesionesSugeridasContexto?: SesionSugeridaItem[];
     sesionSugeridaActual?: SesionSugeridaItem;
     contextoContinuidadRama: string;
+    matrizCurricularUnidadPadre?: NonNullable<ParametrosPlanificacionCNEB['matrizCurricularUnidadPadre']>;
   } => {
     const arbol = construirArbolDeRamas(conv);
     const pcaDoc = arbol.pcaPrincipal?.documento;
@@ -1046,6 +1047,21 @@ export default function PlanificadorCurricularPage() {
       itemUnidadEnPCA,
       sesionesSugeridasContexto,
       sesionSugeridaActual,
+      matrizCurricularUnidadPadre: unidadExistente?.propositosAprendizaje?.length
+        ? {
+            unidadNumero: unidadNum,
+            tituloUnidad: unidadExistente.tituloDocumento,
+            propositosAprendizaje: unidadExistente.propositosAprendizaje.map((item) => ({
+              competencia: item.competencia,
+              capacidades: [...item.capacidades],
+              estandarCiclo: item.estandarCiclo,
+              desempenosPrecisados: [...item.desempenosPrecisados],
+              criteriosEvaluacion: [...item.criteriosEvaluacion],
+              evidenciaAprendizaje: item.evidenciaAprendizaje,
+              instrumentoEvaluacion: item.instrumentoEvaluacion,
+            })),
+          }
+        : undefined,
       contextoContinuidadRama: bloquesContexto.join('\n\n'),
     };
   };
@@ -1334,6 +1350,7 @@ export default function PlanificadorCurricularPage() {
       itemUnidadEnPCA,
       sesionSugeridaActual,
       contextoContinuidadRama,
+      matrizCurricularUnidadPadre,
     } = construirContextoContinuidadDeRama(conversacionActiva, unidadNumero, sesionNumero);
 
     const esRegeneracion = Boolean(sesionExistente);
@@ -1374,6 +1391,7 @@ export default function PlanificadorCurricularPage() {
           sesionSugeridaActual?.duracion || '90 minutos'
         })`,
         contextoContinuidadRama,
+        matrizCurricularUnidadPadre,
         instruccionRegeneracion: esRegeneracion
           ? instruccionOpcional ||
             `Reajustar la Sesión ${sesionNumero} de la Unidad ${unidadNumero} fortaleciendo los procesos didácticos.`

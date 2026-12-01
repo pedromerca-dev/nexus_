@@ -516,6 +516,26 @@ export function validarPayloadCurricular(body: unknown): ValidacionResultado {
         typeof raw.contextoContinuidadRama === 'string' && raw.contextoContinuidadRama.trim()
           ? raw.contextoContinuidadRama.trim()
           : undefined,
+      matrizCurricularUnidadPadre: (() => {
+        const matriz: any = raw.matrizCurricularUnidadPadre;
+        if (!matriz || typeof matriz !== 'object' || !Array.isArray(matriz.propositosAprendizaje) || matriz.propositosAprendizaje.length === 0) return undefined;
+        const propositosAprendizaje = matriz.propositosAprendizaje
+          .filter((item: any) => item && typeof item.competencia === 'string' && Array.isArray(item.capacidades))
+          .map((item: any) => ({
+            competencia: String(item.competencia).trim(),
+            capacidades: item.capacidades.filter((v: unknown) => typeof v === 'string' && v.trim()).map((v: string) => v.trim()),
+            estandarCiclo: typeof item.estandarCiclo === 'string' ? item.estandarCiclo.trim() : '',
+            desempenosPrecisados: Array.isArray(item.desempenosPrecisados) ? item.desempenosPrecisados.filter((v: unknown) => typeof v === 'string' && v.trim()) : [],
+            criteriosEvaluacion: Array.isArray(item.criteriosEvaluacion) ? item.criteriosEvaluacion.filter((v: unknown) => typeof v === 'string' && v.trim()) : [],
+            evidenciaAprendizaje: typeof item.evidenciaAprendizaje === 'string' ? item.evidenciaAprendizaje.trim() : '',
+            instrumentoEvaluacion: typeof item.instrumentoEvaluacion === 'string' ? item.instrumentoEvaluacion.trim() : '',
+          }));
+        return propositosAprendizaje.length ? {
+          unidadNumero: Number(matriz.unidadNumero) || 1,
+          tituloUnidad: typeof matriz.tituloUnidad === 'string' ? matriz.tituloUnidad.trim() : '',
+          propositosAprendizaje,
+        } : undefined;
+      })(),
     },
   };
 }
@@ -1075,7 +1095,8 @@ function construirRespaldoContingenciaCNEB(
   const competenciaFocalizadaSesion = seleccionarCompetenciaParaSesion(
     areaInfo,
     numSesion,
-    `${params.tituloPersonalizado || ''} ${params.instruccionRegeneracion || ''}`
+    `${params.tituloPersonalizado || ''} ${params.instruccionRegeneracion || ''}`,
+    params.matrizCurricularUnidadPadre?.propositosAprendizaje?.[0]?.competencia
   );
 
   const tituloBase =
@@ -1219,7 +1240,8 @@ function construirRespaldoContingenciaCNEB(
           const compDeEstaSesion = seleccionarCompetenciaParaSesion(
             areaInfo,
             idx + 1,
-            `${ses.titulo} ${ses.proposito}`
+            `${ses.titulo} ${ses.proposito}`,
+            params.matrizCurricularUnidadPadre?.propositosAprendizaje?.[0]?.competencia
           );
           const capPrincipal = compDeEstaSesion.capacidades[0] || 'sus capacidades';
           return {
@@ -1674,24 +1696,35 @@ export async function generarDocumentoCurricularCore(
     const propositosNormalizados =
       Array.isArray(parsedInput.propositosAprendizaje) &&
       parsedInput.propositosAprendizaje.length > 0
-        ? parsedInput.propositosAprendizaje.map((item) => {
-            const claveCompetencia = (item?.competencia || '').normalize('NFD')
-              .replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
-            const fb = baseContingencia.propositosAprendizaje.find((base) =>
-              base.competencia.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim() === claveCompetencia
-            );
-            // Nunca completar una competencia con datos de otra por posición.
+        ? parsedInput.propositosAprendizaje.map((item, idx) => {
+            const normalizar = (v: string) => v.normalize('NFD').replace(/[\\u0300-\\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+            const heredados = params.tipoDocumento === 'SESION'
+              ? params.matrizCurricularUnidadPadre?.propositosAprendizaje || []
+              : [];
+            const competenciaSolicitada = textoSeguro(item?.competencia, heredados[idx]?.competencia || baseContingencia.propositosAprendizaje[idx % baseContingencia.propositosAprendizaje.length].competencia);
+            const fb = heredados.length
+              ? heredados.find((h) => normalizar(h.competencia) === normalizar(competenciaSolicitada))
+              : baseContingencia.propositosAprendizaje[idx % baseContingencia.propositosAprendizaje.length];
+            if (heredados.length && !fb) {
+              throw new Error(`La sesión intenta incorporar una competencia no heredada de la Unidad: "${competenciaSolicitada}".`);
+            }
+            const capacidadesIA = arrayTextoSeguro(item?.capacidades, fb?.capacidades || []);
+            if (heredados.length && capacidadesIA.some((cap) => !(fb?.capacidades || []).some((permitida) => normalizar(permitida) === normalizar(cap)))) {
+              throw new Error(`La sesión incluye capacidades que no pertenecen a la competencia heredada "${competenciaSolicitada}".`);
+            }
             return {
-              competencia: textoSeguro(item?.competencia, fb?.competencia ?? ''),
-              capacidades: arrayTextoSeguro(item?.capacidades, fb?.capacidades ?? []),
-              estandarCiclo: textoSeguro(item?.estandarCiclo, fb?.estandarCiclo ?? ''),
-              desempenosPrecisados: arrayTextoSeguro(item?.desempenosPrecisados, fb?.desempenosPrecisados ?? []),
-              criteriosEvaluacion: arrayTextoSeguro(item?.criteriosEvaluacion, fb?.criteriosEvaluacion ?? []),
-              evidenciaAprendizaje: textoSeguro(item?.evidenciaAprendizaje, fb?.evidenciaAprendizaje ?? ''),
-              instrumentoEvaluacion: textoSeguro(item?.instrumentoEvaluacion, fb?.instrumentoEvaluacion ?? ''),
+              competencia: fb?.competencia || competenciaSolicitada,
+              capacidades: capacidadesIA,
+              estandarCiclo: textoSeguro(item?.estandarCiclo, fb?.estandarCiclo || ''),
+              desempenosPrecisados: arrayTextoSeguro(item?.desempenosPrecisados, fb?.desempenosPrecisados || []),
+              criteriosEvaluacion: arrayTextoSeguro(item?.criteriosEvaluacion, fb?.criteriosEvaluacion || []),
+              evidenciaAprendizaje: textoSeguro(item?.evidenciaAprendizaje, fb?.evidenciaAprendizaje || ''),
+              instrumentoEvaluacion: textoSeguro(item?.instrumentoEvaluacion, fb?.instrumentoEvaluacion || ''),
             };
           })
-        : baseContingencia.propositosAprendizaje;
+        : params.tipoDocumento === 'SESION' && params.matrizCurricularUnidadPadre?.propositosAprendizaje?.length
+          ? params.matrizCurricularUnidadPadre.propositosAprendizaje
+          : baseContingencia.propositosAprendizaje;
 
     const transversalesNormalizadas =
       Array.isArray(parsedInput.competenciasTransversales) &&
@@ -1890,7 +1923,7 @@ export async function generarDocumentoCurricularCore(
       descripcionGeneralYCaracterizacion: textoSeguro(
         parsedInput.descripcionGeneralYCaracterizacion,
         baseContingencia.descripcionGeneralYCaracterizacion
-      ),
+      ).replace(/!/g, '→'),
       situacionSignificativa: {
         contextoReal: textoSeguro(
           parsedInput.situacionSignificativa?.contextoReal,

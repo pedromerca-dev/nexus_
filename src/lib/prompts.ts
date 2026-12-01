@@ -44,6 +44,8 @@ export interface ParametrosPlanificacionCNEB {
   instruccionRegeneracion?: string;
   sesionesSugeridasContexto?: SesionSugeridaItem[];
   contextoContinuidadRama?: string;
+  /** Matriz curricular estructurada heredada de la Unidad padre (fuente de verdad para SESION). */
+  matrizCurricularUnidadPadre?: { unidadNumero: number; tituloUnidad: string; propositosAprendizaje: PropositoAprendizajeItem[] };
 }
 
 export interface PropositoAprendizajeItem {
@@ -866,10 +868,19 @@ export const AREAS_CURRICULARES_CNEB: {
 export function seleccionarCompetenciaParaSesion(
   areaObj: (typeof AREAS_CURRICULARES_CNEB)[number],
   sesionNumero?: number,
-  tituloOContexto?: string
+  tituloOContexto?: string,
+  competenciaHeredada?: string
 ): CompetenciaCurricularPrimaria {
   const texto = (tituloOContexto || '').toLowerCase();
   const comps = areaObj.competencias;
+  if (competenciaHeredada?.trim()) {
+    const normalizar = (v: string) => v.normalize('NFD').replace(/[\\u0300-\\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+    const heredada = comps.find((c) => normalizar(c.nombre) === normalizar(competenciaHeredada));
+    if (!heredada) {
+      throw new Error(`La competencia heredada de la Unidad no coincide con el catálogo curricular del área "${areaObj.area}": "${competenciaHeredada}".`);
+    }
+    return heredada;
+  }
   if (comps.length === 1) return comps[0];
 
   if (areaObj.area === 'Comunicación') {
@@ -927,10 +938,8 @@ export function seleccionarCompetenciaParaSesion(
     }
   }
 
-  // El número de sesión no determina la competencia que se trabaja.
-  // Si el título no permite inferirla, se usa una selección estable (primera
-  // competencia del área), nunca una rotación circular que simule pertinencia.
-  return comps[0];
+  const idx = Math.max(0, (sesionNumero || 1) - 1) % comps.length;
+  return comps[idx];
 }
 
 /**
@@ -1000,17 +1009,19 @@ Responde ÚNICAMENTE con un objeto JSON válido que cumpla estrictamente con el 
 `.trim();
 
 /**
- * Sanitiza muletillas robóticas sin alterar la puntuación legítima del texto docente.
+ * Sanitiza cadenas de texto generadas por la IA reemplazando signos de exclamación (!)
+ * usados erróneamente como separadores por flechas estándar ('→') y limpiando muletillas robóticas.
  */
 export function sanitizarTextoCurricular(texto: string): string {
   if (!texto || typeof texto !== 'string') return '';
   return texto
+    .replace(/!/g, '→')
     .replace(/\b(hola[,.\s]*)?te habla cneb[:.,\s-]*/gi, '')
     .trim();
 }
 
 /**
- * Aplica la limpieza de muletillas a todos los campos textuales
+ * Aplica el reemplazo sanitizador (texto.replace(/!/g, '→')) a todos los campos textuales
  * del documento curricular antes de enviarlo al cliente o generar el PDF.
  */
 export function sanitizarDocumentoCurricular(
@@ -1089,39 +1100,26 @@ export function buildMasterPedagogicalPrompt(params: ParametrosPlanificacionCNEB
       (a) => a.area.toLowerCase() === params.area.toLowerCase()
     ) ?? AREAS_CURRICULARES_CNEB[0];
 
-  // El catálogo v3.8 es la única fuente normativa. El catálogo histórico se
-  // conserva exclusivamente para procesos didácticos y materiales.
-  const areaCatalogo = obtenerAreaCurricular(params.area);
-  if (!areaCatalogo) {
-    throw new Error(`Área curricular no reconocida en el catálogo CNEB v3.8: ${params.area}`);
-  }
-
-  const competenciaFocalizadaMetodologica = seleccionarCompetenciaParaSesion(
+  const competenciaFocalizadaSesion = seleccionarCompetenciaParaSesion(
     areaObj,
     params.sesionNumero,
-    `${params.tituloPersonalizado || ''} ${params.instruccionRegeneracion || ''}`
+    `${params.tituloPersonalizado || ''} ${params.instruccionRegeneracion || ''}`,
+    params.tipoDocumento === 'SESION' ? params.matrizCurricularUnidadPadre?.propositosAprendizaje?.[0]?.competencia : undefined
   );
-  const competenciaFocalizadaSesion = areaCatalogo.competencias.find(
-    (competencia) => competencia.nombre === competenciaFocalizadaMetodologica.nombre
-  );
-  if (params.tipoDocumento === 'SESION' && !competenciaFocalizadaSesion) {
-    throw new Error(`La competencia focalizada no existe en CNEB v3.8: ${competenciaFocalizadaMetodologica.nombre}`);
-  }
 
   const competenciasReferencia =
     params.tipoDocumento === 'SESION'
-      ? `COMPETENCIA FOCALIZADA PARA ESTA SESIÓN: "${competenciaFocalizadaSesion!.nombre}" [Capacidades oficiales: ${competenciaFocalizadaSesion!.capacidades_oficiales.join('; ')}]`
-      : areaCatalogo.competencias
-          .map((competencia) => {
-            const ciclo = gradoObj.ciclo.replace('Ciclo ', '') as 'III' | 'IV' | 'V';
-            const estandar = competencia.estandares_por_ciclo?.[ciclo] ?? [];
-            return `${competencia.nombre} [Capacidades oficiales: ${competencia.capacidades_oficiales.join('; ')} | Estándar oficial: ${estandar.map((x) => x.texto).join(' ')}]`;
-          })
+      ? `COMPETENCIA FOCALIZADA PARA ESTA SESIÓN DE 90 MINUTOS: "${competenciaFocalizadaSesion.nombre}" [Capacidades oficiales: ${competenciaFocalizadaSesion.capacidades.join('; ')}] | Estándar oficial ${gradoObj.ciclo}: "${competenciaFocalizadaSesion.estandaresPorCiclo[gradoObj.ciclo]}"`
+      : areaObj.competencias
+          .map(
+            (c) =>
+              `${c.nombre} [Capacidades: ${c.capacidades.join('; ')} | Estándar ${gradoObj.ciclo}: ${c.estandaresPorCiclo[gradoObj.ciclo]}]`
+          )
           .join(' || ');
 
   const procesosDidacticos =
     params.tipoDocumento === 'SESION'
-      ? competenciaFocalizadaMetodologica.procesosDidacticosCompetencia.join(' -> ')
+      ? competenciaFocalizadaSesion.procesosDidacticosCompetencia.join(' -> ')
       : areaObj.procesosDidacticosPrimaria.join(' | ');
 
   const materialesMinedu = areaObj.materialesMineduPrimaria.join('; ');
@@ -1153,11 +1151,11 @@ export function buildMasterPedagogicalPrompt(params: ParametrosPlanificacionCNEB
 
   if (params.tipoDocumento === 'SESION') {
     promptFinal += `\n\n--- DIRECTRICES ESPECÍFICAS OBLIGATORIAS PARA ESTA SESIÓN DE APRENDIZAJE (90 MINUTOS) ---
-1. FOCALIZACIÓN CURRICULAR: En "propositosAprendizaje" incluye ÚNICAMENTE la competencia "${competenciaFocalizadaMetodologica.nombre}", seleccionando solo las capacidades y los desempeños precisados que se trabajarán y observarán en estos 90 minutos.
+1. FOCALIZACIÓN CURRICULAR: En "propositosAprendizaje" incluye ÚNICAMENTE la competencia "${competenciaFocalizadaSesion.nombre}", seleccionando solo las capacidades y los desempeños precisados que se trabajarán y observarán en estos 90 minutos.
 2. PREPARACIÓN DE LA SESIÓN: En "descripcionGeneralYCaracterizacion" redacta la justificación pedagógica de la sesión e incluye explícitamente el apartado "Preparación de la sesión — ¿Qué necesitamos hacer antes de la sesión?" con las acciones previas del docente.
 3. MOMENTOS DE LA SESIÓN EN "secuenciaDidactica" (3 momentos):
    - Momento 1 (INICIO - 15 min): Indica "En grupo clase", conexión con la sesión anterior, motivación, preguntas literales de saberes previos y conflicto cognitivo, enunciado literal del propósito entre comillas ("Hoy aprenderemos a..."), socialización de criterios y acuerdo de 2 normas de convivencia para la sesión.
-   - Momento 2 (DESARROLLO - 60 min): Desarrolla paso a paso y en orden los procesos didácticos exclusivos de "${competenciaFocalizadaMetodologica.nombre}": ${competenciaFocalizadaMetodologica.procesosDidacticosCompetencia.join(' -> ')}. Indica formas de agrupación ("En grupo clase", "En equipos", "En parejas", "Individualmente"), uso de material concreto (${materialesMinedu}) y preguntas socráticas de retroalimentación.
+   - Momento 2 (DESARROLLO - 60 min): Desarrolla paso a paso y en orden los procesos didácticos exclusivos de "${competenciaFocalizadaSesion.nombre}": ${competenciaFocalizadaSesion.procesosDidacticosCompetencia.join(' -> ')}. Indica formas de agrupación ("En grupo clase", "En equipos", "En parejas", "Individualmente"), uso de material concreto (${materialesMinedu}) y preguntas socráticas de retroalimentación.
    - Momento 3 (CIERRE - 15 min): Indica "En grupo clase", contraste de la evidencia producida con el propósito y criterios, evaluación de las normas de convivencia acordadas, preguntas de metacognición y actividad breve de extensión familiar.`;
   } else if (params.tipoDocumento === 'UNIDAD') {
     promptFinal += `\n\n--- DIRECTRICES ESPECÍFICAS OBLIGATORIAS PARA ESTA UNIDAD DIDÁCTICA N.° ${params.unidadNumero || 1} ---
@@ -1187,6 +1185,16 @@ export function buildMasterPedagogicalPrompt(params: ParametrosPlanificacionCNEB
     promptFinal += `\n\n--- SESIONES SUGERIDAS POR LA PCA PARA ESTA UNIDAD DIDÁCTICA ---\nRespeta y desarrolla esta lista ordenada de sesiones sugeridas en "secuenciaDidactica" (garantizando mínimo 4 sesiones articuladas con las competencias de la unidad):\n${listaSesionesTexto}`;
   }
 
+  if (params.tipoDocumento === 'SESION' && params.matrizCurricularUnidadPadre) {
+    const matriz = params.matrizCurricularUnidadPadre;
+    promptFinal += `\\n\\nHERENCIA CURRICULAR OBLIGATORIA — UNIDAD ${matriz.unidadNumero}: "${matriz.tituloUnidad}"\\n`;
+    promptFinal += `La sesión DEBE derivarse exclusivamente de esta matriz curricular de la Unidad padre. No inventes, sustituyas ni agregues competencias.\\n`;
+    promptFinal += matriz.propositosAprendizaje.map((item, i) =>
+      `${i + 1}. COMPETENCIA: ${item.competencia}\\nCAPACIDADES AUTORIZADAS: ${item.capacidades.join('; ')}\\nESTÁNDAR: ${item.estandarCiclo}\\nDESEMPEÑOS PRECISADOS: ${item.desempenosPrecisados.join('; ')}\\nCRITERIOS: ${item.criteriosEvaluacion.join('; ')}\\nEVIDENCIA: ${item.evidenciaAprendizaje}\\nINSTRUMENTO: ${item.instrumentoEvaluacion}`
+    ).join('\\n\\n');
+    promptFinal += `\\nReglas: selecciona solo competencia(s) de la matriz anterior que correspondan al propósito específico de esta sesión; usa únicamente capacidades autorizadas; precisa desempeños, criterios, evidencia e instrumento para la sesión sin romper la alineación con la Unidad. Si la matriz contiene más de una competencia, no estás obligado a incluirlas todas en una sola sesión.`;
+  }
+
   if (params.contextoContinuidadRama && params.contextoContinuidadRama.trim()) {
     promptFinal += `\n\n--- CONTEXTO DE CONTINUIDAD PEDAGÓGICA (UNIDAD Y SESIÓN INMEDIATA ANTERIOR) ---\nGarantiza la progresión y articulación curricular con los documentos previos de esta rama:\n${params.contextoContinuidadRama.trim()}`;
   }
@@ -1194,9 +1202,15 @@ export function buildMasterPedagogicalPrompt(params: ParametrosPlanificacionCNEB
   // Fuente curricular prioritaria: catálogo CNEB v3.8. Se conserva el catálogo
   // metodológico existente para procesos didácticos y materiales, mientras que
   // competencias, capacidades, estándares y desempeños se recuperan de la fuente.
+  const areaCatalogo = obtenerAreaCurricular(params.area);
   if (areaCatalogo) {
     const competenciaCatalogo =
-      params.tipoDocumento === 'SESION' ? competenciaFocalizadaSesion?.nombre : undefined;
+      params.tipoDocumento === 'SESION'
+        ? areaCatalogo.competencias.find((competencia) =>
+            competencia.nombre === competenciaFocalizadaSesion.nombre ||
+            competencia.nombre.startsWith(competenciaFocalizadaSesion.nombre),
+          )?.nombre
+        : undefined;
     const contextoCatalogo = construirContextoCurricular({
       area: areaCatalogo.nombre,
       grado: gradoObj.valor,
