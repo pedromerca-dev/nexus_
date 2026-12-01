@@ -10,7 +10,7 @@
 import {
   construirContextoCurricular,
   obtenerAreaCurricular,
-} from './cneb-catalog';
+} from './cneb-catalog.ts';
 
 export type TipoDocumentoCurricular = 'PCA' | 'UNIDAD' | 'SESION';
 
