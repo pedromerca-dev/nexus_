@@ -11,7 +11,7 @@
  * - Una página que solo contiene encabezados no se presenta como desempeño.
  */
 
-import catalogoJson from './cneb-catalog.json';
+import catalogoJson from './cneb-catalog.json' with { type: 'json' };
 
 export type GradoPrimaria = '1.º' | '2.º' | '3.º' | '4.º' | '5.º' | '6.º';
 export type CicloPrimaria = 'III' | 'IV' | 'V';
