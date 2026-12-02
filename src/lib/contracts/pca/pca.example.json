@@ -1,0 +1,54 @@
+{
+  "metadata": {
+    "documentId": "00000000-0000-4000-8000-000000000001",
+    "documentType": "PCA",
+    "schemaVersion": "2.0.0",
+    "documentRevision": 1,
+    "parentDocument": null,
+    "curriculumCatalog": { "catalogId": "CNEB-PRIMARIA", "version": "3.8" },
+    "timestamps": { "createdAt": "2026-12-02T08:00:00.000Z", "updatedAt": "2026-12-02T08:00:00.000Z" },
+    "generation": { "provider": "gemini", "model": "modelo-ejemplo", "promptVersion": "pca-2.0.0", "status": "completed" }
+  },
+  "content": {
+    "identification": {
+      "institution": { "name": "Institución Educativa de ejemplo", "regionalDirectorate": "DRE La Libertad", "localManagementUnit": "UGEL Trujillo" },
+      "academic": { "level": "Primaria", "grade": "5.°", "cycle": "V", "area": "Comunicación", "academicYear": 2026, "sections": ["A"] },
+      "staff": { "teacher": "Nombre del docente", "principal": "Nombre del director" },
+      "calendar": { "totalWeeks": 39, "weeklyHours": 6, "terms": 4 }
+    },
+    "pedagogicalContext": {
+      "generalDescription": "Caracterización general del grupo basada en información diagnóstica disponible.",
+      "studentCharacteristics": ["Ejemplo de característica observada"],
+      "learningNeeds": [{ "description": "Necesidad identificada", "evidenceSource": "Evaluación diagnóstica" }],
+      "diagnosticFindings": [{ "description": "Hallazgo de ejemplo", "source": "Evaluación de entrada" }]
+    },
+    "annualLearningChallenge": {
+      "context": "Contexto de la institución y comunidad.",
+      "problematicSituation": "Situación que requiere intervención pedagógica.",
+      "guidingQuestion": "¿Qué podemos hacer para afrontar esta situación?",
+      "annualProduct": "Producto integrador anual"
+    },
+    "learningPurposes": [{
+      "competency": { "catalogRef": { "catalogId": "CNEB-PRIMARIA", "entityType": "competency", "entityId": "REEMPLAZAR-POR-ID-REAL" }, "officialName": "Reemplazar por denominación oficial del catálogo" },
+      "capacities": [{ "catalogRef": { "catalogId": "CNEB-PRIMARIA", "entityType": "capacity", "entityId": "REEMPLAZAR-POR-ID-REAL" }, "officialName": "Reemplazar por capacidad oficial" }],
+      "standard": { "catalogRef": { "catalogId": "CNEB-PRIMARIA", "entityType": "standard", "entityId": "REEMPLAZAR-POR-ID-REAL" }, "officialDescription": "Reemplazar por texto oficial del estándar." },
+      "performances": [{ "catalogRef": { "catalogId": "CNEB-PRIMARIA", "entityType": "performance", "entityId": "REEMPLAZAR-POR-ID-REAL" }, "officialDescription": "Reemplazar por desempeño de referencia.", "contextualizedDescription": "Desempeño contextualizado para el contexto anual." }],
+      "assessmentCriteria": [{ "criterionId": "criterion-001", "description": "Criterio de evaluación" }],
+      "learningEvidence": [{ "evidenceId": "evidence-001", "description": "Evidencia de aprendizaje" }],
+      "assessmentInstruments": [{ "instrumentId": "instrument-001", "name": "Lista de cotejo" }]
+    }],
+    "transversalCompetencies": [],
+    "transversalApproaches": [],
+    "annualOrganization": [{
+      "unitId": "unit-001", "unitNumber": 1, "title": "Título de la unidad", "term": 1,
+      "duration": { "weeks": 5, "startWeek": 1, "endWeek": 5 },
+      "purpose": "Propósito de aprendizaje de la unidad.",
+      "learningChallenge": { "context": "Contexto específico.", "challenge": "Reto de aprendizaje.", "integrativeProduct": "Producto de la unidad." },
+      "learningPurposeRefs": [{ "competencyId": "REEMPLAZAR-POR-ID-REAL", "performanceIds": ["REEMPLAZAR-POR-ID-REAL"] }],
+      "strategicActivities": [], "educationalResources": [],
+      "suggestedSessions": [{ "sessionId": "suggested-session-001", "order": 1, "title": "Título de la sesión", "purpose": "Propósito de la sesión", "durationMinutes": 90 }]
+    }],
+    "assessmentStrategy": { "diagnostic": [], "formative": [], "summative": [], "feedbackStrategies": [], "decisionMakingGuidelines": [] },
+    "educationalResources": { "teacherResources": [], "studentResources": [], "normativeReferences": [], "complementaryReferences": [] }
+  }
+}
