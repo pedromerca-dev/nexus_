@@ -7,7 +7,16 @@ export type GenerationProvider = 'gemini' | 'groq' | 'openrouter' | 'openai' | '
 export interface CatalogReference {
   catalogId: string;
   entityType: 'area' | 'competency' | 'capacity' | 'standard' | 'performance' | 'transversalCompetency' | 'transversalApproach';
-  entityId: string;
+  /** Solo existe cuando el catálogo proporciona un ID estable real. */
+  entityId?: string;
+  /** Localizador de origen cuando la entidad no tiene ID propio en la fuente. */
+  sourceLocator?: {
+    areaId?: string;
+    competencyId?: string;
+    cycle?: 'III' | 'IV' | 'V';
+    grade?: '1.º' | '2.º' | '3.º' | '4.º' | '5.º' | '6.º';
+    pdfPage?: number;
+  };
 }
 
 export interface ParentDocumentReference {
