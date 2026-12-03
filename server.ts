@@ -154,28 +154,59 @@ async function startServer() {
         migracionV2,
       });
     } catch (error) {
-      console.warn('[Server] Controlando excepción en POST /api/generar-documento.');
-      const mensajeSaturacion503 =
-        'Todos los proveedores de IA se encuentran saturados. Por favor, reintenta en unos segundos.';
-      const mensajeError =
-        error instanceof Error && error.message ? error.message : mensajeSaturacion503;
-      const errConDebug = error as {
+      const err = error as {
+        name?: string;
+        message?: string;
+        status?: number;
         debugError?: string;
-        diagnosticoClaves?: { GEMINI: string; GROQ: string; OPENROUTER: string };
+        diagnosticoClaves?: Record<string, string | undefined>;
       } | null;
-      const debugError =
-        typeof errConDebug?.debugError === 'string' && errConDebug.debugError.length > 0
-          ? errConDebug.debugError
-          : mensajeError;
+      const mensajeInterno = error instanceof Error ? error.message : String(error);
+      const esInconsistenciaCurricular =
+        err?.name === 'ErrorInconsistenciaCurricular' ||
+        /La sesión intenta incorporar una competencia no heredada|La sesión incluye capacidades que no pertenecen/i.test(mensajeInterno);
+      const esAltaDemanda = err?.name === 'ErrorAltaDemandaIA' || err?.status === 503;
 
-      res.status(503).json({
+      // Los detalles técnicos y diagnósticos de proveedores permanecen exclusivamente
+      // en los logs del servidor. Nunca se devuelven al navegador del docente.
+      console.error('[API generar-documento] Fallo controlado', {
+        category: esInconsistenciaCurricular ? 'CURRICULAR_VALIDATION' : esAltaDemanda ? 'AI_PROVIDER' : 'INTERNAL',
+        message: mensajeInterno,
+        providerDiagnostics: err?.diagnosticoClaves,
+        stack: error instanceof Error ? error.stack : undefined,
+      });
+
+      if (esInconsistenciaCurricular) {
+        res.status(422).json({
+          ok: false,
+          success: false,
+          status: 422,
+          code: 'CURRICULAR_VALIDATION_FAILED',
+          error: 'No pudimos completar esta sesión porque la respuesta generada no respetó la planificación de la unidad. Inténtalo nuevamente; tus documentos anteriores se mantienen guardados.',
+          message: 'No se pudo validar la coherencia curricular de la sesión.',
+        });
+        return;
+      }
+
+      if (esAltaDemanda) {
+        res.status(503).json({
+          ok: false,
+          success: false,
+          status: 503,
+          code: 'AI_TEMPORARILY_UNAVAILABLE',
+          error: 'En este momento no podemos completar la generación. Tus documentos guardados no se han modificado. Inténtalo nuevamente en unos momentos.',
+          message: 'Servicio de generación temporalmente no disponible.',
+        });
+        return;
+      }
+
+      res.status(500).json({
         ok: false,
         success: false,
-        status: 503,
-        error: mensajeError.includes('saturados') ? mensajeError : mensajeSaturacion503,
-        message: mensajeSaturacion503,
-        debugError,
-        diagnosticoClaves: errConDebug?.diagnosticoClaves,
+        status: 500,
+        code: 'DOCUMENT_GENERATION_FAILED',
+        error: 'Ocurrió un inconveniente al generar el documento. Tus avances guardados se mantienen. Inténtalo nuevamente.',
+        message: 'No se pudo completar la generación del documento.',
       });
     }
   });

@@ -914,9 +914,8 @@ export default function PlanificadorCurricularPage() {
         throw new Error(MENSAJE_ALTA_DEMANDA_503);
       }
 
-      if (result.debugError) {
-        setDebugErrorDetalle(result.debugError);
-      }
+      // Los diagnósticos técnicos se registran en el servidor; no se muestran al docente.
+      setDebugErrorDetalle(null);
 
       if (response.status === 503 || response.status === 429) {
         setIsGenerating(false);
@@ -2186,18 +2185,6 @@ export default function PlanificadorCurricularPage() {
                 Cerrar
               </button>
             </div>
-            {debugErrorDetalle && (
-              <div className="bg-white/90 border border-red-200 rounded-lg px-3 py-2 text-[11px] font-mono text-red-950 space-y-1">
-                <div className="font-sans font-bold text-red-800 uppercase tracking-wider text-[10px]">
-                  Diagnóstico de Proveedores de IA (debugError):
-                </div>
-                {debugErrorDetalle.split(' | ').map((item, idx) => (
-                  <div key={idx} className="break-words leading-relaxed">
-                    • {item}
-                  </div>
-                ))}
-              </div>
-            )}
           </div>
         )}
 
