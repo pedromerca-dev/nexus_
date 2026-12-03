@@ -57,7 +57,30 @@ async function startServer() {
     res.status(200).send('OK');
   });
 
-  // 2. Ruta API: POST /api/generar-documento
+  // 2. Validación explícita del contrato PCA V2 (sin alterar el flujo legacy de generación).
+  app.post('/api/validar-pca-v2', async (req, res) => {
+    try {
+      const { validatePcaV2Document } = await import('./src/lib/curriculum/services/pca-v2-validation.service.ts');
+      const resultado = validatePcaV2Document(req.body);
+
+      res.status(resultado.valid ? 200 : 422).json({
+        ok: resultado.valid,
+        success: resultado.valid,
+        ...resultado,
+      });
+    } catch (error) {
+      const message = error instanceof Error ? error.message : 'Error interno al validar el PCA V2.';
+      console.error('[Server] Error en POST /api/validar-pca-v2:', error);
+      res.status(500).json({
+        ok: false,
+        success: false,
+        error: 'No se pudo ejecutar la validación del PCA V2.',
+        debugError: message,
+      });
+    }
+  });
+
+  // 3. Ruta API existente: POST /api/generar-documento (se conserva sin cambios).
   app.post('/api/generar-documento', async (req, res) => {
     try {
       const {
@@ -119,7 +142,7 @@ async function startServer() {
     }
   });
 
-  // 3. Servir interfaz SPA: Vite middleware en desarrollo y dist/ en producción
+  // 4. Servir interfaz SPA: Vite middleware en desarrollo y dist/ en producción
   const distPath = path.resolve(__dirname, 'dist');
   const distIndexHtml = path.join(distPath, 'index.html');
 
@@ -137,7 +160,7 @@ async function startServer() {
     });
   }
 
-  // 4. Escuchar explícitamente en 0.0.0.0 y process.env.PORT || 3000 de forma inmediata
+  // 5. Escuchar explícitamente en 0.0.0.0 y process.env.PORT || 3000 de forma inmediata
   app.listen(PORT, HOST, () => {
     console.log(`CNEB Planificador Curricular ejecutándose en http://${HOST}:${PORT}`);
   });
