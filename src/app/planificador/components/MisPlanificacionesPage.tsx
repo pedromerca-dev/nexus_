@@ -1,0 +1,264 @@
+'use client';
+
+import React, { useMemo, useState } from 'react';
+import {
+  ArrowRight,
+  BookOpen,
+  CalendarDays,
+  CheckCircle2,
+  Clock3,
+  FileText,
+  FolderOpen,
+  MessageSquarePlus,
+  Plus,
+  Search,
+} from 'lucide-react';
+import {
+  ConversacionPlanificacion,
+  construirArbolDeRamas,
+} from './SidebarArbolProyectos';
+
+interface MisPlanificacionesPageProps {
+  historial: ConversacionPlanificacion[];
+  onAbrirProyecto: (proyectoId: string) => void;
+  onNuevaPlanificacion: () => void;
+  onEnviarRetroalimentacion: () => void;
+  onSobreNexus: () => void;
+}
+
+function formatearFecha(fecha?: string): string {
+  if (!fecha) return 'Sin fecha registrada';
+  const parsed = new Date(fecha);
+  if (Number.isNaN(parsed.getTime())) return fecha;
+  return new Intl.DateTimeFormat('es-PE', {
+    day: '2-digit',
+    month: 'short',
+    year: 'numeric',
+  }).format(parsed);
+}
+
+export function MisPlanificacionesPage({
+  historial,
+  onAbrirProyecto,
+  onNuevaPlanificacion,
+  onEnviarRetroalimentacion,
+  onSobreNexus,
+}: MisPlanificacionesPageProps) {
+  const [busqueda, setBusqueda] = useState('');
+  const [filtro, setFiltro] = useState<'todas' | 'completas' | 'borradores'>('todas');
+
+  const proyectos = useMemo(() => {
+    return [...historial]
+      .map((proyecto) => {
+        const arbol = construirArbolDeRamas(proyecto);
+        const documentos = proyecto.mensajes
+          .filter((mensaje) => mensaje.rol === 'assistant' && mensaje.documento)
+          .map((mensaje) => mensaje.documento!);
+        const cantidadUnidades = arbol.unidades.length;
+        const cantidadSesiones = arbol.unidades.reduce(
+          (total, unidad) => total + unidad.sesionesHijas.length,
+          0
+        );
+        const tienePCA = Boolean(arbol.pcaPrincipal);
+        const completo = tienePCA && cantidadUnidades > 0;
+        return {
+          proyecto,
+          documentos,
+          cantidadUnidades,
+          cantidadSesiones,
+          tienePCA,
+          completo,
+          ultimaActualizacion: proyecto.fechaActualizacion,
+        };
+      })
+      .filter((item) => {
+        const termino = busqueda.trim().toLocaleLowerCase('es');
+        const coincide = !termino || [
+          item.proyecto.tituloSidebar,
+          item.proyecto.parametrosBase.grado,
+          item.proyecto.parametrosBase.area,
+        ].some((valor) => String(valor || '').toLocaleLowerCase('es').includes(termino));
+        const coincideFiltro =
+          filtro === 'todas' ||
+          (filtro === 'completas' && item.completo) ||
+          (filtro === 'borradores' && !item.completo);
+        return coincide && coincideFiltro;
+      })
+      .sort((a, b) => {
+        const fechaA = new Date(a.ultimaActualizacion || 0).getTime() || 0;
+        const fechaB = new Date(b.ultimaActualizacion || 0).getTime() || 0;
+        return fechaB - fechaA;
+      });
+  }, [historial, busqueda, filtro]);
+
+  return (
+    <main className="flex-1 min-h-0 overflow-y-auto bg-[#F6F8FC]">
+      <div className="max-w-6xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-8 sm:py-10 space-y-7">
+        <section className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div className="space-y-2">
+            <div className="inline-flex items-center gap-2 rounded-full border border-[#2457E8]/15 bg-[#2457E8]/5 px-3 py-1 text-[11px] font-semibold tracking-wide text-[#2457E8]">
+              <FolderOpen className="w-3.5 h-3.5" /> ESPACIO DE TRABAJO
+            </div>
+            <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#101D49]">
+              Mis planificaciones
+            </h1>
+            <p className="text-sm text-[#64748B] max-w-2xl">
+              Organiza tus proyectos curriculares y continúa trabajando donde los dejaste.
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={onNuevaPlanificacion}
+            className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#2457E8] to-[#5935D8] px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:brightness-105 focus:outline-none focus:ring-2 focus:ring-[#2457E8]/30"
+          >
+            <Plus className="w-4 h-4" /> Nueva planificación
+          </button>
+        </section>
+
+        <section className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div className="rounded-2xl border border-[#E5EAF3] bg-white p-4 shadow-sm">
+            <div className="flex items-center justify-between text-[#64748B] text-xs font-medium">
+              Proyectos guardados <FolderOpen className="w-4 h-4 text-[#2457E8]" />
+            </div>
+            <p className="mt-2 text-2xl font-bold text-[#101D49]">{historial.length}</p>
+          </div>
+          <div className="rounded-2xl border border-[#E5EAF3] bg-white p-4 shadow-sm">
+            <div className="flex items-center justify-between text-[#64748B] text-xs font-medium">
+              Unidades creadas <BookOpen className="w-4 h-4 text-[#2457E8]" />
+            </div>
+            <p className="mt-2 text-2xl font-bold text-[#101D49]">
+              {historial.reduce((total, p) => total + construirArbolDeRamas(p).unidades.length, 0)}
+            </p>
+          </div>
+          <div className="rounded-2xl border border-[#E5EAF3] bg-white p-4 shadow-sm">
+            <div className="flex items-center justify-between text-[#64748B] text-xs font-medium">
+              Sesiones creadas <FileText className="w-4 h-4 text-[#2457E8]" />
+            </div>
+            <p className="mt-2 text-2xl font-bold text-[#101D49]">
+              {historial.reduce(
+                (total, p) => total + construirArbolDeRamas(p).unidades.reduce((n, u) => n + u.sesionesHijas.length, 0),
+                0
+              )}
+            </p>
+          </div>
+        </section>
+
+        <section className="rounded-2xl border border-[#E5EAF3] bg-white p-3 sm:p-4 shadow-sm space-y-4">
+          <div className="flex flex-col sm:flex-row gap-3 sm:items-center justify-between">
+            <div className="relative flex-1 max-w-lg">
+              <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#94A3B8]" />
+              <input
+                value={busqueda}
+                onChange={(event) => setBusqueda(event.target.value)}
+                placeholder="Buscar por proyecto, grado o área..."
+                className="w-full min-h-10 rounded-xl border border-[#E5EAF3] bg-[#F8FAFD] pl-9 pr-3 text-sm text-[#101D49] outline-none transition focus:border-[#2457E8] focus:ring-2 focus:ring-[#2457E8]/10"
+                aria-label="Buscar planificaciones"
+              />
+            </div>
+            <div className="flex items-center gap-1 rounded-xl bg-[#F6F8FC] p-1 self-start sm:self-auto">
+              {([
+                ['todas', 'Todas'],
+                ['completas', 'Con PCA y unidades'],
+                ['borradores', 'En proceso'],
+              ] as const).map(([value, label]) => (
+                <button
+                  key={value}
+                  type="button"
+                  onClick={() => setFiltro(value)}
+                  className={`rounded-lg px-3 py-2 text-[11px] font-semibold transition ${
+                    filtro === value
+                      ? 'bg-white text-[#101D49] shadow-sm'
+                      : 'text-[#64748B] hover:text-[#101D49]'
+                  }`}
+                >
+                  {label}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          {proyectos.length === 0 ? (
+            <div className="rounded-xl border border-dashed border-[#D7DFEC] bg-[#FAFBFE] px-5 py-12 text-center">
+              <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-[#2457E8]/8 text-[#2457E8]">
+                <FolderOpen className="w-6 h-6" />
+              </div>
+              <h2 className="mt-4 text-base font-bold text-[#101D49]">
+                {historial.length === 0 ? 'Aún no tienes planificaciones' : 'No encontramos resultados'}
+              </h2>
+              <p className="mx-auto mt-1 max-w-md text-sm text-[#64748B]">
+                {historial.length === 0
+                  ? 'Crea tu primer proyecto curricular. Se guardará en este espacio de trabajo para que puedas continuarlo después.'
+                  : 'Prueba con otro término o cambia el filtro para ver tus proyectos.'}
+              </p>
+              {historial.length === 0 && (
+                <button
+                  type="button"
+                  onClick={onNuevaPlanificacion}
+                  className="mt-5 inline-flex items-center gap-2 rounded-xl bg-[#2457E8] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#1D4ED8]"
+                >
+                  <Plus className="w-4 h-4" /> Crear planificación
+                </button>
+              )}
+            </div>
+          ) : (
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-3">
+              {proyectos.map((item) => (
+                <article
+                  key={item.proyecto.id}
+                  className="group rounded-xl border border-[#E5EAF3] bg-white p-4 transition hover:border-[#2457E8]/35 hover:shadow-md"
+                >
+                  <div className="flex items-start justify-between gap-3">
+                    <div className="min-w-0">
+                      <div className="flex flex-wrap items-center gap-2 mb-2">
+                        <span className="rounded-md bg-[#2457E8]/8 px-2 py-1 text-[10px] font-bold uppercase tracking-wide text-[#2457E8]">
+                          {item.proyecto.parametrosBase.nivel || 'Primaria'}
+                        </span>
+                        <span className="text-[10px] text-[#64748B]">
+                          {item.proyecto.parametrosBase.grado} · {item.proyecto.parametrosBase.area}
+                        </span>
+                      </div>
+                      <h3 className="text-sm font-bold leading-snug text-[#101D49]">
+                        {item.proyecto.tituloSidebar || 'Proyecto curricular sin título'}
+                      </h3>
+                    </div>
+                    <span className={`inline-flex shrink-0 items-center gap-1 rounded-full px-2 py-1 text-[10px] font-semibold ${item.completo ? 'bg-emerald-50 text-emerald-700' : 'bg-amber-50 text-amber-700'}`}>
+                      {item.completo ? <CheckCircle2 className="w-3 h-3" /> : <Clock3 className="w-3 h-3" />}
+                      {item.completo ? 'Con PCA y unidades' : 'En proceso'}
+                    </span>
+                  </div>
+                  <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-[11px] text-[#64748B]">
+                    <span className="inline-flex items-center gap-1"><CalendarDays className="w-3.5 h-3.5" /> Actualizado {formatearFecha(item.ultimaActualizacion)}</span>
+                    <span>{item.cantidadUnidades} unidades</span>
+                    <span>{item.cantidadSesiones} sesiones</span>
+                  </div>
+                  <div className="mt-4 flex items-center justify-between border-t border-[#EEF1F6] pt-3">
+                    <span className="text-[10px] text-[#64748B]">{item.documentos.length} documentos curriculares</span>
+                    <button
+                      type="button"
+                      onClick={() => onAbrirProyecto(item.proyecto.id)}
+                      className="inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-xs font-semibold text-[#2457E8] transition hover:bg-[#2457E8]/5"
+                    >
+                      Continuar <ArrowRight className="w-3.5 h-3.5" />
+                    </button>
+                  </div>
+                </article>
+              ))}
+            </div>
+          )}
+        </section>
+
+        <footer className="flex flex-col sm:flex-row items-center justify-between gap-3 px-1 pb-3 text-xs text-[#64748B]">
+          <button type="button" onClick={onSobreNexus} className="font-semibold text-[#64748B] hover:text-[#101D49]">Sobre NEXUS</button>
+          <span>¿Tienes una sugerencia o encontraste un problema?</span>
+          <button
+            type="button"
+            onClick={onEnviarRetroalimentacion}
+            className="inline-flex items-center gap-2 font-semibold text-[#2457E8] hover:text-[#5935D8]"
+          >
+            <MessageSquarePlus className="w-4 h-4" /> Enviar retroalimentación
+          </button>
+        </footer>
+      </div>
+    </main>
+  );
+}

@@ -95,6 +95,7 @@ import { ModalRetroalimentacionObligatoria } from './components/ModalRetroalimen
 import { ModalConfiguradorCurricular } from './components/ModalConfiguradorCurricular';
 import { ModalSeleccionProyectoRama } from './components/ModalSeleccionProyectoRama';
 import { NexusLogo } from './components/NexusLogo';
+import { MisPlanificacionesPage } from './components/MisPlanificacionesPage';
 
 const MENSAJE_BLOQUEO_MULTITAREA =
   'Hay una generación en curso. Por favor espera unos segundos a que finalice para cambiar de proyecto o sección.';
@@ -230,6 +231,8 @@ export default function PlanificadorCurricularPage() {
   // 1. Estado del Sidebar (Escritorio vs Cajón Móvil), Beta y Retroalimentación
   const [sidebarAbierto, setSidebarAbierto] = useState<boolean>(true);
   const [sidebarMovilAbierto, setSidebarMovilAbierto] = useState<boolean>(false);
+  const [vistaPrincipal, setVistaPrincipal] = useState<'planificador' | 'mis-planificaciones'>('planificador');
+  const [sobreNexusAbierto, setSobreNexusAbierto] = useState(false);
   const [avisoBetaDescartado, setAvisoBetaDescartado] = useState<boolean>(() =>
     cargarEstadoAvisoBetaDescartado()
   );
@@ -1805,7 +1808,7 @@ export default function PlanificadorCurricularPage() {
 
       {/* SIDEBAR IZQUIERDO: ÁRBOL DESPLEGABLE DE PROYECTOS PCA (TREE VIEW EN ESCRITORIO Y CAJÓN EN MÓVIL) */}
       {/* SIDEBAR IZQUIERDO: ÁRBOL DESPLEGABLE DE PROYECTOS PCA (TREE VIEW EN ESCRITORIO Y CAJÓN EN MÓVIL) */}
-      <SidebarArbolProyectos
+      {vistaPrincipal === 'planificador' && <SidebarArbolProyectos
         abierto={sidebarAbierto}
         abiertoMovil={sidebarMovilAbierto}
         onCerrarMovil={() => setSidebarMovilAbierto(false)}
@@ -1826,7 +1829,7 @@ export default function PlanificadorCurricularPage() {
         onSolicitarImportarJson={() => mainFileInputRef.current?.click()}
         onLimpiarEspacioTrabajo={handleLimpiarEspacioTrabajo}
         onAbrirRetroalimentacion={handleAbrirFormularioFeedback}
-      />
+      />}
 
       {/* ÁREA PRINCIPAL CONVERSACIONAL */}
       <div className="flex-1 flex flex-col min-w-0 w-full h-full bg-[#F6F8FC]">
@@ -1838,7 +1841,7 @@ export default function PlanificadorCurricularPage() {
               type="button"
               onClick={() => setSidebarMovilAbierto((prev) => !prev)}
               aria-expanded={sidebarMovilAbierto}
-              className="md:hidden min-h-[38px] px-2.5 py-1.5 rounded-xl bg-[#F6F8FC] hover:bg-[#E5EAF3] text-[#101D49] text-xs font-semibold flex items-center gap-1.5 shrink-0 cursor-pointer shadow-2xs"
+              className={`md:hidden min-h-[38px] ${vistaPrincipal === 'mis-planificaciones' ? 'hidden' : 'flex'} px-2.5 py-1.5 rounded-xl bg-[#F6F8FC] hover:bg-[#E5EAF3] text-[#101D49] text-xs font-semibold items-center gap-1.5 shrink-0 cursor-pointer shadow-2xs`}
               title="Abrir o cerrar el árbol de proyectos PCA"
             >
               <PanelLeft className="w-4 h-4 text-[#2457E8]" />
@@ -1849,23 +1852,25 @@ export default function PlanificadorCurricularPage() {
             <button
               type="button"
               onClick={() => setSidebarAbierto(!sidebarAbierto)}
-              className="hidden md:inline-flex p-2 rounded-xl text-slate-600 hover:text-[#101D49] hover:bg-[#F6F8FC] transition-colors cursor-pointer shrink-0 border border-transparent hover:border-[#E5EAF3]"
+              className={`hidden md:inline-flex p-2 rounded-xl ${vistaPrincipal === 'mis-planificaciones' ? 'hidden' : ''} text-slate-600 hover:text-[#101D49] hover:bg-[#F6F8FC] transition-colors cursor-pointer shrink-0 border border-transparent hover:border-[#E5EAF3]`}
               title={sidebarAbierto ? 'Contraer panel lateral' : 'Mostrar panel lateral'}
             >
               <PanelLeft className="w-4 h-4 text-[#2457E8]" />
             </button>
 
             {/* Logo en topbar cuando el sidebar está cerrado en escritorio */}
-            {!sidebarAbierto && (
-              <div className="hidden md:flex items-center shrink-0 pr-2 border-r border-[#E5EAF3]">
-                <NexusLogo size="sm" onClick={() => handleNuevaPlanificacion()} />
+            {(!sidebarAbierto || vistaPrincipal === 'mis-planificaciones') && (
+              <div className="flex items-center shrink-0 pr-2 border-r border-[#E5EAF3]">
+                <NexusLogo size="sm" onClick={() => { setVistaPrincipal('planificador'); handleNuevaPlanificacion(); }} />
               </div>
             )}
 
             <div className="flex items-center gap-2 min-w-0 truncate">
-              <span className="hidden sm:inline-flex items-center px-2 py-0.5 rounded text-[11px] font-bold bg-[#101D49] text-white tracking-wide shrink-0">
-                CNEB · PRIMARIA
-              </span>
+              {vistaPrincipal === 'planificador' && (
+                <span className="hidden sm:inline-flex items-center px-2 py-0.5 rounded text-[11px] font-bold bg-[#101D49] text-white tracking-wide shrink-0">
+                  CNEB · PRIMARIA
+                </span>
+              )}
               <span
                 className="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-mono font-bold uppercase tracking-wider bg-[#2457E8]/10 text-[#2457E8] border border-[#2457E8]/20 shrink-0"
                 title="Versión Beta en fase de prueba y mejora continua"
@@ -1873,27 +1878,24 @@ export default function PlanificadorCurricularPage() {
                 BETA
               </span>
               <h1 className="text-xs sm:text-sm font-bold text-[#101D49] truncate font-display">
-                {conversacionActiva
-                  ? conversacionActiva.tituloSidebar
-                  : 'Nuevo Proyecto de Planificación Curricular'}
+                {vistaPrincipal === 'mis-planificaciones'
+                  ? 'Mis planificaciones'
+                  : conversacionActiva
+                    ? conversacionActiva.tituloSidebar
+                    : 'Planificador curricular'}
               </h1>
             </div>
           </div>
 
-          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
-            {/* Si no hay proyecto activo: Botón de retroalimentación directo en la bienvenida */}
-            {!conversacionActiva && (
-              <button
-                type="button"
-                onClick={() => setModalFeedbackAbierto(true)}
-                className="min-h-[36px] px-2.5 sm:px-3.5 py-1.5 rounded-xl text-xs font-semibold border bg-white text-[#101D49] border-[#E5EAF3] hover:border-[#2457E8]/40 hover:bg-[#F6F8FC] transition-all flex items-center gap-1.5 cursor-pointer shadow-nexus-sm"
-                title="Enviar retroalimentación sobre la plataforma o sugerir mejoras"
-              >
-                <MessageSquarePlus className="w-3.5 h-3.5 text-[#2457E8] shrink-0" />
-                <span className="hidden sm:inline">Retroalimentación</span>
-              </button>
-            )}
+          <nav aria-label="Navegación principal" className="flex items-center gap-0.5 sm:gap-1 rounded-xl bg-[#F6F8FC] p-0.5 sm:p-1 border border-[#E5EAF3] shrink-0">
+            <button type="button" onClick={() => setVistaPrincipal('planificador')} className={`px-2 sm:px-3 py-2 rounded-lg text-[10px] sm:text-xs font-semibold transition-colors ${vistaPrincipal === 'planificador' ? 'bg-white text-[#101D49] shadow-sm' : 'text-[#64748B] hover:text-[#101D49]'}`}>Planificador</button>
+            <button type="button" onClick={() => setVistaPrincipal('mis-planificaciones')} className={`px-2 sm:px-3 py-2 rounded-lg text-[10px] sm:text-xs font-semibold transition-colors ${vistaPrincipal === 'mis-planificaciones' ? 'bg-white text-[#101D49] shadow-sm' : 'text-[#64748B] hover:text-[#101D49]'}`}>Mis planificaciones</button>
+          </nav>
 
+          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+            <button type="button" onClick={() => setModalFeedbackAbierto(true)} className="min-h-[36px] px-2.5 sm:px-3 py-1.5 rounded-xl text-xs font-semibold border bg-white text-[#101D49] border-[#E5EAF3] hover:border-[#2457E8]/40 hover:bg-[#F6F8FC] transition-all flex items-center gap-1.5 cursor-pointer shadow-nexus-sm" title="Enviar retroalimentación">
+              <MessageSquarePlus className="w-3.5 h-3.5 text-[#2457E8]" /><span className="hidden sm:inline">Ayuda / Feedback</span>
+            </button>
             {/* Acciones principales cuando hay un proyecto activo */}
             {conversacionActiva && (
               <>
@@ -2198,7 +2200,21 @@ export default function PlanificadorCurricularPage() {
         )}
 
         {/* CONTENIDO CENTRAL: FORMULARIO DE NUEVO PROYECTO O WORKSPACE CONVERSACIONAL */}
-        {!conversacionActiva ? (
+        {vistaPrincipal === 'mis-planificaciones' ? (
+          <MisPlanificacionesPage
+            historial={historial}
+            onAbrirProyecto={(proyectoId) => {
+              handleSeleccionarProyecto(proyectoId);
+              setVistaPrincipal('planificador');
+            }}
+            onNuevaPlanificacion={() => {
+              setVistaPrincipal('planificador');
+              handleNuevaPlanificacion();
+            }}
+            onEnviarRetroalimentacion={() => setModalFeedbackAbierto(true)}
+            onSobreNexus={() => setSobreNexusAbierto(true)}
+          />
+        ) : !conversacionActiva ? (
           <main className="flex-1 overflow-y-auto px-4 sm:px-6 lg:px-8 py-3 sm:py-5 flex flex-col justify-center">
             {/* VISTA DE BIENVENIDA COMPACTA Y SIN SCROLL VERTICAL (FASE 3.3 OPTIMIZACIÓN) */}
             <div className="w-full max-w-6xl mx-auto space-y-4 sm:space-y-5 my-auto">
@@ -3086,6 +3102,25 @@ export default function PlanificadorCurricularPage() {
         onConfirmarExportacionPDF={handleConfirmarExportacionPDF}
         onRegenerarEnMismaRama={handleRegenerarEnMismaRamaModal}
       />
+
+      {sobreNexusAbierto && (
+        <div role="dialog" aria-modal="true" aria-labelledby="sobre-nexus-titulo" className="fixed inset-0 z-[60] flex items-center justify-center bg-[#101D49]/40 p-4 backdrop-blur-sm">
+          <section className="w-full max-w-md rounded-2xl border border-[#E5EAF3] bg-white p-6 shadow-2xl">
+            <div className="flex items-start justify-between gap-4">
+              <div>
+                <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#2457E8]">Planificación curricular inteligente</p>
+                <h2 id="sobre-nexus-titulo" className="mt-1 text-xl font-bold text-[#101D49]">Sobre NEXUS</h2>
+              </div>
+              <button type="button" onClick={() => setSobreNexusAbierto(false)} aria-label="Cerrar" className="rounded-lg p-2 text-[#64748B] hover:bg-[#F6F8FC]"><X className="h-4 w-4" /></button>
+            </div>
+            <p className="mt-4 text-sm leading-relaxed text-[#64748B]">NEXUS acompaña a los docentes en la elaboración, organización y edición de sus documentos de planificación curricular alineados al Currículo Nacional de la Educación Básica.</p>
+            <p className="mt-3 rounded-xl bg-[#F6F8FC] p-3 text-xs leading-relaxed text-[#64748B]">La plataforma se encuentra en evolución continua. Tu retroalimentación nos ayuda a mejorar la experiencia y la calidad de los documentos generados.</p>
+            <div className="mt-5 flex justify-end">
+              <button type="button" onClick={() => setSobreNexusAbierto(false)} className="rounded-xl bg-[#2457E8] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#1D4ED8]">Entendido</button>
+            </div>
+          </section>
+        </div>
+      )}
 
       {/* MODAL DE RETROALIMENTACIÓN DE LA VERSIÓN BETA */}
       <ModalRetroalimentacionBeta
