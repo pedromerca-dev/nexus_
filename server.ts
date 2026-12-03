@@ -109,11 +109,49 @@ async function startServer() {
         );
       }
 
+      // Compatibilidad progresiva: el documento V1 sigue siendo la respuesta principal
+      // que consume el editor/PDF. PCA V2 se adjunta como candidato y nunca bloquea
+      // la generación V1 si la migración encuentra campos ausentes o no verificables.
+      let documentoV2: unknown = null;
+      let migracionV2: unknown = null;
+      const tipoDocumento = String(documento?.tipoDocumento ?? '').trim().toUpperCase();
+
+      if (tipoDocumento === 'PCA') {
+        try {
+          const { adaptPcaV1ToV2 } = await import(
+            './src/lib/migration/v1-to-v2/pca-v1-to-v2.adapter.ts'
+          );
+          const resultadoMigracion = adaptPcaV1ToV2(documento);
+          documentoV2 = resultadoMigracion.document;
+          migracionV2 = resultadoMigracion.report;
+        } catch (migrationError) {
+          const detail = migrationError instanceof Error
+            ? migrationError.message
+            : 'Error desconocido durante la conversión PCA V1 → V2.';
+          console.error('[Server] No se pudo generar el candidato PCA V2:', detail);
+          migracionV2 = {
+            readyForV2: false,
+            convertedFields: [],
+            pendingFields: ['conversion'],
+            issues: [{
+              code: 'PCA-MIG-004',
+              path: 'document',
+              message: 'La generación V1 se completó, pero no fue posible construir el candidato V2.',
+              severity: 'error',
+            }],
+            debugError: detail,
+          };
+        }
+      }
+
       res.status(200).json({
         ok: true,
         success: true,
         documento,
         data: documento,
+        // Campos aditivos: no cambian los nombres ni la estructura V1 existente.
+        documentoV2,
+        migracionV2,
       });
     } catch (error) {
       console.warn('[Server] Controlando excepción en POST /api/generar-documento.');

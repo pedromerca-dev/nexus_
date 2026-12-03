@@ -67,7 +67,7 @@ export function adaptPcaV1ToV2(input: unknown): PcaV1ToV2Result {
       if (!capacities.length) missing(`propositosAprendizaje[${i}].capacities`, 'No se pudo mapear ninguna capacidad oficial.');
       if (!performances.length) missing(`propositosAprendizaje[${i}].performances`, 'No se pudo mapear ningún desempeño oficial verificable.');
       purposes.push({
-        competency: { catalogRef: ref('competency', { entityId: competency.id }), officialName: String(competency.nombre) },
+        competency: { catalogRef: ref('competency', { entityId: String(competency.id) }), officialName: String(competency.nombre) },
         capacities,
         standard: { catalogRef: ref('standard', { sourceLocator: { areaId: String(area.id), competencyId: String(competency.id), cycle: cycle as any } }), officialDescription: standard ? String(standard.texto) : '' },
         performances,

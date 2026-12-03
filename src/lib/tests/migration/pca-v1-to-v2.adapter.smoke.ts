@@ -4,13 +4,18 @@ import { getCurriculumArea, getCompetencyCapacities, getCompetencyStandards, get
 
 const area = getCurriculumArea('personal_social');
 assert.ok(area, 'Debe existir Personal Social en el catálogo');
-const competency = area.competencias.find((item) => item.id === 'PERSONAL_SOCIAL-01');
-assert.ok(competency, 'Debe existir la competencia usada en la prueba');
 const grade = '5.º';
-const capacities = getCompetencyCapacities(competency);
-const standard = getCompetencyStandards(competency, grade)[0];
-const performance = getCompetencyPerformances(competency, grade).registros[0];
-assert.ok(capacities.length && standard && performance, 'La fixture requiere datos curriculares recuperables');
+// Seleccionar una competencia que realmente tenga capacidades, estándar y desempeño
+// individualizado en el catálogo vigente. No asumir que la primera competencia
+// del área dispone de un segmento de desempeño para este grado.
+const fixture = area.competencias.map((item) => ({
+  competency: item,
+  capacities: getCompetencyCapacities(item),
+  standard: getCompetencyStandards(item, grade)[0],
+  performance: getCompetencyPerformances(item, grade)?.registros?.[0],
+})).find((item) => item.capacities.length > 0 && Boolean(item.standard) && Boolean(item.performance));
+if (!fixture) throw new Error('La fixture requiere al menos una competencia con capacidades, estándar y desempeño recuperables para 5.º.');
+const { competency, capacities, standard, performance } = fixture;
 
 const legacy: any = {
   id: 'legacy-pca-smoke', fechaGeneracion: '2026-12-02T10:00:00.000Z', tipoDocumento: 'PCA',
@@ -35,6 +40,7 @@ assert.equal(result.document.content.learningPurposes[0]!.competency.officialNam
 assert.equal(result.document.content.learningPurposes[0]!.performances[0]?.officialDescription, performance!.texto);
 assert.ok(result.report.pendingFields.includes('content.identification.calendar.weeklyHours/terms'));
 assert.equal(result.report.readyForV2, false, 'La migración no debe certificarse si hay datos obligatorios no disponibles');
-assert.ok(result.report.validation.errors.length > 0);
+assert.ok(result.report.pendingFields.length > 0, 'La migración debe informar los campos que no pueden recuperarse desde V1');
+assert.ok(result.report.issues.some((issue) => issue.code === 'PCA-MIG-002' || issue.code === 'PCA-MIG-003'), 'Debe explicar por qué el candidato no puede certificarse');
 console.log('OK: adaptador PCA V1 → V2 smoke tests superados.');
 console.log(`Campos convertidos: ${result.report.convertedFields.length}; pendientes: ${result.report.pendingFields.length}; errores de validación: ${result.report.validation.errors.length}.`);
