@@ -55,6 +55,11 @@ import {
   normalizarNombreArchivoPDF,
 } from '../../lib/pdf-generator';
 import {
+  ContextoPreservacionDocumento,
+  preservarEdicionesManuales,
+  registrarEdicionesManuales,
+} from '../../lib/document-preservation';
+import {
   DOCUMENTO_EJEMPLO_INICIAL_CNEB,
   SESION_2_EJEMPLO_INICIAL_CNEB,
   SESION_EJEMPLO_INICIAL_CNEB,
@@ -1168,7 +1173,8 @@ export default function PlanificadorCurricularPage() {
    */
   const handleGenerarORegenerarUnidad = async (
     unidadNumero: number,
-    instruccionOpcional?: string
+    instruccionOpcional?: string,
+    preservacion?: ContextoPreservacionDocumento
   ): Promise<boolean> => {
     if (!conversacionActiva) return false;
     if (bloqueoRetroalimentacionActivo) {
@@ -1241,8 +1247,9 @@ export default function PlanificadorCurricularPage() {
       };
 
       const nuevoDoc = await invocarMotorCurricularAPI(payloadDerivado);
+      const { documento: docPreservado } = preservarEdicionesManuales(nuevoDoc, preservacion);
       const docFinal: DocumentoCurricularCNEB = {
-        ...nuevoDoc,
+        ...docPreservado,
         id: unidadExistente ? unidadExistente.id : nuevoDoc.id,
         unidadNumero,
       };
@@ -1325,7 +1332,8 @@ export default function PlanificadorCurricularPage() {
   const handleGenerarORegenerarSesion = async (
     unidadNumero: number,
     sesionNumero: number,
-    instruccionOpcional?: string
+    instruccionOpcional?: string,
+    preservacion?: ContextoPreservacionDocumento
   ): Promise<boolean> => {
     if (!conversacionActiva) return false;
     if (bloqueoRetroalimentacionActivo) {
@@ -1411,9 +1419,10 @@ export default function PlanificadorCurricularPage() {
       };
 
       const nuevoDoc = await invocarMotorCurricularAPI(payloadDerivado);
+      const { documento: docPreservado } = preservarEdicionesManuales(nuevoDoc, preservacion);
       const parentId = unidadExistente?.id || pcaDoc?.id;
       const docFinal: DocumentoCurricularCNEB = {
-        ...nuevoDoc,
+        ...docPreservado,
         id: sesionExistente ? sesionExistente.id : nuevoDoc.id,
         unidadNumero,
         sesionNumero,
@@ -1509,15 +1518,27 @@ export default function PlanificadorCurricularPage() {
       return false;
     }
 
+    const documentoGuardado = conversacionActiva.mensajes.find(
+      (mensaje) => mensaje.id === mensajeId
+    )?.documento;
+    const preservacion: ContextoPreservacionDocumento | undefined = documentoGuardado
+      ? { base: documentoGuardado, editado: docActual }
+      : undefined;
+
     if (docActual.tipoDocumento === 'UNIDAD') {
-      return await handleGenerarORegenerarUnidad(docActual.unidadNumero || 1, instruccion);
+      return await handleGenerarORegenerarUnidad(
+        docActual.unidadNumero || 1,
+        instruccion,
+        preservacion
+      );
     }
 
     if (docActual.tipoDocumento === 'SESION') {
       return await handleGenerarORegenerarSesion(
         docActual.unidadNumero || 1,
         docActual.sesionNumero || 1,
-        instruccion
+        instruccion,
+        preservacion
       );
     }
 
@@ -1536,9 +1557,10 @@ export default function PlanificadorCurricularPage() {
         tipoDocumento: 'PCA',
         instruccionRegeneracion: instruccion,
       });
+      const { documento: pcaPreservado } = preservarEdicionesManuales(nuevoPCA, preservacion);
 
       const docFinal: DocumentoCurricularCNEB = {
-        ...nuevoPCA,
+        ...pcaPreservado,
         id: docActual.id,
       };
 
@@ -1706,6 +1728,11 @@ export default function PlanificadorCurricularPage() {
         return null;
       }
     }
+
+    const documentoPrevio = conversacionActiva?.mensajes.find(
+      (mensaje) => mensaje.id === mensajeIdEnModal
+    )?.documento;
+    docFinal = registrarEdicionesManuales(documentoPrevio, docFinal);
 
     setHistorial((prev) =>
       prev.map((c) => {
