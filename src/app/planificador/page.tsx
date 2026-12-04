@@ -2239,22 +2239,13 @@ export default function PlanificadorCurricularPage() {
                       Nueva planificación
                       <ArrowRight className="w-4 h-4" />
                     </button>
-                    <button
-                      type="button"
-                      onClick={() => mainFileInputRef.current?.click()}
-                      disabled={isGenerating}
-                      className="min-h-11 px-4 py-2.5 rounded-xl bg-white border border-[#E5EAF3] hover:border-[#2457E8]/40 text-[#475569] text-sm font-semibold inline-flex items-center gap-2 transition-all disabled:opacity-50 cursor-pointer"
-                    >
-                      <Upload className="w-4 h-4 text-[#2457E8]" />
-                      Importar proyecto
-                    </button>
                   </div>
                 </div>
 
                 <div className="w-full rounded-2xl border border-[#E5EAF3] bg-white shadow-nexus-sm p-4 sm:p-5">
                   <div className="flex items-center justify-between gap-3 mb-3">
                     <div>
-                      <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#94A3B8]">Tu espacio de trabajo</p>
+                      
                       <h2 className="text-sm font-extrabold text-[#101D49] mt-1">Planificaciones recientes</h2>
                     </div>
                     <button
@@ -2313,219 +2304,30 @@ export default function PlanificadorCurricularPage() {
                 </div>
               </section>
 
-              {/* ACCESOS DIRECTOS A LOS FLUJOS EXISTENTES: PCA, UNIDAD, SESIÓN E IMPORTACIÓN */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3 sm:gap-4 w-full text-left">
-                {/* Tarjeta 1: Planificación Curricular Anual (PCA) */}
-                <div
-                  onClick={handleAbrirConfiguradorPCA}
-                  className="h-[225px] sm:h-[235px] p-4 sm:p-4.5 rounded-2xl bg-white border border-[#E5EAF3] shadow-nexus-sm hover:shadow-nexus-md hover:border-[#2457E8]/50 transition-all flex flex-col justify-between group cursor-pointer relative overflow-hidden"
-                >
-                  <div className="flex items-center justify-between gap-2">
-                    <div className="w-9 h-9 rounded-xl bg-[#2457E8]/10 border border-[#2457E8]/20 flex items-center justify-center text-[#2457E8] group-hover:bg-[#2457E8] group-hover:text-white transition-all shadow-2xs shrink-0">
-                      <FileText className="w-4.5 h-4.5" />
-                    </div>
-                    <span className="text-[9px] font-mono font-bold uppercase tracking-wider text-[#2457E8] bg-[#2457E8]/10 border border-[#2457E8]/20 px-2 py-0.5 rounded-full truncate">
-                      Matriz Anual
-                    </span>
+              {/* ACCIÓN PRINCIPAL: EL FLUJO CURRICULAR COMIENZA SIEMPRE EN LA PCA */}
+              <section className="w-full max-w-3xl mx-auto rounded-2xl border border-[#E5EAF3] bg-white p-4 sm:p-5 shadow-nexus-sm">
+                <div className="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-4">
+                  <div className="h-11 w-11 shrink-0 rounded-xl bg-[#2457E8]/10 text-[#2457E8] flex items-center justify-center">
+                    <FileText className="h-5 w-5" />
                   </div>
-
-                  <div className="my-auto pt-1">
-                    <h2 className="text-xs sm:text-sm font-extrabold text-[#101D49] font-display group-hover:text-[#2457E8] transition-colors line-clamp-1">
-                      Planificación Anual
-                    </h2>
-                    <p className="text-[11px] text-[#64748B] mt-1 leading-snug line-clamp-3">
-                      Matriz Maestra para todo el año lectivo con 8 unidades didácticas y distribución de competencias CNEB.
+                  <div className="min-w-0 flex-1">
+                    <h2 className="text-sm font-bold text-[#101D49]">Comienza con tu planificación anual</h2>
+                    <p className="mt-1 text-xs text-[#64748B] leading-relaxed">
+                      Desde tu PCA podrás crear unidades didácticas y, dentro de ellas, sesiones de aprendizaje.
                     </p>
                   </div>
-
-                  <div className="pt-2.5 border-t border-[#E5EAF3] flex items-center justify-between gap-1">
-                    <span className="text-[10px] font-medium text-[#64748B] truncate">
-                      Año 2026
-                    </span>
-                    <button
-                      type="button"
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        handleAbrirConfiguradorPCA();
-                      }}
-                      className="px-2.5 py-1 bg-[#2457E8] hover:bg-[#1b46bf] text-white text-[11px] font-bold rounded-lg transition-all inline-flex items-center gap-1 shadow-2xs group-hover:scale-102 shrink-0 cursor-pointer"
-                    >
-                      <span>Configurar PCA</span>
-                      <ArrowRight className="w-3 h-3" />
-                    </button>
-                  </div>
-                </div>
-
-                {/* Tarjeta 2: Unidad Didáctica */}
-                <div
-                  onClick={handleAbrirConfiguradorUnidad}
-                  className="h-[225px] sm:h-[235px] p-4 sm:p-4.5 rounded-2xl bg-white border border-[#E5EAF3] shadow-nexus-sm hover:shadow-nexus-md hover:border-[#00A9CF]/50 transition-all flex flex-col justify-between group cursor-pointer relative overflow-hidden"
-                >
-                  <div className="flex items-center justify-between gap-2">
-                    <div className="w-9 h-9 rounded-xl bg-[#00A9CF]/10 border border-[#00A9CF]/20 flex items-center justify-center text-[#00A9CF] group-hover:bg-[#00A9CF] group-hover:text-white transition-all shadow-2xs shrink-0">
-                      <Layers className="w-4.5 h-4.5" />
-                    </div>
-                    <span className="text-[9px] font-mono font-bold uppercase tracking-wider text-[#00A9CF] bg-[#00A9CF]/10 border border-[#00A9CF]/20 px-2 py-0.5 rounded-full truncate">
-                      Unidad Didáctica
-                    </span>
-                  </div>
-
-                  <div className="my-auto pt-1">
-                    <h2 className="text-xs sm:text-sm font-extrabold text-[#101D49] font-display group-hover:text-[#00A9CF] transition-colors line-clamp-1">
-                      Unidad Didáctica
-                    </h2>
-                    <p className="text-[11px] text-[#64748B] mt-1 leading-snug line-clamp-3">
-                      Situación significativa contextualizada, retos pedagógicos, criterios de evaluación y secuencia de sesiones.
-                    </p>
-                  </div>
-
-                  <div className="pt-2.5 border-t border-[#E5EAF3] flex items-center justify-between gap-1">
-                    <span className="text-[10px] font-medium text-[#64748B] truncate">
-                      {historial.length > 0 ? `${historial.length} proyecto(s)` : 'Base PCA'}
-                    </span>
-                    <button
-                      type="button"
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        handleAbrirConfiguradorUnidad();
-                      }}
-                      className="px-2.5 py-1 bg-[#00A9CF] hover:bg-[#0092b3] text-white text-[11px] font-bold rounded-lg transition-all inline-flex items-center gap-1 shadow-2xs group-hover:scale-102 shrink-0 cursor-pointer"
-                    >
-                      <span>Planificar unidad</span>
-                      <ArrowRight className="w-3 h-3" />
-                    </button>
-                  </div>
-                </div>
-
-                {/* Tarjeta 3: Sesión de Aprendizaje */}
-                <div
-                  onClick={handleAbrirConfiguradorSesion}
-                  className="h-[225px] sm:h-[235px] p-4 sm:p-4.5 rounded-2xl bg-white border border-[#E5EAF3] shadow-nexus-sm hover:shadow-nexus-md hover:border-[#5935D8]/50 transition-all flex flex-col justify-between group cursor-pointer relative overflow-hidden"
-                >
-                  <div className="flex items-center justify-between gap-2">
-                    <div className="w-9 h-9 rounded-xl bg-[#5935D8]/10 border border-[#5935D8]/20 flex items-center justify-center text-[#5935D8] group-hover:bg-[#5935D8] group-hover:text-white transition-all shadow-2xs shrink-0">
-                      <BookOpen className="w-4.5 h-4.5" />
-                    </div>
-                    <span className="text-[9px] font-mono font-bold uppercase tracking-wider text-[#5935D8] bg-[#5935D8]/10 border border-[#5935D8]/20 px-2 py-0.5 rounded-full truncate">
-                      Sesión de Clase
-                    </span>
-                  </div>
-
-                  <div className="my-auto pt-1">
-                    <h2 className="text-xs sm:text-sm font-extrabold text-[#101D49] font-display group-hover:text-[#5935D8] transition-colors line-clamp-1">
-                      Sesión de Aprendizaje
-                    </h2>
-                    <p className="text-[11px] text-[#64748B] mt-1 leading-snug line-clamp-3">
-                      Secuencias didácticas completas (Inicio, Desarrollo y Cierre) con procesos cognitivos y evaluación formativa.
-                    </p>
-                  </div>
-
-                  <div className="pt-2.5 border-t border-[#E5EAF3] flex items-center justify-between gap-1">
-                    <span className="text-[10px] font-medium text-[#64748B] truncate">
-                      {historial.length > 0 ? `${historial.length} proyecto(s)` : 'Base PCA'}
-                    </span>
-                    <button
-                      type="button"
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        handleAbrirConfiguradorSesion();
-                      }}
-                      className="px-2.5 py-1 bg-[#5935D8] hover:bg-[#4323b5] text-white text-[11px] font-bold rounded-lg transition-all inline-flex items-center gap-1 shadow-2xs group-hover:scale-102 shrink-0 cursor-pointer"
-                    >
-                      <span>Diseñar sesión</span>
-                      <ArrowRight className="w-3 h-3" />
-                    </button>
-                  </div>
-                </div>
-
-                {/* Tarjeta 4: Mejorar una planificación existente */}
-                <div
-                  onClick={() => mainFileInputRef.current?.click()}
-                  className="h-[225px] sm:h-[235px] p-4 sm:p-4.5 rounded-2xl bg-white border border-[#E5EAF3] shadow-nexus-sm hover:shadow-nexus-md hover:border-[#101D49]/50 transition-all flex flex-col justify-between group cursor-pointer relative overflow-hidden"
-                >
-                  <div className="flex items-center justify-between gap-2">
-                    <div className="w-9 h-9 rounded-xl bg-[#101D49]/10 border border-[#101D49]/20 flex items-center justify-center text-[#101D49] group-hover:bg-[#101D49] group-hover:text-white transition-all shadow-2xs shrink-0">
-                      <Sparkles className="w-4.5 h-4.5" />
-                    </div>
-                    <span className="text-[9px] font-mono font-bold uppercase tracking-wider text-[#101D49] bg-[#101D49]/10 border border-[#101D49]/20 px-2 py-0.5 rounded-full truncate">
-                      Auditoría
-                    </span>
-                  </div>
-
-                  <div className="my-auto pt-1">
-                    <h2 className="text-xs sm:text-sm font-extrabold text-[#101D49] font-display group-hover:text-[#2457E8] transition-colors line-clamp-1">
-                      Mejorar planificación
-                    </h2>
-                    <p className="text-[11px] text-[#64748B] mt-1 leading-snug line-clamp-3">
-                      Importa un archivo .json de un proyecto previo para auditarlo, continuar su edición o expandirlo con IA.
-                    </p>
-                  </div>
-
-                  <div className="pt-2.5 border-t border-[#E5EAF3] flex items-center justify-between gap-1">
-                    <span className="text-[10px] font-medium text-[#64748B] truncate">
-                      JSON CNEB
-                    </span>
-                    <button
-                      type="button"
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        mainFileInputRef.current?.click();
-                      }}
-                      className="px-2.5 py-1 bg-[#101D49] hover:bg-[#1a2d70] text-white text-[11px] font-bold rounded-lg transition-all inline-flex items-center gap-1 shadow-2xs group-hover:scale-102 shrink-0 cursor-pointer"
-                    >
-                      <Upload className="w-3 h-3" />
-                      <span>Importar doc</span>
-                    </button>
-                  </div>
-                </div>
-              </div>
-
-              {/* Acciones Secundarias con Menor Protagonismo Visual */}
-              <div className="flex flex-wrap items-center justify-center gap-2 pt-1">
-                <button
-                  type="button"
-                  disabled={isGenerating}
-                  onClick={() => mainFileInputRef.current?.click()}
-                  className="px-3.5 py-1.5 bg-white hover:bg-[#F6F8FC] border border-[#E5EAF3] hover:border-[#2457E8]/40 rounded-xl text-xs font-semibold text-[#64748B] hover:text-[#101D49] flex items-center gap-1.5 transition-all cursor-pointer disabled:opacity-50 shadow-2xs"
-                >
-                  <Upload className="w-3.5 h-3.5 text-[#2457E8]" />
-                  <span>Importar proyecto JSON</span>
-                </button>
-                {historial.length === 0 && (
                   <button
                     type="button"
-                    disabled={isGenerating}
-                    onClick={handleCargarProyectoDemostrativo}
-                    className="px-3.5 py-1.5 bg-transparent hover:bg-[#E5EAF3]/60 border border-[#E5EAF3] rounded-xl text-xs font-semibold text-[#64748B] hover:text-[#101D49] transition-colors cursor-pointer disabled:opacity-50 flex items-center gap-1.5"
+                    onClick={handleAbrirConfiguradorPCA}
+                    disabled={isGenerating || bloqueoRetroalimentacionActivo}
+                    className="min-h-10 shrink-0 rounded-xl bg-gradient-to-r from-[#2457E8] to-[#7654E8] px-4 py-2 text-xs font-bold text-white inline-flex items-center justify-center gap-2 hover:brightness-105 disabled:opacity-50"
                   >
-                    <BookOpen className="w-3.5 h-3.5 text-[#2457E8]" />
-                    <span>Cargar proyecto de ejemplo</span>
+                    <Plus className="h-4 w-4" />
+                    Crear PCA
+                    <ArrowRight className="h-3.5 w-3.5" />
                   </button>
-                )}
-              </div>
-
-              {/* Burbuja de carga interactiva con recomendaciones CNEB durante creación inicial */}
-              {isGenerating && (
-                <div className="bg-white border border-[#E5EAF3] rounded-2xl p-4 shadow-nexus-sm space-y-2.5">
-                  <div className="flex items-center gap-3 text-xs font-semibold text-[#101D49]">
-                    <Loader2 className="w-4 h-4 animate-spin text-[#2457E8] shrink-0" />
-                    <span>
-                      {progresoGeneracionTexto ||
-                        'Elaborando tu planificación curricular alineada al CNEB...'}
-                    </span>
-                  </div>
-                  <div className="p-3 rounded-xl bg-[#2457E8]/5 border border-[#2457E8]/20 flex items-start gap-2.5 text-xs text-[#101D49] transition-all duration-300">
-                    <Lightbulb className="w-4 h-4 text-[#2457E8] shrink-0 mt-0.5" />
-                    <div className="space-y-0.5">
-                      <span className="block text-[10px] font-bold uppercase tracking-wider text-[#2457E8]">
-                        Recomendación Pedagógica CNEB ({indiceRecomendacionCarga + 1}/
-                        {RECOMENDACIONES_CNEB_CARGA.length})
-                      </span>
-                      <p className="leading-relaxed text-xs">{recomendacionActual}</p>
-                    </div>
-                  </div>
                 </div>
-              )}
+              </section>
             </div>
           </main>
         ) : (

@@ -204,17 +204,17 @@ export const ModalConfiguradorCurricular: React.FC<ModalConfiguradorCurricularPr
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 bg-black/60 backdrop-blur-xs overflow-y-auto animate-in fade-in duration-200"
+      className="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 bg-black/60 backdrop-blur-xs overflow-hidden animate-in fade-in duration-200"
       onClick={(e) => {
         if (e.target === e.currentTarget && !isGenerating) onCerrar();
       }}
     >
       <div
-        className="bg-white rounded-2xl border border-[#E5EAF3] shadow-xl w-full max-w-4xl max-h-[92vh] flex flex-col overflow-hidden my-auto"
+        className="bg-white rounded-2xl border border-[#E5EAF3] shadow-xl w-full max-w-6xl h-[min(94dvh,900px)] flex flex-col overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Cabecera del Asistente */}
-        <div className="px-5 sm:px-7 py-4 bg-white border-b border-[#E5EAF3] flex items-center justify-between shrink-0">
+        <div className="px-4 sm:px-6 py-3 bg-white border-b border-[#E5EAF3] flex items-center justify-between shrink-0">
           <div className="flex items-center gap-3">
             <NexusLogo size="sm" />
             <div>
@@ -252,7 +252,7 @@ export const ModalConfiguradorCurricular: React.FC<ModalConfiguradorCurricularPr
         </div>
 
         {/* Barra de Pasos Progresivos (Tabs A, B, C) */}
-        <div className="px-5 sm:px-7 py-3 bg-white border-b border-[#E5EAF3] flex items-center justify-between gap-2 overflow-x-auto no-scrollbar shrink-0">
+        <div className="px-3 sm:px-6 py-2 bg-white border-b border-[#E5EAF3] flex items-center justify-between gap-2 overflow-x-auto no-scrollbar shrink-0">
           <div className="flex items-center gap-2 sm:gap-3">
             {/* Paso 1: Curricular */}
             <button
@@ -324,10 +324,10 @@ export const ModalConfiguradorCurricular: React.FC<ModalConfiguradorCurricularPr
         </div>
 
         {/* Contenido del Formulario Organizado en Secciones Progresivas */}
-        <form onSubmit={handleSubmit} className="flex-1 overflow-y-auto p-5 sm:p-7 space-y-5">
+        <form onSubmit={handleSubmit} className="flex-1 min-h-0 overflow-y-auto p-3 sm:p-5 lg:p-6 space-y-4">
           {/* SECCIÓN A: CONFIGURACIÓN CURRICULAR (PASO 1) */}
           {pasoActivo === 1 && (
-            <div className="space-y-6 animate-in fade-in duration-200">
+            <div className="space-y-4 animate-in fade-in duration-200">
               {/* Nota informativa de generación curricular progresiva */}
               <div className="p-3.5 rounded-xl bg-[#F8FAFF] border border-[#E8EEFA] flex items-start gap-2.5 text-xs text-[#101D49]">
                 <FileText className="w-4 h-4 text-[#2457E8] shrink-0 mt-0.5" />
@@ -419,7 +419,7 @@ export const ModalConfiguradorCurricular: React.FC<ModalConfiguradorCurricularPr
                         <h4 className="text-[11px] font-bold uppercase tracking-wide text-[#64748B]">Competencias</h4>
                         <span className="text-[10px] text-[#94A3B8]">{areaCatalogo.competencias.length} disponibles</span>
                       </div>
-                      <div className="max-h-72 overflow-y-auto space-y-1 pr-1">
+                      <div className="max-h-48 sm:max-h-56 lg:max-h-64 overflow-y-auto space-y-1 pr-1">
                         {areaCatalogo.competencias.map((competencia) => {
                           const checked = competenciasSeleccionadas.some(
                             (item) => item.competencyId === String(competencia.id),
@@ -447,7 +447,7 @@ export const ModalConfiguradorCurricular: React.FC<ModalConfiguradorCurricularPr
                           Selecciona una competencia para consultar sus capacidades y desempeños.
                         </div>
                       ) : (
-                        <div className="max-h-72 overflow-y-auto space-y-3 pr-1">
+                        <div className="max-h-48 sm:max-h-56 lg:max-h-64 overflow-y-auto space-y-3 pr-1">
                           {competenciasSeleccionadas.map((seleccion) => {
                             const competenciaFuente = areaCatalogo.competencias.find(
                               (item) => String(item.id) === seleccion.competencyId,

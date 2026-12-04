@@ -1,4 +1,5 @@
 import React from 'react';
+import { NexusLogo } from './NexusLogo';
 import {
   BookOpen,
   FolderOpen,
@@ -52,15 +53,7 @@ export function NavigationDrawer({
         className="absolute inset-y-0 left-0 flex w-[min(86vw,320px)] flex-col border-r border-[#E5EAF3] bg-white shadow-2xl animate-in slide-in-from-left duration-200"
       >
         <div className="flex items-center justify-between border-b border-[#E5EAF3] px-5 py-4">
-          <div className="flex items-center gap-2">
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#2457E8]/10 text-[#2457E8]">
-              <BookOpen className="h-5 w-5" />
-            </div>
-            <div>
-              <p className="text-sm font-extrabold tracking-wide text-[#101D49]">NEXUS</p>
-              <p className="text-[10px] text-[#64748B]">Planificador curricular</p>
-            </div>
-          </div>
+          <NexusLogo size="md" conSubtitulo />
           <button
             type="button"
             onClick={onCerrar}
@@ -72,9 +65,6 @@ export function NavigationDrawer({
         </div>
 
         <div className="space-y-1 p-3">
-          <p className="px-3 pb-2 pt-2 text-[10px] font-bold uppercase tracking-[0.14em] text-[#94A3B8]">
-            Espacio de trabajo
-          </p>
           <button type="button" onClick={onIrAPlanificador} className={itemClass(vistaActiva === 'planificador')}>
             <BookOpen className="h-4 w-4" />
             Planificador
