@@ -10,6 +10,10 @@
 import {
   construirContextoCurricular,
   obtenerAreaCurricular,
+  obtenerCapacidades,
+  obtenerDesempenosPorGrado,
+  obtenerMetadataCatalogo,
+  obtenerEstandaresPorGrado,
 } from './cneb-catalog.ts';
 
 export type TipoDocumentoCurricular = 'PCA' | 'UNIDAD' | 'SESION';
@@ -23,6 +27,30 @@ export interface SesionSugeridaItem {
   titulo: string;
   proposito: string;
   duracion: string; // ej. "90 minutos"
+}
+
+export interface SeleccionCompetenciaCurricular {
+  catalogId: 'CNEB-PRIMARIA';
+  catalogVersion: string;
+  areaId: string;
+  competencyId: string;
+  competencyName: string;
+  grade: string;
+  capacities: string[];
+  performances: Array<{
+    text: string;
+    pdfPage: number;
+    sharedBySource: boolean;
+  }>;
+}
+
+export interface SeleccionCurricularPrimaria {
+  catalogId: 'CNEB-PRIMARIA';
+  catalogVersion: string;
+  areaId: string;
+  areaName: string;
+  grade: string;
+  competencies: SeleccionCompetenciaCurricular[];
 }
 
 export interface ParametrosPlanificacionCNEB {
@@ -44,6 +72,8 @@ export interface ParametrosPlanificacionCNEB {
   instruccionRegeneracion?: string;
   sesionesSugeridasContexto?: SesionSugeridaItem[];
   contextoContinuidadRama?: string;
+  /** Selección explícita del docente, trazada al catálogo oficial CNEB Primaria. */
+  seleccionCurricular?: SeleccionCurricularPrimaria;
   /** Matriz curricular estructurada heredada de la Unidad padre (fuente de verdad para SESION). */
   matrizCurricularUnidadPadre?: { unidadNumero: number; tituloUnidad: string; propositosAprendizaje: PropositoAprendizajeItem[] };
 }
@@ -1107,15 +1137,66 @@ export function buildMasterPedagogicalPrompt(params: ParametrosPlanificacionCNEB
     params.tipoDocumento === 'SESION' ? params.matrizCurricularUnidadPadre?.propositosAprendizaje?.[0]?.competencia : undefined
   );
 
+  const seleccionCompetencias = params.seleccionCurricular?.competencies ?? [];
+  if (params.seleccionCurricular) {
+    const seleccion = params.seleccionCurricular;
+    const areaFuente = obtenerAreaCurricular(params.area);
+    const versionFuente = String(obtenerMetadataCatalogo().version ?? 'unknown');
+    const gradoFuente = gradoObj.valor.match(/[1-6]/)?.[0];
+    const gradoSeleccion = seleccion.grade.match(/[1-6]/)?.[0];
+    if (seleccion.catalogId !== 'CNEB-PRIMARIA' || seleccion.catalogVersion !== versionFuente) {
+      throw new Error('La selección curricular pertenece a una versión de catálogo distinta. Actualiza la pantalla e inténtalo nuevamente.');
+    }
+    if (!areaFuente || seleccion.areaId !== areaFuente.id || seleccion.areaName !== areaFuente.nombre) {
+      throw new Error('El área seleccionada no coincide con el catálogo CNEB. Vuelve a seleccionar el área.');
+    }
+    if (!gradoFuente || gradoFuente !== gradoSeleccion) {
+      throw new Error('El grado de la selección curricular no coincide con el grado configurado.');
+    }
+    if (seleccion.competencies.length === 0) {
+      throw new Error('Selecciona al menos una competencia curricular antes de generar el PCA.');
+    }
+    for (const item of seleccion.competencies) {
+      const competenciaFuente = areaFuente.competencias.find((competencia) =>
+        String(competencia.id) === item.competencyId && competencia.nombre === item.competencyName,
+      );
+      if (!competenciaFuente) {
+        throw new Error(`La competencia "${item.competencyName}" no pertenece al área seleccionada.`);
+      }
+      const capacidadesOficiales = obtenerCapacidades(competenciaFuente);
+      if (item.capacities.length === 0 || item.capacities.some((capacidad) => !capacidadesOficiales.includes(capacidad))) {
+        throw new Error(`La selección de capacidades de "${item.competencyName}" no coincide con el catálogo oficial.`);
+      }
+      const desempenosFuente = obtenerDesempenosPorGrado(competenciaFuente, seleccion.grade);
+      const desempenosValidos = desempenosFuente?.registros ?? [];
+      for (const desempeno of item.performances) {
+        const existe = desempenosValidos.some((registro) =>
+          registro.texto === desempeno.text &&
+          registro.pdfPage === desempeno.pdfPage &&
+          registro.compartidoPorFuente === desempeno.sharedBySource,
+        );
+        if (!existe) {
+          throw new Error(`Se detectó un desempeño que no corresponde al segmento oficial de ${seleccion.grade}.`);
+        }
+      }
+    }
+  }
+  const nombresSeleccionados = new Set(
+    seleccionCompetencias.map((item) => item.competencyName.trim().toLocaleLowerCase('es')),
+  );
   const competenciasReferencia =
     params.tipoDocumento === 'SESION'
       ? `COMPETENCIA FOCALIZADA PARA ESTA SESIÓN DE 90 MINUTOS: "${competenciaFocalizadaSesion.nombre}" [Capacidades oficiales: ${competenciaFocalizadaSesion.capacidades.join('; ')}] | Estándar oficial ${gradoObj.ciclo}: "${competenciaFocalizadaSesion.estandaresPorCiclo[gradoObj.ciclo]}"`
-      : areaObj.competencias
-          .map(
-            (c) =>
-              `${c.nombre} [Capacidades: ${c.capacidades.join('; ')} | Estándar ${gradoObj.ciclo}: ${c.estandaresPorCiclo[gradoObj.ciclo]}]`
-          )
-          .join(' || ');
+      : params.seleccionCurricular
+        ? seleccionCompetencias.map((item) =>
+            `${item.competencyName} [Capacidades seleccionadas: ${item.capacities.join('; ')}]`,
+          ).join(' || ')
+        : areaObj.competencias
+            .map(
+              (c) =>
+                `${c.nombre} [Capacidades: ${c.capacidades.join('; ')} | Estándar ${gradoObj.ciclo}: ${c.estandaresPorCiclo[gradoObj.ciclo]}]`
+            )
+            .join(' || ');
 
   const procesosDidacticos =
     params.tipoDocumento === 'SESION'
@@ -1204,20 +1285,57 @@ export function buildMasterPedagogicalPrompt(params: ParametrosPlanificacionCNEB
   // competencias, capacidades, estándares y desempeños se recuperan de la fuente.
   const areaCatalogo = obtenerAreaCurricular(params.area);
   if (areaCatalogo) {
-    const competenciaCatalogo =
+    const competenciasParaContexto =
       params.tipoDocumento === 'SESION'
-        ? areaCatalogo.competencias.find((competencia) =>
+        ? areaCatalogo.competencias.filter((competencia) =>
             competencia.nombre === competenciaFocalizadaSesion.nombre ||
             competencia.nombre.startsWith(competenciaFocalizadaSesion.nombre),
-          )?.nombre
-        : undefined;
-    const contextoCatalogo = construirContextoCurricular({
-      area: areaCatalogo.nombre,
-      grado: gradoObj.valor,
-      ...(competenciaCatalogo ? { competencia: competenciaCatalogo } : {}),
-    });
+          )
+        : params.seleccionCurricular
+          ? areaCatalogo.competencias.filter((competencia) =>
+              nombresSeleccionados.has(competencia.nombre.trim().toLocaleLowerCase('es')),
+            )
+          : areaCatalogo.competencias;
 
-    promptFinal += `\n\n--- CONTEXTO CURRICULAR OFICIAL RECUPERADO DEL CATÁLOGO CNEB v3.8 ---\n${contextoCatalogo}\n\nREGLAS DE FIDELIDAD A LA FUENTE:\n- Trata el contenido anterior como fuente curricular prioritaria para competencias, capacidades, estándares y desempeños.\n- No sustituyas, resumas ni alteres la denominación de las competencias y capacidades oficiales.\n- Usa únicamente los desempeños que la fuente identifica para el grado solicitado. Si el catálogo indica que no existe texto individualizado, no inventes ni atribuyas desempeños a MINEDU; cualquier formulación didáctica adicional debe rotularse como propuesta pedagógica de IA.\n- Si un desempeño está marcado como compartido por la fuente, conserva esa condición y no lo dividas artificialmente entre grados.\n- Mantén los procesos didácticos propios de la competencia y el enfoque del área incluidos en el catálogo metodológico existente; este bloque complementa la metodología, no la reemplaza.\n- No agregues competencias de otras áreas al documento, salvo que el tipo de documento y la solicitud del docente lo justifiquen explícitamente.`;
+    const contextoCatalogo = params.seleccionCurricular
+      ? seleccionCompetencias.map((item) => {
+          const competencia = areaCatalogo.competencias.find((candidate) => String(candidate.id) === item.competencyId);
+          if (!competencia) return '';
+          const estandar = obtenerEstandaresPorGrado(competencia, gradoObj.valor)
+            .map((registro) => registro.texto).join('\n') || 'No registrado para este ciclo.';
+          const desempenosFuente = obtenerDesempenosPorGrado(competencia, gradoObj.valor);
+          const desempenosSeleccionados = item.performances.map((performance) =>
+            `- ${performance.text}${performance.sharedBySource ? ' [BLOQUE COMPARTIDO POR LA FUENTE]' : ''} [p. ${performance.pdfPage}]`,
+          ).join('\n');
+          return [
+            `COMPETENCIA OFICIAL: ${competencia.nombre}`,
+            `DEFINICIÓN OFICIAL: ${competencia.definicion_oficial ?? 'No registrada en la fuente.'}`,
+            `CAPACIDADES SELECCIONADAS:\n${item.capacities.map((capacity) => `- ${capacity}`).join('\n')}`,
+            `ESTÁNDAR DEL CICLO:\n${estandar}`,
+            `DESEMPEÑOS SELECCIONADOS PARA ${item.grade}:\n${desempenosSeleccionados || (desempenosFuente?.registros.length ? 'No seleccionaste desempeños de los disponibles en la fuente.' : 'La fuente no proporciona un segmento individualizado recuperable para este grado. No inventar desempeños oficiales.')}`,
+          ].join('\n');
+        }).filter(Boolean).join('\n\n')
+      : competenciasParaContexto.length
+        ? competenciasParaContexto.map((competencia) =>
+            construirContextoCurricular({
+              area: areaCatalogo.nombre,
+              grado: gradoObj.valor,
+              competencia: competencia.nombre,
+            }),
+          ).join('\n\n')
+        : 'No hay competencias seleccionadas. No generes propósitos curriculares hasta recibir una selección válida del docente.';
+
+    promptFinal += `\n\n--- CONTEXTO CURRICULAR OFICIAL RECUPERADO DEL CATÁLOGO CNEB v3.8 ---\n${contextoCatalogo}\n\nREGLAS DE FIDELIDAD A LA FUENTE:\n- Trata el contenido anterior como fuente curricular prioritaria para competencias, capacidades, estándares y desempeños.\n- No sustituyas, resumas ni alteres la denominación de las competencias y capacidades oficiales.\n- Usa únicamente los desempeños que la fuente identifica para el grado solicitado. Si el catálogo indica que no existe texto individualizado, no inventes ni atribuyas desempeños a MINEDU; cualquier formulación didáctica adicional debe rotularse como propuesta pedagógica de IA.\n- Si un desempeño está marcado como compartido por la fuente, conserva esa condición y no lo dividas artificialmente entre grados.\n- Mantén los procesos didácticos propios de la competencia y el enfoque del área incluidos en el catálogo metodológico existente; este bloque complementa la metodología, no la reemplaza.\n- No agregues competencias no seleccionadas por el docente.`;
+
+    if (params.seleccionCurricular) {
+      const detalleSeleccion = seleccionCompetencias.map((item, index) => [
+        `${index + 1}. COMPETENCIA SELECCIONADA: ${item.competencyName}`,
+        `CAPACIDADES AUTORIZADAS POR EL DOCENTE:\n${item.capacities.map((capacity) => `- ${capacity}`).join('\n') || '- Ninguna seleccionada; no generes propósitos para esta competencia.'}`,
+        `DESEMPEÑOS SELECCIONADOS SEGÚN CATÁLOGO:\n${item.performances.map((performance) => `- ${performance.text}${performance.sharedBySource ? ' [BLOQUE COMPARTIDO POR LA FUENTE]' : ''} [p. ${performance.pdfPage}]`).join('\n') || '- La fuente no aporta desempeños individualizados seleccionados para este grado; no inventar desempeños oficiales.'}`,
+      ].join('\n')).join('\n\n');
+
+      promptFinal += `\n\n--- SELECCIÓN CURRICULAR EXPLÍCITA DEL DOCENTE (FUENTE DE VERDAD PARA PCA Y DOCUMENTOS HEREDADOS) ---\nÁrea: ${params.seleccionCurricular.areaName}\nGrado: ${params.seleccionCurricular.grade}\nCatálogo: ${params.seleccionCurricular.catalogId} / ${params.seleccionCurricular.catalogVersion}\n${detalleSeleccion}\n\nREGLAS OBLIGATORIAS:\n1. Incluye únicamente las competencias marcadas por el docente.\n2. Dentro de cada competencia, utiliza únicamente las capacidades seleccionadas.\n3. No incorpores desempeños distintos de los seleccionados.\n4. No agregues competencias o capacidades por completar la matriz.\n5. Si la fuente no ofrece desempeños individualizados, no inventes ni atribuyas texto a MINEDU; formula una propuesta didáctica solo si es necesario y rotúlala como propuesta de IA.\n6. Conserva la marca de desempeño compartido cuando corresponda.\n7. En unidades y sesiones, esta selección delimita el universo curricular del proyecto; la matriz heredada de la Unidad padre es aún más específica y prevalece para la sesión.`;
+    }
   } else {
     promptFinal += `\n\n--- ALERTA DE VALIDACIÓN CURRICULAR ---\nEl área "${params.area}" no se encontró en el catálogo CNEB v3.8. No presentes como oficiales competencias, capacidades, estándares ni desempeños tomados de memoria. Solicita validación del área antes de atribuir contenido al CNEB.`;
   }

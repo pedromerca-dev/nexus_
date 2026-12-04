@@ -1075,7 +1075,7 @@ export default function PlanificadorCurricularPage() {
    * Genera la Matriz Maestra PCA Anual individualmente con IA para iniciar
    * la planificación curricular progresiva (PCA -> Unidad Didáctica -> Sesión).
    */
-  const handleCrearNuevoProyectoPCA = async (e: React.FormEvent) => {
+  const handleCrearNuevoProyectoPCA = async (e: React.FormEvent, seleccionCurricular: ParametrosPlanificacionCNEB['seleccionCurricular']) => {
     e.preventDefault();
     if (bloqueoRetroalimentacionActivo) {
       mostrarAvisoBloqueoRetroalimentacion();
@@ -1109,6 +1109,7 @@ export default function PlanificadorCurricularPage() {
       ugel: ugel.trim() || 'UGEL 05',
       docente: docente.trim() || 'Docente de Aula de Educación Primaria',
       director: director.trim() || 'Director(a) de la I.E.',
+      ...(seleccionCurricular ? { seleccionCurricular } : {}),
     };
 
     try {

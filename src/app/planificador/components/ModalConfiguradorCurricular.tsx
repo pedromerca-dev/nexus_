@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import {
   ArrowLeft,
   ArrowRight,
@@ -17,6 +17,14 @@ import {
   GRADOS_CNEB,
 } from '../../../lib/prompts';
 import { NexusLogo } from './NexusLogo';
+import {
+  obtenerAreaCurricular,
+  obtenerCapacidades,
+  obtenerDesempenosPorGrado,
+  obtenerMetadataCatalogo,
+  obtenerCicloDeGrado,
+} from '../../../lib/cneb-catalog';
+import type { SeleccionCurricularPrimaria } from '../../../lib/prompts';
 
 export interface ModalConfiguradorCurricularProps {
   abierto: boolean;
@@ -43,7 +51,7 @@ export interface ModalConfiguradorCurricularProps {
   contexto: string;
   setContexto: (ctx: string) => void;
   // Ejecución de la generación
-  onSubmit: (e: React.FormEvent) => void;
+  onSubmit: (e: React.FormEvent, seleccionCurricular: SeleccionCurricularPrimaria) => void;
   isGenerating: boolean;
   bloqueoRetroalimentacionActivo: boolean;
   progresoGeneracionTexto: string | null;
@@ -87,6 +95,102 @@ export const ModalConfiguradorCurricular: React.FC<ModalConfiguradorCurricularPr
   tareaEnfoque = 'pca',
 }) => {
   const [pasoActivo, setPasoActivo] = useState<1 | 2 | 3>(1);
+  const [competenciasSeleccionadas, setCompetenciasSeleccionadas] = useState<
+    SeleccionCurricularPrimaria['competencies']
+  >([]);
+  const areaCatalogo = useMemo(() => obtenerAreaCurricular(area), [area]);
+  const gradoCanonico = useMemo(() => {
+    const match = grado.match(/[1-6]/);
+    return match ? `${match[0]}.º` : '';
+  }, [grado]);
+  const metadataCatalogo = obtenerMetadataCatalogo();
+
+  useEffect(() => {
+    if (!abierto) return;
+    if (!areaCatalogo || !gradoCanonico) {
+      setCompetenciasSeleccionadas([]);
+      return;
+    }
+    // La selección inicia vacía: el docente decide explícitamente qué competencias trabajar.
+    setCompetenciasSeleccionadas([]);
+  }, [abierto, area, grado, areaCatalogo, gradoCanonico]);
+
+  const seleccionCurricular: SeleccionCurricularPrimaria | null =
+    areaCatalogo && gradoCanonico
+      ? {
+          catalogId: 'CNEB-PRIMARIA',
+          catalogVersion: String(metadataCatalogo.version ?? 'unknown'),
+          areaId: areaCatalogo.id,
+          areaName: areaCatalogo.nombre,
+          grade: gradoCanonico,
+          competencies: competenciasSeleccionadas,
+        }
+      : null;
+
+  const seleccionValida =
+    competenciasSeleccionadas.length > 0 &&
+    competenciasSeleccionadas.every((competencia) => competencia.capacities.length > 0);
+
+  const alternarCompetencia = (competencyId: string) => {
+    setCompetenciasSeleccionadas((actual) =>
+      actual.some((item) => item.competencyId === competencyId)
+        ? actual.filter((item) => item.competencyId !== competencyId)
+        : (() => {
+            const competencia = areaCatalogo?.competencias.find(
+              (item) => String(item.id) === competencyId,
+            );
+            if (!areaCatalogo || !competencia) return actual;
+            const desempenos = obtenerDesempenosPorGrado(competencia, gradoCanonico);
+            return [...actual, {
+              catalogId: 'CNEB-PRIMARIA' as const,
+              catalogVersion: String(metadataCatalogo.version ?? 'unknown'),
+              areaId: areaCatalogo.id,
+              competencyId,
+              competencyName: competencia.nombre,
+              grade: gradoCanonico,
+              capacities: [...obtenerCapacidades(competencia)],
+              performances: (desempenos?.registros ?? []).map((registro) => ({
+                text: registro.texto,
+                pdfPage: registro.pdfPage,
+                sharedBySource: registro.compartidoPorFuente,
+              })),
+            }];
+          })(),
+    );
+  };
+
+  const alternarCapacidad = (competencyId: string, capacity: string) => {
+    setCompetenciasSeleccionadas((actual) => actual.map((item) =>
+      item.competencyId !== competencyId ? item : {
+        ...item,
+        capacities: item.capacities.includes(capacity)
+          ? item.capacities.filter((value) => value !== capacity)
+          : [...item.capacities, capacity],
+      },
+    ));
+  };
+
+  const alternarDesempeno = (
+    competencyId: string,
+    performance: SeleccionCurricularPrimaria['competencies'][number]['performances'][number],
+  ) => {
+    setCompetenciasSeleccionadas((actual) => actual.map((item) =>
+      item.competencyId !== competencyId ? item : {
+        ...item,
+        performances: item.performances.some((value) => value.text === performance.text)
+          ? item.performances.filter((value) => value.text !== performance.text)
+          : [...item.performances, performance],
+      },
+    ));
+  };
+
+  const handleSubmit = (event: React.FormEvent) => {
+    if (!seleccionCurricular || !seleccionValida) {
+      event.preventDefault();
+      return;
+    }
+    onSubmit(event, seleccionCurricular);
+  };
 
   if (!abierto) return null;
 
@@ -220,7 +324,7 @@ export const ModalConfiguradorCurricular: React.FC<ModalConfiguradorCurricularPr
         </div>
 
         {/* Contenido del Formulario Organizado en Secciones Progresivas */}
-        <form onSubmit={onSubmit} className="flex-1 overflow-y-auto p-5 sm:p-7 space-y-5">
+        <form onSubmit={handleSubmit} className="flex-1 overflow-y-auto p-5 sm:p-7 space-y-5">
           {/* SECCIÓN A: CONFIGURACIÓN CURRICULAR (PASO 1) */}
           {pasoActivo === 1 && (
             <div className="space-y-6 animate-in fade-in duration-200">
@@ -289,6 +393,133 @@ export const ModalConfiguradorCurricular: React.FC<ModalConfiguradorCurricularPr
                   />
                 </div>
               </div>
+
+              {/* ALINEACIÓN CNEB: SELECCIÓN REAL DESDE EL CATÁLOGO */}
+              <section className="space-y-3 border-t border-[#E5EAF3] pt-5">
+                <div className="flex flex-wrap items-end justify-between gap-2">
+                  <div>
+                    <h3 className="text-sm font-extrabold text-[#101D49]">Alineación al CNEB</h3>
+                    <p className="text-[11px] text-[#64748B] mt-0.5">
+                      Selecciona las competencias y delimita las capacidades y desempeños que trabajará tu planificación.
+                    </p>
+                  </div>
+                  <span className="text-[10px] font-semibold text-[#2457E8] bg-[#2457E8]/10 rounded-full px-2.5 py-1">
+                    {competenciasSeleccionadas.length} de {areaCatalogo?.competencias.length ?? 0} competencias
+                  </span>
+                </div>
+
+                {!areaCatalogo ? (
+                  <div className="rounded-xl border border-amber-200 bg-amber-50 p-3 text-xs text-amber-800">
+                    El área seleccionada no está disponible en el catálogo CNEB Primaria v3.8. No se puede certificar la selección curricular.
+                  </div>
+                ) : (
+                  <div className="grid grid-cols-1 lg:grid-cols-2 gap-3">
+                    <div className="rounded-xl border border-[#E5EAF3] bg-white p-3 space-y-2">
+                      <div className="flex items-center justify-between">
+                        <h4 className="text-[11px] font-bold uppercase tracking-wide text-[#64748B]">Competencias</h4>
+                        <span className="text-[10px] text-[#94A3B8]">{areaCatalogo.competencias.length} disponibles</span>
+                      </div>
+                      <div className="max-h-72 overflow-y-auto space-y-1 pr-1">
+                        {areaCatalogo.competencias.map((competencia) => {
+                          const checked = competenciasSeleccionadas.some(
+                            (item) => item.competencyId === String(competencia.id),
+                          );
+                          return (
+                            <label key={String(competencia.id)} className={`flex items-start gap-2.5 rounded-lg p-2.5 cursor-pointer transition-colors ${checked ? 'bg-[#2457E8]/[0.06]' : 'hover:bg-[#F8FAFC]'}`}>
+                              <input
+                                type="checkbox"
+                                checked={checked}
+                                disabled={isGenerating}
+                                onChange={() => alternarCompetencia(String(competencia.id))}
+                                className="mt-0.5 h-4 w-4 accent-[#2457E8]"
+                              />
+                              <span className="text-xs leading-relaxed text-[#263653]">{competencia.nombre}</span>
+                            </label>
+                          );
+                        })}
+                      </div>
+                    </div>
+
+                    <div className="rounded-xl border border-[#E5EAF3] bg-white p-3 space-y-3">
+                      <h4 className="text-[11px] font-bold uppercase tracking-wide text-[#64748B]">Capacidades y desempeños</h4>
+                      {competenciasSeleccionadas.length === 0 ? (
+                        <div className="rounded-lg bg-[#F8FAFC] p-5 text-center text-xs text-[#64748B]">
+                          Selecciona una competencia para consultar sus capacidades y desempeños.
+                        </div>
+                      ) : (
+                        <div className="max-h-72 overflow-y-auto space-y-3 pr-1">
+                          {competenciasSeleccionadas.map((seleccion) => {
+                            const competenciaFuente = areaCatalogo.competencias.find(
+                              (item) => String(item.id) === seleccion.competencyId,
+                            );
+                            const resultadoDesempenos = competenciaFuente
+                              ? obtenerDesempenosPorGrado(competenciaFuente, gradoCanonico)
+                              : undefined;
+                            return (
+                              <div key={seleccion.competencyId} className="space-y-2">
+                                <p className="text-xs font-bold text-[#101D49]">{seleccion.competencyName}</p>
+                                <div className="space-y-1.5">
+                                  {(competenciaFuente ? obtenerCapacidades(competenciaFuente) : []).map((capacidad) => (
+                                    <label key={capacidad} className="flex items-start gap-2 text-[11px] text-[#475569] cursor-pointer">
+                                      <input
+                                        type="checkbox"
+                                        checked={seleccion.capacities.includes(capacidad)}
+                                        disabled={isGenerating}
+                                        onChange={() => alternarCapacidad(seleccion.competencyId, capacidad)}
+                                        className="mt-0.5 h-3.5 w-3.5 accent-[#2457E8]"
+                                      />
+                                      <span>{capacidad}</span>
+                                    </label>
+                                  ))}
+                                </div>
+                                <div className="border-t border-[#EEF1F6] pt-2 space-y-1.5">
+                                  <div className="flex items-center justify-between gap-2">
+                                    <p className="text-[10px] font-bold uppercase tracking-wide text-[#64748B]">Desempeños del grado</p>
+                                    <span className="text-[10px] text-[#94A3B8]">{seleccion.performances.length} seleccionados</span>
+                                  </div>
+                                  {resultadoDesempenos?.registros.length ? (
+                                    resultadoDesempenos.registros.map((registro) => {
+                                      const seleccionado = seleccion.performances.some((item) => item.text === registro.texto);
+                                      const value = { text: registro.texto, pdfPage: registro.pdfPage, sharedBySource: registro.compartidoPorFuente };
+                                      return (
+                                        <label key={`${registro.pdfPage}-${registro.texto.slice(0, 40)}`} className="flex items-start gap-2 text-[11px] text-[#475569] cursor-pointer">
+                                          <input
+                                            type="checkbox"
+                                            checked={seleccionado}
+                                            disabled={isGenerating}
+                                            onChange={() => alternarDesempeno(seleccion.competencyId, value)}
+                                            className="mt-0.5 h-3.5 w-3.5 accent-[#2457E8]"
+                                          />
+                                          <span className="leading-relaxed">
+                                            {registro.texto}
+                                            {registro.compartidoPorFuente && <span className="ml-1 text-[9px] font-bold text-amber-700">(Compartido en fuente)</span>}
+                                            <span className="ml-1 text-[9px] text-[#94A3B8]">p. {registro.pdfPage}</span>
+                                          </span>
+                                        </label>
+                                      );
+                                    })
+                                  ) : (
+                                    <p className="text-[10px] leading-relaxed text-amber-700 bg-amber-50 rounded-lg p-2">
+                                      La fuente no ofrece un desempeño individualizado recuperable para {gradoCanonico}. No se inventarán desempeños oficiales.
+                                    </p>
+                                  )}
+                                </div>
+                                {competenciasSeleccionadas.length > 1 && <div className="border-b border-[#EEF1F6] pt-1" />}
+                              </div>
+                            );
+                          })}
+                        </div>
+                      )}
+                    </div>
+                  </div>
+                )}
+                <div className="flex flex-wrap items-center justify-between gap-2 text-[10px]">
+                  <span className="text-[#64748B]">Catálogo CNEB Primaria v{metadataCatalogo.version} · Ciclo {obtenerCicloDeGrado(gradoCanonico) ?? '—'}</span>
+                  <span className={seleccionValida ? 'text-emerald-700 font-semibold' : 'text-amber-700 font-semibold'}>
+                    {seleccionValida ? 'Selección curricular válida' : 'Selecciona al menos una competencia y sus capacidades'}
+                  </span>
+                </div>
+              </section>
             </div>
           )}
 
@@ -488,7 +719,7 @@ export const ModalConfiguradorCurricular: React.FC<ModalConfiguradorCurricularPr
             <div className="flex items-center gap-2.5 w-full sm:w-auto justify-end">
               <button
                 type="submit"
-                disabled={isGenerating || bloqueoRetroalimentacionActivo}
+                disabled={isGenerating || bloqueoRetroalimentacionActivo || !seleccionValida}
                 className="w-full sm:w-auto px-6 py-2.5 bg-gradient-to-r from-[#2457E8] via-[#101D49] to-[#5935D8] hover:from-[#1b46bf] hover:to-[#4323b5] text-white text-xs sm:text-sm font-bold rounded-xl transition-all flex items-center justify-center gap-2 shadow-nexus-md hover:shadow-nexus-lg cursor-pointer disabled:opacity-50 active:scale-95"
               >
                 {isGenerating ? (
