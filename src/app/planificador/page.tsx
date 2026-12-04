@@ -1156,8 +1156,10 @@ export default function PlanificadorCurricularPage() {
       setProyectosExpandidos((prev) => ({ ...prev, [nuevoProyectoId]: true }));
       setDocumentoEnfocadoId(docPCA.id);
       setModalConfiguradorAbierto(false);
-      setVistaPrincipal('mis-planificaciones');
-      abrirModalDocumento(msgPCA.id, docPCA, 'formulario');
+      setPanelDocumentoAbierto(true);
+      setPanelDocumentoExpandido(true);
+      setAsistenteAbierto(false);
+      setVistaPrincipal('planificador');
 
       registrarDocumentoNuevoConControlFeedback(docPCA);
     } catch (err) {
@@ -1300,6 +1302,10 @@ export default function PlanificadorCurricularPage() {
       );
 
       setDocumentoEnfocadoId(docFinal.id);
+      setPanelDocumentoAbierto(true);
+      setPanelDocumentoExpandido(true);
+      setAsistenteAbierto(false);
+      setVistaPrincipal('planificador');
       if (!esRegeneracion) {
         registrarDocumentoNuevoConControlFeedback(docFinal);
       }
@@ -1475,6 +1481,10 @@ export default function PlanificadorCurricularPage() {
       );
 
       setDocumentoEnfocadoId(docFinal.id);
+      setPanelDocumentoAbierto(true);
+      setPanelDocumentoExpandido(true);
+      setAsistenteAbierto(false);
+      setVistaPrincipal('planificador');
       if (!esRegeneracion) {
         registrarDocumentoNuevoConControlFeedback(docFinal);
       }
@@ -1804,6 +1814,28 @@ export default function PlanificadorCurricularPage() {
   const recomendacionActual =
     RECOMENDACIONES_CNEB_CARGA[indiceRecomendacionCarga % RECOMENDACIONES_CNEB_CARGA.length];
 
+  useEffect(() => {
+    if (
+      !accionPendienteDesdePlanificaciones ||
+      conversacionActivaId !== accionPendienteDesdePlanificaciones.proyectoId ||
+      isGenerating ||
+      bloqueoRetroalimentacionActivo
+    ) return;
+
+    const accion = accionPendienteDesdePlanificaciones;
+    setAccionPendienteDesdePlanificaciones(null);
+    if (accion.tipo === 'unidad') {
+      void handleGenerarORegenerarUnidad(accion.unidadNumero);
+    } else {
+      void handleGenerarORegenerarSesion(accion.unidadNumero, accion.sesionNumero);
+    }
+  }, [
+    accionPendienteDesdePlanificaciones,
+    conversacionActivaId,
+    isGenerating,
+    bloqueoRetroalimentacionActivo,
+  ]);
+
   return (
     <div className="h-screen w-full flex bg-white text-slate-900 overflow-hidden font-sans relative">
       {/* Selector oculto de archivo .json para importar proyectos en cualquier vista */}
@@ -2030,8 +2062,30 @@ export default function PlanificadorCurricularPage() {
               const mensaje = proyecto?.mensajes.find((item) => item.documento?.id === documentoId);
               if (!proyecto || !mensaje?.documento) return;
               handleSeleccionarProyecto(proyectoId, documentoId);
-              setVistaPrincipal('mis-planificaciones');
-              abrirModalDocumento(mensaje.id, mensaje.documento, 'formulario');
+              setPanelDocumentoAbierto(true);
+              setPanelDocumentoExpandido(true);
+              setAsistenteAbierto(false);
+              setVistaPrincipal('planificador');
+            }}
+            onGenerarUnidad={(proyectoId, unidadNumero) => {
+              if (isGenerating || bloqueoRetroalimentacionActivo) {
+                if (isGenerating) mostrarAvisoBloqueoMultitarea();
+                else mostrarAvisoBloqueoRetroalimentacion();
+                return;
+              }
+              setAccionPendienteDesdePlanificaciones({ tipo: 'unidad', proyectoId, unidadNumero });
+              handleSeleccionarProyecto(proyectoId);
+              setVistaPrincipal('planificador');
+            }}
+            onGenerarSesion={(proyectoId, unidadNumero, sesionNumero) => {
+              if (isGenerating || bloqueoRetroalimentacionActivo) {
+                if (isGenerating) mostrarAvisoBloqueoMultitarea();
+                else mostrarAvisoBloqueoRetroalimentacion();
+                return;
+              }
+              setAccionPendienteDesdePlanificaciones({ tipo: 'sesion', proyectoId, unidadNumero, sesionNumero });
+              handleSeleccionarProyecto(proyectoId);
+              setVistaPrincipal('planificador');
             }}
             onNuevaPlanificacion={() => {
               setVistaPrincipal('planificador');
@@ -2647,6 +2701,7 @@ export default function PlanificadorCurricularPage() {
                 <PanelDocumentoCurricular
                   abierto={true}
                   expandido={panelDocumentoExpandido}
+                  modoModal={panelDocumentoExpandido}
                   doc={docRamaActiva}
                   mensajeId={mensajeRamaActiva?.id}
                   arbolProyecto={arbolProyectoActivo}

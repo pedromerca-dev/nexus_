@@ -38,6 +38,7 @@ import { ArbolProyectoCurricular } from './SidebarArbolProyectos';
 export interface PanelDocumentoCurricularProps {
   abierto: boolean;
   expandido: boolean;
+  modoModal?: boolean;
   doc: DocumentoCurricularCNEB | null;
   mensajeId?: string;
   arbolProyecto: ArbolProyectoCurricular;
@@ -75,6 +76,7 @@ const SECCIONES_CURRICULARES = [
 export function PanelDocumentoCurricular({
   abierto,
   expandido,
+  modoModal = false,
   doc,
   mensajeId = 'msg-current',
   arbolProyecto,
@@ -170,94 +172,73 @@ export function PanelDocumentoCurricular({
   return (
     <section
       aria-label="Panel de Documento Curricular"
-      className={`bg-white border-l border-[#E5EAF3] flex flex-col h-full shadow-xl transition-all duration-300 z-30 ${
-        expandido
-          ? 'fixed inset-0 z-50 w-full'
-          : 'w-full h-full'
+      className={`bg-white flex flex-col h-full shadow-xl transition-all duration-300 ${
+        modoModal
+          ? 'fixed inset-0 z-[100] w-full h-[100dvh] border-0 rounded-none'
+          : `border-l border-[#E5EAF3] z-30 ${expandido ? 'fixed inset-0 z-50 w-full' : 'w-full h-full'}`
       }`}
     >
-      {/* 1. Barra de Herramientas Superior del Panel (Flexbox sin posicionamiento absoluto ni superposiciones) */}
-      <header className="px-3 sm:px-4 py-2 sm:py-2.5 border-b border-[#E5EAF3] bg-white flex items-center justify-between gap-2 shrink-0 w-full min-w-0">
-        {/* Zona Izquierda: Etiqueta Oficial del Tipo de Documento + Título Truncado */}
-        <div className="flex items-center gap-2 min-w-0 flex-1 overflow-hidden">
-          <span className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[10px] font-bold tracking-wider uppercase shrink-0 select-none shadow-2xs ${badgeTipo.estilo}`}>
+      {/* Cabecera del documento. En modo modal solo se permite cerrar. */}
+      <header className="px-4 sm:px-6 py-3 border-b border-[#E5EAF3] bg-white flex items-center justify-between gap-3 shrink-0 w-full min-w-0">
+        <div className="flex items-center gap-2 min-w-0">
+          <span className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[10px] font-bold tracking-wider uppercase shrink-0 select-none ${badgeTipo.estilo}`}>
             {badgeTipo.icono}
             <span>{badgeTipo.etiqueta}</span>
-            {expandido && (
-              <span className="opacity-80 font-normal">· {badgeTipo.detalle}</span>
-            )}
           </span>
-
-          <div className="min-w-0 flex-1 truncate hidden sm:block">
-            <h2 className="text-xs sm:text-sm font-bold text-[#101D49] truncate font-editorial leading-tight">
-              {doc.tituloDocumento}
-            </h2>
-            <span className="text-[10px] text-[#64748B] block truncate leading-tight">
+          <div className="min-w-0">
+            <h2 className="text-sm sm:text-base font-bold text-[#101D49] truncate">{doc.tituloDocumento}</h2>
+            <span className="text-[10px] text-[#64748B] block truncate">
               {doc.datosInformativos.gradoYSeccion} · {doc.datosInformativos.areaCurricular}
             </span>
           </div>
         </div>
-
-        {/* Zona Derecha: Acciones Funcionales Claras con Flexbox Separado */}
-        <div className="flex items-center gap-1 sm:gap-1.5 shrink-0">
-          {/* Acción 1: Editar */}
+        {modoModal ? (
           <button
             type="button"
-            onClick={() => onAbrirModal(mensajeId, doc, 'formulario')}
-            className="min-h-[32px] sm:min-h-[34px] px-2.5 py-1 bg-white hover:bg-[#F6F8FC] border border-[#E5EAF3] hover:border-[#2457E8]/40 text-[#101D49] text-xs font-semibold rounded-lg transition-colors flex items-center gap-1.5 cursor-pointer shadow-2xs shrink-0"
-            title="Editar contenido del documento"
-            aria-label="Editar contenido del documento"
+            onClick={onCerrar}
+            className="h-10 w-10 shrink-0 rounded-xl border border-[#E5EAF3] bg-white text-[#64748B] hover:bg-[#F6F8FC] hover:text-[#101D49] flex items-center justify-center transition"
+            aria-label="Cerrar documento"
+            title="Cerrar documento"
           >
-            <Edit3 className="w-3.5 h-3.5 text-[#2457E8] shrink-0" />
-            <span className={expandido ? 'inline' : 'hidden 2xl:inline'}>Editar</span>
+            <X className="w-5 h-5" />
           </button>
-
-          {/* Acción 2: Ajustar IA */}
-          <button
-            type="button"
-            disabled={cargandoIA}
-            onClick={() => setMostrarAjusteIA((prev) => !prev)}
-            className={`min-h-[32px] sm:min-h-[34px] px-2.5 py-1 bg-white hover:bg-[#F6F8FC] border text-[#101D49] text-xs font-semibold rounded-lg transition-colors flex items-center gap-1.5 shadow-2xs cursor-pointer disabled:opacity-50 shrink-0 ${
-              mostrarAjusteIA ? 'border-[#5935D8] bg-[#5935D8]/5 text-[#5935D8]' : 'border-[#E5EAF3]'
-            }`}
-            title="Ajustar o regenerar esta rama con IA"
-            aria-label="Ajustar o regenerar esta rama con IA"
-          >
-            <RefreshCw className={`w-3.5 h-3.5 text-[#5935D8] shrink-0 ${mostrarAjusteIA ? 'rotate-180' : ''}`} />
-            <span className={expandido ? 'inline' : 'hidden 2xl:inline'}>Ajustar IA</span>
-          </button>
-
-          {/* Cerrar gestor documental cuando se abre desde Mis planificaciones */}
-          {expandido && (
+        ) : (
+          <div className="flex items-center gap-1.5 shrink-0">
             <button
               type="button"
-              onClick={onCerrar}
-              className="min-h-[34px] w-9 rounded-lg border border-[#E5EAF3] bg-white text-[#64748B] hover:bg-[#F6F8FC] hover:text-[#101D49] flex items-center justify-center"
-              aria-label="Cerrar documento"
-              title="Volver a Mis planificaciones"
+              onClick={() => onAbrirModal(mensajeId, doc, 'formulario')}
+              className="min-h-[34px] px-2.5 py-1 bg-white hover:bg-[#F6F8FC] border border-[#E5EAF3] text-[#101D49] text-xs font-semibold rounded-lg flex items-center gap-1.5"
+              title="Editar contenido del documento"
             >
-              <X className="w-4 h-4" />
+              <Edit3 className="w-3.5 h-3.5 text-[#2457E8]" /><span>Editar</span>
             </button>
-          )}
-
-          {/* Acción 3: Exportar PDF */}
-          <button
-            type="button"
-            onClick={() => onAbrirModal(mensajeId, doc, 'descargar')}
-            className="min-h-[32px] sm:min-h-[34px] px-2.5 sm:px-3 py-1 bg-gradient-to-r from-[#2457E8] to-[#101D49] hover:from-[#1b46bf] hover:to-[#0c1638] text-white text-xs font-bold rounded-lg transition-all flex items-center gap-1.5 shadow-2xs cursor-pointer active:scale-95 shrink-0"
-            title="Descargar PDF Oficial Minedu"
-            aria-label="Descargar PDF Oficial Minedu"
-          >
-            <Download className="w-3.5 h-3.5 text-[#00A9CF] shrink-0" />
-            <span className={expandido ? 'inline' : 'hidden md:inline'}>Exportar PDF</span>
-          </button>
-
-
-        </div>
+            <button
+              type="button"
+              disabled={cargandoIA}
+              onClick={() => setMostrarAjusteIA((prev) => !prev)}
+              className="min-h-[34px] px-2.5 py-1 bg-white border border-[#E5EAF3] text-[#101D49] text-xs font-semibold rounded-lg flex items-center gap-1.5 disabled:opacity-50"
+              title="Ajustar o regenerar esta rama con IA"
+            >
+              <RefreshCw className="w-3.5 h-3.5 text-[#5935D8]" /><span>Ajustar IA</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => onAbrirModal(mensajeId, doc, 'descargar')}
+              className="min-h-[34px] px-3 py-1 bg-gradient-to-r from-[#2457E8] to-[#101D49] text-white text-xs font-bold rounded-lg flex items-center gap-1.5"
+            >
+              <Download className="w-3.5 h-3.5 text-[#00A9CF]" /><span>Exportar PDF</span>
+            </button>
+            {expandido && (
+              <button type="button" onClick={onCerrar} className="h-9 w-9 rounded-lg border border-[#E5EAF3] text-[#64748B] flex items-center justify-center" aria-label="Cerrar documento">
+                <X className="w-4 h-4" />
+              </button>
+            )}
+          </div>
+        )}
       </header>
 
       {/* 2. Barra de Navegación entre Documentos del Proyecto Actual (FASE 3.2) */}
-      {(() => {
+      {!modoModal && (() => {
         const docsProyecto = [
           ...(arbolProyecto.pcaPrincipal
             ? [{ id: arbolProyecto.pcaPrincipal.documento.id, tipo: 'PCA', label: 'PCA Anual' }]
@@ -310,7 +291,7 @@ export function PanelDocumentoCurricular({
       })()}
 
       {/* 3. Barra de Navegación Rápida entre Secciones del Documento (Adaptable: Selector + Pestañas) */}
-      <nav aria-label="Navegación de secciones del documento" className="px-3 sm:px-6 py-2 border-b border-[#E5EAF3] bg-white flex items-center justify-between gap-2 shrink-0 text-[11px]">
+      {!modoModal && <nav aria-label="Navegación de secciones del documento" className="px-3 sm:px-6 py-2 border-b border-[#E5EAF3] bg-white flex items-center justify-between gap-2 shrink-0 text-[11px]">
         {/* Selector Desplegable Rápido para Espacios Compactos o Navegación Directa */}
         <div className="flex items-center gap-1.5 min-w-0">
           <label htmlFor="selector-seccion-doc" className="text-[10px] font-bold text-[#64748B] uppercase tracking-wider shrink-0 flex items-center gap-1">
@@ -354,10 +335,10 @@ export function PanelDocumentoCurricular({
             );
           })}
         </div>
-      </nav>
+      </nav>}
 
       {/* 3. Desplegable de Ajuste IA In-Place */}
-      {mostrarAjusteIA && (
+      {!modoModal && mostrarAjusteIA && (
         <div className="px-4 sm:px-6 py-3 bg-[#F6F8FC] border-b border-[#E5EAF3] space-y-2.5 animate-in fade-in duration-200 shrink-0">
           <div className="flex items-center justify-between text-xs font-bold text-[#101D49]">
             <span className="flex items-center gap-1.5">
@@ -386,8 +367,30 @@ export function PanelDocumentoCurricular({
         </div>
       )}
 
-      {/* 4. Cuerpo Scrollable del Documento Curricular Completo */}
-      <div className="flex-1 overflow-y-auto p-4 sm:p-6 lg:p-8 space-y-8 bg-white text-xs">
+      {/* 4. Documento con índice lateral en modo modal */}
+      <div className={`flex-1 min-h-0 ${modoModal ? 'flex overflow-hidden' : 'overflow-y-auto'}`}>
+        {modoModal && (
+          <aside className="w-36 sm:w-60 shrink-0 border-r border-[#E5EAF3] bg-[#F8FAFD] p-3 sm:p-4 overflow-y-auto">
+            <p className="mb-3 text-[10px] font-bold uppercase tracking-wider text-[#64748B]">Índice del documento</p>
+            <nav aria-label="Índice de secciones" className="space-y-1">
+              {SECCIONES_CURRICULARES.map((sec) => (
+                <button
+                  key={sec.id}
+                  type="button"
+                  onClick={() => hacerScrollASeccion(sec.id)}
+                  className={`w-full rounded-lg px-2.5 py-2 text-left text-[11px] sm:text-xs font-semibold transition ${
+                    seccionActivaId === sec.id
+                      ? 'bg-[#2457E8] text-white shadow-sm'
+                      : 'text-[#475569] hover:bg-white hover:text-[#2457E8]'
+                  }`}
+                >
+                  <span className="mr-2 opacity-70">{sec.numero}.</span>{sec.etiquetaCorta}
+                </button>
+              ))}
+            </nav>
+          </aside>
+        )}
+        <div className={`min-w-0 ${modoModal ? 'flex-1 overflow-y-auto p-4 sm:p-7 lg:p-10' : 'w-full p-4 sm:p-6 lg:p-8 overflow-visible'} space-y-8 bg-white text-xs`}>
         {/* Cabecera del Documento */}
         <div className="border-b border-[#E5EAF3] pb-6 space-y-3">
           <div className="flex flex-wrap items-center gap-2">
@@ -835,7 +838,7 @@ export function PanelDocumentoCurricular({
         </section>
 
         {/* 5. Pie de Continuidad Curricular */}
-        <div className="pt-4 border-t border-[#E5EAF3] flex flex-wrap items-center justify-between gap-3">
+        {!modoModal && <div className="pt-4 border-t border-[#E5EAF3] flex flex-wrap items-center justify-between gap-3">
           <div className="text-[11px] text-[#64748B]">
             Documento activo en el Árbol Curricular de NEXUS
           </div>
@@ -849,6 +852,7 @@ export function PanelDocumentoCurricular({
               <span>Exportar PDF Oficial</span>
             </button>
           </div>
+        </div>}
         </div>
       </div>
     </section>

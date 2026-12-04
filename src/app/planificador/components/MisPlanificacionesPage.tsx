@@ -22,6 +22,8 @@ interface MisPlanificacionesPageProps {
   historial: ConversacionPlanificacion[];
   onAbrirProyecto: (proyectoId: string) => void;
   onAbrirDocumento?: (proyectoId: string, documentoId: string) => void;
+  onGenerarUnidad: (proyectoId: string, unidadNumero: number) => void;
+  onGenerarSesion: (proyectoId: string, unidadNumero: number, sesionNumero: number) => void;
   onNuevaPlanificacion: () => void;
   onEnviarRetroalimentacion: () => void;
   onSobreNexus: () => void;
@@ -42,6 +44,8 @@ export function MisPlanificacionesPage({
   historial,
   onAbrirProyecto,
   onAbrirDocumento,
+  onGenerarUnidad,
+  onGenerarSesion,
   onNuevaPlanificacion,
   onEnviarRetroalimentacion,
   onSobreNexus,
@@ -63,6 +67,9 @@ export function MisPlanificacionesPage({
         );
         const tienePCA = Boolean(arbol.pcaPrincipal);
         const completo = tienePCA && cantidadUnidades > 0;
+        const unidadesExistentes = new Set(arbol.unidades.map((unidad) => unidad.unidadNumero));
+        let siguienteUnidad = 1;
+        while (unidadesExistentes.has(siguienteUnidad) && siguienteUnidad <= 8) siguienteUnidad += 1;
         return {
           proyecto,
           documentos,
@@ -70,6 +77,7 @@ export function MisPlanificacionesPage({
           cantidadUnidades,
           cantidadSesiones,
           tienePCA,
+          siguienteUnidad: siguienteUnidad <= 8 ? siguienteUnidad : null,
           completo,
           ultimaActualizacion: proyecto.fechaActualizacion,
         };
@@ -250,9 +258,26 @@ export function MisPlanificacionesPage({
                         </button>
                         {item.arbol.unidades.map((unidad) => (
                           <div key={unidad.documento.id} className="ml-3 border-l-2 border-[#DCE5F5] pl-3 space-y-1.5">
-                            <button type="button" onClick={() => onAbrirDocumento ? onAbrirDocumento(item.proyecto.id, unidad.documento.id) : onAbrirProyecto(item.proyecto.id)} className="w-full flex items-center justify-between gap-2 rounded-lg px-2.5 py-2 text-left hover:bg-[#F8FAFF]">
-                              <span className="min-w-0 flex items-center gap-2"><BookOpen className="w-3.5 h-3.5 shrink-0 text-[#00A9CF]"/><span className="truncate text-[11px] font-semibold text-[#101D49]">{unidad.etiqueta}</span></span><span className="shrink-0 text-[10px] text-[#2457E8]">Abrir</span>
-                            </button>
+                            <div className="flex items-center gap-1">
+                              <button type="button" onClick={() => onAbrirDocumento ? onAbrirDocumento(item.proyecto.id, unidad.documento.id) : onAbrirProyecto(item.proyecto.id)} className="min-w-0 flex-1 flex items-center justify-between gap-2 rounded-lg px-2.5 py-2 text-left hover:bg-[#F8FAFF]">
+                                <span className="min-w-0 flex items-center gap-2"><BookOpen className="w-3.5 h-3.5 shrink-0 text-[#00A9CF]"/><span className="truncate text-[11px] font-semibold text-[#101D49]">{unidad.etiqueta}</span></span><span className="shrink-0 text-[10px] text-[#2457E8]">Abrir</span>
+                              </button>
+                              {(() => {
+                                const sesionesExistentes = new Set(unidad.sesionesHijas.map((sesion) => sesion.sesionNumero));
+                                let siguienteSesion = 1;
+                                while (sesionesExistentes.has(siguienteSesion) && siguienteSesion <= 6) siguienteSesion += 1;
+                                return siguienteSesion <= 6 ? (
+                                  <button
+                                    type="button"
+                                    onClick={() => onGenerarSesion(item.proyecto.id, unidad.unidadNumero, siguienteSesion)}
+                                    className="shrink-0 rounded-lg border border-[#DCE5F5] px-2 py-1.5 text-[10px] font-semibold text-[#2457E8] hover:bg-[#F4F7FF]"
+                                    title={`Generar Sesión ${siguienteSesion}`}
+                                  >
+                                    <Plus className="inline h-3 w-3 mr-0.5" /> Sesión
+                                  </button>
+                                ) : null;
+                              })()}
+                            </div>
                             {unidad.sesionesHijas.map((sesion) => (
                               <button key={sesion.documento.id} type="button" onClick={() => onAbrirDocumento ? onAbrirDocumento(item.proyecto.id, sesion.documento.id) : onAbrirProyecto(item.proyecto.id)} className="ml-5 w-[calc(100%-1.25rem)] flex items-center justify-between gap-2 rounded-lg px-2.5 py-1.5 text-left hover:bg-[#F8FAFF]">
                                 <span className="min-w-0 flex items-center gap-2"><FileText className="w-3 h-3 shrink-0 text-[#64748B]"/><span className="truncate text-[10px] text-[#64748B]">{sesion.etiqueta}</span></span><span className="shrink-0 text-[10px] text-[#2457E8]">Abrir</span>
@@ -260,7 +285,24 @@ export function MisPlanificacionesPage({
                             ))}
                           </div>
                         ))}
-                        <button type="button" onClick={() => onAbrirProyecto(item.proyecto.id)} className="mt-1 inline-flex items-center gap-1 rounded-lg bg-[#F4F7FF] px-3 py-2 text-[11px] font-semibold text-[#2457E8] hover:bg-[#EAF0FF]"><Plus className="h-3.5 w-3.5"/>Gestionar unidades y sesiones</button>
+                        <div className="mt-2 flex flex-wrap items-center gap-2">
+                          {item.siguienteUnidad !== null && (
+                            <button
+                              type="button"
+                              onClick={() => onGenerarUnidad(item.proyecto.id, item.siguienteUnidad!)}
+                              className="inline-flex items-center gap-1.5 rounded-lg bg-[#2457E8] px-3 py-2 text-[11px] font-semibold text-white hover:bg-[#1D4ED8]"
+                            >
+                              <Plus className="h-3.5 w-3.5" /> Generar Unidad {item.siguienteUnidad}
+                            </button>
+                          )}
+                          <button
+                            type="button"
+                            onClick={() => onAbrirProyecto(item.proyecto.id)}
+                            className="inline-flex items-center gap-1 rounded-lg bg-[#F4F7FF] px-3 py-2 text-[11px] font-semibold text-[#2457E8] hover:bg-[#EAF0FF]"
+                          >
+                            <FolderOpen className="h-3.5 w-3.5" /> Gestionar proyecto
+                          </button>
+                        </div>
                       </div>
                     ) : (
                       <p className="text-[11px] text-[#94A3B8]">Aún no hay documentos generados.</p>
