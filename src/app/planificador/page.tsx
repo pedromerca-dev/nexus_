@@ -1886,8 +1886,8 @@ export default function PlanificadorCurricularPage() {
       {/* ÁREA PRINCIPAL CONVERSACIONAL */}
       <div className="flex-1 flex flex-col min-w-0 w-full h-full bg-[#F6F8FC]">
         {/* TOPBAR INSTITUCIONAL RESPONSIVE */}
-        <header className="min-h-14 border-b border-[#E5EAF3] px-3 sm:px-5 py-2 flex items-center justify-between gap-3 shrink-0 bg-white z-10 shadow-nexus-sm">
-          <div className="flex items-center gap-2.5 sm:gap-3 min-w-0 flex-1">
+        <header className="relative min-h-14 border-b border-[#E5EAF3] px-3 sm:px-5 py-2 grid grid-cols-[1fr_auto_1fr] items-center gap-2 shrink-0 bg-white z-10 shadow-nexus-sm">
+          <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
             {/* Botón para abrir/cerrar cajón del árbol en móvil (<768px) */}
             <button
               type="button"
@@ -1916,41 +1916,17 @@ export default function PlanificadorCurricularPage() {
               <PanelLeft className="w-4 h-4 text-[#2457E8]" />
             </button>
 
-            {/* Logo en topbar cuando el sidebar está cerrado en escritorio */}
-            {(!sidebarAbierto || vistaPrincipal === 'mis-planificaciones') && (
-              <div className="flex items-center shrink-0 pr-2 border-r border-[#E5EAF3]">
-                <NexusLogo size="sm" onClick={() => { setVistaPrincipal('planificador'); handleNuevaPlanificacion(); }} />
-              </div>
-            )}
-
-            <div className="flex items-center gap-2 min-w-0 truncate">
-              {vistaPrincipal === 'planificador' && (
-                <span className="hidden sm:inline-flex items-center px-2 py-0.5 rounded text-[11px] font-bold bg-[#101D49] text-white tracking-wide shrink-0">
-                  CNEB · PRIMARIA
-                </span>
-              )}
-              <span
-                className="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-mono font-bold uppercase tracking-wider bg-[#2457E8]/10 text-[#2457E8] border border-[#2457E8]/20 shrink-0"
-                title="Versión Beta en fase de prueba y mejora continua"
-              >
-                BETA
-              </span>
-              <h1 className="text-xs sm:text-sm font-bold text-[#101D49] truncate font-display">
-                {vistaPrincipal === 'mis-planificaciones'
-                  ? 'Mis planificaciones'
-                  : conversacionActiva
-                    ? conversacionActiva.tituloSidebar
-                    : 'Planificador curricular'}
-              </h1>
+            <div className="flex items-center shrink-0 pl-1 sm:pl-2">
+              <NexusLogo size="sm" onClick={() => { setVistaPrincipal('planificador'); handleNuevaPlanificacion(); }} />
             </div>
           </div>
 
-          <nav aria-label="Navegación principal" className="flex items-center gap-0.5 sm:gap-1 rounded-xl bg-[#F6F8FC] p-0.5 sm:p-1 border border-[#E5EAF3] shrink-0">
+          <nav aria-label="Navegación principal" className="justify-self-center flex items-center gap-0.5 sm:gap-1 rounded-xl bg-[#F6F8FC] p-0.5 sm:p-1 border border-[#E5EAF3] shrink-0">
             <button type="button" onClick={() => setVistaPrincipal('planificador')} className={`px-2 sm:px-3 py-2 rounded-lg text-[10px] sm:text-xs font-semibold transition-colors ${vistaPrincipal === 'planificador' ? 'bg-white text-[#101D49] shadow-sm' : 'text-[#64748B] hover:text-[#101D49]'}`}>Planificador</button>
             <button type="button" onClick={() => setVistaPrincipal('mis-planificaciones')} className={`px-2 sm:px-3 py-2 rounded-lg text-[10px] sm:text-xs font-semibold transition-colors ${vistaPrincipal === 'mis-planificaciones' ? 'bg-white text-[#101D49] shadow-sm' : 'text-[#64748B] hover:text-[#101D49]'}`}>Mis planificaciones</button>
           </nav>
 
-          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+          <div className="flex items-center justify-end gap-1.5 sm:gap-2 shrink-0">
             <button type="button" onClick={() => setModalFeedbackAbierto(true)} className="min-h-[36px] px-2.5 sm:px-3 py-1.5 rounded-xl text-xs font-semibold border bg-white text-[#101D49] border-[#E5EAF3] hover:border-[#2457E8]/40 hover:bg-[#F6F8FC] transition-all flex items-center gap-1.5 cursor-pointer shadow-nexus-sm" title="Enviar retroalimentación">
               <MessageSquarePlus className="w-3.5 h-3.5 text-[#2457E8]" /><span className="hidden sm:inline">Ayuda / Feedback</span>
             </button>

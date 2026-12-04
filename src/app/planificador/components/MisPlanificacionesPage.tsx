@@ -92,17 +92,14 @@ export function MisPlanificacionesPage({
   }, [historial, busqueda, filtro]);
 
   return (
-    <main className="flex-1 min-h-0 overflow-y-auto bg-[#F6F8FC]">
-      <div className="max-w-6xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-8 sm:py-10 space-y-7">
-        <section className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-          <div className="space-y-2">
-            <div className="inline-flex items-center gap-2 rounded-full border border-[#2457E8]/15 bg-[#2457E8]/5 px-3 py-1 text-[11px] font-semibold tracking-wide text-[#2457E8]">
-              <FolderOpen className="w-3.5 h-3.5" /> ESPACIO DE TRABAJO
-            </div>
-            <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#101D49]">
+    <main className="flex-1 min-h-0 overflow-hidden bg-[#F6F8FC]">
+      <div className="max-w-6xl mx-auto w-full h-full px-4 sm:px-6 lg:px-8 py-4 sm:py-5 flex flex-col gap-4 overflow-hidden">
+        <section className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 shrink-0">
+          <div className="space-y-1">
+            <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-[#101D49]">
               Mis planificaciones
             </h1>
-            <p className="text-sm text-[#64748B] max-w-2xl">
+            <p className="text-xs sm:text-sm text-[#64748B] max-w-2xl">
               Organiza tus proyectos curriculares y continúa trabajando donde los dejaste.
             </p>
           </div>
@@ -115,26 +112,26 @@ export function MisPlanificacionesPage({
           </button>
         </section>
 
-        <section className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-          <div className="rounded-2xl border border-[#E5EAF3] bg-white p-4 shadow-sm">
-            <div className="flex items-center justify-between text-[#64748B] text-xs font-medium">
+        <section className="grid grid-cols-3 gap-2 sm:gap-3 shrink-0">
+          <div className="rounded-xl border border-[#E5EAF3] bg-white px-3 py-2.5 sm:px-4 sm:py-3 shadow-sm">
+            <div className="flex items-center justify-between text-[#64748B] text-[10px] sm:text-xs font-medium">
               Proyectos guardados <FolderOpen className="w-4 h-4 text-[#2457E8]" />
             </div>
-            <p className="mt-2 text-2xl font-bold text-[#101D49]">{historial.length}</p>
+            <p className="mt-1 text-xl sm:text-2xl font-bold text-[#101D49]">{historial.length}</p>
           </div>
-          <div className="rounded-2xl border border-[#E5EAF3] bg-white p-4 shadow-sm">
-            <div className="flex items-center justify-between text-[#64748B] text-xs font-medium">
+          <div className="rounded-xl border border-[#E5EAF3] bg-white px-3 py-2.5 sm:px-4 sm:py-3 shadow-sm">
+            <div className="flex items-center justify-between text-[#64748B] text-[10px] sm:text-xs font-medium">
               Unidades creadas <BookOpen className="w-4 h-4 text-[#2457E8]" />
             </div>
-            <p className="mt-2 text-2xl font-bold text-[#101D49]">
+            <p className="mt-1 text-xl sm:text-2xl font-bold text-[#101D49]">
               {historial.reduce((total, p) => total + construirArbolDeRamas(p).unidades.length, 0)}
             </p>
           </div>
-          <div className="rounded-2xl border border-[#E5EAF3] bg-white p-4 shadow-sm">
-            <div className="flex items-center justify-between text-[#64748B] text-xs font-medium">
+          <div className="rounded-xl border border-[#E5EAF3] bg-white px-3 py-2.5 sm:px-4 sm:py-3 shadow-sm">
+            <div className="flex items-center justify-between text-[#64748B] text-[10px] sm:text-xs font-medium">
               Sesiones creadas <FileText className="w-4 h-4 text-[#2457E8]" />
             </div>
-            <p className="mt-2 text-2xl font-bold text-[#101D49]">
+            <p className="mt-1 text-xl sm:text-2xl font-bold text-[#101D49]">
               {historial.reduce(
                 (total, p) => total + construirArbolDeRamas(p).unidades.reduce((n, u) => n + u.sesionesHijas.length, 0),
                 0
@@ -143,8 +140,8 @@ export function MisPlanificacionesPage({
           </div>
         </section>
 
-        <section className="rounded-2xl border border-[#E5EAF3] bg-white p-3 sm:p-4 shadow-sm space-y-4">
-          <div className="flex flex-col sm:flex-row gap-3 sm:items-center justify-between">
+        <section className="flex-1 min-h-0 rounded-xl border border-[#E5EAF3] bg-white p-3 sm:p-4 shadow-sm flex flex-col gap-3 overflow-hidden">
+          <div className="flex flex-col sm:flex-row gap-2 sm:items-center justify-between shrink-0">
             <div className="relative flex-1 max-w-lg">
               <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#94A3B8]" />
               <input
@@ -201,7 +198,7 @@ export function MisPlanificacionesPage({
               )}
             </div>
           ) : (
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-3 overflow-y-auto min-h-0 pr-1 content-start">
               {proyectos.map((item) => (
                 <article
                   key={item.proyecto.id}
@@ -247,7 +244,7 @@ export function MisPlanificacionesPage({
           )}
         </section>
 
-        <footer className="flex flex-col sm:flex-row items-center justify-between gap-3 px-1 pb-3 text-xs text-[#64748B]">
+        <footer className="flex items-center justify-between gap-2 px-1 text-[10px] sm:text-xs text-[#64748B] shrink-0">
           <button type="button" onClick={onSobreNexus} className="font-semibold text-[#64748B] hover:text-[#101D49]">Sobre NEXUS</button>
           <span>¿Tienes una sugerencia o encontraste un problema?</span>
           <button
