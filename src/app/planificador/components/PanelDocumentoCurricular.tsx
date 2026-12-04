@@ -227,6 +227,19 @@ export function PanelDocumentoCurricular({
             <span className={expandido ? 'inline' : 'hidden 2xl:inline'}>Ajustar IA</span>
           </button>
 
+          {/* Cerrar gestor documental cuando se abre desde Mis planificaciones */}
+          {expandido && (
+            <button
+              type="button"
+              onClick={onCerrar}
+              className="min-h-[34px] w-9 rounded-lg border border-[#E5EAF3] bg-white text-[#64748B] hover:bg-[#F6F8FC] hover:text-[#101D49] flex items-center justify-center"
+              aria-label="Cerrar documento"
+              title="Volver a Mis planificaciones"
+            >
+              <X className="w-4 h-4" />
+            </button>
+          )}
+
           {/* Acción 3: Exportar PDF */}
           <button
             type="button"

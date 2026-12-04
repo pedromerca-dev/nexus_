@@ -21,6 +21,7 @@ import {
 interface MisPlanificacionesPageProps {
   historial: ConversacionPlanificacion[];
   onAbrirProyecto: (proyectoId: string) => void;
+  onAbrirDocumento?: (proyectoId: string, documentoId: string) => void;
   onNuevaPlanificacion: () => void;
   onEnviarRetroalimentacion: () => void;
   onSobreNexus: () => void;
@@ -40,6 +41,7 @@ function formatearFecha(fecha?: string): string {
 export function MisPlanificacionesPage({
   historial,
   onAbrirProyecto,
+  onAbrirDocumento,
   onNuevaPlanificacion,
   onEnviarRetroalimentacion,
   onSobreNexus,
@@ -228,15 +230,45 @@ export function MisPlanificacionesPage({
                     <span>{item.cantidadUnidades} unidades</span>
                     <span>{item.cantidadSesiones} sesiones</span>
                   </div>
-                  <div className="mt-4 flex items-center justify-between border-t border-[#EEF1F6] pt-3">
-                    <span className="text-[10px] text-[#64748B]">{item.documentos.length} documentos curriculares</span>
-                    <button
-                      type="button"
-                      onClick={() => onAbrirProyecto(item.proyecto.id)}
-                      className="inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-xs font-semibold text-[#2457E8] transition hover:bg-[#2457E8]/5"
-                    >
-                      Continuar <ArrowRight className="w-3.5 h-3.5" />
-                    </button>
+                  <div className="mt-3 border-t border-[#EEF1F6] pt-3">
+                    <div className="flex items-center justify-between mb-2">
+                      <span className="text-[10px] font-semibold uppercase tracking-wide text-[#64748B]">Documentos del proyecto</span>
+                      <button
+                        type="button"
+                        onClick={() => onAbrirProyecto(item.proyecto.id)}
+                        className="inline-flex items-center gap-1 rounded-lg px-2 py-1 text-[11px] font-semibold text-[#2457E8] hover:bg-[#2457E8]/5"
+                      >
+                        Abrir proyecto <ArrowRight className="w-3 h-3" />
+                      </button>
+                    </div>
+                    {item.documentos.length > 0 ? (
+                      <div className="space-y-1.5">
+                        {item.documentos.map((documento) => {
+                          const tipo = documento.tipoDocumento;
+                          const etiqueta = tipo === 'PCA' ? 'Planificación Curricular Anual' : tipo === 'UNIDAD' ? `Unidad didáctica ${documento.unidadNumero || ''}` : `Sesión de aprendizaje ${documento.sesionNumero || ''}`;
+                          const mensaje = item.proyecto.mensajes.find((m) => m.documento?.id === documento.id);
+                          return (
+                            <button
+                              key={documento.id}
+                              type="button"
+                              onClick={() => onAbrirDocumento ? onAbrirDocumento(item.proyecto.id, documento.id) : onAbrirProyecto(item.proyecto.id)}
+                              className="w-full flex items-center justify-between gap-3 rounded-lg border border-[#EEF1F6] px-3 py-2 text-left hover:border-[#2457E8]/40 hover:bg-[#F8FAFF] transition"
+                            >
+                              <span className="min-w-0 flex items-center gap-2">
+                                <FileText className="w-4 h-4 shrink-0 text-[#2457E8]" />
+                                <span className="min-w-0">
+                                  <span className="block truncate text-xs font-semibold text-[#101D49]">{etiqueta}</span>
+                                  <span className="block truncate text-[10px] text-[#64748B]">{mensaje?.etiquetaRama || documento.tituloDocumento}</span>
+                                </span>
+                              </span>
+                              <span className="shrink-0 text-[10px] font-semibold text-[#2457E8]">Ver / Editar →</span>
+                            </button>
+                          );
+                        })}
+                      </div>
+                    ) : (
+                      <p className="text-[11px] text-[#94A3B8]">Aún no hay documentos generados.</p>
+                    )}
                   </div>
                 </article>
               ))}

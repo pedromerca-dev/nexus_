@@ -2020,6 +2020,13 @@ export default function PlanificadorCurricularPage() {
             historial={historial}
             onAbrirProyecto={(proyectoId) => {
               handleSeleccionarProyecto(proyectoId);
+              setPanelDocumentoExpandido(false);
+              setVistaPrincipal('planificador');
+            }}
+            onAbrirDocumento={(proyectoId, documentoId) => {
+              handleSeleccionarProyecto(proyectoId, documentoId);
+              setPanelDocumentoAbierto(true);
+              setPanelDocumentoExpandido(true);
               setVistaPrincipal('planificador');
             }}
             onNuevaPlanificacion={() => {
@@ -2663,7 +2670,11 @@ export default function PlanificadorCurricularPage() {
                   mensajeId={mensajeRamaActiva?.id}
                   arbolProyecto={arbolProyectoActivo}
                   cargandoIA={isGenerating || bloqueoRetroalimentacionActivo}
-                  onCerrar={() => setPanelDocumentoAbierto(true)}
+                  onCerrar={() => {
+                    setPanelDocumentoExpandido(false);
+                    setPanelDocumentoAbierto(false);
+                    setVistaPrincipal('mis-planificaciones');
+                  }}
                   onToggleExpandir={() => setPanelDocumentoExpandido((prev) => !prev)}
                   onAbrirModal={abrirModalDocumento}
                   onNavegarADocumento={(docId) =>
