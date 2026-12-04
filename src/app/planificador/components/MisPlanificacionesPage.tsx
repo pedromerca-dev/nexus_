@@ -66,6 +66,7 @@ export function MisPlanificacionesPage({
         return {
           proyecto,
           documentos,
+          arbol,
           cantidadUnidades,
           cantidadSesiones,
           tienePCA,
@@ -200,11 +201,11 @@ export function MisPlanificacionesPage({
               )}
             </div>
           ) : (
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-3 overflow-y-auto min-h-0 pr-1 content-start">
+            <div className="grid grid-cols-1 gap-3 overflow-y-auto min-h-0 pr-1 content-start">
               {proyectos.map((item) => (
                 <article
                   key={item.proyecto.id}
-                  className="group rounded-xl border border-[#E5EAF3] bg-white p-4 transition hover:border-[#2457E8]/35 hover:shadow-md"
+                  className="group w-full rounded-xl border border-[#E5EAF3] bg-white p-3 sm:p-4 transition hover:border-[#2457E8]/35 hover:shadow-sm"
                 >
                   <div className="flex items-start justify-between gap-3">
                     <div className="min-w-0">
@@ -241,30 +242,25 @@ export function MisPlanificacionesPage({
                         Abrir proyecto <ArrowRight className="w-3 h-3" />
                       </button>
                     </div>
-                    {item.documentos.length > 0 ? (
-                      <div className="space-y-1.5">
-                        {item.documentos.map((documento) => {
-                          const tipo = documento.tipoDocumento;
-                          const etiqueta = tipo === 'PCA' ? 'Planificación Curricular Anual' : tipo === 'UNIDAD' ? `Unidad didáctica ${documento.unidadNumero || ''}` : `Sesión de aprendizaje ${documento.sesionNumero || ''}`;
-                          const mensaje = item.proyecto.mensajes.find((m) => m.documento?.id === documento.id);
-                          return (
-                            <button
-                              key={documento.id}
-                              type="button"
-                              onClick={() => onAbrirDocumento ? onAbrirDocumento(item.proyecto.id, documento.id) : onAbrirProyecto(item.proyecto.id)}
-                              className="w-full flex items-center justify-between gap-3 rounded-lg border border-[#EEF1F6] px-3 py-2 text-left hover:border-[#2457E8]/40 hover:bg-[#F8FAFF] transition"
-                            >
-                              <span className="min-w-0 flex items-center gap-2">
-                                <FileText className="w-4 h-4 shrink-0 text-[#2457E8]" />
-                                <span className="min-w-0">
-                                  <span className="block truncate text-xs font-semibold text-[#101D49]">{etiqueta}</span>
-                                  <span className="block truncate text-[10px] text-[#64748B]">{mensaje?.etiquetaRama || documento.tituloDocumento}</span>
-                                </span>
-                              </span>
-                              <span className="shrink-0 text-[10px] font-semibold text-[#2457E8]">Ver / Editar →</span>
+                    {item.arbol.pcaPrincipal ? (
+                      <div className="space-y-2">
+                        <button type="button" onClick={() => onAbrirDocumento ? onAbrirDocumento(item.proyecto.id, item.arbol.pcaPrincipal!.documento.id) : onAbrirProyecto(item.proyecto.id)} className="w-full flex items-center justify-between gap-3 rounded-lg border border-[#EEF1F6] px-3 py-2 text-left hover:border-[#2457E8]/40 hover:bg-[#F8FAFF] transition">
+                          <span className="min-w-0 flex items-center gap-2"><FileText className="w-4 h-4 shrink-0 text-[#2457E8]"/><span className="min-w-0"><span className="block truncate text-xs font-semibold text-[#101D49]">Planificación Curricular Anual</span><span className="block truncate text-[10px] text-[#64748B]">PCA · Matriz maestra</span></span></span>
+                          <span className="shrink-0 text-[10px] font-semibold text-[#2457E8]">Ver / Editar →</span>
+                        </button>
+                        {item.arbol.unidades.map((unidad) => (
+                          <div key={unidad.documento.id} className="ml-3 border-l-2 border-[#DCE5F5] pl-3 space-y-1.5">
+                            <button type="button" onClick={() => onAbrirDocumento ? onAbrirDocumento(item.proyecto.id, unidad.documento.id) : onAbrirProyecto(item.proyecto.id)} className="w-full flex items-center justify-between gap-2 rounded-lg px-2.5 py-2 text-left hover:bg-[#F8FAFF]">
+                              <span className="min-w-0 flex items-center gap-2"><BookOpen className="w-3.5 h-3.5 shrink-0 text-[#00A9CF]"/><span className="truncate text-[11px] font-semibold text-[#101D49]">{unidad.etiqueta}</span></span><span className="shrink-0 text-[10px] text-[#2457E8]">Abrir</span>
                             </button>
-                          );
-                        })}
+                            {unidad.sesionesHijas.map((sesion) => (
+                              <button key={sesion.documento.id} type="button" onClick={() => onAbrirDocumento ? onAbrirDocumento(item.proyecto.id, sesion.documento.id) : onAbrirProyecto(item.proyecto.id)} className="ml-5 w-[calc(100%-1.25rem)] flex items-center justify-between gap-2 rounded-lg px-2.5 py-1.5 text-left hover:bg-[#F8FAFF]">
+                                <span className="min-w-0 flex items-center gap-2"><FileText className="w-3 h-3 shrink-0 text-[#64748B]"/><span className="truncate text-[10px] text-[#64748B]">{sesion.etiqueta}</span></span><span className="shrink-0 text-[10px] text-[#2457E8]">Abrir</span>
+                              </button>
+                            ))}
+                          </div>
+                        ))}
+                        <button type="button" onClick={() => onAbrirProyecto(item.proyecto.id)} className="mt-1 inline-flex items-center gap-1 rounded-lg bg-[#F4F7FF] px-3 py-2 text-[11px] font-semibold text-[#2457E8] hover:bg-[#EAF0FF]"><Plus className="h-3.5 w-3.5"/>Gestionar unidades y sesiones</button>
                       </div>
                     ) : (
                       <p className="text-[11px] text-[#94A3B8]">Aún no hay documentos generados.</p>

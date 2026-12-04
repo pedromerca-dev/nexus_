@@ -253,19 +253,42 @@ export const ModalConfiguradorCurricular: React.FC<ModalConfiguradorCurricularPr
 
         {/* Navegación de cuatro pasos */}
         <div className="px-3 sm:px-6 py-2 bg-white border-b border-[#E5EAF3] flex items-center justify-between gap-2 shrink-0">
-          <div className="grid grid-cols-4 gap-1 sm:gap-3 w-full">
-            {[{n:1,label:'Configuración'},{n:2,label:'Alineación CNEB'},{n:3,label:'Institución'},{n:4,label:'Contexto'}].map((paso) => (
-              <button key={paso.n} type="button" disabled={isGenerating} onClick={() => setPasoActivo(paso.n as 1 | 2 | 3 | 4)} className={`min-w-0 flex items-center justify-center sm:justify-start gap-1.5 px-1.5 sm:px-3 py-2 rounded-lg text-[10px] sm:text-xs font-semibold transition-all ${pasoActivo === paso.n ? 'bg-[#2457E8]/8 text-[#2457E8] border border-[#2457E8]/25' : 'text-[#64748B] hover:bg-[#F6F8FC]'}`}>
-                <span className={`w-5 h-5 shrink-0 rounded-full flex items-center justify-center text-[10px] font-extrabold ${pasoActivo === paso.n ? 'bg-[#2457E8] text-white' : 'bg-[#E5EAF3] text-[#64748B]'}`}>{paso.n}</span>
-                <span className="hidden sm:inline truncate">{paso.label}</span>
-              </button>
-            ))}
+          <div className="grid grid-cols-5 gap-1 sm:gap-2 w-full">
+            {[{n:1,label:'Configuración'},{n:2,label:'Alineación CNEB'},{n:3,label:'Institución'},{n:4,label:'Contexto'},{n:5,label:'Generación'}].map((paso) => {
+              const activo = isGenerating ? paso.n === 5 : paso.n === pasoActivo;
+              const completado = isGenerating && paso.n < 5;
+              return (
+                <div key={paso.n} className={`min-w-0 flex items-center justify-center sm:justify-start gap-1.5 px-1.5 sm:px-2.5 py-2 rounded-lg text-[10px] sm:text-xs font-semibold ${activo ? 'bg-[#2457E8]/8 text-[#2457E8] border border-[#2457E8]/25' : 'text-[#64748B]'}`}>
+                  <span className={`w-5 h-5 shrink-0 rounded-full flex items-center justify-center text-[10px] font-extrabold ${activo ? 'bg-[#2457E8] text-white' : completado ? 'bg-emerald-100 text-emerald-700' : 'bg-[#E5EAF3] text-[#64748B]'}`}>{completado ? '✓' : paso.n}</span>
+                  <span className="hidden sm:inline truncate">{paso.label}</span>
+                </div>
+              );
+            })}
           </div>
-          <span className="hidden md:block text-[11px] text-[#64748B] whitespace-nowrap">Paso {pasoActivo} de 4</span>
+          <span className="hidden md:block text-[11px] text-[#64748B] whitespace-nowrap">{isGenerating ? 'Paso 5 de 5' : `Paso ${pasoActivo} de 5`}</span>
         </div>
 
         {/* Contenido del Formulario Organizado en Secciones Progresivas */}
         <form onSubmit={handleSubmit} className="flex-1 min-h-0 overflow-y-auto p-3 sm:p-5 lg:p-6 space-y-4">
+          {isGenerating ? (
+            <section className="h-full min-h-[360px] grid grid-cols-1 lg:grid-cols-2 gap-6 items-center max-w-5xl mx-auto py-5" aria-live="polite">
+              <div className="space-y-5">
+                <div>
+                  <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#2457E8]">Generación con IA</p>
+                  <h3 className="mt-2 text-xl sm:text-2xl font-extrabold leading-tight text-[#101D49]">Estamos preparando tu planificación anual</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-[#64748B]">Estamos organizando la información institucional, el contexto pedagógico y la selección curricular para construir tu documento.</p>
+                </div>
+                <div className="h-2 overflow-hidden rounded-full bg-[#E8EDF7]"><div className="h-full w-2/3 rounded-full bg-gradient-to-r from-[#2457E8] to-[#7654E8] animate-pulse" /></div>
+                <div className="flex items-center gap-2 text-xs font-semibold text-[#2457E8]"><Loader2 className="h-4 w-4 animate-spin" />{progresoGeneracionTexto || 'Generando documento...'}</div>
+                {recomendacionActual && <p className="rounded-xl border border-[#E5EAF3] bg-[#F8FAFF] p-3 text-xs leading-relaxed text-[#64748B]">{recomendacionActual}</p>}
+              </div>
+              <div className="rounded-2xl border border-[#DCE5F5] bg-white p-5 shadow-sm">
+                <div className="mb-4 h-3 w-2/3 rounded bg-[#E8EDF7]" />
+                <div className="mb-6 h-2 w-1/2 rounded bg-[#EEF2F8]" />
+                {['Caracterización y diagnóstico','Propósitos de aprendizaje','Competencias y capacidades','Organización anual','Evaluación formativa'].map((label) => <div key={label} className="mb-4 space-y-2"><p className="text-[9px] font-bold uppercase tracking-wide text-[#64748B]">{label}</p><div className="h-2 w-full rounded bg-[#E8EDF7]"/><div className="h-2 w-4/5 rounded bg-[#EEF2F8]"/></div>)}
+              </div>
+            </section>
+          ) : <>
           {/* SECCIÓN A: CONFIGURACIÓN CURRICULAR (PASO 1) */}
           {pasoActivo === 1 && (
             <div className="space-y-4 animate-in fade-in duration-200">
@@ -615,31 +638,10 @@ export const ModalConfiguradorCurricular: React.FC<ModalConfiguradorCurricularPr
             </div>
           )}
 
-          {/* Estado de Carga Durante Generación con Recomendación Dinámica */}
-          {isGenerating && (
-            <div className="bg-[#2457E8]/5 border border-[#2457E8]/20 rounded-xl p-4 space-y-2.5">
-              <div className="flex items-center gap-2.5 text-xs font-bold text-[#101D49]">
-                <Loader2 className="w-4 h-4 animate-spin text-[#2457E8] shrink-0" />
-                <span>
-                  {progresoGeneracionTexto || 'Estructurando tu Matriz Maestra PCA con IA...'}
-                </span>
-              </div>
-              {recomendacionActual && (
-                <div className="p-3 rounded-lg bg-white border border-[#E8EEFA] flex items-start gap-2 text-xs text-[#101D49]">
-                  <Lightbulb className="w-4 h-4 text-[#2457E8] shrink-0 mt-0.5" />
-                  <p className="leading-relaxed">
-                    <span className="font-bold text-[#2457E8]">
-                      Tip CNEB ({indiceRecomendacionCarga + 1}/{totalRecomendaciones}):
-                    </span>{' '}
-                    {recomendacionActual}
-                  </p>
-                </div>
-              )}
-            </div>
-          )}
 
+          </>}
           {/* Footer de Acciones Progresivas */}
-          <div className="pt-4 border-t border-[#E5EAF3] flex flex-col sm:flex-row items-center justify-between gap-3">
+          {!isGenerating && <div className="pt-4 border-t border-[#E5EAF3] flex flex-col sm:flex-row items-center justify-between gap-3">
             <div className="flex items-center gap-2 w-full sm:w-auto">
               {pasoActivo > 1 && (
                 <button
@@ -685,7 +687,7 @@ export const ModalConfiguradorCurricular: React.FC<ModalConfiguradorCurricularPr
                 )}
               </button>}
             </div>
-          </div>
+          </div>}
         </form>
       </div>
     </div>
