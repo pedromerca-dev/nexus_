@@ -106,11 +106,11 @@ export const ModalConfiguradorCurricular: React.FC<ModalConfiguradorCurricularPr
       }}
     >
       <div
-        className="bg-white rounded-3xl border border-[#E5EAF3] shadow-2xl w-full max-w-3xl max-h-[92vh] flex flex-col overflow-hidden my-auto"
+        className="bg-white rounded-2xl border border-[#E5EAF3] shadow-xl w-full max-w-4xl max-h-[92vh] flex flex-col overflow-hidden my-auto"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Cabecera del Asistente */}
-        <div className="px-5 sm:px-7 py-4.5 bg-gradient-to-r from-white via-[#F6F8FC] to-white border-b border-[#E5EAF3] flex items-center justify-between shrink-0">
+        <div className="px-5 sm:px-7 py-4 bg-white border-b border-[#E5EAF3] flex items-center justify-between shrink-0">
           <div className="flex items-center gap-3">
             <NexusLogo size="sm" />
             <div>
@@ -148,14 +148,14 @@ export const ModalConfiguradorCurricular: React.FC<ModalConfiguradorCurricularPr
         </div>
 
         {/* Barra de Pasos Progresivos (Tabs A, B, C) */}
-        <div className="px-5 sm:px-7 py-3 bg-[#F6F8FC] border-b border-[#E5EAF3] flex items-center justify-between gap-2 overflow-x-auto no-scrollbar shrink-0">
+        <div className="px-5 sm:px-7 py-3 bg-white border-b border-[#E5EAF3] flex items-center justify-between gap-2 overflow-x-auto no-scrollbar shrink-0">
           <div className="flex items-center gap-2 sm:gap-3">
             {/* Paso 1: Curricular */}
             <button
               type="button"
               disabled={isGenerating}
               onClick={() => setPasoActivo(1)}
-              className={`flex items-center gap-2 px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+              className={`flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
                 pasoActivo === 1
                   ? 'bg-white text-[#2457E8] shadow-nexus-sm border border-[#2457E8]/30'
                   : 'text-[#64748B] hover:text-[#101D49] hover:bg-white/60'
@@ -176,7 +176,7 @@ export const ModalConfiguradorCurricular: React.FC<ModalConfiguradorCurricularPr
               type="button"
               disabled={isGenerating}
               onClick={() => setPasoActivo(2)}
-              className={`flex items-center gap-2 px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+              className={`flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
                 pasoActivo === 2
                   ? 'bg-white text-[#00A9CF] shadow-nexus-sm border border-[#00A9CF]/30'
                   : 'text-[#64748B] hover:text-[#101D49] hover:bg-white/60'
@@ -197,7 +197,7 @@ export const ModalConfiguradorCurricular: React.FC<ModalConfiguradorCurricularPr
               type="button"
               disabled={isGenerating}
               onClick={() => setPasoActivo(3)}
-              className={`flex items-center gap-2 px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+              className={`flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
                 pasoActivo === 3
                   ? 'bg-white text-[#5935D8] shadow-nexus-sm border border-[#5935D8]/30'
                   : 'text-[#64748B] hover:text-[#101D49] hover:bg-white/60'
@@ -220,12 +220,12 @@ export const ModalConfiguradorCurricular: React.FC<ModalConfiguradorCurricularPr
         </div>
 
         {/* Contenido del Formulario Organizado en Secciones Progresivas */}
-        <form onSubmit={onSubmit} className="flex-1 overflow-y-auto p-5 sm:p-7 space-y-6">
+        <form onSubmit={onSubmit} className="flex-1 overflow-y-auto p-5 sm:p-7 space-y-5">
           {/* SECCIÓN A: CONFIGURACIÓN CURRICULAR (PASO 1) */}
           {pasoActivo === 1 && (
             <div className="space-y-6 animate-in fade-in duration-200">
               {/* Nota informativa de generación curricular progresiva */}
-              <div className="p-3.5 rounded-2xl bg-[#2457E8]/5 border border-[#2457E8]/20 flex items-start gap-2.5 text-xs text-[#101D49]">
+              <div className="p-3.5 rounded-xl bg-[#F8FAFF] border border-[#E8EEFA] flex items-start gap-2.5 text-xs text-[#101D49]">
                 <FileText className="w-4 h-4 text-[#2457E8] shrink-0 mt-0.5" />
                 <p className="leading-relaxed">
                   {tareaEnfoque === 'unidad' || tareaEnfoque === 'sesion'
@@ -235,7 +235,7 @@ export const ModalConfiguradorCurricular: React.FC<ModalConfiguradorCurricularPr
               </div>
 
               {/* Grado, Área y Periodo */}
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
                 <div>
                   <label className="block text-xs font-bold text-[#101D49] mb-1.5 flex items-center gap-1.5">
                     <GraduationCap className="w-4 h-4 text-[#2457E8]" />
@@ -245,7 +245,7 @@ export const ModalConfiguradorCurricular: React.FC<ModalConfiguradorCurricularPr
                     value={grado}
                     disabled={isGenerating}
                     onChange={(e) => setGrado(e.target.value)}
-                    className="w-full px-3.5 py-2.5 bg-white border border-[#E5EAF3] rounded-xl text-xs sm:text-sm text-[#101D49] focus:outline-none focus:border-[#2457E8] focus:ring-2 focus:ring-[#2457E8]/20 disabled:opacity-60 transition-all shadow-2xs"
+                    className="w-full px-3.5 py-2.5 bg-white border border-[#E5EAF3] rounded-lg text-xs sm:text-sm text-[#101D49] focus:outline-none focus:border-[#2457E8] focus:ring-2 focus:ring-[#2457E8]/20 disabled:opacity-60 transition-all shadow-2xs"
                   >
                     {GRADOS_CNEB.map((g) => (
                       <option key={g.valor} value={g.valor}>
@@ -264,7 +264,7 @@ export const ModalConfiguradorCurricular: React.FC<ModalConfiguradorCurricularPr
                     value={area}
                     disabled={isGenerating}
                     onChange={(e) => setArea(e.target.value)}
-                    className="w-full px-3.5 py-2.5 bg-white border border-[#E5EAF3] rounded-xl text-xs sm:text-sm text-[#101D49] focus:outline-none focus:border-[#2457E8] focus:ring-2 focus:ring-[#2457E8]/20 disabled:opacity-60 transition-all shadow-2xs"
+                    className="w-full px-3.5 py-2.5 bg-white border border-[#E5EAF3] rounded-lg text-xs sm:text-sm text-[#101D49] focus:outline-none focus:border-[#2457E8] focus:ring-2 focus:ring-[#2457E8]/20 disabled:opacity-60 transition-all shadow-2xs"
                   >
                     {AREAS_CURRICULARES_CNEB.map((a) => (
                       <option key={a.area} value={a.area}>
@@ -285,7 +285,7 @@ export const ModalConfiguradorCurricular: React.FC<ModalConfiguradorCurricularPr
                     value={periodo}
                     onChange={(e) => setPeriodo(e.target.value)}
                     placeholder="Año Lectivo 2026 (I al IV Bimestre — 8 Unidades)"
-                    className="w-full px-3.5 py-2.5 bg-white border border-[#E5EAF3] rounded-xl text-xs sm:text-sm text-[#101D49] focus:outline-none focus:border-[#2457E8] focus:ring-2 focus:ring-[#2457E8]/20 disabled:opacity-60 transition-all shadow-2xs"
+                    className="w-full px-3.5 py-2.5 bg-white border border-[#E5EAF3] rounded-lg text-xs sm:text-sm text-[#101D49] focus:outline-none focus:border-[#2457E8] focus:ring-2 focus:ring-[#2457E8]/20 disabled:opacity-60 transition-all shadow-2xs"
                   />
                 </div>
               </div>
@@ -295,7 +295,7 @@ export const ModalConfiguradorCurricular: React.FC<ModalConfiguradorCurricularPr
           {/* SECCIÓN B: INFORMACIÓN INSTITUCIONAL (PASO 2) */}
           {pasoActivo === 2 && (
             <div className="space-y-4 animate-in fade-in duration-200">
-              <div className="p-3.5 rounded-2xl bg-[#00A9CF]/5 border border-[#00A9CF]/20 flex items-start gap-2.5 text-xs text-[#101D49]">
+              <div className="p-3.5 rounded-xl bg-[#F8FAFF] border border-[#E8EEFA] flex items-start gap-2.5 text-xs text-[#101D49]">
                 <Building2 className="w-4 h-4 text-[#00A9CF] shrink-0 mt-0.5" />
                 <p className="leading-relaxed">
                   Estos datos se plasmarán automáticamente en los encabezados y pie de firmas
@@ -315,7 +315,7 @@ export const ModalConfiguradorCurricular: React.FC<ModalConfiguradorCurricularPr
                     value={institucion}
                     onChange={(e) => setInstitucion(e.target.value)}
                     placeholder="I.E. N.° 1145 República de Colombia"
-                    className="w-full px-3 py-2 bg-white border border-[#E5EAF3] rounded-xl text-xs text-[#101D49] focus:outline-none focus:border-[#2457E8] focus:ring-1 focus:ring-[#2457E8]/30 disabled:opacity-60 shadow-2xs"
+                    className="w-full px-3 py-2 bg-white border border-[#E5EAF3] rounded-lg text-xs text-[#101D49] focus:outline-none focus:border-[#2457E8] focus:ring-1 focus:ring-[#2457E8]/30 disabled:opacity-60 shadow-2xs"
                   />
                 </div>
                 <div>
@@ -326,7 +326,7 @@ export const ModalConfiguradorCurricular: React.FC<ModalConfiguradorCurricularPr
                     value={ugel}
                     onChange={(e) => setUgel(e.target.value)}
                     placeholder="UGEL 05 San Juan de Lurigancho"
-                    className="w-full px-3 py-2 bg-white border border-[#E5EAF3] rounded-xl text-xs text-[#101D49] focus:outline-none focus:border-[#2457E8] focus:ring-1 focus:ring-[#2457E8]/30 disabled:opacity-60 shadow-2xs"
+                    className="w-full px-3 py-2 bg-white border border-[#E5EAF3] rounded-lg text-xs text-[#101D49] focus:outline-none focus:border-[#2457E8] focus:ring-1 focus:ring-[#2457E8]/30 disabled:opacity-60 shadow-2xs"
                   />
                 </div>
                 <div>
@@ -339,7 +339,7 @@ export const ModalConfiguradorCurricular: React.FC<ModalConfiguradorCurricularPr
                     value={docente}
                     onChange={(e) => setDocente(e.target.value)}
                     placeholder="Lic. María Elena Paredes Rengifo"
-                    className="w-full px-3 py-2 bg-white border border-[#E5EAF3] rounded-xl text-xs text-[#101D49] focus:outline-none focus:border-[#2457E8] focus:ring-1 focus:ring-[#2457E8]/30 disabled:opacity-60 shadow-2xs"
+                    className="w-full px-3 py-2 bg-white border border-[#E5EAF3] rounded-lg text-xs text-[#101D49] focus:outline-none focus:border-[#2457E8] focus:ring-1 focus:ring-[#2457E8]/30 disabled:opacity-60 shadow-2xs"
                   />
                 </div>
               </div>
@@ -355,7 +355,7 @@ export const ModalConfiguradorCurricular: React.FC<ModalConfiguradorCurricularPr
                     value={dre}
                     onChange={(e) => setDre(e.target.value)}
                     placeholder="DRE Lima Metropolitana"
-                    className="w-full px-3 py-2 bg-white border border-[#E5EAF3] rounded-xl text-xs text-[#101D49] focus:outline-none focus:border-[#2457E8] focus:ring-1 focus:ring-[#2457E8]/30 disabled:opacity-60 shadow-2xs"
+                    className="w-full px-3 py-2 bg-white border border-[#E5EAF3] rounded-lg text-xs text-[#101D49] focus:outline-none focus:border-[#2457E8] focus:ring-1 focus:ring-[#2457E8]/30 disabled:opacity-60 shadow-2xs"
                   />
                 </div>
                 <div>
@@ -368,7 +368,7 @@ export const ModalConfiguradorCurricular: React.FC<ModalConfiguradorCurricularPr
                     value={director}
                     onChange={(e) => setDirector(e.target.value)}
                     placeholder="Dr. Jorge Luis Mendoza Castro"
-                    className="w-full px-3 py-2 bg-white border border-[#E5EAF3] rounded-xl text-xs text-[#101D49] focus:outline-none focus:border-[#2457E8] focus:ring-1 focus:ring-[#2457E8]/30 disabled:opacity-60 shadow-2xs"
+                    className="w-full px-3 py-2 bg-white border border-[#E5EAF3] rounded-lg text-xs text-[#101D49] focus:outline-none focus:border-[#2457E8] focus:ring-1 focus:ring-[#2457E8]/30 disabled:opacity-60 shadow-2xs"
                   />
                 </div>
               </div>
@@ -386,7 +386,7 @@ export const ModalConfiguradorCurricular: React.FC<ModalConfiguradorCurricularPr
                   </label>
                   <span className="text-[10px] text-[#64748B]">SIAGIE / Evaluación Diagnóstica</span>
                 </div>
-                <div className="p-3 rounded-xl bg-[#F6F8FC] border border-[#E5EAF3] text-[11px] text-[#64748B] flex items-start gap-2">
+                <div className="p-3 rounded-lg bg-[#FAFBFD] border border-[#EEF1F6] text-[11px] text-[#64748B] flex items-start gap-2">
                   <Lightbulb className="w-4 h-4 text-[#2457E8] shrink-0 mt-0.5" />
                   <p className="leading-relaxed">
                     <strong className="text-[#101D49] font-semibold">Tip pedagógico CNEB:</strong>{' '}
@@ -400,7 +400,7 @@ export const ModalConfiguradorCurricular: React.FC<ModalConfiguradorCurricularPr
                   value={diagnostico}
                   onChange={(e) => setDiagnostico(e.target.value)}
                   placeholder="Ej.: En la evaluación diagnóstica, el 65% de estudiantes se encuentra en nivel de proceso en la competencia lectora; muestran gran entusiasmo por dinámicas participativas y requieren reforzar la inferencia textual..."
-                  className="w-full px-3.5 py-2.5 bg-white border border-[#E5EAF3] rounded-xl text-xs text-[#101D49] focus:outline-none focus:border-[#2457E8] focus:ring-2 focus:ring-[#2457E8]/20 disabled:opacity-60 leading-relaxed shadow-2xs"
+                  className="w-full px-3.5 py-2.5 bg-white border border-[#E5EAF3] rounded-lg text-xs text-[#101D49] focus:outline-none focus:border-[#2457E8] focus:ring-2 focus:ring-[#2457E8]/20 disabled:opacity-60 leading-relaxed shadow-2xs"
                 />
               </div>
 
@@ -412,7 +412,7 @@ export const ModalConfiguradorCurricular: React.FC<ModalConfiguradorCurricularPr
                   </label>
                   <span className="text-[10px] text-[#64748B]">Entorno Sociocultural</span>
                 </div>
-                <div className="p-3 rounded-xl bg-[#F6F8FC] border border-[#E5EAF3] text-[11px] text-[#64748B] flex items-start gap-2">
+                <div className="p-3 rounded-lg bg-[#FAFBFD] border border-[#EEF1F6] text-[11px] text-[#64748B] flex items-start gap-2">
                   <Lightbulb className="w-4 h-4 text-[#00A9CF] shrink-0 mt-0.5" />
                   <p className="leading-relaxed">
                     <strong className="text-[#101D49] font-semibold">
@@ -428,7 +428,7 @@ export const ModalConfiguradorCurricular: React.FC<ModalConfiguradorCurricularPr
                   value={contexto}
                   onChange={(e) => setContexto(e.target.value)}
                   placeholder="Ej.: La I.E. se ubica en una zona urbana con alta actividad comercial. En la comunidad se evidencia la necesidad de fortalecer hábitos de cuidado ambiental, reciclaje y convivencia armónica..."
-                  className="w-full px-3.5 py-2.5 bg-white border border-[#E5EAF3] rounded-xl text-xs text-[#101D49] focus:outline-none focus:border-[#2457E8] focus:ring-2 focus:ring-[#2457E8]/20 disabled:opacity-60 leading-relaxed shadow-2xs"
+                  className="w-full px-3.5 py-2.5 bg-white border border-[#E5EAF3] rounded-lg text-xs text-[#101D49] focus:outline-none focus:border-[#2457E8] focus:ring-2 focus:ring-[#2457E8]/20 disabled:opacity-60 leading-relaxed shadow-2xs"
                 />
               </div>
             </div>
@@ -436,7 +436,7 @@ export const ModalConfiguradorCurricular: React.FC<ModalConfiguradorCurricularPr
 
           {/* Estado de Carga Durante Generación con Recomendación Dinámica */}
           {isGenerating && (
-            <div className="bg-[#2457E8]/5 border border-[#2457E8]/20 rounded-2xl p-4 space-y-2.5">
+            <div className="bg-[#2457E8]/5 border border-[#2457E8]/20 rounded-xl p-4 space-y-2.5">
               <div className="flex items-center gap-2.5 text-xs font-bold text-[#101D49]">
                 <Loader2 className="w-4 h-4 animate-spin text-[#2457E8] shrink-0" />
                 <span>
@@ -444,7 +444,7 @@ export const ModalConfiguradorCurricular: React.FC<ModalConfiguradorCurricularPr
                 </span>
               </div>
               {recomendacionActual && (
-                <div className="p-3 rounded-xl bg-white border border-[#2457E8]/20 flex items-start gap-2 text-xs text-[#101D49]">
+                <div className="p-3 rounded-lg bg-white border border-[#E8EEFA] flex items-start gap-2 text-xs text-[#101D49]">
                   <Lightbulb className="w-4 h-4 text-[#2457E8] shrink-0 mt-0.5" />
                   <p className="leading-relaxed">
                     <span className="font-bold text-[#2457E8]">
@@ -465,7 +465,7 @@ export const ModalConfiguradorCurricular: React.FC<ModalConfiguradorCurricularPr
                   type="button"
                   disabled={isGenerating}
                   onClick={handlePrev}
-                  className="px-4 py-2.5 bg-white hover:bg-[#F6F8FC] border border-[#E5EAF3] rounded-xl text-xs font-bold text-[#101D49] flex items-center gap-1.5 transition-colors cursor-pointer disabled:opacity-40"
+                  className="px-4 py-2.5 bg-white hover:bg-[#F6F8FC] border border-[#E5EAF3] rounded-lg text-xs font-semibold text-[#101D49] flex items-center gap-1.5 transition-colors cursor-pointer disabled:opacity-40"
                 >
                   <ArrowLeft className="w-3.5 h-3.5" />
                   <span>Anterior</span>
@@ -477,7 +477,7 @@ export const ModalConfiguradorCurricular: React.FC<ModalConfiguradorCurricularPr
                   type="button"
                   disabled={isGenerating}
                   onClick={handleNext}
-                  className="px-4 py-2.5 bg-[#F6F8FC] hover:bg-[#E5EAF3] border border-[#E5EAF3] rounded-xl text-xs font-bold text-[#101D49] flex items-center gap-1.5 transition-colors cursor-pointer"
+                  className="px-4 py-2.5 bg-[#F6F8FC] hover:bg-[#E5EAF3] border border-[#E5EAF3] rounded-lg text-xs font-semibold text-[#101D49] flex items-center gap-1.5 transition-colors cursor-pointer"
                 >
                   <span>Siguiente paso</span>
                   <ArrowRight className="w-3.5 h-3.5" />

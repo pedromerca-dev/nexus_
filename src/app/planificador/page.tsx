@@ -230,7 +230,7 @@ export default function PlanificadorCurricularPage() {
   );
 
   // 1. Estado del Sidebar (Escritorio vs Cajón Móvil), Beta y Retroalimentación
-  const [sidebarAbierto, setSidebarAbierto] = useState<boolean>(true);
+  const [sidebarAbierto, setSidebarAbierto] = useState<boolean>(false);
   const [sidebarMovilAbierto, setSidebarMovilAbierto] = useState<boolean>(false);
   const [vistaPrincipal, setVistaPrincipal] = useState<'planificador' | 'mis-planificaciones'>('planificador');
   const [sobreNexusAbierto, setSobreNexusAbierto] = useState(false);
@@ -1831,8 +1831,7 @@ export default function PlanificadorCurricularPage() {
         }}
       />
 
-      {/* SIDEBAR IZQUIERDO: ÁRBOL DESPLEGABLE DE PROYECTOS PCA (TREE VIEW EN ESCRITORIO Y CAJÓN EN MÓVIL) */}
-      {/* SIDEBAR IZQUIERDO: ÁRBOL DESPLEGABLE DE PROYECTOS PCA (TREE VIEW EN ESCRITORIO Y CAJÓN EN MÓVIL) */}
+      {/* ÁRBOL DE PROYECTOS: COLAPSADO POR DEFECTO PARA PRIORIZAR EL CONTENIDO */}
       {vistaPrincipal === 'planificador' && <SidebarArbolProyectos
         abierto={sidebarAbierto}
         abiertoMovil={sidebarMovilAbierto}
@@ -2247,7 +2246,7 @@ export default function PlanificadorCurricularPage() {
           />
         ) : !conversacionActiva ? (
           <main className="flex-1 overflow-y-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-7">
-            {/* VISTA DE BIENVENIDA COMPACTA Y SIN SCROLL VERTICAL (FASE 3.3 OPTIMIZACIÓN) */}
+            {/* INICIO LIMPIO: JERARQUÍA VISUAL SIMPLE Y ACCIONES PRINCIPALES */}
             <div className="w-full max-w-6xl mx-auto space-y-5 sm:space-y-7">
               {/* HERO PRINCIPAL: PROPUESTA DE VALOR + PLANIFICACIONES RECIENTES */}
               <section className="grid grid-cols-1 lg:grid-cols-[1.05fr_0.95fr] gap-5 lg:gap-8 items-center py-2 sm:py-4">
