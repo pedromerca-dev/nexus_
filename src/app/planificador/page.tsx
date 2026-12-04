@@ -96,6 +96,7 @@ import { ModalConfiguradorCurricular } from './components/ModalConfiguradorCurri
 import { ModalSeleccionProyectoRama } from './components/ModalSeleccionProyectoRama';
 import { NexusLogo } from './components/NexusLogo';
 import { MisPlanificacionesPage } from './components/MisPlanificacionesPage';
+import { NavigationDrawer } from './components/NavigationDrawer';
 
 const MENSAJE_BLOQUEO_MULTITAREA =
   'Hay una generación en curso. Por favor espera unos segundos a que finalice para cambiar de proyecto o sección.';
@@ -233,6 +234,7 @@ export default function PlanificadorCurricularPage() {
   const [sidebarMovilAbierto, setSidebarMovilAbierto] = useState<boolean>(false);
   const [vistaPrincipal, setVistaPrincipal] = useState<'planificador' | 'mis-planificaciones'>('planificador');
   const [sobreNexusAbierto, setSobreNexusAbierto] = useState(false);
+  const [menuGeneralAbierto, setMenuGeneralAbierto] = useState(false);
   const [avisoBetaDescartado, setAvisoBetaDescartado] = useState<boolean>(() =>
     cargarEstadoAvisoBetaDescartado()
   );
@@ -1806,6 +1808,29 @@ export default function PlanificadorCurricularPage() {
         </div>
       )}
 
+      <NavigationDrawer
+        abierto={menuGeneralAbierto}
+        vistaActiva={vistaPrincipal}
+        onCerrar={() => setMenuGeneralAbierto(false)}
+        onIrAPlanificador={() => {
+          setMenuGeneralAbierto(false);
+          setVistaPrincipal('planificador');
+          handleNuevaPlanificacion();
+        }}
+        onIrAMisPlanificaciones={() => {
+          setMenuGeneralAbierto(false);
+          setVistaPrincipal('mis-planificaciones');
+        }}
+        onRetroalimentacion={() => {
+          setMenuGeneralAbierto(false);
+          setModalFeedbackAbierto(true);
+        }}
+        onSobreNexus={() => {
+          setMenuGeneralAbierto(false);
+          setSobreNexusAbierto(true);
+        }}
+      />
+
       {/* SIDEBAR IZQUIERDO: ÁRBOL DESPLEGABLE DE PROYECTOS PCA (TREE VIEW EN ESCRITORIO Y CAJÓN EN MÓVIL) */}
       {/* SIDEBAR IZQUIERDO: ÁRBOL DESPLEGABLE DE PROYECTOS PCA (TREE VIEW EN ESCRITORIO Y CAJÓN EN MÓVIL) */}
       {vistaPrincipal === 'planificador' && <SidebarArbolProyectos
@@ -1839,7 +1864,10 @@ export default function PlanificadorCurricularPage() {
             {/* Botón para abrir/cerrar cajón del árbol en móvil (<768px) */}
             <button
               type="button"
-              onClick={() => setSidebarMovilAbierto((prev) => !prev)}
+              onClick={() => {
+                if (vistaPrincipal === 'mis-planificaciones') setMenuGeneralAbierto(true);
+                else setSidebarMovilAbierto((prev) => !prev);
+              }}
               aria-expanded={sidebarMovilAbierto}
               className={`md:hidden min-h-[38px] ${vistaPrincipal === 'mis-planificaciones' ? 'hidden' : 'flex'} px-2.5 py-1.5 rounded-xl bg-[#F6F8FC] hover:bg-[#E5EAF3] text-[#101D49] text-xs font-semibold items-center gap-1.5 shrink-0 cursor-pointer shadow-2xs`}
               title="Abrir o cerrar el árbol de proyectos PCA"
@@ -1851,7 +1879,10 @@ export default function PlanificadorCurricularPage() {
             {/* Botón para ocultar/mostrar panel lateral en escritorio (>=768px) */}
             <button
               type="button"
-              onClick={() => setSidebarAbierto(!sidebarAbierto)}
+              onClick={() => {
+                if (vistaPrincipal === 'mis-planificaciones') setMenuGeneralAbierto(true);
+                else setSidebarAbierto((prev) => !prev);
+              }}
               className={`hidden md:inline-flex p-2 rounded-xl ${vistaPrincipal === 'mis-planificaciones' ? 'hidden' : ''} text-slate-600 hover:text-[#101D49] hover:bg-[#F6F8FC] transition-colors cursor-pointer shrink-0 border border-transparent hover:border-[#E5EAF3]`}
               title={sidebarAbierto ? 'Contraer panel lateral' : 'Mostrar panel lateral'}
             >
