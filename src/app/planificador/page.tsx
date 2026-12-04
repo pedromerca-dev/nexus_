@@ -89,7 +89,6 @@ import {
 import {
   ConversacionPlanificacion,
   MensajeChatCNEB,
-  SidebarArbolProyectos,
   construirArbolDeRamas,
 } from './components/SidebarArbolProyectos';
 import { TarjetaDocumentoRama } from './components/TarjetaDocumentoRama';
@@ -1859,29 +1858,7 @@ export default function PlanificadorCurricularPage() {
         }}
       />
 
-      {/* ÁRBOL DE PROYECTOS: COLAPSADO POR DEFECTO PARA PRIORIZAR EL CONTENIDO */}
-      {vistaPrincipal === 'planificador' && <SidebarArbolProyectos
-        abierto={sidebarAbierto}
-        abiertoMovil={sidebarMovilAbierto}
-        onCerrarMovil={() => setSidebarMovilAbierto(false)}
-        onToggleColapsarEscritorio={() => setSidebarAbierto((prev) => !prev)}
-        workspaceId={workspaceId}
-        historial={historial}
-        conversacionActivaId={conversacionActivaId}
-        proyectosExpandidos={proyectosExpandidos}
-        documentoEnfocadoId={documentoEnfocadoId}
-        isGenerating={isGenerating}
-        onIntentoAccionDuranteCarga={mostrarAvisoBloqueoMultitarea}
-        onNuevaPlanificacion={handleNuevaPlanificacion}
-        onSeleccionarProyecto={handleSeleccionarProyecto}
-        onToggleExpandirProyecto={handleToggleExpandirProyecto}
-        onNavegarARama={handleNavegarARama}
-        onEliminarProyecto={handleEliminarProyecto}
-        onExportarProyectoJson={(proyecto, e) => handleExportarProyectoJson(proyecto.id, e)}
-        onSolicitarImportarJson={() => mainFileInputRef.current?.click()}
-        onLimpiarEspacioTrabajo={handleLimpiarEspacioTrabajo}
-        onAbrirRetroalimentacion={handleAbrirFormularioFeedback}
-      />}
+      {/* La navegación global usa el mismo menú en todas las vistas. */}
 
       {/* ÁREA PRINCIPAL CONVERSACIONAL */}
       <div className="flex-1 flex flex-col min-w-0 w-full h-full bg-[#F6F8FC]">
@@ -1892,28 +1869,14 @@ export default function PlanificadorCurricularPage() {
             <button
               type="button"
               onClick={() => {
-                if (vistaPrincipal === 'mis-planificaciones') setMenuGeneralAbierto(true);
-                else setSidebarMovilAbierto((prev) => !prev);
+                setMenuGeneralAbierto(true);
               }}
-              aria-expanded={sidebarMovilAbierto}
-              className={`md:hidden min-h-[38px] ${vistaPrincipal === 'mis-planificaciones' ? 'hidden' : 'flex'} px-2.5 py-1.5 rounded-xl bg-[#F6F8FC] hover:bg-[#E5EAF3] text-[#101D49] text-xs font-semibold items-center gap-1.5 shrink-0 cursor-pointer shadow-2xs`}
-              title="Abrir o cerrar el árbol de proyectos PCA"
+              aria-expanded={menuGeneralAbierto}
+              className="inline-flex min-h-[38px] px-2.5 py-1.5 rounded-xl bg-[#F6F8FC] hover:bg-[#E5EAF3] text-[#101D49] text-xs font-semibold items-center gap-1.5 shrink-0 cursor-pointer shadow-2xs"
+              title="Abrir menú de navegación"
             >
               <PanelLeft className="w-4 h-4 text-[#2457E8]" />
-              <span className="hidden xs:inline">Árbol</span>
-            </button>
-
-            {/* Botón para ocultar/mostrar panel lateral en escritorio (>=768px) */}
-            <button
-              type="button"
-              onClick={() => {
-                if (vistaPrincipal === 'mis-planificaciones') setMenuGeneralAbierto(true);
-                else setSidebarAbierto((prev) => !prev);
-              }}
-              className={`hidden md:inline-flex p-2 rounded-xl ${vistaPrincipal === 'mis-planificaciones' ? 'hidden' : ''} text-slate-600 hover:text-[#101D49] hover:bg-[#F6F8FC] transition-colors cursor-pointer shrink-0 border border-transparent hover:border-[#E5EAF3]`}
-              title={sidebarAbierto ? 'Contraer panel lateral' : 'Mostrar panel lateral'}
-            >
-              <PanelLeft className="w-4 h-4 text-[#2457E8]" />
+              <span className="hidden xs:inline">Menú</span>
             </button>
 
             <div className="flex items-center shrink-0 pl-1 sm:pl-2">
@@ -2717,7 +2680,7 @@ export default function PlanificadorCurricularPage() {
                               : mostrarAvisoBloqueoMultitarea
                           }
                           onAbrirEnPanel={handleAbrirDocumentoEnPanel}
-                          onAbrirArbolMovil={() => setSidebarMovilAbierto(true)}
+                          onAbrirArbolMovil={() => setMenuGeneralAbierto(true)}
                           onAbrirModal={abrirModalDocumento}
                           onNavegarADocumento={(docId) =>
                             handleNavegarARama(conversacionActiva.id, docId)
@@ -2794,7 +2757,7 @@ export default function PlanificadorCurricularPage() {
                       <div className="flex items-center gap-2 min-w-0 flex-1">
                         <button
                           type="button"
-                          onClick={() => setSidebarMovilAbierto(true)}
+                          onClick={() => setMenuGeneralAbierto(true)}
                           className="md:hidden px-2 py-0.5 rounded bg-white border border-[#E5EAF3] text-[#101D49] font-semibold flex items-center gap-1 shrink-0 cursor-pointer shadow-2xs"
                           title="Abrir árbol de proyectos"
                         >
