@@ -339,8 +339,9 @@ export default function PlanificadorCurricularPage() {
   // 5. Estado del Panel de Documento Curricular (Canvas / Inspector de Artefacto)
   const [panelDocumentoAbierto, setPanelDocumentoAbierto] = useState<boolean>(true);
   const [panelDocumentoExpandido, setPanelDocumentoExpandido] = useState<boolean>(false);
-  const [vistaMovilActiva, setVistaMovilActiva] = useState<'chat' | 'documento'>('chat');
-  const [anchoPanelDoc, setAnchoPanelDoc] = useState<number>(50); // Porcentaje de 30% a 70%
+  const [vistaMovilActiva, setVistaMovilActiva] = useState<'chat' | 'documento'>('documento');
+  const [asistenteAbierto, setAsistenteAbierto] = useState<boolean>(false);
+  const [anchoPanelDoc, setAnchoPanelDoc] = useState<number>(72); // Documento protagonista; el asistente ocupa el espacio restante
   const [isDraggingSplitter, setIsDraggingSplitter] = useState<boolean>(false);
 
   const [menuOpcionesAbierto, setMenuOpcionesAbierto] = useState<boolean>(false);
@@ -601,6 +602,7 @@ export default function PlanificadorCurricularPage() {
   const handleAbrirDocumentoEnPanel = (documentoId: string) => {
     setDocumentoEnfocadoId(documentoId);
     setPanelDocumentoAbierto(true);
+    setAsistenteAbierto(false);
     setVistaMovilActiva('documento');
   };
 
@@ -1893,6 +1895,11 @@ export default function PlanificadorCurricularPage() {
             <button type="button" onClick={() => setModalFeedbackAbierto(true)} className="min-h-[36px] px-2.5 sm:px-3 py-1.5 rounded-xl text-xs font-semibold border bg-white text-[#101D49] border-[#E5EAF3] hover:border-[#2457E8]/40 hover:bg-[#F6F8FC] transition-all flex items-center gap-1.5 cursor-pointer shadow-nexus-sm" title="Enviar retroalimentación">
               <MessageSquarePlus className="w-3.5 h-3.5 text-[#2457E8]" /><span className="hidden sm:inline">Ayuda / Feedback</span>
             </button>
+            {docRamaActiva && (
+              <button type="button" onClick={() => { setAsistenteAbierto((actual) => !actual); setVistaMovilActiva(asistenteAbierto ? 'documento' : 'chat'); }} className={`min-h-[36px] px-2.5 sm:px-3 py-1.5 rounded-xl text-xs font-semibold border transition-all flex items-center gap-1.5 cursor-pointer shadow-nexus-sm ${asistenteAbierto ? 'bg-[#2457E8] text-white border-[#2457E8]' : 'bg-white text-[#2457E8] border-[#E5EAF3] hover:bg-[#F6F8FC]'}`} title="Abrir asistente de IA para ajustar el documento">
+                <Sparkles className="w-3.5 h-3.5" /><span className="hidden sm:inline">{asistenteAbierto ? 'Cerrar IA' : 'Ajustar con IA'}</span>
+              </button>
+            )}
             {/* Acciones principales cuando hay un proyecto activo */}
             {conversacionActiva && (
               <>
@@ -2336,12 +2343,12 @@ export default function PlanificadorCurricularPage() {
             {/* ÁREA DE CHAT CONVERSACIONAL (Columna Izquierda / Principal) */}
             <div
               style={
-                panelDocumentoAbierto && docRamaActiva && !panelDocumentoExpandido
+                panelDocumentoAbierto && docRamaActiva && !panelDocumentoExpandido && asistenteAbierto
                   ? { width: `${100 - anchoPanelDoc}%` }
                   : undefined
               }
-              className={`flex flex-col min-w-0 h-full overflow-hidden select-text transition-[width] duration-75 ${
-                !panelDocumentoAbierto || !docRamaActiva ? 'flex-1 w-full' : 'shrink-0'
+              className={`flex flex-col min-w-0 h-full overflow-hidden select-text transition-[width] duration-200 ${
+                docRamaActiva ? (asistenteAbierto || vistaMovilActiva === 'chat' ? 'shrink-0' : 'hidden') : 'flex-1 w-full'
               } ${
                 vistaMovilActiva === 'documento' ? 'hidden lg:flex' : 'flex w-full lg:w-auto'
               }`}
@@ -2860,7 +2867,7 @@ export default function PlanificadorCurricularPage() {
               <div
                 style={
                   !panelDocumentoExpandido
-                    ? { width: `${anchoPanelDoc}%` }
+                    ? { width: asistenteAbierto ? `${anchoPanelDoc}%` : '100%' }
                     : undefined
                 }
                 className={`h-full select-text transition-[width] duration-75 ${

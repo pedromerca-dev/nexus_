@@ -94,7 +94,7 @@ export const ModalConfiguradorCurricular: React.FC<ModalConfiguradorCurricularPr
   totalRecomendaciones = 6,
   tareaEnfoque = 'pca',
 }) => {
-  const [pasoActivo, setPasoActivo] = useState<1 | 2 | 3>(1);
+  const [pasoActivo, setPasoActivo] = useState<1 | 2 | 3 | 4>(1);
   const [competenciasSeleccionadas, setCompetenciasSeleccionadas] = useState<
     SeleccionCurricularPrimaria['competencies']
   >([]);
@@ -195,11 +195,11 @@ export const ModalConfiguradorCurricular: React.FC<ModalConfiguradorCurricularPr
   if (!abierto) return null;
 
   const handleNext = () => {
-    if (pasoActivo < 3) setPasoActivo((prev) => (prev + 1) as 1 | 2 | 3);
+    if (pasoActivo < 4) setPasoActivo((prev) => (prev + 1) as 1 | 2 | 3 | 4);
   };
 
   const handlePrev = () => {
-    if (pasoActivo > 1) setPasoActivo((prev) => (prev - 1) as 1 | 2 | 3);
+    if (pasoActivo > 1) setPasoActivo((prev) => (prev - 1) as 1 | 2 | 3 | 4);
   };
 
   return (
@@ -251,76 +251,17 @@ export const ModalConfiguradorCurricular: React.FC<ModalConfiguradorCurricularPr
           </button>
         </div>
 
-        {/* Barra de Pasos Progresivos (Tabs A, B, C) */}
-        <div className="px-3 sm:px-6 py-2 bg-white border-b border-[#E5EAF3] flex items-center justify-between gap-2 overflow-x-auto no-scrollbar shrink-0">
-          <div className="flex items-center gap-2 sm:gap-3">
-            {/* Paso 1: Curricular */}
-            <button
-              type="button"
-              disabled={isGenerating}
-              onClick={() => setPasoActivo(1)}
-              className={`flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
-                pasoActivo === 1
-                  ? 'bg-white text-[#2457E8] shadow-nexus-sm border border-[#2457E8]/30'
-                  : 'text-[#64748B] hover:text-[#101D49] hover:bg-white/60'
-              }`}
-            >
-              <span
-                className={`w-5 h-5 rounded-full flex items-center justify-center text-[10px] font-extrabold ${
-                  pasoActivo === 1 ? 'bg-[#2457E8] text-white' : 'bg-[#E5EAF3] text-[#64748B]'
-                }`}
-              >
-                A
-              </span>
-              <span>1. Curricular</span>
-            </button>
-
-            {/* Paso 2: Institución */}
-            <button
-              type="button"
-              disabled={isGenerating}
-              onClick={() => setPasoActivo(2)}
-              className={`flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
-                pasoActivo === 2
-                  ? 'bg-white text-[#00A9CF] shadow-nexus-sm border border-[#00A9CF]/30'
-                  : 'text-[#64748B] hover:text-[#101D49] hover:bg-white/60'
-              }`}
-            >
-              <span
-                className={`w-5 h-5 rounded-full flex items-center justify-center text-[10px] font-extrabold ${
-                  pasoActivo === 2 ? 'bg-[#00A9CF] text-white' : 'bg-[#E5EAF3] text-[#64748B]'
-                }`}
-              >
-                B
-              </span>
-              <span>2. Institución</span>
-            </button>
-
-            {/* Paso 3: Contexto Pedagógico */}
-            <button
-              type="button"
-              disabled={isGenerating}
-              onClick={() => setPasoActivo(3)}
-              className={`flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
-                pasoActivo === 3
-                  ? 'bg-white text-[#5935D8] shadow-nexus-sm border border-[#5935D8]/30'
-                  : 'text-[#64748B] hover:text-[#101D49] hover:bg-white/60'
-              }`}
-            >
-              <span
-                className={`w-5 h-5 rounded-full flex items-center justify-center text-[10px] font-extrabold ${
-                  pasoActivo === 3 ? 'bg-[#5935D8] text-white' : 'bg-[#E5EAF3] text-[#64748B]'
-                }`}
-              >
-                C
-              </span>
-              <span>3. Contexto Pedagógico</span>
-            </button>
+        {/* Navegación de cuatro pasos */}
+        <div className="px-3 sm:px-6 py-2 bg-white border-b border-[#E5EAF3] flex items-center justify-between gap-2 shrink-0">
+          <div className="grid grid-cols-4 gap-1 sm:gap-3 w-full">
+            {[{n:1,label:'Configuración'},{n:2,label:'Alineación CNEB'},{n:3,label:'Institución'},{n:4,label:'Contexto'}].map((paso) => (
+              <button key={paso.n} type="button" disabled={isGenerating} onClick={() => setPasoActivo(paso.n as 1 | 2 | 3 | 4)} className={`min-w-0 flex items-center justify-center sm:justify-start gap-1.5 px-1.5 sm:px-3 py-2 rounded-lg text-[10px] sm:text-xs font-semibold transition-all ${pasoActivo === paso.n ? 'bg-[#2457E8]/8 text-[#2457E8] border border-[#2457E8]/25' : 'text-[#64748B] hover:bg-[#F6F8FC]'}`}>
+                <span className={`w-5 h-5 shrink-0 rounded-full flex items-center justify-center text-[10px] font-extrabold ${pasoActivo === paso.n ? 'bg-[#2457E8] text-white' : 'bg-[#E5EAF3] text-[#64748B]'}`}>{paso.n}</span>
+                <span className="hidden sm:inline truncate">{paso.label}</span>
+              </button>
+            ))}
           </div>
-
-          <div className="hidden sm:block text-[11px] font-medium text-[#64748B]">
-            Paso {pasoActivo} de 3
-          </div>
+          <span className="hidden md:block text-[11px] text-[#64748B] whitespace-nowrap">Paso {pasoActivo} de 4</span>
         </div>
 
         {/* Contenido del Formulario Organizado en Secciones Progresivas */}
@@ -394,6 +335,17 @@ export const ModalConfiguradorCurricular: React.FC<ModalConfiguradorCurricularPr
                 </div>
               </div>
 
+
+            </div>
+          )}
+
+          {/* PASO 2: ALINEACIÓN AL CNEB */}
+          {pasoActivo === 2 && (
+            <div className="space-y-3 animate-in fade-in duration-200">
+              <div className="rounded-xl bg-[#F8FAFF] border border-[#E8EEFA] px-3.5 py-3 flex items-start gap-2.5 text-xs text-[#101D49]">
+                <BookOpen className="w-4 h-4 text-[#2457E8] shrink-0 mt-0.5" />
+                <p className="leading-relaxed">Selecciona las competencias, capacidades y desempeños que realmente trabajarás. El contenido oficial completo se conserva para la generación curricular.</p>
+              </div>
               {/* ALINEACIÓN CNEB: SELECCIÓN REAL DESDE EL CATÁLOGO */}
               <section className="space-y-3 border-t border-[#E5EAF3] pt-5">
                 <div className="flex flex-wrap items-end justify-between gap-2">
@@ -482,20 +434,18 @@ export const ModalConfiguradorCurricular: React.FC<ModalConfiguradorCurricularPr
                                       const seleccionado = seleccion.performances.some((item) => item.text === registro.texto);
                                       const value = { text: registro.texto, pdfPage: registro.pdfPage, sharedBySource: registro.compartidoPorFuente };
                                       return (
-                                        <label key={`${registro.pdfPage}-${registro.texto.slice(0, 40)}`} className="flex items-start gap-2 text-[11px] text-[#475569] cursor-pointer">
-                                          <input
-                                            type="checkbox"
-                                            checked={seleccionado}
-                                            disabled={isGenerating}
-                                            onChange={() => alternarDesempeno(seleccion.competencyId, value)}
-                                            className="mt-0.5 h-3.5 w-3.5 accent-[#2457E8]"
-                                          />
-                                          <span className="leading-relaxed">
-                                            {registro.texto}
-                                            {registro.compartidoPorFuente && <span className="ml-1 text-[9px] font-bold text-amber-700">(Compartido en fuente)</span>}
-                                            <span className="ml-1 text-[9px] text-[#94A3B8]">p. {registro.pdfPage}</span>
-                                          </span>
-                                        </label>
+                                        <div key={`${registro.pdfPage}-${registro.texto.slice(0, 40)}`} className="rounded-lg border border-[#EEF1F6] bg-[#FCFDFF] p-2">
+                                          <div className="flex items-start gap-2">
+                                            <input type="checkbox" checked={seleccionado} disabled={isGenerating} onChange={() => alternarDesempeno(seleccion.competencyId, value)} className="mt-1 h-3.5 w-3.5 accent-[#2457E8] shrink-0" />
+                                            <div className="min-w-0 flex-1">
+                                              <p className="text-[11px] leading-relaxed text-[#475569]">{registro.texto.length > 210 ? `${registro.texto.slice(0, 210).trim()}…` : registro.texto}</p>
+                                              <details className="mt-1.5">
+                                                <summary className="cursor-pointer text-[10px] font-semibold text-[#2457E8]">Consultar texto oficial completo · p. {registro.pdfPage}{registro.compartidoPorFuente ? ' · Fuente compartida' : ''}</summary>
+                                                <p className="mt-2 rounded-md bg-white p-2 text-[11px] leading-relaxed text-[#334155]">{registro.texto}</p>
+                                              </details>
+                                            </div>
+                                          </div>
+                                        </div>
                                       );
                                     })
                                   ) : (
@@ -523,8 +473,8 @@ export const ModalConfiguradorCurricular: React.FC<ModalConfiguradorCurricularPr
             </div>
           )}
 
-          {/* SECCIÓN B: INFORMACIÓN INSTITUCIONAL (PASO 2) */}
-          {pasoActivo === 2 && (
+          {/* PASO 3: INFORMACIÓN INSTITUCIONAL */}
+          {pasoActivo === 3 && (
             <div className="space-y-4 animate-in fade-in duration-200">
               <div className="p-3.5 rounded-xl bg-[#F8FAFF] border border-[#E8EEFA] flex items-start gap-2.5 text-xs text-[#101D49]">
                 <Building2 className="w-4 h-4 text-[#00A9CF] shrink-0 mt-0.5" />
@@ -606,11 +556,11 @@ export const ModalConfiguradorCurricular: React.FC<ModalConfiguradorCurricularPr
             </div>
           )}
 
-          {/* SECCIÓN C: CONTEXTO PEDAGÓGICO (PASO 3) */}
-          {pasoActivo === 3 && (
-            <div className="space-y-5 animate-in fade-in duration-200">
+          {/* PASO 4: CONTEXTO PEDAGÓGICO */}
+          {pasoActivo === 4 && (
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 animate-in fade-in duration-200">
               {/* Diagnóstico de aprendizajes */}
-              <div className="space-y-2">
+              <div className="space-y-2 rounded-xl border border-[#E5EAF3] bg-white p-3 sm:p-4">
                 <div className="flex items-center justify-between">
                   <label className="text-xs font-bold text-[#101D49] uppercase tracking-wider block">
                     Diagnóstico de Aprendizajes del Aula
@@ -626,7 +576,7 @@ export const ModalConfiguradorCurricular: React.FC<ModalConfiguradorCurricularPr
                   </p>
                 </div>
                 <textarea
-                  rows={3}
+                  rows={5}
                   disabled={isGenerating}
                   value={diagnostico}
                   onChange={(e) => setDiagnostico(e.target.value)}
@@ -636,7 +586,7 @@ export const ModalConfiguradorCurricular: React.FC<ModalConfiguradorCurricularPr
               </div>
 
               {/* Contexto escolar y problemática */}
-              <div className="space-y-2 pt-2 border-t border-[#E5EAF3]">
+              <div className="space-y-2 rounded-xl border border-[#E5EAF3] bg-white p-3 sm:p-4">
                 <div className="flex items-center justify-between">
                   <label className="text-xs font-bold text-[#101D49] uppercase tracking-wider block">
                     Contexto Escolar y Problemática Local
@@ -654,7 +604,7 @@ export const ModalConfiguradorCurricular: React.FC<ModalConfiguradorCurricularPr
                   </p>
                 </div>
                 <textarea
-                  rows={3}
+                  rows={5}
                   disabled={isGenerating}
                   value={contexto}
                   onChange={(e) => setContexto(e.target.value)}
@@ -703,10 +653,10 @@ export const ModalConfiguradorCurricular: React.FC<ModalConfiguradorCurricularPr
                 </button>
               )}
 
-              {pasoActivo < 3 && (
+              {pasoActivo < 4 && (
                 <button
                   type="button"
-                  disabled={isGenerating}
+                  disabled={isGenerating || (pasoActivo === 2 && !seleccionValida)}
                   onClick={handleNext}
                   className="px-4 py-2.5 bg-[#F6F8FC] hover:bg-[#E5EAF3] border border-[#E5EAF3] rounded-lg text-xs font-semibold text-[#101D49] flex items-center gap-1.5 transition-colors cursor-pointer"
                 >
@@ -717,7 +667,7 @@ export const ModalConfiguradorCurricular: React.FC<ModalConfiguradorCurricularPr
             </div>
 
             <div className="flex items-center gap-2.5 w-full sm:w-auto justify-end">
-              <button
+              {pasoActivo === 4 && <button
                 type="submit"
                 disabled={isGenerating || bloqueoRetroalimentacionActivo || !seleccionValida}
                 className="w-full sm:w-auto px-6 py-2.5 bg-gradient-to-r from-[#2457E8] via-[#101D49] to-[#5935D8] hover:from-[#1b46bf] hover:to-[#4323b5] text-white text-xs sm:text-sm font-bold rounded-xl transition-all flex items-center justify-center gap-2 shadow-nexus-md hover:shadow-nexus-lg cursor-pointer disabled:opacity-50 active:scale-95"
@@ -733,7 +683,7 @@ export const ModalConfiguradorCurricular: React.FC<ModalConfiguradorCurricularPr
                     <span>Generar Matriz PCA Anual</span>
                   </>
                 )}
-              </button>
+              </button>}
             </div>
           </div>
         </form>
