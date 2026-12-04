@@ -2246,25 +2246,109 @@ export default function PlanificadorCurricularPage() {
             onSobreNexus={() => setSobreNexusAbierto(true)}
           />
         ) : !conversacionActiva ? (
-          <main className="flex-1 overflow-y-auto px-4 sm:px-6 lg:px-8 py-3 sm:py-5 flex flex-col justify-center">
+          <main className="flex-1 overflow-y-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-7">
             {/* VISTA DE BIENVENIDA COMPACTA Y SIN SCROLL VERTICAL (FASE 3.3 OPTIMIZACIÓN) */}
-            <div className="w-full max-w-6xl mx-auto space-y-4 sm:space-y-5 my-auto">
-              {/* Cabecera Hero Compacta (sin logo central grande) */}
-              <div className="flex flex-col items-center text-center space-y-2">
-                <div className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full text-[11px] font-semibold bg-[#2457E8]/10 text-[#2457E8] border border-[#2457E8]/20 shadow-2xs">
-                  <Sparkles className="w-3 h-3 text-[#2457E8]" />
-                  <span>Planificador Curricular Inteligente · CNEB Primaria</span>
+            <div className="w-full max-w-6xl mx-auto space-y-5 sm:space-y-7">
+              {/* HERO PRINCIPAL: PROPUESTA DE VALOR + PLANIFICACIONES RECIENTES */}
+              <section className="grid grid-cols-1 lg:grid-cols-[1.05fr_0.95fr] gap-5 lg:gap-8 items-center py-2 sm:py-4">
+                <div className="space-y-4 text-center lg:text-left">
+                  <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[10px] sm:text-[11px] font-semibold bg-[#2457E8]/10 text-[#2457E8] border border-[#2457E8]/20">
+                    <Sparkles className="w-3.5 h-3.5" />
+                    <span>PLANIFICADOR CURRICULAR · CNEB PRIMARIA</span>
+                  </div>
+                  <h1 className="text-3xl sm:text-4xl lg:text-[2.7rem] font-extrabold text-[#101D49] font-display tracking-tight leading-[1.08]">
+                    Tu próxima unidad,<br className="hidden lg:block" /> lista para el aula.
+                  </h1>
+                  <p className="text-sm sm:text-base text-[#64748B] max-w-xl mx-auto lg:mx-0 leading-relaxed">
+                    Genera planificaciones alineadas al Currículo Nacional de Educación Básica y continúa tu trabajo cuando lo necesites.
+                  </p>
+                  <div className="flex flex-wrap justify-center lg:justify-start gap-2 pt-1">
+                    <button
+                      type="button"
+                      onClick={handleAbrirConfiguradorPCA}
+                      disabled={isGenerating || bloqueoRetroalimentacionActivo}
+                      className="min-h-11 px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#2457E8] to-[#7654E8] hover:brightness-105 text-white text-sm font-bold shadow-nexus-md inline-flex items-center gap-2 transition-all disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
+                    >
+                      <Plus className="w-4 h-4" />
+                      Nueva planificación
+                      <ArrowRight className="w-4 h-4" />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => mainFileInputRef.current?.click()}
+                      disabled={isGenerating}
+                      className="min-h-11 px-4 py-2.5 rounded-xl bg-white border border-[#E5EAF3] hover:border-[#2457E8]/40 text-[#475569] text-sm font-semibold inline-flex items-center gap-2 transition-all disabled:opacity-50 cursor-pointer"
+                    >
+                      <Upload className="w-4 h-4 text-[#2457E8]" />
+                      Importar proyecto
+                    </button>
+                  </div>
                 </div>
-                <h1 className="text-2xl sm:text-3xl font-extrabold text-[#101D49] font-display tracking-tight leading-tight">
-                  ¿Qué vamos a planificar hoy?
-                </h1>
-                <p className="text-xs sm:text-sm text-[#64748B] max-w-xl mx-auto leading-normal">
-                  Tu asistente inteligente para crear planificaciones curriculares alineadas al CNEB.
-                </p>
-              </div>
 
-              {/* 4 TARJETAS EN UNA SOLA FILA EN ESCRITORIO (ALTURA ~225-245PX) */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 w-full text-left">
+                <div className="w-full rounded-2xl border border-[#E5EAF3] bg-white shadow-nexus-sm p-4 sm:p-5">
+                  <div className="flex items-center justify-between gap-3 mb-3">
+                    <div>
+                      <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#94A3B8]">Tu espacio de trabajo</p>
+                      <h2 className="text-sm font-extrabold text-[#101D49] mt-1">Planificaciones recientes</h2>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => setVistaPrincipal('mis-planificaciones')}
+                      className="text-[11px] font-bold text-[#2457E8] hover:text-[#5935D8] inline-flex items-center gap-1 cursor-pointer"
+                    >
+                      Ver todas <ArrowRight className="w-3.5 h-3.5" />
+                    </button>
+                  </div>
+
+                  {historial.length > 0 ? (
+                    <div className="space-y-2">
+                      {[...historial]
+                        .sort((a, b) => new Date(b.fechaActualizacion).getTime() - new Date(a.fechaActualizacion).getTime())
+                        .slice(0, 3)
+                        .map((proyecto) => {
+                          const arbol = construirArbolDeRamas(proyecto);
+                          const totalUnidades = arbol.unidades.length;
+                          const totalSesiones = arbol.unidades.reduce((total, unidad) => total + unidad.sesionesHijas.length, 0);
+                          const fecha = new Date(proyecto.fechaActualizacion);
+                          const fechaTexto = Number.isNaN(fecha.getTime()) ? 'Fecha no disponible' : fecha.toLocaleDateString('es-PE', { day: 'numeric', month: 'short' });
+                          return (
+                            <button
+                              key={proyecto.id}
+                              type="button"
+                              onClick={() => handleSeleccionarProyecto(proyecto.id)}
+                              className="w-full flex items-center gap-3 p-3 rounded-xl border border-transparent hover:border-[#DCE5F5] hover:bg-[#F8FAFF] text-left transition-all group cursor-pointer"
+                            >
+                              <span className="w-9 h-9 rounded-xl bg-[#2457E8]/10 text-[#2457E8] flex items-center justify-center shrink-0">
+                                <FileText className="w-4 h-4" />
+                              </span>
+                              <span className="min-w-0 flex-1">
+                                <span className="block text-xs font-bold text-[#101D49] truncate group-hover:text-[#2457E8]">{proyecto.tituloSidebar}</span>
+                                <span className="block text-[10px] text-[#64748B] mt-0.5 truncate">
+                                  {proyecto.parametrosBase.grado} · {proyecto.parametrosBase.area} · {totalUnidades} unidades · {totalSesiones} sesiones
+                                </span>
+                              </span>
+                              <span className="text-right shrink-0">
+                                <span className="block text-[10px] font-semibold text-emerald-700">{arbol.pcaPrincipal ? 'Con PCA' : 'En proceso'}</span>
+                                <span className="block text-[10px] text-[#94A3B8] mt-0.5">{fechaTexto}</span>
+                              </span>
+                            </button>
+                          );
+                        })}
+                    </div>
+                  ) : (
+                    <div className="rounded-xl border border-dashed border-[#DCE5F5] bg-[#FAFBFE] px-4 py-6 text-center">
+                      <span className="mx-auto mb-2 w-10 h-10 rounded-xl bg-[#2457E8]/10 text-[#2457E8] flex items-center justify-center">
+                        <FolderOpen className="w-5 h-5" />
+                      </span>
+                      <p className="text-xs font-bold text-[#101D49]">Aún no tienes planificaciones</p>
+                      <p className="text-[11px] text-[#64748B] mt-1">Crea tu primer proyecto curricular y aparecerá aquí.</p>
+                    </div>
+                  )}
+                </div>
+              </section>
+
+              {/* ACCESOS DIRECTOS A LOS FLUJOS EXISTENTES: PCA, UNIDAD, SESIÓN E IMPORTACIÓN */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3 sm:gap-4 w-full text-left">
                 {/* Tarjeta 1: Planificación Curricular Anual (PCA) */}
                 <div
                   onClick={handleAbrirConfiguradorPCA}
