@@ -239,30 +239,7 @@ export function PanelDocumentoCurricular({
             <span className={expandido ? 'inline' : 'hidden md:inline'}>Exportar PDF</span>
           </button>
 
-          {/* Separador vertical sutil */}
-          <div className="h-4 w-px bg-slate-200 mx-0.5 shrink-0" />
 
-          {/* Acción 4: Ampliar / Restaurar documento */}
-          <button
-            type="button"
-            onClick={onToggleExpandir}
-            className="p-1.5 sm:p-2 rounded-lg text-slate-500 hover:text-[#101D49] hover:bg-[#F6F8FC] transition-colors cursor-pointer shrink-0"
-            title={expandido ? 'Restaurar vista dividida' : 'Ampliar documento a pantalla completa'}
-            aria-label={expandido ? 'Restaurar vista dividida' : 'Ampliar documento a pantalla completa'}
-          >
-            {expandido ? <Minimize2 className="w-4 h-4" /> : <Maximize2 className="w-4 h-4" />}
-          </button>
-
-          {/* Acción 5: Cerrar panel */}
-          <button
-            type="button"
-            onClick={onCerrar}
-            className="p-1.5 sm:p-2 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-colors cursor-pointer shrink-0"
-            title="Cerrar panel de documento"
-            aria-label="Cerrar panel de documento"
-          >
-            <X className="w-4 h-4" />
-          </button>
         </div>
       </header>
 

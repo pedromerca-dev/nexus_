@@ -1895,196 +1895,7 @@ export default function PlanificadorCurricularPage() {
             <button type="button" onClick={() => setModalFeedbackAbierto(true)} className="min-h-[36px] px-2.5 sm:px-3 py-1.5 rounded-xl text-xs font-semibold border bg-white text-[#101D49] border-[#E5EAF3] hover:border-[#2457E8]/40 hover:bg-[#F6F8FC] transition-all flex items-center gap-1.5 cursor-pointer shadow-nexus-sm" title="Enviar retroalimentación">
               <MessageSquarePlus className="w-3.5 h-3.5 text-[#2457E8]" /><span className="hidden sm:inline">Ayuda / Feedback</span>
             </button>
-            {docRamaActiva && (
-              <button type="button" onClick={() => { setAsistenteAbierto((actual) => !actual); setVistaMovilActiva(asistenteAbierto ? 'documento' : 'chat'); }} className={`min-h-[36px] px-2.5 sm:px-3 py-1.5 rounded-xl text-xs font-semibold border transition-all flex items-center gap-1.5 cursor-pointer shadow-nexus-sm ${asistenteAbierto ? 'bg-[#2457E8] text-white border-[#2457E8]' : 'bg-white text-[#2457E8] border-[#E5EAF3] hover:bg-[#F6F8FC]'}`} title="Abrir asistente de IA para ajustar el documento">
-                <Sparkles className="w-3.5 h-3.5" /><span className="hidden sm:inline">{asistenteAbierto ? 'Cerrar IA' : 'Ajustar con IA'}</span>
-              </button>
-            )}
-            {/* Acciones principales cuando hay un proyecto activo */}
-            {conversacionActiva && (
-              <>
-                {/* Switcher móvil: Chat vs Documento */}
-                {docRamaActiva && (
-                  <div className="flex lg:hidden items-center bg-[#F6F8FC] border border-[#E5EAF3] rounded-xl p-0.5 text-xs font-bold shrink-0 shadow-2xs">
-                    <button
-                      type="button"
-                      onClick={() => setVistaMovilActiva('chat')}
-                      className={`px-2.5 py-1 rounded-lg transition-all ${
-                        vistaMovilActiva === 'chat'
-                          ? 'bg-white text-[#101D49] shadow-xs'
-                          : 'text-[#64748B] hover:text-[#101D49]'
-                      }`}
-                    >
-                      Chat
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => setVistaMovilActiva('documento')}
-                      className={`px-2.5 py-1 rounded-lg transition-all ${
-                        vistaMovilActiva === 'documento'
-                          ? 'bg-[#2457E8] text-white shadow-xs'
-                          : 'text-[#64748B] hover:text-[#101D49]'
-                      }`}
-                    >
-                      Doc
-                    </button>
-                  </div>
-                )}
-
-                {/* Botón primario: "+ Nuevo Proyecto" */}
-                <button
-                  type="button"
-                  onClick={handleNuevaPlanificacion}
-                  disabled={isGenerating}
-                  className="min-h-[36px] px-2.5 sm:px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-gradient-to-r from-[#2457E8] to-[#101D49] hover:from-[#1b46bf] hover:to-[#0c1638] text-white transition-all flex items-center gap-1.5 cursor-pointer shadow-nexus-sm disabled:opacity-50"
-                  title="Crear un nuevo proyecto de planificación curricular"
-                >
-                  <Plus className="w-3.5 h-3.5" />
-                  <span className="hidden sm:inline">Nuevo Proyecto</span>
-                </button>
-
-                {/* Botón rápido para abrir / ocultar panel de documento en escritorio */}
-                {docRamaActiva && (
-                  <button
-                    type="button"
-                    onClick={() => setPanelDocumentoAbierto((prev) => !prev)}
-                    className={`min-h-[36px] px-2.5 sm:px-3 py-1.5 rounded-xl text-xs font-semibold border transition-all hidden lg:flex items-center gap-1.5 cursor-pointer shadow-nexus-sm ${
-                      panelDocumentoAbierto
-                        ? 'bg-[#2457E8] text-white border-[#2457E8]'
-                        : 'bg-white text-[#101D49] border-[#E5EAF3] hover:bg-[#F6F8FC]'
-                    }`}
-                    title={panelDocumentoAbierto ? 'Ocultar panel de documento' : 'Ver documento en panel lateral'}
-                  >
-                    <FileText className="w-3.5 h-3.5" />
-                    <span>{panelDocumentoAbierto ? 'Ocultar Doc' : 'Ver Doc'}</span>
-                  </button>
-                )}
-
-                {/* Menú Desplegable de Acciones Secundarias (Opciones del Proyecto) */}
-                <div className="relative" ref={menuOpcionesRef}>
-                  <button
-                    type="button"
-                    onClick={() => setMenuOpcionesAbierto((prev) => !prev)}
-                    aria-expanded={menuOpcionesAbierto}
-                    className={`min-h-[36px] px-2.5 sm:px-3 py-1.5 rounded-xl text-xs font-semibold border transition-all flex items-center gap-1.5 cursor-pointer shadow-nexus-sm ${
-                      menuOpcionesAbierto
-                        ? 'bg-[#101D49] text-white border-[#101D49]'
-                        : 'bg-white text-[#101D49] border-[#E5EAF3] hover:bg-[#F6F8FC]'
-                    }`}
-                    title="Opciones y herramientas del proyecto"
-                  >
-                    <MoreVertical className="w-3.5 h-3.5" />
-                    <span className="hidden sm:inline">Opciones</span>
-                    <ChevronDown className={`w-3 h-3 text-[#64748B] transition-transform ${menuOpcionesAbierto ? 'rotate-180 text-white' : ''}`} />
-                  </button>
-
-                  {menuOpcionesAbierto && (
-                    <div className="absolute right-0 top-full mt-1.5 w-64 bg-white border border-[#E5EAF3] rounded-2xl shadow-nexus-lg py-2 z-50 text-xs animate-in fade-in zoom-in-95 duration-150">
-                      <div className="px-3.5 py-1.5 text-[10px] font-bold text-[#64748B] uppercase tracking-wider border-b border-[#E5EAF3]/70">
-                        Opciones del Proyecto
-                      </div>
-
-                      <button
-                        type="button"
-                        onClick={(e) => {
-                          setMenuOpcionesAbierto(false);
-                          handleExportarProyectoJson(conversacionActiva.id, e);
-                        }}
-                        className="w-full px-3.5 py-2.5 text-left text-slate-700 hover:text-[#101D49] hover:bg-[#F6F8FC] flex items-center gap-2.5 transition-colors cursor-pointer"
-                      >
-                        <Download className="w-4 h-4 text-[#2457E8] shrink-0" />
-                        <div>
-                          <span className="font-semibold block text-slate-900">Exportar proyecto (.json)</span>
-                          <span className="text-[10px] text-[#64748B] block">Descarga copia de seguridad completa</span>
-                        </div>
-                      </button>
-
-                      <button
-                        type="button"
-                        onClick={() => {
-                          setMenuOpcionesAbierto(false);
-                          setMostrarAjustesContexto(!mostrarAjustesContexto);
-                        }}
-                        className="w-full px-3.5 py-2.5 text-left text-slate-700 hover:text-[#101D49] hover:bg-[#F6F8FC] flex items-center gap-2.5 transition-colors cursor-pointer"
-                      >
-                        <SlidersHorizontal className="w-4 h-4 text-[#5935D8] shrink-0" />
-                        <div>
-                          <span className="font-semibold block text-slate-900">
-                            {mostrarAjustesContexto ? 'Ocultar Parámetros' : 'Parámetros del proyecto'}
-                          </span>
-                          <span className="text-[10px] text-[#64748B] block">I.E., UGEL, DRE y docente</span>
-                        </div>
-                      </button>
-
-                      <button
-                        type="button"
-                        onClick={() => {
-                          setMenuOpcionesAbierto(false);
-                          setModalFeedbackAbierto(true);
-                        }}
-                        className="w-full px-3.5 py-2.5 text-left text-slate-700 hover:text-[#101D49] hover:bg-[#F6F8FC] flex items-center gap-2.5 transition-colors cursor-pointer"
-                      >
-                        <MessageSquarePlus className="w-4 h-4 text-[#00A9CF] shrink-0" />
-                        <div>
-                          <span className="font-semibold block text-slate-900">Enviar retroalimentación</span>
-                          <span className="text-[10px] text-[#64748B] block">Reportar sugerencia o mejora</span>
-                        </div>
-                      </button>
-
-                      {/* Proporción de paneles en pantalla dividida */}
-                      {docRamaActiva && panelDocumentoAbierto && !panelDocumentoExpandido && (
-                        <div className="pt-2 mt-1 border-t border-[#E5EAF3]/70 px-3.5 pb-1">
-                          <span className="text-[10px] font-bold text-[#64748B] uppercase tracking-wider block mb-1.5">
-                            Proporción de Pantalla
-                          </span>
-                          <div className="grid grid-cols-3 gap-1 bg-[#F6F8FC] p-1 rounded-xl border border-[#E5EAF3] text-center">
-                            <button
-                              type="button"
-                              onClick={() => {
-                                setAnchoPanelDoc(40);
-                                setMenuOpcionesAbierto(false);
-                              }}
-                              className={`py-1 text-[11px] rounded-lg font-semibold transition-all cursor-pointer ${
-                                anchoPanelDoc === 40 ? 'bg-white text-[#2457E8] shadow-2xs font-bold' : 'text-[#64748B] hover:text-[#101D49]'
-                              }`}
-                              title="Chat 60% / Documento 40%"
-                            >
-                              60:40
-                            </button>
-                            <button
-                              type="button"
-                              onClick={() => {
-                                setAnchoPanelDoc(50);
-                                setMenuOpcionesAbierto(false);
-                              }}
-                              className={`py-1 text-[11px] rounded-lg font-semibold transition-all cursor-pointer ${
-                                anchoPanelDoc === 50 ? 'bg-white text-[#2457E8] shadow-2xs font-bold' : 'text-[#64748B] hover:text-[#101D49]'
-                              }`}
-                              title="50% Chat / 50% Documento"
-                            >
-                              50:50
-                            </button>
-                            <button
-                              type="button"
-                              onClick={() => {
-                                setAnchoPanelDoc(60);
-                                setMenuOpcionesAbierto(false);
-                              }}
-                              className={`py-1 text-[11px] rounded-lg font-semibold transition-all cursor-pointer ${
-                                anchoPanelDoc === 60 ? 'bg-white text-[#2457E8] shadow-2xs font-bold' : 'text-[#64748B] hover:text-[#101D49]'
-                              }`}
-                              title="Chat 40% / Documento 60%"
-                            >
-                              40:60
-                            </button>
-                          </div>
-                        </div>
-                      )}
-                    </div>
-                  )}
-                </div>
-              </>
-            )}
+            {/* Las acciones del proyecto se gestionan desde el documento activo. */}
           </div>
         </header>
 
@@ -2348,9 +2159,7 @@ export default function PlanificadorCurricularPage() {
                   : undefined
               }
               className={`flex flex-col min-w-0 h-full overflow-hidden select-text transition-[width] duration-200 ${
-                docRamaActiva ? (asistenteAbierto || vistaMovilActiva === 'chat' ? 'shrink-0' : 'hidden') : 'flex-1 w-full'
-              } ${
-                vistaMovilActiva === 'documento' ? 'hidden lg:flex' : 'flex w-full lg:w-auto'
+                docRamaActiva ? 'hidden' : 'flex-1 w-full'
               }`}
             >
               {/* Flujo de Mensajes Conversacionales con Scroll Independiente */}
@@ -2840,57 +2649,21 @@ export default function PlanificadorCurricularPage() {
               </footer>
             </div>
 
-            {/* DIVIDER RESIZER ARRASTRABLE ENTRE CHAT Y DOCUMENTO (Táctil y Mouse) */}
-            {docRamaActiva && panelDocumentoAbierto && !panelDocumentoExpandido && (
-              <div
-                onMouseDown={(e) => {
-                  e.preventDefault();
-                  setIsDraggingSplitter(true);
-                }}
-                onTouchStart={() => setIsDraggingSplitter(true)}
-                onDoubleClick={() => setAnchoPanelDoc(50)}
-                title="Arrastra para ajustar proporción (28% a 72%) · Doble clic para 50:50"
-                className={`hidden lg:flex w-2.5 hover:w-3.5 bg-[#E5EAF3] hover:bg-[#2457E8]/40 cursor-col-resize shrink-0 transition-all items-center justify-center relative group z-20 select-none ${
-                  isDraggingSplitter ? 'bg-[#2457E8] w-3.5 shadow-md ring-2 ring-[#2457E8]/20' : ''
-                }`}
-              >
-                <div className="w-1 h-12 bg-slate-400 group-hover:bg-[#2457E8] group-hover:h-16 rounded-full transition-all flex flex-col items-center justify-center gap-1">
-                  <div className="w-0.5 h-0.5 rounded-full bg-white opacity-80" />
-                  <div className="w-0.5 h-0.5 rounded-full bg-white opacity-80" />
-                  <div className="w-0.5 h-0.5 rounded-full bg-white opacity-80" />
-                </div>
-              </div>
-            )}
-
             {/* PANEL DE DOCUMENTO (Canvas / Inspector de Artefacto - Columna Derecha) */}
             {docRamaActiva && (
               <div
-                style={
-                  !panelDocumentoExpandido
-                    ? { width: asistenteAbierto ? `${anchoPanelDoc}%` : '100%' }
-                    : undefined
-                }
-                className={`h-full select-text transition-[width] duration-75 ${
-                  panelDocumentoExpandido
-                    ? 'fixed inset-0 z-50 w-full'
-                    : vistaMovilActiva === 'documento'
-                    ? 'flex w-full'
-                    : panelDocumentoAbierto
-                    ? 'hidden lg:flex shrink-0'
-                    : 'hidden'
+                className={`h-full w-full min-w-0 select-text ${
+                  panelDocumentoExpandido ? 'fixed inset-0 z-50' : 'flex'
                 }`}
               >
                 <PanelDocumentoCurricular
-                  abierto={panelDocumentoAbierto || vistaMovilActiva === 'documento'}
+                  abierto={true}
                   expandido={panelDocumentoExpandido}
                   doc={docRamaActiva}
                   mensajeId={mensajeRamaActiva?.id}
                   arbolProyecto={arbolProyectoActivo}
                   cargandoIA={isGenerating || bloqueoRetroalimentacionActivo}
-                  onCerrar={() => {
-                    setPanelDocumentoAbierto(false);
-                    setVistaMovilActiva('chat');
-                  }}
+                  onCerrar={() => setPanelDocumentoAbierto(true)}
                   onToggleExpandir={() => setPanelDocumentoExpandido((prev) => !prev)}
                   onAbrirModal={abrirModalDocumento}
                   onNavegarADocumento={(docId) =>
@@ -2903,18 +2676,7 @@ export default function PlanificadorCurricularPage() {
               </div>
             )}
 
-            {/* BOTÓN FLOTANTE PARA REABRIR PANEL DOCUMENTAL SI ESTÁ OCULTO */}
-            {!panelDocumentoAbierto && docRamaActiva && (
-              <button
-                type="button"
-                onClick={() => setPanelDocumentoAbierto(true)}
-                className="hidden lg:flex fixed right-4 bottom-24 z-30 px-3.5 py-2 bg-[#101D49] hover:bg-[#1a2d70] text-white text-xs font-bold rounded-xl shadow-nexus-md border border-[#2457E8]/30 items-center gap-2 cursor-pointer transition-all hover:scale-105"
-                title="Abrir panel de documento"
-              >
-                <FileText className="w-4 h-4 text-[#00A9CF]" />
-                <span>Ver Documento</span>
-              </button>
-            )}
+
           </div>
         )}
       </div>
