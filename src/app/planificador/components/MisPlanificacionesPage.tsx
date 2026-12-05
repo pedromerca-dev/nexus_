@@ -2,7 +2,6 @@
 
 import React, { useMemo, useState } from 'react';
 import {
-  ArrowRight,
   BookOpen,
   CalendarDays,
   CheckCircle2,
@@ -20,7 +19,6 @@ import {
 
 interface MisPlanificacionesPageProps {
   historial: ConversacionPlanificacion[];
-  onAbrirProyecto: (proyectoId: string) => void;
   onAbrirDocumento?: (proyectoId: string, documentoId: string) => void;
   onGenerarUnidad: (proyectoId: string, unidadNumero: number) => void;
   onGenerarSesion: (proyectoId: string, unidadNumero: number, sesionNumero: number) => void;
@@ -42,7 +40,6 @@ function formatearFecha(fecha?: string): string {
 
 export function MisPlanificacionesPage({
   historial,
-  onAbrirProyecto,
   onAbrirDocumento,
   onGenerarUnidad,
   onGenerarSesion,
@@ -246,28 +243,24 @@ export function MisPlanificacionesPage({
                   <div className="mt-3 border-t border-[#EEF1F6] pt-3">
                     <div className="flex items-center justify-between mb-2">
                       <span className="text-[10px] font-semibold uppercase tracking-wide text-[#64748B]">Documentos del proyecto</span>
-                      <button
-                        type="button"
-                        onClick={() => onAbrirProyecto(item.proyecto.id)}
-                        className="inline-flex items-center gap-1 rounded-lg px-2 py-1 text-[11px] font-semibold text-[#2457E8] hover:bg-[#2457E8]/5"
-                      >
-                        Abrir proyecto <ArrowRight className="w-3 h-3" />
-                      </button>
+
                     </div>
                     {item.arbol.pcaPrincipal ? (
                       <div className="space-y-2">
-                        <button type="button" onClick={() => onAbrirDocumento ? onAbrirDocumento(item.proyecto.id, item.arbol.pcaPrincipal!.documento.id) : onAbrirProyecto(item.proyecto.id)} className="w-full flex items-center justify-between gap-3 rounded-lg border border-[#EEF1F6] px-3 py-2 text-left hover:border-[#2457E8]/40 hover:bg-[#F8FAFF] transition">
+                        <button type="button" onClick={() => onAbrirDocumento?.(item.proyecto.id, item.arbol.pcaPrincipal!.documento.id)} className="w-full flex items-center justify-between gap-3 rounded-lg border border-[#EEF1F6] px-3 py-2 text-left hover:border-[#2457E8]/40 hover:bg-[#F8FAFF] transition">
                           <span className="min-w-0 flex items-center gap-2"><FileText className="w-4 h-4 shrink-0 text-[#2457E8]"/><span className="min-w-0"><span className="block truncate text-xs font-semibold text-[#101D49]">Planificación Curricular Anual</span><span className="block truncate text-[10px] text-[#64748B]">PCA · Matriz maestra</span></span></span>
                           <span className="shrink-0 text-[10px] font-semibold text-[#2457E8]">Ver / Editar →</span>
                         </button>
                         {item.arbol.unidades.map((unidad) => (
                           <div key={unidad.documento.id} className="ml-3 border-l-2 border-[#DCE5F5] pl-3 space-y-1.5">
                             <div className="space-y-1">
-                              <button type="button" onClick={() => onAbrirDocumento ? onAbrirDocumento(item.proyecto.id, unidad.documento.id) : onAbrirProyecto(item.proyecto.id)} className="w-full min-w-0 flex items-center justify-between gap-2 rounded-lg px-2.5 py-2 text-left hover:bg-[#F8FAFF]">
+                              <button type="button" onClick={() => onAbrirDocumento?.(item.proyecto.id, unidad.documento.id)} className="w-full min-w-0 flex items-center justify-between gap-2 rounded-lg px-2.5 py-2 text-left hover:bg-[#F8FAFF]">
                                 <span className="min-w-0 flex items-center gap-2"><BookOpen className="w-3.5 h-3.5 shrink-0 text-[#00A9CF]"/><span className="truncate text-[11px] font-semibold text-[#101D49]">{unidad.etiqueta}</span></span><span className="shrink-0 text-[10px] text-[#2457E8]">Ver documento</span>
                               </button>
                               {(() => {
                                 const sesionesExistentes = new Set(unidad.sesionesHijas.map((sesion) => sesion.sesionNumero));
+                                const secuenciaPCA = item.arbol.pcaPrincipal?.documento.secuenciaDidactica;
+                                const unidadesPCA = Array.isArray(secuenciaPCA) ? secuenciaPCA : [];
                                 const unidadPCA = unidadesPCA.find((item, index) => {
                                   const numero = Number(String(item.numero || '').match(/\d+/)?.[0] || index + 1);
                                   return numero === unidad.unidadNumero;
@@ -288,7 +281,7 @@ export function MisPlanificacionesPage({
                               })()}
                             </div>
                             {unidad.sesionesHijas.map((sesion) => (
-                              <button key={sesion.documento.id} type="button" onClick={() => onAbrirDocumento ? onAbrirDocumento(item.proyecto.id, sesion.documento.id) : onAbrirProyecto(item.proyecto.id)} className="ml-5 w-[calc(100%-1.25rem)] flex items-center justify-between gap-2 rounded-lg px-2.5 py-1.5 text-left hover:bg-[#F8FAFF]">
+                              <button key={sesion.documento.id} type="button" onClick={() => onAbrirDocumento?.(item.proyecto.id, sesion.documento.id)} className="ml-5 w-[calc(100%-1.25rem)] flex items-center justify-between gap-2 rounded-lg px-2.5 py-1.5 text-left hover:bg-[#F8FAFF]">
                                 <span className="min-w-0 flex items-center gap-2"><FileText className="w-3 h-3 shrink-0 text-[#64748B]"/><span className="truncate text-[10px] text-[#64748B]">{sesion.etiqueta}</span></span><span className="shrink-0 text-[10px] text-[#2457E8]">Abrir</span>
                               </button>
                             ))}

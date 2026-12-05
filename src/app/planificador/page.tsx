@@ -318,6 +318,7 @@ export default function PlanificadorCurricularPage() {
   // 3. Estado Conversacional, Carga Interactiva (isGenerating) y Control de Multitarea
   const [promptChatInput, setPromptChatInput] = useState<string>('');
   const [isGenerating, setIsGenerating] = useState<boolean>(false);
+  const [modalGeneracionRama, setModalGeneracionRama] = useState(false);
   const [progresoGeneracionTexto, setProgresoGeneracionTexto] = useState<string | null>(null);
   const [indiceRecomendacionCarga, setIndiceRecomendacionCarga] = useState<number>(0);
   const [alertaMultitarea, setAlertaMultitarea] = useState<string | null>(null);
@@ -1196,6 +1197,7 @@ export default function PlanificadorCurricularPage() {
       return false;
     }
 
+    setModalGeneracionRama(true);
     setIsGenerating(true);
     setErrorNotificacion(null);
     setProgresoGeneracionTexto(
@@ -1314,10 +1316,6 @@ export default function PlanificadorCurricularPage() {
       if (!esRegeneracion) {
         registrarDocumentoNuevoConControlFeedback(docFinal);
       }
-      setTimeout(() => {
-        const el = document.getElementById(`doc-card-${docFinal.id}`);
-        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }, 100);
       return true;
     } catch (err) {
       setIsGenerating(false);
@@ -1336,6 +1334,7 @@ export default function PlanificadorCurricularPage() {
     } finally {
       setIsGenerating(false);
       setProgresoGeneracionTexto(null);
+      setModalGeneracionRama(false);
     }
   };
 
@@ -1359,6 +1358,7 @@ export default function PlanificadorCurricularPage() {
       return false;
     }
 
+    setModalGeneracionRama(true);
     setIsGenerating(true);
     setErrorNotificacion(null);
     setProgresoGeneracionTexto(
@@ -1493,10 +1493,6 @@ export default function PlanificadorCurricularPage() {
       if (!esRegeneracion) {
         registrarDocumentoNuevoConControlFeedback(docFinal);
       }
-      setTimeout(() => {
-        const el = document.getElementById(`doc-card-${docFinal.id}`);
-        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }, 100);
       return true;
     } catch (err) {
       setIsGenerating(false);
@@ -1515,6 +1511,7 @@ export default function PlanificadorCurricularPage() {
     } finally {
       setIsGenerating(false);
       setProgresoGeneracionTexto(null);
+      setModalGeneracionRama(false);
     }
   };
 
@@ -1858,6 +1855,22 @@ export default function PlanificadorCurricularPage() {
         className="hidden"
       />
 
+      {modalGeneracionRama && isGenerating && (
+        <div className="fixed inset-0 z-[120] flex items-center justify-center bg-slate-950/45 backdrop-blur-sm px-4" role="dialog" aria-modal="true" aria-live="polite" aria-label="Generando documento curricular">
+          <div className="w-full max-w-md rounded-2xl border border-[#DCE5F5] bg-white p-6 shadow-2xl">
+            <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-[#2457E8]/10 text-[#2457E8]">
+              <Loader2 className="h-6 w-6 animate-spin" />
+            </div>
+            <h2 className="text-center text-base font-bold text-[#101D49]">Generando documento</h2>
+            <p className="mt-2 text-center text-sm leading-relaxed text-[#64748B]">
+              {progresoGeneracionTexto || 'NEXUS está elaborando el documento y verificando su coherencia curricular.'}
+            </p>
+            <div className="mt-5 h-1.5 overflow-hidden rounded-full bg-[#E8EDF7]"><div className="h-full w-2/3 animate-pulse rounded-full bg-gradient-to-r from-[#2457E8] to-[#5935D8]" /></div>
+            <p className="mt-3 text-center text-[11px] text-[#94A3B8]">No cierres esta ventana mientras se completa la generación.</p>
+          </div>
+        </div>
+      )}
+
       {/* TOAST FLOTANTE DE CONTROL DE BLOQUEO Y AVISO DE MULTITAREA */}
       {alertaMultitarea && (
         <div
@@ -2057,11 +2070,6 @@ export default function PlanificadorCurricularPage() {
         {vistaPrincipal === 'mis-planificaciones' ? (
           <MisPlanificacionesPage
             historial={historial}
-            onAbrirProyecto={(proyectoId) => {
-              handleSeleccionarProyecto(proyectoId);
-              setPanelDocumentoExpandido(false);
-              setVistaPrincipal('planificador');
-            }}
             onAbrirDocumento={(proyectoId, documentoId) => {
               const proyecto = historial.find((item) => item.id === proyectoId);
               const mensaje = proyecto?.mensajes.find((item) => item.documento?.id === documentoId);
@@ -2078,6 +2086,7 @@ export default function PlanificadorCurricularPage() {
                 else mostrarAvisoBloqueoRetroalimentacion();
                 return;
               }
+              setModalGeneracionRama(true);
               setAccionPendienteDesdePlanificaciones({ tipo: 'unidad', proyectoId, unidadNumero });
               handleSeleccionarProyecto(proyectoId);
               setVistaPrincipal('planificador');
@@ -2088,6 +2097,7 @@ export default function PlanificadorCurricularPage() {
                 else mostrarAvisoBloqueoRetroalimentacion();
                 return;
               }
+              setModalGeneracionRama(true);
               setAccionPendienteDesdePlanificaciones({ tipo: 'sesion', proyectoId, unidadNumero, sesionNumero });
               handleSeleccionarProyecto(proyectoId);
               setVistaPrincipal('planificador');
@@ -2721,8 +2731,14 @@ export default function PlanificadorCurricularPage() {
                   onNavegarADocumento={(docId) =>
                     handleNavegarARama(conversacionActiva.id, docId)
                   }
-                  onGenerarORegenerarUnidad={handleGenerarORegenerarUnidad}
-                  onGenerarORegenerarSesion={handleGenerarORegenerarSesion}
+                  onGenerarORegenerarUnidad={(...args) => {
+                    setModalGeneracionRama(true);
+                    return handleGenerarORegenerarUnidad(...args);
+                  }}
+                  onGenerarORegenerarSesion={(...args) => {
+                    setModalGeneracionRama(true);
+                    return handleGenerarORegenerarSesion(...args);
+                  }}
                   onRegenerarDocumentoActual={handleRegenerarDocumentoActual}
                 />
               </div>
