@@ -239,7 +239,7 @@ export const ModalConfiguradorCurricular: React.FC<ModalConfiguradorCurricularPr
                 )}
               </div>
               <h2 className="text-base sm:text-lg font-extrabold text-[#101D49] font-display mt-0.5">
-                Parámetros del Proyecto Curricular
+                {tareaEnfoque === 'unidad' ? 'Crear Unidad Didáctica' : tareaEnfoque === 'sesion' ? 'Crear Sesión de Aprendizaje' : 'Crear Planificación Curricular Anual'}
               </h2>
             </div>
           </div>
@@ -279,7 +279,7 @@ export const ModalConfiguradorCurricular: React.FC<ModalConfiguradorCurricularPr
               <div className="space-y-5">
                 <div>
                   <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#2457E8]">Generación con IA</p>
-                  <h3 className="mt-2 text-xl sm:text-2xl font-extrabold leading-tight text-[#101D49]">Estamos preparando tu planificación anual</h3>
+                  <h3 className="mt-2 text-xl sm:text-2xl font-extrabold leading-tight text-[#101D49]">{tareaEnfoque === 'unidad' ? 'Estamos preparando tu Unidad Didáctica' : tareaEnfoque === 'sesion' ? 'Estamos preparando tu Sesión de Aprendizaje' : 'Estamos preparando tu planificación anual'}</h3>
                   <p className="mt-2 text-sm leading-relaxed text-[#64748B]">Estamos organizando la información institucional, el contexto pedagógico y la selección curricular para construir tu documento.</p>
                 </div>
                 <div className="h-2 overflow-hidden rounded-full bg-[#E8EDF7]"><div className="h-full w-2/3 rounded-full bg-gradient-to-r from-[#2457E8] to-[#7654E8] animate-pulse" /></div>
@@ -300,9 +300,7 @@ export const ModalConfiguradorCurricular: React.FC<ModalConfiguradorCurricularPr
               <div className="p-3.5 rounded-xl bg-[#F8FAFF] border border-[#E8EEFA] flex items-start gap-2.5 text-xs text-[#101D49]">
                 <FileText className="w-4 h-4 text-[#2457E8] shrink-0 mt-0.5" />
                 <p className="leading-relaxed">
-                  {tareaEnfoque === 'unidad' || tareaEnfoque === 'sesion'
-                    ? 'Planificación curricular progresiva CNEB: primero generaremos tu Matriz Maestra PCA Anual y, a partir de ella, podrás generar cada Unidad Didáctica y Sesión de Aprendizaje vinculada.'
-                    : 'Planificación curricular progresiva CNEB: primero generarás tu Matriz Maestra PCA Anual con las 8 Unidades Didácticas y, posteriormente, podrás crear cada Unidad y Sesión con IA.'}
+                  {tareaEnfoque === 'unidad' ? 'Crea una Unidad Didáctica independiente. Selecciona el grado, área, competencias, capacidades y desempeños que desarrollarás.' : tareaEnfoque === 'sesion' ? 'Crea una Sesión de Aprendizaje independiente. Define su propósito, selección curricular y contexto pedagógico sin necesitar una Unidad o PCA previo.' : 'Organiza la planificación curricular anual y distribuye los aprendizajes del año escolar en unidades didácticas.'}
                 </p>
               </div>
 
@@ -686,7 +684,7 @@ export const ModalConfiguradorCurricular: React.FC<ModalConfiguradorCurricularPr
                 ) : (
                   <>
                     <FileText className="w-4 h-4 text-[#00A9CF]" />
-                    <span>Generar Matriz PCA Anual</span>
+                    <span>{tareaEnfoque === 'unidad' ? 'Generar Unidad Didáctica' : tareaEnfoque === 'sesion' ? 'Generar Sesión de Aprendizaje' : 'Generar Matriz PCA Anual'}</span>
                   </>
                 )}
               </button>}

@@ -169,7 +169,7 @@ function construirConversacionEjemploPorDefecto(): ConversacionPlanificacion {
           'Aquí tienes la Matriz Maestra de tu Planificación Curricular Anual (PCA) de Comunicación para 5.° de Primaria, organizada en 8 Unidades Didácticas con sus Sesiones Sugeridas listas para trabajar en el aula.',
         fecha: 'Hoy, 08:31 AM',
         documento: DOCUMENTO_EJEMPLO_INICIAL_CNEB,
-        etiquetaRama: 'PCA Anual (Matriz Maestra)',
+        etiquetaRama: nombreTipo,
       },
       {
         id: 'msg-assistant-unidad-1',
@@ -642,12 +642,8 @@ export default function PlanificadorCurricularPage() {
       mostrarAvisoBloqueoMultitarea();
       return;
     }
-    if (historial.length > 0) {
-      setModalSeleccionRama('unidad');
-    } else {
-      setTareaEnfoqueModal('unidad');
-      setModalConfiguradorAbierto(true);
-    }
+    setTareaEnfoqueModal('unidad');
+    setModalConfiguradorAbierto(true);
   };
 
   const handleAbrirConfiguradorSesion = () => {
@@ -655,12 +651,8 @@ export default function PlanificadorCurricularPage() {
       mostrarAvisoBloqueoMultitarea();
       return;
     }
-    if (historial.length > 0) {
-      setModalSeleccionRama('sesion');
-    } else {
-      setTareaEnfoqueModal('sesion');
-      setModalConfiguradorAbierto(true);
-    }
+    setTareaEnfoqueModal('sesion');
+    setModalConfiguradorAbierto(true);
   };
 
   const handleEliminarProyecto = (id: string, e: React.MouseEvent) => {
@@ -1093,12 +1085,12 @@ export default function PlanificadorCurricularPage() {
 
     setIsGenerating(true);
     setErrorNotificacion(null);
-    setProgresoGeneracionTexto(
-      'Diseñando la Matriz Maestra de tu PCA Anual con las 8 Unidades Didácticas...'
-    );
+    const tipoGeneracion = tareaEnfoqueModal === 'unidad' ? 'UNIDAD' : tareaEnfoqueModal === 'sesion' ? 'SESION' : 'PCA';
+    const nombreTipo = tipoGeneracion === 'UNIDAD' ? 'Unidad Didáctica' : tipoGeneracion === 'SESION' ? 'Sesión de Aprendizaje' : 'Matriz Maestra PCA Anual';
+    setProgresoGeneracionTexto(`Diseñando tu ${nombreTipo} de ${area} para ${grado}...`);
 
     const payloadBase: ParametrosPlanificacionCNEB = {
-      tipoDocumento: 'PCA',
+      tipoDocumento: tareaEnfoqueModal === 'unidad' ? 'UNIDAD' : tareaEnfoqueModal === 'sesion' ? 'SESION' : 'PCA',
       nivel: 'Primaria',
       grado,
       area,
@@ -1119,7 +1111,7 @@ export default function PlanificadorCurricularPage() {
 
     try {
       const docPCA = await invocarMotorCurricularAPI(payloadBase);
-      const nuevoProyectoId = `proj-pca-${Date.now()}`;
+      const nuevoProyectoId = `proj-${tipoGeneracion.toLowerCase()}-${Date.now()}`;
       const horaActual = new Date().toLocaleTimeString('es-PE', {
         hour: '2-digit',
         minute: '2-digit',
@@ -1128,22 +1120,22 @@ export default function PlanificadorCurricularPage() {
       const msgUsuario: MensajeChatCNEB = {
         id: `msg-u-${Date.now()}`,
         rol: 'user',
-        contenidoTexto: `Generar Matriz Maestra de Planificación Curricular Anual (PCA) para ${grado} en el área de ${area}.`,
+        contenidoTexto: `Generar ${nombreTipo} para ${grado} en el área de ${area}.`,
         fecha: `Hoy, ${horaActual}`,
       };
 
       const msgPCA: MensajeChatCNEB = {
         id: `msg-a-pca-${Date.now() + 1}`,
         rol: 'assistant',
-        contenidoTexto: `Aquí tienes la Matriz Maestra de tu Planificación Curricular Anual (PCA) de ${area} para ${grado}, con el catálogo completo de las 8 Unidades Didácticas y sus Sesiones Sugeridas.`,
+        contenidoTexto: `Aquí tienes tu ${nombreTipo} de ${area} para ${grado}.`,
         fecha: `Hoy, ${horaActual}`,
         documento: docPCA,
-        etiquetaRama: 'PCA Anual (Matriz Maestra)',
+        etiquetaRama: nombreTipo,
       };
 
       const nuevaConvInicial: ConversacionPlanificacion = {
         id: nuevoProyectoId,
-        tituloSidebar: construirTituloProyectoPCA(grado, area),
+        tituloSidebar: `${nombreTipo} — ${formatearGradoCorto(grado)} · ${area}`, 
         fechaActualizacion: `Hoy, ${horaActual}`,
         parametrosBase: payloadBase,
         mensajes: [msgUsuario, msgPCA],
@@ -1153,6 +1145,7 @@ export default function PlanificadorCurricularPage() {
       setHistorial((prev) => [nuevaConvInicial, ...prev]);
       setConversacionActivaId(nuevoProyectoId);
       setProyectosExpandidos((prev) => ({ ...prev, [nuevoProyectoId]: true }));
+      setVistaPrincipal('planificador');
       // Abrir el PCA recién generado directamente en el modal unificado de lectura.
       // Se conserva la vista de origen (Mis planificaciones o Planificador) como fondo.
       setDocumentoEnfocadoId(docPCA.id);
@@ -2078,16 +2071,24 @@ export default function PlanificadorCurricularPage() {
                   <p className="text-sm sm:text-base text-[#64748B] max-w-xl mx-auto lg:mx-0 leading-relaxed">
                     Genera planificaciones alineadas al Currículo Nacional de Educación Básica y continúa tu trabajo cuando lo necesites.
                   </p>
-                  <div className="flex flex-wrap justify-center lg:justify-start gap-2 pt-1">
-                    <button
-                      type="button"
-                      onClick={handleAbrirConfiguradorPCA}
-                      disabled={isGenerating || bloqueoRetroalimentacionActivo}
-                      className="min-h-11 px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#2457E8] to-[#7654E8] hover:brightness-105 text-white text-sm font-bold shadow-nexus-md inline-flex items-center gap-2 transition-all disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
-                    >
-                      <Plus className="w-4 h-4" />
-                      Nueva planificación
-                      <ArrowRight className="w-4 h-4" />
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2 text-left">
+                    <button type="button" onClick={handleAbrirConfiguradorPCA} disabled={isGenerating || bloqueoRetroalimentacionActivo} className="group rounded-2xl border border-[#DCE5F5] bg-white p-4 shadow-nexus-sm hover:border-[#2457E8] hover:shadow-nexus-md transition-all disabled:opacity-50">
+                      <span className="mb-3 flex h-10 w-10 items-center justify-center rounded-xl bg-[#2457E8]/10 text-[#2457E8]"><Calendar className="h-5 w-5" /></span>
+                      <span className="block text-sm font-bold text-[#101D49]">Planificación anual</span>
+                      <span className="mt-1 block text-[11px] leading-relaxed text-[#64748B]">Organiza el trabajo curricular del año.</span>
+                      <span className="mt-3 inline-flex items-center gap-1 text-xs font-bold text-[#2457E8]">Crear PCA <ArrowRight className="h-3.5 w-3.5" /></span>
+                    </button>
+                    <button type="button" onClick={handleAbrirConfiguradorUnidad} disabled={isGenerating || bloqueoRetroalimentacionActivo} className="group rounded-2xl border border-[#DCE5F5] bg-white p-4 shadow-nexus-sm hover:border-[#00A9CF] hover:shadow-nexus-md transition-all disabled:opacity-50">
+                      <span className="mb-3 flex h-10 w-10 items-center justify-center rounded-xl bg-[#00A9CF]/10 text-[#0087A8]"><BookOpen className="h-5 w-5" /></span>
+                      <span className="block text-sm font-bold text-[#101D49]">Unidad didáctica</span>
+                      <span className="mt-1 block text-[11px] leading-relaxed text-[#64748B]">Diseña una unidad desde cero.</span>
+                      <span className="mt-3 inline-flex items-center gap-1 text-xs font-bold text-[#0087A8]">Crear unidad <ArrowRight className="h-3.5 w-3.5" /></span>
+                    </button>
+                    <button type="button" onClick={handleAbrirConfiguradorSesion} disabled={isGenerating || bloqueoRetroalimentacionActivo} className="group rounded-2xl border border-[#DCE5F5] bg-white p-4 shadow-nexus-sm hover:border-[#7654E8] hover:shadow-nexus-md transition-all disabled:opacity-50">
+                      <span className="mb-3 flex h-10 w-10 items-center justify-center rounded-xl bg-[#7654E8]/10 text-[#7654E8]"><FileText className="h-5 w-5" /></span>
+                      <span className="block text-sm font-bold text-[#101D49]">Sesión de aprendizaje</span>
+                      <span className="mt-1 block text-[11px] leading-relaxed text-[#64748B]">Prepara una sesión independiente.</span>
+                      <span className="mt-3 inline-flex items-center gap-1 text-xs font-bold text-[#7654E8]">Crear sesión <ArrowRight className="h-3.5 w-3.5" /></span>
                     </button>
                   </div>
                 </div>
