@@ -622,8 +622,11 @@ export default function PlanificadorCurricularPage() {
       mostrarAvisoBloqueoMultitarea();
       return;
     }
+    setVistaPrincipal('planificador');
     setConversacionActivaId(null);
     setDocumentoEnfocadoId(null);
+    setPanelDocumentoAbierto(false);
+    setPanelDocumentoExpandido(false);
     setPromptChatInput('');
     setErrorNotificacion(null);
   };
@@ -2045,11 +2048,7 @@ export default function PlanificadorCurricularPage() {
               setAccionPendienteDesdePlanificaciones({ tipo: 'sesion', proyectoId, unidadNumero, sesionNumero });
               handleSeleccionarProyecto(proyectoId);
             }}
-            onNuevaPlanificacion={() => {
-              handleNuevaPlanificacion();
-              setTareaEnfoqueModal('pca');
-              setModalConfiguradorAbierto(true);
-            }}
+            onNuevaPlanificacion={handleNuevaPlanificacion}
             onEnviarRetroalimentacion={() => setModalFeedbackAbierto(true)}
             onSobreNexus={() => setSobreNexusAbierto(true)}
           />

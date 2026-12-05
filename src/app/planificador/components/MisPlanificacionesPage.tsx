@@ -54,11 +54,9 @@ export function MisPlanificacionesPage({
         const documentos = proyecto.mensajes
           .filter((mensaje) => mensaje.rol === 'assistant' && mensaje.documento)
           .map((mensaje) => mensaje.documento!);
-        const cantidadUnidades = arbol.unidades.length;
-        const cantidadSesiones = arbol.unidades.reduce(
-          (total, unidad) => total + unidad.sesionesHijas.length,
-          0
-        );
+        // Contabilizar documentos por su tipo real, incluidos los creados de forma independiente.
+        const cantidadUnidades = documentos.filter((documento) => documento.tipoDocumento === 'UNIDAD').length;
+        const cantidadSesiones = documentos.filter((documento) => documento.tipoDocumento === 'SESION').length;
         const pca = arbol.pcaPrincipal?.documento;
         const tienePCA = Boolean(pca);
         const unidadesPCA = Array.isArray(pca?.secuenciaDidactica) ? pca.secuenciaDidactica : [];
@@ -267,6 +265,33 @@ export function MisPlanificacionesPage({
                             </button>
                           )}
                         </div>
+                      </div>
+                    ) : item.documentos.length > 0 ? (
+                      <div className="space-y-1.5">
+                        {item.documentos.map((documento) => {
+                          const tipo = documento.tipoDocumento === 'UNIDAD'
+                            ? 'Unidad Didáctica'
+                            : documento.tipoDocumento === 'SESION'
+                              ? 'Sesión de Aprendizaje'
+                              : 'Planificación Curricular Anual';
+                          return (
+                            <button
+                              key={documento.id}
+                              type="button"
+                              onClick={() => onAbrirDocumento?.(item.proyecto.id, documento.id)}
+                              className="w-full flex items-center justify-between gap-3 rounded-lg border border-[#EEF1F6] px-3 py-2 text-left hover:border-[#2457E8]/40 hover:bg-[#F8FAFF] transition"
+                            >
+                              <span className="min-w-0 flex items-center gap-2">
+                                {documento.tipoDocumento === 'UNIDAD' ? <BookOpen className="w-4 h-4 shrink-0 text-[#00A9CF]" /> : <FileText className="w-4 h-4 shrink-0 text-[#2457E8]" />}
+                                <span className="min-w-0">
+                                  <span className="block truncate text-xs font-semibold text-[#101D49]">{documento.tituloDocumento || tipo}</span>
+                                  <span className="block text-[10px] text-[#64748B]">{tipo} · Documento independiente</span>
+                                </span>
+                              </span>
+                              <span className="shrink-0 text-[10px] font-semibold text-[#2457E8]">Ver / Editar →</span>
+                            </button>
+                          );
+                        })}
                       </div>
                     ) : (
                       <p className="text-[11px] text-[#94A3B8]">Aún no hay documentos generados.</p>
