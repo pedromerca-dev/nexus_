@@ -4,8 +4,6 @@ import React, { useMemo, useState } from 'react';
 import {
   BookOpen,
   CalendarDays,
-  CheckCircle2,
-  Clock3,
   FileText,
   FolderOpen,
   MessageSquarePlus,
@@ -48,7 +46,6 @@ export function MisPlanificacionesPage({
   onSobreNexus,
 }: MisPlanificacionesPageProps) {
   const [busqueda, setBusqueda] = useState('');
-  const [filtro, setFiltro] = useState<'todas' | 'completas' | 'borradores'>('todas');
 
   const proyectos = useMemo(() => {
     return [...historial]
@@ -66,7 +63,6 @@ export function MisPlanificacionesPage({
         const tienePCA = Boolean(pca);
         const unidadesPCA = Array.isArray(pca?.secuenciaDidactica) ? pca.secuenciaDidactica : [];
         const limiteUnidades = unidadesPCA.length || 8;
-        const completo = tienePCA && cantidadUnidades >= limiteUnidades;
         const unidadesExistentes = new Set(arbol.unidades.map((unidad) => unidad.unidadNumero));
         let siguienteUnidad = 1;
         while (unidadesExistentes.has(siguienteUnidad) && siguienteUnidad <= limiteUnidades) siguienteUnidad += 1;
@@ -79,7 +75,6 @@ export function MisPlanificacionesPage({
           tienePCA,
           limiteUnidades,
           siguienteUnidad: siguienteUnidad <= limiteUnidades ? siguienteUnidad : null,
-          completo,
           ultimaActualizacion: proyecto.fechaActualizacion,
         };
       })
@@ -90,18 +85,14 @@ export function MisPlanificacionesPage({
           item.proyecto.parametrosBase.grado,
           item.proyecto.parametrosBase.area,
         ].some((valor) => String(valor || '').toLocaleLowerCase('es').includes(termino));
-        const coincideFiltro =
-          filtro === 'todas' ||
-          (filtro === 'completas' && item.completo) ||
-          (filtro === 'borradores' && !item.completo);
-        return coincide && coincideFiltro;
+        return coincide;
       })
       .sort((a, b) => {
         const fechaA = new Date(a.ultimaActualizacion || 0).getTime() || 0;
         const fechaB = new Date(b.ultimaActualizacion || 0).getTime() || 0;
         return fechaB - fechaA;
       });
-  }, [historial, busqueda, filtro]);
+  }, [historial, busqueda]);
 
   return (
     <main className="flex-1 min-h-0 overflow-hidden bg-[#F6F8FC]">
@@ -164,26 +155,7 @@ export function MisPlanificacionesPage({
                 aria-label="Buscar planificaciones"
               />
             </div>
-            <div className="flex items-center gap-1 rounded-xl bg-[#F6F8FC] p-0.5 self-start sm:self-auto">
-              {([
-                ['todas', 'Todas'],
-                ['completas', 'Con PCA y unidades'],
-                ['borradores', 'En proceso'],
-              ] as const).map(([value, label]) => (
-                <button
-                  key={value}
-                  type="button"
-                  onClick={() => setFiltro(value)}
-                  className={`rounded-lg px-2.5 py-1.5 text-[10px] sm:text-[11px] font-semibold transition ${
-                    filtro === value
-                      ? 'bg-white text-[#101D49] shadow-sm'
-                      : 'text-[#64748B] hover:text-[#101D49]'
-                  }`}
-                >
-                  {label}
-                </button>
-              ))}
-            </div>
+
           </div>
 
           {proyectos.length === 0 ? (
@@ -197,7 +169,7 @@ export function MisPlanificacionesPage({
               <p className="mx-auto mt-1 max-w-md text-xs text-[#64748B]">
                 {historial.length === 0
                   ? 'Crea tu primer proyecto curricular. Se guardará en este espacio de trabajo para que puedas continuarlo después.'
-                  : 'Prueba con otro término o cambia el filtro para ver tus proyectos.'}
+                  : 'Prueba con otro término para encontrar tus proyectos.'}
               </p>
               {historial.length === 0 && (
                 <button
@@ -230,10 +202,7 @@ export function MisPlanificacionesPage({
                         {item.proyecto.tituloSidebar || 'Proyecto curricular sin título'}
                       </h3>
                     </div>
-                    <span className={`inline-flex shrink-0 items-center gap-1 rounded-full px-2 py-1 text-[10px] font-semibold ${item.completo ? 'bg-emerald-50 text-emerald-700' : 'bg-amber-50 text-amber-700'}`}>
-                      {item.completo ? <CheckCircle2 className="w-3 h-3" /> : <Clock3 className="w-3 h-3" />}
-                      {item.completo ? 'Con PCA y unidades' : 'En proceso'}
-                    </span>
+
                   </div>
                   <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-[11px] text-[#64748B]">
                     <span className="inline-flex items-center gap-1"><CalendarDays className="w-3.5 h-3.5" /> Actualizado {formatearFecha(item.ultimaActualizacion)}</span>

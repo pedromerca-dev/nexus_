@@ -106,7 +106,11 @@ export const ModalConfiguradorCurricular: React.FC<ModalConfiguradorCurricularPr
   const metadataCatalogo = obtenerMetadataCatalogo();
 
   useEffect(() => {
-    if (!abierto) return;
+    if (!abierto) {
+      setPasoActivo(1);
+      setCompetenciasSeleccionadas([]);
+      return;
+    }
     if (!areaCatalogo || !gradoCanonico) {
       setCompetenciasSeleccionadas([]);
       return;

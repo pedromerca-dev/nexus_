@@ -1160,11 +1160,13 @@ export default function PlanificadorCurricularPage() {
       setHistorial((prev) => [nuevaConvInicial, ...prev]);
       setConversacionActivaId(nuevoProyectoId);
       setProyectosExpandidos((prev) => ({ ...prev, [nuevoProyectoId]: true }));
-      setDocumentoEnfocadoId(docPCA.id);
+      // El PCA recién generado se presenta primero como una tarjeta/borrador en el chat.
+      // El docente abre esa tarjeta para entrar a revisarlo y editarlo.
+      setDocumentoEnfocadoId(null);
       setModalConfiguradorAbierto(false);
-      setPanelDocumentoAbierto(true);
-      setPanelDocumentoExpandido(true);
-      setAsistenteAbierto(false);
+      setPanelDocumentoAbierto(false);
+      setPanelDocumentoExpandido(false);
+      setAsistenteAbierto(true);
       setVistaPrincipal('planificador');
 
       registrarDocumentoNuevoConControlFeedback(docPCA);
@@ -1312,7 +1314,6 @@ export default function PlanificadorCurricularPage() {
       setPanelDocumentoAbierto(true);
       setPanelDocumentoExpandido(true);
       setAsistenteAbierto(false);
-      setVistaPrincipal('planificador');
       if (!esRegeneracion) {
         registrarDocumentoNuevoConControlFeedback(docFinal);
       }
@@ -1489,7 +1490,6 @@ export default function PlanificadorCurricularPage() {
       setPanelDocumentoAbierto(true);
       setPanelDocumentoExpandido(true);
       setAsistenteAbierto(false);
-      setVistaPrincipal('planificador');
       if (!esRegeneracion) {
         registrarDocumentoNuevoConControlFeedback(docFinal);
       }
@@ -2089,7 +2089,6 @@ export default function PlanificadorCurricularPage() {
               setModalGeneracionRama(true);
               setAccionPendienteDesdePlanificaciones({ tipo: 'unidad', proyectoId, unidadNumero });
               handleSeleccionarProyecto(proyectoId);
-              setVistaPrincipal('planificador');
             }}
             onGenerarSesion={(proyectoId, unidadNumero, sesionNumero) => {
               if (isGenerating || bloqueoRetroalimentacionActivo) {
@@ -2100,11 +2099,11 @@ export default function PlanificadorCurricularPage() {
               setModalGeneracionRama(true);
               setAccionPendienteDesdePlanificaciones({ tipo: 'sesion', proyectoId, unidadNumero, sesionNumero });
               handleSeleccionarProyecto(proyectoId);
-              setVistaPrincipal('planificador');
             }}
             onNuevaPlanificacion={() => {
-              setVistaPrincipal('planificador');
               handleNuevaPlanificacion();
+              setTareaEnfoqueModal('pca');
+              setModalConfiguradorAbierto(true);
             }}
             onEnviarRetroalimentacion={() => setModalFeedbackAbierto(true)}
             onSobreNexus={() => setSobreNexusAbierto(true)}
@@ -2182,10 +2181,7 @@ export default function PlanificadorCurricularPage() {
                                   {proyecto.parametrosBase.grado} · {proyecto.parametrosBase.area} · {totalUnidades} unidades · {totalSesiones} sesiones
                                 </span>
                               </span>
-                              <span className="text-right shrink-0">
-                                <span className="block text-[10px] font-semibold text-emerald-700">{arbol.pcaPrincipal ? 'Con PCA' : 'En proceso'}</span>
-                                <span className="block text-[10px] text-[#94A3B8] mt-0.5">{fechaTexto}</span>
-                              </span>
+                              <span className="shrink-0 text-[10px] text-[#94A3B8]">{fechaTexto}</span>
                             </button>
                           );
                         })}
