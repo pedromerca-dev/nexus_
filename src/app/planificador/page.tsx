@@ -169,7 +169,7 @@ function construirConversacionEjemploPorDefecto(): ConversacionPlanificacion {
           'Aquí tienes la Matriz Maestra de tu Planificación Curricular Anual (PCA) de Comunicación para 5.° de Primaria, organizada en 8 Unidades Didácticas con sus Sesiones Sugeridas listas para trabajar en el aula.',
         fecha: 'Hoy, 08:31 AM',
         documento: DOCUMENTO_EJEMPLO_INICIAL_CNEB,
-        etiquetaRama: nombreTipo,
+        etiquetaRama: 'Planificación anual (PCA)',
       },
       {
         id: 'msg-assistant-unidad-1',
