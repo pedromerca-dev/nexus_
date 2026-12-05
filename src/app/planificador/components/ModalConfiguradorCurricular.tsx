@@ -8,6 +8,7 @@ import {
   FileText,
   GraduationCap,
   Lightbulb,
+  Eraser,
   Loader2,
   Sparkles,
   X,
@@ -105,6 +106,57 @@ export const ModalConfiguradorCurricular: React.FC<ModalConfiguradorCurricularPr
     return match ? `${match[0]}.º` : '';
   }, [grado]);
   const metadataCatalogo = obtenerMetadataCatalogo();
+
+  // Cada apertura de un configurador nuevo comienza sin contenido pedagógico heredado.
+  // Los datos institucionales compartidos se conservan para evitar que el docente los repita.
+  useEffect(() => {
+    if (!abierto) return;
+    setDetallesDocumento({ titulo: '', situacionSignificativa: '', proposito: '', duracion: '', producto: '', criteriosEvaluacion: '', evidencia: '', instrumento: '', recursos: '' });
+    setDiagnostico('');
+    setContexto('');
+    setPeriodo('');
+  }, [abierto]);
+
+  const cargarEjemplo = () => {
+    if (tareaEnfoque === 'pca') {
+      setPeriodo('Año lectivo 2026: cuatro bimestres y ocho unidades didácticas.');
+      setDiagnostico('En la evaluación diagnóstica, los estudiantes muestran avances en la comprensión de información explícita; sin embargo, requieren fortalecer la inferencia, la argumentación y la resolución de situaciones problemáticas. Se observa disposición para aprender mediante actividades colaborativas y recursos concretos.');
+      setContexto('La institución educativa se encuentra en una comunidad con actividad comercial y espacios públicos compartidos. Se identifican oportunidades para desarrollar proyectos vinculados al cuidado del ambiente, el uso responsable del agua, la convivencia democrática y la participación de las familias.');
+      return;
+    }
+
+    if (tareaEnfoque === 'unidad') {
+      setDetallesDocumento({
+        titulo: 'Cuidamos el agua y promovemos su uso responsable',
+        situacionSignificativa: 'En la comunidad se observa que algunas familias desperdician agua y no siempre practican hábitos para su cuidado. Frente a esta situación, los estudiantes investigarán cómo se utiliza el agua en su entorno y qué acciones pueden promover para protegerla. ¿Qué podemos hacer desde la escuela y el hogar para cuidar este recurso?',
+        proposito: 'Que los estudiantes comprendan la importancia del agua, analicen información de su entorno y propongan acciones comunicables para promover su uso responsable.',
+        duracion: '3 semanas',
+        producto: 'Campaña escolar con afiches y compromisos para el uso responsable del agua.',
+        criteriosEvaluacion: 'Explica con información pertinente por qué es importante cuidar el agua; propone acciones viables y comunica sus propuestas con claridad.',
+        evidencia: '', instrumento: '', recursos: 'Textos informativos, recibos de agua, papelotes, colores y fichas de observación.',
+      });
+      return;
+    }
+
+    setDetallesDocumento({
+      titulo: 'Leemos un texto informativo sobre el cuidado del agua',
+      situacionSignificativa: 'Los estudiantes han identificado situaciones de desperdicio de agua en la escuela. Para comprender mejor el problema, leerán un texto informativo y localizarán ideas relevantes que les permitan proponer acciones de cuidado.',
+      proposito: 'Leer un texto informativo para identificar información explícita e inferir el propósito comunicativo, utilizando estrategias de comprensión.',
+      duracion: '90 minutos',
+      producto: '',
+      criteriosEvaluacion: 'Identifica información explícita, deduce información a partir de indicios del texto y explica el propósito comunicativo con sustento.',
+      evidencia: 'Ficha de comprensión lectora resuelta y explicación oral de las ideas principales.',
+      instrumento: 'Lista de cotejo',
+      recursos: 'Texto informativo impreso, resaltadores, pizarra y ficha de comprensión.',
+    });
+  };
+
+  const limpiarCampos = () => {
+    setDetallesDocumento({ titulo: '', situacionSignificativa: '', proposito: '', duracion: '', producto: '', criteriosEvaluacion: '', evidencia: '', instrumento: '', recursos: '' });
+    setDiagnostico('');
+    setContexto('');
+    setPeriodo('');
+  };
 
   useEffect(() => {
     if (!abierto) {
@@ -304,6 +356,15 @@ export const ModalConfiguradorCurricular: React.FC<ModalConfiguradorCurricularPr
                 <p className="leading-relaxed">
                   {tareaEnfoque === 'unidad' ? 'Crea una Unidad Didáctica independiente. Selecciona el grado, área, competencias, capacidades y desempeños que desarrollarás.' : tareaEnfoque === 'sesion' ? 'Crea una Sesión de Aprendizaje independiente. Define su propósito, selección curricular y contexto pedagógico sin necesitar una Unidad o PCA previo.' : 'Organiza la planificación curricular anual y distribuye los aprendizajes del año escolar en unidades didácticas.'}
                 </p>
+              </div>
+
+              <div className="flex flex-wrap items-center justify-end gap-2">
+                <button type="button" disabled={isGenerating} onClick={cargarEjemplo} className="inline-flex items-center gap-2 rounded-lg border border-[#2457E8]/25 bg-[#2457E8]/5 px-3 py-2 text-xs font-semibold text-[#2457E8] hover:bg-[#2457E8]/10 disabled:opacity-50">
+                  <Lightbulb className="h-3.5 w-3.5" /> Cargar ejemplo
+                </button>
+                <button type="button" disabled={isGenerating} onClick={limpiarCampos} className="inline-flex items-center gap-2 rounded-lg border border-[#E5EAF3] bg-white px-3 py-2 text-xs font-semibold text-[#64748B] hover:bg-[#F6F8FC] disabled:opacity-50">
+                  <Eraser className="h-3.5 w-3.5" /> Limpiar campos
+                </button>
               </div>
 
               {tareaEnfoque !== 'pca' && (
