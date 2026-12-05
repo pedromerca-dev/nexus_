@@ -97,13 +97,15 @@ export function PanelDocumentoCurricular({
 
   const unidadActualNum = doc.unidadNumero ?? 1;
   const sesionActualNum = doc.sesionNumero ?? 1;
-  const siguienteUnidadCorrelativa = Math.min(8, unidadActualNum + 1);
+  const unidadesPCA = arbolProyecto.pcaPrincipal?.documento.secuenciaDidactica || [];
+  const limiteUnidadesPCA = unidadesPCA.length || 8;
+  const siguienteUnidadCorrelativa = Math.min(limiteUnidadesPCA, unidadActualNum + 1);
   const siguienteSesionCorrelativa = sesionActualNum + 1;
 
-  // Siguiente unidad pendiente
+  // El PCA es la fuente de verdad para determinar cuántas unidades pueden generarse.
   const numerosUnidadesCreadas = new Set(arbolProyecto.unidades.map((u) => u.unidadNumero));
   let siguienteUnidadPendiente = 1;
-  while (numerosUnidadesCreadas.has(siguienteUnidadPendiente) && siguienteUnidadPendiente < 8) {
+  while (numerosUnidadesCreadas.has(siguienteUnidadPendiente) && siguienteUnidadPendiente <= limiteUnidadesPCA) {
     siguienteUnidadPendiente++;
   }
 
@@ -114,10 +116,15 @@ export function PanelDocumentoCurricular({
   const numerosSesionesCreadasEnUnidad = new Set(
     (nodoUnidadActual?.sesionesHijas || []).map((s) => s.sesionNumero)
   );
+  const unidadPCAActual = unidadesPCA.find((item, index) => {
+    const numero = Number(String(item.numero || '').match(/\d+/)?.[0] || index + 1);
+    return numero === unidadActualNum;
+  });
+  const limiteSesionesPCA = unidadPCAActual?.sesionesSugeridas?.length || 4;
   let siguienteSesionPendiente = 1;
   while (
     numerosSesionesCreadasEnUnidad.has(siguienteSesionPendiente) &&
-    siguienteSesionPendiente < 6
+    siguienteSesionPendiente <= limiteSesionesPCA
   ) {
     siguienteSesionPendiente++;
   }
@@ -193,15 +200,33 @@ export function PanelDocumentoCurricular({
           </div>
         </div>
         {modoModal ? (
-          <button
-            type="button"
-            onClick={onCerrar}
-            className="h-10 w-10 shrink-0 rounded-xl border border-[#E5EAF3] bg-white text-[#64748B] hover:bg-[#F6F8FC] hover:text-[#101D49] flex items-center justify-center transition"
-            aria-label="Cerrar documento"
-            title="Cerrar documento"
-          >
-            <X className="w-5 h-5" />
-          </button>
+          <div className="flex items-center gap-2 shrink-0">
+            <button
+              type="button"
+              onClick={() => onAbrirModal(mensajeId, doc, 'formulario')}
+              className="min-h-9 rounded-lg border border-[#E5EAF3] bg-white px-3 text-xs font-semibold text-[#101D49] hover:bg-[#F6F8FC] inline-flex items-center gap-1.5"
+              title="Editar contenido del documento"
+            >
+              <Edit3 className="h-3.5 w-3.5 text-[#2457E8]" /> <span className="hidden sm:inline">Editar</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => onAbrirModal(mensajeId, doc, 'descargar')}
+              className="min-h-9 rounded-lg bg-gradient-to-r from-[#2457E8] to-[#101D49] px-3 text-xs font-bold text-white inline-flex items-center gap-1.5"
+              title="Exportar PDF"
+            >
+              <Download className="h-3.5 w-3.5" /> <span className="hidden sm:inline">Exportar PDF</span>
+            </button>
+            <button
+              type="button"
+              onClick={onCerrar}
+              className="h-10 w-10 shrink-0 rounded-xl border border-[#E5EAF3] bg-white text-[#64748B] hover:bg-[#F6F8FC] hover:text-[#101D49] flex items-center justify-center transition"
+              aria-label="Cerrar documento"
+              title="Cerrar documento"
+            >
+              <X className="w-5 h-5" />
+            </button>
+          </div>
         ) : (
           <div className="flex items-center gap-1.5 shrink-0">
             <button

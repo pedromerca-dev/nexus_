@@ -65,11 +65,14 @@ export function MisPlanificacionesPage({
           (total, unidad) => total + unidad.sesionesHijas.length,
           0
         );
-        const tienePCA = Boolean(arbol.pcaPrincipal);
-        const completo = tienePCA && cantidadUnidades > 0;
+        const pca = arbol.pcaPrincipal?.documento;
+        const tienePCA = Boolean(pca);
+        const unidadesPCA = Array.isArray(pca?.secuenciaDidactica) ? pca.secuenciaDidactica : [];
+        const limiteUnidades = unidadesPCA.length || 8;
+        const completo = tienePCA && cantidadUnidades >= limiteUnidades;
         const unidadesExistentes = new Set(arbol.unidades.map((unidad) => unidad.unidadNumero));
         let siguienteUnidad = 1;
-        while (unidadesExistentes.has(siguienteUnidad) && siguienteUnidad <= 8) siguienteUnidad += 1;
+        while (unidadesExistentes.has(siguienteUnidad) && siguienteUnidad <= limiteUnidades) siguienteUnidad += 1;
         return {
           proyecto,
           documentos,
@@ -77,7 +80,8 @@ export function MisPlanificacionesPage({
           cantidadUnidades,
           cantidadSesiones,
           tienePCA,
-          siguienteUnidad: siguienteUnidad <= 8 ? siguienteUnidad : null,
+          limiteUnidades,
+          siguienteUnidad: siguienteUnidad <= limiteUnidades ? siguienteUnidad : null,
           completo,
           ultimaActualizacion: proyecto.fechaActualizacion,
         };
@@ -258,24 +262,29 @@ export function MisPlanificacionesPage({
                         </button>
                         {item.arbol.unidades.map((unidad) => (
                           <div key={unidad.documento.id} className="ml-3 border-l-2 border-[#DCE5F5] pl-3 space-y-1.5">
-                            <div className="flex items-center gap-1">
-                              <button type="button" onClick={() => onAbrirDocumento ? onAbrirDocumento(item.proyecto.id, unidad.documento.id) : onAbrirProyecto(item.proyecto.id)} className="min-w-0 flex-1 flex items-center justify-between gap-2 rounded-lg px-2.5 py-2 text-left hover:bg-[#F8FAFF]">
-                                <span className="min-w-0 flex items-center gap-2"><BookOpen className="w-3.5 h-3.5 shrink-0 text-[#00A9CF]"/><span className="truncate text-[11px] font-semibold text-[#101D49]">{unidad.etiqueta}</span></span><span className="shrink-0 text-[10px] text-[#2457E8]">Abrir</span>
+                            <div className="space-y-1">
+                              <button type="button" onClick={() => onAbrirDocumento ? onAbrirDocumento(item.proyecto.id, unidad.documento.id) : onAbrirProyecto(item.proyecto.id)} className="w-full min-w-0 flex items-center justify-between gap-2 rounded-lg px-2.5 py-2 text-left hover:bg-[#F8FAFF]">
+                                <span className="min-w-0 flex items-center gap-2"><BookOpen className="w-3.5 h-3.5 shrink-0 text-[#00A9CF]"/><span className="truncate text-[11px] font-semibold text-[#101D49]">{unidad.etiqueta}</span></span><span className="shrink-0 text-[10px] text-[#2457E8]">Ver documento</span>
                               </button>
                               {(() => {
                                 const sesionesExistentes = new Set(unidad.sesionesHijas.map((sesion) => sesion.sesionNumero));
+                                const unidadPCA = unidadesPCA.find((item, index) => {
+                                  const numero = Number(String(item.numero || '').match(/\d+/)?.[0] || index + 1);
+                                  return numero === unidad.unidadNumero;
+                                });
+                                const limiteSesiones = unidadPCA?.sesionesSugeridas?.length || 4;
                                 let siguienteSesion = 1;
-                                while (sesionesExistentes.has(siguienteSesion) && siguienteSesion <= 6) siguienteSesion += 1;
-                                return siguienteSesion <= 6 ? (
+                                while (sesionesExistentes.has(siguienteSesion) && siguienteSesion <= limiteSesiones) siguienteSesion += 1;
+                                return siguienteSesion <= limiteSesiones ? (
                                   <button
                                     type="button"
                                     onClick={() => onGenerarSesion(item.proyecto.id, unidad.unidadNumero, siguienteSesion)}
-                                    className="shrink-0 rounded-lg border border-[#DCE5F5] px-2 py-1.5 text-[10px] font-semibold text-[#2457E8] hover:bg-[#F4F7FF]"
+                                    className="ml-7 inline-flex items-center gap-1 rounded-lg border border-[#DCE5F5] px-2.5 py-1.5 text-[10px] font-semibold text-[#2457E8] hover:bg-[#F4F7FF]"
                                     title={`Generar Sesión ${siguienteSesion}`}
                                   >
-                                    <Plus className="inline h-3 w-3 mr-0.5" /> Sesión
+                                    <Plus className="h-3 w-3" /> Generar sesión {siguienteSesion}
                                   </button>
-                                ) : null;
+                                ) : <span className="ml-7 block text-[10px] text-emerald-700">Sesiones previstas completadas</span>;
                               })()}
                             </div>
                             {unidad.sesionesHijas.map((sesion) => (
@@ -295,13 +304,6 @@ export function MisPlanificacionesPage({
                               <Plus className="h-3.5 w-3.5" /> Generar Unidad {item.siguienteUnidad}
                             </button>
                           )}
-                          <button
-                            type="button"
-                            onClick={() => onAbrirProyecto(item.proyecto.id)}
-                            className="inline-flex items-center gap-1 rounded-lg bg-[#F4F7FF] px-3 py-2 text-[11px] font-semibold text-[#2457E8] hover:bg-[#EAF0FF]"
-                          >
-                            <FolderOpen className="h-3.5 w-3.5" /> Gestionar proyecto
-                          </button>
                         </div>
                       </div>
                     ) : (

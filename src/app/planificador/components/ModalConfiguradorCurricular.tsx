@@ -463,7 +463,7 @@ export const ModalConfiguradorCurricular: React.FC<ModalConfiguradorCurricularPr
                                             <div className="min-w-0 flex-1">
                                               <p className="text-[11px] leading-relaxed text-[#475569]">{registro.texto.length > 210 ? `${registro.texto.slice(0, 210).trim()}…` : registro.texto}</p>
                                               <details className="mt-1.5">
-                                                <summary className="cursor-pointer text-[10px] font-semibold text-[#2457E8]">Consultar texto oficial completo · p. {registro.pdfPage}{registro.compartidoPorFuente ? ' · Fuente compartida' : ''}</summary>
+                                                <summary className="cursor-pointer text-[10px] font-semibold text-[#2457E8]">Ver más · texto oficial completo · p. {registro.pdfPage}{registro.compartidoPorFuente ? ' · Fuente compartida' : ''}</summary>
                                                 <p className="mt-2 rounded-md bg-white p-2 text-[11px] leading-relaxed text-[#334155]">{registro.texto}</p>
                                               </details>
                                             </div>
