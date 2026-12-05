@@ -107,19 +107,26 @@ export const ModalConfiguradorCurricular: React.FC<ModalConfiguradorCurricularPr
   }, [grado]);
   const metadataCatalogo = obtenerMetadataCatalogo();
 
-  // Cada apertura de un configurador nuevo comienza sin contenido pedagógico heredado.
-  // Los datos institucionales compartidos se conservan para evitar que el docente los repita.
+  // Cada documento comienza completamente en blanco. Los ejemplos se cargan
+  // solo cuando el docente los solicita explícitamente.
   useEffect(() => {
     if (!abierto) return;
     setDetallesDocumento({ titulo: '', situacionSignificativa: '', proposito: '', duracion: '', producto: '', criteriosEvaluacion: '', evidencia: '', instrumento: '', recursos: '' });
     setDiagnostico('');
     setContexto('');
     setPeriodo('');
+    setInstitucion('');
+    setUgel('');
+    setDocente('');
+    setDre('');
+    setDirector('');
   }, [abierto]);
 
   const cargarEjemplo = () => {
+    setPeriodo(tareaEnfoque === 'pca'
+      ? 'Año lectivo 2026: cuatro bimestres y ocho unidades didácticas.'
+      : 'Año lectivo 2026');
     if (tareaEnfoque === 'pca') {
-      setPeriodo('Año lectivo 2026: cuatro bimestres y ocho unidades didácticas.');
       setDiagnostico('En la evaluación diagnóstica, los estudiantes muestran avances en la comprensión de información explícita; sin embargo, requieren fortalecer la inferencia, la argumentación y la resolución de situaciones problemáticas. Se observa disposición para aprender mediante actividades colaborativas y recursos concretos.');
       setContexto('La institución educativa se encuentra en una comunidad con actividad comercial y espacios públicos compartidos. Se identifican oportunidades para desarrollar proyectos vinculados al cuidado del ambiente, el uso responsable del agua, la convivencia democrática y la participación de las familias.');
       return;
@@ -156,6 +163,42 @@ export const ModalConfiguradorCurricular: React.FC<ModalConfiguradorCurricularPr
     setDiagnostico('');
     setContexto('');
     setPeriodo('');
+    setInstitucion('');
+    setUgel('');
+    setDocente('');
+    setDre('');
+    setDirector('');
+  };
+
+  const cargarEjemploInstitucional = () => {
+    setInstitucion('I.E. N.° 1145 República de Colombia');
+    setUgel('UGEL 05 San Juan de Lurigancho');
+    setDocente('Lic. María Elena Paredes Rengifo');
+    setDre('DRE Lima Metropolitana');
+    setDirector('Dr. Jorge Luis Mendoza Castro');
+  };
+
+  const cargarEjemploContexto = () => {
+    setDiagnostico('En la evaluación diagnóstica, los estudiantes muestran avances en la comprensión de información explícita; sin embargo, requieren fortalecer la inferencia, la argumentación y la resolución de situaciones problemáticas. Se observa disposición para aprender mediante actividades colaborativas y recursos concretos.');
+    setContexto('La institución educativa se encuentra en una comunidad con actividad comercial y espacios públicos compartidos. Se identifican oportunidades para desarrollar proyectos vinculados al cuidado del ambiente, el uso responsable del agua, la convivencia democrática y la participación de las familias.');
+  };
+
+  const validarPasoActual = () => {
+    if (pasoActivo === 1) {
+      const datosBase = Boolean(grado.trim() && area.trim() && periodo.trim());
+      if (!datosBase) return false;
+      if (tareaEnfoque === 'pca') return true;
+      const d = detallesDocumento;
+      const camposComunes = [d.titulo, d.duracion, d.situacionSignificativa, d.proposito, d.criteriosEvaluacion, d.recursos];
+      const camposEspecificos = tareaEnfoque === 'unidad'
+        ? [d.producto]
+        : [d.evidencia, d.instrumento];
+      return [...camposComunes, ...camposEspecificos].every((value) => value.trim().length > 0);
+    }
+    if (pasoActivo === 2) return seleccionValida;
+    if (pasoActivo === 3) return [institucion, ugel, docente, dre, director].every((value) => value.trim().length > 0);
+    if (pasoActivo === 4) return diagnostico.trim().length >= 20 && contexto.trim().length >= 20;
+    return false;
   };
 
   useEffect(() => {
@@ -253,7 +296,9 @@ export const ModalConfiguradorCurricular: React.FC<ModalConfiguradorCurricularPr
   if (!abierto) return null;
 
   const handleNext = () => {
-    if (pasoActivo < 4) setPasoActivo((prev) => (prev + 1) as 1 | 2 | 3 | 4);
+    if (pasoActivo < 4 && validarPasoActual()) {
+      setPasoActivo((prev) => (prev + 1) as 1 | 2 | 3 | 4);
+    }
   };
 
   const handlePrev = () => {
@@ -614,6 +659,15 @@ export const ModalConfiguradorCurricular: React.FC<ModalConfiguradorCurricularPr
                 </p>
               </div>
 
+              <div className="flex flex-wrap items-center justify-end gap-2">
+                <button type="button" disabled={isGenerating} onClick={cargarEjemploInstitucional} className="inline-flex items-center gap-2 rounded-lg border border-[#2457E8]/25 bg-[#2457E8]/5 px-3 py-2 text-xs font-semibold text-[#2457E8] hover:bg-[#2457E8]/10 disabled:opacity-50">
+                  <Lightbulb className="h-3.5 w-3.5" /> Cargar ejemplo
+                </button>
+                <button type="button" disabled={isGenerating} onClick={() => { setInstitucion(''); setUgel(''); setDocente(''); setDre(''); setDirector(''); }} className="inline-flex items-center gap-2 rounded-lg border border-[#E5EAF3] bg-white px-3 py-2 text-xs font-semibold text-[#64748B] hover:bg-[#F6F8FC] disabled:opacity-50">
+                  <Eraser className="h-3.5 w-3.5" /> Limpiar campos
+                </button>
+              </div>
+
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
                 <div>
                   <label className="block text-xs font-semibold text-[#101D49] mb-1">
@@ -687,7 +741,16 @@ export const ModalConfiguradorCurricular: React.FC<ModalConfiguradorCurricularPr
 
           {/* PASO 4: CONTEXTO PEDAGÓGICO */}
           {pasoActivo === 4 && (
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 animate-in fade-in duration-200">
+            <div className="space-y-3 animate-in fade-in duration-200">
+              <div className="flex flex-wrap items-center justify-end gap-2">
+                <button type="button" disabled={isGenerating} onClick={cargarEjemploContexto} className="inline-flex items-center gap-2 rounded-lg border border-[#2457E8]/25 bg-[#2457E8]/5 px-3 py-2 text-xs font-semibold text-[#2457E8] hover:bg-[#2457E8]/10 disabled:opacity-50">
+                  <Lightbulb className="h-3.5 w-3.5" /> Cargar ejemplo
+                </button>
+                <button type="button" disabled={isGenerating} onClick={() => { setDiagnostico(''); setContexto(''); }} className="inline-flex items-center gap-2 rounded-lg border border-[#E5EAF3] bg-white px-3 py-2 text-xs font-semibold text-[#64748B] hover:bg-[#F6F8FC] disabled:opacity-50">
+                  <Eraser className="h-3.5 w-3.5" /> Limpiar campos
+                </button>
+              </div>
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
               {/* Diagnóstico de aprendizajes */}
               <div className="space-y-2 rounded-xl border border-[#E5EAF3] bg-white p-3 sm:p-4">
                 <div className="flex items-center justify-between">
@@ -742,6 +805,7 @@ export const ModalConfiguradorCurricular: React.FC<ModalConfiguradorCurricularPr
                 />
               </div>
             </div>
+            </div>
           )}
 
 
@@ -764,7 +828,7 @@ export const ModalConfiguradorCurricular: React.FC<ModalConfiguradorCurricularPr
               {pasoActivo < 4 && (
                 <button
                   type="button"
-                  disabled={isGenerating || (pasoActivo === 2 && !seleccionValida)}
+                  disabled={isGenerating || !validarPasoActual()}
                   onClick={handleNext}
                   className="px-4 py-2.5 bg-[#F6F8FC] hover:bg-[#E5EAF3] border border-[#E5EAF3] rounded-lg text-xs font-semibold text-[#101D49] flex items-center gap-1.5 transition-colors cursor-pointer"
                 >
@@ -777,7 +841,7 @@ export const ModalConfiguradorCurricular: React.FC<ModalConfiguradorCurricularPr
             <div className="flex items-center gap-2.5 w-full sm:w-auto justify-end">
               {pasoActivo === 4 && <button
                 type="submit"
-                disabled={isGenerating || bloqueoRetroalimentacionActivo || !seleccionValida}
+                disabled={isGenerating || bloqueoRetroalimentacionActivo || !seleccionValida || !validarPasoActual()}
                 className="w-full sm:w-auto px-6 py-2.5 bg-gradient-to-r from-[#2457E8] via-[#101D49] to-[#5935D8] hover:from-[#1b46bf] hover:to-[#4323b5] text-white text-xs sm:text-sm font-bold rounded-xl transition-all flex items-center justify-center gap-2 shadow-nexus-md hover:shadow-nexus-lg cursor-pointer disabled:opacity-50 active:scale-95"
               >
                 {isGenerating ? (
