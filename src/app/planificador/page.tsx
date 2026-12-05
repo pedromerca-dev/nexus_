@@ -237,6 +237,11 @@ export default function PlanificadorCurricularPage() {
   const [sidebarAbierto, setSidebarAbierto] = useState<boolean>(false);
   const [sidebarMovilAbierto, setSidebarMovilAbierto] = useState<boolean>(false);
   const [vistaPrincipal, setVistaPrincipal] = useState<'planificador' | 'mis-planificaciones'>('planificador');
+  const [accionPendienteDesdePlanificaciones, setAccionPendienteDesdePlanificaciones] = useState<
+    | { tipo: 'unidad'; proyectoId: string; unidadNumero: number }
+    | { tipo: 'sesion'; proyectoId: string; unidadNumero: number; sesionNumero: number }
+    | null
+  >(null);
   const [sobreNexusAbierto, setSobreNexusAbierto] = useState(false);
   const [menuGeneralAbierto, setMenuGeneralAbierto] = useState(false);
   const [avisoBetaDescartado, setAvisoBetaDescartado] = useState<boolean>(() =>
