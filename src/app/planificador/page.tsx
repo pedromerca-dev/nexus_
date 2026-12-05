@@ -631,6 +631,20 @@ export default function PlanificadorCurricularPage() {
     setErrorNotificacion(null);
   };
 
+  // Cerrar el lector devuelve al inicio del Planificador sin eliminar el historial.
+  // Si el documento se abrió desde Mis planificaciones, se conserva esa vista.
+  const handleCerrarModalLectura = () => {
+    setModalAbierto(false);
+    if (vistaPrincipal === 'planificador') {
+      setConversacionActivaId(null);
+      setDocumentoEnfocadoId(null);
+      setPanelDocumentoAbierto(false);
+      setPanelDocumentoExpandido(false);
+      setAsistenteAbierto(false);
+      setPromptChatInput('');
+    }
+  };
+
   const handleAbrirConfiguradorPCA = () => {
     if (isGenerating) {
       mostrarAvisoBloqueoMultitarea();
@@ -1782,7 +1796,7 @@ export default function PlanificadorCurricularPage() {
     if (!docActualizado) return;
     const nombreLimpio = normalizarNombreArchivoPDF(nombreArchivoPDF, docActualizado);
     descargarDocumentoCurricularPDF(docActualizado, undefined, nombreLimpio);
-    setModalAbierto(false);
+    handleCerrarModalLectura();
   };
 
   const handleRegenerarEnMismaRamaModal = async () => {
@@ -1926,7 +1940,7 @@ export default function PlanificadorCurricularPage() {
           </div>
 
           <nav aria-label="Navegación principal" className="justify-self-center flex items-center gap-0.5 sm:gap-1 rounded-xl bg-[#F6F8FC] p-0.5 sm:p-1 border border-[#E5EAF3] shrink-0">
-            <button type="button" onClick={() => setVistaPrincipal('planificador')} className={`px-2 sm:px-3 py-2 rounded-lg text-[10px] sm:text-xs font-semibold transition-colors ${vistaPrincipal === 'planificador' ? 'bg-white text-[#101D49] shadow-sm' : 'text-[#64748B] hover:text-[#101D49]'}`}>Planificador</button>
+            <button type="button" onClick={handleNuevaPlanificacion} className={`px-2 sm:px-3 py-2 rounded-lg text-[10px] sm:text-xs font-semibold transition-colors ${vistaPrincipal === 'planificador' ? 'bg-white text-[#101D49] shadow-sm' : 'text-[#64748B] hover:text-[#101D49]'}`}>Planificador</button>
             <button type="button" onClick={() => setVistaPrincipal('mis-planificaciones')} className={`px-2 sm:px-3 py-2 rounded-lg text-[10px] sm:text-xs font-semibold transition-colors ${vistaPrincipal === 'mis-planificaciones' ? 'bg-white text-[#101D49] shadow-sm' : 'text-[#64748B] hover:text-[#101D49]'}`}>Mis planificaciones</button>
           </nav>
 
@@ -2762,7 +2776,7 @@ export default function PlanificadorCurricularPage() {
         instruccionRegeneracionModal={instruccionRegeneracionModal}
         setInstruccionRegeneracionModal={setInstruccionRegeneracionModal}
         cargandoIA={isGenerating || bloqueoRetroalimentacionActivo}
-        onCerrar={() => setModalAbierto(false)}
+        onCerrar={handleCerrarModalLectura}
         onGuardarCambios={handleGuardarCambiosModal}
         onConfirmarExportacionPDF={handleConfirmarExportacionPDF}
         onRegenerarEnMismaRama={handleRegenerarEnMismaRamaModal}

@@ -47,6 +47,21 @@ export function MisPlanificacionesPage({
 }: MisPlanificacionesPageProps) {
   const [busqueda, setBusqueda] = useState('');
 
+  // Los indicadores se calculan sobre documentos persistidos, no sobre el árbol padre-hijo.
+  // Así también cuentan PCA, Unidades y Sesiones creadas de forma independiente.
+  const totalesDocumentos = useMemo(() => {
+    const documentos = historial.flatMap((proyecto) =>
+      proyecto.mensajes
+        .filter((mensaje) => mensaje.rol === 'assistant' && mensaje.documento)
+        .map((mensaje) => mensaje.documento!)
+    );
+    return {
+      pca: documentos.filter((documento) => documento.tipoDocumento === 'PCA').length,
+      unidades: documentos.filter((documento) => documento.tipoDocumento === 'UNIDAD').length,
+      sesiones: documentos.filter((documento) => documento.tipoDocumento === 'SESION').length,
+    };
+  }, [historial]);
+
   const proyectos = useMemo(() => {
     return [...historial]
       .map((proyecto) => {
@@ -113,7 +128,7 @@ export function MisPlanificacionesPage({
           </button>
         </section>
 
-        <section className="grid grid-cols-3 gap-2 shrink-0">
+        <section className="grid grid-cols-2 lg:grid-cols-4 gap-2 shrink-0">
           <div className="rounded-xl border border-[#E5EAF3] bg-white px-2.5 py-2 sm:px-3.5 sm:py-2.5 shadow-sm">
             <div className="flex items-center justify-between text-[#64748B] text-[9px] sm:text-[11px] font-medium">
               Proyectos guardados <FolderOpen className="w-4 h-4 text-[#2457E8]" />
@@ -122,22 +137,21 @@ export function MisPlanificacionesPage({
           </div>
           <div className="rounded-xl border border-[#E5EAF3] bg-white px-2.5 py-2 sm:px-3.5 sm:py-2.5 shadow-sm">
             <div className="flex items-center justify-between text-[#64748B] text-[9px] sm:text-[11px] font-medium">
+              PCA creadas <CalendarDays className="w-4 h-4 text-[#2457E8]" />
+            </div>
+            <p className="mt-0.5 text-lg sm:text-xl font-bold text-[#101D49]">{totalesDocumentos.pca}</p>
+          </div>
+          <div className="rounded-xl border border-[#E5EAF3] bg-white px-2.5 py-2 sm:px-3.5 sm:py-2.5 shadow-sm">
+            <div className="flex items-center justify-between text-[#64748B] text-[9px] sm:text-[11px] font-medium">
               Unidades creadas <BookOpen className="w-4 h-4 text-[#2457E8]" />
             </div>
-            <p className="mt-0.5 text-lg sm:text-xl font-bold text-[#101D49]">
-              {historial.reduce((total, p) => total + construirArbolDeRamas(p).unidades.length, 0)}
-            </p>
+            <p className="mt-0.5 text-lg sm:text-xl font-bold text-[#101D49]">{totalesDocumentos.unidades}</p>
           </div>
           <div className="rounded-xl border border-[#E5EAF3] bg-white px-2.5 py-2 sm:px-3.5 sm:py-2.5 shadow-sm">
             <div className="flex items-center justify-between text-[#64748B] text-[9px] sm:text-[11px] font-medium">
               Sesiones creadas <FileText className="w-4 h-4 text-[#2457E8]" />
             </div>
-            <p className="mt-0.5 text-lg sm:text-xl font-bold text-[#101D49]">
-              {historial.reduce(
-                (total, p) => total + construirArbolDeRamas(p).unidades.reduce((n, u) => n + u.sesionesHijas.length, 0),
-                0
-              )}
-            </p>
+            <p className="mt-0.5 text-lg sm:text-xl font-bold text-[#101D49]">{totalesDocumentos.sesiones}</p>
           </div>
         </section>
 
