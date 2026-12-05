@@ -1160,14 +1160,13 @@ export default function PlanificadorCurricularPage() {
       setHistorial((prev) => [nuevaConvInicial, ...prev]);
       setConversacionActivaId(nuevoProyectoId);
       setProyectosExpandidos((prev) => ({ ...prev, [nuevoProyectoId]: true }));
-      // El PCA recién generado se presenta primero como una tarjeta/borrador en el chat.
-      // El docente abre esa tarjeta para entrar a revisarlo y editarlo.
-      setDocumentoEnfocadoId(null);
+      // Abrir el PCA recién generado directamente en el modal unificado de lectura.
+      // Se conserva la vista de origen (Mis planificaciones o Planificador) como fondo.
+      setDocumentoEnfocadoId(docPCA.id);
       setModalConfiguradorAbierto(false);
-      setPanelDocumentoAbierto(false);
-      setPanelDocumentoExpandido(false);
-      setAsistenteAbierto(true);
-      setVistaPrincipal('planificador');
+      setPanelDocumentoAbierto(true);
+      setPanelDocumentoExpandido(true);
+      setAsistenteAbierto(false);
 
       registrarDocumentoNuevoConControlFeedback(docPCA);
     } catch (err) {
@@ -2075,10 +2074,10 @@ export default function PlanificadorCurricularPage() {
               const mensaje = proyecto?.mensajes.find((item) => item.documento?.id === documentoId);
               if (!proyecto || !mensaje?.documento) return;
               handleSeleccionarProyecto(proyectoId, documentoId);
+              setDocumentoEnfocadoId(documentoId);
               setPanelDocumentoAbierto(true);
               setPanelDocumentoExpandido(true);
               setAsistenteAbierto(false);
-              setVistaPrincipal('planificador');
             }}
             onGenerarUnidad={(proyectoId, unidadNumero) => {
               if (isGenerating || bloqueoRetroalimentacionActivo) {
@@ -2703,7 +2702,7 @@ export default function PlanificadorCurricularPage() {
             </div>
 
             {/* PANEL DE DOCUMENTO (Canvas / Inspector de Artefacto - Columna Derecha) */}
-            {docRamaActiva && (
+            {docRamaActiva && !panelDocumentoExpandido && (
               <div
                 className={`h-full w-full min-w-0 select-text ${
                   panelDocumentoExpandido ? 'fixed inset-0 z-50' : 'flex'
@@ -2744,6 +2743,36 @@ export default function PlanificadorCurricularPage() {
           </div>
         )}
       </div>
+
+      {/* MODAL UNIFICADO DE LECTURA: se monta fuera de las vistas para conservar el fondo de origen. */}
+      {panelDocumentoExpandido && panelDocumentoAbierto && docRamaActiva && conversacionActiva && (
+        <PanelDocumentoCurricular
+          abierto={true}
+          expandido={true}
+          modoModal={true}
+          doc={docRamaActiva}
+          mensajeId={mensajeRamaActiva?.id}
+          arbolProyecto={arbolProyectoActivo}
+          cargandoIA={isGenerating || bloqueoRetroalimentacionActivo}
+          onCerrar={() => {
+            setPanelDocumentoExpandido(false);
+            setPanelDocumentoAbierto(false);
+          }}
+          onToggleExpandir={() => {
+            setPanelDocumentoExpandido(false);
+            setPanelDocumentoAbierto(false);
+          }}
+          onAbrirModal={abrirModalDocumento}
+          onNavegarADocumento={(docId) => {
+            setDocumentoEnfocadoId(docId);
+            setPanelDocumentoAbierto(true);
+            setPanelDocumentoExpandido(true);
+          }}
+          onGenerarORegenerarUnidad={handleGenerarORegenerarUnidad}
+          onGenerarORegenerarSesion={handleGenerarORegenerarSesion}
+          onRegenerarDocumentoActual={handleRegenerarDocumentoActual}
+        />
+      )}
 
       {/* ASISTENTE PROGRESIVO DE CONFIGURACIÓN CURRICULAR (FASE 3.3) */}
       <ModalConfiguradorCurricular

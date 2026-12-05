@@ -7,7 +7,7 @@
  * navegar entre secciones pedagógicas, editar, regenerar in-place y exportar a PDF oficial.
  */
 
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   ArrowRight,
   BookOpen,
@@ -92,6 +92,19 @@ export function PanelDocumentoCurricular({
   const [mostrarAjusteIA, setMostrarAjusteIA] = useState<boolean>(false);
   const [instruccionAjuste, setInstruccionAjuste] = useState<string>('');
   const [seccionActivaId, setSeccionActivaId] = useState<string>('sec-prep');
+
+  // Cada documento nuevo comienza siempre desde la primera sección (ítem I).
+  useEffect(() => {
+    if (!abierto || !doc) return;
+    setSeccionActivaId('sec-prep');
+    const timer = window.setTimeout(() => {
+      const primeraSeccion = document.getElementById('sec-prep');
+      if (primeraSeccion) {
+        primeraSeccion.scrollIntoView({ behavior: 'auto', block: 'start' });
+      }
+    }, 80);
+    return () => window.clearTimeout(timer);
+  }, [abierto, doc?.id]);
 
   if (!abierto || !doc) return null;
 
