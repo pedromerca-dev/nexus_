@@ -222,9 +222,6 @@ export function SidebarArbolProyectos({
         <div className="hidden md:flex items-center justify-between gap-2 px-3.5 py-3 border-b border-[#E5EAF3] bg-white shrink-0">
           <div className="flex items-center gap-1.5 min-w-0">
             <NexusLogo size="sm" conSubtitulo={true} onClick={onNuevaPlanificacion} />
-            <span className="inline-flex items-center px-1.5 py-0.5 rounded text-[9px] font-mono font-bold uppercase tracking-wider bg-[#2457E8]/10 text-[#2457E8] border border-[#2457E8]/20 shrink-0">
-              BETA
-            </span>
           </div>
           {onToggleColapsarEscritorio && (
             <button
@@ -243,9 +240,6 @@ export function SidebarArbolProyectos({
         <div className="flex md:hidden items-center justify-between gap-2 px-3.5 py-2.5 border-b border-[#E5EAF3] bg-white shrink-0">
           <div className="flex items-center gap-2 min-w-0">
             <NexusLogo size="sm" onClick={onNuevaPlanificacion} />
-            <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#2457E8]">
-              BETA
-            </span>
           </div>
           <button
             type="button"
@@ -659,7 +653,6 @@ export function SidebarArbolProyectos({
             </div>
             <div className="flex items-center justify-between text-[10px] text-[#64748B]">
               <span>NEXUS · Planificador CNEB</span>
-              <span className="font-mono font-bold text-[#2457E8]">BETA</span>
             </div>
           </div>
         </div>

@@ -76,13 +76,9 @@ import {
 } from '../../lib/workspace-storage';
 import {
   EstadoRetroalimentacionObligatoria,
-  GOOGLE_FORMS_FEEDBACK_URL,
-  TEXTO_AVISO_VERSION_BETA,
-  cargarEstadoAvisoBetaDescartado,
   cargarEstadoRetroalimentacionObligatoria,
   confirmarRetroalimentacionEnviada,
   estaGeneracionBloqueadaPorRetroalimentacion,
-  guardarEstadoAvisoBetaDescartado,
   registrarAperturaFormularioRetroalimentacion,
   registrarDocumentoCurricularGenerado,
 } from '../../lib/feedback-config';
@@ -244,9 +240,6 @@ export default function PlanificadorCurricularPage() {
   >(null);
   const [sobreNexusAbierto, setSobreNexusAbierto] = useState(false);
   const [menuGeneralAbierto, setMenuGeneralAbierto] = useState(false);
-  const [avisoBetaDescartado, setAvisoBetaDescartado] = useState<boolean>(() =>
-    cargarEstadoAvisoBetaDescartado()
-  );
   const [modalFeedbackAbierto, setModalFeedbackAbierto] = useState<boolean>(false);
   const [estadoFeedbackObligatorio, setEstadoFeedbackObligatorio] =
     useState<EstadoRetroalimentacionObligatoria>(() =>
@@ -1949,45 +1942,6 @@ export default function PlanificadorCurricularPage() {
             {/* Las acciones del proyecto se gestionan desde el documento activo. */}
           </div>
         </header>
-
-        {/* AVISO INFORMATIVO DESCARTABLE DE VERSIÓN BETA */}
-        {!avisoBetaDescartado && (
-          <div
-            role="region"
-            aria-label="Aviso de versión Beta"
-            className="bg-amber-50/90 border-b border-amber-200 px-3 sm:px-6 py-2 flex items-start sm:items-center justify-between gap-3 text-[11px] sm:text-xs text-amber-950 shrink-0"
-          >
-            <p className="leading-snug flex-1 min-w-0">
-              <span className="font-mono font-bold uppercase tracking-wider text-[#2457E8] mr-1.5">
-                [BETA]
-              </span>
-              {TEXTO_AVISO_VERSION_BETA}
-            </p>
-            <div className="flex items-center gap-2 shrink-0">
-              <a
-                href={GOOGLE_FORMS_FEEDBACK_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={handleAbrirFormularioFeedback}
-                className="hidden sm:inline-flex text-[11px] font-semibold text-[#2457E8] hover:underline cursor-pointer"
-              >
-                Enviar retroalimentación
-              </a>
-              <button
-                type="button"
-                onClick={() => {
-                  setAvisoBetaDescartado(true);
-                  guardarEstadoAvisoBetaDescartado(true);
-                }}
-                className="min-h-[28px] px-2 py-0.5 rounded bg-white/80 hover:bg-white border border-amber-300 text-amber-950 text-[11px] font-semibold flex items-center gap-1 cursor-pointer"
-                title="Ocultar este aviso informativo"
-              >
-                <span>Entendido</span>
-                <X className="w-3 h-3" />
-              </button>
-            </div>
-          </div>
-        )}
 
         {/* PANEL DESPLEGABLE DE PARÁMETROS DEL PROYECTO ACTIVO */}
         {conversacionActiva && mostrarAjustesContexto && (

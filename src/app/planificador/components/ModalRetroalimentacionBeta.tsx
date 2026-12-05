@@ -118,9 +118,6 @@ export function ModalRetroalimentacionBeta({
                 >
                   Enviar retroalimentación
                 </h2>
-                <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#2457E8] bg-[#2457E8]/10 px-2 py-0.5 rounded-full border border-[#2457E8]/20">
-                  BETA
-                </span>
               </div>
               <p className="text-[11px] text-[#64748B] truncate">
                 Ayúdanos a mejorar el Planificador Curricular CNEB para Educación Primaria
