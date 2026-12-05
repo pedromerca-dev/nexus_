@@ -2701,44 +2701,7 @@ export default function PlanificadorCurricularPage() {
               </footer>
             </div>
 
-            {/* PANEL DE DOCUMENTO (Canvas / Inspector de Artefacto - Columna Derecha) */}
-            {docRamaActiva && !panelDocumentoExpandido && (
-              <div
-                className={`h-full w-full min-w-0 select-text ${
-                  panelDocumentoExpandido ? 'fixed inset-0 z-50' : 'flex'
-                }`}
-              >
-                <PanelDocumentoCurricular
-                  abierto={true}
-                  expandido={panelDocumentoExpandido}
-                  modoModal={panelDocumentoExpandido}
-                  doc={docRamaActiva}
-                  mensajeId={mensajeRamaActiva?.id}
-                  arbolProyecto={arbolProyectoActivo}
-                  cargandoIA={isGenerating || bloqueoRetroalimentacionActivo}
-                  onCerrar={() => {
-                    setPanelDocumentoExpandido(false);
-                    setPanelDocumentoAbierto(false);
-                    setVistaPrincipal('mis-planificaciones');
-                  }}
-                  onToggleExpandir={() => setPanelDocumentoExpandido((prev) => !prev)}
-                  onAbrirModal={abrirModalDocumento}
-                  onNavegarADocumento={(docId) =>
-                    handleNavegarARama(conversacionActiva.id, docId)
-                  }
-                  onGenerarORegenerarUnidad={(...args) => {
-                    setModalGeneracionRama(true);
-                    return handleGenerarORegenerarUnidad(...args);
-                  }}
-                  onGenerarORegenerarSesion={(...args) => {
-                    setModalGeneracionRama(true);
-                    return handleGenerarORegenerarSesion(...args);
-                  }}
-                  onRegenerarDocumentoActual={handleRegenerarDocumentoActual}
-                />
-              </div>
-            )}
-
+            {/* La lectura documental se presenta exclusivamente en el modal unificado. */}
 
           </div>
         )}
@@ -2757,10 +2720,14 @@ export default function PlanificadorCurricularPage() {
           onCerrar={() => {
             setPanelDocumentoExpandido(false);
             setPanelDocumentoAbierto(false);
+            // Al cerrar la lectura no se debe mostrar el visor antiguo a pantalla completa.
+            // Se vuelve a Mis planificaciones, que es el espacio estable de documentos.
+            setVistaPrincipal('mis-planificaciones');
           }}
           onToggleExpandir={() => {
             setPanelDocumentoExpandido(false);
             setPanelDocumentoAbierto(false);
+            setVistaPrincipal('mis-planificaciones');
           }}
           onAbrirModal={abrirModalDocumento}
           onNavegarADocumento={(docId) => {
