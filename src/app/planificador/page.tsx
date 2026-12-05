@@ -1072,7 +1072,7 @@ export default function PlanificadorCurricularPage() {
    * Genera la Matriz Maestra PCA Anual individualmente con IA para iniciar
    * la planificación curricular progresiva (PCA -> Unidad Didáctica -> Sesión).
    */
-  const handleCrearNuevoProyectoPCA = async (e: React.FormEvent, seleccionCurricular: ParametrosPlanificacionCNEB['seleccionCurricular']) => {
+  const handleCrearNuevoProyectoPCA = async (e: React.FormEvent, seleccionCurricular: ParametrosPlanificacionCNEB['seleccionCurricular'], detallesDocumento: NonNullable<ParametrosPlanificacionCNEB['detallesDocumento']>) => {
     e.preventDefault();
     if (bloqueoRetroalimentacionActivo) {
       mostrarAvisoBloqueoRetroalimentacion();
@@ -1107,6 +1107,7 @@ export default function PlanificadorCurricularPage() {
       docente: docente.trim() || 'Docente de Aula de Educación Primaria',
       director: director.trim() || 'Director(a) de la I.E.',
       ...(seleccionCurricular ? { seleccionCurricular } : {}),
+      ...(tipoGeneracion !== 'PCA' ? { tituloPersonalizado: detallesDocumento.titulo, detallesDocumento } : {}),
     };
 
     try {
@@ -1145,9 +1146,7 @@ export default function PlanificadorCurricularPage() {
       setHistorial((prev) => [nuevaConvInicial, ...prev]);
       setConversacionActivaId(nuevoProyectoId);
       setProyectosExpandidos((prev) => ({ ...prev, [nuevoProyectoId]: true }));
-      setVistaPrincipal('planificador');
-      // Abrir el PCA recién generado directamente en el modal unificado de lectura.
-      // Se conserva la vista de origen (Mis planificaciones o Planificador) como fondo.
+      // Mantener la vista de origen como fondo y abrir el documento recién generado.
       setDocumentoEnfocadoId(docPCA.id);
       setModalConfiguradorAbierto(false);
       setPanelDocumentoAbierto(true);

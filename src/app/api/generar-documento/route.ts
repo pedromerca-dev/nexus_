@@ -499,6 +499,17 @@ export function validarPayloadCurricular(body: unknown): ValidacionResultado {
         typeof raw.tituloPersonalizado === 'string' && raw.tituloPersonalizado.trim()
           ? raw.tituloPersonalizado.trim()
           : undefined,
+      detallesDocumento: (() => {
+        const d = raw.detallesDocumento;
+        if (!d || typeof d !== 'object') return undefined;
+        const fuente = d as Record<string, unknown>;
+        const salida: NonNullable<ParametrosPlanificacionCNEB['detallesDocumento']> = {};
+        const claves = ['titulo', 'situacionSignificativa', 'proposito', 'duracion', 'producto', 'criteriosEvaluacion', 'evidencia', 'instrumento', 'recursos'] as const;
+        for (const clave of claves) {
+          if (typeof fuente[clave] === 'string' && fuente[clave].trim()) salida[clave] = fuente[clave].trim();
+        }
+        return Object.keys(salida).length ? salida : undefined;
+      })(),
       unidadNumero:
         typeof raw.unidadNumero === 'number' && Number.isFinite(raw.unidadNumero)
           ? raw.unidadNumero

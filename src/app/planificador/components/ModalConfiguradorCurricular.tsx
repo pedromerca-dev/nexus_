@@ -51,7 +51,7 @@ export interface ModalConfiguradorCurricularProps {
   contexto: string;
   setContexto: (ctx: string) => void;
   // Ejecución de la generación
-  onSubmit: (e: React.FormEvent, seleccionCurricular: SeleccionCurricularPrimaria) => void;
+  onSubmit: (e: React.FormEvent, seleccionCurricular: SeleccionCurricularPrimaria, detallesDocumento: NonNullable<import('../../../lib/prompts').ParametrosPlanificacionCNEB['detallesDocumento']>) => void;
   isGenerating: boolean;
   bloqueoRetroalimentacionActivo: boolean;
   progresoGeneracionTexto: string | null;
@@ -95,6 +95,7 @@ export const ModalConfiguradorCurricular: React.FC<ModalConfiguradorCurricularPr
   tareaEnfoque = 'pca',
 }) => {
   const [pasoActivo, setPasoActivo] = useState<1 | 2 | 3 | 4>(1);
+  const [detallesDocumento, setDetallesDocumento] = useState({ titulo: '', situacionSignificativa: '', proposito: '', duracion: '', producto: '', criteriosEvaluacion: '', evidencia: '', instrumento: '', recursos: '' });
   const [competenciasSeleccionadas, setCompetenciasSeleccionadas] = useState<
     SeleccionCurricularPrimaria['competencies']
   >([]);
@@ -109,6 +110,7 @@ export const ModalConfiguradorCurricular: React.FC<ModalConfiguradorCurricularPr
     if (!abierto) {
       setPasoActivo(1);
       setCompetenciasSeleccionadas([]);
+      setDetallesDocumento({ titulo: '', situacionSignificativa: '', proposito: '', duracion: '', producto: '', criteriosEvaluacion: '', evidencia: '', instrumento: '', recursos: '' });
       return;
     }
     if (!areaCatalogo || !gradoCanonico) {
@@ -193,7 +195,7 @@ export const ModalConfiguradorCurricular: React.FC<ModalConfiguradorCurricularPr
       event.preventDefault();
       return;
     }
-    onSubmit(event, seleccionCurricular);
+    onSubmit(event, seleccionCurricular, detallesDocumento);
   };
 
   if (!abierto) return null;
@@ -304,6 +306,47 @@ export const ModalConfiguradorCurricular: React.FC<ModalConfiguradorCurricularPr
                 </p>
               </div>
 
+              {tareaEnfoque !== 'pca' && (
+                <section className="rounded-xl border border-[#DCE5F5] bg-white p-4 space-y-3">
+                  <div>
+                    <h3 className="text-sm font-bold text-[#101D49]">{tareaEnfoque === 'unidad' ? 'Diseño de la Unidad Didáctica' : 'Diseño de la Sesión de Aprendizaje'}</h3>
+                    <p className="text-[11px] text-[#64748B] mt-1">Estos datos orientarán directamente la generación del documento.</p>
+                  </div>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <label className="text-xs font-semibold text-[#101D49]">Título
+                      <input required value={detallesDocumento.titulo} onChange={e => setDetallesDocumento(v => ({...v, titulo:e.target.value}))} placeholder={tareaEnfoque === 'unidad' ? 'Ej. Cuidamos el agua de nuestra comunidad' : 'Ej. Leemos y comprendemos textos informativos'} className="mt-1 w-full rounded-lg border border-[#E5EAF3] p-2.5 font-normal" />
+                    </label>
+                    <label className="text-xs font-semibold text-[#101D49]">Duración
+                      <input required value={detallesDocumento.duracion} onChange={e => setDetallesDocumento(v => ({...v, duracion:e.target.value}))} placeholder={tareaEnfoque === 'unidad' ? 'Ej. 3 semanas' : 'Ej. 90 minutos'} className="mt-1 w-full rounded-lg border border-[#E5EAF3] p-2.5 font-normal" />
+                    </label>
+                    <label className="text-xs font-semibold text-[#101D49] sm:col-span-2">{tareaEnfoque === 'unidad' ? 'Situación significativa o problemática' : 'Situación de aprendizaje'}
+                      <textarea required rows={3} value={detallesDocumento.situacionSignificativa} onChange={e => setDetallesDocumento(v => ({...v, situacionSignificativa:e.target.value}))} placeholder="Describe el reto o situación contextualizada que abordarán los estudiantes." className="mt-1 w-full rounded-lg border border-[#E5EAF3] p-2.5 font-normal" />
+                    </label>
+                    <label className="text-xs font-semibold text-[#101D49] sm:col-span-2">Propósito de aprendizaje
+                      <textarea required rows={2} value={detallesDocumento.proposito} onChange={e => setDetallesDocumento(v => ({...v, proposito:e.target.value}))} placeholder="¿Qué aprenderán y para qué?" className="mt-1 w-full rounded-lg border border-[#E5EAF3] p-2.5 font-normal" />
+                    </label>
+                    {tareaEnfoque === 'unidad' ? <>
+                      <label className="text-xs font-semibold text-[#101D49]">Producto integrador
+                        <input value={detallesDocumento.producto} onChange={e => setDetallesDocumento(v => ({...v, producto:e.target.value}))} placeholder="Producto o actuación final" className="mt-1 w-full rounded-lg border border-[#E5EAF3] p-2.5 font-normal" />
+                      </label>
+                      <label className="text-xs font-semibold text-[#101D49]">Evidencias y criterios
+                        <textarea rows={2} value={detallesDocumento.criteriosEvaluacion} onChange={e => setDetallesDocumento(v => ({...v, criteriosEvaluacion:e.target.value}))} placeholder="Evidencias y criterios que se observarán" className="mt-1 w-full rounded-lg border border-[#E5EAF3] p-2.5 font-normal" />
+                      </label>
+                    </> : <>
+                      <label className="text-xs font-semibold text-[#101D49]">Evidencia de aprendizaje
+                        <input required value={detallesDocumento.evidencia} onChange={e => setDetallesDocumento(v => ({...v, evidencia:e.target.value}))} placeholder="Producción o actuación observable" className="mt-1 w-full rounded-lg border border-[#E5EAF3] p-2.5 font-normal" />
+                      </label>
+                      <label className="text-xs font-semibold text-[#101D49]">Instrumento de evaluación
+                        <input value={detallesDocumento.instrumento} onChange={e => setDetallesDocumento(v => ({...v, instrumento:e.target.value}))} placeholder="Ej. Lista de cotejo" className="mt-1 w-full rounded-lg border border-[#E5EAF3] p-2.5 font-normal" />
+                      </label>
+                    </>}
+                    <label className="text-xs font-semibold text-[#101D49] sm:col-span-2">Recursos y materiales
+                      <input value={detallesDocumento.recursos} onChange={e => setDetallesDocumento(v => ({...v, recursos:e.target.value}))} placeholder="Materiales disponibles o necesarios" className="mt-1 w-full rounded-lg border border-[#E5EAF3] p-2.5 font-normal" />
+                    </label>
+                  </div>
+                </section>
+              )}
+
               {/* Grado, Área y Periodo */}
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
                 <div>
@@ -347,7 +390,7 @@ export const ModalConfiguradorCurricular: React.FC<ModalConfiguradorCurricularPr
                 <div>
                   <label className="block text-xs font-bold text-[#101D49] mb-1.5 flex items-center gap-1.5">
                     <Calendar className="w-4 h-4 text-[#2457E8]" />
-                    <span>Periodo de Planificación</span>
+                    <span>{tareaEnfoque === 'pca' ? 'Periodo de Planificación' : 'Periodo o año lectivo'}</span>
                   </label>
                   <input
                     type="text"

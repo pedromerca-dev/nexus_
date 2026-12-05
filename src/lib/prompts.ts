@@ -67,6 +67,18 @@ export interface ParametrosPlanificacionCNEB {
   docente?: string;
   director?: string;
   tituloPersonalizado?: string;
+  /** Parámetros específicos capturados por el configurador del tipo documental. */
+  detallesDocumento?: {
+    titulo?: string;
+    situacionSignificativa?: string;
+    proposito?: string;
+    duracion?: string;
+    producto?: string;
+    criteriosEvaluacion?: string;
+    evidencia?: string;
+    instrumento?: string;
+    recursos?: string;
+  };
   unidadNumero?: number;
   sesionNumero?: number;
   instruccionRegeneracion?: string;
@@ -1229,6 +1241,14 @@ export function buildMasterPedagogicalPrompt(params: ParametrosPlanificacionCNEB
     .replace(/\{competenciasReferencia\}/g, competenciasReferencia)
     .replace(/\{procesosDidacticos\}/g, procesosDidacticos)
     .replace(/\{materialesMinedu\}/g, materialesMinedu);
+
+  const detalles = params.detallesDocumento;
+  if (detalles) {
+    const campos = Object.entries(detalles).filter(([, valor]) => typeof valor === 'string' && valor.trim());
+    if (campos.length) {
+      promptFinal += `\n\n--- CONFIGURACIÓN ESPECÍFICA INDICADA POR EL DOCENTE ---\n${campos.map(([clave, valor]) => `- ${clave}: ${String(valor).trim()}`).join('\n')}\n\nINSTRUCCIÓN: utiliza estos datos como requisitos pedagógicos del documento. No los omitas ni los sustituyas por ejemplos genéricos. Mantén coherencia con la selección curricular CNEB validada.`;
+    }
+  }
 
   if (params.tipoDocumento === 'SESION') {
     promptFinal += `\n\n--- DIRECTRICES ESPECÍFICAS OBLIGATORIAS PARA ESTA SESIÓN DE APRENDIZAJE (90 MINUTOS) ---
