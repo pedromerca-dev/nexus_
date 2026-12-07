@@ -453,8 +453,11 @@ export function SidebarArbolProyectos({
                         }`}>
                           {proyecto.tituloSidebar}
                         </span>
-                        <span className="block text-[10px] text-[#64748B]">
-                          {proyecto.parametrosBase.nivel || 'Primaria'} · PCA · {arbol.unidades.length} Unidad(es) · {totalSesiones} Sesión(es)
+                        <span className="mt-0.5 inline-flex items-center gap-1.5 text-[10px] text-[#64748B]">
+                          <span className={`rounded px-1.5 py-0.5 font-bold uppercase tracking-wide ${proyecto.parametrosBase.nivel === 'Inicial' ? 'bg-[#FFF1E8] text-[#C45B20]' : proyecto.parametrosBase.nivel === 'Secundaria' ? 'bg-[#F1EAFF] text-[#7042B8]' : 'bg-[#EAF2FF] text-[#2457C5]'}`}>
+                            {proyecto.parametrosBase.nivel || 'Primaria'}
+                          </span>
+                          <span>· PCA · {arbol.unidades.length} Unidad(es) · {totalSesiones} Sesión(es)</span>
                         </span>
                       </div>
                     </div>

@@ -2076,20 +2076,20 @@ export default function PlanificadorCurricularPage() {
           <main className="flex-1 overflow-y-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-7">
             {/* INICIO LIMPIO: JERARQUÍA VISUAL SIMPLE Y ACCIONES PRINCIPALES */}
             <div className="w-full max-w-6xl mx-auto space-y-5 sm:space-y-7">
-              {/* HERO PRINCIPAL: PROPUESTA DE VALOR + PLANIFICACIONES RECIENTES */}
-              <section className="grid grid-cols-1 lg:grid-cols-[1.05fr_0.95fr] gap-5 lg:gap-8 items-center py-2 sm:py-4">
-                <div className="space-y-4 text-center lg:text-left">
+              {/* INICIO ENFOCADO EN LA GENERACIÓN DE DOCUMENTOS */}
+              <section className="max-w-4xl mx-auto w-full py-6 sm:py-10">
+                <div className="space-y-5 text-center">
                   <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[10px] sm:text-[11px] font-semibold bg-[#2457E8]/10 text-[#2457E8] border border-[#2457E8]/20">
                     <Sparkles className="w-3.5 h-3.5" />
-                    <span>PLANIFICADOR CURRICULAR · CNEB PRIMARIA</span>
+                    <span>PLANIFICADOR CURRICULAR · CNEB</span>
                   </div>
                   <h1 className="text-3xl sm:text-4xl lg:text-[2.7rem] font-extrabold text-[#101D49] font-display tracking-tight leading-[1.08]">
-                    Tu próxima unidad,<br className="hidden lg:block" /> lista para el aula.
+                    Planifica mejor,<br className="hidden sm:block" /> enseña mejor.
                   </h1>
                   <p className="text-sm sm:text-base text-[#64748B] max-w-xl mx-auto lg:mx-0 leading-relaxed">
-                    Genera planificaciones alineadas al Currículo Nacional de Educación Básica y continúa tu trabajo cuando lo necesites.
+                    Genera documentos curriculares con inteligencia artificial para Educación Inicial, Primaria y Secundaria.
                   </p>
-                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2 text-left">
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-3 text-left">
                     <button type="button" onClick={handleAbrirConfiguradorPCA} disabled={isGenerating || bloqueoRetroalimentacionActivo} className="group rounded-2xl border border-[#DCE5F5] bg-white p-4 shadow-nexus-sm hover:border-[#2457E8] hover:shadow-nexus-md transition-all disabled:opacity-50">
                       <span className="mb-3 flex h-10 w-10 items-center justify-center rounded-xl bg-[#2457E8]/10 text-[#2457E8]"><Calendar className="h-5 w-5" /></span>
                       <span className="block text-sm font-bold text-[#101D49]">Planificación anual</span>
@@ -2111,63 +2111,6 @@ export default function PlanificadorCurricularPage() {
                   </div>
                 </div>
 
-                <div className="w-full rounded-2xl border border-[#E5EAF3] bg-white shadow-nexus-sm p-4 sm:p-5">
-                  <div className="flex items-center justify-between gap-3 mb-3">
-                    <div>
-                      
-                      <h2 className="text-sm font-extrabold text-[#101D49] mt-1">Planificaciones recientes</h2>
-                    </div>
-                    <button
-                      type="button"
-                      onClick={() => setVistaPrincipal('mis-planificaciones')}
-                      className="text-[11px] font-bold text-[#2457E8] hover:text-[#5935D8] inline-flex items-center gap-1 cursor-pointer"
-                    >
-                      Ver todas <ArrowRight className="w-3.5 h-3.5" />
-                    </button>
-                  </div>
-
-                  {historial.length > 0 ? (
-                    <div className="space-y-2">
-                      {[...historial]
-                        .sort((a, b) => new Date(b.fechaActualizacion).getTime() - new Date(a.fechaActualizacion).getTime())
-                        .slice(0, 3)
-                        .map((proyecto) => {
-                          const arbol = construirArbolDeRamas(proyecto);
-                          const totalUnidades = arbol.unidades.length;
-                          const totalSesiones = arbol.unidades.reduce((total, unidad) => total + unidad.sesionesHijas.length, 0);
-                          const fecha = new Date(proyecto.fechaActualizacion);
-                          const fechaTexto = Number.isNaN(fecha.getTime()) ? 'Fecha no disponible' : fecha.toLocaleDateString('es-PE', { day: 'numeric', month: 'short' });
-                          return (
-                            <button
-                              key={proyecto.id}
-                              type="button"
-                              onClick={() => handleSeleccionarProyecto(proyecto.id)}
-                              className="w-full flex items-center gap-3 p-3 rounded-xl border border-transparent hover:border-[#DCE5F5] hover:bg-[#F8FAFF] text-left transition-all group cursor-pointer"
-                            >
-                              <span className="w-9 h-9 rounded-xl bg-[#2457E8]/10 text-[#2457E8] flex items-center justify-center shrink-0">
-                                <FileText className="w-4 h-4" />
-                              </span>
-                              <span className="min-w-0 flex-1">
-                                <span className="block text-xs font-bold text-[#101D49] truncate group-hover:text-[#2457E8]">{proyecto.tituloSidebar}</span>
-                                <span className="block text-[10px] text-[#64748B] mt-0.5 truncate">
-                                  {proyecto.parametrosBase.grado} · {proyecto.parametrosBase.area} · {totalUnidades} unidades · {totalSesiones} sesiones
-                                </span>
-                              </span>
-                              <span className="shrink-0 text-[10px] text-[#94A3B8]">{fechaTexto}</span>
-                            </button>
-                          );
-                        })}
-                    </div>
-                  ) : (
-                    <div className="rounded-xl border border-dashed border-[#DCE5F5] bg-[#FAFBFE] px-4 py-6 text-center">
-                      <span className="mx-auto mb-2 w-10 h-10 rounded-xl bg-[#2457E8]/10 text-[#2457E8] flex items-center justify-center">
-                        <FolderOpen className="w-5 h-5" />
-                      </span>
-                      <p className="text-xs font-bold text-[#101D49]">Aún no tienes planificaciones</p>
-                      <p className="text-[11px] text-[#64748B] mt-1">Crea tu primer proyecto curricular y aparecerá aquí.</p>
-                    </div>
-                  )}
-                </div>
               </section>
 
 

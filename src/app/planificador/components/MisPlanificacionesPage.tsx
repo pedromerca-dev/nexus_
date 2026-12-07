@@ -47,6 +47,16 @@ export function MisPlanificacionesPage({
 }: MisPlanificacionesPageProps) {
   const [busqueda, setBusqueda] = useState('');
   const [filtroNivel, setFiltroNivel] = useState<'Todos' | 'Inicial' | 'Primaria' | 'Secundaria'>('Todos');
+  const [fechaDesde, setFechaDesde] = useState('');
+  const [fechaHasta, setFechaHasta] = useState('');
+  const [ordenFecha, setOrdenFecha] = useState<'recientes' | 'antiguos'>('recientes');
+
+  const estilosNivel = {
+    Inicial: 'bg-[#FFF1E8] text-[#C45B20] border border-[#F7D2BC]',
+    Primaria: 'bg-[#EAF2FF] text-[#2457C5] border border-[#C9DCFF]',
+    Secundaria: 'bg-[#F1EAFF] text-[#7042B8] border border-[#DCCBFF]',
+  } as const;
+  const obtenerNivel = (nivel?: string) => nivel === 'Inicial' || nivel === 'Secundaria' ? nivel : 'Primaria';
 
   // Los indicadores se calculan sobre documentos persistidos, no sobre el árbol padre-hijo.
   // Así también cuentan PCA, Unidades y Sesiones creadas de forma independiente.
@@ -95,6 +105,9 @@ export function MisPlanificacionesPage({
       .filter((item) => {
         const nivelProyecto = item.proyecto.parametrosBase.nivel || item.documentos[0]?.nivelEducativo || 'Primaria';
         if (filtroNivel !== 'Todos' && nivelProyecto !== filtroNivel && !item.documentos.some((d) => (d.nivelEducativo || item.proyecto.parametrosBase.nivel || 'Primaria') === filtroNivel)) return false;
+        const fecha = new Date(item.ultimaActualizacion || '').getTime();
+        if (fechaDesde && (!Number.isFinite(fecha) || fecha < new Date(`${fechaDesde}T00:00:00`).getTime())) return false;
+        if (fechaHasta && (!Number.isFinite(fecha) || fecha > new Date(`${fechaHasta}T23:59:59`).getTime())) return false;
         const termino = busqueda.trim().toLocaleLowerCase('es');
         const coincide = !termino || [
           item.proyecto.tituloSidebar,
@@ -106,9 +119,9 @@ export function MisPlanificacionesPage({
       .sort((a, b) => {
         const fechaA = new Date(a.ultimaActualizacion || 0).getTime() || 0;
         const fechaB = new Date(b.ultimaActualizacion || 0).getTime() || 0;
-        return fechaB - fechaA;
+        return ordenFecha === 'recientes' ? fechaB - fechaA : fechaA - fechaB;
       });
-  }, [historial, busqueda, filtroNivel]);
+  }, [historial, busqueda, filtroNivel, fechaDesde, fechaHasta, ordenFecha]);
 
   return (
     <main className="flex-1 min-h-0 overflow-hidden bg-[#F6F8FC]">
@@ -131,7 +144,16 @@ export function MisPlanificacionesPage({
           </button>
         </section>
 
-        <section className="flex flex-wrap items-center gap-2 rounded-xl border border-[#E5EAF3] bg-white p-2.5 shrink-0"><span className="text-xs font-semibold text-[#101D49]">Filtrar por nivel:</span>{(['Todos','Inicial','Primaria','Secundaria'] as const).map((n) => <button key={n} type="button" onClick={() => setFiltroNivel(n)} className={`rounded-lg px-3 py-1.5 text-xs font-semibold ${filtroNivel === n ? 'bg-[#2457E8] text-white' : 'bg-[#F1F5F9] text-[#475569] hover:bg-[#E2E8F0]'}`}>{n}</button>)}</section>
+        <section className="flex flex-col gap-2 rounded-xl border border-[#E5EAF3] bg-white p-2.5 shrink-0">
+          <div className="flex flex-wrap items-center gap-2"><span className="text-xs font-semibold text-[#101D49]">Nivel:</span>{(['Todos','Inicial','Primaria','Secundaria'] as const).map((n) => <button key={n} type="button" onClick={() => setFiltroNivel(n)} className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition ${filtroNivel === n ? (n === 'Inicial' ? 'bg-[#E58A43] text-white' : n === 'Secundaria' ? 'bg-[#7654C8] text-white' : n === 'Primaria' ? 'bg-[#2457C5] text-white' : 'bg-[#2457E8] text-white') : 'bg-[#F1F5F9] text-[#475569] hover:bg-[#E2E8F0]'}`}>{n}</button>)}</div>
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="text-xs font-semibold text-[#101D49]">Fecha:</span>
+            <label className="text-[11px] text-[#64748B]">Desde <input type="date" value={fechaDesde} onChange={(e) => setFechaDesde(e.target.value)} className="ml-1 rounded-lg border border-[#E5EAF3] px-2 py-1 text-xs text-[#334155]" /></label>
+            <label className="text-[11px] text-[#64748B]">Hasta <input type="date" value={fechaHasta} onChange={(e) => setFechaHasta(e.target.value)} className="ml-1 rounded-lg border border-[#E5EAF3] px-2 py-1 text-xs text-[#334155]" /></label>
+            <select value={ordenFecha} onChange={(e) => setOrdenFecha(e.target.value as 'recientes' | 'antiguos')} className="rounded-lg border border-[#E5EAF3] px-2 py-1 text-xs text-[#475569]"><option value="recientes">Más recientes</option><option value="antiguos">Más antiguos</option></select>
+            {(fechaDesde || fechaHasta) && <button type="button" onClick={() => { setFechaDesde(''); setFechaHasta(''); }} className="text-xs font-semibold text-[#2457C5]">Limpiar fechas</button>}
+          </div>
+        </section>
 
         <section className="grid grid-cols-2 lg:grid-cols-4 gap-2 shrink-0">
           <div className="rounded-xl border border-[#E5EAF3] bg-white px-2.5 py-2 sm:px-3.5 sm:py-2.5 shadow-sm">
@@ -208,8 +230,8 @@ export function MisPlanificacionesPage({
                   <div className="flex items-start justify-between gap-3">
                     <div className="min-w-0">
                       <div className="flex flex-wrap items-center gap-2 mb-2">
-                        <span className="rounded-md bg-[#2457E8]/8 px-2 py-1 text-[10px] font-bold uppercase tracking-wide text-[#2457E8]">
-                          {item.proyecto.parametrosBase.nivel || 'Primaria'}
+                        <span className={`rounded-md px-2 py-1 text-[10px] font-bold uppercase tracking-wide ${estilosNivel[obtenerNivel(item.proyecto.parametrosBase.nivel || item.documentos[0]?.nivelEducativo)]}`}>
+                          {obtenerNivel(item.proyecto.parametrosBase.nivel || item.documentos[0]?.nivelEducativo)}
                         </span>
                         <span className="text-[10px] text-[#64748B]">
                           {item.proyecto.parametrosBase.grado} · {item.proyecto.parametrosBase.area}
@@ -222,7 +244,7 @@ export function MisPlanificacionesPage({
 
                   </div>
                   <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-[11px] text-[#64748B]">
-                    <span className="inline-flex items-center gap-1"><CalendarDays className="w-3.5 h-3.5" /> Actualizado {formatearFecha(item.ultimaActualizacion)}</span>
+                    {item.ultimaActualizacion && !Number.isNaN(new Date(item.ultimaActualizacion).getTime()) && <span className="inline-flex items-center gap-1"><CalendarDays className="w-3.5 h-3.5" /> Actualizado {formatearFecha(item.ultimaActualizacion)}</span>}
                     <span>{item.cantidadUnidades} unidades</span>
                     <span>{item.cantidadSesiones} sesiones</span>
                   </div>
