@@ -1,0 +1,9 @@
+{
+  "catalogId": "CNEB-SECUNDARIA",
+  "areaId": "desarrollo-personal-ciudadania-y-civica",
+  "areaName": "Desarrollo Personal, Ciudadanía y Cívica",
+  "sourceSection": "6.1",
+  "status": "pending-extraction",
+  "competencies": [],
+  "auditNotes": "Pendiente extracción y verificación visual contra el PDF oficial."
+}

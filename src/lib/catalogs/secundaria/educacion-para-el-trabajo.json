@@ -1,0 +1,9 @@
+{
+  "catalogId": "CNEB-SECUNDARIA",
+  "areaId": "educacion-para-el-trabajo",
+  "areaName": "Educación para el Trabajo",
+  "sourceSection": "6.10",
+  "status": "pending-extraction",
+  "competencies": [],
+  "auditNotes": "Pendiente extracción y verificación visual contra el PDF oficial."
+}

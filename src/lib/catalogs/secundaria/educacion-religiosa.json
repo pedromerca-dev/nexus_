@@ -1,0 +1,9 @@
+{
+  "catalogId": "CNEB-SECUNDARIA",
+  "areaId": "educacion-religiosa",
+  "areaName": "Educación Religiosa",
+  "sourceSection": "6.11",
+  "status": "pending-extraction",
+  "competencies": [],
+  "auditNotes": "Pendiente extracción y verificación visual contra el PDF oficial."
+}

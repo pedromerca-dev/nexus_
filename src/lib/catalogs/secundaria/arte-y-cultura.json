@@ -1,0 +1,9 @@
+{
+  "catalogId": "CNEB-SECUNDARIA",
+  "areaId": "arte-y-cultura",
+  "areaName": "Arte y Cultura",
+  "sourceSection": "6.4",
+  "status": "pending-extraction",
+  "competencies": [],
+  "auditNotes": "Pendiente extracción y verificación visual contra el PDF oficial."
+}

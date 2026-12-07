@@ -1,0 +1,53 @@
+{
+  "catalogId": "CNEB-SECUNDARIA",
+  "version": "0.1.0",
+  "status": "skeleton-in-progress",
+  "source": {
+    "title": "Programa Curricular de Educación Secundaria",
+    "institution": "Ministerio de Educación del Perú",
+    "year": 2016,
+    "file": "programa-curricular-educacion-secundaria.pdf",
+    "totalPages": 259,
+    "contentsPages": [
+      2,
+      3
+    ],
+    "secondaryLevelDescriptionPage": 6
+  },
+  "structure": {
+    "grades": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "cycles": [
+      {
+        "id": "VI",
+        "grades": [
+          1,
+          2
+        ]
+      },
+      {
+        "id": "VII",
+        "grades": [
+          3,
+          4,
+          5
+        ]
+      }
+    ]
+  },
+  "auditPolicy": {
+    "neverInferGradePerformanceFromCycleStandard": true,
+    "preserveVerbatimOfficialText": true,
+    "requireSourcePageForEveryCurricularRecord": true,
+    "ocrRequiresVisualVerification": true
+  },
+  "notes": [
+    "Estructura inicial basada en el índice del documento oficial (páginas impresas 6.1–6.11 y 7.1–7.2; PDF páginas 3).",
+    "Este paquete NO contiene todavía competencias, capacidades, estándares ni desempeños extraídos y auditados. No conectar a generación hasta completar SEC-01."
+  ]
+}

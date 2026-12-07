@@ -1,0 +1,9 @@
+{
+  "catalogId": "CNEB-SECUNDARIA",
+  "areaId": "ingles-como-lengua-extranjera",
+  "areaName": "Inglés como Lengua Extranjera",
+  "sourceSection": "6.7",
+  "status": "pending-extraction",
+  "competencies": [],
+  "auditNotes": "Pendiente extracción y verificación visual contra el PDF oficial."
+}

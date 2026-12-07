@@ -1,0 +1,22 @@
+{
+  "catalogId": "CNEB-SECUNDARIA",
+  "sourceSection": "VII",
+  "status": "pending-extraction",
+  "competencies": [
+    {
+      "id": "se-desenvuelve-en-entornos-virtuales-generados-por-las-tic",
+      "name": "Se desenvuelve en los entornos virtuales generados por las TIC",
+      "capacities": [],
+      "sourcePage": null,
+      "auditStatus": "name-identified-capacities-pending"
+    },
+    {
+      "id": "gestiona-su-aprendizaje-de-manera-autonoma",
+      "name": "Gestiona su aprendizaje de manera autónoma",
+      "capacities": [],
+      "sourcePage": null,
+      "auditStatus": "name-identified-capacities-pending"
+    }
+  ],
+  "warning": "Los nombres se identificaron en el índice (página impresa VII; PDF página 3). Extraer y verificar capacidades y desempeños antes de usar."
+}

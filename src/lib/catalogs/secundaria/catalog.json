@@ -1,0 +1,111 @@
+{
+  "catalogId": "CNEB-SECUNDARIA",
+  "level": "Secundaria",
+  "grades": [
+    {
+      "grade": 1,
+      "label": "1° de Secundaria",
+      "cycle": "VI"
+    },
+    {
+      "grade": 2,
+      "label": "2° de Secundaria",
+      "cycle": "VI"
+    },
+    {
+      "grade": 3,
+      "label": "3° de Secundaria",
+      "cycle": "VII"
+    },
+    {
+      "grade": 4,
+      "label": "4° de Secundaria",
+      "cycle": "VII"
+    },
+    {
+      "grade": 5,
+      "label": "5° de Secundaria",
+      "cycle": "VII"
+    }
+  ],
+  "areas": [
+    {
+      "id": "desarrollo-personal-ciudadania-y-civica",
+      "name": "Desarrollo Personal, Ciudadanía y Cívica",
+      "section": "6.1",
+      "status": "pending-extraction",
+      "competencies": []
+    },
+    {
+      "id": "ciencias-sociales",
+      "name": "Ciencias Sociales",
+      "section": "6.2",
+      "status": "pending-extraction",
+      "competencies": []
+    },
+    {
+      "id": "educacion-fisica",
+      "name": "Educación Física",
+      "section": "6.3",
+      "status": "pending-extraction",
+      "competencies": []
+    },
+    {
+      "id": "arte-y-cultura",
+      "name": "Arte y Cultura",
+      "section": "6.4",
+      "status": "pending-extraction",
+      "competencies": []
+    },
+    {
+      "id": "comunicacion",
+      "name": "Comunicación",
+      "section": "6.5",
+      "status": "pending-extraction",
+      "competencies": []
+    },
+    {
+      "id": "castellano-como-segunda-lengua",
+      "name": "Castellano como Segunda Lengua",
+      "section": "6.6",
+      "status": "pending-extraction",
+      "competencies": []
+    },
+    {
+      "id": "ingles-como-lengua-extranjera",
+      "name": "Inglés como Lengua Extranjera",
+      "section": "6.7",
+      "status": "pending-extraction",
+      "competencies": []
+    },
+    {
+      "id": "matematica",
+      "name": "Matemática",
+      "section": "6.8",
+      "status": "pending-extraction",
+      "competencies": []
+    },
+    {
+      "id": "ciencia-y-tecnologia",
+      "name": "Ciencia y Tecnología",
+      "section": "6.9",
+      "status": "pending-extraction",
+      "competencies": []
+    },
+    {
+      "id": "educacion-para-el-trabajo",
+      "name": "Educación para el Trabajo",
+      "section": "6.10",
+      "status": "pending-extraction",
+      "competencies": []
+    },
+    {
+      "id": "educacion-religiosa",
+      "name": "Educación Religiosa",
+      "section": "6.11",
+      "status": "pending-extraction",
+      "competencies": []
+    }
+  ],
+  "transversalCompetenciesFile": "competencias-transversales.json"
+}

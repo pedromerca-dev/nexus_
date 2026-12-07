@@ -1,0 +1,9 @@
+{
+  "catalogId": "CNEB-SECUNDARIA",
+  "areaId": "castellano-como-segunda-lengua",
+  "areaName": "Castellano como Segunda Lengua",
+  "sourceSection": "6.6",
+  "status": "pending-extraction",
+  "competencies": [],
+  "auditNotes": "Pendiente extracción y verificación visual contra el PDF oficial."
+}
