@@ -2077,8 +2077,8 @@ export default function PlanificadorCurricularPage() {
             {/* INICIO LIMPIO: JERARQUÍA VISUAL SIMPLE Y ACCIONES PRINCIPALES */}
             <div className="w-full max-w-6xl mx-auto space-y-5 sm:space-y-7">
               {/* INICIO ENFOCADO EN LA GENERACIÓN DE DOCUMENTOS */}
-              <section className="max-w-4xl mx-auto w-full py-6 sm:py-10">
-                <div className="space-y-5 text-center">
+              <section className="max-w-5xl mx-auto w-full py-8 sm:py-12">
+                <div className="space-y-6 text-center">
                   <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[10px] sm:text-[11px] font-semibold bg-[#2457E8]/10 text-[#2457E8] border border-[#2457E8]/20">
                     <Sparkles className="w-3.5 h-3.5" />
                     <span>PLANIFICADOR CURRICULAR · CNEB</span>
@@ -2086,24 +2086,24 @@ export default function PlanificadorCurricularPage() {
                   <h1 className="text-3xl sm:text-4xl lg:text-[2.7rem] font-extrabold text-[#101D49] font-display tracking-tight leading-[1.08]">
                     Planifica mejor,<br className="hidden sm:block" /> enseña mejor.
                   </h1>
-                  <p className="text-sm sm:text-base text-[#64748B] max-w-xl mx-auto lg:mx-0 leading-relaxed">
+                  <p className="text-sm sm:text-base text-[#64748B] max-w-2xl mx-auto leading-relaxed">
                     Genera documentos curriculares con inteligencia artificial para Educación Inicial, Primaria y Secundaria.
                   </p>
-                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-3 text-left">
-                    <button type="button" onClick={handleAbrirConfiguradorPCA} disabled={isGenerating || bloqueoRetroalimentacionActivo} className="group rounded-2xl border border-[#DCE5F5] bg-white p-4 shadow-nexus-sm hover:border-[#2457E8] hover:shadow-nexus-md transition-all disabled:opacity-50">
-                      <span className="mb-3 flex h-10 w-10 items-center justify-center rounded-xl bg-[#2457E8]/10 text-[#2457E8]"><Calendar className="h-5 w-5" /></span>
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-5 text-left">
+                    <button type="button" onClick={handleAbrirConfiguradorPCA} disabled={isGenerating || bloqueoRetroalimentacionActivo} className="group rounded-2xl border border-[#DCE5F5] bg-white p-6 sm:p-7 shadow-nexus-sm hover:border-[#2457E8] hover:shadow-nexus-md transition-all disabled:opacity-50">
+                      <span className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-[#2457E8]/10 text-[#2457E8]"><Calendar className="h-5 w-5" /></span>
                       <span className="block text-sm font-bold text-[#101D49]">Planificación anual</span>
                       <span className="mt-1 block text-[11px] leading-relaxed text-[#64748B]">Organiza el trabajo curricular del año.</span>
                       <span className="mt-3 inline-flex items-center gap-1 text-xs font-bold text-[#2457E8]">Crear PCA <ArrowRight className="h-3.5 w-3.5" /></span>
                     </button>
-                    <button type="button" onClick={handleAbrirConfiguradorUnidad} disabled={isGenerating || bloqueoRetroalimentacionActivo} className="group rounded-2xl border border-[#DCE5F5] bg-white p-4 shadow-nexus-sm hover:border-[#00A9CF] hover:shadow-nexus-md transition-all disabled:opacity-50">
-                      <span className="mb-3 flex h-10 w-10 items-center justify-center rounded-xl bg-[#00A9CF]/10 text-[#0087A8]"><BookOpen className="h-5 w-5" /></span>
+                    <button type="button" onClick={handleAbrirConfiguradorUnidad} disabled={isGenerating || bloqueoRetroalimentacionActivo} className="group rounded-2xl border border-[#DCE5F5] bg-white p-6 sm:p-7 shadow-nexus-sm hover:border-[#00A9CF] hover:shadow-nexus-md transition-all disabled:opacity-50">
+                      <span className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-[#00A9CF]/10 text-[#0087A8]"><BookOpen className="h-5 w-5" /></span>
                       <span className="block text-sm font-bold text-[#101D49]">Unidad didáctica</span>
                       <span className="mt-1 block text-[11px] leading-relaxed text-[#64748B]">Diseña una unidad desde cero.</span>
                       <span className="mt-3 inline-flex items-center gap-1 text-xs font-bold text-[#0087A8]">Crear unidad <ArrowRight className="h-3.5 w-3.5" /></span>
                     </button>
-                    <button type="button" onClick={handleAbrirConfiguradorSesion} disabled={isGenerating || bloqueoRetroalimentacionActivo} className="group rounded-2xl border border-[#DCE5F5] bg-white p-4 shadow-nexus-sm hover:border-[#7654E8] hover:shadow-nexus-md transition-all disabled:opacity-50">
-                      <span className="mb-3 flex h-10 w-10 items-center justify-center rounded-xl bg-[#7654E8]/10 text-[#7654E8]"><FileText className="h-5 w-5" /></span>
+                    <button type="button" onClick={handleAbrirConfiguradorSesion} disabled={isGenerating || bloqueoRetroalimentacionActivo} className="group rounded-2xl border border-[#DCE5F5] bg-white p-6 sm:p-7 shadow-nexus-sm hover:border-[#7654E8] hover:shadow-nexus-md transition-all disabled:opacity-50">
+                      <span className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-[#7654E8]/10 text-[#7654E8]"><FileText className="h-5 w-5" /></span>
                       <span className="block text-sm font-bold text-[#101D49]">Sesión de aprendizaje</span>
                       <span className="mt-1 block text-[11px] leading-relaxed text-[#64748B]">Prepara una sesión independiente.</span>
                       <span className="mt-3 inline-flex items-center gap-1 text-xs font-bold text-[#7654E8]">Crear sesión <ArrowRight className="h-3.5 w-3.5" /></span>

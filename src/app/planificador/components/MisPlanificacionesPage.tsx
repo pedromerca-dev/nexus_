@@ -57,6 +57,10 @@ export function MisPlanificacionesPage({
     Secundaria: 'bg-[#F1EAFF] text-[#7042B8] border border-[#DCCBFF]',
   } as const;
   const obtenerNivel = (nivel?: string) => nivel === 'Inicial' || nivel === 'Secundaria' ? nivel : 'Primaria';
+  const obtenerNivelProyecto = (item: { proyecto: ConversacionPlanificacion; documentos: NonNullable<ConversacionPlanificacion['mensajes'][number]['documento']>[] }) => {
+    const documentoPrincipal = item.documentos.find((d) => d.tipoDocumento === 'PCA') || item.documentos[0];
+    return obtenerNivel(documentoPrincipal?.nivelEducativo || item.proyecto.parametrosBase.nivel);
+  };
 
   // Los indicadores se calculan sobre documentos persistidos, no sobre el árbol padre-hijo.
   // Así también cuentan PCA, Unidades y Sesiones creadas de forma independiente.
@@ -103,7 +107,7 @@ export function MisPlanificacionesPage({
         };
       })
       .filter((item) => {
-        const nivelProyecto = item.proyecto.parametrosBase.nivel || item.documentos[0]?.nivelEducativo || 'Primaria';
+        const nivelProyecto = obtenerNivelProyecto(item);
         if (filtroNivel !== 'Todos' && nivelProyecto !== filtroNivel && !item.documentos.some((d) => (d.nivelEducativo || item.proyecto.parametrosBase.nivel || 'Primaria') === filtroNivel)) return false;
         const fecha = new Date(item.ultimaActualizacion || '').getTime();
         if (fechaDesde && (!Number.isFinite(fecha) || fecha < new Date(`${fechaDesde}T00:00:00`).getTime())) return false;
@@ -230,8 +234,8 @@ export function MisPlanificacionesPage({
                   <div className="flex items-start justify-between gap-3">
                     <div className="min-w-0">
                       <div className="flex flex-wrap items-center gap-2 mb-2">
-                        <span className={`rounded-md px-2 py-1 text-[10px] font-bold uppercase tracking-wide ${estilosNivel[obtenerNivel(item.proyecto.parametrosBase.nivel || item.documentos[0]?.nivelEducativo)]}`}>
-                          {obtenerNivel(item.proyecto.parametrosBase.nivel || item.documentos[0]?.nivelEducativo)}
+                        <span className={`rounded-md px-2 py-1 text-[10px] font-bold uppercase tracking-wide ${estilosNivel[obtenerNivelProyecto(item)]}`}>
+                          {obtenerNivelProyecto(item)}
                         </span>
                         <span className="text-[10px] text-[#64748B]">
                           {item.proyecto.parametrosBase.grado} · {item.proyecto.parametrosBase.area}
@@ -326,7 +330,10 @@ export function MisPlanificacionesPage({
                                 {documento.tipoDocumento === 'UNIDAD' ? <BookOpen className="w-4 h-4 shrink-0 text-[#00A9CF]" /> : <FileText className="w-4 h-4 shrink-0 text-[#2457E8]" />}
                                 <span className="min-w-0">
                                   <span className="block truncate text-xs font-semibold text-[#101D49]">{documento.tituloDocumento || tipo}</span>
-                                  <span className="block text-[10px] text-[#64748B]">{tipo} · {documento.nivelEducativo || item.proyecto.parametrosBase.nivel || 'Primaria'}</span>
+                                  <span className="mt-0.5 flex flex-wrap items-center gap-1.5 text-[10px] text-[#64748B]">
+                                    <span>{tipo}</span>
+                                    <span className={`rounded px-1.5 py-0.5 font-bold uppercase tracking-wide ${estilosNivel[obtenerNivel(documento.nivelEducativo || item.proyecto.parametrosBase.nivel)]}`}>{obtenerNivel(documento.nivelEducativo || item.proyecto.parametrosBase.nivel)}</span>
+                                  </span>
                                 </span>
                               </span>
                               <span className="shrink-0 text-[10px] font-semibold text-[#2457E8]">Ver / Editar →</span>
