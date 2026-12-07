@@ -1086,6 +1086,43 @@ function construirCatalogo8UnidadesPCA(
   }));
 }
 
+
+/** Resuelve datos de grado sin reutilizar silenciosamente el catálogo de Primaria. */
+function resolverGradoSegunNivel(params: ParametrosPlanificacionCNEB): (typeof GRADOS_CNEB)[number] {
+  const nivel = params.nivel ?? 'Primaria';
+  const existente = GRADOS_CNEB.find((g) => g.valor === params.grado && g.nivel === nivel);
+  if (existente) return existente;
+
+  const grado = params.grado || (nivel === 'Inicial' ? '5 años' : `1.° de ${nivel}`);
+  let ciclo: 'Ciclo III' | 'Ciclo IV' | 'Ciclo V' = 'Ciclo III';
+  let edadesReferencia = 'Edad referencial según el grado';
+  let descripcionCiclo = 'Propuesta pedagógica general contextualizada al nivel y características del grupo.';
+  if (nivel === 'Inicial') {
+    ciclo = 'Ciclo III';
+    edadesReferencia = grado.includes('3') ? '3 años' : grado.includes('4') ? '4 años' : '5 años';
+    descripcionCiclo = 'Desarrollo infantil, juego, exploración, autonomía e interacción con el entorno.';
+  } else if (nivel === 'Secundaria') {
+    const n = Number(grado.match(/[1-5]/)?.[0] ?? 1);
+    ciclo = n <= 2 ? 'Ciclo IV' : 'Ciclo V';
+    edadesReferencia = `${n + 11} a ${n + 12} años (referencial)`;
+    descripcionCiclo = 'Desarrollo adolescente, pensamiento crítico, autonomía y participación en situaciones del entorno.';
+  }
+  return { valor: grado, etiqueta: grado, nivel, ciclo, edadesReferencia, descripcionCiclo } as (typeof GRADOS_CNEB)[number];
+}
+
+function crearCompetenciaPedagogicaGeneral(area: string, nivel: string) {
+  return {
+    nombre: `Desarrolla aprendizajes vinculados al área de ${area}`,
+    capacidades: [`Comprende y moviliza conocimientos relacionados con ${area}`, 'Aplica estrategias pertinentes a la situación de aprendizaje', 'Comunica y reflexiona sobre sus procesos y resultados'],
+    procesosDidacticosCompetencia: ['Exploración de saberes previos', 'Construcción y aplicación de aprendizajes', 'Reflexión y comunicación de lo aprendido'],
+    estandaresPorCiclo: {
+      'Ciclo III': `Propuesta pedagógica general para ${nivel}, contextualizada al grupo y al área ${area}.`,
+      'Ciclo IV': `Propuesta pedagógica general para ${nivel}, contextualizada al grupo y al área ${area}.`,
+      'Ciclo V': `Propuesta pedagógica general para ${nivel}, contextualizada al grupo y al área ${area}.`,
+    },
+  };
+}
+
 /**
  * Generador determinista de respaldo (Contingencia Pedagógica CNEB - Prioridad 5)
  * garantizando que la PCA (8 Unidades con 4 Sesiones Sugeridas), Unidades y Sesiones
@@ -1094,8 +1131,11 @@ function construirCatalogo8UnidadesPCA(
 function construirRespaldoContingenciaCNEB(
   params: ParametrosPlanificacionCNEB
 ): Omit<DocumentoCurricularCNEB, 'id' | 'fechaGeneracion' | 'tipoDocumento'> {
-  const gradoInfo = GRADOS_CNEB.find((g) => g.valor === params.grado) ?? GRADOS_CNEB[4];
+  const gradoInfo = resolverGradoSegunNivel(params);
   const areaInfo = resolverAreaMetodologica(params.area);
+  if (areaInfo.competencias.length === 0) {
+    areaInfo.competencias = [crearCompetenciaPedagogicaGeneral(areaInfo.area, params.nivel ?? 'Primaria')];
+  }
   const tipo = params.tipoDocumento || 'PCA';
   const numUnidad = params.unidadNumero || 1;
   const numSesion = params.sesionNumero || 1;
@@ -1301,7 +1341,7 @@ function construirRespaldoContingenciaCNEB(
       dre: params.dre || 'DRE Lima Metropolitana',
       ugel: params.ugel || 'UGEL 05',
       institucionEducativa: params.institucion || 'I.E. N.° 1145 República de Colombia',
-      nivel: 'Educación Primaria',
+      nivel: `Educación ${params.nivel ?? 'Primaria'}`,
       ciclo: `${gradoInfo.ciclo} (${gradoInfo.edadesReferencia})`,
       gradoYSeccion: gradoInfo.valor,
       areaCurricular: areaInfo.area,
@@ -1687,8 +1727,11 @@ export function validarDocumentoCurricularCompleto(
 export async function generarDocumentoCurricularCore(
   params: ParametrosPlanificacionCNEB
 ): Promise<DocumentoCurricularCNEB> {
-  const gradoInfo = GRADOS_CNEB.find((g) => g.valor === params.grado) ?? GRADOS_CNEB[4];
+  const gradoInfo = resolverGradoSegunNivel(params);
   const areaInfo = resolverAreaMetodologica(params.area);
+  if (areaInfo.competencias.length === 0) {
+    areaInfo.competencias = [crearCompetenciaPedagogicaGeneral(areaInfo.area, params.nivel ?? 'Primaria')];
+  }
   const baseContingencia = construirRespaldoContingenciaCNEB(params);
 
   const formatearDocumentoFinal = (
@@ -1908,7 +1951,7 @@ export async function generarDocumentoCurricularCore(
           params.institucion || parsedInput.datosInformativos?.institucionEducativa,
           baseContingencia.datosInformativos.institucionEducativa
         ),
-        nivel: 'Educación Primaria',
+        nivel: `Educación ${params.nivel ?? 'Primaria'}`,
         ciclo: `${gradoInfo.ciclo} (${gradoInfo.edadesReferencia})`,
         gradoYSeccion: gradoInfo.valor,
         areaCurricular: textoSeguro(
