@@ -46,6 +46,7 @@ export function MisPlanificacionesPage({
   onSobreNexus,
 }: MisPlanificacionesPageProps) {
   const [busqueda, setBusqueda] = useState('');
+  const [filtroNivel, setFiltroNivel] = useState<'Todos' | 'Inicial' | 'Primaria' | 'Secundaria'>('Todos');
 
   // Los indicadores se calculan sobre documentos persistidos, no sobre el árbol padre-hijo.
   // Así también cuentan PCA, Unidades y Sesiones creadas de forma independiente.
@@ -92,6 +93,8 @@ export function MisPlanificacionesPage({
         };
       })
       .filter((item) => {
+        const nivelProyecto = item.proyecto.parametrosBase.nivel || item.documentos[0]?.nivelEducativo || 'Primaria';
+        if (filtroNivel !== 'Todos' && nivelProyecto !== filtroNivel && !item.documentos.some((d) => (d.nivelEducativo || item.proyecto.parametrosBase.nivel || 'Primaria') === filtroNivel)) return false;
         const termino = busqueda.trim().toLocaleLowerCase('es');
         const coincide = !termino || [
           item.proyecto.tituloSidebar,
@@ -105,7 +108,7 @@ export function MisPlanificacionesPage({
         const fechaB = new Date(b.ultimaActualizacion || 0).getTime() || 0;
         return fechaB - fechaA;
       });
-  }, [historial, busqueda]);
+  }, [historial, busqueda, filtroNivel]);
 
   return (
     <main className="flex-1 min-h-0 overflow-hidden bg-[#F6F8FC]">
@@ -127,6 +130,8 @@ export function MisPlanificacionesPage({
             <Plus className="w-4 h-4" /> Nueva planificación
           </button>
         </section>
+
+        <section className="flex flex-wrap items-center gap-2 rounded-xl border border-[#E5EAF3] bg-white p-2.5 shrink-0"><span className="text-xs font-semibold text-[#101D49]">Filtrar por nivel:</span>{(['Todos','Inicial','Primaria','Secundaria'] as const).map((n) => <button key={n} type="button" onClick={() => setFiltroNivel(n)} className={`rounded-lg px-3 py-1.5 text-xs font-semibold ${filtroNivel === n ? 'bg-[#2457E8] text-white' : 'bg-[#F1F5F9] text-[#475569] hover:bg-[#E2E8F0]'}`}>{n}</button>)}</section>
 
         <section className="grid grid-cols-2 lg:grid-cols-4 gap-2 shrink-0">
           <div className="rounded-xl border border-[#E5EAF3] bg-white px-2.5 py-2 sm:px-3.5 sm:py-2.5 shadow-sm">
@@ -299,7 +304,7 @@ export function MisPlanificacionesPage({
                                 {documento.tipoDocumento === 'UNIDAD' ? <BookOpen className="w-4 h-4 shrink-0 text-[#00A9CF]" /> : <FileText className="w-4 h-4 shrink-0 text-[#2457E8]" />}
                                 <span className="min-w-0">
                                   <span className="block truncate text-xs font-semibold text-[#101D49]">{documento.tituloDocumento || tipo}</span>
-                                  <span className="block text-[10px] text-[#64748B]">{tipo} · Documento independiente</span>
+                                  <span className="block text-[10px] text-[#64748B]">{tipo} · {documento.nivelEducativo || item.proyecto.parametrosBase.nivel || 'Primaria'}</span>
                                 </span>
                               </span>
                               <span className="shrink-0 text-[10px] font-semibold text-[#2457E8]">Ver / Editar →</span>

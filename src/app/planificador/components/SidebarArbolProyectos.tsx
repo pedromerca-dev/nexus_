@@ -454,7 +454,7 @@ export function SidebarArbolProyectos({
                           {proyecto.tituloSidebar}
                         </span>
                         <span className="block text-[10px] text-[#64748B]">
-                          PCA · {arbol.unidades.length} Unidad(es) · {totalSesiones} Sesión(es)
+                          {proyecto.parametrosBase.nivel || 'Primaria'} · PCA · {arbol.unidades.length} Unidad(es) · {totalSesiones} Sesión(es)
                         </span>
                       </div>
                     </div>

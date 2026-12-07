@@ -52,7 +52,7 @@ type AreaMetodologica = (typeof AREAS_CURRICULARES_CNEB)[number];
 function resolverAreaMetodologica(areaSolicitada: string): AreaMetodologica {
   const areaFuente = obtenerAreaCurricular(areaSolicitada);
   if (!areaFuente) {
-    throw new Error(`Área curricular no reconocida en el catálogo CNEB v3.8: ${areaSolicitada}`);
+    return { area: areaSolicitada, enfoqueArea: 'Enfoque pedagógico contextualizado al nivel educativo indicado por el docente.', procesosDidacticosPrimaria: ['Organizar inicio, desarrollo y cierre con estrategias pertinentes al nivel, propósito y contexto.'], materialesMineduPrimaria: ['Seleccionar materiales y recursos adecuados a la edad, área y contexto.'], competencias: [] };
   }
 
   const areaHistorica = AREAS_CURRICULARES_CNEB.find(
@@ -403,6 +403,7 @@ export function validarPayloadCurricular(body: unknown): ValidacionResultado {
 
   const raw = body as Record<string, unknown>;
 
+  const nivel = raw.nivel === 'Inicial' || raw.nivel === 'Secundaria' ? raw.nivel : 'Primaria';
   const grado = typeof raw.grado === 'string' ? raw.grado.trim() : '';
   const area = typeof raw.area === 'string' ? raw.area.trim() : '';
   const periodo = typeof raw.periodo === 'string' ? raw.periodo.trim() : '';
@@ -410,7 +411,7 @@ export function validarPayloadCurricular(body: unknown): ValidacionResultado {
   const contexto = typeof raw.contexto === 'string' ? raw.contexto.trim() : '';
 
   const gradosPrimariaPermitidos = GRADOS_CNEB.map((g) => g.valor);
-  if (!grado || !gradosPrimariaPermitidos.includes(grado)) {
+  if (!grado || (nivel === 'Primaria' && !gradosPrimariaPermitidos.includes(grado))) {
     errores.push(
       `El campo "grado" debe pertenecer exclusivamente a Educación Primaria (${gradosPrimariaPermitidos.join(
         ', '
@@ -420,7 +421,7 @@ export function validarPayloadCurricular(body: unknown): ValidacionResultado {
 
   if (!area || area.length < 3) {
     errores.push('El campo "area" curricular de Educación Primaria es obligatorio.');
-  } else if (!validarAreaCurricular(area)) {
+  } else if (nivel === 'Primaria' && !validarAreaCurricular(area)) {
     errores.push(`El área "${area}" no pertenece al catálogo CNEB v3.8 de Educación Primaria. Verifica el nombre del área.`);
   }
   if (!periodo || periodo.length < 3) {
@@ -469,12 +470,12 @@ export function validarPayloadCurricular(body: unknown): ValidacionResultado {
     errores: [],
     datos: {
       tipoDocumento,
-      nivel: 'Primaria',
+      nivel,
       grado,
       area,
       periodo,
       diagnostico,
-      contexto,
+      contexto: `${contexto}\n\nNIVEL EDUCATIVO SOLICITADO: ${nivel}. Adapta vocabulario, actividades, evaluación, recursos y expectativas al nivel y grado/edad indicados. Esta es una propuesta pedagógica general; no atribuyas competencias ni desempeños como citas oficiales auditadas.`,
       institucion:
         typeof raw.institucion === 'string' && raw.institucion.trim()
           ? raw.institucion.trim()
@@ -2379,7 +2380,7 @@ export async function POST(request: Request): Promise<Response> {
         {
           ok: false,
           success: false,
-          error: 'Datos de planificación de Educación Primaria incompletos o inválidos.',
+          error: 'Datos de planificación incompletos o inválidos.',
           detalles: validacion.errores,
         },
         { status: 400 }
@@ -2387,6 +2388,14 @@ export async function POST(request: Request): Promise<Response> {
     }
 
     const documento = await generarDocumentoCurricularCore(validacion.datos);
+    const nivelSolicitado = validacion.datos.nivel || 'Primaria';
+    const gradoNumero = Number(validacion.datos.grado.match(/[1-6]/)?.[0] || 1);
+    const cicloSolicitado = nivelSolicitado === 'Inicial' ? 'Ciclo II' : nivelSolicitado === 'Secundaria' ? (gradoNumero <= 2 ? 'Ciclo VI' : 'Ciclo VII') : (gradoNumero <= 2 ? 'Ciclo III' : gradoNumero <= 4 ? 'Ciclo IV' : 'Ciclo V');
+    documento.nivelEducativo = nivelSolicitado;
+    documento.datosInformativos.nivel = `Educación ${nivelSolicitado}`;
+    documento.datosInformativos.ciclo = cicloSolicitado;
+    documento.datosInformativos.gradoYSeccion = validacion.datos.grado;
+    documento.datosInformativos.areaCurricular = validacion.datos.area;
     const verificacionIntegridad = validarDocumentoCurricularCompleto(documento);
 
     if (!verificacionIntegridad.valido) {

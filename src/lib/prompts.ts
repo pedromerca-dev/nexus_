@@ -18,7 +18,7 @@ import {
 
 export type TipoDocumentoCurricular = 'PCA' | 'UNIDAD' | 'SESION';
 
-export type NivelEducativoCNEB = 'Primaria';
+export type NivelEducativoCNEB = 'Inicial' | 'Primaria' | 'Secundaria';
 
 export type CicloPrimariaCNEB = 'Ciclo III' | 'Ciclo IV' | 'Ciclo V';
 
@@ -128,6 +128,7 @@ export interface DocumentoCurricularCNEB {
   id: string;
   fechaGeneracion: string;
   tipoDocumento: TipoDocumentoCurricular;
+  nivelEducativo?: NivelEducativoCNEB;
   codigoNormativo: string;
   tituloDocumento: string;
   unidadNumero?: number;

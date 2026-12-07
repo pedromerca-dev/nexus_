@@ -194,6 +194,7 @@ function normalizarDocumentoParaRestauracion(
       typeof rawDoc.id === 'string' && rawDoc.id.trim().length > 0
         ? rawDoc.id.trim()
         : `doc-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+    nivelEducativo: rawDoc.nivelEducativo === 'Inicial' || rawDoc.nivelEducativo === 'Secundaria' || rawDoc.nivelEducativo === 'Primaria' ? rawDoc.nivelEducativo : params.nivel || 'Primaria',
     tipoDocumento:
       rawDoc.tipoDocumento === 'PCA' ||
       rawDoc.tipoDocumento === 'UNIDAD' ||
@@ -224,7 +225,7 @@ function normalizarDocumentoParaRestauracion(
         typeof datosInfoRaw.institucionEducativa === 'string'
           ? datosInfoRaw.institucionEducativa
           : params.institucion || 'I.E. N.° 1145 República de Colombia',
-      nivel: 'Primaria',
+      nivel: typeof datosInfoRaw.nivel === 'string' ? datosInfoRaw.nivel : params.nivel || 'Primaria',
       ciclo:
         datosInfoRaw.ciclo === 'Ciclo III' ||
         datosInfoRaw.ciclo === 'Ciclo IV' ||

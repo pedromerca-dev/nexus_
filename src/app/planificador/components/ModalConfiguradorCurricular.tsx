@@ -13,10 +13,6 @@ import {
   Sparkles,
   X,
 } from 'lucide-react';
-import {
-  AREAS_CURRICULARES_CNEB,
-  GRADOS_CNEB,
-} from '../../../lib/prompts';
 import { NexusLogo } from './NexusLogo';
 import {
   obtenerAreaCurricular,
@@ -25,12 +21,15 @@ import {
   obtenerMetadataCatalogo,
   obtenerCicloDeGrado,
 } from '../../../lib/cneb-catalog';
-import type { SeleccionCurricularPrimaria } from '../../../lib/prompts';
+import type { NivelEducativoCNEB, SeleccionCurricularPrimaria } from '../../../lib/prompts';
+import { CONFIGURACION_NIVELES, OPCIONES_NIVEL, obtenerCicloNivel } from '../../../lib/curriculum/niveles-educativos';
 
 export interface ModalConfiguradorCurricularProps {
   abierto: boolean;
   onCerrar: () => void;
   // Estado de los parámetros curriculares
+  nivel: NivelEducativoCNEB;
+  setNivel: (nivel: NivelEducativoCNEB) => void;
   grado: string;
   setGrado: (g: string) => void;
   area: string;
@@ -52,7 +51,7 @@ export interface ModalConfiguradorCurricularProps {
   contexto: string;
   setContexto: (ctx: string) => void;
   // Ejecución de la generación
-  onSubmit: (e: React.FormEvent, seleccionCurricular: SeleccionCurricularPrimaria, detallesDocumento: NonNullable<import('../../../lib/prompts').ParametrosPlanificacionCNEB['detallesDocumento']>) => void;
+  onSubmit: (e: React.FormEvent, seleccionCurricular: SeleccionCurricularPrimaria | null, detallesDocumento: NonNullable<import('../../../lib/prompts').ParametrosPlanificacionCNEB['detallesDocumento']>) => void;
   isGenerating: boolean;
   bloqueoRetroalimentacionActivo: boolean;
   progresoGeneracionTexto: string | null;
@@ -66,6 +65,8 @@ export interface ModalConfiguradorCurricularProps {
 export const ModalConfiguradorCurricular: React.FC<ModalConfiguradorCurricularProps> = ({
   abierto,
   onCerrar,
+  nivel,
+  setNivel,
   grado,
   setGrado,
   area,
@@ -100,7 +101,8 @@ export const ModalConfiguradorCurricular: React.FC<ModalConfiguradorCurricularPr
   const [competenciasSeleccionadas, setCompetenciasSeleccionadas] = useState<
     SeleccionCurricularPrimaria['competencies']
   >([]);
-  const areaCatalogo = useMemo(() => obtenerAreaCurricular(area), [area]);
+  const opcionesNivel = CONFIGURACION_NIVELES[nivel];
+  const areaCatalogo = useMemo(() => nivel === 'Primaria' ? obtenerAreaCurricular(area) : null, [area, nivel]);
   const gradoCanonico = useMemo(() => {
     const match = grado.match(/[1-6]/);
     return match ? `${match[0]}.º` : '';
@@ -195,7 +197,7 @@ export const ModalConfiguradorCurricular: React.FC<ModalConfiguradorCurricularPr
         : [d.evidencia, d.instrumento];
       return [...camposComunes, ...camposEspecificos].every((value) => value.trim().length > 0);
     }
-    if (pasoActivo === 2) return seleccionValida;
+    if (pasoActivo === 2) return nivel !== 'Primaria' || seleccionValida;
     if (pasoActivo === 3) return [institucion, ugel, docente, dre, director].every((value) => value.trim().length > 0);
     if (pasoActivo === 4) return diagnostico.trim().length >= 20 && contexto.trim().length >= 20;
     return false;
@@ -217,7 +219,7 @@ export const ModalConfiguradorCurricular: React.FC<ModalConfiguradorCurricularPr
   }, [abierto, area, grado, areaCatalogo, gradoCanonico]);
 
   const seleccionCurricular: SeleccionCurricularPrimaria | null =
-    areaCatalogo && gradoCanonico
+    nivel === 'Primaria' && areaCatalogo && gradoCanonico
       ? {
           catalogId: 'CNEB-PRIMARIA',
           catalogVersion: String(metadataCatalogo.version ?? 'unknown'),
@@ -228,9 +230,9 @@ export const ModalConfiguradorCurricular: React.FC<ModalConfiguradorCurricularPr
         }
       : null;
 
-  const seleccionValida =
+  const seleccionValida = nivel !== 'Primaria' || (
     competenciasSeleccionadas.length > 0 &&
-    competenciasSeleccionadas.every((competencia) => competencia.capacities.length > 0);
+    competenciasSeleccionadas.every((competencia) => competencia.capacities.length > 0));
 
   const alternarCompetencia = (competencyId: string) => {
     setCompetenciasSeleccionadas((actual) =>
@@ -286,7 +288,7 @@ export const ModalConfiguradorCurricular: React.FC<ModalConfiguradorCurricularPr
   };
 
   const handleSubmit = (event: React.FormEvent) => {
-    if (!seleccionCurricular || !seleccionValida) {
+    if (nivel === 'Primaria' && (!seleccionCurricular || !seleccionValida)) {
       event.preventDefault();
       return;
     }
@@ -453,12 +455,13 @@ export const ModalConfiguradorCurricular: React.FC<ModalConfiguradorCurricularPr
                 </section>
               )}
 
-              {/* Grado, Área y Periodo */}
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
+              {/* Nivel, grado, área y periodo */}
+              <div className="grid grid-cols-1 sm:grid-cols-4 gap-3 pt-1">
+                <div><label className="block text-xs font-bold text-[#101D49] mb-1.5">Nivel educativo</label><select value={nivel} disabled={isGenerating} onChange={(e) => { const nuevo = e.target.value as NivelEducativoCNEB; setNivel(nuevo); setGrado(CONFIGURACION_NIVELES[nuevo].grados[0]); setArea(CONFIGURACION_NIVELES[nuevo].areas[0]); }} className="w-full px-3.5 py-2.5 bg-white border border-[#E5EAF3] rounded-lg text-xs sm:text-sm">{OPCIONES_NIVEL.map((n) => <option key={n.valor} value={n.valor}>{n.etiqueta}</option>)}</select></div>
                 <div>
                   <label className="block text-xs font-bold text-[#101D49] mb-1.5 flex items-center gap-1.5">
                     <GraduationCap className="w-4 h-4 text-[#2457E8]" />
-                    <span>Grado de Educación Primaria</span>
+                    <span>{nivel === 'Inicial' ? 'Edad / aula' : 'Grado educativo'}</span>
                   </label>
                   <select
                     value={grado}
@@ -466,11 +469,7 @@ export const ModalConfiguradorCurricular: React.FC<ModalConfiguradorCurricularPr
                     onChange={(e) => setGrado(e.target.value)}
                     className="w-full px-3.5 py-2.5 bg-white border border-[#E5EAF3] rounded-lg text-xs sm:text-sm text-[#101D49] focus:outline-none focus:border-[#2457E8] focus:ring-2 focus:ring-[#2457E8]/20 disabled:opacity-60 transition-all shadow-2xs"
                   >
-                    {GRADOS_CNEB.map((g) => (
-                      <option key={g.valor} value={g.valor}>
-                        {g.etiqueta} ({g.edadesReferencia})
-                      </option>
-                    ))}
+                    {opcionesNivel.grados.map((g) => <option key={g} value={g}>{g}</option>)}
                   </select>
                 </div>
 
@@ -485,11 +484,7 @@ export const ModalConfiguradorCurricular: React.FC<ModalConfiguradorCurricularPr
                     onChange={(e) => setArea(e.target.value)}
                     className="w-full px-3.5 py-2.5 bg-white border border-[#E5EAF3] rounded-lg text-xs sm:text-sm text-[#101D49] focus:outline-none focus:border-[#2457E8] focus:ring-2 focus:ring-[#2457E8]/20 disabled:opacity-60 transition-all shadow-2xs"
                   >
-                    {AREAS_CURRICULARES_CNEB.map((a) => (
-                      <option key={a.area} value={a.area}>
-                        {a.area}
-                      </option>
-                    ))}
+                    {opcionesNivel.areas.map((a) => <option key={a} value={a}>{a}</option>)}
                   </select>
                 </div>
 
@@ -516,6 +511,8 @@ export const ModalConfiguradorCurricular: React.FC<ModalConfiguradorCurricularPr
           {/* PASO 2: ALINEACIÓN AL CNEB */}
           {pasoActivo === 2 && (
             <div className="space-y-3 animate-in fade-in duration-200">
+              {nivel !== 'Primaria' ? <div className="rounded-xl border border-blue-200 bg-blue-50 p-5 text-sm text-blue-900"><strong>Generación pedagógica general para Educación {nivel}.</strong><p className="mt-2 text-xs leading-relaxed">En esta versión puedes continuar sin seleccionar competencias del catálogo de Primaria. La IA utilizará el nivel, grado/edad, área y contexto que proporcionaste para elaborar el documento. La auditoría curricular se realizará en una etapa posterior.</p><p className="mt-2 text-xs">Ciclo referencial: {obtenerCicloNivel(nivel, grado)}.</p></div> : <>
+
               <div className="rounded-xl bg-[#F8FAFF] border border-[#E8EEFA] px-3.5 py-3 flex items-start gap-2.5 text-xs text-[#101D49]">
                 <BookOpen className="w-4 h-4 text-[#2457E8] shrink-0 mt-0.5" />
                 <p className="leading-relaxed">Selecciona las competencias, capacidades y desempeños que realmente trabajarás. El contenido oficial completo se conserva para la generación curricular.</p>
@@ -644,6 +641,7 @@ export const ModalConfiguradorCurricular: React.FC<ModalConfiguradorCurricularPr
                   </span>
                 </div>
               </section>
+              </>}
             </div>
           )}
 

@@ -47,6 +47,7 @@ import {
   ESCENARIOS_PEDAGOGICOS_PERU,
   GRADOS_CNEB,
   ParametrosPlanificacionCNEB,
+  NivelEducativoCNEB,
   SesionSugeridaItem,
 } from '../../lib/prompts';
 import {
@@ -262,6 +263,7 @@ export default function PlanificadorCurricularPage() {
   );
 
   // 2. Estado del Formulario Inicial y Parámetros del Proyecto PCA
+  const [nivel, setNivel] = useState<NivelEducativoCNEB>(() => estadoInicialWorkspace.parametrosFormulario.nivel || 'Primaria');
   const [grado, setGrado] = useState<string>(
     () => estadoInicialWorkspace.parametrosFormulario.grado
   );
@@ -546,6 +548,7 @@ export default function PlanificadorCurricularPage() {
     if (!conv) return;
     setConversacionActivaId(conv.id);
     setProyectosExpandidos((prev) => ({ ...prev, [conv.id]: true }));
+    setNivel(conv.parametrosBase.nivel || 'Primaria');
     setGrado(conv.parametrosBase.grado);
     setArea(conv.parametrosBase.area);
     setPeriodo(conv.parametrosBase.periodo);
@@ -838,6 +841,7 @@ export default function PlanificadorCurricularPage() {
       }));
       setDocumentoEnfocadoId(proyectoImportado.ultimoDocumento?.id || null);
 
+      setNivel(proyectoImportado.parametrosBase.nivel || 'Primaria');
       setGrado(proyectoImportado.parametrosBase.grado);
       setArea(proyectoImportado.parametrosBase.area);
       setPeriodo(proyectoImportado.parametrosBase.periodo);
@@ -955,6 +959,7 @@ export default function PlanificadorCurricularPage() {
       }
 
       setDebugErrorDetalle(null);
+      docRecibido.nivelEducativo = payload.nivel || 'Primaria';
       return docRecibido;
     } catch (error: unknown) {
       setIsGenerating(false);
@@ -1089,7 +1094,7 @@ export default function PlanificadorCurricularPage() {
    * Genera la Matriz Maestra PCA Anual individualmente con IA para iniciar
    * la planificación curricular progresiva (PCA -> Unidad Didáctica -> Sesión).
    */
-  const handleCrearNuevoProyectoPCA = async (e: React.FormEvent, seleccionCurricular: ParametrosPlanificacionCNEB['seleccionCurricular'], detallesDocumento: NonNullable<ParametrosPlanificacionCNEB['detallesDocumento']>) => {
+  const handleCrearNuevoProyectoPCA = async (e: React.FormEvent, seleccionCurricular: ParametrosPlanificacionCNEB['seleccionCurricular'] | null, detallesDocumento: NonNullable<ParametrosPlanificacionCNEB['detallesDocumento']>) => {
     e.preventDefault();
     if (bloqueoRetroalimentacionActivo) {
       mostrarAvisoBloqueoRetroalimentacion();
@@ -1108,7 +1113,7 @@ export default function PlanificadorCurricularPage() {
 
     const payloadBase: ParametrosPlanificacionCNEB = {
       tipoDocumento: tareaEnfoqueModal === 'unidad' ? 'UNIDAD' : tareaEnfoqueModal === 'sesion' ? 'SESION' : 'PCA',
-      nivel: 'Primaria',
+      nivel,
       grado,
       area,
       periodo,
@@ -1129,6 +1134,7 @@ export default function PlanificadorCurricularPage() {
 
     try {
       const docPCA = await invocarMotorCurricularAPI(payloadBase);
+      docPCA.nivelEducativo = nivel;
       const nuevoProyectoId = `proj-${tipoGeneracion.toLowerCase()}-${Date.now()}`;
       const horaActual = new Date().toLocaleTimeString('es-PE', {
         hour: '2-digit',
@@ -1153,7 +1159,7 @@ export default function PlanificadorCurricularPage() {
 
       const nuevaConvInicial: ConversacionPlanificacion = {
         id: nuevoProyectoId,
-        tituloSidebar: `${nombreTipo} — ${formatearGradoCorto(grado)} · ${area}`, 
+        tituloSidebar: `${nombreTipo} — ${nivel} · ${formatearGradoCorto(grado)} · ${area}`, 
         fechaActualizacion: `Hoy, ${horaActual}`,
         parametrosBase: payloadBase,
         mensajes: [msgUsuario, msgPCA],
@@ -2711,6 +2717,8 @@ export default function PlanificadorCurricularPage() {
       {/* ASISTENTE PROGRESIVO DE CONFIGURACIÓN CURRICULAR (FASE 3.3) */}
       <ModalConfiguradorCurricular
         abierto={modalConfiguradorAbierto}
+        nivel={nivel}
+        setNivel={setNivel}
         onCerrar={() => setModalConfiguradorAbierto(false)}
         grado={grado}
         setGrado={setGrado}
