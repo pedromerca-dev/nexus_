@@ -2086,16 +2086,10 @@ export default function PlanificadorCurricularPage() {
                 <p className="text-sm sm:text-base text-[#64748B] max-w-2xl mx-auto leading-relaxed">
                   Genera documentos curriculares con inteligencia artificial para Educación Inicial, Primaria y Secundaria.
                 </p>
-                <div className="flex flex-wrap justify-center gap-2 pt-1" aria-label="Niveles educativos disponibles">
-                  <span className="rounded-full border border-[#F7D2BC] bg-[#FFF1E8] px-3 py-1 text-[10px] font-semibold text-[#C45B20]">Inicial</span>
-                  <span className="rounded-full border border-[#C9DCFF] bg-[#EAF2FF] px-3 py-1 text-[10px] font-semibold text-[#2457C5]">Primaria</span>
-                  <span className="rounded-full border border-[#DCCBFF] bg-[#F1EAFF] px-3 py-1 text-[10px] font-semibold text-[#7042B8]">Secundaria</span>
-                </div>
+               
               </div>
 
-              <div className="text-center">
-                <h2 className="text-base sm:text-lg font-bold text-[#101D49]">¿Qué documento deseas generar?</h2>
-              </div>
+            
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 text-left">
                 <button type="button" onClick={handleAbrirConfiguradorPCA} disabled={isGenerating || bloqueoRetroalimentacionActivo} className="group min-h-[150px] sm:min-h-[178px] rounded-2xl border border-[#DCE5F5] bg-white p-5 sm:p-6 shadow-nexus-sm hover:-translate-y-1 hover:border-[#2457E8] hover:shadow-nexus-md transition-all disabled:opacity-50 disabled:hover:translate-y-0">
                   <span className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-[#2457E8]/10 text-[#2457E8]"><Calendar className="h-5 w-5" /></span>
