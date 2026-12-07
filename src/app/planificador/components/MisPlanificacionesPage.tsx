@@ -47,9 +47,6 @@ export function MisPlanificacionesPage({
 }: MisPlanificacionesPageProps) {
   const [busqueda, setBusqueda] = useState('');
   const [filtroNivel, setFiltroNivel] = useState<'Todos' | 'Inicial' | 'Primaria' | 'Secundaria'>('Todos');
-  const [fechaDesde, setFechaDesde] = useState('');
-  const [fechaHasta, setFechaHasta] = useState('');
-  const [ordenFecha, setOrdenFecha] = useState<'recientes' | 'antiguos'>('recientes');
 
   const estilosNivel = {
     Inicial: 'bg-[#FFF1E8] text-[#C45B20] border border-[#F7D2BC]',
@@ -109,9 +106,6 @@ export function MisPlanificacionesPage({
       .filter((item) => {
         const nivelProyecto = obtenerNivelProyecto(item);
         if (filtroNivel !== 'Todos' && nivelProyecto !== filtroNivel && !item.documentos.some((d) => (d.nivelEducativo || item.proyecto.parametrosBase.nivel || 'Primaria') === filtroNivel)) return false;
-        const fecha = new Date(item.ultimaActualizacion || '').getTime();
-        if (fechaDesde && (!Number.isFinite(fecha) || fecha < new Date(`${fechaDesde}T00:00:00`).getTime())) return false;
-        if (fechaHasta && (!Number.isFinite(fecha) || fecha > new Date(`${fechaHasta}T23:59:59`).getTime())) return false;
         const termino = busqueda.trim().toLocaleLowerCase('es');
         const coincide = !termino || [
           item.proyecto.tituloSidebar,
@@ -123,9 +117,9 @@ export function MisPlanificacionesPage({
       .sort((a, b) => {
         const fechaA = new Date(a.ultimaActualizacion || 0).getTime() || 0;
         const fechaB = new Date(b.ultimaActualizacion || 0).getTime() || 0;
-        return ordenFecha === 'recientes' ? fechaB - fechaA : fechaA - fechaB;
+        return fechaB - fechaA;
       });
-  }, [historial, busqueda, filtroNivel, fechaDesde, fechaHasta, ordenFecha]);
+  }, [historial, busqueda, filtroNivel]);
 
   return (
     <main className="flex-1 min-h-0 overflow-hidden bg-[#F6F8FC]">
@@ -150,13 +144,6 @@ export function MisPlanificacionesPage({
 
         <section className="flex flex-col gap-2 rounded-xl border border-[#E5EAF3] bg-white p-2.5 shrink-0">
           <div className="flex flex-wrap items-center gap-2"><span className="text-xs font-semibold text-[#101D49]">Nivel:</span>{(['Todos','Inicial','Primaria','Secundaria'] as const).map((n) => <button key={n} type="button" onClick={() => setFiltroNivel(n)} className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition ${filtroNivel === n ? (n === 'Inicial' ? 'bg-[#E58A43] text-white' : n === 'Secundaria' ? 'bg-[#7654C8] text-white' : n === 'Primaria' ? 'bg-[#2457C5] text-white' : 'bg-[#2457E8] text-white') : 'bg-[#F1F5F9] text-[#475569] hover:bg-[#E2E8F0]'}`}>{n}</button>)}</div>
-          <div className="flex flex-wrap items-center gap-2">
-            <span className="text-xs font-semibold text-[#101D49]">Fecha:</span>
-            <label className="text-[11px] text-[#64748B]">Desde <input type="date" value={fechaDesde} onChange={(e) => setFechaDesde(e.target.value)} className="ml-1 rounded-lg border border-[#E5EAF3] px-2 py-1 text-xs text-[#334155]" /></label>
-            <label className="text-[11px] text-[#64748B]">Hasta <input type="date" value={fechaHasta} onChange={(e) => setFechaHasta(e.target.value)} className="ml-1 rounded-lg border border-[#E5EAF3] px-2 py-1 text-xs text-[#334155]" /></label>
-            <select value={ordenFecha} onChange={(e) => setOrdenFecha(e.target.value as 'recientes' | 'antiguos')} className="rounded-lg border border-[#E5EAF3] px-2 py-1 text-xs text-[#475569]"><option value="recientes">Más recientes</option><option value="antiguos">Más antiguos</option></select>
-            {(fechaDesde || fechaHasta) && <button type="button" onClick={() => { setFechaDesde(''); setFechaHasta(''); }} className="text-xs font-semibold text-[#2457C5]">Limpiar fechas</button>}
-          </div>
         </section>
 
         <section className="grid grid-cols-2 lg:grid-cols-4 gap-2 shrink-0">
