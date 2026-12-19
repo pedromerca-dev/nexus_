@@ -47,7 +47,35 @@ function getRouteModule() {
 async function startServer() {
   const app = express();
 
+  // Detrás del proxy inverso de Google AI Studio / Cloud Run (1 salto TLS -> HTTP).
+  // Necesario para que req.secure y req.ip reflejen la conexión real sin confiar en cadenas arbitrarias.
+  app.set('trust proxy', 1);
+
   app.use(express.json({ limit: '2mb' }));
+
+  // Trazas seguras del ciclo de vida de /api/auth (sin cookies, credenciales, tokens ni datos personales).
+  let authReqCounter = 0;
+  app.use('/api/auth', (req, res, next) => {
+    const reqId = `auth-${++authReqCounter}`;
+    const startedAt = Date.now();
+    const safePath = req.path || '/';
+    let logged = false;
+    console.info(
+      `[AUTH][REQ] start id=${reqId} method=${req.method} path=${safePath} secure=${req.secure} hasCookie=${Boolean(req.headers.cookie)} hasOrigin=${Boolean(req.get('origin'))}`
+    );
+    const logEnd = (event: 'finish' | 'close') => {
+      if (logged) return;
+      logged = true;
+      const durationMs = Date.now() - startedAt;
+      console.info(
+        `[AUTH][REQ] ${event} id=${reqId} method=${req.method} path=${safePath} status=${res.statusCode} durationMs=${durationMs} completed=${res.writableEnded}`
+      );
+    };
+    res.on('finish', () => logEnd('finish'));
+    res.on('close', () => logEnd('close'));
+    next();
+  });
+
   app.use('/api/auth', authRouter);
 
   // 1. Ruta exclusiva para la prueba de salud (Health Check) en Cloud Run

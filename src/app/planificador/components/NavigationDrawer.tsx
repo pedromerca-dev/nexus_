@@ -5,6 +5,7 @@ import {
   FolderOpen,
   Info,
   MessageSquarePlus,
+  Settings,
   X,
 } from 'lucide-react';
 
@@ -18,6 +19,7 @@ interface NavigationDrawerProps {
   onIrAMisPlanificaciones: () => void;
   onRetroalimentacion: () => void;
   onSobreNexus: () => void;
+  onConfiguracion?: () => void;
 }
 
 export function NavigationDrawer({
@@ -28,6 +30,7 @@ export function NavigationDrawer({
   onIrAMisPlanificaciones,
   onRetroalimentacion,
   onSobreNexus,
+  onConfiguracion,
 }: NavigationDrawerProps) {
   if (!abierto) return null;
 
@@ -78,8 +81,14 @@ export function NavigationDrawer({
         <div className="mx-5 border-t border-[#E5EAF3]" />
         <div className="space-y-1 p-3">
           <p className="px-3 pb-2 pt-2 text-[10px] font-bold uppercase tracking-[0.14em] text-[#94A3B8]">
-            Ayuda
+            Cuenta y ayuda
           </p>
+          {onConfiguracion && (
+            <button type="button" onClick={onConfiguracion} className={itemClass(false)}>
+              <Settings className="h-4 w-4 text-[#2457E8]" />
+              Configuración · Perfil docente
+            </button>
+          )}
           <button type="button" onClick={onRetroalimentacion} className={itemClass(false)}>
             <MessageSquarePlus className="h-4 w-4 text-[#2457E8]" />
             Ayuda y retroalimentación

@@ -98,6 +98,7 @@ import { ModalSeleccionProyectoRama } from './components/ModalSeleccionProyectoR
 import { NexusLogo } from './components/NexusLogo';
 import { MisPlanificacionesPage } from './components/MisPlanificacionesPage';
 import { NavigationDrawer } from './components/NavigationDrawer';
+import { useAuth } from '../../auth/AuthGate';
 
 const MENSAJE_BLOQUEO_MULTITAREA =
   'Hay una generación en curso. Por favor espera unos segundos a que finalice para cambiar de proyecto o sección.';
@@ -241,6 +242,7 @@ export default function PlanificadorCurricularPage() {
   >(null);
   const [sobreNexusAbierto, setSobreNexusAbierto] = useState(false);
   const [menuGeneralAbierto, setMenuGeneralAbierto] = useState(false);
+  const { openProfileSettings } = useAuth();
   const [modalFeedbackAbierto, setModalFeedbackAbierto] = useState<boolean>(false);
   const [estadoFeedbackObligatorio, setEstadoFeedbackObligatorio] =
     useState<EstadoRetroalimentacionObligatoria>(() =>
@@ -1916,6 +1918,10 @@ export default function PlanificadorCurricularPage() {
         onSobreNexus={() => {
           setMenuGeneralAbierto(false);
           setSobreNexusAbierto(true);
+        }}
+        onConfiguracion={() => {
+          setMenuGeneralAbierto(false);
+          openProfileSettings();
         }}
       />
 
