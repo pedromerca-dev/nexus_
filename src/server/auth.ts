@@ -1,5 +1,5 @@
-import { Router, Request, Response, NextFunction, CookieOptions } from 'express';
-import { Pool, PoolClient } from 'pg';
+import { Router, type Request, type Response, type NextFunction, type CookieOptions } from 'express';
+import { Pool, type PoolClient } from 'pg';
 import { randomBytes, createHmac } from 'node:crypto';
 import { isIP } from 'node:net';
 import { hash as bcryptHash, compare as bcryptCompare } from 'bcryptjs';
@@ -31,9 +31,12 @@ pool.on('error', (error: Error & { code?: string }) => {
 const googleClient = new OAuth2Client(process.env.GOOGLE_CLIENT_ID);
 
 class AuthConfigError extends Error {
-  constructor(public readonly missingKey: 'DATABASE_URL' | 'SESSION_SECRET') {
+  readonly missingKey: 'DATABASE_URL' | 'SESSION_SECRET';
+
+  constructor(missingKey: 'DATABASE_URL' | 'SESSION_SECRET') {
     super(`Configuración faltante: ${missingKey}`);
     this.name = 'AuthConfigError';
+    this.missingKey = missingKey;
   }
 }
 
