@@ -10,6 +10,7 @@
 
 import 'dotenv/config';
 import express from 'express';
+import authRouter from './src/server/auth.ts';
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
@@ -47,6 +48,7 @@ async function startServer() {
   const app = express();
 
   app.use(express.json({ limit: '2mb' }));
+  app.use('/api/auth', authRouter);
 
   // 1. Ruta exclusiva para la prueba de salud (Health Check) en Cloud Run
   app.get('/health', (_req, res) => {

@@ -4,8 +4,9 @@
  */
 
 import PlanificadorCurricularPage from './app/planificador/page';
+import AuthGate from './auth/AuthGate';
 
 export default function App() {
-  return <PlanificadorCurricularPage />;
+  return <AuthGate><PlanificadorCurricularPage /></AuthGate>;
 }
 
