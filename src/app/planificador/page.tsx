@@ -1848,7 +1848,7 @@ export default function PlanificadorCurricularPage() {
   ]);
 
   return (
-    <div className="h-screen w-full flex bg-white text-slate-900 overflow-hidden font-sans relative">
+    <div className="h-dvh w-full flex bg-white text-slate-900 overflow-hidden font-sans relative">
       {/* Selector oculto de archivo .json para importar proyectos en cualquier vista */}
       <input
         ref={mainFileInputRef}
@@ -1930,35 +1930,62 @@ export default function PlanificadorCurricularPage() {
       {/* ÁREA PRINCIPAL CONVERSACIONAL */}
       <div className="flex-1 flex flex-col min-w-0 w-full h-full bg-[#F6F8FC]">
         {/* TOPBAR INSTITUCIONAL RESPONSIVE */}
-        <header className="relative min-h-14 border-b border-[#E5EAF3] px-3 sm:px-5 py-2 grid grid-cols-[1fr_auto_1fr] items-center gap-2 shrink-0 bg-white z-10 shadow-nexus-sm">
-          <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
-            {/* Botón para abrir/cerrar cajón del árbol en móvil (<768px) */}
+        <header className="relative shrink-0 border-b border-[#E5EAF3] bg-white px-3 py-2 shadow-nexus-sm z-10 flex flex-wrap items-center justify-between gap-2 md:min-h-14 md:px-5 md:grid md:grid-cols-[1fr_auto_1fr] md:flex-nowrap md:items-center md:gap-2">
+          <div className="order-1 md:order-none flex items-center gap-2 sm:gap-3 min-w-0">
+            {/* Botón para abrir/cerrar cajón de navegación */}
             <button
               type="button"
               onClick={() => {
                 setMenuGeneralAbierto(true);
               }}
               aria-expanded={menuGeneralAbierto}
-              className="inline-flex min-h-[38px] px-2.5 py-1.5 rounded-xl bg-[#F6F8FC] hover:bg-[#E5EAF3] text-[#101D49] text-xs font-semibold items-center gap-1.5 shrink-0 cursor-pointer shadow-2xs"
+              aria-label="Abrir menú de navegación"
+              className="inline-flex min-h-[40px] min-w-[40px] justify-center px-2.5 py-1.5 rounded-xl bg-[#F6F8FC] hover:bg-[#E5EAF3] text-[#101D49] text-xs font-semibold items-center gap-1.5 shrink-0 cursor-pointer shadow-2xs"
               title="Abrir menú de navegación"
             >
-              <PanelLeft className="w-4 h-4 text-[#2457E8]" />
-              <span className="hidden xs:inline">Menú</span>
+              <PanelLeft className="w-4 h-4 text-[#2457E8] shrink-0" />
+              <span className="hidden sm:inline">Menú</span>
             </button>
 
-            <div className="flex items-center shrink-0 pl-1 sm:pl-2">
+            <div className="flex items-center shrink-0 pl-0.5 sm:pl-1">
               <NexusLogo size="sm" onClick={() => { setVistaPrincipal('planificador'); handleNuevaPlanificacion(); }} />
             </div>
           </div>
 
-          <nav aria-label="Navegación principal" className="justify-self-center flex items-center gap-0.5 sm:gap-1 rounded-xl bg-[#F6F8FC] p-0.5 sm:p-1 border border-[#E5EAF3] shrink-0">
-            <button type="button" onClick={handleNuevaPlanificacion} className={`px-2 sm:px-3 py-2 rounded-lg text-[10px] sm:text-xs font-semibold transition-colors ${vistaPrincipal === 'planificador' ? 'bg-white text-[#101D49] shadow-sm' : 'text-[#64748B] hover:text-[#101D49]'}`}>Planificador</button>
-            <button type="button" onClick={() => setVistaPrincipal('mis-planificaciones')} className={`px-2 sm:px-3 py-2 rounded-lg text-[10px] sm:text-xs font-semibold transition-colors ${vistaPrincipal === 'mis-planificaciones' ? 'bg-white text-[#101D49] shadow-sm' : 'text-[#64748B] hover:text-[#101D49]'}`}>Mis planificaciones</button>
+          <nav
+            aria-label="Navegación principal"
+            className="order-3 md:order-none w-full md:w-auto grid grid-cols-2 md:flex items-center gap-1 rounded-xl bg-[#F6F8FC] p-1 border border-[#E5EAF3] shrink-0 md:justify-self-center"
+          >
+            <button
+              type="button"
+              onClick={handleNuevaPlanificacion}
+              className={`min-h-[38px] md:min-h-0 px-2 sm:px-3 py-2 rounded-lg text-xs font-semibold whitespace-nowrap transition-colors cursor-pointer ${
+                vistaPrincipal === 'planificador' ? 'bg-white text-[#101D49] shadow-sm' : 'text-[#64748B] hover:text-[#101D49]'
+              }`}
+            >
+              Planificador
+            </button>
+            <button
+              type="button"
+              onClick={() => setVistaPrincipal('mis-planificaciones')}
+              className={`min-h-[38px] md:min-h-0 px-2 sm:px-3 py-2 rounded-lg text-xs font-semibold whitespace-nowrap transition-colors cursor-pointer ${
+                vistaPrincipal === 'mis-planificaciones' ? 'bg-white text-[#101D49] shadow-sm' : 'text-[#64748B] hover:text-[#101D49]'
+              }`}
+            >
+              Mis planificaciones
+            </button>
           </nav>
 
-          <div className="flex items-center justify-end gap-1.5 sm:gap-2 shrink-0">
-            <button type="button" onClick={() => setModalFeedbackAbierto(true)} className="min-h-[36px] px-2.5 sm:px-3 py-1.5 rounded-xl text-xs font-semibold border bg-white text-[#101D49] border-[#E5EAF3] hover:border-[#2457E8]/40 hover:bg-[#F6F8FC] transition-all flex items-center gap-1.5 cursor-pointer shadow-nexus-sm" title="Enviar retroalimentación">
-              <MessageSquarePlus className="w-3.5 h-3.5 text-[#2457E8]" /><span className="hidden sm:inline">Ayuda / Feedback</span>
+          <div className="order-2 md:order-none flex items-center justify-end gap-1.5 sm:gap-2 shrink-0">
+            <button
+              type="button"
+              onClick={() => setModalFeedbackAbierto(true)}
+              aria-label="Ayuda y retroalimentación"
+              className="min-h-[40px] min-w-[40px] md:min-h-[36px] md:min-w-0 justify-center px-2.5 sm:px-3 py-1.5 rounded-xl text-xs font-semibold border bg-white text-[#101D49] border-[#E5EAF3] hover:border-[#2457E8]/40 hover:bg-[#F6F8FC] transition-all flex items-center gap-1.5 cursor-pointer shadow-nexus-sm whitespace-nowrap"
+              title="Enviar retroalimentación"
+            >
+              <MessageSquarePlus className="w-4 h-4 md:w-3.5 md:h-3.5 text-[#2457E8] shrink-0" />
+              <span className="hidden sm:inline">Ayuda / Feedback</span>
             </button>
             {/* Las acciones del proyecto se gestionan desde el documento activo. */}
           </div>

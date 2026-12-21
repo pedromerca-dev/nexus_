@@ -44730,6 +44730,140 @@ import { randomBytes, createHmac } from "node:crypto";
 import { isIP } from "node:net";
 import { hash as bcryptHash, compare as bcryptCompare } from "bcryptjs";
 import { OAuth2Client } from "google-auth-library";
+
+// src/lib/geo/peru-ubigeo.ts
+import ubigeoData from "ubigeo-peru";
+var DEFAULT_COUNTRY_CODE = "PE";
+var PAISES_LISTA = [
+  { code: "PE", name: "Per\xFA" },
+  { code: "AR", name: "Argentina" },
+  { code: "BO", name: "Bolivia" },
+  { code: "BR", name: "Brasil" },
+  { code: "CL", name: "Chile" },
+  { code: "CO", name: "Colombia" },
+  { code: "CR", name: "Costa Rica" },
+  { code: "CU", name: "Cuba" },
+  { code: "EC", name: "Ecuador" },
+  { code: "SV", name: "El Salvador" },
+  { code: "ES", name: "Espa\xF1a" },
+  { code: "US", name: "Estados Unidos" },
+  { code: "GT", name: "Guatemala" },
+  { code: "HN", name: "Honduras" },
+  { code: "MX", name: "M\xE9xico" },
+  { code: "NI", name: "Nicaragua" },
+  { code: "PA", name: "Panam\xE1" },
+  { code: "PY", name: "Paraguay" },
+  { code: "DO", name: "Rep\xFAblica Dominicana" },
+  { code: "UY", name: "Uruguay" },
+  { code: "VE", name: "Venezuela" },
+  { code: "OTHER", name: "Otro pa\xEDs" }
+];
+function findCountryByCode(code) {
+  if (!code) return void 0;
+  const upper = code.trim().toUpperCase();
+  return PAISES_LISTA.find((c) => c.code === upper);
+}
+function normalizeGeoText(value) {
+  return value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/\s+/g, " ").trim();
+}
+var regionesList = [];
+var provinciasByRegion = /* @__PURE__ */ new Map();
+var distritosByProvincia = /* @__PURE__ */ new Map();
+var regionByCode = /* @__PURE__ */ new Map();
+var provinciaByCode = /* @__PURE__ */ new Map();
+var distritoByCode = /* @__PURE__ */ new Map();
+var catalogInitialized = false;
+function ensureCatalogInitialized() {
+  if (catalogInitialized) return;
+  catalogInitialized = true;
+  const rawEntries = Array.isArray(ubigeoData?.inei) ? ubigeoData.inei : [];
+  const seenKeys = /* @__PURE__ */ new Set();
+  for (const raw of rawEntries) {
+    const dep = String(raw.departamento || "").padStart(2, "0");
+    let prov = String(raw.provincia || "").padStart(2, "0");
+    const dist = String(raw.distrito || "").padStart(2, "0");
+    const nombre = String(raw.nombre || "").trim();
+    if (!dep || !nombre) continue;
+    if (dep === "01" && prov === "00" && dist === "00" && normalizeGeoText(nombre) === "bagua") {
+      prov = "02";
+    }
+    const key = `${dep}${prov}${dist}`;
+    if (seenKeys.has(key)) continue;
+    seenKeys.add(key);
+    if (prov === "00" && dist === "00") {
+      const item = { code: dep, name: nombre };
+      regionesList.push(item);
+      regionByCode.set(dep, item);
+    } else if (dist === "00") {
+      const code = `${dep}${prov}`;
+      const item = { code, name: nombre, regionCode: dep };
+      provinciaByCode.set(code, item);
+      const list = provinciasByRegion.get(dep) || [];
+      list.push(item);
+      provinciasByRegion.set(dep, list);
+    } else {
+      const provinciaCode = `${dep}${prov}`;
+      const code = `${dep}${prov}${dist}`;
+      const item = { code, name: nombre, regionCode: dep, provinciaCode };
+      distritoByCode.set(code, item);
+      const list = distritosByProvincia.get(provinciaCode) || [];
+      list.push(item);
+      distritosByProvincia.set(provinciaCode, list);
+    }
+  }
+  const collator = new Intl.Collator("es", { sensitivity: "base" });
+  regionesList.sort((a, b) => collator.compare(a.name, b.name));
+  for (const list of provinciasByRegion.values()) {
+    list.sort((a, b) => collator.compare(a.name, b.name));
+  }
+  for (const list of distritosByProvincia.values()) {
+    list.sort((a, b) => collator.compare(a.name, b.name));
+  }
+}
+function getPeruUbigeoHierarchy(params) {
+  ensureCatalogInitialized();
+  const out = {};
+  const rCode = String(params.regionCode || "").trim();
+  const pCode = String(params.provinciaCode || "").trim();
+  const dCode = String(params.distritoCode || "").trim();
+  if (rCode && regionByCode.has(rCode)) {
+    const region = regionByCode.get(rCode);
+    out.regionCode = region.code;
+    out.regionName = region.name;
+  }
+  if (pCode && provinciaByCode.has(pCode)) {
+    const prov = provinciaByCode.get(pCode);
+    if (!out.regionCode || prov.regionCode === out.regionCode) {
+      const region = regionByCode.get(prov.regionCode);
+      if (region) {
+        out.regionCode = region.code;
+        out.regionName = region.name;
+      }
+      out.provinciaCode = prov.code;
+      out.provinciaName = prov.name;
+    }
+  }
+  if (dCode && distritoByCode.has(dCode)) {
+    const dist = distritoByCode.get(dCode);
+    if ((!out.regionCode || dist.regionCode === out.regionCode) && (!out.provinciaCode || dist.provinciaCode === out.provinciaCode)) {
+      const region = regionByCode.get(dist.regionCode);
+      const prov = provinciaByCode.get(dist.provinciaCode);
+      if (region) {
+        out.regionCode = region.code;
+        out.regionName = region.name;
+      }
+      if (prov) {
+        out.provinciaCode = prov.code;
+        out.provinciaName = prov.name;
+      }
+      out.distritoCode = dist.code;
+      out.distritoName = dist.name;
+    }
+  }
+  return out;
+}
+
+// src/server/auth.ts
 var router = Router();
 var SESSION_COOKIE = "nexus_session";
 var SESSION_DAYS = 14;
@@ -44929,14 +45063,25 @@ async function getCurrentUser(req, flow) {
   }
   logStage(flow, "cookie_check", cookieStartedAt, "present");
   ensureDatabaseConfigured();
+  await ensureTeacherProfileGeoColumns();
   const tokenHash = hashToken(token);
   const queryStartedAt = Date.now();
   const result = await pool.query(
-    `SELECT u.id, u.email, u.email_verified_at,
+    `SELECT u.id, u.email, u.email_normalized, u.email_verified_at,
             (tp.profile_completed_at IS NOT NULL) AS profile_completed,
-            tp.nombres, tp.apellidos, tp.telefono, tp.region, tp.provincia,
-            tp.distrito, tp.institucion_educativa, tp.codigo_modular,
-            tp.nivel_educativo, tp.areas_curriculares
+            tp.nombres, tp.apellidos, tp.telefono, tp.pais, tp.pais_codigo,
+            tp.region, tp.provincia, tp.distrito,
+            tp.ubigeo_region, tp.ubigeo_provincia, tp.ubigeo_distrito,
+            tp.institucion_educativa, tp.codigo_modular,
+            tp.nivel_educativo, tp.areas_curriculares,
+            EXISTS (
+              SELECT 1 FROM auth_identities ai
+               WHERE ai.user_id = u.id AND ai.provider = 'google'
+            ) AS has_google,
+            EXISTS (
+              SELECT 1 FROM auth_identities ai
+               WHERE ai.user_id = u.id AND ai.provider = 'email' AND ai.password_hash IS NOT NULL
+            ) AS has_password
        FROM sessions s JOIN users u ON u.id = s.user_id
        LEFT JOIN teacher_profiles tp ON tp.user_id = u.id
       WHERE s.token_hash = $1 AND s.expires_at > NOW() AND u.status = 'active'
@@ -44965,9 +45110,370 @@ function handleAuthError(flow, error, res, fallbackMessage) {
   console.error(`[AUTH][${flow}] Error controlado:`, { code: getSafeDbErrorCode(error) });
   return res.status(500).json({ error: fallbackMessage });
 }
+var ACTION_TOKEN_TTL_MINUTES = 30;
+var MAIL_TIMEOUT_MS = 1e4;
+var MAX_RATE_LIMIT_ENTRIES = 5e3;
+function createRateLimiter(options) {
+  const hits = /* @__PURE__ */ new Map();
+  const prune = (now) => {
+    for (const [key, entry] of hits) {
+      if (entry.resetAt <= now) hits.delete(key);
+    }
+    if (hits.size > MAX_RATE_LIMIT_ENTRIES) {
+      const excess = hits.size - MAX_RATE_LIMIT_ENTRIES;
+      let removed = 0;
+      for (const key of hits.keys()) {
+        hits.delete(key);
+        removed += 1;
+        if (removed >= excess) break;
+      }
+    }
+  };
+  return (req, res, next) => {
+    const now = Date.now();
+    if (hits.size > 500) prune(now);
+    const clientKey = sanitizeClientIp(req) || "unknown";
+    const key = `${options.name}:${clientKey}`;
+    const existing = hits.get(key);
+    if (!existing || existing.resetAt <= now) {
+      hits.set(key, { count: 1, resetAt: now + options.windowMs });
+      return next();
+    }
+    if (existing.count >= options.max) {
+      const retryAfterSec = Math.max(1, Math.ceil((existing.resetAt - now) / 1e3));
+      res.setHeader("Retry-After", String(retryAfterSec));
+      console.warn(`[AUTH][RATE_LIMIT] limiter=${options.name} retryAfterSec=${retryAfterSec}`);
+      return res.status(429).json({
+        error: "Demasiados intentos en poco tiempo. Espera unos minutos e intenta nuevamente."
+      });
+    }
+    existing.count += 1;
+    return next();
+  };
+}
+var registerLimiter = createRateLimiter({ name: "register", windowMs: 15 * 60 * 1e3, max: 8 });
+var loginLimiter = createRateLimiter({ name: "login", windowMs: 15 * 60 * 1e3, max: 12 });
+var googleLimiter = createRateLimiter({ name: "google", windowMs: 15 * 60 * 1e3, max: 15 });
+var emailActionLimiter = createRateLimiter({ name: "email_action", windowMs: 15 * 60 * 1e3, max: 5 });
+var tokenVerifyLimiter = createRateLimiter({ name: "token_verify", windowMs: 15 * 60 * 1e3, max: 12 });
+function mapSafePgType(udtName) {
+  switch (udtName) {
+    case "uuid":
+      return "UUID";
+    case "int8":
+      return "BIGINT";
+    case "int4":
+      return "INTEGER";
+    case "text":
+      return "TEXT";
+    case "varchar":
+      return "VARCHAR(255)";
+    default:
+      return "UUID";
+  }
+}
+var ensureTokensTablePromise = null;
+async function ensureAuthActionTokensTable() {
+  if (!ensureTokensTablePromise) {
+    ensureTokensTablePromise = (async () => {
+      ensureDatabaseConfigured();
+      const startedAt = Date.now();
+      const tablesResult = await pool.query(
+        `SELECT table_name
+           FROM information_schema.tables
+          WHERE table_schema = 'public'
+          ORDER BY table_name`
+      );
+      const existingTables = tablesResult.rows.map((r) => r.table_name);
+      console.info(`[AUTH][SCHEMA] public_tables=${existingTables.join(",") || "none"}`);
+      if (existingTables.includes("auth_action_tokens")) {
+        logStage("schema", "auth_action_tokens_exists", startedAt);
+        return;
+      }
+      const colResult = await pool.query(
+        `SELECT udt_name
+           FROM information_schema.columns
+          WHERE table_schema = 'public' AND table_name = 'users' AND column_name = 'id'
+          LIMIT 1`
+      );
+      const userIdType = mapSafePgType(String(colResult.rows[0]?.udt_name || "uuid"));
+      await pool.query(
+        `CREATE TABLE IF NOT EXISTS auth_action_tokens (
+          id BIGSERIAL PRIMARY KEY,
+          user_id ${userIdType} NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+          purpose TEXT NOT NULL CHECK (purpose IN ('verify_email', 'reset_password')),
+          token_hash TEXT NOT NULL UNIQUE,
+          expires_at TIMESTAMPTZ NOT NULL,
+          used_at TIMESTAMPTZ NULL,
+          created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+        )`
+      );
+      await pool.query(
+        `CREATE INDEX IF NOT EXISTS idx_auth_action_tokens_user_purpose_exp
+           ON auth_action_tokens (user_id, purpose, expires_at)`
+      );
+      logStage("schema", "auth_action_tokens_created", startedAt, userIdType);
+    })().catch((err) => {
+      ensureTokensTablePromise = null;
+      throw err;
+    });
+  }
+  return ensureTokensTablePromise;
+}
+async function createActionToken(client, userId, purpose) {
+  await client.query(
+    `UPDATE auth_action_tokens
+        SET used_at = NOW()
+      WHERE user_id = $1 AND purpose = $2 AND used_at IS NULL`,
+    [userId, purpose]
+  );
+  const rawToken = randomBytes(32).toString("base64url");
+  const tokenHash = hashToken(rawToken);
+  const expiresAt = new Date(Date.now() + ACTION_TOKEN_TTL_MINUTES * 60 * 1e3);
+  await client.query(
+    `INSERT INTO auth_action_tokens (user_id, purpose, token_hash, expires_at)
+     VALUES ($1, $2, $3, $4)`,
+    [userId, purpose, tokenHash, expiresAt]
+  );
+  return rawToken;
+}
+async function consumeActionToken(client, rawToken, purpose) {
+  const tokenHash = hashToken(rawToken);
+  const consumed = await client.query(
+    `UPDATE auth_action_tokens
+        SET used_at = NOW()
+      WHERE token_hash = $1
+        AND purpose = $2
+        AND used_at IS NULL
+        AND expires_at > NOW()
+      RETURNING user_id`,
+    [tokenHash, purpose]
+  );
+  if (consumed.rowCount) {
+    return { ok: true, userId: String(consumed.rows[0].user_id) };
+  }
+  const lookup = await client.query(
+    `SELECT used_at, expires_at
+       FROM auth_action_tokens
+      WHERE token_hash = $1 AND purpose = $2
+      LIMIT 1`,
+    [tokenHash, purpose]
+  );
+  if (!lookup.rowCount) {
+    return { ok: false, reason: "invalid" };
+  }
+  if (lookup.rows[0].used_at) {
+    return { ok: false, reason: "used" };
+  }
+  return { ok: false, reason: "expired" };
+}
+async function inspectActionToken(rawToken, purpose) {
+  const tokenHash = hashToken(rawToken);
+  const lookup = await pool.query(
+    `SELECT used_at, expires_at
+       FROM auth_action_tokens
+      WHERE token_hash = $1 AND purpose = $2
+      LIMIT 1`,
+    [tokenHash, purpose]
+  );
+  if (!lookup.rowCount) return { valid: false, reason: "invalid" };
+  if (lookup.rows[0].used_at) return { valid: false, reason: "used" };
+  const expiresMs = new Date(lookup.rows[0].expires_at).getTime();
+  if (!Number.isFinite(expiresMs) || expiresMs <= Date.now()) {
+    return { valid: false, reason: "expired" };
+  }
+  return { valid: true };
+}
+function getMailConfig() {
+  const apiKey = String(process.env.RESEND_API_KEY || "").trim();
+  const from = String(process.env.MAIL_FROM || "").trim();
+  if (!apiKey || !from) return null;
+  return { apiKey, from };
+}
+var MAIL_FAILURE_COOLDOWN_MS = 10 * 60 * 1e3;
+var lastMailFailureAt = 0;
+function markMailProviderFailed() {
+  lastMailFailureAt = Date.now();
+}
+function markMailProviderSucceeded() {
+  lastMailFailureAt = 0;
+}
+function isEmailVerificationConfigured() {
+  return Boolean(getMailConfig());
+}
+function isEmailVerificationBypassEnabled() {
+  if (process.env.NODE_ENV === "production") {
+    return false;
+  }
+  return process.env.AUTH_REQUIRE_EMAIL_VERIFICATION !== "true";
+}
+function isPasswordRecoveryOperational() {
+  if (!getMailConfig()) return false;
+  if (process.env.RESEND_RECOVERY_ENABLED !== "true") return false;
+  if (lastMailFailureAt > 0 && Date.now() - lastMailFailureAt < MAIL_FAILURE_COOLDOWN_MS) {
+    return false;
+  }
+  return true;
+}
+function resolveAppBaseUrl(req) {
+  const configured = String(process.env.APP_URL || "").trim();
+  if (configured) {
+    try {
+      const parsed = new URL(configured);
+      if (parsed.protocol === "https:" || parsed.protocol === "http:") {
+        return configured.replace(/\/+$/, "");
+      }
+    } catch {
+    }
+  }
+  const proto = isHttpsRequest(req) ? "https" : "http";
+  return `${proto}://${getEffectiveHost(req)}`.replace(/\/+$/, "");
+}
+function escapeHtml(value) {
+  return value.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+}
+function buildActionEmailHtml(params) {
+  const safeUrl = escapeHtml(params.actionUrl);
+  return `<!DOCTYPE html>
+<html lang="es">
+  <body style="margin:0;padding:0;background:#F6F8FC;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;color:#101D49;">
+    <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="padding:32px 16px;">
+      <tr>
+        <td align="center">
+          <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="max-width:520px;background:#FFFFFF;border:1px solid #E5EAF3;border-radius:20px;overflow:hidden;">
+            <tr>
+              <td style="background:linear-gradient(135deg,#101D49 0%,#2457E8 55%,#5935D8 100%);padding:28px 32px;color:#FFFFFF;">
+                <p style="margin:0;font-size:18px;font-weight:700;letter-spacing:0.18em;">NEXUS</p>
+                <p style="margin:6px 0 0;font-size:11px;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:#DBEAFE;">Planificador curricular CNEB</p>
+              </td>
+            </tr>
+            <tr>
+              <td style="padding:32px;">
+                <h1 style="margin:0 0 12px;font-size:20px;line-height:1.3;color:#101D49;">${escapeHtml(params.title)}</h1>
+                <p style="margin:0 0 24px;font-size:14px;line-height:1.6;color:#475569;">${escapeHtml(params.intro)}</p>
+                <p style="margin:0 0 24px;">
+                  <a href="${safeUrl}" style="display:inline-block;background:#2457E8;color:#FFFFFF;text-decoration:none;font-size:14px;font-weight:700;padding:12px 24px;border-radius:10px;">
+                    ${escapeHtml(params.ctaLabel)}
+                  </a>
+                </p>
+                <p style="margin:0 0 8px;font-size:12px;line-height:1.5;color:#64748B;">Este enlace vence en 30 minutos y solo puede utilizarse una vez.</p>
+                <p style="margin:0 0 20px;font-size:12px;line-height:1.5;color:#64748B;">${escapeHtml(params.footerNote)}</p>
+                <hr style="border:none;border-top:1px solid #E5EAF3;margin:20px 0;" />
+                <p style="margin:0;font-size:11px;line-height:1.5;color:#94A3B8;word-break:break-all;">Si el bot\xF3n no funciona, copia y pega este enlace en tu navegador:<br />${safeUrl}</p>
+              </td>
+            </tr>
+          </table>
+        </td>
+      </tr>
+    </table>
+  </body>
+</html>`;
+}
+async function sendTransactionalEmail(params) {
+  const mailConfig = getMailConfig();
+  if (!mailConfig) {
+    throw new Error("MAIL_NOT_CONFIGURED");
+  }
+  const startedAt = Date.now();
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), MAIL_TIMEOUT_MS);
+  try {
+    const res = await fetch("https://api.resend.com/emails", {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${mailConfig.apiKey}`,
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        from: mailConfig.from,
+        to: [params.toEmail],
+        subject: params.subject,
+        text: params.text,
+        html: params.html
+      }),
+      signal: controller.signal
+    });
+    const durationMs = Date.now() - startedAt;
+    console.info(
+      `[AUTH][MAIL] purpose=${params.purpose} ok=${res.ok} status=${res.status} durationMs=${durationMs}`
+    );
+    if (!res.ok) {
+      markMailProviderFailed();
+      throw new Error(`MAIL_PROVIDER_${res.status}`);
+    }
+    markMailProviderSucceeded();
+  } catch (err) {
+    if (err instanceof Error && err.name === "AbortError") {
+      markMailProviderFailed();
+      const durationMs = Date.now() - startedAt;
+      console.error(
+        `[AUTH][MAIL] purpose=${params.purpose} ok=false status=timeout durationMs=${durationMs}`
+      );
+      throw new Error("MAIL_TIMEOUT");
+    }
+    markMailProviderFailed();
+    throw err;
+  } finally {
+    clearTimeout(timer);
+  }
+}
+async function sendVerificationEmail(toEmail, req, rawToken) {
+  const baseUrl = resolveAppBaseUrl(req);
+  const verifyUrl = `${baseUrl}/?verify_email=${encodeURIComponent(rawToken)}`;
+  await sendTransactionalEmail({
+    purpose: "verify_email",
+    toEmail,
+    subject: "Verifica tu correo electr\xF3nico en NEXUS",
+    text: `Bienvenido a NEXUS.
+
+Para confirmar tu correo electr\xF3nico y activar tu cuenta, abre este enlace (v\xE1lido por 30 minutos y de un solo uso):
+
+${verifyUrl}
+
+Si no creaste esta cuenta, puedes ignorar este mensaje.`,
+    html: buildActionEmailHtml({
+      title: "Verifica tu correo electr\xF3nico",
+      intro: "Gracias por registrarte en NEXUS. Confirma la propiedad de tu correo electr\xF3nico para activar tu cuenta y acceder a tu planificador curricular.",
+      ctaLabel: "Verificar mi correo",
+      actionUrl: verifyUrl,
+      footerNote: "Si no creaste una cuenta en NEXUS, puedes ignorar este mensaje."
+    })
+  });
+}
+async function sendPasswordResetEmail(toEmail, req, rawToken) {
+  const baseUrl = resolveAppBaseUrl(req);
+  const resetUrl = `${baseUrl}/?reset_password=${encodeURIComponent(rawToken)}`;
+  await sendTransactionalEmail({
+    purpose: "reset_password",
+    toEmail,
+    subject: "Restablece tu contrase\xF1a en NEXUS",
+    text: `Recibimos una solicitud para restablecer la contrase\xF1a de tu cuenta en NEXUS.
+
+Abre este enlace para crear una nueva contrase\xF1a (v\xE1lido por 30 minutos y de un solo uso):
+
+${resetUrl}
+
+Si no solicitaste este cambio, puedes ignorar este correo de forma segura.`,
+    html: buildActionEmailHtml({
+      title: "Restablece tu contrase\xF1a",
+      intro: "Recibimos una solicitud para crear una nueva contrase\xF1a en tu cuenta NEXUS. Al completar el cambio se cerrar\xE1n las sesiones abiertas por seguridad.",
+      ctaLabel: "Crear nueva contrase\xF1a",
+      actionUrl: resetUrl,
+      footerNote: "Si no solicitaste este cambio, puedes ignorar este mensaje; tu cuenta seguir\xE1 protegida."
+    })
+  });
+}
 router.get("/config", (_req, res) => {
   const googleEnabled = Boolean(String(process.env.GOOGLE_CLIENT_ID || "").trim());
-  return res.status(200).json({ googleEnabled });
+  const emailVerificationEnabled = isEmailVerificationConfigured();
+  const emailVerificationBypass = isEmailVerificationBypassEnabled();
+  const passwordRecoveryEnabled = isPasswordRecoveryOperational();
+  return res.status(200).json({
+    googleEnabled,
+    emailVerificationEnabled,
+    emailVerificationBypass,
+    passwordRecoveryEnabled
+  });
 });
 router.get("/me", async (req, res) => {
   const startedAt = Date.now();
@@ -44983,27 +45489,38 @@ router.get("/me", async (req, res) => {
     return handleAuthError("me", error, res, "No se pudo consultar la sesi\xF3n.");
   }
 });
-router.post("/register", validateOrigin(false), async (req, res) => {
+router.post("/register", registerLimiter, validateOrigin(false), async (req, res) => {
   const email = String(req.body?.email || "").trim().toLowerCase();
   const password = String(req.body?.password || "");
+  const confirmPassword = typeof req.body?.confirmPassword === "string" ? req.body.confirmPassword : null;
   if (!/^\S+@\S+\.\S+$/.test(email)) return res.status(400).json({ error: "Ingresa un correo v\xE1lido." });
   if (password.length < 10) return res.status(400).json({ error: "La contrase\xF1a debe tener al menos 10 caracteres." });
+  if (confirmPassword !== null && password !== confirmPassword) {
+    return res.status(400).json({ error: "Las contrase\xF1as no coinciden." });
+  }
+  const devBypass = isEmailVerificationBypassEnabled();
   let client = null;
   try {
     ensureDatabaseConfigured();
     ensureSessionSecretConfigured();
+    if (!devBypass) {
+      await ensureAuthActionTokensTable();
+    }
     const hashStartedAt = Date.now();
     const passwordHash = await hashPassword(password);
     logStage("register", "bcrypt_hash", hashStartedAt);
     const connectStartedAt = Date.now();
     client = await pool.connect();
     logStage("register", "db_connect", connectStartedAt);
-    let token = "";
+    let rawVerifyToken = "";
+    let sessionToken = "";
     const txStartedAt = Date.now();
     try {
       await client.query("BEGIN");
       const userResult = await client.query(
-        `INSERT INTO users (email, email_normalized, status) VALUES ($1, $1, 'active') RETURNING id`,
+        `INSERT INTO users (email, email_normalized, status, email_verified_at)
+         VALUES ($1, $1, 'active', NULL)
+         RETURNING id`,
         [email]
       );
       const userId = String(userResult.rows[0].id);
@@ -45012,26 +45529,67 @@ router.post("/register", validateOrigin(false), async (req, res) => {
          VALUES ($1, 'email', $2, $3)`,
         [userId, email, passwordHash]
       );
-      token = await createSessionWithClient(client, userId, req);
+      if (devBypass) {
+        sessionToken = await createSessionWithClient(client, userId, req);
+      } else {
+        rawVerifyToken = await createActionToken(client, userId, "verify_email");
+      }
       await client.query("COMMIT");
-      logStage("register", "tx_commit_user_and_session", txStartedAt);
+      logStage(
+        "register",
+        devBypass ? "tx_commit_user_dev_bypass" : "tx_commit_user_pending_verify",
+        txStartedAt
+      );
     } catch (error) {
       await client.query("ROLLBACK").catch(() => void 0);
       logStage("register", "tx_rollback", txStartedAt, getSafeDbErrorCode(error));
       if (error?.code === "23505") {
-        return res.status(409).json({ error: "Ya existe una cuenta con ese correo." });
+        return res.status(409).json({
+          error: "No se pudo crear la cuenta con ese correo. Si ya tienes cuenta en NEXUS, inicia sesi\xF3n con Google o con tu contrase\xF1a."
+        });
       }
       throw error;
     }
-    setSessionCookie(req, res, token);
-    return res.status(201).json({ authenticated: true, profileCompleted: false });
+    if (devBypass) {
+      setSessionCookie(req, res, sessionToken);
+      return res.status(201).json({
+        registered: true,
+        authenticated: true,
+        verificationRequired: false,
+        devBypass: true,
+        emailSent: false,
+        profileCompleted: false,
+        message: "Tu cuenta de NEXUS est\xE1 lista. Ya puedes ingresar a tu espacio de planificaci\xF3n."
+      });
+    }
+    let emailSent = false;
+    if (isEmailVerificationConfigured()) {
+      try {
+        await sendVerificationEmail(email, req, rawVerifyToken);
+        emailSent = true;
+      } catch (mailError) {
+        console.error("[AUTH][register] Error enviando correo de verificaci\xF3n:", {
+          code: getSafeDbErrorCode(mailError)
+        });
+      }
+    } else {
+      console.warn("[AUTH][register] Servicio de correo no configurado (RESEND_API_KEY / MAIL_FROM).");
+    }
+    return res.status(201).json({
+      registered: true,
+      authenticated: false,
+      verificationRequired: true,
+      devBypass: false,
+      emailSent,
+      message: emailSent ? "Revisa tu correo para activar tu cuenta." : "No pudimos enviar el correo de activaci\xF3n en este momento. Intenta reenviarlo m\xE1s tarde."
+    });
   } catch (error) {
     return handleAuthError("register", error, res, "No se pudo crear la cuenta.");
   } finally {
     client?.release();
   }
 });
-router.post("/login", validateOrigin(false), async (req, res) => {
+router.post("/login", loginLimiter, validateOrigin(false), async (req, res) => {
   const email = String(req.body?.email || "").trim().toLowerCase();
   const password = String(req.body?.password || "");
   if (!email || !password) {
@@ -45043,7 +45601,7 @@ router.post("/login", validateOrigin(false), async (req, res) => {
     ensureSessionSecretConfigured();
     const lookupStartedAt = Date.now();
     const result = await pool.query(
-      `SELECT u.id, ai.password_hash
+      `SELECT u.id, u.email_verified_at, ai.password_hash
          FROM users u
          JOIN auth_identities ai ON ai.user_id = u.id AND ai.provider = 'email'
         WHERE u.email_normalized = $1 AND u.status = 'active'
@@ -45059,6 +45617,17 @@ router.post("/login", validateOrigin(false), async (req, res) => {
     logStage("login", "bcrypt_compare", compareStartedAt, passwordMatches ? "match" : "mismatch");
     if (!passwordMatches) {
       return res.status(401).json({ error: "Correo o contrase\xF1a incorrectos." });
+    }
+    if (!result.rows[0].email_verified_at) {
+      if (isEmailVerificationBypassEnabled()) {
+        logStage("login", "dev_email_verification_bypass", lookupStartedAt, "allowed_dev_only");
+      } else {
+        logStage("login", "blocked_unverified_email", lookupStartedAt, "email_not_verified_403");
+        return res.status(403).json({
+          code: "EMAIL_NOT_VERIFIED",
+          error: "Debes verificar tu correo electr\xF3nico antes de iniciar sesi\xF3n. Revisa tu bandeja de entrada o solicita un nuevo enlace."
+        });
+      }
     }
     const userId = String(result.rows[0].id);
     const connectStartedAt = Date.now();
@@ -45091,7 +45660,36 @@ router.post("/login", validateOrigin(false), async (req, res) => {
   }
 });
 var VALID_GOOGLE_ISSUERS = /* @__PURE__ */ new Set(["https://accounts.google.com", "accounts.google.com"]);
-router.post("/google", validateOrigin(false), async (req, res) => {
+async function verifyGoogleIdToken(credential, googleClientId, flow) {
+  const verifyStartedAt = Date.now();
+  const verifier = process.env.GOOGLE_CLIENT_ID ? googleClient : new OAuth2Client(googleClientId);
+  const ticket = await verifier.verifyIdToken({
+    idToken: credential,
+    audience: googleClientId
+  });
+  const payload = ticket.getPayload();
+  const issuerOk = Boolean(payload?.iss && VALID_GOOGLE_ISSUERS.has(payload.iss));
+  const audienceOk = payload?.aud === googleClientId;
+  const expiryOk = typeof payload?.exp === "number" && payload.exp * 1e3 > Date.now();
+  const emailNormalized = typeof payload?.email === "string" ? payload.email.trim().toLowerCase() : "";
+  const emailOk = /^\S+@\S+\.\S+$/.test(emailNormalized);
+  const emailVerifiedOk = payload?.email_verified === true;
+  const subOk = typeof payload?.sub === "string" && payload.sub.trim().length > 0;
+  logStage(
+    flow,
+    "verify_id_token",
+    verifyStartedAt,
+    issuerOk && audienceOk && expiryOk && emailOk && emailVerifiedOk && subOk ? "verified" : "invalid_claims"
+  );
+  if (!issuerOk || !audienceOk || !expiryOk || !subOk) {
+    return { ok: false, status: 401, error: "La credencial de Google no es v\xE1lida o expir\xF3." };
+  }
+  if (!emailOk || !emailVerifiedOk) {
+    return { ok: false, status: 401, error: "La cuenta de Google no tiene un correo verificado." };
+  }
+  return { ok: true, identity: { sub: payload.sub.trim(), emailNormalized } };
+}
+router.post("/google", googleLimiter, validateOrigin(false), async (req, res) => {
   const credential = typeof req.body?.credential === "string" ? req.body.credential.trim() : "";
   const googleClientId = String(process.env.GOOGLE_CLIENT_ID || "").trim();
   if (!googleClientId) {
@@ -45104,33 +45702,11 @@ router.post("/google", validateOrigin(false), async (req, res) => {
   try {
     ensureDatabaseConfigured();
     ensureSessionSecretConfigured();
-    const verifyStartedAt = Date.now();
-    const verifier = process.env.GOOGLE_CLIENT_ID ? googleClient : new OAuth2Client(googleClientId);
-    const ticket = await verifier.verifyIdToken({
-      idToken: credential,
-      audience: googleClientId
-    });
-    const payload = ticket.getPayload();
-    const issuerOk = Boolean(payload?.iss && VALID_GOOGLE_ISSUERS.has(payload.iss));
-    const audienceOk = payload?.aud === googleClientId;
-    const expiryOk = typeof payload?.exp === "number" && payload.exp * 1e3 > Date.now();
-    const emailNormalized = typeof payload?.email === "string" ? payload.email.trim().toLowerCase() : "";
-    const emailOk = /^\S+@\S+\.\S+$/.test(emailNormalized);
-    const emailVerifiedOk = payload?.email_verified === true;
-    const subOk = typeof payload?.sub === "string" && payload.sub.trim().length > 0;
-    logStage(
-      "google",
-      "verify_id_token",
-      verifyStartedAt,
-      issuerOk && audienceOk && expiryOk && emailOk && emailVerifiedOk && subOk ? "verified" : "invalid_claims"
-    );
-    if (!issuerOk || !audienceOk || !expiryOk || !subOk) {
-      return res.status(401).json({ error: "La credencial de Google no es v\xE1lida o expir\xF3." });
+    const verified = await verifyGoogleIdToken(credential, googleClientId, "google");
+    if (!verified.ok) {
+      return res.status(verified.status).json({ error: verified.error });
     }
-    if (!emailOk || !emailVerifiedOk) {
-      return res.status(401).json({ error: "La cuenta de Google no tiene un correo verificado." });
-    }
-    const googleSub = payload.sub.trim();
+    const { sub: googleSub, emailNormalized } = verified.identity;
     const connectStartedAt = Date.now();
     client = await pool.connect();
     logStage("google", "db_connect", connectStartedAt);
@@ -45164,13 +45740,21 @@ router.post("/google", validateOrigin(false), async (req, res) => {
         }
       } else {
         const existingUser = await client.query(
-          "SELECT id, status, email_verified_at FROM users WHERE email_normalized = $1 LIMIT 1",
+          "SELECT id, status, email_verified_at FROM users WHERE email_normalized = $1 LIMIT 1 FOR UPDATE",
           [emailNormalized]
         );
         if (existingUser.rowCount) {
           if (existingUser.rows[0].status !== "active") {
             await client.query("ROLLBACK").catch(() => void 0);
             return res.status(403).json({ error: "Esta cuenta se encuentra desactivada." });
+          }
+          if (!existingUser.rows[0].email_verified_at) {
+            await client.query("ROLLBACK").catch(() => void 0);
+            logStage("google", "link_blocked", txStartedAt, "unverified_existing_email");
+            return res.status(409).json({
+              code: "ACCOUNT_LINK_REQUIRED",
+              error: "Ya existe una cuenta registrada con este correo cuya propiedad a\xFAn no ha sido verificada. Inicia sesi\xF3n con tu correo y contrase\xF1a y vincula Google desde Mi perfil."
+            });
           }
           userId = String(existingUser.rows[0].id);
           const existingGoogleForUser = await client.query(
@@ -45185,12 +45769,6 @@ router.post("/google", validateOrigin(false), async (req, res) => {
             });
           }
           linkedExisting = true;
-          if (!existingUser.rows[0].email_verified_at) {
-            await client.query(
-              "UPDATE users SET email_verified_at = NOW(), updated_at = NOW() WHERE id = $1",
-              [userId]
-            );
-          }
         } else {
           const created = await client.query(
             `INSERT INTO users (email, email_normalized, status, email_verified_at)
@@ -45237,7 +45815,7 @@ router.post("/google", validateOrigin(false), async (req, res) => {
       logStage("google", "tx_rollback", txStartedAt, getSafeDbErrorCode(error));
       if (error?.code === "23505") {
         return res.status(409).json({
-          error: "No se pudo completar la vinculaci\xF3n por un conflicto de cuenta existente. Intenta nuevamente."
+          error: "Se detect\xF3 un conflicto al vincular la cuenta. Intenta nuevamente."
         });
       }
       throw error;
@@ -45259,16 +45837,559 @@ router.post("/google", validateOrigin(false), async (req, res) => {
     client?.release();
   }
 });
+router.post("/link-google", googleLimiter, validateOrigin(true), async (req, res) => {
+  const credential = typeof req.body?.credential === "string" ? req.body.credential.trim() : "";
+  const googleClientId = String(process.env.GOOGLE_CLIENT_ID || "").trim();
+  if (!googleClientId) {
+    return res.status(503).json({ error: "La vinculaci\xF3n con Google a\xFAn no est\xE1 configurada en el servidor." });
+  }
+  if (!credential) {
+    return res.status(400).json({ error: "No se recibi\xF3 la credencial de Google." });
+  }
+  let client = null;
+  try {
+    ensureDatabaseConfigured();
+    ensureSessionSecretConfigured();
+    const user = await getCurrentUser(req, "link_google");
+    if (!user) {
+      return res.status(401).json({ error: "Inicia sesi\xF3n para vincular tu cuenta de Google." });
+    }
+    const verified = await verifyGoogleIdToken(credential, googleClientId, "link_google");
+    if (!verified.ok) {
+      return res.status(verified.status).json({ error: verified.error });
+    }
+    const { sub: googleSub, emailNormalized } = verified.identity;
+    const sessionEmail = String(user.email_normalized || user.email || "").trim().toLowerCase();
+    if (emailNormalized !== sessionEmail) {
+      return res.status(409).json({
+        error: "El correo de la cuenta de Google seleccionada no coincide con el correo de tu cuenta NEXUS."
+      });
+    }
+    client = await pool.connect();
+    const txStartedAt = Date.now();
+    let alreadyLinked = false;
+    try {
+      await client.query("BEGIN");
+      await client.query("SELECT id FROM users WHERE id = $1 FOR UPDATE", [user.id]);
+      const bySub = await client.query(
+        "SELECT user_id FROM auth_identities WHERE provider = 'google' AND provider_subject = $1 LIMIT 1",
+        [googleSub]
+      );
+      if (bySub.rowCount && String(bySub.rows[0].user_id) !== String(user.id)) {
+        await client.query("ROLLBACK").catch(() => void 0);
+        return res.status(409).json({ error: "Esta cuenta de Google ya est\xE1 vinculada a otro usuario." });
+      }
+      const byUser = await client.query(
+        "SELECT provider_subject FROM auth_identities WHERE user_id = $1 AND provider = 'google' LIMIT 1",
+        [user.id]
+      );
+      if (byUser.rowCount) {
+        if (String(byUser.rows[0].provider_subject) !== googleSub) {
+          await client.query("ROLLBACK").catch(() => void 0);
+          return res.status(409).json({ error: "Tu cuenta ya est\xE1 vinculada a otra cuenta de Google distinta." });
+        }
+        alreadyLinked = true;
+      } else {
+        await client.query(
+          `INSERT INTO auth_identities (user_id, provider, provider_subject)
+           VALUES ($1, 'google', $2)
+           ON CONFLICT (provider, provider_subject) DO NOTHING`,
+          [user.id, googleSub]
+        );
+        const confirm = await client.query(
+          "SELECT user_id FROM auth_identities WHERE provider = 'google' AND provider_subject = $1 LIMIT 1",
+          [googleSub]
+        );
+        if (!confirm.rowCount || String(confirm.rows[0].user_id) !== String(user.id)) {
+          await client.query("ROLLBACK").catch(() => void 0);
+          return res.status(409).json({ error: "Esta cuenta de Google ya est\xE1 vinculada a otro usuario." });
+        }
+      }
+      await client.query(
+        "UPDATE users SET email_verified_at = COALESCE(email_verified_at, NOW()), updated_at = NOW() WHERE id = $1",
+        [user.id]
+      );
+      await client.query("COMMIT");
+      logStage("link_google", "tx_commit", txStartedAt, alreadyLinked ? "already_linked" : "linked");
+    } catch (error) {
+      await client.query("ROLLBACK").catch(() => void 0);
+      logStage("link_google", "tx_rollback", txStartedAt, getSafeDbErrorCode(error));
+      if (error?.code === "23505") {
+        return res.status(409).json({ error: "Conflicto de vinculaci\xF3n. Intenta nuevamente." });
+      }
+      throw error;
+    }
+    return res.status(200).json({ ok: true, alreadyLinked });
+  } catch (error) {
+    if (error instanceof AuthConfigError || isTimeoutError(error)) {
+      return handleAuthError("link_google", error, res, "No se pudo vincular tu cuenta de Google.");
+    }
+    console.error("[AUTH][link_google] Fallo al validar credencial:", { code: getSafeDbErrorCode(error) });
+    return res.status(401).json({ error: "No se pudo validar tu cuenta de Google." });
+  } finally {
+    client?.release();
+  }
+});
+router.post("/set-password", googleLimiter, validateOrigin(true), async (req, res) => {
+  const password = String(req.body?.password || "");
+  const confirmPassword = typeof req.body?.confirmPassword === "string" ? req.body.confirmPassword : password;
+  if (password.length < 10) {
+    return res.status(400).json({ error: "La contrase\xF1a debe tener al menos 10 caracteres." });
+  }
+  if (password !== confirmPassword) {
+    return res.status(400).json({ error: "Las contrase\xF1as no coinciden." });
+  }
+  let client = null;
+  try {
+    ensureDatabaseConfigured();
+    ensureSessionSecretConfigured();
+    const user = await getCurrentUser(req, "set_password");
+    if (!user) {
+      return res.status(401).json({ error: "Inicia sesi\xF3n para configurar una contrase\xF1a." });
+    }
+    if (!user.email_verified_at) {
+      return res.status(403).json({
+        error: "Verifica primero la propiedad de tu correo electr\xF3nico antes de agregar una contrase\xF1a."
+      });
+    }
+    const hashStartedAt = Date.now();
+    const passwordHash = await hashPassword(password);
+    logStage("set_password", "bcrypt_hash", hashStartedAt);
+    client = await pool.connect();
+    const txStartedAt = Date.now();
+    try {
+      await client.query("BEGIN");
+      await client.query("SELECT id FROM users WHERE id = $1 FOR UPDATE", [user.id]);
+      const existing = await client.query(
+        "SELECT password_hash FROM auth_identities WHERE user_id = $1 AND provider = 'email' LIMIT 1",
+        [user.id]
+      );
+      if (existing.rowCount && existing.rows[0].password_hash) {
+        await client.query("ROLLBACK").catch(() => void 0);
+        return res.status(409).json({
+          error: "Esta cuenta ya tiene una contrase\xF1a configurada."
+        });
+      }
+      if (existing.rowCount) {
+        const updated = await client.query(
+          `UPDATE auth_identities
+              SET password_hash = $1
+            WHERE user_id = $2 AND provider = 'email' AND password_hash IS NULL`,
+          [passwordHash, user.id]
+        );
+        if (!updated.rowCount) {
+          await client.query("ROLLBACK").catch(() => void 0);
+          return res.status(409).json({ error: "Esta cuenta ya tiene una contrase\xF1a configurada." });
+        }
+      } else {
+        const emailNorm = String(user.email_normalized || user.email || "").trim().toLowerCase();
+        await client.query(
+          `INSERT INTO auth_identities (user_id, provider, provider_subject, password_hash)
+           VALUES ($1, 'email', $2, $3)`,
+          [user.id, emailNorm, passwordHash]
+        );
+      }
+      await client.query("COMMIT");
+      logStage("set_password", "tx_commit", txStartedAt);
+    } catch (error) {
+      await client.query("ROLLBACK").catch(() => void 0);
+      logStage("set_password", "tx_rollback", txStartedAt, getSafeDbErrorCode(error));
+      if (error?.code === "23505") {
+        return res.status(409).json({ error: "Esta cuenta ya tiene una contrase\xF1a configurada." });
+      }
+      throw error;
+    }
+    return res.status(200).json({ ok: true });
+  } catch (error) {
+    return handleAuthError("set_password", error, res, "No se pudo configurar la contrase\xF1a.");
+  } finally {
+    client?.release();
+  }
+});
+router.post("/change-password", googleLimiter, validateOrigin(true), async (req, res) => {
+  const currentPassword = String(req.body?.currentPassword || "");
+  const newPassword = String(req.body?.newPassword || "");
+  const confirmPassword = typeof req.body?.confirmPassword === "string" ? req.body.confirmPassword : "";
+  if (!currentPassword) {
+    return res.status(400).json({ error: "Ingresa tu contrase\xF1a actual." });
+  }
+  if (newPassword.length < 10) {
+    return res.status(400).json({ error: "La nueva contrase\xF1a debe tener al menos 10 caracteres." });
+  }
+  if (newPassword !== confirmPassword) {
+    return res.status(400).json({ error: "La confirmaci\xF3n de la nueva contrase\xF1a no coincide." });
+  }
+  if (newPassword === currentPassword) {
+    return res.status(400).json({ error: "La nueva contrase\xF1a debe ser diferente a la actual." });
+  }
+  let client = null;
+  try {
+    ensureDatabaseConfigured();
+    ensureSessionSecretConfigured();
+    const user = await getCurrentUser(req, "change_password");
+    if (!user) {
+      return res.status(401).json({ error: "Inicia sesi\xF3n para cambiar tu contrase\xF1a." });
+    }
+    const identity = await pool.query(
+      "SELECT password_hash FROM auth_identities WHERE user_id = $1 AND provider = 'email' LIMIT 1",
+      [user.id]
+    );
+    if (!identity.rowCount || !identity.rows[0].password_hash) {
+      return res.status(409).json({
+        error: "Esta cuenta a\xFAn no tiene una contrase\xF1a configurada. Usa \xABCrear contrase\xF1a\xBB."
+      });
+    }
+    const currentMatches = await verifyPassword(currentPassword, identity.rows[0].password_hash);
+    if (!currentMatches) {
+      return res.status(401).json({ error: "La contrase\xF1a actual no es correcta." });
+    }
+    const hashStartedAt = Date.now();
+    const passwordHash = await hashPassword(newPassword);
+    logStage("change_password", "bcrypt_hash", hashStartedAt);
+    const currentToken = readCookie(req, SESSION_COOKIE);
+    const currentTokenHash = currentToken ? hashToken(currentToken) : "";
+    client = await pool.connect();
+    const txStartedAt = Date.now();
+    try {
+      await client.query("BEGIN");
+      await client.query("SELECT id FROM users WHERE id = $1 FOR UPDATE", [user.id]);
+      const updated = await client.query(
+        `UPDATE auth_identities
+            SET password_hash = $1
+          WHERE user_id = $2 AND provider = 'email' AND password_hash IS NOT NULL`,
+        [passwordHash, user.id]
+      );
+      if (!updated.rowCount) {
+        await client.query("ROLLBACK").catch(() => void 0);
+        return res.status(409).json({ error: "No se encontr\xF3 una contrase\xF1a configurada para actualizar." });
+      }
+      if (currentTokenHash) {
+        await client.query("DELETE FROM sessions WHERE user_id = $1 AND token_hash <> $2", [
+          user.id,
+          currentTokenHash
+        ]);
+      }
+      await client.query("COMMIT");
+      logStage("change_password", "tx_commit", txStartedAt);
+    } catch (error) {
+      await client.query("ROLLBACK").catch(() => void 0);
+      logStage("change_password", "tx_rollback", txStartedAt, getSafeDbErrorCode(error));
+      throw error;
+    }
+    return res.status(200).json({ ok: true, message: "Tu contrase\xF1a se actualiz\xF3 correctamente." });
+  } catch (error) {
+    return handleAuthError("change_password", error, res, "No se pudo cambiar la contrase\xF1a.");
+  } finally {
+    client?.release();
+  }
+});
+async function handleRequestEmailVerification(req, res) {
+  const genericMsg = "Si el correo corresponde a una cuenta pendiente de verificaci\xF3n, enviaremos un enlace de confirmaci\xF3n.";
+  let client = null;
+  try {
+    ensureDatabaseConfigured();
+    ensureSessionSecretConfigured();
+    await ensureAuthActionTokensTable();
+    const sessionUser = await getCurrentUser(req, "request_verify");
+    if (sessionUser) {
+      if (sessionUser.email_verified_at) {
+        return res.status(200).json({ ok: true, alreadyVerified: true, message: "Tu correo ya est\xE1 verificado." });
+      }
+      if (!isEmailVerificationConfigured()) {
+        return res.status(503).json({
+          error: "El env\xEDo de correos de verificaci\xF3n a\xFAn no est\xE1 configurado en el servidor."
+        });
+      }
+      const emailNorm = String(sessionUser.email_normalized || sessionUser.email || "").trim().toLowerCase();
+      client = await pool.connect();
+      let rawToken = "";
+      try {
+        await client.query("BEGIN");
+        rawToken = await createActionToken(client, String(sessionUser.id), "verify_email");
+        await client.query("COMMIT");
+      } catch (err) {
+        await client.query("ROLLBACK").catch(() => void 0);
+        throw err;
+      }
+      await sendVerificationEmail(emailNorm, req, rawToken);
+      return res.status(200).json({
+        ok: true,
+        message: "Enviamos un nuevo enlace de verificaci\xF3n a tu correo electr\xF3nico (v\xE1lido por 30 minutos)."
+      });
+    }
+    const email = typeof req.body?.email === "string" ? req.body.email.trim().toLowerCase() : "";
+    if (/^\S+@\S+\.\S+$/.test(email) && isEmailVerificationConfigured()) {
+      const lookup = await pool.query(
+        `SELECT id, email_verified_at
+           FROM users
+          WHERE email_normalized = $1 AND status = 'active'
+          LIMIT 1`,
+        [email]
+      );
+      if (lookup.rowCount && !lookup.rows[0].email_verified_at) {
+        client = await pool.connect();
+        let rawToken = "";
+        try {
+          await client.query("BEGIN");
+          rawToken = await createActionToken(client, String(lookup.rows[0].id), "verify_email");
+          await client.query("COMMIT");
+        } catch (err) {
+          await client.query("ROLLBACK").catch(() => void 0);
+          throw err;
+        }
+        await sendVerificationEmail(email, req, rawToken).catch((err) => {
+          console.error("[AUTH][request_verify] Fallo enviando correo:", { code: getSafeDbErrorCode(err) });
+        });
+      }
+    }
+    return res.status(200).json({ ok: true, message: genericMsg });
+  } catch (error) {
+    if (error instanceof AuthConfigError || isTimeoutError(error)) {
+      return handleAuthError("request_verify", error, res, "No se pudo procesar la solicitud.");
+    }
+    console.error("[AUTH][request_verify] Error controlado:", { code: getSafeDbErrorCode(error) });
+    return res.status(500).json({ error: "No se pudo enviar el correo de verificaci\xF3n." });
+  } finally {
+    client?.release();
+  }
+}
+router.post("/request-email-verification", emailActionLimiter, validateOrigin(false), handleRequestEmailVerification);
+router.post("/resend-verification", emailActionLimiter, validateOrigin(false), handleRequestEmailVerification);
+router.post("/verify-email", tokenVerifyLimiter, validateOrigin(false), async (req, res) => {
+  const token = typeof req.body?.token === "string" ? req.body.token.trim() : "";
+  if (!token || token.length < 16) {
+    return res.status(400).json({ error: "Enlace de verificaci\xF3n inv\xE1lido." });
+  }
+  let client = null;
+  try {
+    ensureDatabaseConfigured();
+    ensureSessionSecretConfigured();
+    await ensureAuthActionTokensTable();
+    client = await pool.connect();
+    const txStartedAt = Date.now();
+    try {
+      await client.query("BEGIN");
+      const consumed = await consumeActionToken(client, token, "verify_email");
+      if (!consumed.ok) {
+        await client.query("ROLLBACK").catch(() => void 0);
+        const msg = consumed.reason === "used" ? "Este enlace de verificaci\xF3n ya fue utilizado. Si tu correo a\xFAn no est\xE1 verificado, solicita uno nuevo." : consumed.reason === "expired" ? "Este enlace de verificaci\xF3n ha expirado (validez de 30 minutos). Solicita un nuevo enlace." : "El enlace de verificaci\xF3n no es v\xE1lido.";
+        return res.status(400).json({ code: `TOKEN_${consumed.reason.toUpperCase()}`, error: msg });
+      }
+      const result = await client.query(
+        `UPDATE users
+            SET email_verified_at = COALESCE(email_verified_at, NOW()), updated_at = NOW()
+          WHERE id = $1 AND status = 'active'
+          RETURNING id`,
+        [consumed.userId]
+      );
+      if (!result.rowCount) {
+        await client.query("ROLLBACK").catch(() => void 0);
+        return res.status(400).json({ error: "La cuenta asociada a este enlace no se encuentra activa." });
+      }
+      await client.query("COMMIT");
+      logStage("verify_email", "tx_commit", txStartedAt, "verified");
+    } catch (err) {
+      await client.query("ROLLBACK").catch(() => void 0);
+      logStage("verify_email", "tx_rollback", txStartedAt, getSafeDbErrorCode(err));
+      throw err;
+    }
+    return res.status(200).json({
+      ok: true,
+      message: "Correo electr\xF3nico verificado correctamente. Ya puedes iniciar sesi\xF3n."
+    });
+  } catch (error) {
+    return handleAuthError("verify_email", error, res, "No se pudo verificar el correo.");
+  } finally {
+    client?.release();
+  }
+});
+router.post("/forgot-password", emailActionLimiter, validateOrigin(false), async (req, res) => {
+  const unavailableMsg = "La recuperaci\xF3n por correo estar\xE1 disponible pr\xF3ximamente.";
+  if (!isPasswordRecoveryOperational()) {
+    return res.status(503).json({
+      ok: false,
+      recoveryAvailable: false,
+      code: "RECOVERY_UNAVAILABLE",
+      error: unavailableMsg
+    });
+  }
+  const genericMsg = "Si el correo corresponde a una cuenta activa en NEXUS, enviaremos un enlace para restablecer tu contrase\xF1a (v\xE1lido por 30 minutos).";
+  const email = typeof req.body?.email === "string" ? req.body.email.trim().toLowerCase() : "";
+  if (!/^\S+@\S+\.\S+$/.test(email)) {
+    return res.status(400).json({ error: "Ingresa un correo electr\xF3nico v\xE1lido." });
+  }
+  let client = null;
+  try {
+    ensureDatabaseConfigured();
+    ensureSessionSecretConfigured();
+    await ensureAuthActionTokensTable();
+    const lookup = await pool.query(
+      `SELECT id FROM users WHERE email_normalized = $1 AND status = 'active' LIMIT 1`,
+      [email]
+    );
+    if (lookup.rowCount) {
+      client = await pool.connect();
+      let rawToken = "";
+      try {
+        await client.query("BEGIN");
+        rawToken = await createActionToken(client, String(lookup.rows[0].id), "reset_password");
+        await client.query("COMMIT");
+      } catch (err) {
+        await client.query("ROLLBACK").catch(() => void 0);
+        throw err;
+      }
+      try {
+        await sendPasswordResetEmail(email, req, rawToken);
+      } catch (mailError) {
+        console.error("[AUTH][forgot_password] Fallo enviando correo:", { code: getSafeDbErrorCode(mailError) });
+        return res.status(503).json({
+          ok: false,
+          recoveryAvailable: false,
+          code: "RECOVERY_UNAVAILABLE",
+          error: unavailableMsg
+        });
+      }
+    }
+    return res.status(200).json({ ok: true, recoveryAvailable: true, message: genericMsg });
+  } catch (error) {
+    return handleAuthError("forgot_password", error, res, "No se pudo procesar la solicitud de recuperaci\xF3n.");
+  } finally {
+    client?.release();
+  }
+});
+router.post("/validate-reset-token", tokenVerifyLimiter, validateOrigin(false), async (req, res) => {
+  const token = typeof req.body?.token === "string" ? req.body.token.trim() : "";
+  if (!token || token.length < 16) {
+    return res.status(400).json({ valid: false, reason: "invalid", error: "El enlace de recuperaci\xF3n no es v\xE1lido." });
+  }
+  try {
+    ensureDatabaseConfigured();
+    ensureSessionSecretConfigured();
+    await ensureAuthActionTokensTable();
+    const state = await inspectActionToken(token, "reset_password");
+    if (!state.valid) {
+      const msg = state.reason === "used" ? "Este enlace de recuperaci\xF3n ya fue utilizado. Solicita uno nuevo si necesitas cambiar tu contrase\xF1a." : state.reason === "expired" ? "Este enlace de recuperaci\xF3n ha expirado (validez de 30 minutos). Solicita uno nuevo." : "El enlace de recuperaci\xF3n no es v\xE1lido.";
+      return res.status(400).json({ valid: false, reason: state.reason, error: msg });
+    }
+    return res.status(200).json({ valid: true });
+  } catch (error) {
+    return handleAuthError("validate_reset_token", error, res, "No se pudo validar el enlace de recuperaci\xF3n.");
+  }
+});
+router.post("/reset-password", tokenVerifyLimiter, validateOrigin(false), async (req, res) => {
+  const token = typeof req.body?.token === "string" ? req.body.token.trim() : "";
+  const password = String(req.body?.password || "");
+  const confirmPassword = typeof req.body?.confirmPassword === "string" ? req.body.confirmPassword : "";
+  if (!token || token.length < 16) {
+    return res.status(400).json({ error: "El enlace de recuperaci\xF3n no es v\xE1lido." });
+  }
+  if (password.length < 10) {
+    return res.status(400).json({ error: "La nueva contrase\xF1a debe tener al menos 10 caracteres." });
+  }
+  if (password !== confirmPassword) {
+    return res.status(400).json({ error: "Las contrase\xF1as no coinciden." });
+  }
+  let client = null;
+  try {
+    ensureDatabaseConfigured();
+    ensureSessionSecretConfigured();
+    await ensureAuthActionTokensTable();
+    const hashStartedAt = Date.now();
+    const passwordHash = await hashPassword(password);
+    logStage("reset_password", "bcrypt_hash", hashStartedAt);
+    client = await pool.connect();
+    const txStartedAt = Date.now();
+    try {
+      await client.query("BEGIN");
+      const consumed = await consumeActionToken(client, token, "reset_password");
+      if (!consumed.ok) {
+        await client.query("ROLLBACK").catch(() => void 0);
+        const msg = consumed.reason === "used" ? "Este enlace de recuperaci\xF3n ya fue utilizado. Solicita uno nuevo." : consumed.reason === "expired" ? "Este enlace de recuperaci\xF3n ha expirado (validez de 30 minutos). Solicita uno nuevo." : "El enlace de recuperaci\xF3n no es v\xE1lido.";
+        return res.status(400).json({ code: `TOKEN_${consumed.reason.toUpperCase()}`, error: msg });
+      }
+      const userRow = await client.query(
+        `SELECT id, email_normalized, status FROM users WHERE id = $1 LIMIT 1 FOR UPDATE`,
+        [consumed.userId]
+      );
+      if (!userRow.rowCount || userRow.rows[0].status !== "active") {
+        await client.query("ROLLBACK").catch(() => void 0);
+        return res.status(400).json({ error: "La cuenta asociada a este enlace no se encuentra activa." });
+      }
+      const emailNorm = String(userRow.rows[0].email_normalized || "").trim().toLowerCase();
+      const existingEmailIdentity = await client.query(
+        `SELECT id FROM auth_identities WHERE user_id = $1 AND provider = 'email' LIMIT 1`,
+        [consumed.userId]
+      );
+      if (existingEmailIdentity.rowCount) {
+        await client.query(
+          `UPDATE auth_identities SET password_hash = $1 WHERE user_id = $2 AND provider = 'email'`,
+          [passwordHash, consumed.userId]
+        );
+      } else {
+        await client.query(
+          `INSERT INTO auth_identities (user_id, provider, provider_subject, password_hash)
+           VALUES ($1, 'email', $2, $3)`,
+          [consumed.userId, emailNorm, passwordHash]
+        );
+      }
+      await client.query(
+        `UPDATE users
+            SET email_verified_at = COALESCE(email_verified_at, NOW()), updated_at = NOW()
+          WHERE id = $1`,
+        [consumed.userId]
+      );
+      const deletedSessions = await client.query("DELETE FROM sessions WHERE user_id = $1", [consumed.userId]);
+      await client.query("COMMIT");
+      logStage("reset_password", "tx_commit", txStartedAt, `sessions_revoked=${deletedSessions.rowCount || 0}`);
+    } catch (err) {
+      await client.query("ROLLBACK").catch(() => void 0);
+      logStage("reset_password", "tx_rollback", txStartedAt, getSafeDbErrorCode(err));
+      throw err;
+    }
+    clearSessionCookie(req, res);
+    return res.status(200).json({
+      ok: true,
+      message: "Tu contrase\xF1a se actualiz\xF3 correctamente y se cerraron todas las sesiones anteriores. Ahora puedes iniciar sesi\xF3n."
+    });
+  } catch (error) {
+    return handleAuthError("reset_password", error, res, "No se pudo actualizar la contrase\xF1a.");
+  } finally {
+    client?.release();
+  }
+});
 function cleanOptionalText(value, maxLen = 200) {
   if (typeof value !== "string") return null;
   const trimmed = value.trim();
   return trimmed ? trimmed.slice(0, maxLen) : null;
+}
+var ensureProfileGeoColumnsPromise = null;
+async function ensureTeacherProfileGeoColumns() {
+  if (!ensureProfileGeoColumnsPromise) {
+    ensureProfileGeoColumnsPromise = (async () => {
+      ensureDatabaseConfigured();
+      const startedAt = Date.now();
+      await pool.query(
+        `ALTER TABLE teacher_profiles
+           ADD COLUMN IF NOT EXISTS pais TEXT,
+           ADD COLUMN IF NOT EXISTS pais_codigo TEXT,
+           ADD COLUMN IF NOT EXISTS ubigeo_region TEXT,
+           ADD COLUMN IF NOT EXISTS ubigeo_provincia TEXT,
+           ADD COLUMN IF NOT EXISTS ubigeo_distrito TEXT`
+      );
+      logStage("schema", "teacher_profiles_geo_columns_ready", startedAt);
+    })().catch((err) => {
+      ensureProfileGeoColumnsPromise = null;
+      throw err;
+    });
+  }
+  return ensureProfileGeoColumnsPromise;
 }
 router.post("/profile", validateOrigin(true), async (req, res) => {
   const startedAt = Date.now();
   try {
     const user = await getCurrentUser(req, "profile");
     if (!user) return res.status(401).json({ error: "Inicia sesi\xF3n para actualizar tu perfil." });
+    await ensureTeacherProfileGeoColumns();
     const body = req.body || {};
     const nombres = typeof body.nombres === "string" ? body.nombres.trim().slice(0, 120) : "";
     const apellidos = typeof body.apellidos === "string" ? body.apellidos.trim().slice(0, 120) : "";
@@ -45282,24 +46403,82 @@ router.post("/profile", validateOrigin(true), async (req, res) => {
         body.areasCurriculares.map((x) => String(x).trim().slice(0, 100)).filter(Boolean)
       )
     ).slice(0, 20) : [];
+    const rawPaisCodigo = typeof body.paisCodigo === "string" ? body.paisCodigo.trim().toUpperCase() : "";
+    const matchedCountry = rawPaisCodigo ? findCountryByCode(rawPaisCodigo) : void 0;
+    if (rawPaisCodigo && !matchedCountry) {
+      return res.status(400).json({ error: "El pa\xEDs seleccionado no es v\xE1lido." });
+    }
+    const paisCodigo = matchedCountry ? matchedCountry.code : null;
+    const pais = matchedCountry ? matchedCountry.name : null;
+    let region = null;
+    let provincia = null;
+    let distrito = null;
+    let ubigeoRegion = null;
+    let ubigeoProvincia = null;
+    let ubigeoDistrito = null;
+    if (paisCodigo === DEFAULT_COUNTRY_CODE) {
+      const reqReg = typeof body.ubigeoRegion === "string" ? body.ubigeoRegion.trim() : "";
+      const reqProv = typeof body.ubigeoProvincia === "string" ? body.ubigeoProvincia.trim() : "";
+      const reqDist = typeof body.ubigeoDistrito === "string" ? body.ubigeoDistrito.trim() : "";
+      if (reqReg || reqProv || reqDist) {
+        const resolved = getPeruUbigeoHierarchy({
+          regionCode: reqReg || null,
+          provinciaCode: reqProv || null,
+          distritoCode: reqDist || null
+        });
+        if (reqReg && !resolved.regionCode) {
+          return res.status(400).json({ error: "La regi\xF3n seleccionada no pertenece al cat\xE1logo UBIGEO oficial." });
+        }
+        if (reqProv && (!resolved.provinciaCode || reqReg && !resolved.provinciaCode.startsWith(reqReg))) {
+          return res.status(400).json({ error: "La provincia seleccionada no corresponde a la regi\xF3n elegida." });
+        }
+        if (reqDist && (!resolved.distritoCode || reqProv && !resolved.distritoCode.startsWith(reqProv))) {
+          return res.status(400).json({ error: "El distrito seleccionado no corresponde a la provincia elegida." });
+        }
+        ubigeoRegion = resolved.regionCode || null;
+        region = resolved.regionName || null;
+        ubigeoProvincia = resolved.provinciaCode || null;
+        provincia = resolved.provinciaName || null;
+        ubigeoDistrito = resolved.distritoCode || null;
+        distrito = resolved.distritoName || null;
+      }
+    }
     const saveStartedAt = Date.now();
     await pool.query(
       `INSERT INTO teacher_profiles
-       (user_id, nombres, apellidos, telefono, region, provincia, distrito, institucion_educativa, codigo_modular, nivel_educativo, areas_curriculares, profile_completed_at)
-       VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,NOW())
-       ON CONFLICT (user_id) DO UPDATE SET nombres=EXCLUDED.nombres, apellidos=EXCLUDED.apellidos,
-       telefono=EXCLUDED.telefono, region=EXCLUDED.region, provincia=EXCLUDED.provincia,
-       distrito=EXCLUDED.distrito, institucion_educativa=EXCLUDED.institucion_educativa,
-       codigo_modular=EXCLUDED.codigo_modular, nivel_educativo=EXCLUDED.nivel_educativo,
-       areas_curriculares=EXCLUDED.areas_curriculares, profile_completed_at=NOW(), updated_at=NOW()`,
+       (user_id, nombres, apellidos, telefono, pais, pais_codigo, region, provincia, distrito, ubigeo_region, ubigeo_provincia, ubigeo_distrito, institucion_educativa, codigo_modular, nivel_educativo, areas_curriculares, profile_completed_at)
+       VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,NOW())
+       ON CONFLICT (user_id) DO UPDATE SET
+         nombres=EXCLUDED.nombres,
+         apellidos=EXCLUDED.apellidos,
+         telefono=EXCLUDED.telefono,
+         pais=EXCLUDED.pais,
+         pais_codigo=EXCLUDED.pais_codigo,
+         region=EXCLUDED.region,
+         provincia=EXCLUDED.provincia,
+         distrito=EXCLUDED.distrito,
+         ubigeo_region=EXCLUDED.ubigeo_region,
+         ubigeo_provincia=EXCLUDED.ubigeo_provincia,
+         ubigeo_distrito=EXCLUDED.ubigeo_distrito,
+         institucion_educativa=EXCLUDED.institucion_educativa,
+         codigo_modular=EXCLUDED.codigo_modular,
+         nivel_educativo=EXCLUDED.nivel_educativo,
+         areas_curriculares=EXCLUDED.areas_curriculares,
+         profile_completed_at=NOW(),
+         updated_at=NOW()`,
       [
         user.id,
         nombres,
         apellidos,
         cleanOptionalText(body.telefono, 40),
-        cleanOptionalText(body.region, 100),
-        cleanOptionalText(body.provincia, 100),
-        cleanOptionalText(body.distrito, 100),
+        pais,
+        paisCodigo,
+        region,
+        provincia,
+        distrito,
+        ubigeoRegion,
+        ubigeoProvincia,
+        ubigeoDistrito,
         cleanOptionalText(body.institucionEducativa, 200),
         cleanOptionalText(body.codigoModular, 40),
         niveles,
