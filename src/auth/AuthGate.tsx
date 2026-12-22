@@ -57,6 +57,23 @@ export function useAuth() {
 declare global { interface Window { google?: any } }
 
 const AUTH_TIMEOUT_MS = 15000;
+export const VISTA_PRINCIPAL_SESSION_KEY = 'nexus_vista_principal_v1';
+
+function setVistaInicialPostLogin() {
+  try {
+    window.sessionStorage.setItem(VISTA_PRINCIPAL_SESSION_KEY, 'planificador');
+  } catch {
+    // Ignorar si sessionStorage no está disponible en el entorno del navegador.
+  }
+}
+
+function clearVistaPrincipalSesion() {
+  try {
+    window.sessionStorage.removeItem(VISTA_PRINCIPAL_SESSION_KEY);
+  } catch {
+    // Ignorar si sessionStorage no está disponible en el entorno del navegador.
+  }
+}
 
 async function fetchAuth(url: string, options: RequestInit = {}, timeoutMs = AUTH_TIMEOUT_MS): Promise<Response> {
   const controller = new AbortController();
@@ -366,6 +383,7 @@ export default function AuthGate({ children }: { children: React.ReactNode }) {
           if (!result.ok) {
             throw new Error(data.error || `Error del servidor al iniciar con Google (${result.status}).`);
           }
+          setVistaInicialPostLogin();
           const session = await refreshSession();
           if (!session.authenticated) {
             throw new Error('Se validó tu cuenta de Google, pero el navegador no conservó la cookie de sesión. Recarga la página o habilita cookies.');
@@ -508,6 +526,7 @@ export default function AuthGate({ children }: { children: React.ReactNode }) {
         throw new Error(data.error || `El servidor respondió con estado ${response.status}.`);
       }
 
+      setVistaInicialPostLogin();
       const session = await refreshSession();
       if (!session.authenticated) {
         throw new Error(
@@ -525,6 +544,7 @@ export default function AuthGate({ children }: { children: React.ReactNode }) {
       setBusy(true);
       setError('');
       try {
+        setVistaInicialPostLogin();
         const session = await refreshSession();
         if (!session.authenticated) {
           setRegisterModal(null);
@@ -807,6 +827,7 @@ export default function AuthGate({ children }: { children: React.ReactNode }) {
       setCurrentPassword('');
       setNewPassword('');
       setConfirmNewPassword('');
+      clearVistaPrincipalSesion();
       setUser(null);
     } catch (e) {
       setError(e instanceof Error ? e.message : 'No se pudo cerrar la sesión.');

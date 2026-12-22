@@ -52,7 +52,6 @@ import {
 } from '../../lib/prompts';
 import {
   descargarDocumentoCurricularPDF,
-  generarNombreArchivoPorDefectoPDF,
   normalizarNombreArchivoPDF,
 } from '../../lib/pdf-generator';
 import {
@@ -102,8 +101,10 @@ import {
   construirArbolDeRamas,
 } from './components/SidebarArbolProyectos';
 import { TarjetaDocumentoRama } from './components/TarjetaDocumentoRama';
-import { PanelDocumentoCurricular } from './components/PanelDocumentoCurricular';
-import { ModalEditorCurricular } from './components/ModalEditorCurricular';
+import {
+  PanelDocumentoCurricular,
+  type ResultadoGuardadoDocumento,
+} from './components/PanelDocumentoCurricular';
 import { ModalRetroalimentacionBeta } from './components/ModalRetroalimentacionBeta';
 import { ModalRetroalimentacionObligatoria } from './components/ModalRetroalimentacionObligatoria';
 import { ModalConfiguradorCurricular } from './components/ModalConfiguradorCurricular';
@@ -111,7 +112,7 @@ import { ModalSeleccionProyectoRama } from './components/ModalSeleccionProyectoR
 import { NexusLogo } from './components/NexusLogo';
 import { MisPlanificacionesPage } from './components/MisPlanificacionesPage';
 import { NavigationDrawer } from './components/NavigationDrawer';
-import { useAuth } from '../../auth/AuthGate';
+import { useAuth, VISTA_PRINCIPAL_SESSION_KEY } from '../../auth/AuthGate';
 
 const MENSAJE_BLOQUEO_MULTITAREA =
   'Hay una generación en curso. Por favor espera unos segundos a que finalice para cambiar de proyecto o sección.';
@@ -265,7 +266,24 @@ export default function PlanificadorCurricularPage() {
   // 1. Estado del Sidebar (Escritorio vs Cajón Móvil), Beta y Retroalimentación
   const [sidebarAbierto, setSidebarAbierto] = useState<boolean>(false);
   const [sidebarMovilAbierto, setSidebarMovilAbierto] = useState<boolean>(false);
-  const [vistaPrincipal, setVistaPrincipal] = useState<'planificador' | 'mis-planificaciones'>('planificador');
+  const [vistaPrincipal, setVistaPrincipal] = useState<'planificador' | 'mis-planificaciones'>(
+    () => {
+      if (typeof window === 'undefined') return 'planificador';
+      try {
+        const saved = window.sessionStorage.getItem(VISTA_PRINCIPAL_SESSION_KEY);
+        return saved === 'mis-planificaciones' ? 'mis-planificaciones' : 'planificador';
+      } catch {
+        return 'planificador';
+      }
+    }
+  );
+  useEffect(() => {
+    try {
+      window.sessionStorage.setItem(VISTA_PRINCIPAL_SESSION_KEY, vistaPrincipal);
+    } catch {
+      // Ignorar si sessionStorage no está disponible.
+    }
+  }, [vistaPrincipal]);
   const [accionPendienteDesdePlanificaciones, setAccionPendienteDesdePlanificaciones] = useState<
     | { tipo: 'unidad'; proyectoId: string; unidadNumero: number }
     | { tipo: 'sesion'; proyectoId: string; unidadNumero: number; sesionNumero: number }
@@ -293,6 +311,7 @@ export default function PlanificadorCurricularPage() {
   const remoteLoadedForUserRef = useRef<string | null>(null);
   const lastFailedSyncActionRef = useRef<(() => Promise<void>) | null>(null);
   const paramSyncTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const toastPDFTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   // 2. Estado del Formulario Inicial y Parámetros del Proyecto PCA
   const [nivel, setNivel] = useState<NivelEducativoCNEB>(
@@ -356,24 +375,14 @@ export default function PlanificadorCurricularPage() {
   const [avisoExito, setAvisoExito] = useState<string | null>(null);
   const [mostrarAjustesContexto, setMostrarAjustesContexto] = useState<boolean>(false);
 
-  // 4. Estado del Modal de Edición / Descarga PDF
-  const [modalAbierto, setModalAbierto] = useState<boolean>(false);
-  const [pestanaModal, setPestanaModal] = useState<'descargar' | 'formulario' | 'json'>(
-    'descargar'
-  );
-  const [mensajeIdEnModal, setMensajeIdEnModal] = useState<string | null>(null);
-  const [documentoBorrador, setDocumentoBorrador] = useState<DocumentoCurricularCNEB | null>(
-    null
-  );
-  const [nombreArchivoPDF, setNombreArchivoPDF] = useState<string>('');
-  const [jsonBorrador, setJsonBorrador] = useState<string>('');
-  const [errorJsonBorrador, setErrorJsonBorrador] = useState<string | null>(null);
-  const [avisoGuardadoExito, setAvisoGuardadoExito] = useState<string | null>(null);
-  const [instruccionRegeneracionModal, setInstruccionRegeneracionModal] = useState<string>('');
-
-  // 5. Estado del Panel de Documento Curricular (Canvas / Inspector de Artefacto)
-  const [panelDocumentoAbierto, setPanelDocumentoAbierto] = useState<boolean>(true);
+  // 4. Estado del Visor Curricular Unificado (lectura, edición inline, PDF y JSON)
+  const [panelDocumentoAbierto, setPanelDocumentoAbierto] = useState<boolean>(false);
   const [panelDocumentoExpandido, setPanelDocumentoExpandido] = useState<boolean>(false);
+  const [abrirViewerEnEdicion, setAbrirViewerEnEdicion] = useState<boolean>(false);
+  const [toastModalPDF, setToastModalPDF] = useState<{
+    tipo: 'exito' | 'error';
+    mensaje: string;
+  } | null>(null);
   const [vistaMovilActiva, setVistaMovilActiva] = useState<'chat' | 'documento'>('documento');
   const [asistenteAbierto, setAsistenteAbierto] = useState<boolean>(false);
   const [anchoPanelDoc, setAnchoPanelDoc] = useState<number>(72); // Documento protagonista; el asistente ocupa el espacio restante
@@ -484,14 +493,20 @@ export default function PlanificadorCurricularPage() {
 
   const cargarEspacioDesdeCuenta = async (targetUserId: string) => {
     if (!targetUserId) return;
+    // Nunca restaurar modales ni visores temporales al iniciar sesión.
+    setModalConfiguradorAbierto(false);
+    setModalSeleccionRama(null);
+    setPanelDocumentoAbierto(false);
+    setPanelDocumentoExpandido(false);
+    setAbrirViewerEnEdicion(false);
+    setAsistenteAbierto(false);
+    setToastModalPDF(null);
+
     setSyncStatus('loading');
     setSyncError(null);
     setPendingConflicts([]);
     try {
       const { workspace, documents } = await fetchUserWorkspaceAndDocuments();
-      if (remoteLoadedForUserRef.current !== targetUserId && workspace?.clientWorkspaceId === undefined) {
-        // continuar normalmente
-      }
       const hydrated = rehydrateFromRemote(workspace, documents);
       const nextWorkspaceId =
         hydrated.clientWorkspaceId || `ws_u_${targetUserId.replace(/[^a-zA-Z0-9_-]/g, '')}`;
@@ -499,8 +514,12 @@ export default function PlanificadorCurricularPage() {
       setWorkspaceId(nextWorkspaceId);
       setHistorial(hydrated.historial);
       historialRef.current = hydrated.historial;
-      setConversacionActivaId(hydrated.conversacionActivaId);
-      setDocumentoEnfocadoId(hydrated.documentoEnfocadoId);
+      // Recuperar los documentos para el listado sin abrir automáticamente ningún visor o editor.
+      setConversacionActivaId(null);
+      setDocumentoEnfocadoId(null);
+      setPanelDocumentoAbierto(false);
+      setPanelDocumentoExpandido(false);
+      setAbrirViewerEnEdicion(false);
       setProyectosExpandidos(hydrated.proyectosExpandidos);
       setNivel(normalizeLevel(hydrated.parametrosFormulario.nivel));
       setGrado(hydrated.parametrosFormulario.grado);
@@ -513,6 +532,8 @@ export default function PlanificadorCurricularPage() {
       setUgel(hydrated.parametrosFormulario.ugel || '');
       setDocente(hydrated.parametrosFormulario.docente || '');
       setDirector(hydrated.parametrosFormulario.director || '');
+      // No cambiar vistaPrincipal al recuperar datos: un login nuevo inicia en Planificador
+      // y una recarga con sesión activa conserva la sección actual del usuario.
 
       docUpdatedAtMapRef.current = hydrated.docUpdatedAtMap;
       workspaceUpdatedAtRef.current = workspace?.updatedAt || null;
@@ -545,12 +566,25 @@ export default function PlanificadorCurricularPage() {
 
   // Cargar datos del usuario autenticado desde Neon PostgreSQL (sin tocar localStorage legacy)
   useEffect(() => {
-    if (!userId) return;
+    if (!userId) {
+      remoteLoadedForUserRef.current = null;
+      setConversacionActivaId(null);
+      setDocumentoEnfocadoId(null);
+      setPanelDocumentoAbierto(false);
+      setPanelDocumentoExpandido(false);
+      setAbrirViewerEnEdicion(false);
+      setAsistenteAbierto(false);
+      return;
+    }
     if (remoteLoadedForUserRef.current === userId) return;
     void cargarEspacioDesdeCuenta(userId);
     return () => {
       if (paramSyncTimerRef.current) {
         clearTimeout(paramSyncTimerRef.current);
+      }
+      if (toastPDFTimeoutRef.current) {
+        clearTimeout(toastPDFTimeoutRef.current);
+        toastPDFTimeoutRef.current = null;
       }
     };
   }, [userId]);
@@ -658,7 +692,7 @@ export default function PlanificadorCurricularPage() {
     nextDocumentoEnfocadoId?: string | null;
     nextProyectosExpandidos?: Record<string, boolean>;
     conflictStrategy?: 'reject' | 'keep_remote' | 'overwrite';
-  }): Promise<{ ok: boolean; conflicts: SyncDocumentResult[] }> => {
+  }): Promise<{ ok: boolean; conflicts: SyncDocumentResult[]; error?: string }> => {
     const wsId = workspaceId || defaultWorkspaceId;
     const docsPayload = extractProjectDocuments(
       params.proyecto,
@@ -727,7 +761,7 @@ export default function PlanificadorCurricularPage() {
           setSyncError(retryErr instanceof Error ? retryErr.message : msg);
         }
       };
-      return { ok: false, conflicts: [] };
+      return { ok: false, conflicts: [], error: msg };
     }
   };
 
@@ -1015,7 +1049,9 @@ export default function PlanificadorCurricularPage() {
 
   const handleAbrirDocumentoEnPanel = (documentoId: string) => {
     setDocumentoEnfocadoId(documentoId);
+    setAbrirViewerEnEdicion(false);
     setPanelDocumentoAbierto(true);
+    setPanelDocumentoExpandido(true);
     setAsistenteAbierto(false);
     setVistaMovilActiva('documento');
   };
@@ -1040,24 +1076,19 @@ export default function PlanificadorCurricularPage() {
     setVistaPrincipal('planificador');
     setConversacionActivaId(null);
     setDocumentoEnfocadoId(null);
+    setAbrirViewerEnEdicion(false);
     setPanelDocumentoAbierto(false);
     setPanelDocumentoExpandido(false);
     setPromptChatInput('');
     setErrorNotificacion(null);
   };
 
-  // Cerrar el lector devuelve al inicio del Planificador sin eliminar el historial.
-  // Si el documento se abrió desde Mis planificaciones, se conserva esa vista.
-  const handleCerrarModalLectura = () => {
-    setModalAbierto(false);
-    if (vistaPrincipal === 'planificador') {
-      setConversacionActivaId(null);
-      setDocumentoEnfocadoId(null);
-      setPanelDocumentoAbierto(false);
-      setPanelDocumentoExpandido(false);
-      setAsistenteAbierto(false);
-      setPromptChatInput('');
-    }
+  // Cerrar el visor curricular de forma controlada sin dejar estados transitorios abiertos.
+  const handleCerrarVisorDocumento = () => {
+    setAbrirViewerEnEdicion(false);
+    setPanelDocumentoExpandido(false);
+    setPanelDocumentoAbierto(false);
+    setVistaPrincipal('mis-planificaciones');
   };
 
   const handleAbrirConfiguradorPCA = () => {
@@ -2288,61 +2319,172 @@ export default function PlanificadorCurricularPage() {
   /**
    * Abrir modal de edición o descarga PDF
    */
-  const abrirModalDocumento = (
-    mensajeId: string,
+  const mostrarToastPDF = (tipo: 'exito' | 'error', mensaje: string) => {
+    setToastModalPDF({ tipo, mensaje });
+    if (toastPDFTimeoutRef.current) {
+      clearTimeout(toastPDFTimeoutRef.current);
+    }
+    toastPDFTimeoutRef.current = setTimeout(() => {
+      setToastModalPDF(null);
+    }, tipo === 'error' ? 5500 : 3500);
+  };
+
+  const buscarDocumentoCompletoPorId = (
+    docId?: string | null,
+    mensajeId?: string | null
+  ): { proyecto: ConversacionPlanificacion; mensajeId: string; documento: DocumentoCurricularCNEB } | null => {
+    for (const proyecto of historialRef.current) {
+      for (const msg of proyecto.mensajes) {
+        if (!msg.documento) continue;
+        if ((docId && msg.documento.id === docId) || (mensajeId && msg.id === mensajeId)) {
+          return { proyecto, mensajeId: msg.id, documento: msg.documento };
+        }
+      }
+    }
+    return null;
+  };
+
+  const handleExportarPDFDirecto = (
     doc: DocumentoCurricularCNEB,
-    modoInicial: 'descargar' | 'formulario' | 'json'
+    nombreArchivo?: string
   ) => {
     if (isGenerating) {
       mostrarAvisoBloqueoMultitarea();
       return;
     }
-    const copiaDoc = JSON.parse(JSON.stringify(doc)) as DocumentoCurricularCNEB;
-    setMensajeIdEnModal(mensajeId);
-    setDocumentoBorrador(copiaDoc);
-    setNombreArchivoPDF(generarNombreArchivoPorDefectoPDF(copiaDoc));
-    setJsonBorrador(JSON.stringify(copiaDoc, null, 2));
-    setErrorJsonBorrador(null);
-    setAvisoGuardadoExito(null);
-    setInstruccionRegeneracionModal('');
-    setPestanaModal(modoInicial);
-    setModalAbierto(true);
+    try {
+      const encontrado = buscarDocumentoCompletoPorId(doc.id);
+      const docCompleto = encontrado?.documento || doc;
+      if (!docCompleto || !docCompleto.tituloDocumento) {
+        throw new Error('El documento no contiene datos suficientes para generar el PDF.');
+      }
+      const nombreLimpio = normalizarNombreArchivoPDF(
+        nombreArchivo || docCompleto.nombreArchivoPDF,
+        docCompleto
+      );
+      descargarDocumentoCurricularPDF(docCompleto, undefined, nombreLimpio);
+      mostrarToastPDF('exito', `PDF descargado correctamente: ${nombreLimpio}`);
+    } catch (error) {
+      const mensajeError =
+        error instanceof Error && error.message
+          ? error.message
+          : 'No se pudo generar el archivo PDF. Intenta nuevamente.';
+      setErrorNotificacion(`Error al exportar PDF: ${mensajeError}`);
+      mostrarToastPDF('error', `Error al exportar PDF: ${mensajeError}`);
+    }
+  };
+
+  const handleDescargarDocumentoJSON = (doc: DocumentoCurricularCNEB) => {
+    if (isGenerating) {
+      mostrarAvisoBloqueoMultitarea();
+      return;
+    }
+    try {
+      const encontrado = buscarDocumentoCompletoPorId(doc.id);
+      const docCompleto = encontrado?.documento || doc;
+      if (!docCompleto || !docCompleto.tituloDocumento) {
+        throw new Error('El documento no contiene datos válidos para exportar en JSON.');
+      }
+      const nombreBase = normalizarNombreArchivoPDF(
+        docCompleto.nombreArchivoPDF,
+        docCompleto
+      ).replace(/\.pdf$/i, '.json');
+      const blob = new Blob([JSON.stringify(docCompleto, null, 2)], {
+        type: 'application/json;charset=utf-8',
+      });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = nombreBase;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
+      mostrarToastPDF('exito', `JSON descargado correctamente: ${nombreBase}`);
+    } catch (error) {
+      const mensajeError =
+        error instanceof Error && error.message
+          ? error.message
+          : 'No se pudo descargar el documento JSON.';
+      mostrarToastPDF('error', `Error al descargar JSON: ${mensajeError}`);
+    }
+  };
+
+  const handleAbrirDocumentoDesdeTarjeta = (
+    mensajeId: string,
+    doc: DocumentoCurricularCNEB,
+    modoInicial: 'descargar' | 'formulario' | 'json' = 'descargar'
+  ) => {
+    if (isGenerating) {
+      mostrarAvisoBloqueoMultitarea();
+      return;
+    }
+    if (modoInicial === 'descargar') {
+      handleExportarPDFDirecto(doc);
+      return;
+    }
+    const encontrado = buscarDocumentoCompletoPorId(doc.id, mensajeId);
+    if (encontrado?.proyecto.id) {
+      setConversacionActivaId(encontrado.proyecto.id);
+    }
+    setDocumentoEnfocadoId(encontrado?.documento.id || doc.id);
+    setAbrirViewerEnEdicion(modoInicial === 'formulario');
+    setPanelDocumentoAbierto(true);
+    setPanelDocumentoExpandido(true);
+    setAsistenteAbierto(false);
+    setVistaMovilActiva('documento');
   };
 
   /**
-   * Guardar edición manual del modal y sincronizar datos institucionales en todas las ramas
+   * Guardar edición inline (contenido curricular o nombre de archivo PDF personalizado)
+   * actualizando siempre el mismo registro en Neon PostgreSQL (sin duplicar).
+   * Solo confirma éxito en la UI cuando el backend responde correctamente.
    */
-  const handleGuardarCambiosModal = (): DocumentoCurricularCNEB | null => {
-    if (!documentoBorrador || !mensajeIdEnModal || !conversacionActivaId) return null;
-
-    let docFinal = documentoBorrador;
-    if (pestanaModal === 'json') {
-      try {
-        docFinal = JSON.parse(jsonBorrador) as DocumentoCurricularCNEB;
-        setErrorJsonBorrador(null);
-        setDocumentoBorrador(docFinal);
-      } catch (e) {
-        setErrorJsonBorrador(
-          e instanceof Error ? e.message : 'El formato JSON ingresado no es válido.'
-        );
-        return null;
-      }
+  const handleGuardarDocumentoInline = async (
+    mensajeId: string,
+    docActualizado: DocumentoCurricularCNEB,
+    options?: { sincronizarInstitucional?: boolean }
+  ): Promise<ResultadoGuardadoDocumento> => {
+    const encontrado = buscarDocumentoCompletoPorId(docActualizado.id, mensajeId);
+    const proyectoObjetivo =
+      encontrado?.proyecto ||
+      historialRef.current.find((c) => c.id === conversacionActivaId) ||
+      null;
+    if (!proyectoObjetivo) {
+      return {
+        ok: false,
+        error: 'No se encontró el proyecto propietario de este documento.',
+      };
     }
 
-    const documentoPrevio = conversacionActiva?.mensajes.find(
-      (mensaje) => mensaje.id === mensajeIdEnModal
-    )?.documento;
-    docFinal = registrarEdicionesManuales(documentoPrevio, docFinal);
+    const documentoPrevio = encontrado?.documento;
+    const idCanonico = documentoPrevio?.id || docActualizado.id;
+    const sincronizarInstitucional = options?.sincronizarInstitucional !== false;
+
+    const docFinal: DocumentoCurricularCNEB = sincronizarInstitucional
+      ? {
+          ...registrarEdicionesManuales(documentoPrevio, docActualizado),
+          id: idCanonico,
+          ...(docActualizado.nombreArchivoPDF
+            ? { nombreArchivoPDF: docActualizado.nombreArchivoPDF }
+            : {}),
+        }
+      : {
+          ...(documentoPrevio || docActualizado),
+          id: idCanonico,
+          tituloDocumento: documentoPrevio?.tituloDocumento || docActualizado.tituloDocumento,
+          nombreArchivoPDF: docActualizado.nombreArchivoPDF,
+        };
 
     const fechaISO = new Date().toISOString();
     let proyectoEditado: ConversacionPlanificacion | null = null;
     const nextHistorial = historialRef.current.map((c) => {
-      if (c.id !== conversacionActivaId) return c;
+      if (c.id !== proyectoObjetivo.id) return c;
       const mensajesSincronizados = c.mensajes.map((m) => {
-        if (m.id === mensajeIdEnModal) {
+        if (m.id === mensajeId || m.documento?.id === idCanonico) {
           return { ...m, documento: docFinal };
         }
-        if (m.documento) {
+        if (sincronizarInstitucional && m.documento) {
           return {
             ...m,
             documento: {
@@ -2366,51 +2508,72 @@ export default function PlanificadorCurricularPage() {
         fechaActualizacion: fechaISO,
         mensajes: mensajesSincronizados,
         ultimoDocumento:
-          c.ultimoDocumento?.id === docFinal.id ? docFinal : c.ultimoDocumento,
+          c.ultimoDocumento?.id === idCanonico ? docFinal : c.ultimoDocumento,
       };
       return proyectoEditado;
     });
 
-    setHistorial(nextHistorial);
-    historialRef.current = nextHistorial;
-    setJsonBorrador(JSON.stringify(docFinal, null, 2));
-    setAvisoGuardadoExito('Guardando cambios en tu cuenta…');
-
-    if (proyectoEditado) {
-      void sincronizarProyectoCompleto({
-        proyecto: proyectoEditado,
-        nextHistorial,
-        nextConversacionActivaId: conversacionActivaId,
-        nextDocumentoEnfocadoId: docFinal.id,
-        conflictStrategy: 'overwrite',
-      }).then((res) => {
-        if (res.ok) {
-          setAvisoGuardadoExito('Cambios guardados y sincronizados en tu cuenta.');
-          setTimeout(() => setAvisoGuardadoExito(null), 3000);
-        } else {
-          setAvisoGuardadoExito(null);
-          setErrorNotificacion('Los cambios se aplicaron en pantalla, pero no se pudieron guardar en tu cuenta. Usa «Reintentar».');
-        }
-      });
+    if (!proyectoEditado) {
+      return {
+        ok: false,
+        error: 'No se pudo preparar la actualización del documento.',
+      };
     }
-    return docFinal;
-  };
 
-  const handleConfirmarExportacionPDF = () => {
-    const docActualizado = handleGuardarCambiosModal() || documentoBorrador;
-    if (!docActualizado) return;
-    const nombreLimpio = normalizarNombreArchivoPDF(nombreArchivoPDF, docActualizado);
-    descargarDocumentoCurricularPDF(docActualizado, undefined, nombreLimpio);
-    handleCerrarModalLectura();
-  };
+    if (!sincronizarInstitucional) {
+      setSyncStatus('saving');
+      setSyncError(null);
+      try {
+        const res = await upsertDocumentRemote({
+          clientDocumentId: idCanonico,
+          projectId: proyectoObjetivo.id,
+          documentType: docFinal.tipoDocumento,
+          educationalLevel: normalizeLevel(
+            docFinal.datosInformativos?.nivel || proyectoObjetivo.parametrosBase.nivel
+          ),
+          title: docFinal.tituloDocumento,
+          content: docFinal,
+          clientWorkspaceId: workspaceId || defaultWorkspaceId,
+          createWorkspaceIfMissing: true,
+          forceOverwrite: true,
+        });
+        docUpdatedAtMapRef.current[idCanonico] = res.document.updatedAt || null;
+        setHistorial(nextHistorial);
+        historialRef.current = nextHistorial;
+        setSyncStatus('synced');
+        setSyncError(null);
+        return { ok: true, documento: docFinal };
+      } catch (error) {
+        const msg =
+          error instanceof Error
+            ? error.message
+            : 'No se pudo guardar el nombre del archivo PDF en tu cuenta.';
+        setSyncStatus('error');
+        setSyncError(msg);
+        return { ok: false, error: msg };
+      }
+    }
 
-  const handleRegenerarEnMismaRamaModal = async () => {
-    if (!documentoBorrador || !mensajeIdEnModal) return;
-    const instruccion =
-      instruccionRegeneracionModal.trim() ||
-      'Profundizar las estrategias didácticas y criterios de evaluación manteniendo la coherencia del proyecto.';
-    setModalAbierto(false);
-    await handleRegenerarDocumentoActual(mensajeIdEnModal, documentoBorrador, instruccion);
+    const res = await sincronizarProyectoCompleto({
+      proyecto: proyectoEditado,
+      nextHistorial,
+      nextConversacionActivaId: proyectoObjetivo.id,
+      nextDocumentoEnfocadoId: idCanonico,
+      conflictStrategy: 'overwrite',
+    });
+
+    if (res.ok) {
+      setHistorial(nextHistorial);
+      historialRef.current = nextHistorial;
+      return { ok: true, documento: docFinal };
+    }
+
+    return {
+      ok: false,
+      error:
+        res.error ||
+        'No se pudieron guardar los cambios en tu cuenta. Tus ediciones siguen aquí para reintentar.',
+    };
   };
 
   // Calcular etiquetas de continuidad rápida para la barra inferior según la Rama Activa seleccionada
@@ -2770,11 +2933,12 @@ export default function PlanificadorCurricularPage() {
               }}
               localMigrationBanner={bannerMigracion}
               onAbrirDocumento={(proyectoId, documentoId) => {
-                const proyecto = historial.find((item) => item.id === proyectoId);
+                const proyecto = historialRef.current.find((item) => item.id === proyectoId);
                 const mensaje = proyecto?.mensajes.find((item) => item.documento?.id === documentoId);
                 if (!proyecto || !mensaje?.documento) return;
                 handleSeleccionarProyecto(proyectoId, documentoId);
                 setDocumentoEnfocadoId(documentoId);
+                setAbrirViewerEnEdicion(false);
                 setPanelDocumentoAbierto(true);
                 setPanelDocumentoExpandido(true);
                 setAsistenteAbierto(false);
@@ -2996,7 +3160,7 @@ export default function PlanificadorCurricularPage() {
                           }
                           onAbrirEnPanel={handleAbrirDocumentoEnPanel}
                           onAbrirArbolMovil={() => setMenuGeneralAbierto(true)}
-                          onAbrirModal={abrirModalDocumento}
+                          onAbrirModal={handleAbrirDocumentoDesdeTarjeta}
                           onNavegarADocumento={(docId) =>
                             handleNavegarARama(conversacionActiva.id, docId)
                           }
@@ -3352,7 +3516,7 @@ export default function PlanificadorCurricularPage() {
         ))}
       </div>
 
-      {/* MODAL UNIFICADO DE LECTURA: se monta fuera de las vistas para conservar el fondo de origen. */}
+      {/* VISOR UNIFICADO DE LECTURA Y EDICIÓN INLINE: independiente de ModalEditorCurricular. */}
       {panelDocumentoExpandido && panelDocumentoAbierto && docRamaActiva && conversacionActiva && (
         <PanelDocumentoCurricular
           abierto={true}
@@ -3362,21 +3526,16 @@ export default function PlanificadorCurricularPage() {
           mensajeId={mensajeRamaActiva?.id}
           arbolProyecto={arbolProyectoActivo}
           cargandoIA={isGenerating || bloqueoRetroalimentacionActivo}
-          onCerrar={() => {
-            setPanelDocumentoExpandido(false);
-            setPanelDocumentoAbierto(false);
-            // Al cerrar la lectura no se debe mostrar el visor antiguo a pantalla completa.
-            // Se vuelve a Mis planificaciones, que es el espacio estable de documentos.
-            setVistaPrincipal('mis-planificaciones');
-          }}
-          onToggleExpandir={() => {
-            setPanelDocumentoExpandido(false);
-            setPanelDocumentoAbierto(false);
-            setVistaPrincipal('mis-planificaciones');
-          }}
-          onAbrirModal={abrirModalDocumento}
+          iniciarEnEdicion={abrirViewerEnEdicion}
+          onEdicionIniciada={() => setAbrirViewerEnEdicion(false)}
+          onCerrar={handleCerrarVisorDocumento}
+          onToggleExpandir={handleCerrarVisorDocumento}
+          onGuardarDocumento={handleGuardarDocumentoInline}
+          onExportarPDF={handleExportarPDFDirecto}
+          onDescargarJSON={handleDescargarDocumentoJSON}
           onNavegarADocumento={(docId) => {
             setDocumentoEnfocadoId(docId);
+            setAbrirViewerEnEdicion(false);
             setPanelDocumentoAbierto(true);
             setPanelDocumentoExpandido(true);
           }}
@@ -3384,6 +3543,33 @@ export default function PlanificadorCurricularPage() {
           onGenerarORegenerarSesion={handleGenerarORegenerarSesion}
           onRegenerarDocumentoActual={handleRegenerarDocumentoActual}
         />
+      )}
+
+      {/* Notificación flotante por encima del visor/editor para resultados de exportación PDF */}
+      {toastModalPDF && (
+        <div
+          role={toastModalPDF.tipo === 'error' ? 'alert' : 'status'}
+          className={`fixed bottom-5 right-5 z-[110] max-w-md rounded-xl border px-4 py-3 text-xs font-semibold shadow-xl flex items-center gap-2.5 ${
+            toastModalPDF.tipo === 'error'
+              ? 'border-red-300 bg-red-50 text-red-900'
+              : 'border-emerald-300 bg-emerald-50 text-emerald-900'
+          }`}
+        >
+          {toastModalPDF.tipo === 'error' ? (
+            <AlertCircle className="h-4 w-4 shrink-0 text-red-700" />
+          ) : (
+            <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-700" />
+          )}
+          <span className="min-w-0 break-words">{toastModalPDF.mensaje}</span>
+          <button
+            type="button"
+            onClick={() => setToastModalPDF(null)}
+            className="ml-1 shrink-0 opacity-70 hover:opacity-100 cursor-pointer"
+            aria-label="Cerrar aviso"
+          >
+            <X className="h-3.5 w-3.5" />
+          </button>
+        </div>
       )}
 
       {/* ASISTENTE PROGRESIVO DE CONFIGURACIÓN CURRICULAR (FASE 3.3) */}
@@ -3440,27 +3626,7 @@ export default function PlanificadorCurricularPage() {
         }}
       />
 
-      {/* MODAL DE DESCARGA PDF PERSONALIZADA Y EDICIÓN SINCRONIZADA */}
-      <ModalEditorCurricular
-        abierto={modalAbierto}
-        documentoBorrador={documentoBorrador}
-        setDocumentoBorrador={setDocumentoBorrador}
-        pestanaModal={pestanaModal}
-        setPestanaModal={setPestanaModal}
-        nombreArchivoPDF={nombreArchivoPDF}
-        setNombreArchivoPDF={setNombreArchivoPDF}
-        jsonBorrador={jsonBorrador}
-        setJsonBorrador={setJsonBorrador}
-        errorJsonBorrador={errorJsonBorrador}
-        avisoGuardadoExito={avisoGuardadoExito}
-        instruccionRegeneracionModal={instruccionRegeneracionModal}
-        setInstruccionRegeneracionModal={setInstruccionRegeneracionModal}
-        cargandoIA={isGenerating || bloqueoRetroalimentacionActivo}
-        onCerrar={handleCerrarModalLectura}
-        onGuardarCambios={handleGuardarCambiosModal}
-        onConfirmarExportacionPDF={handleConfirmarExportacionPDF}
-        onRegenerarEnMismaRama={handleRegenerarEnMismaRamaModal}
-      />
+      {/* ModalEditorCurricular ya no forma parte del flujo de lectura, edición o exportación. */}
 
       {sobreNexusAbierto && (
         <div role="dialog" aria-modal="true" aria-labelledby="sobre-nexus-titulo" className="fixed inset-0 z-[60] flex items-center justify-center bg-[#101D49]/40 p-4 backdrop-blur-sm">

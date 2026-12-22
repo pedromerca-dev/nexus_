@@ -122,11 +122,17 @@ export function normalizarNombreArchivoPDF(
   nombrePersonalizado: string | undefined,
   documento: DocumentoCurricularCNEB
 ): string {
-  const limpio = (nombrePersonalizado || '').trim().replace(/[\\/:*?"<>|]+/g, '_');
-  if (!limpio) {
+  const sinExtension = (nombrePersonalizado || '')
+    .trim()
+    .replace(/\.pdf$/i, '')
+    .replace(/[\\/:*?"<>|\u0000-\u001f]+/g, '_')
+    .replace(/\s+/g, ' ')
+    .replace(/[. ]+$/g, '')
+    .trim();
+  if (!sinExtension) {
     return generarNombreArchivoPorDefectoPDF(documento);
   }
-  return limpio.toLowerCase().endsWith('.pdf') ? limpio : `${limpio}.pdf`;
+  return `${sinExtension.slice(0, 140)}.pdf`;
 }
 
 /**

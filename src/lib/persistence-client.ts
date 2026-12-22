@@ -206,8 +206,9 @@ export function buildWorkspaceRemoteState(input: {
   return {
     version: 1,
     updatedAtISO: input.updatedAtISO || new Date().toISOString(),
-    conversacionActivaId: input.conversacionActivaId,
-    documentoEnfocadoId: input.documentoEnfocadoId,
+    // No persistir estado transitorio del visor para evitar aperturas automáticas al iniciar sesión.
+    conversacionActivaId: null,
+    documentoEnfocadoId: null,
     proyectosExpandidos: input.proyectosExpandidos,
     parametrosFormulario: {
       ...input.parametrosFormulario,

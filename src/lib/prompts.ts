@@ -131,6 +131,7 @@ export interface DocumentoCurricularCNEB {
   nivelEducativo?: NivelEducativoCNEB;
   codigoNormativo: string;
   tituloDocumento: string;
+  nombreArchivoPDF?: string;
   unidadNumero?: number;
   sesionNumero?: number;
   datosInformativos: {

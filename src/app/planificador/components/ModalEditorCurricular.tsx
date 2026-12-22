@@ -58,7 +58,7 @@ export function ModalEditorCurricular({
   if (!abierto || !documentoBorrador) return null;
 
   return (
-    <div className="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-[1px] flex items-center justify-center p-3 sm:p-6">
+    <div className="fixed inset-0 z-[100] bg-slate-900/50 backdrop-blur-[1px] flex items-center justify-center p-3 sm:p-6">
       <div className="bg-white border border-[#E5EAF3] rounded-2xl w-full max-w-4xl max-h-[90vh] flex flex-col shadow-xl overflow-hidden">
         {/* Cabecera del Modal */}
         <div className="px-5 py-4 border-b border-[#E5EAF3] flex items-center justify-between gap-3 bg-[#F6F8FC]">
