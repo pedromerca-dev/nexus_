@@ -30,7 +30,7 @@ export interface RemoteDocument {
   workspaceId: string | null;
   clientDocumentId: string;
   projectId: string | null;
-  documentType: 'PCA' | 'UNIDAD' | 'SESION';
+  documentType: 'PCA' | 'UNIDAD' | 'SESION' | 'PLANIFICACION_CONTEXTO';
   educationalLevel: string;
   title: string;
   content: DocumentoCurricularCNEB;
@@ -44,7 +44,7 @@ export interface RemoteDocumentMeta {
   workspaceId: string | null;
   clientDocumentId: string;
   projectId: string | null;
-  documentType: 'PCA' | 'UNIDAD' | 'SESION';
+  documentType: 'PCA' | 'UNIDAD' | 'SESION' | 'PLANIFICACION_CONTEXTO';
   educationalLevel: string;
   title: string;
   contentHash: string | null;
@@ -87,7 +87,7 @@ export interface WorkspaceRemoteState {
 export interface DocumentUpsertPayload {
   clientDocumentId: string;
   projectId: string;
-  documentType: 'PCA' | 'UNIDAD' | 'SESION';
+  documentType: 'PCA' | 'UNIDAD' | 'SESION' | 'PLANIFICACION_CONTEXTO';
   educationalLevel: string;
   title: string;
   content: DocumentoCurricularCNEB;

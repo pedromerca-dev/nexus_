@@ -16,7 +16,9 @@ import {
   obtenerEstandaresPorGrado,
 } from './cneb-catalog.ts';
 
-export type TipoDocumentoCurricular = 'PCA' | 'UNIDAD' | 'SESION';
+import type { ContextPlanningInicialV1 } from './contracts/inicial/context-planning.types.ts';
+
+export type TipoDocumentoCurricular = 'PCA' | 'UNIDAD' | 'SESION' | 'PLANIFICACION_CONTEXTO';
 
 export type NivelEducativoCNEB = 'Inicial' | 'Primaria' | 'Secundaria';
 
@@ -166,6 +168,8 @@ export interface DocumentoCurricularCNEB {
     paraElDocente: string[];
     paraElEstudiante: string[];
   };
+  /** Contrato independiente exclusivo de Educación Inicial — Ciclo I (Cuna). */
+  planificacionContexto?: ContextPlanningInicialV1;
 }
 
 /**
@@ -1071,6 +1075,16 @@ export function sanitizarTextoCurricular(texto: string): string {
 export function sanitizarDocumentoCurricular(
   doc: DocumentoCurricularCNEB
 ): DocumentoCurricularCNEB {
+  if (doc.tipoDocumento === 'PLANIFICACION_CONTEXTO') {
+    return {
+      ...doc,
+      codigoNormativo: sanitizarTextoCurricular(doc.codigoNormativo),
+      tituloDocumento: sanitizarTextoCurricular(doc.tituloDocumento),
+      descripcionGeneralYCaracterizacion: sanitizarTextoCurricular(
+        doc.descripcionGeneralYCaracterizacion
+      ),
+    };
+  }
   return {
     ...doc,
     codigoNormativo: sanitizarTextoCurricular(doc.codigoNormativo),

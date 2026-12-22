@@ -146,6 +146,12 @@ export function TarjetaDocumentoRama({
       icono: <BookOpen className="w-4 h-4 text-[#5935D8]" />,
       colorIconoBg: 'bg-[#5935D8]/10 text-[#5935D8]',
     },
+    PLANIFICACION_CONTEXTO: {
+      etiqueta: 'Planificación de Contexto',
+      estilo: 'bg-[#C45B20] text-white',
+      icono: <FileText className="w-4 h-4 text-[#C45B20]" />,
+      colorIconoBg: 'bg-[#FEF2E8] text-[#C45B20]',
+    },
   }[doc.tipoDocumento] || {
     etiqueta: 'Documento CNEB',
     estilo: 'bg-slate-800 text-white',

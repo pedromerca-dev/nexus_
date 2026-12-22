@@ -1,4 +1,5 @@
 import type { NivelEducativoCNEB } from '../prompts';
+import { listarAreasCurriculares } from '../cneb-catalog';
 
 export const OPCIONES_NIVEL = [
   { valor: 'Inicial', etiqueta: 'Educación Inicial' },
@@ -6,9 +7,12 @@ export const OPCIONES_NIVEL = [
   { valor: 'Secundaria', etiqueta: 'Educación Secundaria' },
 ] as const;
 
+export const OPCIONES_AREAS_PRIMARIA: ReadonlyArray<{ id: string; nombre: string }> =
+  listarAreasCurriculares().map((area) => ({ id: area.id, nombre: area.nombre }));
+
 export const CONFIGURACION_NIVELES: Record<NivelEducativoCNEB, { grados: string[]; areas: string[] }> = {
   Inicial: { grados: ['3 años de Inicial', '4 años de Inicial', '5 años de Inicial'], areas: ['Personal Social', 'Psicomotriz', 'Comunicación', 'Matemática', 'Ciencia y Tecnología'] },
-  Primaria: { grados: ['1.° de Primaria', '2.° de Primaria', '3.° de Primaria', '4.° de Primaria', '5.° de Primaria', '6.° de Primaria'], areas: ['Comunicación', 'Matemática', 'Personal Social', 'Ciencia y Tecnología', 'Educación Física', 'Arte y Cultura', 'Educación Religiosa', 'Inglés'] },
+  Primaria: { grados: ['1.° de Primaria', '2.° de Primaria', '3.° de Primaria', '4.° de Primaria', '5.° de Primaria', '6.° de Primaria'], areas: OPCIONES_AREAS_PRIMARIA.map((area) => area.nombre) },
   Secundaria: { grados: ['1.° de Secundaria', '2.° de Secundaria', '3.° de Secundaria', '4.° de Secundaria', '5.° de Secundaria'], areas: ['Desarrollo Personal, Ciudadanía y Cívica', 'Ciencias Sociales', 'Educación Física', 'Arte y Cultura', 'Comunicación', 'Castellano como Segunda Lengua', 'Inglés como Lengua Extranjera', 'Matemática', 'Ciencia y Tecnología', 'Educación para el Trabajo', 'Educación Religiosa'] },
 };
 

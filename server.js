@@ -41370,6 +41370,16 @@ function sanitizarTextoCurricular(texto) {
   return texto.replace(/!/g, "\u2192").replace(/\b(hola[,.\s]*)?te habla cneb[:.,\s-]*/gi, "").trim();
 }
 function sanitizarDocumentoCurricular(doc) {
+  if (doc.tipoDocumento === "PLANIFICACION_CONTEXTO") {
+    return {
+      ...doc,
+      codigoNormativo: sanitizarTextoCurricular(doc.codigoNormativo),
+      tituloDocumento: sanitizarTextoCurricular(doc.tituloDocumento),
+      descripcionGeneralYCaracterizacion: sanitizarTextoCurricular(
+        doc.descripcionGeneralYCaracterizacion
+      )
+    };
+  }
   return {
     ...doc,
     codigoNormativo: sanitizarTextoCurricular(doc.codigoNormativo),
@@ -42328,6 +42338,618 @@ Responde \xDANICAMENTE con un objeto JSON v\xE1lido que cumpla estrictamente con
   }
 });
 
+// src/lib/contracts/inicial/context-planning.validator.ts
+function isNonEmptyString(value) {
+  return typeof value === "string" && value.trim().length > 0;
+}
+function formatAgesMonthsLabel(agesMonths) {
+  const uniqueSorted = Array.from(
+    new Set(
+      agesMonths.map((n) => Math.round(Number(n))).filter((n) => Number.isFinite(n) && n >= 0 && n <= 36)
+    )
+  ).sort((a, b) => a - b);
+  if (uniqueSorted.length === 0) {
+    return "Grupo mixto Ciclo I (0 a 36 meses)";
+  }
+  if (uniqueSorted.length === 1) {
+    return `${uniqueSorted[0]} meses`;
+  }
+  const min = uniqueSorted[0];
+  const max = uniqueSorted[uniqueSorted.length - 1];
+  return `Grupo mixto: ${min} a ${max} meses (${uniqueSorted.join(", ")} m)`;
+}
+function validateContextPlanningPayload(body) {
+  const errores = [];
+  const advertencias = [];
+  if (!body || typeof body !== "object") {
+    return { valido: false, errores: ["El payload de solicitud debe ser un objeto JSON v\xE1lido."], advertencias };
+  }
+  const raw = body;
+  const input = raw.datos && typeof raw.datos === "object" ? raw.datos : raw;
+  if (input.nivelEducativo && String(input.nivelEducativo).trim().toLowerCase() !== "inicial") {
+    errores.push("Planificaci\xF3n de Contexto es exclusiva de Educaci\xF3n Inicial.");
+  }
+  const rawCiclo = input.ciclo ? String(input.ciclo).trim() : "";
+  if (rawCiclo && !/^(i|ciclo\s*i)$/i.test(rawCiclo)) {
+    errores.push("Planificaci\xF3n de Contexto es exclusiva del Ciclo I (Cuna). No se permiten otros ciclos.");
+  }
+  if (!isNonEmptyString(input.institucionEducativa)) {
+    errores.push("Falta el nombre de la instituci\xF3n educativa o servicio.");
+  }
+  if (!isNonEmptyString(input.nombreGrupoAula)) {
+    errores.push("Falta el nombre del grupo o aula.");
+  }
+  const agesRaw = Array.isArray(input.edadesMeses) ? input.edadesMeses : [];
+  const agesClean = agesRaw.map((x) => Number(x)).filter((n) => Number.isFinite(n) && n >= 0 && n <= 36);
+  if (agesRaw.length === 0 || agesClean.length === 0) {
+    errores.push("Debes indicar al menos una edad v\xE1lida en meses (0 a 36) para el grupo de Ciclo I.");
+  } else if (agesClean.length !== agesRaw.length) {
+    errores.push("Todas las edades deben estar expresadas en meses dentro del rango de Ciclo I (0 a 36 meses).");
+  }
+  if (input.cantidadNinos !== void 0 && input.cantidadNinos !== null && input.cantidadNinos !== "") {
+    const qty = Number(input.cantidadNinos);
+    if (!Number.isFinite(qty) || qty < 1 || qty > 60) {
+      errores.push("La cantidad de ni\xF1os debe ser un n\xFAmero v\xE1lido entre 1 y 60.");
+    }
+  }
+  if (!isNonEmptyString(input.caracteristicasGrupo)) {
+    errores.push("Describe las caracter\xEDsticas generales del grupo.");
+  }
+  if (!isNonEmptyString(input.interesesObservados)) {
+    errores.push("Describe al menos un inter\xE9s observado en el grupo.");
+  }
+  if (!isNonEmptyString(input.necesidadesIdentificadas)) {
+    errores.push("Describe las necesidades identificadas a partir de la observaci\xF3n.");
+  }
+  if (!isNonEmptyString(input.espacioEducativo)) {
+    errores.push("Describe el espacio educativo a organizar.");
+  }
+  if (!isNonEmptyString(input.materialesYObjetos)) {
+    errores.push("Indica los materiales y objetos que pondr\xE1s a disposici\xF3n.");
+  }
+  if (Array.isArray(input.referenciasCatalogoSeleccionadas)) {
+    for (const ref2 of input.referenciasCatalogoSeleccionadas) {
+      const r = ref2;
+      if (r && r.catalogId && r.catalogId !== "CNEB-INICIAL") {
+        errores.push("Las referencias curriculares deben provenir exclusivamente de CNEB-INICIAL.");
+      }
+    }
+  }
+  const combinedText = JSON.stringify(input);
+  if (FORBIDDEN_CYCLES_REGEX.test(combinedText)) {
+    advertencias.push("Se detect\xF3 una menci\xF3n a ciclos distintos de Ciclo I en la entrada. Verifica que corresponda a Cuna.");
+  }
+  if (FORBIDDEN_PRIMARY_REF_REGEX.test(combinedText)) {
+    errores.push("No se permiten referencias al cat\xE1logo de Primaria en Planificaci\xF3n de Contexto de Inicial Ciclo I.");
+  }
+  return { valido: errores.length === 0, errores, advertencias };
+}
+function normalizeContextPlanningInput(body) {
+  const input = body.datos && typeof body.datos === "object" ? body.datos : body;
+  const agesMeses = Array.from(
+    new Set(
+      (Array.isArray(input.edadesMeses) ? input.edadesMeses : []).map((n) => Math.round(Number(n))).filter((n) => Number.isFinite(n) && n >= 0 && n <= 36)
+    )
+  ).sort((a, b) => a - b);
+  const cantidadNinos = input.cantidadNinos !== void 0 && input.cantidadNinos !== null && input.cantidadNinos !== "" ? Math.round(Number(input.cantidadNinos)) : void 0;
+  return {
+    institucionEducativa: String(input.institucionEducativa || "").trim(),
+    nombreGrupoAula: String(input.nombreGrupoAula || "").trim(),
+    docente: isNonEmptyString(input.docente) ? input.docente.trim() : void 0,
+    periodo: isNonEmptyString(input.periodo) ? input.periodo.trim() : void 0,
+    fechaInicio: isNonEmptyString(input.fechaInicio) ? input.fechaInicio.trim() : void 0,
+    fechaFin: isNonEmptyString(input.fechaFin) ? input.fechaFin.trim() : void 0,
+    duracionReferencial: isNonEmptyString(input.duracionReferencial) ? input.duracionReferencial.trim() : void 0,
+    edadesMeses: agesMeses,
+    cantidadNinos: Number.isFinite(cantidadNinos) ? cantidadNinos : void 0,
+    caracteristicasGrupo: String(input.caracteristicasGrupo || "").trim(),
+    necesidadesParticulares: isNonEmptyString(input.necesidadesParticulares) ? input.necesidadesParticulares.trim() : void 0,
+    interesesObservados: String(input.interesesObservados || "").trim(),
+    accionesJuegoLibre: isNonEmptyString(input.accionesJuegoLibre) ? input.accionesJuegoLibre.trim() : void 0,
+    exploracionObjetosEspacios: isNonEmptyString(input.exploracionObjetosEspacios) ? input.exploracionObjetosEspacios.trim() : void 0,
+    necesidadesIdentificadas: String(input.necesidadesIdentificadas || "").trim(),
+    interaccionesObservadas: isNonEmptyString(input.interaccionesObservadas) ? input.interaccionesObservadas.trim() : void 0,
+    situacionesMomentosCuidado: isNonEmptyString(input.situacionesMomentosCuidado) ? input.situacionesMomentosCuidado.trim() : void 0,
+    enfoqueIntencionalidad: isNonEmptyString(input.enfoqueIntencionalidad) ? input.enfoqueIntencionalidad.trim() : void 0,
+    propositosContextuales: Array.isArray(input.propositosContextuales) ? input.propositosContextuales.map((s) => String(s || "").trim()).filter(Boolean) : void 0,
+    referenciasCatalogoSeleccionadas: Array.isArray(input.referenciasCatalogoSeleccionadas) ? input.referenciasCatalogoSeleccionadas.filter(
+      (ref2) => ref2 && ref2.catalogId === "CNEB-INICIAL"
+    ) : void 0,
+    espacioEducativo: String(input.espacioEducativo || "").trim(),
+    materialesYObjetos: String(input.materialesYObjetos || "").trim(),
+    organizacionYDisposicion: isNonEmptyString(input.organizacionYDisposicion) ? input.organizacionYDisposicion.trim() : void 0,
+    momentosCuidadoRelacionados: Array.isArray(input.momentosCuidadoRelacionados) ? input.momentosCuidadoRelacionados.map((s) => String(s || "").trim()).filter(Boolean) : void 0,
+    actividadAutonomaYJuegoLibre: isNonEmptyString(input.actividadAutonomaYJuegoLibre) ? input.actividadAutonomaYJuegoLibre.trim() : void 0,
+    acompanamientoAdulto: isNonEmptyString(input.acompanamientoAdulto) ? input.acompanamientoAdulto.trim() : void 0,
+    criteriosObservacion: isNonEmptyString(input.criteriosObservacion) ? input.criteriosObservacion.trim() : void 0,
+    evidenciasEInstrumentos: isNonEmptyString(input.evidenciasEInstrumentos) ? input.evidenciasEInstrumentos.trim() : void 0
+  };
+}
+function validateContextPlanningInicialV1(doc) {
+  const errores = [];
+  const advertencias = [];
+  if (!doc || typeof doc !== "object") {
+    return { valido: false, errores: ["El documento generado no es un objeto v\xE1lido."], advertencias };
+  }
+  const d = doc;
+  if (d.schemaVersion !== "ContextPlanningInicialV1") {
+    errores.push('schemaVersion debe ser "ContextPlanningInicialV1".');
+  }
+  if (d.tipoDocumento !== "PLANIFICACION_CONTEXTO") {
+    errores.push('tipoDocumento debe ser "PLANIFICACION_CONTEXTO".');
+  }
+  if (!isNonEmptyString(d.titulo)) {
+    errores.push("El documento debe incluir un t\xEDtulo.");
+  }
+  if (!d.identificacion) {
+    errores.push("Falta la secci\xF3n identificacion.");
+  } else {
+    if (d.identificacion.level !== "Inicial") {
+      errores.push('identificacion.level debe ser "Inicial".');
+    }
+    if (d.identificacion.cycle !== "I") {
+      errores.push('identificacion.cycle debe ser "I".');
+    }
+    if (d.identificacion.service !== "Cuna") {
+      errores.push('identificacion.service debe ser "Cuna".');
+    }
+    if (!Array.isArray(d.identificacion.agesMonths) || d.identificacion.agesMonths.length === 0) {
+      errores.push("identificacion.agesMonths debe contener al menos una edad en meses.");
+    } else if (d.identificacion.agesMonths.some((m) => typeof m !== "number" || m < 0 || m > 36)) {
+      errores.push("identificacion.agesMonths contiene edades fuera de rango (0-36 meses).");
+    }
+  }
+  if (!d.catalogMeta || d.catalogMeta.catalogId !== "CNEB-INICIAL") {
+    errores.push('catalogMeta.catalogId debe ser "CNEB-INICIAL".');
+  }
+  if (!Array.isArray(d.propositosAprendizaje) || d.propositosAprendizaje.length === 0) {
+    errores.push("Debe incluir al menos un prop\xF3sito de aprendizaje u observaci\xF3n contextual.");
+  } else {
+    for (const prop of d.propositosAprendizaje) {
+      if (prop.catalogRef && prop.catalogRef.catalogId !== "CNEB-INICIAL") {
+        errores.push("Ning\xFAn prop\xF3sito puede referenciar un cat\xE1logo distinto de CNEB-INICIAL.");
+      }
+      if (d.catalogMeta?.status === "pending-extraction" && prop.origenCatalogo === "catalogo-verificado") {
+        errores.push('No se pueden marcar prop\xF3sitos como "catalogo-verificado" mientras CNEB-INICIAL est\xE9 en pending-extraction.');
+      }
+    }
+  }
+  if (!Array.isArray(d.espaciosEducativos) || d.espaciosEducativos.length === 0) {
+    errores.push("Debe incluir al menos un espacio educativo organizado.");
+  }
+  if (!Array.isArray(d.materialesYRecursos) || d.materialesYRecursos.length === 0) {
+    errores.push("Debe incluir al menos un material o recurso.");
+  }
+  if (!Array.isArray(d.momentosCuidado) || d.momentosCuidado.length === 0) {
+    errores.push("Debe incluir al menos un momento de cuidado con intenci\xF3n pedag\xF3gica.");
+  }
+  if (!d.actividadAutonomaYJuegoLibre || !isNonEmptyString(d.actividadAutonomaYJuegoLibre.descripcionGeneral)) {
+    errores.push("Falta la secci\xF3n actividadAutonomaYJuegoLibre.");
+  }
+  if (!d.acompanamientoEInteraccionesAdulto || !isNonEmptyString(d.acompanamientoEInteraccionesAdulto.interaccionesSensibles)) {
+    errores.push("Falta la secci\xF3n acompanamientoEInteraccionesAdulto.");
+  }
+  if (!Array.isArray(d.criteriosObservacion) || d.criteriosObservacion.length === 0) {
+    errores.push("Debe incluir criterios de observaci\xF3n.");
+  }
+  if (!Array.isArray(d.evidenciasAprendizaje) || d.evidenciasAprendizaje.length === 0) {
+    errores.push("Debe incluir evidencias de aprendizaje observables.");
+  }
+  if (!Array.isArray(d.instrumentosObservacion) || d.instrumentosObservacion.length === 0) {
+    errores.push("Debe incluir instrumentos de observaci\xF3n.");
+  }
+  if (!d.revisionYReajusteContexto) {
+    errores.push("Falta la secci\xF3n revisionYReajusteContexto.");
+  }
+  const serialized = JSON.stringify(d);
+  if (FORBIDDEN_PRIMARY_REF_REGEX.test(serialized)) {
+    errores.push("El documento contiene referencias prohibidas al cat\xE1logo de Primaria.");
+  }
+  if (FORBIDDEN_CYCLES_REGEX.test(serialized)) {
+    errores.push("El documento contiene menciones a ciclos distintos de Ciclo I (Cuna).");
+  }
+  for (const rx of FORBIDDEN_DIRECTED_BABY_PHRASES) {
+    if (rx.test(serialized)) {
+      advertencias.push("Se detect\xF3 una formulaci\xF3n potencialmente directiva; revisa que el juego libre sea iniciado por el ni\xF1o.");
+    }
+  }
+  return { valido: errores.length === 0, errores, advertencias };
+}
+var FORBIDDEN_CYCLES_REGEX, FORBIDDEN_PRIMARY_REF_REGEX, FORBIDDEN_DIRECTED_BABY_PHRASES;
+var init_context_planning_validator = __esm({
+  "src/lib/contracts/inicial/context-planning.validator.ts"() {
+    FORBIDDEN_CYCLES_REGEX = /\bciclo\s*(iii|iv|v|vi|vii)\b/i;
+    FORBIDDEN_PRIMARY_REF_REGEX = /cneb-primaria|competencia-primaria|r\.m\.\s*649/i;
+    FORBIDDEN_DIRECTED_BABY_PHRASES = [
+      /todos\s+los\s+beb[eé]s\s+(deben|tienen\s+que)\s+hacer/i,
+      /el\s+ni[ñn]o\s+sigue\s+paso\s+a\s+paso\s+la\s+instrucci[oó]n\s+del\s+docente/i,
+      /producto\s+final\s+id[eé]ntico/i
+    ];
+  }
+});
+
+// src/lib/catalogs/inicial/metadata.json
+var metadata_default;
+var init_metadata = __esm({
+  "src/lib/catalogs/inicial/metadata.json"() {
+    metadata_default = {
+      catalogId: "CNEB-INICIAL",
+      version: "0.1.0",
+      status: "pending-extraction",
+      level: "Inicial",
+      cycle: "I",
+      service: "Cuna",
+      ageRangeMonths: {
+        min: 0,
+        max: 36
+      },
+      sourceDocument: "Programa Curricular de Educaci\xF3n Inicial \u2014 MINEDU (pendiente de extracci\xF3n oficial verificada en NEXUS)",
+      notes: "Esqueleto vac\xEDo intencional. No se incluyen competencias, capacidades, est\xE1ndares ni desempe\xF1os oficiales hasta incorporar la extracci\xF3n verificada del documento oficial del MINEDU. Nunca usar fallback hacia cneb-catalog.json (Primaria).",
+      areas: [],
+      competencies: [],
+      transversalApproaches: []
+    };
+  }
+});
+
+// src/lib/catalogs/inicial/catalog.adapter.ts
+function getInicialCicloICatalogStatus() {
+  const competencies = Array.isArray(metadata_default.competencies) ? metadata_default.competencies : [];
+  const status = metadata_default.status === "verified" ? "verified" : "pending-extraction";
+  return {
+    catalogId: "CNEB-INICIAL",
+    version: String(metadata_default.version || "0.1.0"),
+    status,
+    level: "Inicial",
+    cycle: "I",
+    service: "Cuna",
+    ageRangeMonths: {
+      min: Number(metadata_default.ageRangeMonths?.min ?? 0),
+      max: Number(metadata_default.ageRangeMonths?.max ?? 36)
+    },
+    sourceDocument: String(metadata_default.sourceDocument || ""),
+    notes: String(metadata_default.notes || ""),
+    competencies,
+    isReady: status === "verified" && competencies.length > 0
+  };
+}
+var init_catalog_adapter = __esm({
+  "src/lib/catalogs/inicial/catalog.adapter.ts"() {
+    init_metadata();
+  }
+});
+
+// src/lib/prompts/context-planning.prompt.ts
+function buildContextPlanningPrompt(input) {
+  const catalog = getInicialCicloICatalogStatus();
+  const ageGroupLabel = formatAgesMonthsLabel(input.edadesMeses);
+  const catalogBlock = catalog.isReady ? `Cat\xE1logo verificado disponible (${catalog.catalogId} v${catalog.version}). Utiliza \xFAnicamente referencias seleccionadas por el docente.` : `ATENCI\xD3N: El cat\xE1logo oficial ${catalog.catalogId} v${catalog.version} se encuentra en estado "pending-extraction" (extracci\xF3n oficial pendiente). NO inventes textos, c\xF3digos ni competencias oficiales del MINEDU. Marca "origenCatalogo": "pendiente-extraccion" o "observacion-docente", y omite competencias/capacidades/est\xE1ndares/desempe\xF1os oficiales inventados.`;
+  const fechaHoy = (/* @__PURE__ */ new Date()).toLocaleDateString("es-PE");
+  return `Genera una Planificaci\xF3n de Contexto para Educaci\xF3n Inicial \u2014 Ciclo I (Cuna) en formato JSON estricto con schemaVersion "ContextPlanningInicialV1".
+
+${catalogBlock}
+
+DATOS DE ENTRADA DEL DOCENTE:
+- Instituci\xF3n / Servicio: ${input.institucionEducativa}
+- Grupo / Aula: ${input.nombreGrupoAula}
+- Docente / Cuidador responsable: ${input.docente || "Equipo educativo de aula"}
+- Periodo: ${input.periodo || "Periodo en curso"}
+- Rango de fechas: ${input.fechaInicio || "No especificado"} a ${input.fechaFin || "No especificado"}
+- Duraci\xF3n referencial: ${input.duracionReferencial || "Flexible seg\xFAn observaci\xF3n del grupo"}
+- Edades en meses: ${JSON.stringify(input.edadesMeses)} (${ageGroupLabel})
+- Cantidad de ni\xF1os: ${input.cantidadNinos ?? "No especificado"}
+- Caracter\xEDsticas del grupo: ${input.caracteristicasGrupo}
+- Necesidades particulares: ${input.necesidadesParticulares || "Ninguna adicional reportada"}
+- Intereses observados: ${input.interesesObservados}
+- Acciones observadas en juego libre: ${input.accionesJuegoLibre || "Por ampliar mediante registro continuo"}
+- Exploraci\xF3n de objetos y espacios: ${input.exploracionObjetosEspacios || "Por ampliar mediante registro continuo"}
+- Necesidades identificadas: ${input.necesidadesIdentificadas}
+- Interacciones observadas: ${input.interaccionesObservadas || "Observaci\xF3n abierta de v\xEDnculos y comunicaci\xF3n"}
+- Situaciones en momentos de cuidado: ${input.situacionesMomentosCuidado || "Atenci\xF3n respetuosa en los cuidados cotidianos"}
+- Enfoque o intencionalidad docente: ${input.enfoqueIntencionalidad || "Acompa\xF1ar la autonom\xEDa, exploraci\xF3n sensorial y seguridad afectiva"}
+- Prop\xF3sitos contextuales indicados: ${JSON.stringify(input.propositosContextuales || [])}
+- Referencias de cat\xE1logo seleccionadas: ${JSON.stringify(input.referenciasCatalogoSeleccionadas || [])}
+- Espacio educativo a organizar: ${input.espacioEducativo}
+- Materiales y objetos: ${input.materialesYObjetos}
+- Organizaci\xF3n y disposici\xF3n: ${input.organizacionYDisposicion || "Disposici\xF3n accesible al alcance de los ni\xF1os seg\xFAn edad"}
+- Momentos de cuidado relacionados: ${JSON.stringify(input.momentosCuidadoRelacionados || ["Alimentaci\xF3n", "Higiene y cambio de pa\xF1al", "Descanso y sue\xF1o"])}
+- Actividad aut\xF3noma y juego libre: ${input.actividadAutonomaYJuegoLibre || "Juego libre e iniciativa espont\xE1nea del ni\xF1o en espacio seguro"}
+- Acompa\xF1amiento del adulto: ${input.acompanamientoAdulto || "Presencia disponible, observaci\xF3n atenta y verbalizaci\xF3n calma"}
+- Criterios de observaci\xF3n propuestos: ${input.criteriosObservacion || "A definir seg\xFAn intereses y necesidades observadas"}
+- Evidencias e instrumentos propuestos: ${input.evidenciasEInstrumentos || "Registros anecd\xF3ticos y cuaderno de observaci\xF3n"}
+
+DEVUELVE EXACTAMENTE ESTE ESQUEMA JSON (sin texto fuera del JSON, sin bloques markdown):
+{
+  "schemaVersion": "ContextPlanningInicialV1",
+  "tipoDocumento": "PLANIFICACION_CONTEXTO",
+  "titulo": "string descriptivo y c\xE1lido centrado en el contexto y grupo",
+  "subtitulo": "string breve con edades y enfoque",
+  "fechaGeneracion": "${fechaHoy}",
+  "identificacion": {
+    "institucionEducativa": "${input.institucionEducativa}",
+    "nombreGrupoAula": "${input.nombreGrupoAula}",
+    "docente": "${input.docente || "Equipo educativo de aula"}",
+    "periodo": "${input.periodo || "Periodo en curso"}",
+    "fechaInicio": "${input.fechaInicio || ""}",
+    "fechaFin": "${input.fechaFin || ""}",
+    "duracionReferencial": "${input.duracionReferencial || "Flexible seg\xFAn observaci\xF3n"}",
+    "level": "Inicial",
+    "cycle": "I",
+    "service": "Cuna",
+    "agesMonths": ${JSON.stringify(input.edadesMeses)},
+    "ageGroupLabel": "${ageGroupLabel}",
+    "cantidadNinos": ${input.cantidadNinos ?? "null"}
+  },
+  "catalogMeta": {
+    "catalogId": "CNEB-INICIAL",
+    "catalogVersion": "${catalog.version}",
+    "status": "${catalog.status}",
+    "avisoCatalogo": "Cat\xE1logo oficial CNEB-INICIAL pendiente de extracci\xF3n verificada; los prop\xF3sitos se expresan desde la observaci\xF3n pedag\xF3gica sin inventar competencias oficiales."
+  },
+  "caracterizacionGrupo": {
+    "descripcionGeneral": "string",
+    "diversidadEdadesYEtapas": "string",
+    "necesidadesParticulares": "string",
+    "caracterizacionPorObservacion": "string"
+  },
+  "observacionPedagogica": {
+    "interesesObservados": ["string"],
+    "necesidadesIdentificadas": ["string"],
+    "actuacionesYExploracionesObservadas": ["string"],
+    "interaccionesObservadas": ["string"],
+    "situacionesEnCuidados": ["string"],
+    "sintesisInterpretativa": "string"
+  },
+  "propositosAprendizaje": [
+    {
+      "id": "prop-1",
+      "descripcion": "Prop\xF3sito formulado desde la observaci\xF3n (no directivo ni estandarizado)",
+      "origenCatalogo": "pendiente-extraccion",
+      "criterioObservacion": "Indicador observable y respetuoso del ritmo individual"
+    }
+  ],
+  "criteriosObservacion": ["string"],
+  "espaciosEducativos": [
+    {
+      "nombre": "string",
+      "descripcionDisposicion": "string",
+      "propositoDesarrollo": "string",
+      "seguridadYAccesibilidad": "string"
+    }
+  ],
+  "materialesYRecursos": [
+    {
+      "nombre": "string",
+      "tipo": "natural | no-estructurado | cotidiano | sensorial | motriz | lectura | otro",
+      "disposicion": "string",
+      "posibilidadesExploracion": "string",
+      "criterioSeguridad": "string"
+    }
+  ],
+  "momentosCuidado": [
+    {
+      "momento": "Alimentaci\xF3n | Higiene y cambio de pa\xF1al | Descanso y sue\xF1o | Vestido | Acogida y despedida | Otro momento de cuidado",
+      "intencionPedagogica": "string",
+      "anticipacionYParticipacion": "string",
+      "acompanamientoAdulto": "string"
+    }
+  ],
+  "actividadAutonomaYJuegoLibre": {
+    "descripcionGeneral": "string",
+    "rolDelNino": "string",
+    "organizacionTiempoYEspacio": "string",
+    "respetoRitmoEIniciativa": "string",
+    "alertasNoDirectividad": "string"
+  },
+  "acompanamientoEInteraccionesAdulto": {
+    "presenciaYDisponibilidad": "string",
+    "interaccionesSensibles": "string",
+    "comunicacionYLenguaje": "string",
+    "contencionEmocional": "string",
+    "intervencionesRespetuosas": "string"
+  },
+  "evidenciasAprendizaje": [
+    {
+      "tipoEvidencia": "string",
+      "queObservar": "string",
+      "instrumento": "string",
+      "frecuenciaRegistro": "string"
+    }
+  ],
+  "instrumentosObservacion": ["string"],
+  "revisionYReajusteContexto": {
+    "aspectosARevisar": ["string"],
+    "preguntasReflexionDocente": ["string"],
+    "posiblesReajustesContexto": ["string"],
+    "notasReajuste": "string"
+  }
+}`;
+}
+function splitToBullets(text2, fallback) {
+  if (!text2 || !text2.trim()) return fallback;
+  const parts = text2.split(/[\n;•]+/).map((s) => s.replace(/^[-*]\s*/, "").trim()).filter((s) => s.length > 2);
+  return parts.length > 0 ? parts : [text2.trim()];
+}
+function normalizeMomentoCuidado(label) {
+  const lower = label.toLowerCase();
+  if (lower.includes("aliment")) return "Alimentaci\xF3n";
+  if (lower.includes("higiene") || lower.includes("pa\xF1al") || lower.includes("aseo") || lower.includes("ba\xF1o")) {
+    return "Higiene y cambio de pa\xF1al";
+  }
+  if (lower.includes("descanso") || lower.includes("sue\xF1o") || lower.includes("siesta")) return "Descanso y sue\xF1o";
+  if (lower.includes("vestid") || lower.includes("ropa") || lower.includes("cambio de ropa")) return "Vestido";
+  if (lower.includes("acogid") || lower.includes("despedid") || lower.includes("llegad")) return "Acogida y despedida";
+  return "Otro momento de cuidado";
+}
+function construirContingenciaPlanificacionContexto(input) {
+  const catalog = getInicialCicloICatalogStatus();
+  const ageGroupLabel = formatAgesMonthsLabel(input.edadesMeses);
+  const intereses = splitToBullets(input.interesesObservados, ["Exploraci\xF3n sensorial de objetos cotidianos"]);
+  const necesidades = splitToBullets(input.necesidadesIdentificadas, ["Seguridad afectiva y libertad de movimiento"]);
+  const actuaciones = splitToBullets(
+    [input.accionesJuegoLibre, input.exploracionObjetosEspacios].filter(Boolean).join("\n"),
+    ["Observaci\xF3n abierta de desplazamientos, manipulaci\xF3n y exploraci\xF3n libre"]
+  );
+  const interacciones = splitToBullets(input.interaccionesObservadas, [
+    "B\xFAsqueda de mirada, gestos y acompa\xF1amiento adulto cercano"
+  ]);
+  const cuidados = splitToBullets(input.situacionesMomentosCuidado, [
+    "Anticipaci\xF3n verbal y participaci\xF3n gradual seg\xFAn el momento madurativo"
+  ]);
+  const materialesLista = splitToBullets(input.materialesYObjetos, ["Objetos cotidianos seguros de distintos tama\xF1os y texturas"]);
+  const momentosSeleccionados = input.momentosCuidadoRelacionados && input.momentosCuidadoRelacionados.length > 0 ? input.momentosCuidadoRelacionados : ["Alimentaci\xF3n", "Higiene y cambio de pa\xF1al", "Descanso y sue\xF1o"];
+  const propositosBase = input.propositosContextuales && input.propositosContextuales.length > 0 ? input.propositosContextuales : [
+    `Favorecer la exploraci\xF3n libre y aut\xF3noma en un entorno seguro que responda a: ${intereses[0]}.`,
+    `Sostener el bienestar emocional y la confianza b\xE1sica atendiendo a: ${necesidades[0]}.`
+  ];
+  return {
+    schemaVersion: "ContextPlanningInicialV1",
+    tipoDocumento: "PLANIFICACION_CONTEXTO",
+    titulo: `Planificaci\xF3n de Contexto \u2014 ${input.nombreGrupoAula}`,
+    subtitulo: `Educaci\xF3n Inicial \xB7 Ciclo I (Cuna) \xB7 ${ageGroupLabel}`,
+    fechaGeneracion: (/* @__PURE__ */ new Date()).toLocaleDateString("es-PE"),
+    identificacion: {
+      institucionEducativa: input.institucionEducativa,
+      nombreGrupoAula: input.nombreGrupoAula,
+      docente: input.docente || "Equipo educativo de aula",
+      periodo: input.periodo || "Periodo en curso",
+      fechaInicio: input.fechaInicio,
+      fechaFin: input.fechaFin,
+      duracionReferencial: input.duracionReferencial || "Flexible seg\xFAn la observaci\xF3n continua del grupo",
+      level: "Inicial",
+      cycle: "I",
+      service: "Cuna",
+      agesMonths: input.edadesMeses,
+      ageGroupLabel,
+      cantidadNinos: input.cantidadNinos
+    },
+    catalogMeta: {
+      catalogId: "CNEB-INICIAL",
+      catalogVersion: catalog.version,
+      status: catalog.status,
+      avisoCatalogo: "Cat\xE1logo oficial CNEB-INICIAL pendiente de extracci\xF3n verificada en NEXUS. Los prop\xF3sitos se registran como intencionalidad pedag\xF3gica contextual sin inventar competencias, capacidades, est\xE1ndares ni desempe\xF1os oficiales."
+    },
+    caracterizacionGrupo: {
+      descripcionGeneral: input.caracteristicasGrupo,
+      diversidadEdadesYEtapas: input.edadesMeses.length > 1 ? `Grupo mixto (${ageGroupLabel}). Se prev\xE9n apoyos y materiales diferenciados para acompa\xF1ar ritmos de desplazamiento, manipulaci\xF3n, comunicaci\xF3n y autonom\xEDa propios de cada edad en meses.` : `Grupo de ${ageGroupLabel}. Se respeta el ritmo singular de cada ni\xF1o sin esperar respuestas uniformes.`,
+      necesidadesParticulares: input.necesidadesParticulares || "Sin necesidades particulares adicionales reportadas; mantener observaci\xF3n atenta.",
+      caracterizacionPorObservacion: "Esta caracterizaci\xF3n es viva y se actualiza continuamente a partir de registros de observaci\xF3n en juego libre y momentos de cuidado."
+    },
+    observacionPedagogica: {
+      interesesObservados: intereses,
+      necesidadesIdentificadas: necesidades,
+      actuacionesYExploracionesObservadas: actuaciones,
+      interaccionesObservadas: interacciones,
+      situacionesEnCuidados: cuidados,
+      sintesisInterpretativa: input.enfoqueIntencionalidad || `El grupo muestra disposici\xF3n para explorar desde su propia iniciativa (${intereses[0]}). El contexto se organiza para responder de forma sensible a ${necesidades[0]}, evitando consignas directivas o resultados uniformes.`
+    },
+    propositosAprendizaje: propositosBase.map((descripcion, idx) => ({
+      id: `prop-ctx-${idx + 1}`,
+      descripcion,
+      origenCatalogo: "pendiente-extraccion",
+      criterioObservacion: input.criteriosObservacion || "Observar si el ni\xF1o se involucra con iniciativa propia, expresa comodidad/curiosidad y explora seg\xFAn su ritmo individual."
+    })),
+    criteriosObservacion: splitToBullets(input.criteriosObservacion, [
+      "Iniciativa espont\xE1nea al acercarse, elegir y explorar objetos o espacios.",
+      "Expresi\xF3n gestual, postural o verbal de bienestar, agrado o solicitud de apoyo.",
+      "Participaci\xF3n progresiva y voluntaria durante los momentos de cuidado cotidiano."
+    ]),
+    espaciosEducativos: [
+      {
+        nombre: input.espacioEducativo,
+        descripcionDisposicion: input.organizacionYDisposicion || "Superficie firme y c\xE1lida a nivel del piso, despejada para el libre desplazamiento, con materiales agrupados de manera visible y accesible.",
+        propositoDesarrollo: "Promover la autonom\xEDa de movimiento, la exploraci\xF3n sensorial tranquila y la seguridad afectiva en un entorno predecible.",
+        seguridadYAccesibilidad: "Sin obst\xE1culos ni piezas peque\xF1as con riesgo de asfixia; ventilaci\xF3n, iluminaci\xF3n natural y visibilidad permanente del adulto."
+      }
+    ],
+    materialesYRecursos: materialesLista.map((mat) => ({
+      nombre: mat,
+      tipo: "no-estructurado",
+      disposicion: "Al alcance directo de los ni\xF1os en cestos bajos o repisas estables, en cantidad suficiente para evitar disputas innecesarias.",
+      posibilidadesExploracion: "Permite apilar, trasvasar, sacudir, comparar texturas, tama\xF1os y sonidos seg\xFAn el inter\xE9s de cada ni\xF1o.",
+      criterioSeguridad: "Revisar bordes lisos, limpieza frecuente, tama\xF1o seguro para la edad y ausencia de t\xF3xicos."
+    })),
+    momentosCuidado: momentosSeleccionados.map((label) => ({
+      momento: normalizeMomentoCuidado(label),
+      intencionPedagogica: "Convertir el cuidado cotidiano en un encuentro afectivo, respetuoso y comunicativo que fortalezca el v\xEDnculo y la autonom\xEDa.",
+      anticipacionYParticipacion: "Anticipar con voz pausada lo que va a suceder, esperar la respuesta gestual o postural del ni\xF1o y permitir su cooperaci\xF3n gradual sin apuros.",
+      acompanamientoAdulto: "Contacto visual, escucha atenta, gestos suaves y disponibilidad emocional durante todo el momento."
+    })),
+    actividadAutonomaYJuegoLibre: {
+      descripcionGeneral: input.actividadAutonomaYJuegoLibre || "Tiempo protegido de juego libre en el que cada ni\xF1o elige c\xF3mo moverse, qu\xE9 objetos explorar y con qui\xE9n interactuar desde su propia iniciativa.",
+      rolDelNino: "Protagonista activo que descubre, experimenta, repite acciones por placer y autorregula su ritmo.",
+      organizacionTiempoYEspacio: "Ambiente preparado antes de la llegada de los ni\xF1os, con tiempos amplios que evitan interrupciones abruptas.",
+      respetoRitmoEIniciativa: "No se asignan turnos obligatorios ni se exige producir un objeto final; se respetan las pausas de descanso u observaci\xF3n.",
+      alertasNoDirectividad: 'Evitar demostrar "c\xF3mo se debe jugar", dirigir secuencias r\xEDgidas o corregir la exploraci\xF3n creativa cuando es segura.'
+    },
+    acompanamientoEInteraccionesAdulto: {
+      presenciaYDisponibilidad: input.acompanamientoAdulto || "Adulto ubicado en una postura baja y serena, disponible como base segura sin invadir el espacio de juego.",
+      interaccionesSensibles: "Responde oportunamente a miradas, gestos y vocalizaciones, reconociendo el esfuerzo y la curiosidad de cada ni\xF1o.",
+      comunicacionYLenguaje: "Describe con calma acciones, sensaciones y necesidades respetando los tiempos de respuesta del ni\xF1o.",
+      contencionEmocional: "Acoge emociones intensas o momentos de frustraci\xF3n con cercan\xEDa, tono suave y seguridad corporal.",
+      intervencionesRespetuosas: "Interviene solo cuando hay riesgo f\xEDsico, solicitud expl\xEDcita de apoyo o necesidad de mediar con respeto entre pares."
+    },
+    evidenciasAprendizaje: [
+      {
+        tipoEvidencia: "Actuaciones espont\xE1neas en juego libre",
+        queObservar: "Acciones de exploraci\xF3n, desplazamientos, elecciones de materiales e interacciones iniciadas por el ni\xF1o.",
+        instrumento: input.evidenciasEInstrumentos || "Registro anecd\xF3tico y cuaderno de observaci\xF3n",
+        frecuenciaRegistro: "Semanal y ante hitos significativos"
+      },
+      {
+        tipoEvidencia: "Participaci\xF3n en momentos de cuidado",
+        queObservar: "Se\xF1ales de anticipaci\xF3n, calma, v\xEDnculo afectivo y colaboraci\xF3n progresiva.",
+        instrumento: "Registro diario de observaci\xF3n de cuidados",
+        frecuenciaRegistro: "Continua"
+      }
+    ],
+    instrumentosObservacion: splitToBullets(input.evidenciasEInstrumentos, [
+      "Registro anecd\xF3tico",
+      "Cuaderno de observaci\xF3n docente",
+      "Registro fotogr\xE1fico respetuoso (uso pedag\xF3gico autorizado)"
+    ]),
+    revisionYReajusteContexto: {
+      aspectosARevisar: [
+        "Pertinencia de los materiales seg\xFAn el inter\xE9s real mostrado durante la semana.",
+        "Fluidez de la circulaci\xF3n y comodidad postural de todas las edades del grupo.",
+        "Calidad de las anticipaciones y calma en los momentos de cuidado."
+      ],
+      preguntasReflexionDocente: [
+        "\xBFQu\xE9 exploraciones sostuvieron la atenci\xF3n de los ni\xF1os sin intervenci\xF3n directa?",
+        "\xBFQu\xE9 objetos perdieron inter\xE9s o generaron sobreestimulaci\xF3n y requieren retirarse o rotarse?",
+        "\xBFC\xF3mo respondieron los ni\xF1os de distintas edades en meses a la disposici\xF3n del espacio?"
+      ],
+      posiblesReajustesContexto: [
+        "Rotar o reducir materiales para favorecer la concentraci\xF3n y la calma.",
+        "Reorganizar alturas o zonas de apoyo motriz seg\xFAn los nuevos desplazamientos observados.",
+        "Actualizar los prop\xF3sitos de observaci\xF3n a partir de nuevas necesidades detectadas."
+      ],
+      notasReajuste: "Completar tras el periodo de observaci\xF3n para retroalimentar la siguiente planificaci\xF3n de contexto."
+    }
+  };
+}
+var SYSTEM_INSTRUCTION_INICIAL_CICLO_I;
+var init_context_planning_prompt = __esm({
+  "src/lib/prompts/context-planning.prompt.ts"() {
+    init_catalog_adapter();
+    init_context_planning_validator();
+    SYSTEM_INSTRUCTION_INICIAL_CICLO_I = `Eres un especialista pedag\xF3gico en Educaci\xF3n Inicial \u2014 Ciclo I (Cuna, 0 a 36 meses) en el Per\xFA.
+Tu tarea es redactar una PLANIFICACI\xD3N DE CONTEXTO aut\xE9ntica, respetuosa del desarrollo infantil temprano y centrada en la observaci\xF3n pedag\xF3gica.
+
+PRINCIPIOS OBLIGATORIOS (CUMPLE TODOS SIN EXCEPCI\xD3N):
+1. La planificaci\xF3n de Ciclo I parte SIEMPRE de la observaci\xF3n real de intereses, necesidades, exploraciones y momentos de cuidado.
+2. En Ciclo I NO se anticipan proyectos de acci\xF3n cerrados ni se dise\xF1an sesiones tradicionales de Primaria (NO uses inicio/desarrollo/cierre r\xEDgidos, NO uses "ficha de trabajo", NO uses "producto final").
+3. NO impongas secuencias directivas r\xEDgidas para beb\xE9s o ni\xF1os peque\xF1os. El juego libre y la actividad aut\xF3noma son iniciados por el ni\xF1o; el adulto no dirige el juego ni fuerza resultados uniformes.
+4. Organiza ambientes seguros, accesibles, acogedores y desafiantes, y materiales pertinentes (naturales, cotidianos, no estructurados, sensoriales o motrices seg\xFAn edades en meses).
+5. Considera los momentos de cuidado (alimentaci\xF3n, higiene/cambio de pa\xF1al, descanso/sue\xF1o, vestido, acogida) como momentos privilegiados con intenci\xF3n pedag\xF3gica, v\xEDnculo afectivo y anticipaci\xF3n respetuosa.
+6. Describe un acompa\xF1amiento adulto sensible, disponible, atento, que observa antes de intervenir, verbaliza con calma y sostiene emocionalmente.
+7. Incluye la diversidad del grupo mixto de edades en meses cuando corresponda. No uses "Ciclo III", "Ciclo IV", "Ciclo V", "Ciclo VI", "Ciclo VII" ni referencias a Primaria.
+8. PROHIBIDO inventar c\xF3digos, competencias, capacidades, est\xE1ndares o desempe\xF1os oficiales del MINEDU. Mientras el cat\xE1logo CNEB-INICIAL est\xE9 en estado "pending-extraction", redacta los prop\xF3sitos como intencionalidad/observaci\xF3n pedag\xF3gica contextual con "origenCatalogo": "pendiente-extraccion" (o "observacion-docente") y deja claros los campos oficiales opcionales sin inventarlos.
+9. Incluye revisi\xF3n y reajuste continuo del contexto en funci\xF3n de lo que se siga observando.
+10. Responde \xDANICAMENTE con un objeto JSON v\xE1lido que respete exactamente la estructura ContextPlanningInicialV1 solicitada.`;
+  }
+});
+
 // src/app/api/generar-documento/route.ts
 var route_exports = {};
 __export(route_exports, {
@@ -42362,11 +42984,15 @@ __export(route_exports, {
   extraerJsonDeRespuestaIA: () => extraerJsonDeRespuestaIA,
   formatearMensajeErrorAmigable: () => formatearMensajeErrorAmigable,
   generarDocumentoCurricularCore: () => generarDocumentoCurricularCore,
+  generarPlanificacionContextoInicialCore: () => generarPlanificacionContextoInicialCore,
   obtenerEstadoCreditosOpenAI: () => obtenerEstadoCreditosOpenAI,
   registrarErrorProveedorConsola: () => registrarErrorProveedorConsola,
   resetEstadoCreditosOpenAI: () => resetEstadoCreditosOpenAI,
+  toDocumentoCurricularCompat: () => toDocumentoCurricularCompat,
   validarDocumentoCurricularCompleto: () => validarDocumentoCurricularCompleto,
-  validarPayloadCurricular: () => validarPayloadCurricular
+  validarDocumentoPlanificacionContexto: () => validarDocumentoPlanificacionContexto,
+  validarPayloadCurricular: () => validarPayloadCurricular,
+  validarPayloadPlanificacionContexto: () => validarPayloadPlanificacionContexto
 });
 import { GoogleGenAI, ThinkingLevel, Type } from "@google/genai";
 import OpenAI from "openai";
@@ -43917,9 +44543,451 @@ IMPORTANTE: Debes responder \xDANICAMENTE con un objeto JSON v\xE1lido (sin text
   );
   return formatearDocumentoFinal(baseContingencia);
 }
+function validarPayloadPlanificacionContexto(body) {
+  const resultado = validateContextPlanningPayload(body);
+  if (!resultado.valido) {
+    return {
+      valido: false,
+      errores: resultado.errores,
+      advertencias: resultado.advertencias
+    };
+  }
+  const datos = normalizeContextPlanningInput(body);
+  return {
+    valido: true,
+    errores: [],
+    advertencias: resultado.advertencias,
+    datos
+  };
+}
+function validarDocumentoPlanificacionContexto(doc) {
+  return validateContextPlanningInicialV1(doc);
+}
+function normalizarContextPlanningResultado(parsedRaw, input, base) {
+  const raw = parsedRaw && typeof parsedRaw === "object" ? parsedRaw : {};
+  const catalog = getInicialCicloICatalogStatus();
+  const ageGroupLabel = formatAgesMonthsLabel(input.edadesMeses);
+  const str = (v, fb) => typeof v === "string" && v.trim().length > 0 ? v.trim() : fb;
+  const arrStr = (v, fb) => {
+    if (!Array.isArray(v)) return fb;
+    const cleaned = v.map((item) => typeof item === "string" ? item.trim() : "").filter(Boolean);
+    return cleaned.length > 0 ? cleaned : fb;
+  };
+  const carRaw = raw.caracterizacionGrupo && typeof raw.caracterizacionGrupo === "object" ? raw.caracterizacionGrupo : {};
+  const obsRaw = raw.observacionPedagogica && typeof raw.observacionPedagogica === "object" ? raw.observacionPedagogica : {};
+  const juegoRaw = raw.actividadAutonomaYJuegoLibre && typeof raw.actividadAutonomaYJuegoLibre === "object" ? raw.actividadAutonomaYJuegoLibre : {};
+  const acompRaw = raw.acompanamientoEInteraccionesAdulto && typeof raw.acompanamientoEInteraccionesAdulto === "object" ? raw.acompanamientoEInteraccionesAdulto : {};
+  const revRaw = raw.revisionYReajusteContexto && typeof raw.revisionYReajusteContexto === "object" ? raw.revisionYReajusteContexto : {};
+  const propositosRaw = Array.isArray(raw.propositosAprendizaje) ? raw.propositosAprendizaje : [];
+  const propositos = propositosRaw.length > 0 ? propositosRaw.map((item, idx) => {
+    const p = item && typeof item === "object" ? item : {};
+    const descripcion = str(p.descripcion, "");
+    if (!descripcion) return null;
+    return {
+      id: str(p.id, `prop-ctx-${idx + 1}`),
+      descripcion,
+      origenCatalogo: catalog.status === "pending-extraction" ? "pendiente-extraccion" : p.origenCatalogo === "catalogo-verificado" ? "catalogo-verificado" : "observacion-docente",
+      criterioObservacion: str(
+        p.criterioObservacion,
+        base.propositosAprendizaje[0]?.criterioObservacion || "Observar iniciativa y bienestar del ni\xF1o."
+      ),
+      // Solo permitir textos oficiales cuando el catálogo esté realmente verificado.
+      ...catalog.status === "verified" ? {
+        competenciaReferencia: typeof p.competenciaReferencia === "string" ? p.competenciaReferencia.trim() : void 0,
+        capacidadesReferencia: Array.isArray(p.capacidadesReferencia) ? p.capacidadesReferencia.map((c) => String(c || "").trim()).filter(Boolean) : void 0,
+        estandarReferencia: typeof p.estandarReferencia === "string" ? p.estandarReferencia.trim() : void 0,
+        desempenoReferencia: typeof p.desempenoReferencia === "string" ? p.desempenoReferencia.trim() : void 0
+      } : {}
+    };
+  }).filter((x) => Boolean(x)) : base.propositosAprendizaje;
+  const espacios = Array.isArray(raw.espaciosEducativos) && raw.espaciosEducativos.length > 0 ? raw.espaciosEducativos.map((item) => {
+    const e = item && typeof item === "object" ? item : {};
+    const nombre = str(e.nombre, input.espacioEducativo);
+    return {
+      nombre,
+      descripcionDisposicion: str(e.descripcionDisposicion, base.espaciosEducativos[0].descripcionDisposicion),
+      propositoDesarrollo: str(e.propositoDesarrollo, base.espaciosEducativos[0].propositoDesarrollo),
+      seguridadYAccesibilidad: str(e.seguridadYAccesibilidad, base.espaciosEducativos[0].seguridadYAccesibilidad)
+    };
+  }) : base.espaciosEducativos;
+  const tiposMat = /* @__PURE__ */ new Set(["natural", "no-estructurado", "cotidiano", "sensorial", "motriz", "lectura", "otro"]);
+  const materiales = Array.isArray(raw.materialesYRecursos) && raw.materialesYRecursos.length > 0 ? raw.materialesYRecursos.map((item) => {
+    const m = item && typeof item === "object" ? item : {};
+    const rawTipo = str(m.tipo, "no-estructurado");
+    return {
+      nombre: str(m.nombre, "Material de exploraci\xF3n seguro"),
+      tipo: tiposMat.has(rawTipo) ? rawTipo : "no-estructurado",
+      disposicion: str(m.disposicion, "Al alcance directo de los ni\xF1os en cestos o repisas bajas."),
+      posibilidadesExploracion: str(m.posibilidadesExploracion, "Exploraci\xF3n sensorial, manipulaci\xF3n y juego espont\xE1neo."),
+      criterioSeguridad: str(m.criterioSeguridad, "Tama\xF1o seguro, limpio y sin bordes cortantes.")
+    };
+  }) : base.materialesYRecursos;
+  const momentosValidos = /* @__PURE__ */ new Set([
+    "Alimentaci\xF3n",
+    "Higiene y cambio de pa\xF1al",
+    "Descanso y sue\xF1o",
+    "Vestido",
+    "Acogida y despedida",
+    "Otro momento de cuidado"
+  ]);
+  const momentos = Array.isArray(raw.momentosCuidado) && raw.momentosCuidado.length > 0 ? raw.momentosCuidado.map((item) => {
+    const mc = item && typeof item === "object" ? item : {};
+    const mom = str(mc.momento, "Otro momento de cuidado");
+    return {
+      momento: momentosValidos.has(mom) ? mom : "Otro momento de cuidado",
+      intencionPedagogica: str(mc.intencionPedagogica, base.momentosCuidado[0].intencionPedagogica),
+      anticipacionYParticipacion: str(mc.anticipacionYParticipacion, base.momentosCuidado[0].anticipacionYParticipacion),
+      acompanamientoAdulto: str(mc.acompanamientoAdulto, base.momentosCuidado[0].acompanamientoAdulto)
+    };
+  }) : base.momentosCuidado;
+  const evidencias = Array.isArray(raw.evidenciasAprendizaje) && raw.evidenciasAprendizaje.length > 0 ? raw.evidenciasAprendizaje.map((item) => {
+    const ev = item && typeof item === "object" ? item : {};
+    return {
+      tipoEvidencia: str(ev.tipoEvidencia, "Observaci\xF3n de juego libre"),
+      queObservar: str(ev.queObservar, "Iniciativa, desplazamientos e interacciones espont\xE1neas."),
+      instrumento: str(ev.instrumento, "Registro anecd\xF3tico"),
+      frecuenciaRegistro: str(ev.frecuenciaRegistro, "Semanal")
+    };
+  }) : base.evidenciasAprendizaje;
+  return {
+    schemaVersion: "ContextPlanningInicialV1",
+    tipoDocumento: "PLANIFICACION_CONTEXTO",
+    titulo: str(raw.titulo, base.titulo),
+    subtitulo: str(raw.subtitulo, base.subtitulo || `Educaci\xF3n Inicial \xB7 Ciclo I (Cuna) \xB7 ${ageGroupLabel}`),
+    fechaGeneracion: str(raw.fechaGeneracion, base.fechaGeneracion),
+    identificacion: {
+      institucionEducativa: input.institucionEducativa,
+      nombreGrupoAula: input.nombreGrupoAula,
+      docente: input.docente || base.identificacion.docente,
+      periodo: input.periodo || base.identificacion.periodo,
+      fechaInicio: input.fechaInicio,
+      fechaFin: input.fechaFin,
+      duracionReferencial: input.duracionReferencial || base.identificacion.duracionReferencial,
+      level: "Inicial",
+      cycle: "I",
+      service: "Cuna",
+      agesMonths: input.edadesMeses,
+      ageGroupLabel,
+      cantidadNinos: input.cantidadNinos
+    },
+    catalogMeta: {
+      catalogId: "CNEB-INICIAL",
+      catalogVersion: catalog.version,
+      status: catalog.status,
+      avisoCatalogo: base.catalogMeta.avisoCatalogo
+    },
+    caracterizacionGrupo: {
+      descripcionGeneral: str(carRaw.descripcionGeneral, base.caracterizacionGrupo.descripcionGeneral),
+      diversidadEdadesYEtapas: str(carRaw.diversidadEdadesYEtapas, base.caracterizacionGrupo.diversidadEdadesYEtapas),
+      necesidadesParticulares: str(carRaw.necesidadesParticulares, base.caracterizacionGrupo.necesidadesParticulares),
+      caracterizacionPorObservacion: str(carRaw.caracterizacionPorObservacion, base.caracterizacionGrupo.caracterizacionPorObservacion)
+    },
+    observacionPedagogica: {
+      interesesObservados: arrStr(obsRaw.interesesObservados, base.observacionPedagogica.interesesObservados),
+      necesidadesIdentificadas: arrStr(obsRaw.necesidadesIdentificadas, base.observacionPedagogica.necesidadesIdentificadas),
+      actuacionesYExploracionesObservadas: arrStr(
+        obsRaw.actuacionesYExploracionesObservadas,
+        base.observacionPedagogica.actuacionesYExploracionesObservadas
+      ),
+      interaccionesObservadas: arrStr(obsRaw.interaccionesObservadas, base.observacionPedagogica.interaccionesObservadas),
+      situacionesEnCuidados: arrStr(obsRaw.situacionesEnCuidados, base.observacionPedagogica.situacionesEnCuidados),
+      sintesisInterpretativa: str(obsRaw.sintesisInterpretativa, base.observacionPedagogica.sintesisInterpretativa)
+    },
+    propositosAprendizaje: propositos.length > 0 ? propositos : base.propositosAprendizaje,
+    criteriosObservacion: arrStr(raw.criteriosObservacion, base.criteriosObservacion),
+    espaciosEducativos: espacios,
+    materialesYRecursos: materiales,
+    momentosCuidado: momentos,
+    actividadAutonomaYJuegoLibre: {
+      descripcionGeneral: str(juegoRaw.descripcionGeneral, base.actividadAutonomaYJuegoLibre.descripcionGeneral),
+      rolDelNino: str(juegoRaw.rolDelNino, base.actividadAutonomaYJuegoLibre.rolDelNino),
+      organizacionTiempoYEspacio: str(juegoRaw.organizacionTiempoYEspacio, base.actividadAutonomaYJuegoLibre.organizacionTiempoYEspacio),
+      respetoRitmoEIniciativa: str(juegoRaw.respetoRitmoEIniciativa, base.actividadAutonomaYJuegoLibre.respetoRitmoEIniciativa),
+      alertasNoDirectividad: str(juegoRaw.alertasNoDirectividad, base.actividadAutonomaYJuegoLibre.alertasNoDirectividad)
+    },
+    acompanamientoEInteraccionesAdulto: {
+      presenciaYDisponibilidad: str(acompRaw.presenciaYDisponibilidad, base.acompanamientoEInteraccionesAdulto.presenciaYDisponibilidad),
+      interaccionesSensibles: str(acompRaw.interaccionesSensibles, base.acompanamientoEInteraccionesAdulto.interaccionesSensibles),
+      comunicacionYLenguaje: str(acompRaw.comunicacionYLenguaje, base.acompanamientoEInteraccionesAdulto.comunicacionYLenguaje),
+      contencionEmocional: str(acompRaw.contencionEmocional, base.acompanamientoEInteraccionesAdulto.contencionEmocional),
+      intervencionesRespetuosas: str(acompRaw.intervencionesRespetuosas, base.acompanamientoEInteraccionesAdulto.intervencionesRespetuosas)
+    },
+    evidenciasAprendizaje: evidencias,
+    instrumentosObservacion: arrStr(raw.instrumentosObservacion, base.instrumentosObservacion),
+    revisionYReajusteContexto: {
+      aspectosARevisar: arrStr(revRaw.aspectosARevisar, base.revisionYReajusteContexto.aspectosARevisar),
+      preguntasReflexionDocente: arrStr(revRaw.preguntasReflexionDocente, base.revisionYReajusteContexto.preguntasReflexionDocente),
+      posiblesReajustesContexto: arrStr(revRaw.posiblesReajustesContexto, base.revisionYReajusteContexto.posiblesReajustesContexto),
+      notasReajuste: str(revRaw.notasReajuste, base.revisionYReajusteContexto.notasReajuste || "")
+    }
+  };
+}
+function toDocumentoCurricularCompat(plan) {
+  const id = `ctx-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
+  return {
+    id,
+    fechaGeneracion: plan.fechaGeneracion,
+    tipoDocumento: "PLANIFICACION_CONTEXTO",
+    nivelEducativo: "Inicial",
+    codigoNormativo: `CNEB-INICIAL \xB7 Ciclo I (Cuna) \xB7 v${plan.catalogMeta.catalogVersion} (${plan.catalogMeta.status})`,
+    tituloDocumento: plan.titulo,
+    datosInformativos: {
+      dre: "",
+      ugel: "",
+      institucionEducativa: plan.identificacion.institucionEducativa,
+      nivel: "Educaci\xF3n Inicial",
+      ciclo: "Ciclo I",
+      gradoYSeccion: `${plan.identificacion.nombreGrupoAula} (${plan.identificacion.ageGroupLabel})`,
+      areaCurricular: "Planificaci\xF3n de Contexto (Cuna)",
+      periodoLectivo: plan.identificacion.periodo,
+      duracionEstimada: plan.identificacion.duracionReferencial,
+      docenteResponsable: plan.identificacion.docente,
+      directorIE: ""
+    },
+    descripcionGeneralYCaracterizacion: plan.caracterizacionGrupo.descripcionGeneral,
+    situacionSignificativa: {
+      contextoReal: plan.observacionPedagogica.sintesisInterpretativa,
+      retoPedagogico: "",
+      productoIntegrador: ""
+    },
+    // Cero competencias ni secuencias de Primaria simuladas.
+    propositosAprendizaje: [],
+    competenciasTransversales: [],
+    enfoquesTransversales: [],
+    secuenciaDidactica: [],
+    orientacionesEvaluacion: [],
+    materialesYBibliografia: {
+      paraElDocente: [],
+      paraElEstudiante: []
+    },
+    planificacionContexto: plan
+  };
+}
+async function generarPlanificacionContextoInicialCore(input) {
+  const baseContingencia = construirContingenciaPlanificacionContexto(input);
+  const prompt = buildContextPlanningPrompt(input);
+  const geminiApiKey = (process.env.GEMINI_API_KEY || "").trim().replace(/^["']|["']$/g, "");
+  const groqApiKey = (process.env.GROQ_API_KEY || "").trim().replace(/^["']|["']$/g, "");
+  const openRouterApiKey = (process.env.OPENROUTER_API_KEY || "").trim().replace(/^["']|["']$/g, "");
+  const openaiApiKey = (process.env.OPENAI_API_KEY || "").trim().replace(/^["']|["']$/g, "");
+  const tieneGemini = esApiKeyValida(geminiApiKey, "MY_GEMINI_API_KEY");
+  const tieneGroq = esApiKeyValida(groqApiKey, "MY_GROQ_API_KEY");
+  const tieneOpenRouter = esApiKeyValida(openRouterApiKey, "MY_OPENROUTER_API_KEY");
+  const tieneClaveOpenAI = esApiKeyValida(openaiApiKey, "MY_OPENAI_API_KEY");
+  const openaiCreditosDeshabilitadosPorEnv = (process.env.OPENAI_HAS_CREDITS || "").trim().toLowerCase() === "false" || (process.env.OPENAI_DISABLED || "").trim().toLowerCase() === "true";
+  const tieneOpenAI = tieneClaveOpenAI && !openaiSinCreditosDetectado && !openaiCreditosDeshabilitadosPorEnv;
+  const validarOCaer = (parsed, providerLabel) => {
+    const normalized = normalizarContextPlanningResultado(parsed, input, baseContingencia);
+    const check = validateContextPlanningInicialV1(normalized);
+    if (!check.valido) {
+      console.warn(`[Inicial Ciclo I] Respuesta de ${providerLabel} inv\xE1lida:`, check.errores);
+      return null;
+    }
+    return normalized;
+  };
+  if (tieneGemini) {
+    const ac = new AbortController();
+    try {
+      const genAI = new GoogleGenAI({
+        apiKey: geminiApiKey,
+        httpOptions: { headers: { "User-Agent": "aistudio-build" } }
+      });
+      const response = await ejecutarConTimeout(
+        genAI.models.generateContent({
+          model: MODELO_PRINCIPAL_GEMINI,
+          contents: prompt,
+          config: {
+            systemInstruction: SYSTEM_INSTRUCTION_INICIAL_CICLO_I,
+            thinkingConfig: { thinkingLevel: ThinkingLevel.LOW },
+            responseMimeType: "application/json",
+            abortSignal: ac.signal
+          }
+        }),
+        TIMEOUT_GEMINI_NIVEL_1_MS,
+        `Gemini (${MODELO_PRINCIPAL_GEMINI})`,
+        ac
+      );
+      if (response.text) {
+        const parsed = extraerJsonDeRespuestaIA(response.text);
+        const ok = validarOCaer(parsed, "Gemini");
+        if (ok) return ok;
+      }
+    } catch (err) {
+      if (!ac.signal.aborted) ac.abort();
+      registrarErrorProveedorConsola("GEMINI", MODELO_PRINCIPAL_GEMINI, err);
+    }
+  }
+  if (tieneGroq) {
+    const groqClient = new OpenAI({
+      apiKey: groqApiKey,
+      baseURL: GROQ_BASE_URL,
+      timeout: TIMEOUT_GROQ_POR_MODELO_MS,
+      maxRetries: 0,
+      fetch: (...args) => globalThis.fetch(...args)
+    });
+    for (const modeloGroq of MODELOS_GROQ_NIVEL_2) {
+      const ac = new AbortController();
+      try {
+        const completion = await ejecutarConTimeout(
+          groqClient.chat.completions.create(
+            {
+              model: modeloGroq,
+              messages: [
+                { role: "system", content: SYSTEM_INSTRUCTION_INICIAL_CICLO_I },
+                { role: "user", content: prompt }
+              ],
+              temperature: 0.4,
+              max_tokens: 6144,
+              response_format: { type: "json_object" }
+            },
+            { signal: ac.signal }
+          ),
+          TIMEOUT_GROQ_POR_MODELO_MS,
+          `Groq (${modeloGroq})`,
+          ac
+        );
+        const rawText = completion.choices?.[0]?.message?.content;
+        if (rawText) {
+          const parsed = extraerJsonDeRespuestaIA(rawText);
+          const ok = validarOCaer(parsed, `Groq (${modeloGroq})`);
+          if (ok) return ok;
+        }
+      } catch (err) {
+        if (!ac.signal.aborted) ac.abort();
+        registrarErrorProveedorConsola("GROQ", modeloGroq, err);
+      }
+    }
+  }
+  if (tieneOpenRouter) {
+    const openRouterHeaders = {
+      "HTTP-Referer": process.env.APP_URL || "http://localhost:3000",
+      "X-Title": "NEXUS Planificador Inicial Ciclo I"
+    };
+    const openRouterClient = new OpenAI({
+      apiKey: openRouterApiKey,
+      baseURL: OPENROUTER_BASE_URL,
+      timeout: TIMEOUT_OPENROUTER_MS,
+      maxRetries: 0,
+      defaultHeaders: openRouterHeaders,
+      fetch: (...args) => globalThis.fetch(...args)
+    });
+    for (const modelo of MODELOS_OPENROUTER_NIVEL_3) {
+      const ac = new AbortController();
+      try {
+        const completion = await ejecutarConTimeout(
+          openRouterClient.chat.completions.create(
+            {
+              model: modelo,
+              messages: [
+                { role: "system", content: SYSTEM_INSTRUCTION_INICIAL_CICLO_I },
+                { role: "user", content: prompt }
+              ],
+              temperature: 0.4,
+              max_tokens: 4096
+            },
+            { signal: ac.signal, headers: openRouterHeaders }
+          ),
+          TIMEOUT_OPENROUTER_MS,
+          `OpenRouter (${modelo})`,
+          ac
+        );
+        const rawText = completion.choices?.[0]?.message?.content;
+        if (rawText) {
+          const parsed = extraerJsonDeRespuestaIA(rawText);
+          const ok = validarOCaer(parsed, `OpenRouter (${modelo})`);
+          if (ok) return ok;
+        }
+      } catch (err) {
+        if (!ac.signal.aborted) ac.abort();
+        registrarErrorProveedorConsola("OPENROUTER", modelo, err);
+      }
+    }
+  }
+  if (tieneOpenAI) {
+    const ac = new AbortController();
+    try {
+      const openaiClient = new OpenAI({
+        apiKey: openaiApiKey,
+        timeout: TIMEOUT_OPENAI_MS,
+        maxRetries: 0,
+        fetch: (...args) => globalThis.fetch(...args)
+      });
+      const completion = await ejecutarConTimeout(
+        openaiClient.chat.completions.create(
+          {
+            model: OPENAI_MODEL,
+            messages: [
+              { role: "system", content: SYSTEM_INSTRUCTION_INICIAL_CICLO_I },
+              { role: "user", content: prompt }
+            ],
+            response_format: { type: "json_object" }
+          },
+          { signal: ac.signal }
+        ),
+        TIMEOUT_OPENAI_MS,
+        `OpenAI (${OPENAI_MODEL})`,
+        ac
+      );
+      const rawText = completion.choices?.[0]?.message?.content;
+      if (rawText) {
+        const parsed = extraerJsonDeRespuestaIA(rawText);
+        const ok = validarOCaer(parsed, `OpenAI (${OPENAI_MODEL})`);
+        if (ok) return ok;
+      }
+    } catch (err) {
+      if (!ac.signal.aborted) ac.abort();
+      if (esErrorSinCreditosOpenAI(err)) openaiSinCreditosDetectado = true;
+      registrarErrorProveedorConsola("OPENAI", OPENAI_MODEL, err);
+    }
+  }
+  console.warn("[Inicial Ciclo I] Utilizando contingencia local determinista de Planificaci\xF3n de Contexto.");
+  return baseContingencia;
+}
 async function POST(request) {
   try {
     const body = await request.json();
+    const tipoReq = String(
+      body && typeof body === "object" ? body.tipoDocumento || "" : ""
+    ).trim().toUpperCase();
+    if (tipoReq === "PLANIFICACION_CONTEXTO") {
+      const validacionCtx = validarPayloadPlanificacionContexto(body);
+      if (!validacionCtx.valido || !validacionCtx.datos) {
+        return Response.json(
+          {
+            ok: false,
+            success: false,
+            error: "Datos de Planificaci\xF3n de Contexto incompletos o inv\xE1lidos.",
+            detalles: validacionCtx.errores
+          },
+          { status: 400 }
+        );
+      }
+      const planificacionContexto = await generarPlanificacionContextoInicialCore(validacionCtx.datos);
+      const checkSalida = validarDocumentoPlanificacionContexto(planificacionContexto);
+      if (!checkSalida.valido) {
+        return Response.json(
+          {
+            ok: false,
+            success: false,
+            error: "La planificaci\xF3n generada no cumpli\xF3 la validaci\xF3n de Ciclo I.",
+            detalles: checkSalida.errores
+          },
+          { status: 422 }
+        );
+      }
+      const documento2 = toDocumentoCurricularCompat(planificacionContexto);
+      return Response.json(
+        {
+          ok: true,
+          success: true,
+          documento: documento2,
+          data: documento2,
+          planificacionContexto,
+          advertencias: [...validacionCtx.advertencias, ...checkSalida.advertencias]
+        },
+        { status: 200 }
+      );
+    }
     const validacion = validarPayloadCurricular(body);
     if (!validacion.valido || !validacion.datos) {
       return Response.json(
@@ -43978,6 +45046,9 @@ var init_route = __esm({
   "src/app/api/generar-documento/route.ts"() {
     init_prompts();
     init_cneb_catalog2();
+    init_context_planning_validator();
+    init_context_planning_prompt();
+    init_catalog_adapter();
     MODELO_PRINCIPAL_GEMINI = "gemini-3.8-flash";
     MODELOS_GEMINI_NIVEL_1 = ["gemini-3.8-flash"];
     GROQ_BASE_URL = "https://api.groq.com/openai/v1";
@@ -44369,7 +45440,7 @@ function sourceTextContains(sourceText, candidate) {
   return Boolean(text2) && source.includes(text2);
 }
 var CNEB_CATALOG_ID;
-var init_catalog_adapter = __esm({
+var init_catalog_adapter2 = __esm({
   "src/lib/curriculum/catalog/catalog.adapter.ts"() {
     init_cneb_catalog2();
     CNEB_CATALOG_ID = "CNEB-PRIMARIA";
@@ -44506,7 +45577,7 @@ function validatePcaCurricular(input) {
 }
 var init_pca_curricular_validator = __esm({
   "src/lib/curriculum/validators/pca-curricular.validator.ts"() {
-    init_catalog_adapter();
+    init_catalog_adapter2();
   }
 });
 
@@ -44697,7 +45768,7 @@ function adaptPcaV1ToV2(input) {
 var text, arr, listText, slug, gradeFrom, parseWeeks, parseMinutes, ref;
 var init_pca_v1_to_v2_adapter = __esm({
   "src/lib/migration/v1-to-v2/pca-v1-to-v2.adapter.ts"() {
-    init_catalog_adapter();
+    init_catalog_adapter2();
     init_pca_v2_validation_service();
     text = (v) => typeof v === "string" || typeof v === "number" ? String(v).trim() : "";
     arr = (v) => Array.isArray(v) ? v : [];
@@ -46642,7 +47713,7 @@ import { Router as Router2 } from "express";
 import { createHash } from "node:crypto";
 var router2 = Router2();
 var UUID_REGEX = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
-var VALID_DOC_TYPES = /* @__PURE__ */ new Set(["PCA", "UNIDAD", "SESION"]);
+var VALID_DOC_TYPES = /* @__PURE__ */ new Set(["PCA", "UNIDAD", "SESION", "PLANIFICACION_CONTEXTO"]);
 var MAX_ID_LENGTH = 160;
 var MAX_TITLE_LENGTH = 300;
 var MAX_LEVEL_LENGTH = 40;
@@ -47790,11 +48861,51 @@ async function startServer() {
   });
   app.post("/api/generar-documento", validateOrigin(true), requireAuthenticatedSession, generateDocumentLimiter, async (req, res) => {
     try {
+      const routeMod = await getRouteModule();
+      const tipoReq = String(
+        req.body && typeof req.body === "object" ? req.body.tipoDocumento || "" : ""
+      ).trim().toUpperCase();
+      if (tipoReq === "PLANIFICACION_CONTEXTO") {
+        const validacionCtx = routeMod.validarPayloadPlanificacionContexto(req.body);
+        if (!validacionCtx.valido || !validacionCtx.datos) {
+          res.status(400).json({
+            ok: false,
+            success: false,
+            error: "Datos de Planificaci\xF3n de Contexto incompletos o inv\xE1lidos.",
+            detalles: validacionCtx.errores
+          });
+          return;
+        }
+        const planificacionContexto = await routeMod.generarPlanificacionContextoInicialCore(
+          validacionCtx.datos
+        );
+        const verificacionCtx = routeMod.validarDocumentoPlanificacionContexto(planificacionContexto);
+        if (!verificacionCtx.valido) {
+          res.status(422).json({
+            ok: false,
+            success: false,
+            code: "CURRICULAR_VALIDATION_FAILED",
+            error: "La planificaci\xF3n generada no cumpli\xF3 las validaciones de Educaci\xF3n Inicial \u2014 Ciclo I.",
+            detalles: verificacionCtx.errores
+          });
+          return;
+        }
+        const documento2 = routeMod.toDocumentoCurricularCompat(planificacionContexto);
+        res.status(200).json({
+          ok: true,
+          success: true,
+          documento: documento2,
+          data: documento2,
+          planificacionContexto,
+          advertencias: [...validacionCtx.advertencias, ...verificacionCtx.advertencias]
+        });
+        return;
+      }
       const {
         generarDocumentoCurricularCore: generarDocumentoCurricularCore2,
         validarDocumentoCurricularCompleto: validarDocumentoCurricularCompleto2,
         validarPayloadCurricular: validarPayloadCurricular2
-      } = await getRouteModule();
+      } = routeMod;
       const validacion = validarPayloadCurricular2(req.body);
       if (!validacion.valido || !validacion.datos) {
         res.status(400).json({

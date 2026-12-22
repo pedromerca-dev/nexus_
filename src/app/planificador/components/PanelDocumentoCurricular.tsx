@@ -40,6 +40,7 @@ import {
   normalizarNombreArchivoPDF,
 } from '../../../lib/pdf-generator';
 import type { ArbolProyectoCurricular } from './SidebarArbolProyectos';
+import { VistaPlanificacionContextoInicial } from './VistaPlanificacionContextoInicial';
 
 export interface ResultadoGuardadoDocumento {
   ok: boolean;
@@ -104,6 +105,18 @@ function limpiarLineasParaGuardar(lineas: string[] | undefined): string[] {
 
 function sanitizarBorradorParaGuardar(borrador: DocumentoCurricularCNEB): DocumentoCurricularCNEB {
   const copia = clonarDocumento(borrador);
+  if (copia.tipoDocumento === 'PLANIFICACION_CONTEXTO' && copia.planificacionContexto) {
+    copia.tituloDocumento =
+      (copia.planificacionContexto.titulo || copia.tituloDocumento || '').trim() ||
+      'Planificación de Contexto';
+    copia.datosInformativos = {
+      ...copia.datosInformativos,
+      institucionEducativa: copia.planificacionContexto.identificacion.institucionEducativa,
+      docenteResponsable: copia.planificacionContexto.identificacion.docente,
+      gradoYSeccion: `${copia.planificacionContexto.identificacion.nombreGrupoAula} (${copia.planificacionContexto.identificacion.ageGroupLabel})`,
+    };
+    return copia;
+  }
   copia.tituloDocumento = (copia.tituloDocumento || '').trim() || 'Documento curricular';
   copia.propositosAprendizaje = (copia.propositosAprendizaje || []).map((p) => ({
     ...p,
@@ -274,6 +287,11 @@ export function PanelDocumentoCurricular({
       etiqueta: `SESIÓN ${docActivo.sesionNumero || 1}`,
       estilo: 'bg-[#5935D8] text-white',
       icono: <BookOpen className="w-3.5 h-3.5 text-[#00A9CF] shrink-0" />,
+    },
+    PLANIFICACION_CONTEXTO: {
+      etiqueta: 'CONTEXTO · CICLO I',
+      estilo: 'bg-[#101D49] text-white',
+      icono: <FileText className="w-3.5 h-3.5 text-[#00A9CF] shrink-0" />,
     },
   }[docActivo.tipoDocumento] || {
     etiqueta: 'DOCUMENTO',
@@ -875,7 +893,7 @@ export function PanelDocumentoCurricular({
       )}
 
       {/* Navegación rápida de secciones en modo no-modal */}
-      {!modoModal && (
+      {!modoModal && docActivo.tipoDocumento !== 'PLANIFICACION_CONTEXTO' && (
         <nav
           aria-label="Navegación de secciones del documento"
           className="px-3 sm:px-6 py-2 border-b border-[#E5EAF3] bg-white flex items-center justify-between gap-2 shrink-0 text-[11px]"
@@ -926,7 +944,7 @@ export function PanelDocumentoCurricular({
 
       {/* Cuerpo principal con índice lateral persistente en Lectura y Edición */}
       <div className={`flex-1 min-h-0 ${modoModal ? 'flex overflow-hidden' : 'overflow-y-auto'}`}>
-        {modoModal && (
+        {modoModal && docActivo.tipoDocumento !== 'PLANIFICACION_CONTEXTO' && (
           <aside className="hidden sm:block w-52 lg:w-60 shrink-0 border-r border-[#E5EAF3] bg-[#F8FAFD] p-4 overflow-y-auto">
             <p className="mb-3 text-[10px] font-bold uppercase tracking-wider text-[#64748B]">
               Índice del documento
@@ -971,7 +989,7 @@ export function PanelDocumentoCurricular({
           } space-y-8 bg-white text-xs`}
         >
           {/* Índice compacto en móvil cuando modoModal */}
-          {modoModal && (
+          {modoModal && docActivo.tipoDocumento !== 'PLANIFICACION_CONTEXTO' && (
             <div className="sm:hidden flex items-center gap-1.5 overflow-x-auto pb-1 -mx-1 px-1">
               {SECCIONES_CURRICULARES.map((sec) => (
                 <button
@@ -990,6 +1008,24 @@ export function PanelDocumentoCurricular({
             </div>
           )}
 
+          {docActivo.tipoDocumento === 'PLANIFICACION_CONTEXTO' && docActivo.planificacionContexto ? (
+            <VistaPlanificacionContextoInicial
+              plan={docActivo.planificacionContexto}
+              modoEdicion={modoEdicion}
+              onChangePlan={(planActualizado) =>
+                setBorrador((prev) =>
+                  prev
+                    ? {
+                        ...prev,
+                        tituloDocumento: planActualizado.titulo,
+                        planificacionContexto: planActualizado,
+                      }
+                    : prev
+                )
+              }
+            />
+          ) : (
+            <>
           {/* CABECERA CURRICULAR */}
           <div className="border-b border-[#E5EAF3] pb-6 space-y-3">
             <div className="flex flex-wrap items-center gap-2">
@@ -2135,6 +2171,8 @@ export function PanelDocumentoCurricular({
               )}
             </div>
           </section>
+            </>
+          )}
 
           {/* Controles de edición centralizados en la cabecera superior (sin barra inferior duplicada) */}
 

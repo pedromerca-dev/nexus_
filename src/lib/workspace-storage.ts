@@ -130,10 +130,14 @@ function clonarParametros(params?: Partial<ParametrosPlanificacionCNEB>): Parame
     tipoDocumento:
       params?.tipoDocumento === 'PCA' ||
       params?.tipoDocumento === 'UNIDAD' ||
-      params?.tipoDocumento === 'SESION'
+      params?.tipoDocumento === 'SESION' ||
+      params?.tipoDocumento === 'PLANIFICACION_CONTEXTO'
         ? params.tipoDocumento
         : base.tipoDocumento,
-    nivel: 'Primaria',
+    nivel:
+      params?.nivel === 'Inicial' || params?.nivel === 'Secundaria' || params?.nivel === 'Primaria'
+        ? params.nivel
+        : 'Primaria',
     grado:
       typeof params?.grado === 'string' && params.grado.trim().length > 0
         ? params.grado.trim()
@@ -189,21 +193,32 @@ function normalizarDocumentoParaRestauracion(
     ? rawDoc.materialesYBibliografia
     : {};
 
+  const esPlanificacionContexto = rawDoc.tipoDocumento === 'PLANIFICACION_CONTEXTO';
   const docBase: DocumentoCurricularCNEB = {
     id:
       typeof rawDoc.id === 'string' && rawDoc.id.trim().length > 0
         ? rawDoc.id.trim()
         : `doc-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
-    nivelEducativo: rawDoc.nivelEducativo === 'Inicial' || rawDoc.nivelEducativo === 'Secundaria' || rawDoc.nivelEducativo === 'Primaria' ? rawDoc.nivelEducativo : params.nivel || 'Primaria',
+    nivelEducativo:
+      rawDoc.nivelEducativo === 'Inicial' ||
+      rawDoc.nivelEducativo === 'Secundaria' ||
+      rawDoc.nivelEducativo === 'Primaria'
+        ? rawDoc.nivelEducativo
+        : esPlanificacionContexto
+        ? 'Inicial'
+        : params.nivel || 'Primaria',
     tipoDocumento:
       rawDoc.tipoDocumento === 'PCA' ||
       rawDoc.tipoDocumento === 'UNIDAD' ||
-      rawDoc.tipoDocumento === 'SESION'
+      rawDoc.tipoDocumento === 'SESION' ||
+      rawDoc.tipoDocumento === 'PLANIFICACION_CONTEXTO'
         ? rawDoc.tipoDocumento
         : params.tipoDocumento ?? 'PCA',
     codigoNormativo:
       typeof rawDoc.codigoNormativo === 'string'
         ? rawDoc.codigoNormativo
+        : esPlanificacionContexto
+        ? 'CNEB-INICIAL · Ciclo I (Cuna) — Catálogo pendiente de extracción oficial'
         : 'R.M. N.° 649-2016-MINEDU / R.M. N.° 587-2023-MINEDU',
     tituloDocumento: rawDoc.tituloDocumento,
     fechaGeneracion:
@@ -216,21 +231,36 @@ function normalizarDocumentoParaRestauracion(
       dre:
         typeof datosInfoRaw.dre === 'string'
           ? datosInfoRaw.dre
+          : esPlanificacionContexto
+          ? ''
           : params.dre || 'DRE Lima Metropolitana',
       ugel:
         typeof datosInfoRaw.ugel === 'string'
           ? datosInfoRaw.ugel
+          : esPlanificacionContexto
+          ? ''
           : params.ugel || 'UGEL 05 San Juan de Lurigancho',
       institucionEducativa:
         typeof datosInfoRaw.institucionEducativa === 'string'
           ? datosInfoRaw.institucionEducativa
           : params.institucion || 'I.E. N.° 1145 República de Colombia',
-      nivel: typeof datosInfoRaw.nivel === 'string' ? datosInfoRaw.nivel : params.nivel || 'Primaria',
+      nivel:
+        typeof datosInfoRaw.nivel === 'string'
+          ? datosInfoRaw.nivel
+          : esPlanificacionContexto
+          ? 'Educación Inicial'
+          : params.nivel || 'Primaria',
       ciclo:
+        datosInfoRaw.ciclo === 'Ciclo I' ||
+        datosInfoRaw.ciclo === 'Ciclo II' ||
         datosInfoRaw.ciclo === 'Ciclo III' ||
         datosInfoRaw.ciclo === 'Ciclo IV' ||
-        datosInfoRaw.ciclo === 'Ciclo V'
+        datosInfoRaw.ciclo === 'Ciclo V' ||
+        datosInfoRaw.ciclo === 'Ciclo VI' ||
+        datosInfoRaw.ciclo === 'Ciclo VII'
           ? datosInfoRaw.ciclo
+          : esPlanificacionContexto
+          ? 'Ciclo I'
           : 'Ciclo V',
       gradoYSeccion:
         typeof datosInfoRaw.gradoYSeccion === 'string'
@@ -291,11 +321,21 @@ function normalizarDocumentoParaRestauracion(
     materialesYBibliografia: {
       paraElDocente: Array.isArray(matRaw.paraElDocente)
         ? (matRaw.paraElDocente as string[])
+        : esPlanificacionContexto
+        ? []
         : ['Programa Curricular de Educación Primaria (R.M. N.° 649-2016-MINEDU)'],
       paraElEstudiante: Array.isArray(matRaw.paraElEstudiante)
         ? (matRaw.paraElEstudiante as string[])
+        : esPlanificacionContexto
+        ? []
         : ['Cuaderno de trabajo Minedu'],
     },
+    ...(esObjetoPlano(rawDoc.planificacionContexto)
+      ? {
+          planificacionContexto:
+            rawDoc.planificacionContexto as unknown as DocumentoCurricularCNEB['planificacionContexto'],
+        }
+      : {}),
   };
 
   return sanitizarDocumentoCurricular(docBase);
@@ -326,7 +366,8 @@ function sanitizarMensajeChat(
     const tipoDoc =
       rawDoc.tipoDocumento === 'PCA' ||
       rawDoc.tipoDocumento === 'UNIDAD' ||
-      rawDoc.tipoDocumento === 'SESION'
+      rawDoc.tipoDocumento === 'SESION' ||
+      rawDoc.tipoDocumento === 'PLANIFICACION_CONTEXTO'
         ? rawDoc.tipoDocumento
         : parametrosBase.tipoDocumento;
 

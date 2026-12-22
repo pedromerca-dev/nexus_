@@ -16,7 +16,7 @@ import {
 const router = Router();
 
 const UUID_REGEX = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
-const VALID_DOC_TYPES = new Set(['PCA', 'UNIDAD', 'SESION']);
+const VALID_DOC_TYPES = new Set(['PCA', 'UNIDAD', 'SESION', 'PLANIFICACION_CONTEXTO']);
 const MAX_ID_LENGTH = 160;
 const MAX_TITLE_LENGTH = 300;
 const MAX_LEVEL_LENGTH = 40;
@@ -146,11 +146,13 @@ function normalizeEducationalLevel(value: unknown): 'Inicial' | 'Primaria' | 'Se
   return EDUCATIONAL_LEVEL_MAP.get(trimmed.toLowerCase()) ?? null;
 }
 
-function normalizeDocumentType(value: unknown): 'PCA' | 'UNIDAD' | 'SESION' | null {
+function normalizeDocumentType(
+  value: unknown
+): 'PCA' | 'UNIDAD' | 'SESION' | 'PLANIFICACION_CONTEXTO' | null {
   if (typeof value !== 'string') return null;
   const upper = value.trim().toUpperCase();
   if (!VALID_DOC_TYPES.has(upper)) return null;
-  return upper as 'PCA' | 'UNIDAD' | 'SESION';
+  return upper as 'PCA' | 'UNIDAD' | 'SESION' | 'PLANIFICACION_CONTEXTO';
 }
 
 function cleanTitle(value: unknown, fallback: string): string {
@@ -1205,7 +1207,7 @@ router.put(
 
         const nextType = body.documentType !== undefined
           ? normalizeDocumentType(body.documentType)
-          : (existing.document_type as 'PCA' | 'UNIDAD' | 'SESION');
+          : (existing.document_type as 'PCA' | 'UNIDAD' | 'SESION' | 'PLANIFICACION_CONTEXTO');
         if (!nextType) {
           await client.query('ROLLBACK');
           return res.status(400).json({ error: 'Tipo de documento no válido.' });

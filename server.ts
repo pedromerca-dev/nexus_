@@ -160,11 +160,58 @@ async function startServer() {
   // 3. Ruta API existente: POST /api/generar-documento (protegida por sesión autenticada; lógica curricular sin cambios).
   app.post('/api/generar-documento', validateOrigin(true), requireAuthenticatedSession, generateDocumentLimiter, async (req, res) => {
     try {
+      const routeMod = await getRouteModule();
+      const tipoReq = String(
+        req.body && typeof req.body === 'object'
+          ? (req.body as Record<string, unknown>).tipoDocumento || ''
+          : ''
+      )
+        .trim()
+        .toUpperCase();
+
+      // Rama independiente exclusiva: Planificación de Contexto — Educación Inicial, Ciclo I (Cuna)
+      if (tipoReq === 'PLANIFICACION_CONTEXTO') {
+        const validacionCtx = routeMod.validarPayloadPlanificacionContexto(req.body);
+        if (!validacionCtx.valido || !validacionCtx.datos) {
+          res.status(400).json({
+            ok: false,
+            success: false,
+            error: 'Datos de Planificación de Contexto incompletos o inválidos.',
+            detalles: validacionCtx.errores,
+          });
+          return;
+        }
+        const planificacionContexto = await routeMod.generarPlanificacionContextoInicialCore(
+          validacionCtx.datos
+        );
+        const verificacionCtx = routeMod.validarDocumentoPlanificacionContexto(planificacionContexto);
+        if (!verificacionCtx.valido) {
+          res.status(422).json({
+            ok: false,
+            success: false,
+            code: 'CURRICULAR_VALIDATION_FAILED',
+            error: 'La planificación generada no cumplió las validaciones de Educación Inicial — Ciclo I.',
+            detalles: verificacionCtx.errores,
+          });
+          return;
+        }
+        const documento = routeMod.toDocumentoCurricularCompat(planificacionContexto);
+        res.status(200).json({
+          ok: true,
+          success: true,
+          documento,
+          data: documento,
+          planificacionContexto,
+          advertencias: [...validacionCtx.advertencias, ...verificacionCtx.advertencias],
+        });
+        return;
+      }
+
       const {
         generarDocumentoCurricularCore,
         validarDocumentoCurricularCompleto,
         validarPayloadCurricular,
-      } = await getRouteModule();
+      } = routeMod;
       const validacion = validarPayloadCurricular(req.body);
 
       if (!validacion.valido || !validacion.datos) {

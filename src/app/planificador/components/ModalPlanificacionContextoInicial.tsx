@@ -1,0 +1,1062 @@
+'use client';
+
+import React, { useMemo, useState } from 'react';
+import {
+  AlertCircle,
+  ArrowLeft,
+  ArrowRight,
+  Baby,
+  Check,
+  Eraser,
+  FileText,
+  Info,
+  Lightbulb,
+  Loader2,
+  Plus,
+  X,
+} from 'lucide-react';
+import { NexusLogo } from './NexusLogo';
+import { getInicialCicloICatalogStatus } from '../../../lib/catalogs/inicial/catalog.adapter';
+import type { ContextPlanningInputInicialV1 } from '../../../lib/contracts/inicial/context-planning.types';
+import {
+  formatAgesMonthsLabel,
+  validateContextPlanningPayload,
+} from '../../../lib/contracts/inicial/context-planning.validator';
+
+interface ModalPlanificacionContextoInicialProps {
+  open: boolean;
+  isGenerating: boolean;
+  onClose: () => void;
+  onSubmit: (payload: ContextPlanningInputInicialV1) => Promise<void> | void;
+}
+
+const MOMENTOS_CUIDADO_OPCIONES = [
+  'Alimentación',
+  'Higiene y cambio de pañal',
+  'Descanso y sueño',
+  'Vestido',
+  'Acogida y despedida',
+  'Otro momento de cuidado',
+] as const;
+
+const EDADES_SUGERIDAS_MESES = [6, 9, 12, 15, 18, 24, 30, 36];
+
+const EJEMPLO_CICLO_I: ContextPlanningInputInicialV1 = {
+  institucionEducativa: 'Cuna Jardín N.° 028 Los Peques del Valle',
+  nombreGrupoAula: 'Sala Semillitas (Grupo Mixto)',
+  docente: 'Lic. Carmen Rosa Salazar Torres',
+  periodo: 'Mes de observación — Ciclo I',
+  fechaInicio: '2026-04-06',
+  fechaFin: '2026-04-24',
+  duracionReferencial: '3 semanas (flexible según observación continua)',
+  edadesMeses: [9, 12, 18, 24],
+  cantidadNinos: 10,
+  caracteristicasGrupo:
+    'Grupo mixto de bebés en etapa de gateo y primeros pasos junto con niños de 18 a 24 meses que ya caminan con seguridad, exploran objetos por iniciativa propia y se comunican mediante gestos, vocalizaciones y palabras sueltas.',
+  necesidadesParticulares:
+    'Dos niños ingresaron recientemente y requieren tiempos de adaptación suaves y mayor cercanía afectiva durante la despedida y el descanso.',
+  interesesObservados:
+    'Se interesan mucho por meter y sacar objetos de recipientes, apilar envases cotidianos, explorar telas livianas y escuchar sonidos suaves al golpear objetos de madera.',
+  accionesJuegoLibre:
+    'Los más pequeños gatean hacia cestos bajos para sacar pañuelos y pelotas de tela; los mayores trasladan envases de un rincón a otro y ensayan pequeños equilibrios.',
+  exploracionObjetosEspacios:
+    'Buscan abrir y cerrar cajas, explorar superficies con distintas texturas y observar su imagen en el espejo bajo de pared.',
+  necesidadesIdentificadas:
+    'Contar con superficies despejadas y seguras para desplazarse sin tropiezos, materiales accesibles y variados según su edad en meses, y anticipación pausada en los cambios de cuidado.',
+  interaccionesObservadas:
+    'Buscan la mirada del adulto cuando descubren algo nuevo y empiezan a imitar gestos simples entre pares (saludar, ofrecer un objeto).',
+  situacionesMomentosCuidado:
+    'Durante el cambio de pañal y la alimentación responden con mayor calma cuando se les avisa con voz tranquila qué va a suceder y se les ofrece tiempo para cooperar.',
+  enfoqueIntencionalidad:
+    'Acompañar la autonomía, la seguridad afectiva y la exploración sensorial y motriz libre, respetando el ritmo individual de cada bebé y niño pequeño.',
+  propositosContextuales: [
+    'Brindar oportunidades de exploración libre y movimiento autónomo en un ambiente seguro y organizado según las distintas edades en meses.',
+    'Fortalecer el vínculo de confianza y la comunicación afectiva durante los momentos de cuidado cotidiano.',
+  ],
+  espacioEducativo: 'Zona de movimiento libre y exploración sensorial en piso cálido',
+  materialesYObjetos:
+    'Cestos bajos con cucharas de madera, envases plásticos sin tapa con bordes lisos, telas de algodón, pelotas blandas, bloques de madera livianos y espejo irrompible a nivel del piso.',
+  organizacionYDisposicion:
+    'Colchonetas firmes delimitadas en una zona tranquila, cestos separados con pocos objetos bien agrupados para evitar sobreestimulación y un espacio despejado de circulación central.',
+  momentosCuidadoRelacionados: [
+    'Alimentación',
+    'Higiene y cambio de pañal',
+    'Descanso y sueño',
+    'Acogida y despedida',
+  ],
+  actividadAutonomaYJuegoLibre:
+    'Tiempo diario protegido sin consignas directivas: cada niño elige libremente qué material tomar, cómo desplazarse y cuándo pausar u observar.',
+  acompanamientoAdulto:
+    'Ubicación a la altura de los niños, observación atenta antes de intervenir, verbalización serena de lo que ocurre y disponibilidad como base segura.',
+  criteriosObservacion:
+    'Iniciativa espontánea al elegir y explorar materiales; señales de bienestar y comodidad postural; cooperación gradual cuando se anticipan los momentos de cuidado.',
+  evidenciasEInstrumentos:
+    'Registro anecdótico semanal, cuaderno de observación de cuidados diarios y portafolio de registros descriptivos por niño.',
+};
+
+function createEmptyForm(): ContextPlanningInputInicialV1 {
+  return {
+    institucionEducativa: '',
+    nombreGrupoAula: '',
+    docente: '',
+    periodo: '',
+    fechaInicio: '',
+    fechaFin: '',
+    duracionReferencial: '',
+    edadesMeses: [12, 18],
+    cantidadNinos: undefined,
+    caracteristicasGrupo: '',
+    necesidadesParticulares: '',
+    interesesObservados: '',
+    accionesJuegoLibre: '',
+    exploracionObjetosEspacios: '',
+    necesidadesIdentificadas: '',
+    interaccionesObservadas: '',
+    situacionesMomentosCuidado: '',
+    enfoqueIntencionalidad: '',
+    propositosContextuales: [],
+    espacioEducativo: '',
+    materialesYObjetos: '',
+    organizacionYDisposicion: '',
+    momentosCuidadoRelacionados: [
+      'Alimentación',
+      'Higiene y cambio de pañal',
+      'Descanso y sueño',
+    ],
+    actividadAutonomaYJuegoLibre: '',
+    acompanamientoAdulto: '',
+    criteriosObservacion: '',
+    evidenciasEInstrumentos: '',
+  };
+}
+
+const PASOS = [
+  { num: 1, titulo: 'Características del grupo', corto: 'Grupo' },
+  { num: 2, titulo: 'Observación pedagógica', corto: 'Observación' },
+  { num: 3, titulo: 'Propósitos de aprendizaje', corto: 'Propósitos' },
+  { num: 4, titulo: 'Organización del contexto', corto: 'Contexto' },
+] as const;
+
+export function ModalPlanificacionContextoInicial({
+  open,
+  isGenerating,
+  onClose,
+  onSubmit,
+}: ModalPlanificacionContextoInicialProps) {
+  const [paso, setPaso] = useState<1 | 2 | 3 | 4>(1);
+  const [form, setForm] = useState<ContextPlanningInputInicialV1>(createEmptyForm);
+  const [nuevaEdadMeses, setNuevaEdadMeses] = useState<string>('');
+  const [nuevoProposito, setNuevoProposito] = useState<string>('');
+  const [errores, setErrores] = useState<string[]>([]);
+
+  const catalog = useMemo(() => getInicialCicloICatalogStatus(), []);
+
+  if (!open) return null;
+
+  const updateField = <K extends keyof ContextPlanningInputInicialV1>(
+    key: K,
+    value: ContextPlanningInputInicialV1[K]
+  ) => {
+    setForm((prev) => ({ ...prev, [key]: value }));
+    if (errores.length > 0) setErrores([]);
+  };
+
+  const toggleEdadMes = (mes: number) => {
+    setForm((prev) => {
+      const exists = prev.edadesMeses.includes(mes);
+      const next = exists
+        ? prev.edadesMeses.filter((m) => m !== mes)
+        : [...prev.edadesMeses, mes].sort((a, b) => a - b);
+      return { ...prev, edadesMeses: next };
+    });
+    if (errores.length > 0) setErrores([]);
+  };
+
+  const agregarEdadPersonalizada = () => {
+    const num = Math.round(Number(nuevaEdadMeses));
+    if (!Number.isFinite(num) || num < 0 || num > 36) {
+      setErrores(['Ingresa una edad válida en meses entre 0 y 36 (Ciclo I).']);
+      return;
+    }
+    if (!form.edadesMeses.includes(num)) {
+      updateField(
+        'edadesMeses',
+        [...form.edadesMeses, num].sort((a, b) => a - b)
+      );
+    }
+    setNuevaEdadMeses('');
+  };
+
+  const toggleMomentoCuidado = (momento: string) => {
+    const actual = form.momentosCuidadoRelacionados || [];
+    const next = actual.includes(momento)
+      ? actual.filter((m) => m !== momento)
+      : [...actual, momento];
+    updateField('momentosCuidadoRelacionados', next);
+  };
+
+  const agregarPropositoContextual = () => {
+    const clean = nuevoProposito.trim();
+    if (!clean) return;
+    updateField('propositosContextuales', [...(form.propositosContextuales || []), clean]);
+    setNuevoProposito('');
+  };
+
+  const quitarPropositoContextual = (index: number) => {
+    updateField(
+      'propositosContextuales',
+      (form.propositosContextuales || []).filter((_, i) => i !== index)
+    );
+  };
+
+  const cargarEjemplo = () => {
+    setForm({
+      ...EJEMPLO_CICLO_I,
+      edadesMeses: [...EJEMPLO_CICLO_I.edadesMeses],
+      propositosContextuales: [...(EJEMPLO_CICLO_I.propositosContextuales || [])],
+      momentosCuidadoRelacionados: [...(EJEMPLO_CICLO_I.momentosCuidadoRelacionados || [])],
+    });
+    setErrores([]);
+  };
+
+  const limpiarCampos = () => {
+    setForm({
+      ...createEmptyForm(),
+      edadesMeses: [],
+      momentosCuidadoRelacionados: [],
+    });
+    setNuevaEdadMeses('');
+    setNuevoProposito('');
+    setErrores([]);
+    setPaso(1);
+  };
+
+  const validarPasoActual = (p: 1 | 2 | 3 | 4): string[] => {
+    const errs: string[] = [];
+    if (p === 1) {
+      if (!form.institucionEducativa.trim()) errs.push('Ingresa el nombre de la institución educativa o servicio.');
+      if (!form.nombreGrupoAula.trim()) errs.push('Ingresa el nombre del grupo o aula.');
+      if (form.edadesMeses.length === 0) errs.push('Selecciona al menos una edad en meses (0 a 36).');
+      if (!form.caracteristicasGrupo.trim()) errs.push('Describe brevemente las características generales del grupo.');
+    } else if (p === 2) {
+      if (!form.interesesObservados.trim()) errs.push('Describe al menos un interés observado en el grupo.');
+      if (!form.necesidadesIdentificadas.trim()) errs.push('Describe las necesidades identificadas desde la observación.');
+    } else if (p === 4) {
+      if (!form.espacioEducativo.trim()) errs.push('Describe el espacio educativo a organizar.');
+      if (!form.materialesYObjetos.trim()) errs.push('Indica los materiales y objetos que dispondrás.');
+    }
+    return errs;
+  };
+
+  const irSiguiente = () => {
+    const errs = validarPasoActual(paso);
+    if (errs.length > 0) {
+      setErrores(errs);
+      return;
+    }
+    setErrores([]);
+    if (paso < 4) setPaso((paso + 1) as 1 | 2 | 3 | 4);
+  };
+
+  const manejarEnvio = async () => {
+    const check = validateContextPlanningPayload({
+      tipoDocumento: 'PLANIFICACION_CONTEXTO',
+      nivelEducativo: 'Inicial',
+      ciclo: 'I',
+      ...form,
+    });
+    if (!check.valido) {
+      setErrores(check.errores);
+      return;
+    }
+    setErrores([]);
+    await onSubmit(form);
+  };
+
+  const inputCls =
+    'w-full px-3.5 py-2.5 bg-white border border-[#E5EAF3] rounded-lg text-xs sm:text-sm text-[#101D49] placeholder:text-[#94A3B8] focus:outline-none focus:border-[#2457E8] focus:ring-2 focus:ring-[#2457E8]/20 disabled:opacity-60 transition-all shadow-2xs';
+  const textareaCls = `${inputCls} leading-relaxed resize-y`;
+  const labelCls = 'block text-xs font-semibold text-[#101D49] mb-1.5';
+
+  const progresoPct = (paso / PASOS.length) * 100;
+
+  return (
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 bg-black/60 backdrop-blur-xs overflow-hidden animate-in fade-in duration-200"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="titulo-modal-contexto"
+      onClick={(e) => {
+        if (e.target === e.currentTarget && !isGenerating) onClose();
+      }}
+    >
+      <div
+        className="bg-white rounded-2xl border border-[#E5EAF3] shadow-xl w-full max-w-6xl h-[min(94dvh,900px)] flex flex-col overflow-hidden"
+        onClick={(e) => e.stopPropagation()}
+      >
+        {/* Cabecera unificada con ModalConfiguradorCurricular */}
+        <div className="px-4 sm:px-6 py-3.5 bg-white border-b border-[#E5EAF3] flex items-start justify-between gap-3 shrink-0">
+          <div className="flex items-start gap-3 min-w-0">
+            <div className="mt-0.5 shrink-0 hidden sm:block">
+              <NexusLogo size="sm" />
+            </div>
+            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#2457E8]/10 text-[#2457E8] sm:hidden">
+              <Baby className="h-5 w-5" />
+            </div>
+            <div className="min-w-0">
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider text-[#2457E8]">
+                  <Baby className="w-3.5 h-3.5 text-[#2457E8]" />
+                  <span>Cunas · Educación Inicial · Ciclo I</span>
+                </span>
+              </div>
+              <h2
+                id="titulo-modal-contexto"
+                className="text-base sm:text-lg font-extrabold text-[#101D49] font-display mt-0.5"
+              >
+                Planificación de Contexto
+              </h2>
+              <p className="mt-0.5 text-xs text-[#64748B] leading-relaxed">
+                Organiza ambientes, materiales y experiencias que favorecen la autonomía, exploración, juego libre y momentos de cuidado.
+              </p>
+              {!catalog.isReady && (
+                <p className="mt-1.5 inline-flex items-start gap-1.5 text-[11px] text-[#64748B] leading-snug">
+                  <Info className="w-3.5 h-3.5 shrink-0 mt-0.5 text-[#94A3B8]" />
+                  <span>
+                    Herramienta de planificación contextual para Cunas. La vinculación curricular oficial se incorporará cuando finalice la validación del catálogo CNEB-INICIAL.
+                  </span>
+                </p>
+              )}
+            </div>
+          </div>
+
+          <button
+            type="button"
+            disabled={isGenerating}
+            onClick={onClose}
+            className="p-2 rounded-xl text-[#64748B] hover:text-[#101D49] hover:bg-[#F6F8FC] transition-colors cursor-pointer disabled:opacity-40 shrink-0"
+            title="Cerrar configurador"
+            aria-label="Cerrar modal"
+          >
+            <X className="w-5 h-5" />
+          </button>
+        </div>
+
+        {/* Navegación horizontal de pasos coherente con el configurador PCA */}
+        <div className="bg-white border-b border-[#E5EAF3] shrink-0">
+          <div className="px-3 sm:px-6 py-2 flex items-center justify-between gap-3">
+            <div className="grid grid-cols-4 gap-1 sm:gap-2 w-full">
+              {PASOS.map((item) => {
+                const activo = !isGenerating && paso === item.num;
+                const completado = isGenerating || paso > item.num;
+                const puedeIr = !isGenerating && item.num <= paso;
+                return (
+                  <button
+                    key={item.num}
+                    type="button"
+                    disabled={!puedeIr}
+                    onClick={() => {
+                      if (puedeIr) {
+                        setErrores([]);
+                        setPaso(item.num);
+                      }
+                    }}
+                    className={`min-w-0 flex items-center justify-center sm:justify-start gap-1.5 px-1.5 sm:px-3 py-2 rounded-lg text-[10px] sm:text-xs font-semibold transition-colors ${
+                      activo
+                        ? 'bg-[#2457E8]/8 text-[#2457E8] border border-[#2457E8]/25'
+                        : completado
+                        ? 'text-[#101D49] hover:bg-[#F6F8FC] cursor-pointer'
+                        : 'text-[#64748B] cursor-default'
+                    }`}
+                  >
+                    <span
+                      className={`w-5 h-5 shrink-0 rounded-full flex items-center justify-center text-[10px] font-extrabold ${
+                        activo
+                          ? 'bg-[#2457E8] text-white'
+                          : completado
+                          ? 'bg-emerald-100 text-emerald-700'
+                          : 'bg-[#E5EAF3] text-[#64748B]'
+                      }`}
+                    >
+                      {completado ? <Check className="h-3 w-3" /> : item.num}
+                    </span>
+                    <span className="hidden sm:inline truncate">{item.corto}</span>
+                  </button>
+                );
+              })}
+            </div>
+            <span className="hidden md:block text-[11px] text-[#64748B] whitespace-nowrap">
+              {isGenerating ? 'Generando…' : `Paso ${paso} de 4`}
+            </span>
+          </div>
+          <div className="h-0.5 w-full bg-[#EEF2F8]">
+            <div
+              className="h-full bg-[#2457E8] transition-all duration-300"
+              style={{ width: `${isGenerating ? 100 : progresoPct}%` }}
+            />
+          </div>
+        </div>
+
+        {/* Contenido principal */}
+        <div className="flex-1 min-h-0 overflow-y-auto p-3 sm:p-5 lg:p-6 space-y-4">
+          {isGenerating ? (
+            <section
+              className="h-full min-h-[340px] grid grid-cols-1 lg:grid-cols-2 gap-6 items-center max-w-5xl mx-auto py-5"
+              aria-live="polite"
+            >
+              <div className="space-y-5">
+                <div>
+                  <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#2457E8]">
+                    Generación con IA
+                  </p>
+                  <h3 className="mt-2 text-xl sm:text-2xl font-extrabold leading-tight text-[#101D49]">
+                    Estamos preparando tu Planificación de Contexto
+                  </h3>
+                  <p className="mt-2 text-sm leading-relaxed text-[#64748B]">
+                    Organizamos la caracterización del grupo, las observaciones registradas, los espacios, materiales y momentos de cuidado para Ciclo I (Cuna).
+                  </p>
+                </div>
+                <div className="h-2 overflow-hidden rounded-full bg-[#E8EDF7]">
+                  <div className="h-full w-2/3 rounded-full bg-gradient-to-r from-[#2457E8] to-[#7654E8] animate-pulse" />
+                </div>
+                <div className="flex items-center gap-2 text-xs font-semibold text-[#2457E8]">
+                  <Loader2 className="h-4 w-4 animate-spin" />
+                  <span>Generando documento pedagógico...</span>
+                </div>
+              </div>
+              <div className="rounded-2xl border border-[#DCE5F5] bg-white p-5 shadow-sm">
+                <div className="mb-4 h-3 w-2/3 rounded bg-[#E8EDF7]" />
+                <div className="mb-6 h-2 w-1/2 rounded bg-[#EEF2F8]" />
+                {[
+                  'Caracterización del grupo',
+                  'Observación pedagógica',
+                  'Propósitos contextuales',
+                  'Espacios y materiales',
+                  'Momentos de cuidado y juego libre',
+                ].map((label) => (
+                  <div key={label} className="mb-4 space-y-2">
+                    <p className="text-[9px] font-bold uppercase tracking-wide text-[#64748B]">
+                      {label}
+                    </p>
+                    <div className="h-2 w-full rounded bg-[#E8EDF7]" />
+                    <div className="h-2 w-4/5 rounded bg-[#EEF2F8]" />
+                  </div>
+                ))}
+              </div>
+            </section>
+          ) : (
+            <div className="max-w-5xl mx-auto space-y-4">
+              {/* Barra de acciones rápidas idéntica al configurador PCA */}
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <p className="text-xs text-[#64748B]">
+                  <strong className="font-semibold text-[#101D49]">
+                    Paso {paso}: {PASOS[paso - 1].titulo}
+                  </strong>
+                </p>
+                <div className="flex flex-wrap items-center gap-2">
+                  <button
+                    type="button"
+                    disabled={isGenerating}
+                    onClick={cargarEjemplo}
+                    className="inline-flex items-center gap-2 rounded-lg border border-[#2457E8]/25 bg-[#2457E8]/5 px-3 py-2 text-xs font-semibold text-[#2457E8] hover:bg-[#2457E8]/10 disabled:opacity-50 transition-colors cursor-pointer"
+                  >
+                    <Lightbulb className="h-3.5 w-3.5" />
+                    Cargar ejemplo
+                  </button>
+                  <button
+                    type="button"
+                    disabled={isGenerating}
+                    onClick={limpiarCampos}
+                    className="inline-flex items-center gap-2 rounded-lg border border-[#E5EAF3] bg-white px-3 py-2 text-xs font-semibold text-[#64748B] hover:bg-[#F6F8FC] disabled:opacity-50 transition-colors cursor-pointer"
+                  >
+                    <Eraser className="h-3.5 w-3.5" />
+                    Limpiar campos
+                  </button>
+                </div>
+              </div>
+
+              {errores.length > 0 && (
+                <div className="rounded-xl border border-red-200 bg-red-50/80 p-3.5 text-xs text-red-800">
+                  <div className="flex items-center gap-2 font-semibold mb-1">
+                    <AlertCircle className="h-4 w-4 shrink-0" />
+                    Revisa los siguientes campos antes de continuar:
+                  </div>
+                  <ul className="list-disc pl-5 space-y-0.5 leading-relaxed">
+                    {errores.map((err, i) => (
+                      <li key={i}>{err}</li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+
+              {/* PASO 1: CARACTERÍSTICAS DEL GRUPO */}
+              {paso === 1 && (
+                <div className="space-y-4 animate-in fade-in duration-200">
+                  <section className="rounded-xl border border-[#E5EAF3] bg-white p-4 sm:p-5 space-y-4">
+                    <div>
+                      <h3 className="text-sm font-bold text-[#101D49]">Datos de identificación</h3>
+                      <p className="text-[11px] text-[#64748B] mt-0.5">
+                        Identifica el servicio educativo, el grupo o aula y el periodo referencial de observación.
+                      </p>
+                    </div>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                      <div>
+                        <label className={labelCls}>Institución educativa o servicio *</label>
+                        <input
+                          type="text"
+                          className={inputCls}
+                          placeholder="Ej. Cuna Jardín N.° 028 Los Peques"
+                          value={form.institucionEducativa}
+                          onChange={(e) => updateField('institucionEducativa', e.target.value)}
+                        />
+                      </div>
+                      <div>
+                        <label className={labelCls}>Nombre del grupo o aula *</label>
+                        <input
+                          type="text"
+                          className={inputCls}
+                          placeholder="Ej. Sala Semillitas (Grupo Mixto)"
+                          value={form.nombreGrupoAula}
+                          onChange={(e) => updateField('nombreGrupoAula', e.target.value)}
+                        />
+                      </div>
+                    </div>
+
+                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+                      <div>
+                        <label className={labelCls}>Docente / cuidadora (opcional)</label>
+                        <input
+                          type="text"
+                          className={inputCls}
+                          placeholder="Ej. Lic. Carmen Salazar"
+                          value={form.docente || ''}
+                          onChange={(e) => updateField('docente', e.target.value)}
+                        />
+                      </div>
+                      <div>
+                        <label className={labelCls}>Periodo (opcional)</label>
+                        <input
+                          type="text"
+                          className={inputCls}
+                          placeholder="Ej. Abril 2026"
+                          value={form.periodo || ''}
+                          onChange={(e) => updateField('periodo', e.target.value)}
+                        />
+                      </div>
+                      <div>
+                        <label className={labelCls}>Cantidad de niños (opcional)</label>
+                        <input
+                          type="number"
+                          min={1}
+                          max={60}
+                          className={inputCls}
+                          placeholder="Ej. 10"
+                          value={form.cantidadNinos ?? ''}
+                          onChange={(e) =>
+                            updateField(
+                              'cantidadNinos',
+                              e.target.value === '' ? undefined : Number(e.target.value)
+                            )
+                          }
+                        />
+                      </div>
+                    </div>
+
+                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+                      <div>
+                        <label className={labelCls}>Fecha de inicio (opcional)</label>
+                        <input
+                          type="date"
+                          className={inputCls}
+                          value={form.fechaInicio || ''}
+                          onChange={(e) => updateField('fechaInicio', e.target.value)}
+                        />
+                      </div>
+                      <div>
+                        <label className={labelCls}>Fecha de fin (opcional)</label>
+                        <input
+                          type="date"
+                          className={inputCls}
+                          value={form.fechaFin || ''}
+                          onChange={(e) => updateField('fechaFin', e.target.value)}
+                        />
+                      </div>
+                      <div>
+                        <label className={labelCls}>Duración referencial (opcional)</label>
+                        <input
+                          type="text"
+                          className={inputCls}
+                          placeholder="Ej. 3 semanas (flexible)"
+                          value={form.duracionReferencial || ''}
+                          onChange={(e) => updateField('duracionReferencial', e.target.value)}
+                        />
+                      </div>
+                    </div>
+                  </section>
+
+                  <section className="rounded-xl border border-[#E5EAF3] bg-white p-4 sm:p-5 space-y-3">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <div>
+                        <h3 className="text-sm font-bold text-[#101D49]">
+                          Edades del grupo en meses (0 a 36) *
+                        </h3>
+                        <p className="text-[11px] text-[#64748B] mt-0.5">
+                          Selecciona una o varias edades para grupos homogéneos o mixtos.
+                        </p>
+                      </div>
+                      <span className="text-xs font-semibold text-[#2457E8]">
+                        {form.edadesMeses.length > 0
+                          ? formatAgesMonthsLabel(form.edadesMeses)
+                          : 'Sin edades seleccionadas'}
+                      </span>
+                    </div>
+
+                    <div className="flex flex-wrap gap-2">
+                      {EDADES_SUGERIDAS_MESES.map((m) => {
+                        const selected = form.edadesMeses.includes(m);
+                        return (
+                          <button
+                            key={m}
+                            type="button"
+                            onClick={() => toggleEdadMes(m)}
+                            className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition border cursor-pointer ${
+                              selected
+                                ? 'border-[#2457E8] bg-[#2457E8]/8 text-[#2457E8]'
+                                : 'border-[#E5EAF3] bg-white text-[#475569] hover:border-[#2457E8]/40 hover:bg-[#F8FAFF]'
+                            }`}
+                          >
+                            {m} meses
+                          </button>
+                        );
+                      })}
+                    </div>
+
+                    <div className="flex flex-wrap items-center gap-2 pt-1">
+                      <input
+                        type="number"
+                        min={0}
+                        max={36}
+                        className="w-44 px-3 py-2 bg-white border border-[#E5EAF3] rounded-lg text-xs sm:text-sm text-[#101D49] placeholder:text-[#94A3B8] focus:outline-none focus:border-[#2457E8] focus:ring-2 focus:ring-[#2457E8]/20"
+                        placeholder="Otra edad (0-36)"
+                        value={nuevaEdadMeses}
+                        onChange={(e) => setNuevaEdadMeses(e.target.value)}
+                        onKeyDown={(e) => {
+                          if (e.key === 'Enter') {
+                            e.preventDefault();
+                            agregarEdadPersonalizada();
+                          }
+                        }}
+                      />
+                      <button
+                        type="button"
+                        onClick={agregarEdadPersonalizada}
+                        className="inline-flex items-center gap-1.5 rounded-lg border border-[#E5EAF3] bg-[#F6F8FC] px-3 py-2 text-xs font-semibold text-[#101D49] hover:bg-[#E5EAF3] transition-colors cursor-pointer"
+                      >
+                        <Plus className="h-3.5 w-3.5" />
+                        Agregar edad
+                      </button>
+                    </div>
+
+                    {form.edadesMeses.length > 0 && (
+                      <div className="flex flex-wrap gap-1.5 pt-1 border-t border-[#EEF2F8]">
+                        {form.edadesMeses.map((m) => (
+                          <span
+                            key={`chip-${m}`}
+                            className="inline-flex items-center gap-1.5 rounded-md bg-[#101D49] px-2.5 py-1 text-[11px] font-semibold text-white"
+                          >
+                            {m} m
+                            <button
+                              type="button"
+                              onClick={() => toggleEdadMes(m)}
+                              className="opacity-80 hover:opacity-100 cursor-pointer"
+                              aria-label={`Quitar ${m} meses`}
+                            >
+                              <X className="h-3 w-3" />
+                            </button>
+                          </span>
+                        ))}
+                      </div>
+                    )}
+                  </section>
+
+                  <section className="rounded-xl border border-[#E5EAF3] bg-white p-4 sm:p-5 space-y-3.5">
+                    <div>
+                      <label className={labelCls}>Características generales del grupo *</label>
+                      <textarea
+                        rows={3}
+                        className={textareaCls}
+                        placeholder="Describe desplazamientos, formas de comunicación, ritmos y dinámicas generales observadas..."
+                        value={form.caracteristicasGrupo}
+                        onChange={(e) => updateField('caracteristicasGrupo', e.target.value)}
+                      />
+                    </div>
+                    <div>
+                      <label className={labelCls}>Necesidades particulares (opcional)</label>
+                      <textarea
+                        rows={2}
+                        className={textareaCls}
+                        placeholder="Ej. procesos de adaptación, apoyos posturales, rutinas familiares relevantes..."
+                        value={form.necesidadesParticulares || ''}
+                        onChange={(e) => updateField('necesidadesParticulares', e.target.value)}
+                      />
+                    </div>
+                  </section>
+                </div>
+              )}
+
+              {/* PASO 2: OBSERVACIÓN PEDAGÓGICA */}
+              {paso === 2 && (
+                <div className="space-y-4 animate-in fade-in duration-200">
+                  <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+                    <div className="rounded-xl border border-[#E5EAF3] bg-white p-4 sm:p-5 space-y-2.5">
+                      <label className="text-xs font-bold text-[#101D49] uppercase tracking-wider block">
+                        Intereses observados *
+                      </label>
+                      <p className="text-[11px] text-[#64748B]">
+                        Objetos, texturas, sonidos, movimientos o acciones que sostienen su curiosidad.
+                      </p>
+                      <textarea
+                        rows={4}
+                        className={textareaCls}
+                        placeholder="¿Qué objetos, texturas, sonidos, movimientos o acciones atraen su curiosidad?"
+                        value={form.interesesObservados}
+                        onChange={(e) => updateField('interesesObservados', e.target.value)}
+                      />
+                    </div>
+
+                    <div className="rounded-xl border border-[#E5EAF3] bg-white p-4 sm:p-5 space-y-2.5">
+                      <label className="text-xs font-bold text-[#101D49] uppercase tracking-wider block">
+                        Necesidades identificadas *
+                      </label>
+                      <p className="text-[11px] text-[#64748B]">
+                        Apoyos emocionales, motrices, comunicativos o de ambiente observados en el grupo.
+                      </p>
+                      <textarea
+                        rows={4}
+                        className={textareaCls}
+                        placeholder="¿Qué apoyos emocionales, motrices, comunicativos o de ambiente requiere el grupo?"
+                        value={form.necesidadesIdentificadas}
+                        onChange={(e) => updateField('necesidadesIdentificadas', e.target.value)}
+                      />
+                    </div>
+                  </div>
+
+                  <section className="rounded-xl border border-[#E5EAF3] bg-white p-4 sm:p-5 space-y-4">
+                    <div>
+                      <h3 className="text-sm font-bold text-[#101D49]">
+                        Registro ampliado de observación (opcional)
+                      </h3>
+                      <p className="text-[11px] text-[#64748B] mt-0.5">
+                        Estos detalles ayudan a precisar la organización del espacio y los momentos de cuidado.
+                      </p>
+                    </div>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                      <div>
+                        <label className={labelCls}>Acciones en juego libre</label>
+                        <textarea
+                          rows={3}
+                          className={textareaCls}
+                          placeholder="Ej. meter y sacar, trasladar, trepar, balancearse..."
+                          value={form.accionesJuegoLibre || ''}
+                          onChange={(e) => updateField('accionesJuegoLibre', e.target.value)}
+                        />
+                      </div>
+                      <div>
+                        <label className={labelCls}>Exploración de objetos y espacios</label>
+                        <textarea
+                          rows={3}
+                          className={textareaCls}
+                          placeholder="¿Cómo usan el espacio y qué objetos prefieren?"
+                          value={form.exploracionObjetosEspacios || ''}
+                          onChange={(e) => updateField('exploracionObjetosEspacios', e.target.value)}
+                        />
+                      </div>
+                      <div>
+                        <label className={labelCls}>Interacciones observadas</label>
+                        <textarea
+                          rows={3}
+                          className={textareaCls}
+                          placeholder="Vínculo con adultos, miradas, gestos o encuentros entre pares..."
+                          value={form.interaccionesObservadas || ''}
+                          onChange={(e) => updateField('interaccionesObservadas', e.target.value)}
+                        />
+                      </div>
+                      <div>
+                        <label className={labelCls}>Situaciones en momentos de cuidado</label>
+                        <textarea
+                          rows={3}
+                          className={textareaCls}
+                          placeholder="Reacciones en alimentación, cambio de pañal, descanso o acogida..."
+                          value={form.situacionesMomentosCuidado || ''}
+                          onChange={(e) => updateField('situacionesMomentosCuidado', e.target.value)}
+                        />
+                      </div>
+                    </div>
+                  </section>
+                </div>
+              )}
+
+              {/* PASO 3: PROPÓSITOS DE APRENDIZAJE */}
+              {paso === 3 && (
+                <div className="space-y-4 animate-in fade-in duration-200">
+                  <section className="rounded-xl border border-[#E5EAF3] bg-white p-4 sm:p-5 space-y-3">
+                    <div>
+                      <h3 className="text-sm font-bold text-[#101D49]">
+                        Enfoque o intencionalidad pedagógica (opcional)
+                      </h3>
+                      <p className="text-[11px] text-[#64748B] mt-0.5">
+                        Define el sentido formativo que orientará la observación y el acompañamiento del grupo.
+                      </p>
+                    </div>
+                    <textarea
+                      rows={3}
+                      className={textareaCls}
+                      placeholder="Ej. Acompañar la autonomía, seguridad afectiva y exploración sensorial libre desde la iniciativa de cada niño..."
+                      value={form.enfoqueIntencionalidad || ''}
+                      onChange={(e) => updateField('enfoqueIntencionalidad', e.target.value)}
+                    />
+                  </section>
+
+                  <section className="rounded-xl border border-[#E5EAF3] bg-white p-4 sm:p-5 space-y-3">
+                    <div>
+                      <h3 className="text-sm font-bold text-[#101D49]">
+                        Propósitos de observación contextual (opcional)
+                      </h3>
+                      <p className="text-[11px] text-[#64748B] mt-0.5">
+                        Registra propósitos basados en la observación real de tu grupo. Si dejas esta lista vacía, se redactarán automáticamente a partir del paso 2.
+                      </p>
+                    </div>
+
+                    <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
+                      <input
+                        type="text"
+                        className={inputCls}
+                        placeholder="Ej. Favorecer la exploración libre de objetos cotidianos con seguridad..."
+                        value={nuevoProposito}
+                        onChange={(e) => setNuevoProposito(e.target.value)}
+                        onKeyDown={(e) => {
+                          if (e.key === 'Enter') {
+                            e.preventDefault();
+                            agregarPropositoContextual();
+                          }
+                        }}
+                      />
+                      <button
+                        type="button"
+                        onClick={agregarPropositoContextual}
+                        className="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-lg border border-[#2457E8]/25 bg-[#2457E8]/5 px-4 py-2.5 text-xs font-semibold text-[#2457E8] hover:bg-[#2457E8]/10 transition-colors cursor-pointer"
+                      >
+                        <Plus className="h-3.5 w-3.5" />
+                        Añadir propósito
+                      </button>
+                    </div>
+
+                    {(form.propositosContextuales || []).length === 0 ? (
+                      <div className="rounded-lg border border-dashed border-[#D7DFEC] bg-[#FAFBFE] px-4 py-3 text-xs text-[#64748B]">
+                        Aún no has agregado propósitos manuales. Se elaborarán a partir de los intereses y necesidades registrados en el paso de Observación.
+                      </div>
+                    ) : (
+                      <ul className="space-y-2 pt-1">
+                        {(form.propositosContextuales || []).map((item, idx) => (
+                          <li
+                            key={idx}
+                            className="flex items-start justify-between gap-3 rounded-lg border border-[#E5EAF3] bg-[#F8FAFD] px-3.5 py-2.5 text-xs sm:text-sm text-[#101D49]"
+                          >
+                            <span className="leading-relaxed">{item}</span>
+                            <button
+                              type="button"
+                              onClick={() => quitarPropositoContextual(idx)}
+                              className="shrink-0 p-1 rounded-md text-[#64748B] hover:bg-white hover:text-red-600 transition-colors cursor-pointer"
+                              aria-label="Eliminar propósito"
+                            >
+                              <X className="h-3.5 w-3.5" />
+                            </button>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                  </section>
+                </div>
+              )}
+
+              {/* PASO 4: ORGANIZACIÓN DEL CONTEXTO */}
+              {paso === 4 && (
+                <div className="space-y-4 animate-in fade-in duration-200">
+                  <section className="rounded-xl border border-[#E5EAF3] bg-white p-4 sm:p-5 space-y-4">
+                    <div>
+                      <h3 className="text-sm font-bold text-[#101D49]">
+                        Espacio educativo y materiales
+                      </h3>
+                      <p className="text-[11px] text-[#64748B] mt-0.5">
+                        Describe el ambiente, la disposición y los objetos seguros que invitarán a explorar.
+                      </p>
+                    </div>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                      <div>
+                        <label className={labelCls}>Espacio educativo a organizar *</label>
+                        <input
+                          type="text"
+                          className={inputCls}
+                          placeholder="Ej. Zona de movimiento libre y exploración en piso"
+                          value={form.espacioEducativo}
+                          onChange={(e) => updateField('espacioEducativo', e.target.value)}
+                        />
+                      </div>
+                      <div>
+                        <label className={labelCls}>Organización y disposición (opcional)</label>
+                        <input
+                          type="text"
+                          className={inputCls}
+                          placeholder="Ej. Colchonetas firmes, cestos bajos accesibles..."
+                          value={form.organizacionYDisposicion || ''}
+                          onChange={(e) => updateField('organizacionYDisposicion', e.target.value)}
+                        />
+                      </div>
+                    </div>
+                    <div>
+                      <label className={labelCls}>Materiales y objetos *</label>
+                      <textarea
+                        rows={2}
+                        className={textareaCls}
+                        placeholder="Materiales naturales, cotidianos, no estructurados, sensoriales o motrices seguros para la edad..."
+                        value={form.materialesYObjetos}
+                        onChange={(e) => updateField('materialesYObjetos', e.target.value)}
+                      />
+                    </div>
+                  </section>
+
+                  <section className="rounded-xl border border-[#E5EAF3] bg-white p-4 sm:p-5 space-y-4">
+                    <div>
+                      <h3 className="text-sm font-bold text-[#101D49]">
+                        Momentos de cuidado, acompañamiento y seguimiento
+                      </h3>
+                      <p className="text-[11px] text-[#64748B] mt-0.5">
+                        Selecciona los momentos de cuidado vinculados y precisa cómo observarás la experiencia.
+                      </p>
+                    </div>
+                    <div>
+                      <label className={labelCls}>Momentos de cuidado relacionados (opcional)</label>
+                      <div className="flex flex-wrap gap-2">
+                        {MOMENTOS_CUIDADO_OPCIONES.map((momento) => {
+                          const activo = (form.momentosCuidadoRelacionados || []).includes(momento);
+                          return (
+                            <button
+                              key={momento}
+                              type="button"
+                              onClick={() => toggleMomentoCuidado(momento)}
+                              className={`rounded-lg border px-3 py-1.5 text-xs font-semibold transition cursor-pointer ${
+                                activo
+                                  ? 'border-[#2457E8] bg-[#2457E8]/8 text-[#2457E8]'
+                                  : 'border-[#E5EAF3] bg-white text-[#475569] hover:border-[#2457E8]/40 hover:bg-[#F8FAFF]'
+                              }`}
+                            >
+                              {momento}
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </div>
+
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                      <div>
+                        <label className={labelCls}>Actividad autónoma y juego libre (opcional)</label>
+                        <textarea
+                          rows={2}
+                          className={textareaCls}
+                          placeholder="Cómo se resguarda la iniciativa espontánea y el ritmo propio..."
+                          value={form.actividadAutonomaYJuegoLibre || ''}
+                          onChange={(e) => updateField('actividadAutonomaYJuegoLibre', e.target.value)}
+                        />
+                      </div>
+                      <div>
+                        <label className={labelCls}>Acompañamiento del adulto (opcional)</label>
+                        <textarea
+                          rows={2}
+                          className={textareaCls}
+                          placeholder="Observación atenta, disponibilidad, anticipación y calma..."
+                          value={form.acompanamientoAdulto || ''}
+                          onChange={(e) => updateField('acompanamientoAdulto', e.target.value)}
+                        />
+                      </div>
+                      <div>
+                        <label className={labelCls}>Criterios de observación (opcional)</label>
+                        <textarea
+                          rows={2}
+                          className={textareaCls}
+                          placeholder="Qué señales respetuosas observarás durante la experiencia..."
+                          value={form.criteriosObservacion || ''}
+                          onChange={(e) => updateField('criteriosObservacion', e.target.value)}
+                        />
+                      </div>
+                      <div>
+                        <label className={labelCls}>Evidencias e instrumentos (opcional)</label>
+                        <textarea
+                          rows={2}
+                          className={textareaCls}
+                          placeholder="Ej. registro anecdótico, cuaderno de observación..."
+                          value={form.evidenciasEInstrumentos || ''}
+                          onChange={(e) => updateField('evidenciasEInstrumentos', e.target.value)}
+                        />
+                      </div>
+                    </div>
+                  </section>
+                </div>
+              )}
+            </div>
+          )}
+        </div>
+
+        {/* Pie unificado con ModalConfiguradorCurricular */}
+        {!isGenerating && (
+          <div className="px-4 sm:px-6 py-3.5 border-t border-[#E5EAF3] bg-white flex flex-col sm:flex-row items-center justify-between gap-3 shrink-0">
+            <div className="flex items-center gap-2 w-full sm:w-auto">
+              {paso > 1 && (
+                <button
+                  type="button"
+                  disabled={isGenerating}
+                  onClick={() => {
+                    setErrores([]);
+                    setPaso((paso - 1) as 1 | 2 | 3 | 4);
+                  }}
+                  className="px-4 py-2.5 bg-white hover:bg-[#F6F8FC] border border-[#E5EAF3] rounded-lg text-xs font-semibold text-[#101D49] flex items-center gap-1.5 transition-colors cursor-pointer disabled:opacity-40"
+                >
+                  <ArrowLeft className="w-3.5 h-3.5" />
+                  <span>Anterior</span>
+                </button>
+              )}
+
+              {paso < 4 && (
+                <button
+                  type="button"
+                  disabled={isGenerating}
+                  onClick={irSiguiente}
+                  className="px-4 py-2.5 bg-[#F6F8FC] hover:bg-[#E5EAF3] border border-[#E5EAF3] rounded-lg text-xs font-semibold text-[#101D49] flex items-center gap-1.5 transition-colors cursor-pointer disabled:opacity-40"
+                >
+                  <span>Siguiente</span>
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </button>
+              )}
+            </div>
+
+            <div className="flex items-center justify-between sm:justify-end gap-3 w-full sm:w-auto">
+              <span className="text-[11px] text-[#64748B] whitespace-nowrap">
+                Paso <strong className="text-[#101D49]">{paso}</strong> de 4
+              </span>
+              {paso === 4 && (
+                <button
+                  type="button"
+                  onClick={manejarEnvio}
+                  disabled={isGenerating}
+                  className="w-full sm:w-auto px-6 py-2.5 bg-gradient-to-r from-[#2457E8] via-[#101D49] to-[#5935D8] hover:from-[#1b46bf] hover:to-[#4323b5] text-white text-xs sm:text-sm font-bold rounded-xl transition-all flex items-center justify-center gap-2 shadow-nexus-md hover:shadow-nexus-lg cursor-pointer disabled:opacity-50 active:scale-95"
+                >
+                  <FileText className="w-4 h-4 text-[#00A9CF]" />
+                  <span>Generar planificación</span>
+                </button>
+              )}
+            </div>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}

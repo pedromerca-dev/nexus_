@@ -15,6 +15,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import {
   AlertCircle,
   ArrowRight,
+  Baby,
   BookOpen,
   Building2,
   Calendar,
@@ -108,7 +109,9 @@ import {
 import { ModalRetroalimentacionBeta } from './components/ModalRetroalimentacionBeta';
 import { ModalRetroalimentacionObligatoria } from './components/ModalRetroalimentacionObligatoria';
 import { ModalConfiguradorCurricular } from './components/ModalConfiguradorCurricular';
+import { ModalPlanificacionContextoInicial } from './components/ModalPlanificacionContextoInicial';
 import { ModalSeleccionProyectoRama } from './components/ModalSeleccionProyectoRama';
+import type { ContextPlanningInputInicialV1 } from '../../lib/contracts/inicial/context-planning.types';
 import { NexusLogo } from './components/NexusLogo';
 import { MisPlanificacionesPage } from './components/MisPlanificacionesPage';
 import { NavigationDrawer } from './components/NavigationDrawer';
@@ -153,7 +156,12 @@ const PARAMETROS_POR_DEFECTO: ParametrosPlanificacionCNEB =
     director: 'Dr. Jorge Luis Mendoza Castro',
   };
 
-function formatearGradoCorto(grado: string): string {
+function formatearGradoCorto(grado: string, nivelActual?: NivelEducativoCNEB): string {
+  if (nivelActual === 'Inicial') return grado || 'Ciclo I (Cuna)';
+  if (nivelActual === 'Secundaria') {
+    const num = grado.match(/\d+/)?.[0] || '1';
+    return `${num}.º Secundaria`;
+  }
   const num = grado.match(/\d+/)?.[0] || '5';
   return `${num}.º Primaria`;
 }
@@ -317,6 +325,9 @@ export default function PlanificadorCurricularPage() {
   const [nivel, setNivel] = useState<NivelEducativoCNEB>(
     () => normalizeLevel(PARAMETROS_INICIALES_POR_DEFECTO.nivel)
   );
+  const [cicloInicial, setCicloInicial] = useState<'I' | 'II'>('II');
+  const [modalPlanificacionContextoAbierto, setModalPlanificacionContextoAbierto] =
+    useState<boolean>(false);
   const [grado, setGrado] = useState<string>(
     () => PARAMETROS_INICIALES_POR_DEFECTO.grado
   );
@@ -1755,6 +1766,109 @@ export default function PlanificadorCurricularPage() {
     }
   };
 
+  const handleGenerarPlanificacionContexto = async (
+    payloadCtx: ContextPlanningInputInicialV1
+  ) => {
+    if (isGenerating || bloqueoRetroalimentacionActivo) return;
+    setErrorNotificacion(null);
+    setIsGenerating(true);
+    setProgresoGeneracionTexto('Generando Planificación de Contexto (Inicial · Ciclo I)…');
+    try {
+      const response = await fetch('/api/generar-documento', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        credentials: 'include',
+        body: JSON.stringify({
+          tipoDocumento: 'PLANIFICACION_CONTEXTO',
+          nivelEducativo: 'Inicial',
+          ciclo: 'I',
+          ...payloadCtx,
+        }),
+      });
+      const json = await response.json().catch(() => ({}));
+      if (!response.ok || !json?.ok || !json?.documento) {
+        throw new Error(
+          json?.detalles?.join(' · ') ||
+            json?.error ||
+            'No se pudo generar la Planificación de Contexto.'
+        );
+      }
+      const docCtx = json.documento as DocumentoCurricularCNEB;
+      docCtx.tipoDocumento = 'PLANIFICACION_CONTEXTO';
+      docCtx.nivelEducativo = 'Inicial';
+
+      const nuevoProyectoId = `proj-contexto-${Date.now()}`;
+      const horaActual = new Date().toLocaleTimeString('es-PE', {
+        hour: '2-digit',
+        minute: '2-digit',
+      });
+      const parametrosCtx: ParametrosPlanificacionCNEB = {
+        tipoDocumento: 'PLANIFICACION_CONTEXTO',
+        nivel: 'Inicial',
+        grado: `Ciclo I (Cuna) — ${payloadCtx.nombreGrupoAula}`,
+        area: 'Planificación de Contexto',
+        periodo: payloadCtx.periodo || 'Periodo en curso',
+        diagnostico: payloadCtx.caracteristicasGrupo,
+        contexto: payloadCtx.espacioEducativo,
+        institucion: payloadCtx.institucionEducativa,
+        docente: payloadCtx.docente,
+      };
+      const msgUsuario: MensajeChatCNEB = {
+        id: `msg-u-ctx-${Date.now()}`,
+        rol: 'user',
+        contenidoTexto: `Generar Planificación de Contexto para ${payloadCtx.nombreGrupoAula} (Inicial · Ciclo I).`,
+        fecha: `Hoy, ${horaActual}`,
+      };
+      const msgAsistente: MensajeChatCNEB = {
+        id: `msg-a-ctx-${Date.now() + 1}`,
+        rol: 'assistant',
+        contenidoTexto: `Aquí tienes tu Planificación de Contexto para ${payloadCtx.nombreGrupoAula} (Inicial · Ciclo I - Cuna).`,
+        fecha: `Hoy, ${horaActual}`,
+        documento: docCtx,
+        etiquetaRama: 'Planificación de Contexto',
+      };
+      const nuevaConvCtx: ConversacionPlanificacion = {
+        id: nuevoProyectoId,
+        tituloSidebar: `Planificación de Contexto — ${payloadCtx.nombreGrupoAula}`,
+        fechaActualizacion: new Date().toISOString(),
+        parametrosBase: parametrosCtx,
+        mensajes: [msgUsuario, msgAsistente],
+        ultimoDocumento: docCtx,
+      };
+
+      const nextHistorial = [nuevaConvCtx, ...historialRef.current];
+      const nextExpandidos = { ...proyectosExpandidos, [nuevoProyectoId]: true };
+      setHistorial(nextHistorial);
+      historialRef.current = nextHistorial;
+      setConversacionActivaId(nuevoProyectoId);
+      setProyectosExpandidos(nextExpandidos);
+      setDocumentoEnfocadoId(docCtx.id);
+      setModalPlanificacionContextoAbierto(false);
+      setPanelDocumentoAbierto(true);
+      setPanelDocumentoExpandido(true);
+      setAsistenteAbierto(false);
+
+      registrarDocumentoNuevoConControlFeedback(docCtx);
+      await sincronizarDocumentoYWorkspace({
+        doc: docCtx,
+        proyecto: nuevaConvCtx,
+        nextHistorial,
+        nextConversacionActivaId: nuevoProyectoId,
+        nextDocumentoEnfocadoId: docCtx.id,
+        nextProyectosExpandidos: nextExpandidos,
+      });
+    } catch (err) {
+      setErrorNotificacion(
+        err instanceof Error
+          ? err.message
+          : 'No se pudo generar la Planificación de Contexto.'
+      );
+    } finally {
+      setIsGenerating(false);
+      setProgresoGeneracionTexto(null);
+    }
+  };
+
   /**
    * Generar o Regenerar in-place una Unidad Didáctica específica (1 a 8)
    * usando la Matriz Maestra PCA y el contexto de unidades previas.
@@ -2987,24 +3101,88 @@ export default function PlanificadorCurricularPage() {
               </div>
 
             
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 text-left">
-                <button type="button" onClick={handleAbrirConfiguradorPCA} disabled={isGenerating || bloqueoRetroalimentacionActivo} className="group min-h-[150px] sm:min-h-[178px] rounded-2xl border border-[#DCE5F5] bg-white p-5 sm:p-6 shadow-nexus-sm hover:-translate-y-1 hover:border-[#2457E8] hover:shadow-nexus-md transition-all disabled:opacity-50 disabled:hover:translate-y-0">
+              {/* Selectores globales para las herramientas curriculares generales */}
+              <div className="flex flex-wrap items-center justify-center gap-2">
+                <div className="inline-flex items-center rounded-xl border border-[#DCE5F5] bg-white p-1 shadow-sm">
+                  {(['Inicial', 'Primaria', 'Secundaria'] as NivelEducativoCNEB[]).map((niv) => {
+                    const activo = nivel === niv;
+                    return (
+                      <button
+                        key={niv}
+                        type="button"
+                        onClick={() => setNivel(niv)}
+                        className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition cursor-pointer ${
+                          activo
+                            ? niv === 'Inicial'
+                              ? 'bg-[#2457E8] text-white'
+                              : niv === 'Secundaria'
+                              ? 'bg-[#7042B8] text-white'
+                              : 'bg-[#2457E8] text-white'
+                            : 'text-[#64748B] hover:text-[#101D49]'
+                        }`}
+                      >
+                        {niv}
+                      </button>
+                    );
+                  })}
+                </div>
+                {nivel === 'Inicial' && (
+                  <div className="inline-flex items-center rounded-xl border border-[#DCE5F5] bg-white p-1 shadow-sm">
+                    {(['I', 'II'] as const).map((cicloOpt) => {
+                      const activo = cicloInicial === cicloOpt;
+                      return (
+                        <button
+                          key={cicloOpt}
+                          type="button"
+                          onClick={() => setCicloInicial(cicloOpt)}
+                          className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition cursor-pointer ${
+                            activo
+                              ? 'bg-[#101D49] text-white'
+                              : 'text-[#64748B] hover:text-[#101D49]'
+                          }`}
+                        >
+                          {cicloOpt === 'I' ? 'Ciclo I (Cuna)' : 'Ciclo II (Jardín)'}
+                        </button>
+                      );
+                    })}
+                  </div>
+                )}
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 text-left">
+                <button type="button" onClick={handleAbrirConfiguradorPCA} disabled={isGenerating || bloqueoRetroalimentacionActivo} className="group flex flex-col min-h-[150px] sm:min-h-[178px] rounded-2xl border border-[#DCE5F5] bg-white p-5 sm:p-6 shadow-nexus-sm hover:-translate-y-1 hover:border-[#2457E8] hover:shadow-nexus-md transition-all disabled:opacity-50 disabled:hover:translate-y-0">
                   <span className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-[#2457E8]/10 text-[#2457E8]"><Calendar className="h-5 w-5" /></span>
                   <span className="block text-sm sm:text-base font-bold text-[#101D49]">Planificación anual</span>
                   <span className="mt-1 block text-xs leading-relaxed text-[#64748B]">Organiza el trabajo curricular del año.</span>
-                  <span className="mt-3 inline-flex items-center gap-1 text-xs font-bold text-[#2457E8]">Crear PCA <ArrowRight className="h-3.5 w-3.5" /></span>
+                  <span className="mt-auto pt-3 inline-flex items-center gap-1 text-xs font-bold text-[#2457E8]">Crear PCA <ArrowRight className="h-3.5 w-3.5" /></span>
                 </button>
-                <button type="button" onClick={handleAbrirConfiguradorUnidad} disabled={isGenerating || bloqueoRetroalimentacionActivo} className="group min-h-[150px] sm:min-h-[178px] rounded-2xl border border-[#DCE5F5] bg-white p-5 sm:p-6 shadow-nexus-sm hover:-translate-y-1 hover:border-[#00A9CF] hover:shadow-nexus-md transition-all disabled:opacity-50 disabled:hover:translate-y-0">
+                <button type="button" onClick={handleAbrirConfiguradorUnidad} disabled={isGenerating || bloqueoRetroalimentacionActivo} className="group flex flex-col min-h-[150px] sm:min-h-[178px] rounded-2xl border border-[#DCE5F5] bg-white p-5 sm:p-6 shadow-nexus-sm hover:-translate-y-1 hover:border-[#00A9CF] hover:shadow-nexus-md transition-all disabled:opacity-50 disabled:hover:translate-y-0">
                   <span className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-[#00A9CF]/10 text-[#0087A8]"><BookOpen className="h-5 w-5" /></span>
                   <span className="block text-sm sm:text-base font-bold text-[#101D49]">Unidad didáctica</span>
                   <span className="mt-1 block text-xs leading-relaxed text-[#64748B]">Diseña una unidad desde cero.</span>
-                  <span className="mt-3 inline-flex items-center gap-1 text-xs font-bold text-[#0087A8]">Crear unidad <ArrowRight className="h-3.5 w-3.5" /></span>
+                  <span className="mt-auto pt-3 inline-flex items-center gap-1 text-xs font-bold text-[#0087A8]">Crear unidad <ArrowRight className="h-3.5 w-3.5" /></span>
                 </button>
-                <button type="button" onClick={handleAbrirConfiguradorSesion} disabled={isGenerating || bloqueoRetroalimentacionActivo} className="group min-h-[150px] sm:min-h-[178px] rounded-2xl border border-[#DCE5F5] bg-white p-5 sm:p-6 shadow-nexus-sm hover:-translate-y-1 hover:border-[#7654E8] hover:shadow-nexus-md transition-all disabled:opacity-50 disabled:hover:translate-y-0">
+                <button type="button" onClick={handleAbrirConfiguradorSesion} disabled={isGenerating || bloqueoRetroalimentacionActivo} className="group flex flex-col min-h-[150px] sm:min-h-[178px] rounded-2xl border border-[#DCE5F5] bg-white p-5 sm:p-6 shadow-nexus-sm hover:-translate-y-1 hover:border-[#7654E8] hover:shadow-nexus-md transition-all disabled:opacity-50 disabled:hover:translate-y-0">
                   <span className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-[#7654E8]/10 text-[#7654E8]"><FileText className="h-5 w-5" /></span>
                   <span className="block text-sm sm:text-base font-bold text-[#101D49]">Sesión de aprendizaje</span>
                   <span className="mt-1 block text-xs leading-relaxed text-[#64748B]">Prepara una sesión independiente.</span>
-                  <span className="mt-3 inline-flex items-center gap-1 text-xs font-bold text-[#7654E8]">Crear sesión <ArrowRight className="h-3.5 w-3.5" /></span>
+                  <span className="mt-auto pt-3 inline-flex items-center gap-1 text-xs font-bold text-[#7654E8]">Crear sesión <ArrowRight className="h-3.5 w-3.5" /></span>
+                </button>
+                <button
+                  type="button"
+                  data-testid="card-planificacion-contexto"
+                  onClick={() => {
+                    if (isGenerating || bloqueoRetroalimentacionActivo) return;
+                    setModalPlanificacionContextoAbierto(true);
+                  }}
+                  disabled={isGenerating || bloqueoRetroalimentacionActivo}
+                  className="group flex flex-col min-h-[150px] sm:min-h-[178px] rounded-2xl border border-[#DCE5F5] bg-white p-5 sm:p-6 shadow-nexus-sm hover:-translate-y-1 hover:border-[#2457E8] hover:shadow-nexus-md transition-all disabled:opacity-50 disabled:hover:translate-y-0"
+                >
+                  <span className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-[#2457E8]/10 text-[#2457E8]"><Baby className="h-5 w-5" /></span>
+                  <span className="block text-[10.5px] font-semibold uppercase tracking-wide text-[#64748B]">Cunas · Ciclo I · 0 a 36 meses</span>
+                  <span className="mt-0.5 block text-sm sm:text-base font-bold text-[#101D49]">Planificación de Contexto</span>
+                  <span className="mt-1 block text-xs leading-relaxed text-[#64748B]">Organiza ambientes, materiales, experiencias de exploración, juego libre y momentos de cuidado para bebés y niños pequeños.</span>
+                  <span className="mt-auto pt-3 inline-flex items-center gap-1 text-xs font-bold text-[#2457E8]">Crear contexto <ArrowRight className="h-3.5 w-3.5" /></span>
                 </button>
               </div>
             </section>
@@ -3606,6 +3784,14 @@ export default function PlanificadorCurricularPage() {
         indiceRecomendacionCarga={indiceRecomendacionCarga}
         totalRecomendaciones={RECOMENDACIONES_CNEB_CARGA.length}
         tareaEnfoque={tareaEnfoqueModal}
+      />
+
+      {/* MODAL INDEPENDIENTE: PLANIFICACIÓN DE CONTEXTO — EDUCACIÓN INICIAL, CICLO I (CUNA) */}
+      <ModalPlanificacionContextoInicial
+        open={modalPlanificacionContextoAbierto}
+        isGenerating={isGenerating}
+        onClose={() => setModalPlanificacionContextoAbierto(false)}
+        onSubmit={handleGenerarPlanificacionContexto}
       />
 
       {/* MODAL PARA SELECCIONAR PROYECTO O CREAR NUEVO PARA UNIDADES/SESIONES */}

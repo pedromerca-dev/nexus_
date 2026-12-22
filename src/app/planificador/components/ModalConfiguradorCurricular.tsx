@@ -22,7 +22,7 @@ import {
   obtenerCicloDeGrado,
 } from '../../../lib/cneb-catalog';
 import type { NivelEducativoCNEB, SeleccionCurricularPrimaria } from '../../../lib/prompts';
-import { CONFIGURACION_NIVELES, OPCIONES_NIVEL, obtenerCicloNivel } from '../../../lib/curriculum/niveles-educativos';
+import { CONFIGURACION_NIVELES, OPCIONES_AREAS_PRIMARIA, OPCIONES_NIVEL, obtenerCicloNivel } from '../../../lib/curriculum/niveles-educativos';
 
 export interface ModalConfiguradorCurricularProps {
   abierto: boolean;
@@ -202,6 +202,13 @@ export const ModalConfiguradorCurricular: React.FC<ModalConfiguradorCurricularPr
     if (pasoActivo === 4) return diagnostico.trim().length >= 20 && contexto.trim().length >= 20;
     return false;
   };
+
+  useEffect(() => {
+    if (!abierto || nivel !== 'Primaria' || !areaCatalogo) return;
+    if (area !== areaCatalogo.nombre) {
+      setArea(areaCatalogo.nombre);
+    }
+  }, [abierto, nivel, area, areaCatalogo, setArea]);
 
   useEffect(() => {
     if (!abierto) {
@@ -484,7 +491,13 @@ export const ModalConfiguradorCurricular: React.FC<ModalConfiguradorCurricularPr
                     onChange={(e) => setArea(e.target.value)}
                     className="w-full px-3.5 py-2.5 bg-white border border-[#E5EAF3] rounded-lg text-xs sm:text-sm text-[#101D49] focus:outline-none focus:border-[#2457E8] focus:ring-2 focus:ring-[#2457E8]/20 disabled:opacity-60 transition-all shadow-2xs"
                   >
-                    {opcionesNivel.areas.map((a) => <option key={a} value={a}>{a}</option>)}
+                    {nivel === 'Primaria'
+                      ? OPCIONES_AREAS_PRIMARIA.map((opcion) => (
+                          <option key={opcion.id} value={opcion.nombre}>
+                            {opcion.nombre}
+                          </option>
+                        ))
+                      : opcionesNivel.areas.map((a) => <option key={a} value={a}>{a}</option>)}
                   </select>
                 </div>
 

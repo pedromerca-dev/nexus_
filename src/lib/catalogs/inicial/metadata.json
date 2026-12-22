@@ -1,0 +1,17 @@
+{
+  "catalogId": "CNEB-INICIAL",
+  "version": "0.1.0",
+  "status": "pending-extraction",
+  "level": "Inicial",
+  "cycle": "I",
+  "service": "Cuna",
+  "ageRangeMonths": {
+    "min": 0,
+    "max": 36
+  },
+  "sourceDocument": "Programa Curricular de Educación Inicial — MINEDU (pendiente de extracción oficial verificada en NEXUS)",
+  "notes": "Esqueleto vacío intencional. No se incluyen competencias, capacidades, estándares ni desempeños oficiales hasta incorporar la extracción verificada del documento oficial del MINEDU. Nunca usar fallback hacia cneb-catalog.json (Primaria).",
+  "areas": [],
+  "competencies": [],
+  "transversalApproaches": []
+}

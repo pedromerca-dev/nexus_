@@ -84,6 +84,19 @@ function formatearPieInstitucional(institucionRaw: string, ugelRaw: string): str
 export function generarNombreArchivoPorDefectoPDF(
   documento: DocumentoCurricularCNEB
 ): string {
+  if (documento.tipoDocumento === 'PLANIFICACION_CONTEXTO') {
+    const plan = documento.planificacionContexto;
+    const grupoSlug = (plan?.identificacion.nombreGrupoAula || documento.datosInformativos.gradoYSeccion || 'Cuna')
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .replace(/[^a-zA-Z0-9]+/g, '_')
+      .replace(/^_+|_+$/g, '')
+      .slice(0, 40);
+    const matchAnio = (plan?.identificacion.periodo || documento.datosInformativos.periodoLectivo || '').match(/20\d{2}/);
+    const anio = matchAnio ? matchAnio[0] : String(new Date().getFullYear());
+    return `PlanificacionContexto_CicloI_Cuna_${grupoSlug || 'Grupo'}_${anio}.pdf`;
+  }
+
   const prefijoTipo =
     documento.tipoDocumento === 'PCA'
       ? 'PCA'
@@ -150,6 +163,33 @@ export function construirMetadatosPropiedadesPDF(
   const creationDateValida = Number.isNaN(fechaParseada.getTime())
     ? new Date()
     : fechaParseada;
+
+  if (documento.tipoDocumento === 'PLANIFICACION_CONTEXTO') {
+    const plan = documento.planificacionContexto;
+    const defaultTitle = `[Planificación de Contexto] ${plan?.identificacion.nombreGrupoAula || info.gradoYSeccion} (${plan?.identificacion.institucionEducativa || info.institucionEducativa})`;
+    const defaultAuthor = `${plan?.identificacion.docente || info.docenteResponsable} · ${plan?.identificacion.institucionEducativa || info.institucionEducativa}`;
+    const defaultSubject = `Planificación de Contexto — Educación Inicial, Ciclo I (Cuna) · ${plan?.identificacion.ageGroupLabel || ''}`;
+    const defaultKeywords = [
+      'Educación Inicial',
+      'Ciclo I',
+      'Cuna',
+      'Planificación de Contexto',
+      'NEXUS',
+      plan?.catalogMeta.catalogId || 'CNEB-INICIAL',
+    ].join(', ');
+    return {
+      title: overrides?.title?.trim() || defaultTitle,
+      author: overrides?.author?.trim() || defaultAuthor,
+      subject: overrides?.subject?.trim() || defaultSubject,
+      keywords: overrides?.keywords?.trim() || defaultKeywords,
+      creator: overrides?.creator?.trim() || 'NEXUS — Planificación de Contexto Educación Inicial Ciclo I (Cuna)',
+      creationDate:
+        overrides?.creationDate instanceof Date ? overrides.creationDate : creationDateValida,
+      normativaReferencia:
+        overrides?.normativaReferencia?.trim() ||
+        `CNEB-INICIAL · Ciclo I (Cuna) · ${plan?.catalogMeta.status || 'pending-extraction'}`,
+    };
+  }
 
   const etiquetaTipo =
     documento.tipoDocumento === 'PCA'
@@ -230,6 +270,10 @@ export function construirInstanciaPDFCurricular(
 ): jsPDF {
   // Sanitizamos previamente todos los campos del documento (incluyendo texto.replace(/!/g, '→'))
   const documento = sanitizarDocumentoCurricular(documentoOriginal);
+
+  if (documento.tipoDocumento === 'PLANIFICACION_CONTEXTO' && documento.planificacionContexto) {
+    return construirInstanciaPDFPlanificacionContexto(documento, metadataOverrides);
+  }
 
   const isLandscape = documento.tipoDocumento === 'PCA';
   const doc = new jsPDF({
@@ -927,6 +971,169 @@ function drawInstitutionalHeader(
   }
 
   return 28.5;
+}
+
+function construirInstanciaPDFPlanificacionContexto(
+  documento: DocumentoCurricularCNEB,
+  metadataOverrides?: Partial<MetadatosPropiedadesPDF>
+): jsPDF {
+  const plan = documento.planificacionContexto!;
+  const doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' }) as AutoTableJsPDF;
+  aplicarMetadatosEducativosPDF(doc, documento, metadataOverrides);
+
+  const pageWidth = doc.internal.pageSize.getWidth();
+  const marginX = 14;
+  const accent: [number, number, number] = [196, 91, 32]; // #C45B20 Inicial
+  const navy: [number, number, number] = [16, 29, 73];
+
+  // Encabezado Ciclo I (Cuna)
+  doc.setFillColor(...accent);
+  doc.rect(0, 0, pageWidth, 18, 'F');
+  doc.setFont('helvetica', 'bold');
+  doc.setFontSize(8.5);
+  doc.setTextColor(255, 255, 255);
+  doc.text('EDUCACIÓN INICIAL — CICLO I (CUNA) · PLANIFICACIÓN DE CONTEXTO', marginX, 8);
+  doc.setFont('helvetica', 'normal');
+  doc.setFontSize(7.5);
+  doc.text(limpiarTextoParaMotorPDF(`${plan.identificacion.institucionEducativa}  |  ${plan.identificacion.ageGroupLabel}`), marginX, 13.5);
+
+  doc.setFont('helvetica', 'bold');
+  doc.setFontSize(12);
+  doc.setTextColor(...navy);
+  doc.text(limpiarTextoParaMotorPDF(plan.titulo), marginX, 27);
+
+  let y = 32;
+  const sectionTitle = (title: string) => {
+    y = (doc.lastAutoTable?.finalY ? Math.max(y, doc.lastAutoTable.finalY + 6) : y);
+    if (y > 268) {
+      doc.addPage();
+      y = 18;
+    }
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(9.5);
+    doc.setTextColor(...accent);
+    doc.text(limpiarTextoParaMotorPDF(title), marginX, y);
+    y += 2;
+  };
+
+  // I. Identificación
+  sectionTitle('I. IDENTIFICACIÓN DEL GRUPO Y CONTEXTO');
+  autoTable(doc, {
+    startY: y,
+    margin: { left: marginX, right: marginX },
+    theme: 'grid',
+    styles: { fontSize: 8, cellPadding: 2.5, textColor: COLOR_SLATE_DARK, lineColor: COLOR_BORDER },
+    body: [
+      ['Institución / Servicio', limpiarTextoParaMotorPDF(plan.identificacion.institucionEducativa), 'Nivel / Ciclo', 'Inicial — Ciclo I (Cuna)'],
+      ['Grupo / Aula', limpiarTextoParaMotorPDF(plan.identificacion.nombreGrupoAula), 'Edades en meses', limpiarTextoParaMotorPDF(plan.identificacion.ageGroupLabel)],
+      ['Periodo', limpiarTextoParaMotorPDF(plan.identificacion.periodo), 'Duración referencial', limpiarTextoParaMotorPDF(plan.identificacion.duracionReferencial)],
+      ['Docente / Responsable', limpiarTextoParaMotorPDF(plan.identificacion.docente), 'Fecha de generación', limpiarTextoParaMotorPDF(plan.fechaGeneracion)],
+    ],
+  });
+
+  if (plan.catalogMeta.status === 'pending-extraction') {
+    y = (doc.lastAutoTable?.finalY ?? y + 20) + 4;
+    autoTable(doc, {
+      startY: y,
+      margin: { left: marginX, right: marginX },
+      theme: 'plain',
+      styles: { fontSize: 7.5, cellPadding: 2.5, fillColor: [255, 248, 241], textColor: [122, 56, 18] },
+      body: [[limpiarTextoParaMotorPDF(`Nota de catálogo (${plan.catalogMeta.catalogId} v${plan.catalogMeta.catalogVersion} - ${plan.catalogMeta.status}): ${plan.catalogMeta.avisoCatalogo}`)]],
+    });
+  }
+
+  // II. Caracterización y Observación
+  sectionTitle('II. CARACTERIZACIÓN DEL GRUPO Y OBSERVACIÓN PEDAGÓGICA');
+  autoTable(doc, {
+    startY: y,
+    margin: { left: marginX, right: marginX },
+    theme: 'grid',
+    styles: { fontSize: 8, cellPadding: 2.5, textColor: COLOR_SLATE_DARK, lineColor: COLOR_BORDER },
+    body: [
+      ['Características del grupo', limpiarTextoParaMotorPDF(plan.caracterizacionGrupo.descripcionGeneral)],
+      ['Diversidad de edades', limpiarTextoParaMotorPDF(plan.caracterizacionGrupo.diversidadEdadesYEtapas)],
+      ['Intereses observados', limpiarTextoParaMotorPDF(plan.observacionPedagogica.interesesObservados.join('\n- '))],
+      ['Necesidades identificadas', limpiarTextoParaMotorPDF(plan.observacionPedagogica.necesidadesIdentificadas.join('\n- '))],
+      ['Síntesis interpretativa', limpiarTextoParaMotorPDF(plan.observacionPedagogica.sintesisInterpretativa)],
+    ],
+  });
+
+  // III. Propósitos y Criterios
+  sectionTitle('III. PROPÓSITOS DE APRENDIZAJE Y CRITERIOS DE OBSERVACIÓN');
+  autoTable(doc, {
+    startY: y,
+    margin: { left: marginX, right: marginX },
+    theme: 'grid',
+    headStyles: { fillColor: navy, textColor: [255, 255, 255], fontSize: 8 },
+    styles: { fontSize: 8, cellPadding: 2.5, textColor: COLOR_SLATE_DARK, lineColor: COLOR_BORDER },
+    head: [['Propósito contextual', 'Origen', 'Criterio de observación']],
+    body: plan.propositosAprendizaje.map((p) => [
+      limpiarTextoParaMotorPDF(p.descripcion),
+      limpiarTextoParaMotorPDF(p.origenCatalogo),
+      limpiarTextoParaMotorPDF(p.criterioObservacion),
+    ]),
+  });
+
+  // IV. Espacios y Materiales
+  sectionTitle('IV. ESPACIOS EDUCATIVOS Y MATERIALES');
+  autoTable(doc, {
+    startY: y,
+    margin: { left: marginX, right: marginX },
+    theme: 'grid',
+    headStyles: { fillColor: accent, textColor: [255, 255, 255], fontSize: 8 },
+    styles: { fontSize: 8, cellPadding: 2.5, textColor: COLOR_SLATE_DARK, lineColor: COLOR_BORDER },
+    head: [['Material / Recurso', 'Disposición', 'Posibilidades de exploración', 'Seguridad']],
+    body: plan.materialesYRecursos.map((m) => [
+      limpiarTextoParaMotorPDF(m.nombre),
+      limpiarTextoParaMotorPDF(m.disposicion),
+      limpiarTextoParaMotorPDF(m.posibilidadesExploracion),
+      limpiarTextoParaMotorPDF(m.criterioSeguridad),
+    ]),
+  });
+
+  // V. Momentos de cuidado, juego libre y acompañamiento
+  sectionTitle('V. MOMENTOS DE CUIDADO, JUEGO LIBRE Y ACOMPAÑAMIENTO ADULTO');
+  autoTable(doc, {
+    startY: y,
+    margin: { left: marginX, right: marginX },
+    theme: 'grid',
+    headStyles: { fillColor: navy, textColor: [255, 255, 255], fontSize: 8 },
+    styles: { fontSize: 8, cellPadding: 2.5, textColor: COLOR_SLATE_DARK, lineColor: COLOR_BORDER },
+    head: [['Momento de cuidado', 'Intención pedagógica', 'Anticipación y participación']],
+    body: plan.momentosCuidado.map((mc) => [
+      limpiarTextoParaMotorPDF(mc.momento),
+      limpiarTextoParaMotorPDF(mc.intencionPedagogica),
+      limpiarTextoParaMotorPDF(mc.anticipacionYParticipacion),
+    ]),
+  });
+
+  y = (doc.lastAutoTable?.finalY ?? y + 20) + 4;
+  autoTable(doc, {
+    startY: y,
+    margin: { left: marginX, right: marginX },
+    theme: 'grid',
+    styles: { fontSize: 8, cellPadding: 2.5, textColor: COLOR_SLATE_DARK, lineColor: COLOR_BORDER },
+    body: [
+      ['Actividad autónoma y juego libre', limpiarTextoParaMotorPDF(`${plan.actividadAutonomaYJuegoLibre.descripcionGeneral}\nNo directividad: ${plan.actividadAutonomaYJuegoLibre.alertasNoDirectividad}`)],
+      ['Acompañamiento del adulto', limpiarTextoParaMotorPDF(`${plan.acompanamientoEInteraccionesAdulto.interaccionesSensibles}\nComunicación: ${plan.acompanamientoEInteraccionesAdulto.comunicacionYLenguaje}`)],
+    ],
+  });
+
+  // VI. Evidencias y reajuste
+  sectionTitle('VI. EVIDENCIAS, INSTRUMENTOS Y REVISIÓN DEL CONTEXTO');
+  autoTable(doc, {
+    startY: y,
+    margin: { left: marginX, right: marginX },
+    theme: 'grid',
+    styles: { fontSize: 8, cellPadding: 2.5, textColor: COLOR_SLATE_DARK, lineColor: COLOR_BORDER },
+    body: [
+      ['Instrumentos de observación', limpiarTextoParaMotorPDF(plan.instrumentosObservacion.join(', '))],
+      ['Preguntas de reflexión', limpiarTextoParaMotorPDF(plan.revisionYReajusteContexto.preguntasReflexionDocente.join('\n- '))],
+      ['Notas de reajuste', limpiarTextoParaMotorPDF(plan.revisionYReajusteContexto.notasReajuste || 'Por completar tras el periodo de observación.')],
+    ],
+  });
+
+  return doc;
 }
 
 /**
