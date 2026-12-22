@@ -1,0 +1,1221 @@
+{
+  "catalogId": "CNEB-INICIAL",
+  "version": "0.2.0-audit",
+  "status": "pending-extraction",
+  "sourceDocument": {
+    "title": "Programa Curricular de Educación Inicial",
+    "publisher": "Ministerio de Educación del Perú",
+    "year": 2017,
+    "edition": "Primera edición, marzo de 2017",
+    "approval": "RM N.° 281-2016-ED",
+    "modification": "RM N.° 159-2017-ED",
+    "sourceFile": "programa-curricular-educacion-inicial(1).pdf"
+  },
+  "areas": [
+    {
+      "id": "PERSONAL_SOCIAL_I",
+      "name": "Personal Social",
+      "cycle": "I",
+      "competencyIds": [
+        "PERSONAL_SOCIAL_I_01",
+        "PERSONAL_SOCIAL_I_02"
+      ],
+      "sourceRef": {
+        "document": "Programa Curricular de Educación Inicial — MINEDU, 2017",
+        "printedPage": 70
+      }
+    },
+    {
+      "id": "PSICOMOTRIZ_I",
+      "name": "Psicomotriz",
+      "cycle": "I",
+      "competencyIds": [
+        "PSICOMOTRIZ_I_01"
+      ],
+      "sourceRef": {
+        "document": "Programa Curricular de Educación Inicial — MINEDU, 2017",
+        "printedPage": 96
+      }
+    },
+    {
+      "id": "COMUNICACION_I",
+      "name": "Comunicación",
+      "cycle": "I",
+      "competencyIds": [
+        "COMUNICACION_I_01"
+      ],
+      "sourceRef": {
+        "document": "Programa Curricular de Educación Inicial — MINEDU, 2017",
+        "printedPage": 108
+      }
+    },
+    {
+      "id": "DESCUBRIMIENTO_DEL_MUNDO_I",
+      "name": "Descubrimiento del Mundo",
+      "cycle": "I",
+      "competencyIds": [
+        "DESCUBRIMIENTO_DEL_MUNDO_I_01",
+        "DESCUBRIMIENTO_DEL_MUNDO_I_02",
+        "DESCUBRIMIENTO_DEL_MUNDO_I_03"
+      ],
+      "sourceRef": {
+        "document": "Programa Curricular de Educación Inicial — MINEDU, 2017",
+        "printedPage": 147
+      }
+    },
+    {
+      "id": "PERSONAL_SOCIAL_II",
+      "name": "Personal Social",
+      "cycle": "II",
+      "competencyIds": [
+        "PERSONAL_SOCIAL_II_01",
+        "PERSONAL_SOCIAL_II_02",
+        "PERSONAL_SOCIAL_II_03"
+      ],
+      "sourceRef": {
+        "document": "Programa Curricular de Educación Inicial — MINEDU, 2017",
+        "printedPage": 70
+      }
+    },
+    {
+      "id": "PSICOMOTRIZ_II",
+      "name": "Psicomotriz",
+      "cycle": "II",
+      "competencyIds": [
+        "PSICOMOTRIZ_II_01"
+      ],
+      "sourceRef": {
+        "document": "Programa Curricular de Educación Inicial — MINEDU, 2017",
+        "printedPage": 96
+      }
+    },
+    {
+      "id": "COMUNICACION_II",
+      "name": "Comunicación",
+      "cycle": "II",
+      "competencyIds": [
+        "COMUNICACION_II_01",
+        "COMUNICACION_II_02",
+        "COMUNICACION_II_03",
+        "COMUNICACION_II_04"
+      ],
+      "sourceRef": {
+        "document": "Programa Curricular de Educación Inicial — MINEDU, 2017",
+        "printedPage": 108
+      }
+    },
+    {
+      "id": "CASTELLANO_SEGUNDA_LENGUA_II",
+      "name": "Castellano como Segunda Lengua",
+      "cycle": "II",
+      "competencyIds": [
+        "CASTELLANO_SEGUNDA_LENGUA_II_01"
+      ],
+      "sourceRef": {
+        "document": "Programa Curricular de Educación Inicial — MINEDU, 2017",
+        "printedPage": 139
+      }
+    },
+    {
+      "id": "MATEMATICA_II",
+      "name": "Matemática",
+      "cycle": "II",
+      "competencyIds": [
+        "MATEMATICA_II_01",
+        "MATEMATICA_II_02"
+      ],
+      "sourceRef": {
+        "document": "Programa Curricular de Educación Inicial — MINEDU, 2017",
+        "printedPage": 167
+      }
+    },
+    {
+      "id": "CIENCIA_TECNOLOGIA_II",
+      "name": "Ciencia y Tecnología",
+      "cycle": "II",
+      "competencyIds": [
+        "CIENCIA_TECNOLOGIA_II_01"
+      ],
+      "sourceRef": {
+        "document": "Programa Curricular de Educación Inicial — MINEDU, 2017",
+        "printedPage": 183
+      }
+    }
+  ],
+  "competencies": [
+    {
+      "id": "PERSONAL_SOCIAL_I_01",
+      "name": "Construye su identidad",
+      "areaId": "PERSONAL_SOCIAL_I",
+      "areaName": "Personal Social",
+      "level": "Inicial",
+      "cycle": "I",
+      "ageBands": [
+        "0-9 meses",
+        "9 meses",
+        "18 meses",
+        "24 meses",
+        "36 meses"
+      ],
+      "capacities": [
+        {
+          "id": "PERSONAL_SOCIAL_I_01_CAP_01",
+          "name": "Se valora a sí mismo",
+          "verificationStatus": "label-transcribed; page-level audit required"
+        },
+        {
+          "id": "PERSONAL_SOCIAL_I_01_CAP_02",
+          "name": "Autorregula sus emociones",
+          "verificationStatus": "label-transcribed; page-level audit required"
+        }
+      ],
+      "standard": {
+        "text": null,
+        "verificationStatus": "not-yet-transcribed",
+        "sourceRef": {
+          "document": "Programa Curricular de Educación Inicial — MINEDU, 2017",
+          "printedPage": 70
+        }
+      },
+      "performancesByAge": [],
+      "performanceExtractionStatus": "not-yet-transcribed",
+      "examplesSeparatedFromPerformances": true,
+      "sourceRef": {
+        "document": "Programa Curricular de Educación Inicial — MINEDU, 2017",
+        "printedPage": 70,
+        "pdfPage": 72
+      },
+      "verificationStatus": "partial; competency/capacity labels structured, standard and age performances pending exact extraction"
+    },
+    {
+      "id": "PERSONAL_SOCIAL_I_02",
+      "name": "Convive y participa democráticamente en la búsqueda del bien común",
+      "areaId": "PERSONAL_SOCIAL_I",
+      "areaName": "Personal Social",
+      "level": "Inicial",
+      "cycle": "I",
+      "ageBands": [
+        "0-9 meses",
+        "9 meses",
+        "18 meses",
+        "24 meses",
+        "36 meses"
+      ],
+      "capacities": [
+        {
+          "id": "PERSONAL_SOCIAL_I_02_CAP_01",
+          "name": "Interactúa con todas las personas",
+          "verificationStatus": "label-transcribed; page-level audit required"
+        },
+        {
+          "id": "PERSONAL_SOCIAL_I_02_CAP_02",
+          "name": "Construye normas y asume acuerdos y leyes",
+          "verificationStatus": "label-transcribed; page-level audit required"
+        },
+        {
+          "id": "PERSONAL_SOCIAL_I_02_CAP_03",
+          "name": "Participa en acciones que promueven el bienestar común",
+          "verificationStatus": "label-transcribed; page-level audit required"
+        }
+      ],
+      "standard": {
+        "text": null,
+        "verificationStatus": "not-yet-transcribed",
+        "sourceRef": {
+          "document": "Programa Curricular de Educación Inicial — MINEDU, 2017",
+          "printedPage": 70
+        }
+      },
+      "performancesByAge": [],
+      "performanceExtractionStatus": "not-yet-transcribed",
+      "examplesSeparatedFromPerformances": true,
+      "sourceRef": {
+        "document": "Programa Curricular de Educación Inicial — MINEDU, 2017",
+        "printedPage": 70,
+        "pdfPage": 72
+      },
+      "verificationStatus": "partial; competency/capacity labels structured, standard and age performances pending exact extraction"
+    },
+    {
+      "id": "PSICOMOTRIZ_I_01",
+      "name": "Se desenvuelve de manera autónoma a través de su motricidad",
+      "areaId": "PSICOMOTRIZ_I",
+      "areaName": "Psicomotriz",
+      "level": "Inicial",
+      "cycle": "I",
+      "ageBands": [
+        "0-9 meses",
+        "9 meses",
+        "18 meses",
+        "24 meses",
+        "36 meses"
+      ],
+      "capacities": [
+        {
+          "id": "PSICOMOTRIZ_I_01_CAP_01",
+          "name": "Comprende su cuerpo",
+          "verificationStatus": "label-transcribed; page-level audit required"
+        },
+        {
+          "id": "PSICOMOTRIZ_I_01_CAP_02",
+          "name": "Se expresa corporalmente",
+          "verificationStatus": "label-transcribed; page-level audit required"
+        }
+      ],
+      "standard": {
+        "text": null,
+        "verificationStatus": "not-yet-transcribed",
+        "sourceRef": {
+          "document": "Programa Curricular de Educación Inicial — MINEDU, 2017",
+          "printedPage": 96
+        }
+      },
+      "performancesByAge": [],
+      "performanceExtractionStatus": "not-yet-transcribed",
+      "examplesSeparatedFromPerformances": true,
+      "sourceRef": {
+        "document": "Programa Curricular de Educación Inicial — MINEDU, 2017",
+        "printedPage": 96,
+        "pdfPage": 98
+      },
+      "verificationStatus": "partial; competency/capacity labels structured, standard and age performances pending exact extraction"
+    },
+    {
+      "id": "COMUNICACION_I_01",
+      "name": "Se comunica oralmente en su lengua materna",
+      "areaId": "COMUNICACION_I",
+      "areaName": "Comunicación",
+      "level": "Inicial",
+      "cycle": "I",
+      "ageBands": [
+        "0-9 meses",
+        "9 meses",
+        "18 meses",
+        "24 meses",
+        "36 meses"
+      ],
+      "capacities": [
+        {
+          "id": "COMUNICACION_I_01_CAP_01",
+          "name": "Obtiene información del texto oral",
+          "verificationStatus": "label-transcribed; page-level audit required"
+        },
+        {
+          "id": "COMUNICACION_I_01_CAP_02",
+          "name": "Infiere e interpreta información del texto oral",
+          "verificationStatus": "label-transcribed; page-level audit required"
+        },
+        {
+          "id": "COMUNICACION_I_01_CAP_03",
+          "name": "Adecúa, organiza y desarrolla el texto de forma coherente y cohesionada",
+          "verificationStatus": "label-transcribed; page-level audit required"
+        },
+        {
+          "id": "COMUNICACION_I_01_CAP_04",
+          "name": "Utiliza recursos no verbales y paraverbales de forma estratégica",
+          "verificationStatus": "label-transcribed; page-level audit required"
+        },
+        {
+          "id": "COMUNICACION_I_01_CAP_05",
+          "name": "Interactúa estratégicamente con distintos interlocutores",
+          "verificationStatus": "label-transcribed; page-level audit required"
+        },
+        {
+          "id": "COMUNICACION_I_01_CAP_06",
+          "name": "Reflexiona y evalúa la forma, el contenido y contexto del texto oral",
+          "verificationStatus": "label-transcribed; page-level audit required"
+        }
+      ],
+      "standard": {
+        "text": null,
+        "verificationStatus": "not-yet-transcribed",
+        "sourceRef": {
+          "document": "Programa Curricular de Educación Inicial — MINEDU, 2017",
+          "printedPage": 108
+        }
+      },
+      "performancesByAge": [],
+      "performanceExtractionStatus": "not-yet-transcribed",
+      "examplesSeparatedFromPerformances": true,
+      "sourceRef": {
+        "document": "Programa Curricular de Educación Inicial — MINEDU, 2017",
+        "printedPage": 108,
+        "pdfPage": 110
+      },
+      "verificationStatus": "partial; competency/capacity labels structured, standard and age performances pending exact extraction"
+    },
+    {
+      "id": "DESCUBRIMIENTO_DEL_MUNDO_I_01",
+      "name": "Resuelve problemas de cantidad",
+      "areaId": "DESCUBRIMIENTO_DEL_MUNDO_I",
+      "areaName": "Descubrimiento del Mundo",
+      "level": "Inicial",
+      "cycle": "I",
+      "ageBands": [
+        "0-9 meses",
+        "9 meses",
+        "18 meses",
+        "24 meses",
+        "36 meses"
+      ],
+      "capacities": [
+        {
+          "id": "DESCUBRIMIENTO_DEL_MUNDO_I_01_CAP_01",
+          "name": "Traduce cantidades a expresiones numéricas",
+          "verificationStatus": "label-transcribed; page-level audit required"
+        },
+        {
+          "id": "DESCUBRIMIENTO_DEL_MUNDO_I_01_CAP_02",
+          "name": "Comunica su comprensión sobre los números y las operaciones",
+          "verificationStatus": "label-transcribed; page-level audit required"
+        },
+        {
+          "id": "DESCUBRIMIENTO_DEL_MUNDO_I_01_CAP_03",
+          "name": "Usa estrategias y procedimientos de estimación y cálculo",
+          "verificationStatus": "label-transcribed; page-level audit required"
+        }
+      ],
+      "standard": {
+        "text": null,
+        "verificationStatus": "not-yet-transcribed",
+        "sourceRef": {
+          "document": "Programa Curricular de Educación Inicial — MINEDU, 2017",
+          "printedPage": 147
+        }
+      },
+      "performancesByAge": [],
+      "performanceExtractionStatus": "not-yet-transcribed",
+      "examplesSeparatedFromPerformances": true,
+      "sourceRef": {
+        "document": "Programa Curricular de Educación Inicial — MINEDU, 2017",
+        "printedPage": 147,
+        "pdfPage": 149
+      },
+      "verificationStatus": "partial; competency/capacity labels structured, standard and age performances pending exact extraction"
+    },
+    {
+      "id": "DESCUBRIMIENTO_DEL_MUNDO_I_02",
+      "name": "Resuelve problemas de forma, movimiento y localización",
+      "areaId": "DESCUBRIMIENTO_DEL_MUNDO_I",
+      "areaName": "Descubrimiento del Mundo",
+      "level": "Inicial",
+      "cycle": "I",
+      "ageBands": [
+        "0-9 meses",
+        "9 meses",
+        "18 meses",
+        "24 meses",
+        "36 meses"
+      ],
+      "capacities": [
+        {
+          "id": "DESCUBRIMIENTO_DEL_MUNDO_I_02_CAP_01",
+          "name": "Modela objetos con formas geométricas y sus transformaciones",
+          "verificationStatus": "label-transcribed; page-level audit required"
+        },
+        {
+          "id": "DESCUBRIMIENTO_DEL_MUNDO_I_02_CAP_02",
+          "name": "Comunica su comprensión sobre las formas y relaciones geométricas",
+          "verificationStatus": "label-transcribed; page-level audit required"
+        },
+        {
+          "id": "DESCUBRIMIENTO_DEL_MUNDO_I_02_CAP_03",
+          "name": "Usa estrategias y procedimientos para orientarse en el espacio",
+          "verificationStatus": "label-transcribed; page-level audit required"
+        }
+      ],
+      "standard": {
+        "text": null,
+        "verificationStatus": "not-yet-transcribed",
+        "sourceRef": {
+          "document": "Programa Curricular de Educación Inicial — MINEDU, 2017",
+          "printedPage": 147
+        }
+      },
+      "performancesByAge": [],
+      "performanceExtractionStatus": "not-yet-transcribed",
+      "examplesSeparatedFromPerformances": true,
+      "sourceRef": {
+        "document": "Programa Curricular de Educación Inicial — MINEDU, 2017",
+        "printedPage": 147,
+        "pdfPage": 149
+      },
+      "verificationStatus": "partial; competency/capacity labels structured, standard and age performances pending exact extraction"
+    },
+    {
+      "id": "DESCUBRIMIENTO_DEL_MUNDO_I_03",
+      "name": "Indaga mediante métodos científicos para construir sus conocimientos",
+      "areaId": "DESCUBRIMIENTO_DEL_MUNDO_I",
+      "areaName": "Descubrimiento del Mundo",
+      "level": "Inicial",
+      "cycle": "I",
+      "ageBands": [
+        "0-9 meses",
+        "9 meses",
+        "18 meses",
+        "24 meses",
+        "36 meses"
+      ],
+      "capacities": [
+        {
+          "id": "DESCUBRIMIENTO_DEL_MUNDO_I_03_CAP_01",
+          "name": "Problematiza situaciones para hacer indagación",
+          "verificationStatus": "label-transcribed; page-level audit required"
+        },
+        {
+          "id": "DESCUBRIMIENTO_DEL_MUNDO_I_03_CAP_02",
+          "name": "Diseña estrategias para hacer indagación",
+          "verificationStatus": "label-transcribed; page-level audit required"
+        },
+        {
+          "id": "DESCUBRIMIENTO_DEL_MUNDO_I_03_CAP_03",
+          "name": "Genera y registra datos o información",
+          "verificationStatus": "label-transcribed; page-level audit required"
+        },
+        {
+          "id": "DESCUBRIMIENTO_DEL_MUNDO_I_03_CAP_04",
+          "name": "Analiza datos e información",
+          "verificationStatus": "label-transcribed; page-level audit required"
+        },
+        {
+          "id": "DESCUBRIMIENTO_DEL_MUNDO_I_03_CAP_05",
+          "name": "Evalúa y comunica el proceso y resultado de su indagación",
+          "verificationStatus": "label-transcribed; page-level audit required"
+        }
+      ],
+      "standard": {
+        "text": null,
+        "verificationStatus": "not-yet-transcribed",
+        "sourceRef": {
+          "document": "Programa Curricular de Educación Inicial — MINEDU, 2017",
+          "printedPage": 147
+        }
+      },
+      "performancesByAge": [],
+      "performanceExtractionStatus": "not-yet-transcribed",
+      "examplesSeparatedFromPerformances": true,
+      "sourceRef": {
+        "document": "Programa Curricular de Educación Inicial — MINEDU, 2017",
+        "printedPage": 147,
+        "pdfPage": 149
+      },
+      "verificationStatus": "partial; competency/capacity labels structured, standard and age performances pending exact extraction"
+    },
+    {
+      "id": "PERSONAL_SOCIAL_II_01",
+      "name": "Construye su identidad",
+      "areaId": "PERSONAL_SOCIAL_II",
+      "areaName": "Personal Social",
+      "level": "Inicial",
+      "cycle": "II",
+      "ageBands": [
+        "3 años",
+        "4 años",
+        "5 años"
+      ],
+      "capacities": [
+        {
+          "id": "PERSONAL_SOCIAL_II_01_CAP_01",
+          "name": "Se valora a sí mismo",
+          "verificationStatus": "label-transcribed; page-level audit required"
+        },
+        {
+          "id": "PERSONAL_SOCIAL_II_01_CAP_02",
+          "name": "Autorregula sus emociones",
+          "verificationStatus": "label-transcribed; page-level audit required"
+        }
+      ],
+      "standard": {
+        "text": null,
+        "verificationStatus": "not-yet-transcribed",
+        "sourceRef": {
+          "document": "Programa Curricular de Educación Inicial — MINEDU, 2017",
+          "printedPage": 70
+        }
+      },
+      "performancesByAge": [],
+      "performanceExtractionStatus": "not-yet-transcribed",
+      "examplesSeparatedFromPerformances": true,
+      "sourceRef": {
+        "document": "Programa Curricular de Educación Inicial — MINEDU, 2017",
+        "printedPage": 70,
+        "pdfPage": 72
+      },
+      "verificationStatus": "partial; competency/capacity labels structured, standard and age performances pending exact extraction"
+    },
+    {
+      "id": "PERSONAL_SOCIAL_II_02",
+      "name": "Convive y participa democráticamente en la búsqueda del bien común",
+      "areaId": "PERSONAL_SOCIAL_II",
+      "areaName": "Personal Social",
+      "level": "Inicial",
+      "cycle": "II",
+      "ageBands": [
+        "3 años",
+        "4 años",
+        "5 años"
+      ],
+      "capacities": [
+        {
+          "id": "PERSONAL_SOCIAL_II_02_CAP_01",
+          "name": "Interactúa con todas las personas",
+          "verificationStatus": "label-transcribed; page-level audit required"
+        },
+        {
+          "id": "PERSONAL_SOCIAL_II_02_CAP_02",
+          "name": "Construye normas y asume acuerdos y leyes",
+          "verificationStatus": "label-transcribed; page-level audit required"
+        },
+        {
+          "id": "PERSONAL_SOCIAL_II_02_CAP_03",
+          "name": "Participa en acciones que promueven el bienestar común",
+          "verificationStatus": "label-transcribed; page-level audit required"
+        }
+      ],
+      "standard": {
+        "text": null,
+        "verificationStatus": "not-yet-transcribed",
+        "sourceRef": {
+          "document": "Programa Curricular de Educación Inicial — MINEDU, 2017",
+          "printedPage": 70
+        }
+      },
+      "performancesByAge": [],
+      "performanceExtractionStatus": "not-yet-transcribed",
+      "examplesSeparatedFromPerformances": true,
+      "sourceRef": {
+        "document": "Programa Curricular de Educación Inicial — MINEDU, 2017",
+        "printedPage": 70,
+        "pdfPage": 72
+      },
+      "verificationStatus": "partial; competency/capacity labels structured, standard and age performances pending exact extraction"
+    },
+    {
+      "id": "PERSONAL_SOCIAL_II_03",
+      "name": "Construye su identidad, como persona humana, amada por Dios, digna, libre y trascendente, comprendiendo la doctrina de su propia religión, abierto al diálogo con las que le son cercanas",
+      "areaId": "PERSONAL_SOCIAL_II",
+      "areaName": "Personal Social",
+      "level": "Inicial",
+      "cycle": "II",
+      "ageBands": [
+        "3 años",
+        "4 años",
+        "5 años"
+      ],
+      "capacities": [
+        {
+          "id": "PERSONAL_SOCIAL_II_03_CAP_01",
+          "name": "Conoce a Dios y asume su identidad religiosa y espiritual como persona digna, libre y trascendente",
+          "verificationStatus": "label-transcribed; page-level audit required"
+        },
+        {
+          "id": "PERSONAL_SOCIAL_II_03_CAP_02",
+          "name": "Cultiva y valora las manifestaciones religiosas de su entorno argumentando su fe de manera comprensible y respetuosa",
+          "verificationStatus": "label-transcribed; page-level audit required"
+        }
+      ],
+      "standard": {
+        "text": null,
+        "verificationStatus": "not-yet-transcribed",
+        "sourceRef": {
+          "document": "Programa Curricular de Educación Inicial — MINEDU, 2017",
+          "printedPage": 70
+        }
+      },
+      "performancesByAge": [],
+      "performanceExtractionStatus": "not-yet-transcribed",
+      "examplesSeparatedFromPerformances": true,
+      "sourceRef": {
+        "document": "Programa Curricular de Educación Inicial — MINEDU, 2017",
+        "printedPage": 70,
+        "pdfPage": 72
+      },
+      "verificationStatus": "partial; competency/capacity labels structured, standard and age performances pending exact extraction"
+    },
+    {
+      "id": "PSICOMOTRIZ_II_01",
+      "name": "Se desenvuelve de manera autónoma a través de su motricidad",
+      "areaId": "PSICOMOTRIZ_II",
+      "areaName": "Psicomotriz",
+      "level": "Inicial",
+      "cycle": "II",
+      "ageBands": [
+        "3 años",
+        "4 años",
+        "5 años"
+      ],
+      "capacities": [
+        {
+          "id": "PSICOMOTRIZ_II_01_CAP_01",
+          "name": "Comprende su cuerpo",
+          "verificationStatus": "label-transcribed; page-level audit required"
+        },
+        {
+          "id": "PSICOMOTRIZ_II_01_CAP_02",
+          "name": "Se expresa corporalmente",
+          "verificationStatus": "label-transcribed; page-level audit required"
+        }
+      ],
+      "standard": {
+        "text": null,
+        "verificationStatus": "not-yet-transcribed",
+        "sourceRef": {
+          "document": "Programa Curricular de Educación Inicial — MINEDU, 2017",
+          "printedPage": 96
+        }
+      },
+      "performancesByAge": [],
+      "performanceExtractionStatus": "not-yet-transcribed",
+      "examplesSeparatedFromPerformances": true,
+      "sourceRef": {
+        "document": "Programa Curricular de Educación Inicial — MINEDU, 2017",
+        "printedPage": 96,
+        "pdfPage": 98
+      },
+      "verificationStatus": "partial; competency/capacity labels structured, standard and age performances pending exact extraction"
+    },
+    {
+      "id": "COMUNICACION_II_01",
+      "name": "Se comunica oralmente en su lengua materna",
+      "areaId": "COMUNICACION_II",
+      "areaName": "Comunicación",
+      "level": "Inicial",
+      "cycle": "II",
+      "ageBands": [
+        "3 años",
+        "4 años",
+        "5 años"
+      ],
+      "capacities": [
+        {
+          "id": "COMUNICACION_II_01_CAP_01",
+          "name": "Obtiene información del texto oral",
+          "verificationStatus": "label-transcribed; page-level audit required"
+        },
+        {
+          "id": "COMUNICACION_II_01_CAP_02",
+          "name": "Infiere e interpreta información del texto oral",
+          "verificationStatus": "label-transcribed; page-level audit required"
+        },
+        {
+          "id": "COMUNICACION_II_01_CAP_03",
+          "name": "Adecúa, organiza y desarrolla el texto de forma coherente y cohesionada",
+          "verificationStatus": "label-transcribed; page-level audit required"
+        },
+        {
+          "id": "COMUNICACION_II_01_CAP_04",
+          "name": "Utiliza recursos no verbales y paraverbales de forma estratégica",
+          "verificationStatus": "label-transcribed; page-level audit required"
+        },
+        {
+          "id": "COMUNICACION_II_01_CAP_05",
+          "name": "Interactúa estratégicamente con distintos interlocutores",
+          "verificationStatus": "label-transcribed; page-level audit required"
+        },
+        {
+          "id": "COMUNICACION_II_01_CAP_06",
+          "name": "Reflexiona y evalúa la forma, el contenido y contexto del texto oral",
+          "verificationStatus": "label-transcribed; page-level audit required"
+        }
+      ],
+      "standard": {
+        "text": null,
+        "verificationStatus": "not-yet-transcribed",
+        "sourceRef": {
+          "document": "Programa Curricular de Educación Inicial — MINEDU, 2017",
+          "printedPage": 108
+        }
+      },
+      "performancesByAge": [],
+      "performanceExtractionStatus": "not-yet-transcribed",
+      "examplesSeparatedFromPerformances": true,
+      "sourceRef": {
+        "document": "Programa Curricular de Educación Inicial — MINEDU, 2017",
+        "printedPage": 108,
+        "pdfPage": 110
+      },
+      "verificationStatus": "partial; competency/capacity labels structured, standard and age performances pending exact extraction"
+    },
+    {
+      "id": "COMUNICACION_II_02",
+      "name": "Lee diversos tipos de textos escritos en su lengua materna",
+      "areaId": "COMUNICACION_II",
+      "areaName": "Comunicación",
+      "level": "Inicial",
+      "cycle": "II",
+      "ageBands": [
+        "3 años",
+        "4 años",
+        "5 años"
+      ],
+      "capacities": [
+        {
+          "id": "COMUNICACION_II_02_CAP_01",
+          "name": "Obtiene información del texto escrito",
+          "verificationStatus": "label-transcribed; page-level audit required"
+        },
+        {
+          "id": "COMUNICACION_II_02_CAP_02",
+          "name": "Infiere e interpreta información del texto",
+          "verificationStatus": "label-transcribed; page-level audit required"
+        },
+        {
+          "id": "COMUNICACION_II_02_CAP_03",
+          "name": "Reflexiona y evalúa la forma, el contenido y contexto del texto",
+          "verificationStatus": "label-transcribed; page-level audit required"
+        }
+      ],
+      "standard": {
+        "text": null,
+        "verificationStatus": "not-yet-transcribed",
+        "sourceRef": {
+          "document": "Programa Curricular de Educación Inicial — MINEDU, 2017",
+          "printedPage": 108
+        }
+      },
+      "performancesByAge": [],
+      "performanceExtractionStatus": "not-yet-transcribed",
+      "examplesSeparatedFromPerformances": true,
+      "sourceRef": {
+        "document": "Programa Curricular de Educación Inicial — MINEDU, 2017",
+        "printedPage": 108,
+        "pdfPage": 110
+      },
+      "verificationStatus": "partial; competency/capacity labels structured, standard and age performances pending exact extraction"
+    },
+    {
+      "id": "COMUNICACION_II_03",
+      "name": "Escribe diversos tipos de textos en su lengua materna",
+      "areaId": "COMUNICACION_II",
+      "areaName": "Comunicación",
+      "level": "Inicial",
+      "cycle": "II",
+      "ageBands": [
+        "3 años",
+        "4 años",
+        "5 años"
+      ],
+      "capacities": [
+        {
+          "id": "COMUNICACION_II_03_CAP_01",
+          "name": "Adecúa el texto a la situación comunicativa",
+          "verificationStatus": "label-transcribed; page-level audit required"
+        },
+        {
+          "id": "COMUNICACION_II_03_CAP_02",
+          "name": "Organiza y desarrolla las ideas de forma coherente y cohesionada",
+          "verificationStatus": "label-transcribed; page-level audit required"
+        },
+        {
+          "id": "COMUNICACION_II_03_CAP_03",
+          "name": "Utiliza convenciones del lenguaje escrito de forma pertinente",
+          "verificationStatus": "label-transcribed; page-level audit required"
+        },
+        {
+          "id": "COMUNICACION_II_03_CAP_04",
+          "name": "Reflexiona y evalúa la forma, el contenido y contexto del texto escrito",
+          "verificationStatus": "label-transcribed; page-level audit required"
+        }
+      ],
+      "standard": {
+        "text": null,
+        "verificationStatus": "not-yet-transcribed",
+        "sourceRef": {
+          "document": "Programa Curricular de Educación Inicial — MINEDU, 2017",
+          "printedPage": 108
+        }
+      },
+      "performancesByAge": [],
+      "performanceExtractionStatus": "not-yet-transcribed",
+      "examplesSeparatedFromPerformances": true,
+      "sourceRef": {
+        "document": "Programa Curricular de Educación Inicial — MINEDU, 2017",
+        "printedPage": 108,
+        "pdfPage": 110
+      },
+      "verificationStatus": "partial; competency/capacity labels structured, standard and age performances pending exact extraction"
+    },
+    {
+      "id": "COMUNICACION_II_04",
+      "name": "Crea proyectos desde los lenguajes artísticos",
+      "areaId": "COMUNICACION_II",
+      "areaName": "Comunicación",
+      "level": "Inicial",
+      "cycle": "II",
+      "ageBands": [
+        "3 años",
+        "4 años",
+        "5 años"
+      ],
+      "capacities": [
+        {
+          "id": "COMUNICACION_II_04_CAP_01",
+          "name": "Explora y experimenta los lenguajes del arte",
+          "verificationStatus": "label-transcribed; page-level audit required"
+        },
+        {
+          "id": "COMUNICACION_II_04_CAP_02",
+          "name": "Aplica procesos creativos",
+          "verificationStatus": "label-transcribed; page-level audit required"
+        },
+        {
+          "id": "COMUNICACION_II_04_CAP_03",
+          "name": "Socializa sus procesos y proyectos",
+          "verificationStatus": "label-transcribed; page-level audit required"
+        }
+      ],
+      "standard": {
+        "text": null,
+        "verificationStatus": "not-yet-transcribed",
+        "sourceRef": {
+          "document": "Programa Curricular de Educación Inicial — MINEDU, 2017",
+          "printedPage": 108
+        }
+      },
+      "performancesByAge": [],
+      "performanceExtractionStatus": "not-yet-transcribed",
+      "examplesSeparatedFromPerformances": true,
+      "sourceRef": {
+        "document": "Programa Curricular de Educación Inicial — MINEDU, 2017",
+        "printedPage": 108,
+        "pdfPage": 110
+      },
+      "verificationStatus": "partial; competency/capacity labels structured, standard and age performances pending exact extraction"
+    },
+    {
+      "id": "CASTELLANO_SEGUNDA_LENGUA_II_01",
+      "name": "Se comunica oralmente en castellano como segunda lengua",
+      "areaId": "CASTELLANO_SEGUNDA_LENGUA_II",
+      "areaName": "Castellano como Segunda Lengua",
+      "level": "Inicial",
+      "cycle": "II",
+      "ageBands": [
+        "3 años",
+        "4 años",
+        "5 años"
+      ],
+      "capacities": [
+        {
+          "id": "CASTELLANO_SEGUNDA_LENGUA_II_01_CAP_01",
+          "name": "Obtiene información del texto oral",
+          "verificationStatus": "label-transcribed; page-level audit required"
+        },
+        {
+          "id": "CASTELLANO_SEGUNDA_LENGUA_II_01_CAP_02",
+          "name": "Infiere e interpreta información del texto oral",
+          "verificationStatus": "label-transcribed; page-level audit required"
+        },
+        {
+          "id": "CASTELLANO_SEGUNDA_LENGUA_II_01_CAP_03",
+          "name": "Adecúa, organiza y desarrolla el texto de forma coherente y cohesionada",
+          "verificationStatus": "label-transcribed; page-level audit required"
+        },
+        {
+          "id": "CASTELLANO_SEGUNDA_LENGUA_II_01_CAP_04",
+          "name": "Utiliza recursos no verbales y paraverbales de forma estratégica",
+          "verificationStatus": "label-transcribed; page-level audit required"
+        },
+        {
+          "id": "CASTELLANO_SEGUNDA_LENGUA_II_01_CAP_05",
+          "name": "Interactúa estratégicamente con distintos interlocutores",
+          "verificationStatus": "label-transcribed; page-level audit required"
+        },
+        {
+          "id": "CASTELLANO_SEGUNDA_LENGUA_II_01_CAP_06",
+          "name": "Reflexiona y evalúa la forma, el contenido y contexto del texto oral",
+          "verificationStatus": "label-transcribed; page-level audit required"
+        }
+      ],
+      "standard": {
+        "text": null,
+        "verificationStatus": "not-yet-transcribed",
+        "sourceRef": {
+          "document": "Programa Curricular de Educación Inicial — MINEDU, 2017",
+          "printedPage": 139
+        }
+      },
+      "performancesByAge": [],
+      "performanceExtractionStatus": "not-yet-transcribed",
+      "examplesSeparatedFromPerformances": true,
+      "sourceRef": {
+        "document": "Programa Curricular de Educación Inicial — MINEDU, 2017",
+        "printedPage": 139,
+        "pdfPage": 141
+      },
+      "verificationStatus": "partial; competency/capacity labels structured, standard and age performances pending exact extraction"
+    },
+    {
+      "id": "MATEMATICA_II_01",
+      "name": "Resuelve problemas de cantidad",
+      "areaId": "MATEMATICA_II",
+      "areaName": "Matemática",
+      "level": "Inicial",
+      "cycle": "II",
+      "ageBands": [
+        "3 años",
+        "4 años",
+        "5 años"
+      ],
+      "capacities": [
+        {
+          "id": "MATEMATICA_II_01_CAP_01",
+          "name": "Traduce cantidades a expresiones numéricas",
+          "verificationStatus": "label-transcribed; page-level audit required"
+        },
+        {
+          "id": "MATEMATICA_II_01_CAP_02",
+          "name": "Comunica su comprensión sobre los números y las operaciones",
+          "verificationStatus": "label-transcribed; page-level audit required"
+        },
+        {
+          "id": "MATEMATICA_II_01_CAP_03",
+          "name": "Usa estrategias y procedimientos de estimación y cálculo",
+          "verificationStatus": "label-transcribed; page-level audit required"
+        }
+      ],
+      "standard": {
+        "text": null,
+        "verificationStatus": "not-yet-transcribed",
+        "sourceRef": {
+          "document": "Programa Curricular de Educación Inicial — MINEDU, 2017",
+          "printedPage": 167
+        }
+      },
+      "performancesByAge": [],
+      "performanceExtractionStatus": "not-yet-transcribed",
+      "examplesSeparatedFromPerformances": true,
+      "sourceRef": {
+        "document": "Programa Curricular de Educación Inicial — MINEDU, 2017",
+        "printedPage": 167,
+        "pdfPage": 169
+      },
+      "verificationStatus": "partial; competency/capacity labels structured, standard and age performances pending exact extraction"
+    },
+    {
+      "id": "MATEMATICA_II_02",
+      "name": "Resuelve problemas de forma, movimiento y localización",
+      "areaId": "MATEMATICA_II",
+      "areaName": "Matemática",
+      "level": "Inicial",
+      "cycle": "II",
+      "ageBands": [
+        "3 años",
+        "4 años",
+        "5 años"
+      ],
+      "capacities": [
+        {
+          "id": "MATEMATICA_II_02_CAP_01",
+          "name": "Modela objetos con formas geométricas y sus transformaciones",
+          "verificationStatus": "label-transcribed; page-level audit required"
+        },
+        {
+          "id": "MATEMATICA_II_02_CAP_02",
+          "name": "Comunica su comprensión sobre las formas y relaciones geométricas",
+          "verificationStatus": "label-transcribed; page-level audit required"
+        },
+        {
+          "id": "MATEMATICA_II_02_CAP_03",
+          "name": "Usa estrategias y procedimientos para orientarse en el espacio",
+          "verificationStatus": "label-transcribed; page-level audit required"
+        }
+      ],
+      "standard": {
+        "text": null,
+        "verificationStatus": "not-yet-transcribed",
+        "sourceRef": {
+          "document": "Programa Curricular de Educación Inicial — MINEDU, 2017",
+          "printedPage": 167
+        }
+      },
+      "performancesByAge": [],
+      "performanceExtractionStatus": "not-yet-transcribed",
+      "examplesSeparatedFromPerformances": true,
+      "sourceRef": {
+        "document": "Programa Curricular de Educación Inicial — MINEDU, 2017",
+        "printedPage": 167,
+        "pdfPage": 169
+      },
+      "verificationStatus": "partial; competency/capacity labels structured, standard and age performances pending exact extraction"
+    },
+    {
+      "id": "CIENCIA_TECNOLOGIA_II_01",
+      "name": "Indaga mediante métodos científicos para construir sus conocimientos",
+      "areaId": "CIENCIA_TECNOLOGIA_II",
+      "areaName": "Ciencia y Tecnología",
+      "level": "Inicial",
+      "cycle": "II",
+      "ageBands": [
+        "3 años",
+        "4 años",
+        "5 años"
+      ],
+      "capacities": [
+        {
+          "id": "CIENCIA_TECNOLOGIA_II_01_CAP_01",
+          "name": "Problematiza situaciones para hacer indagación",
+          "verificationStatus": "label-transcribed; page-level audit required"
+        },
+        {
+          "id": "CIENCIA_TECNOLOGIA_II_01_CAP_02",
+          "name": "Diseña estrategias para hacer indagación",
+          "verificationStatus": "label-transcribed; page-level audit required"
+        },
+        {
+          "id": "CIENCIA_TECNOLOGIA_II_01_CAP_03",
+          "name": "Genera y registra datos o información",
+          "verificationStatus": "label-transcribed; page-level audit required"
+        },
+        {
+          "id": "CIENCIA_TECNOLOGIA_II_01_CAP_04",
+          "name": "Analiza datos e información",
+          "verificationStatus": "label-transcribed; page-level audit required"
+        },
+        {
+          "id": "CIENCIA_TECNOLOGIA_II_01_CAP_05",
+          "name": "Evalúa y comunica el proceso y resultado de su indagación",
+          "verificationStatus": "label-transcribed; page-level audit required"
+        }
+      ],
+      "standard": {
+        "text": null,
+        "verificationStatus": "not-yet-transcribed",
+        "sourceRef": {
+          "document": "Programa Curricular de Educación Inicial — MINEDU, 2017",
+          "printedPage": 183
+        }
+      },
+      "performancesByAge": [],
+      "performanceExtractionStatus": "not-yet-transcribed",
+      "examplesSeparatedFromPerformances": true,
+      "sourceRef": {
+        "document": "Programa Curricular de Educación Inicial — MINEDU, 2017",
+        "printedPage": 183,
+        "pdfPage": 185
+      },
+      "verificationStatus": "partial; competency/capacity labels structured, standard and age performances pending exact extraction"
+    }
+  ],
+  "transversalCompetencies": [
+    {
+      "id": "TRANSVERSAL_TIC_II",
+      "name": "Se desenvuelve en entornos virtuales generados por las TIC",
+      "areaId": null,
+      "areaName": null,
+      "level": "Inicial",
+      "cycle": "II",
+      "isTransversal": true,
+      "ageBands": [
+        "5 años; revisar el alcance curricular exacto en la fuente"
+      ],
+      "capacities": [
+        {
+          "id": "TRANSVERSAL_TIC_II_CAP_1",
+          "name": "Personaliza entornos virtuales",
+          "verificationStatus": "label-transcribed; page-level audit required"
+        },
+        {
+          "id": "TRANSVERSAL_TIC_II_CAP_2",
+          "name": "Gestiona información del entorno virtual",
+          "verificationStatus": "label-transcribed; page-level audit required"
+        },
+        {
+          "id": "TRANSVERSAL_TIC_II_CAP_3",
+          "name": "Crea objetos virtuales en diversos formatos",
+          "verificationStatus": "label-transcribed; page-level audit required"
+        }
+      ],
+      "standard": {
+        "text": null,
+        "verificationStatus": "not-yet-transcribed",
+        "sourceRef": {
+          "document": "Programa Curricular de Educación Inicial — MINEDU, 2017",
+          "printedPage": 196
+        }
+      },
+      "performancesByAge": [],
+      "performanceExtractionStatus": "not-yet-transcribed",
+      "sourceRef": {
+        "document": "Programa Curricular de Educación Inicial — MINEDU, 2017",
+        "printedPage": 196,
+        "pdfPage": 198
+      },
+      "verificationStatus": "partial; transversal record kept separate"
+    },
+    {
+      "id": "TRANSVERSAL_AUTONOMOUS_II",
+      "name": "Gestiona su aprendizaje de manera autónoma",
+      "areaId": null,
+      "areaName": null,
+      "level": "Inicial",
+      "cycle": "II",
+      "isTransversal": true,
+      "ageBands": [
+        "5 años; revisar el alcance curricular exacto en la fuente"
+      ],
+      "capacities": [
+        {
+          "id": "TRANSVERSAL_AUTONOMOUS_II_CAP_1",
+          "name": "Define metas de aprendizaje",
+          "verificationStatus": "label-transcribed; page-level audit required"
+        },
+        {
+          "id": "TRANSVERSAL_AUTONOMOUS_II_CAP_2",
+          "name": "Organiza acciones estratégicas para alcanzar sus metas de aprendizaje",
+          "verificationStatus": "label-transcribed; page-level audit required"
+        },
+        {
+          "id": "TRANSVERSAL_AUTONOMOUS_II_CAP_3",
+          "name": "Monitorea y ajusta su desempeño durante el proceso de aprendizaje",
+          "verificationStatus": "label-transcribed; page-level audit required"
+        }
+      ],
+      "standard": {
+        "text": null,
+        "verificationStatus": "not-yet-transcribed",
+        "sourceRef": {
+          "document": "Programa Curricular de Educación Inicial — MINEDU, 2017",
+          "printedPage": 203
+        }
+      },
+      "performancesByAge": [],
+      "performanceExtractionStatus": "not-yet-transcribed",
+      "sourceRef": {
+        "document": "Programa Curricular de Educación Inicial — MINEDU, 2017",
+        "printedPage": 203,
+        "pdfPage": 205
+      },
+      "verificationStatus": "partial; transversal record kept separate"
+    }
+  ],
+  "scopeSummary": {
+    "cycleI": {
+      "areaCount": 4,
+      "competencyCount": 7,
+      "ageReference": [
+        "0–9 meses (orientaciones sin inventar desempeños)",
+        "9 meses",
+        "18 meses",
+        "24 meses",
+        "36 meses"
+      ]
+    },
+    "cycleII": {
+      "areaCount": 6,
+      "competencyCount": 12,
+      "ageReference": [
+        "3 años",
+        "4 años",
+        "5 años"
+      ]
+    },
+    "areaCompetencyRecords": 19,
+    "transversalCompetencies": 2
+  },
+  "contentPolicy": {
+    "officialText": "Use concise labels and source locators; do not reproduce long copyrighted passages.",
+    "examples": "Examples in the source are not performances and must be stored separately.",
+    "missingData": "Do not infer missing standards, achievement levels, or age-specific performances.",
+    "primariaIsolation": "Never fallback to CNEB-PRIMARIA or src/lib/cneb-catalog.json."
+  }
+}

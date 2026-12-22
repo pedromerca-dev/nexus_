@@ -1,0 +1,65 @@
+{
+  "catalogId": "CNEB-INICIAL",
+  "version": "0.3.0-audit",
+  "overallStatus": "incomplete-not-production-verified",
+  "sourceDocumentVerified": true,
+  "checks": [
+    {
+      "id": "source-identity",
+      "status": "verified",
+      "evidence": "Cubierta del PDF: MINEDU 2017; RM 281-2016-ED; modificación RM 159-2017-ED; primera edición marzo 2017."
+    },
+    {
+      "id": "cycle-area-counts",
+      "status": "verified-at-structure-level",
+      "evidence": "Mapa de organización de competencias por áreas/ciclos y tabla de contenido."
+    },
+    {
+      "id": "competency-labels",
+      "status": "structured-requires-page-by-page-review",
+      "evidence": "Nombres normalizados en catalog.json; no declarar el catálogo oficial como completo."
+    },
+    {
+      "id": "capacities",
+      "status": "partial",
+      "evidence": "Etiquetas incorporadas desde bloques de capacidades; requiere cotejo visual completo."
+    },
+    {
+      "id": "standards",
+      "status": "pending",
+      "evidence": "No se transcriben textos ni niveles no cotejados."
+    },
+    {
+      "id": "age-performances",
+      "status": "pending",
+      "evidence": "No se incorporan desempeños por edad hasta separar columnas y ejemplos del PDF."
+    },
+    {
+      "id": "examples",
+      "status": "pending-separation",
+      "evidence": "Los ejemplos deben extraerse a un campo independiente, nunca mezclarse con desempeños."
+    },
+    {
+      "id": "primary-fallback",
+      "status": "prohibited",
+      "evidence": "No se consulta catálogo de Primaria."
+    },
+    {
+      "id": "cross-cycle-isolation",
+      "status": "implemented-and-tested",
+      "evidence": "19 competencias de área separadas de 2 transversales; adaptador entrega transversales en propiedad independiente."
+    },
+    {
+      "id": "pdf-pagination",
+      "status": "verified-for-supplied-edition",
+      "evidence": "Se contrastó la paginación visible del PDF proporcionado: página impresa 69 aparece en página física 71; páginas impresas 196 y 203 corresponden a físicas 198 y 205."
+    }
+  ],
+  "releaseGate": [
+    "Transcribir y cotejar descripciones, estándares y capacidades de las 21 competencias con revisión de página renderizada.",
+    "Extraer desempeños por edad de Ciclo I (incluidas las columnas por edad que existan) y por 3, 4 y 5 años de Ciclo II.",
+    "Separar ejemplos del texto de desempeño y conservar su ubicación de origen.",
+    "Ejecutar pruebas unitarias, TypeScript, build y pruebas funcionales de generación/persistencia.",
+    "Implementar y probar los flujos PCA, Unidad y Sesión de Inicial antes de afirmar cobertura documental completa."
+  ]
+}

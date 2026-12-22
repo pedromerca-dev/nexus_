@@ -1,0 +1,251 @@
+{
+  "document": {
+    "title": "Programa Curricular de Educación Inicial",
+    "publisher": "Ministerio de Educación del Perú",
+    "year": 2017,
+    "edition": "Primera edición, marzo de 2017",
+    "approval": "RM N.° 281-2016-ED",
+    "modification": "RM N.° 159-2017-ED",
+    "sourceFile": "programa-curricular-educacion-inicial(1).pdf"
+  },
+  "paginationRule": "En el PDF proporcionado, la paginación física se verificó contra páginas visibles: página física = página impresa + 2. Revisar si se sustituye la edición del documento.",
+  "sections": [
+    {
+      "section": "Personal Social",
+      "printedPageStart": 70,
+      "printedPageEnd": 95,
+      "pdfPageStart": 72,
+      "pdfPageEnd": 97
+    },
+    {
+      "section": "Psicomotriz",
+      "printedPageStart": 96,
+      "printedPageEnd": 107,
+      "pdfPageStart": 98,
+      "pdfPageEnd": 109
+    },
+    {
+      "section": "Comunicación",
+      "printedPageStart": 108,
+      "printedPageEnd": 138,
+      "pdfPageStart": 110,
+      "pdfPageEnd": 140
+    },
+    {
+      "section": "Castellano como Segunda Lengua",
+      "printedPageStart": 139,
+      "printedPageEnd": 146,
+      "pdfPageStart": 141,
+      "pdfPageEnd": 148
+    },
+    {
+      "section": "Descubrimiento del Mundo",
+      "printedPageStart": 147,
+      "printedPageEnd": 166,
+      "pdfPageStart": 149,
+      "pdfPageEnd": 168
+    },
+    {
+      "section": "Matemática",
+      "printedPageStart": 167,
+      "printedPageEnd": 182,
+      "pdfPageStart": 169,
+      "pdfPageEnd": 184
+    },
+    {
+      "section": "Ciencia y Tecnología",
+      "printedPageStart": 183,
+      "printedPageEnd": 192,
+      "pdfPageStart": 185,
+      "pdfPageEnd": 194
+    },
+    {
+      "section": "Competencia transversal TIC",
+      "printedPageStart": 196,
+      "printedPageEnd": 202,
+      "pdfPageStart": 198,
+      "pdfPageEnd": 204
+    },
+    {
+      "section": "Competencia transversal Gestiona su aprendizaje",
+      "printedPageStart": 203,
+      "printedPageEnd": 209,
+      "pdfPageStart": 205,
+      "pdfPageEnd": 211
+    }
+  ],
+  "competencyLocators": [
+    {
+      "competencyId": "PERSONAL_SOCIAL_I_01",
+      "name": "Construye su identidad",
+      "area": "Personal Social",
+      "cycle": "I",
+      "printedPage": 70,
+      "pdfPage": 72
+    },
+    {
+      "competencyId": "PERSONAL_SOCIAL_I_02",
+      "name": "Convive y participa democráticamente en la búsqueda del bien común",
+      "area": "Personal Social",
+      "cycle": "I",
+      "printedPage": 70,
+      "pdfPage": 72
+    },
+    {
+      "competencyId": "PSICOMOTRIZ_I_01",
+      "name": "Se desenvuelve de manera autónoma a través de su motricidad",
+      "area": "Psicomotriz",
+      "cycle": "I",
+      "printedPage": 96,
+      "pdfPage": 98
+    },
+    {
+      "competencyId": "COMUNICACION_I_01",
+      "name": "Se comunica oralmente en su lengua materna",
+      "area": "Comunicación",
+      "cycle": "I",
+      "printedPage": 108,
+      "pdfPage": 110
+    },
+    {
+      "competencyId": "DESCUBRIMIENTO_DEL_MUNDO_I_01",
+      "name": "Resuelve problemas de cantidad",
+      "area": "Descubrimiento del Mundo",
+      "cycle": "I",
+      "printedPage": 147,
+      "pdfPage": 149
+    },
+    {
+      "competencyId": "DESCUBRIMIENTO_DEL_MUNDO_I_02",
+      "name": "Resuelve problemas de forma, movimiento y localización",
+      "area": "Descubrimiento del Mundo",
+      "cycle": "I",
+      "printedPage": 147,
+      "pdfPage": 149
+    },
+    {
+      "competencyId": "DESCUBRIMIENTO_DEL_MUNDO_I_03",
+      "name": "Indaga mediante métodos científicos para construir sus conocimientos",
+      "area": "Descubrimiento del Mundo",
+      "cycle": "I",
+      "printedPage": 147,
+      "pdfPage": 149
+    },
+    {
+      "competencyId": "PERSONAL_SOCIAL_II_01",
+      "name": "Construye su identidad",
+      "area": "Personal Social",
+      "cycle": "II",
+      "printedPage": 70,
+      "pdfPage": 72
+    },
+    {
+      "competencyId": "PERSONAL_SOCIAL_II_02",
+      "name": "Convive y participa democráticamente en la búsqueda del bien común",
+      "area": "Personal Social",
+      "cycle": "II",
+      "printedPage": 70,
+      "pdfPage": 72
+    },
+    {
+      "competencyId": "PERSONAL_SOCIAL_II_03",
+      "name": "Construye su identidad, como persona humana, amada por Dios, digna, libre y trascendente, comprendiendo la doctrina de su propia religión, abierto al diálogo con las que le son cercanas",
+      "area": "Personal Social",
+      "cycle": "II",
+      "printedPage": 70,
+      "pdfPage": 72
+    },
+    {
+      "competencyId": "PSICOMOTRIZ_II_01",
+      "name": "Se desenvuelve de manera autónoma a través de su motricidad",
+      "area": "Psicomotriz",
+      "cycle": "II",
+      "printedPage": 96,
+      "pdfPage": 98
+    },
+    {
+      "competencyId": "COMUNICACION_II_01",
+      "name": "Se comunica oralmente en su lengua materna",
+      "area": "Comunicación",
+      "cycle": "II",
+      "printedPage": 108,
+      "pdfPage": 110
+    },
+    {
+      "competencyId": "COMUNICACION_II_02",
+      "name": "Lee diversos tipos de textos escritos en su lengua materna",
+      "area": "Comunicación",
+      "cycle": "II",
+      "printedPage": 108,
+      "pdfPage": 110
+    },
+    {
+      "competencyId": "COMUNICACION_II_03",
+      "name": "Escribe diversos tipos de textos en su lengua materna",
+      "area": "Comunicación",
+      "cycle": "II",
+      "printedPage": 108,
+      "pdfPage": 110
+    },
+    {
+      "competencyId": "COMUNICACION_II_04",
+      "name": "Crea proyectos desde los lenguajes artísticos",
+      "area": "Comunicación",
+      "cycle": "II",
+      "printedPage": 108,
+      "pdfPage": 110
+    },
+    {
+      "competencyId": "CASTELLANO_SEGUNDA_LENGUA_II_01",
+      "name": "Se comunica oralmente en castellano como segunda lengua",
+      "area": "Castellano como Segunda Lengua",
+      "cycle": "II",
+      "printedPage": 139,
+      "pdfPage": 141
+    },
+    {
+      "competencyId": "MATEMATICA_II_01",
+      "name": "Resuelve problemas de cantidad",
+      "area": "Matemática",
+      "cycle": "II",
+      "printedPage": 167,
+      "pdfPage": 169
+    },
+    {
+      "competencyId": "MATEMATICA_II_02",
+      "name": "Resuelve problemas de forma, movimiento y localización",
+      "area": "Matemática",
+      "cycle": "II",
+      "printedPage": 167,
+      "pdfPage": 169
+    },
+    {
+      "competencyId": "CIENCIA_TECNOLOGIA_II_01",
+      "name": "Indaga mediante métodos científicos para construir sus conocimientos",
+      "area": "Ciencia y Tecnología",
+      "cycle": "II",
+      "printedPage": 183,
+      "pdfPage": 185
+    },
+    {
+      "competencyId": "TRANSVERSAL_TIC_II",
+      "name": "Se desenvuelve en entornos virtuales generados por las TIC",
+      "area": null,
+      "cycle": "II",
+      "printedPage": 196,
+      "pdfPage": 198
+    },
+    {
+      "competencyId": "TRANSVERSAL_AUTONOMOUS_II",
+      "name": "Gestiona su aprendizaje de manera autónoma",
+      "area": null,
+      "cycle": "II",
+      "printedPage": 203,
+      "pdfPage": 205
+    }
+  ],
+  "limitations": [
+    "Los localizadores de área apuntan al inicio del bloque curricular, no necesariamente a la página exacta de la matriz de estándares/desempeños.",
+    "La paginación física se calcula con offset preliminar y requiere comprobación visual por matriz."
+  ]
+}

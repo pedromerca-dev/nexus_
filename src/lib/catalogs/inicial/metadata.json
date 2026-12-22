@@ -1,17 +1,210 @@
 {
   "catalogId": "CNEB-INICIAL",
-  "version": "0.1.0",
+  "version": "0.3.0-audit",
   "status": "pending-extraction",
   "level": "Inicial",
-  "cycle": "I",
-  "service": "Cuna",
+  "sourceDocument": "Programa Curricular de Educación Inicial — MINEDU (2017), aprobado por RM N.° 281-2016-ED y modificado por RM N.° 159-2017-ED",
+  "sourceFile": "programa-curricular-educacion-inicial(1).pdf",
+  "cycles": [
+    "I",
+    "II"
+  ],
+  "services": {
+    "I": "Cuna",
+    "II": "Jardín"
+  },
   "ageRangeMonths": {
     "min": 0,
-    "max": 36
+    "max": 71
   },
-  "sourceDocument": "Programa Curricular de Educación Inicial — MINEDU (pendiente de extracción oficial verificada en NEXUS)",
-  "notes": "Esqueleto vacío intencional. No se incluyen competencias, capacidades, estándares ni desempeños oficiales hasta incorporar la extracción verificada del documento oficial del MINEDU. Nunca usar fallback hacia cneb-catalog.json (Primaria).",
-  "areas": [],
-  "competencies": [],
-  "transversalApproaches": []
+  "scopeSummary": {
+    "cycleI": {
+      "areaCount": 4,
+      "competencyCount": 7,
+      "ageReference": [
+        "0–9 meses (orientaciones sin inventar desempeños)",
+        "9 meses",
+        "18 meses",
+        "24 meses",
+        "36 meses"
+      ]
+    },
+    "cycleII": {
+      "areaCount": 6,
+      "competencyCount": 12,
+      "ageReference": [
+        "3 años",
+        "4 años",
+        "5 años"
+      ]
+    },
+    "areaCompetencyRecords": 19,
+    "transversalCompetencies": 2
+  },
+  "areas": [
+    {
+      "id": "PERSONAL_SOCIAL_I",
+      "name": "Personal Social",
+      "cycle": "I",
+      "competencyIds": [
+        "PERSONAL_SOCIAL_I_01",
+        "PERSONAL_SOCIAL_I_02"
+      ],
+      "sourceRef": {
+        "document": "Programa Curricular de Educación Inicial — MINEDU, 2017",
+        "printedPage": 70,
+        "pdfPage": 72
+      }
+    },
+    {
+      "id": "PSICOMOTRIZ_I",
+      "name": "Psicomotriz",
+      "cycle": "I",
+      "competencyIds": [
+        "PSICOMOTRIZ_I_01"
+      ],
+      "sourceRef": {
+        "document": "Programa Curricular de Educación Inicial — MINEDU, 2017",
+        "printedPage": 96,
+        "pdfPage": 98
+      }
+    },
+    {
+      "id": "COMUNICACION_I",
+      "name": "Comunicación",
+      "cycle": "I",
+      "competencyIds": [
+        "COMUNICACION_I_01"
+      ],
+      "sourceRef": {
+        "document": "Programa Curricular de Educación Inicial — MINEDU, 2017",
+        "printedPage": 108,
+        "pdfPage": 110
+      }
+    },
+    {
+      "id": "DESCUBRIMIENTO_DEL_MUNDO_I",
+      "name": "Descubrimiento del Mundo",
+      "cycle": "I",
+      "competencyIds": [
+        "DESCUBRIMIENTO_DEL_MUNDO_I_01",
+        "DESCUBRIMIENTO_DEL_MUNDO_I_02",
+        "DESCUBRIMIENTO_DEL_MUNDO_I_03"
+      ],
+      "sourceRef": {
+        "document": "Programa Curricular de Educación Inicial — MINEDU, 2017",
+        "printedPage": 147,
+        "pdfPage": 149
+      }
+    },
+    {
+      "id": "PERSONAL_SOCIAL_II",
+      "name": "Personal Social",
+      "cycle": "II",
+      "competencyIds": [
+        "PERSONAL_SOCIAL_II_01",
+        "PERSONAL_SOCIAL_II_02",
+        "PERSONAL_SOCIAL_II_03"
+      ],
+      "sourceRef": {
+        "document": "Programa Curricular de Educación Inicial — MINEDU, 2017",
+        "printedPage": 70,
+        "pdfPage": 72
+      }
+    },
+    {
+      "id": "PSICOMOTRIZ_II",
+      "name": "Psicomotriz",
+      "cycle": "II",
+      "competencyIds": [
+        "PSICOMOTRIZ_II_01"
+      ],
+      "sourceRef": {
+        "document": "Programa Curricular de Educación Inicial — MINEDU, 2017",
+        "printedPage": 96,
+        "pdfPage": 98
+      }
+    },
+    {
+      "id": "COMUNICACION_II",
+      "name": "Comunicación",
+      "cycle": "II",
+      "competencyIds": [
+        "COMUNICACION_II_01",
+        "COMUNICACION_II_02",
+        "COMUNICACION_II_03",
+        "COMUNICACION_II_04"
+      ],
+      "sourceRef": {
+        "document": "Programa Curricular de Educación Inicial — MINEDU, 2017",
+        "printedPage": 108,
+        "pdfPage": 110
+      }
+    },
+    {
+      "id": "CASTELLANO_SEGUNDA_LENGUA_II",
+      "name": "Castellano como Segunda Lengua",
+      "cycle": "II",
+      "competencyIds": [
+        "CASTELLANO_SEGUNDA_LENGUA_II_01"
+      ],
+      "sourceRef": {
+        "document": "Programa Curricular de Educación Inicial — MINEDU, 2017",
+        "printedPage": 139,
+        "pdfPage": 141
+      }
+    },
+    {
+      "id": "MATEMATICA_II",
+      "name": "Matemática",
+      "cycle": "II",
+      "competencyIds": [
+        "MATEMATICA_II_01",
+        "MATEMATICA_II_02"
+      ],
+      "sourceRef": {
+        "document": "Programa Curricular de Educación Inicial — MINEDU, 2017",
+        "printedPage": 167,
+        "pdfPage": 169
+      }
+    },
+    {
+      "id": "CIENCIA_TECNOLOGIA_II",
+      "name": "Ciencia y Tecnología",
+      "cycle": "II",
+      "competencyIds": [
+        "CIENCIA_TECNOLOGIA_II_01"
+      ],
+      "sourceRef": {
+        "document": "Programa Curricular de Educación Inicial — MINEDU, 2017",
+        "printedPage": 183,
+        "pdfPage": 185
+      }
+    }
+  ],
+  "competencies": [
+    "PERSONAL_SOCIAL_I_01",
+    "PERSONAL_SOCIAL_I_02",
+    "PSICOMOTRIZ_I_01",
+    "COMUNICACION_I_01",
+    "DESCUBRIMIENTO_DEL_MUNDO_I_01",
+    "DESCUBRIMIENTO_DEL_MUNDO_I_02",
+    "DESCUBRIMIENTO_DEL_MUNDO_I_03",
+    "PERSONAL_SOCIAL_II_01",
+    "PERSONAL_SOCIAL_II_02",
+    "PERSONAL_SOCIAL_II_03",
+    "PSICOMOTRIZ_II_01",
+    "COMUNICACION_II_01",
+    "COMUNICACION_II_02",
+    "COMUNICACION_II_03",
+    "COMUNICACION_II_04",
+    "CASTELLANO_SEGUNDA_LENGUA_II_01",
+    "MATEMATICA_II_01",
+    "MATEMATICA_II_02",
+    "CIENCIA_TECNOLOGIA_II_01",
+    "TRANSVERSAL_TIC_II",
+    "TRANSVERSAL_AUTONOMOUS_II"
+  ],
+  "transversalApproaches": [],
+  "notes": "Se mantienen 19 competencias de área en competencies y 2 competencias transversales en transversalCompetencies, sin mezclarlas. La generación existente PLANIFICACION_CONTEXTO corresponde exclusivamente a Ciclo I (Cuna). Ciclo II (Jardín) tiene catálogo separado, pero no se declara como flujo de generación implementado."
 }
