@@ -68,13 +68,26 @@ import {
   UNIDAD_EJEMPLO_INICIAL_CNEB,
 } from '../../lib/cneb-initial-data';
 import {
-  cargarEspacioTrabajo,
+  PARAMETROS_INICIALES_POR_DEFECTO,
   descargarProyectoComoArchivoJSON,
-  guardarEspacioTrabajo,
   importarProyectoDesdeJson,
-  limpiarEspacioTrabajoActual,
-  obtenerOCrearWorkspaceId,
 } from '../../lib/workspace-storage';
+import {
+  type RemoteDocument,
+  type SyncDocumentResult,
+  buildWorkspaceRemoteState,
+  deleteProjectDocumentsRemote,
+  extractProjectDocuments,
+  fetchUserWorkspaceAndDocuments,
+  inspectPendingLocalProjectsForUser,
+  markLocalMigrationDismissedForUser,
+  markProjectsMigratedForUser,
+  normalizeLevel,
+  rehydrateFromRemote,
+  saveWorkspaceStateRemote,
+  syncDocumentsBatchRemote,
+  upsertDocumentRemote,
+} from '../../lib/persistence-client';
 import {
   EstadoRetroalimentacionObligatoria,
   cargarEstadoRetroalimentacionObligatoria,
@@ -225,11 +238,29 @@ function construirConversacionEjemploPorDefecto(): ConversacionPlanificacion {
 }
 
 export default function PlanificadorCurricularPage() {
-  // Inicialización aislada por navegador desde localStorage (sin proyectos globales compartidos)
-  const [estadoInicialWorkspace] = useState(() => cargarEspacioTrabajo());
-  const [workspaceId, setWorkspaceId] = useState<string>(() =>
-    estadoInicialWorkspace.workspaceId || obtenerOCrearWorkspaceId()
-  );
+  const { user, openProfileSettings } = useAuth();
+  const userId = user?.id || '';
+  const defaultWorkspaceId = userId
+    ? `ws_u_${userId.replace(/[^a-zA-Z0-9_-]/g, '')}`
+    : 'ws_guest';
+
+  // Espacio de trabajo sincronizado con Neon PostgreSQL (sin mezclar datos locales de otros usuarios)
+  const [workspaceId, setWorkspaceId] = useState<string>(defaultWorkspaceId);
+  const [syncStatus, setSyncStatus] = useState<'idle' | 'loading' | 'saving' | 'synced' | 'error' | 'conflict'>('loading');
+  const [syncError, setSyncError] = useState<string | null>(null);
+  const [pendingLocalMigration, setPendingLocalMigration] = useState<{
+    projects: ConversacionPlanificacion[];
+    totalDocuments: number;
+  } | null>(null);
+  const [isMigratingLocal, setIsMigratingLocal] = useState<boolean>(false);
+  const [pendingConflicts, setPendingConflicts] = useState<Array<{
+    clientDocumentId: string;
+    projectId: string;
+    title: string;
+    localDoc: DocumentoCurricularCNEB;
+    remoteDoc: RemoteDocument;
+    project: ConversacionPlanificacion;
+  }>>([]);
 
   // 1. Estado del Sidebar (Escritorio vs Cajón Móvil), Beta y Retroalimentación
   const [sidebarAbierto, setSidebarAbierto] = useState<boolean>(false);
@@ -242,7 +273,6 @@ export default function PlanificadorCurricularPage() {
   >(null);
   const [sobreNexusAbierto, setSobreNexusAbierto] = useState(false);
   const [menuGeneralAbierto, setMenuGeneralAbierto] = useState(false);
-  const { openProfileSettings } = useAuth();
   const [modalFeedbackAbierto, setModalFeedbackAbierto] = useState<boolean>(false);
   const [estadoFeedbackObligatorio, setEstadoFeedbackObligatorio] =
     useState<EstadoRetroalimentacionObligatoria>(() =>
@@ -251,59 +281,61 @@ export default function PlanificadorCurricularPage() {
   const bloqueoRetroalimentacionActivo = estaGeneracionBloqueadaPorRetroalimentacion(
     estadoFeedbackObligatorio
   );
-  const [historial, setHistorial] = useState<ConversacionPlanificacion[]>(
-    () => estadoInicialWorkspace.historial
-  );
-  const [conversacionActivaId, setConversacionActivaId] = useState<string | null>(
-    () => estadoInicialWorkspace.conversacionActivaId
-  );
-  const [proyectosExpandidos, setProyectosExpandidos] = useState<Record<string, boolean>>(
-    () => estadoInicialWorkspace.proyectosExpandidos
-  );
-  const [documentoEnfocadoId, setDocumentoEnfocadoId] = useState<string | null>(
-    () => estadoInicialWorkspace.documentoEnfocadoId
-  );
+  const [historial, setHistorial] = useState<ConversacionPlanificacion[]>([]);
+  const [conversacionActivaId, setConversacionActivaId] = useState<string | null>(null);
+  const [proyectosExpandidos, setProyectosExpandidos] = useState<Record<string, boolean>>({});
+  const [documentoEnfocadoId, setDocumentoEnfocadoId] = useState<string | null>(null);
+
+  const historialRef = useRef<ConversacionPlanificacion[]>(historial);
+  historialRef.current = historial;
+  const docUpdatedAtMapRef = useRef<Record<string, string | null>>({});
+  const workspaceUpdatedAtRef = useRef<string | null>(null);
+  const remoteLoadedForUserRef = useRef<string | null>(null);
+  const lastFailedSyncActionRef = useRef<(() => Promise<void>) | null>(null);
+  const paramSyncTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   // 2. Estado del Formulario Inicial y Parámetros del Proyecto PCA
-  const [nivel, setNivel] = useState<NivelEducativoCNEB>(() => estadoInicialWorkspace.parametrosFormulario.nivel || 'Primaria');
+  const [nivel, setNivel] = useState<NivelEducativoCNEB>(
+    () => normalizeLevel(PARAMETROS_INICIALES_POR_DEFECTO.nivel)
+  );
   const [grado, setGrado] = useState<string>(
-    () => estadoInicialWorkspace.parametrosFormulario.grado
+    () => PARAMETROS_INICIALES_POR_DEFECTO.grado
   );
   const [area, setArea] = useState<string>(
-    () => estadoInicialWorkspace.parametrosFormulario.area
+    () => PARAMETROS_INICIALES_POR_DEFECTO.area
   );
   const [periodo, setPeriodo] = useState<string>(
     () =>
-      estadoInicialWorkspace.parametrosFormulario.periodo ||
+      PARAMETROS_INICIALES_POR_DEFECTO.periodo ||
       'Año Lectivo 2026 (I al IV Bimestre — 8 Unidades Didácticas)'
   );
   const [diagnostico, setDiagnostico] = useState<string>(
-    () => estadoInicialWorkspace.parametrosFormulario.diagnostico
+    () => PARAMETROS_INICIALES_POR_DEFECTO.diagnostico
   );
   const [contexto, setContexto] = useState<string>(
-    () => estadoInicialWorkspace.parametrosFormulario.contexto
+    () => PARAMETROS_INICIALES_POR_DEFECTO.contexto
   );
   const [institucion, setInstitucion] = useState<string>(
     () =>
-      estadoInicialWorkspace.parametrosFormulario.institucion ||
+      PARAMETROS_INICIALES_POR_DEFECTO.institucion ||
       'I.E. N.° 1145 República de Colombia'
   );
   const [dre, setDre] = useState<string>(
-    () => estadoInicialWorkspace.parametrosFormulario.dre || 'DRE Lima Metropolitana'
+    () => PARAMETROS_INICIALES_POR_DEFECTO.dre || 'DRE Lima Metropolitana'
   );
   const [ugel, setUgel] = useState<string>(
     () =>
-      estadoInicialWorkspace.parametrosFormulario.ugel ||
+      PARAMETROS_INICIALES_POR_DEFECTO.ugel ||
       'UGEL 05 San Juan de Lurigancho'
   );
   const [docente, setDocente] = useState<string>(
     () =>
-      estadoInicialWorkspace.parametrosFormulario.docente ||
+      PARAMETROS_INICIALES_POR_DEFECTO.docente ||
       'Lic. María Elena Paredes Rengifo'
   );
   const [director, setDirector] = useState<string>(
     () =>
-      estadoInicialWorkspace.parametrosFormulario.director ||
+      PARAMETROS_INICIALES_POR_DEFECTO.director ||
       'Dr. Jorge Luis Mendoza Castro'
   );
 
@@ -433,34 +465,11 @@ export default function PlanificadorCurricularPage() {
     }
   }, [isGenerating]);
 
-  // Persistir automáticamente el espacio de trabajo completo en el localStorage de este navegador
-  useEffect(() => {
-    guardarEspacioTrabajo({
-      workspaceId,
-      conversacionActivaId,
-      documentoEnfocadoId,
-      proyectosExpandidos,
-      parametrosFormulario: {
-        tipoDocumento: 'PCA',
-        nivel: 'Primaria',
-        grado,
-        area,
-        periodo,
-        diagnostico,
-        contexto,
-        institucion,
-        dre,
-        ugel,
-        docente,
-        director,
-      },
-      historial,
-    });
-  }, [
-    workspaceId,
-    conversacionActivaId,
-    documentoEnfocadoId,
-    proyectosExpandidos,
+  const construirParametrosFormularioActual = (
+    overrideNivel?: NivelEducativoCNEB
+  ): ParametrosPlanificacionCNEB => ({
+    tipoDocumento: 'PCA',
+    nivel: normalizeLevel(overrideNivel || nivel),
     grado,
     area,
     periodo,
@@ -471,8 +480,409 @@ export default function PlanificadorCurricularPage() {
     ugel,
     docente,
     director,
-    historial,
-  ]);
+  });
+
+  const cargarEspacioDesdeCuenta = async (targetUserId: string) => {
+    if (!targetUserId) return;
+    setSyncStatus('loading');
+    setSyncError(null);
+    setPendingConflicts([]);
+    try {
+      const { workspace, documents } = await fetchUserWorkspaceAndDocuments();
+      if (remoteLoadedForUserRef.current !== targetUserId && workspace?.clientWorkspaceId === undefined) {
+        // continuar normalmente
+      }
+      const hydrated = rehydrateFromRemote(workspace, documents);
+      const nextWorkspaceId =
+        hydrated.clientWorkspaceId || `ws_u_${targetUserId.replace(/[^a-zA-Z0-9_-]/g, '')}`;
+
+      setWorkspaceId(nextWorkspaceId);
+      setHistorial(hydrated.historial);
+      historialRef.current = hydrated.historial;
+      setConversacionActivaId(hydrated.conversacionActivaId);
+      setDocumentoEnfocadoId(hydrated.documentoEnfocadoId);
+      setProyectosExpandidos(hydrated.proyectosExpandidos);
+      setNivel(normalizeLevel(hydrated.parametrosFormulario.nivel));
+      setGrado(hydrated.parametrosFormulario.grado);
+      setArea(hydrated.parametrosFormulario.area);
+      setPeriodo(hydrated.parametrosFormulario.periodo);
+      setDiagnostico(hydrated.parametrosFormulario.diagnostico);
+      setContexto(hydrated.parametrosFormulario.contexto);
+      setInstitucion(hydrated.parametrosFormulario.institucion || '');
+      setDre(hydrated.parametrosFormulario.dre || '');
+      setUgel(hydrated.parametrosFormulario.ugel || '');
+      setDocente(hydrated.parametrosFormulario.docente || '');
+      setDirector(hydrated.parametrosFormulario.director || '');
+
+      docUpdatedAtMapRef.current = hydrated.docUpdatedAtMap;
+      workspaceUpdatedAtRef.current = workspace?.updatedAt || null;
+      remoteLoadedForUserRef.current = targetUserId;
+      setSyncStatus('synced');
+      setSyncError(null);
+      lastFailedSyncActionRef.current = null;
+
+      // Detección no destructiva de proyectos locales previos (nunca se importan automáticamente entre cuentas)
+      const remoteProjectIds = new Set(hydrated.historial.map((p) => p.id));
+      const localCheck = inspectPendingLocalProjectsForUser(targetUserId, remoteProjectIds);
+      if (localCheck.pendingProjects.length > 0) {
+        setPendingLocalMigration({
+          projects: localCheck.pendingProjects,
+          totalDocuments: localCheck.totalLocalDocuments,
+        });
+      } else {
+        setPendingLocalMigration(null);
+      }
+    } catch (error) {
+      setSyncStatus('error');
+      const msg =
+        error instanceof Error
+          ? error.message
+          : 'No se pudieron cargar tus planificaciones desde tu cuenta.';
+      setSyncError(msg);
+      lastFailedSyncActionRef.current = () => cargarEspacioDesdeCuenta(targetUserId);
+    }
+  };
+
+  // Cargar datos del usuario autenticado desde Neon PostgreSQL (sin tocar localStorage legacy)
+  useEffect(() => {
+    if (!userId) return;
+    if (remoteLoadedForUserRef.current === userId) return;
+    void cargarEspacioDesdeCuenta(userId);
+    return () => {
+      if (paramSyncTimerRef.current) {
+        clearTimeout(paramSyncTimerRef.current);
+      }
+    };
+  }, [userId]);
+
+  const sincronizarDocumentoYWorkspace = async (params: {
+    doc: DocumentoCurricularCNEB;
+    proyecto: ConversacionPlanificacion;
+    nextHistorial: ConversacionPlanificacion[];
+    nextConversacionActivaId?: string | null;
+    nextDocumentoEnfocadoId?: string | null;
+    nextProyectosExpandidos?: Record<string, boolean>;
+    expectedUpdatedAt?: string | null;
+    forceOverwrite?: boolean;
+  }): Promise<boolean> => {
+    const run = async () => {
+      setSyncStatus('saving');
+      setSyncError(null);
+      const wsId = workspaceId || defaultWorkspaceId;
+      const wsState = buildWorkspaceRemoteState({
+        conversacionActivaId:
+          params.nextConversacionActivaId !== undefined
+            ? params.nextConversacionActivaId
+            : conversacionActivaId,
+        documentoEnfocadoId:
+          params.nextDocumentoEnfocadoId !== undefined
+            ? params.nextDocumentoEnfocadoId
+            : documentoEnfocadoId,
+        proyectosExpandidos: params.nextProyectosExpandidos || proyectosExpandidos,
+        parametrosFormulario: construirParametrosFormularioActual(params.proyecto.parametrosBase.nivel),
+        historial: params.nextHistorial,
+      });
+
+      const docTitle = String(
+        params.doc.tituloDocumento || params.doc.tipoDocumento || 'Documento curricular'
+      )
+        .trim()
+        .slice(0, 300);
+
+      const docRes = await upsertDocumentRemote({
+        clientDocumentId: params.doc.id,
+        projectId: params.proyecto.id,
+        documentType: params.doc.tipoDocumento,
+        educationalLevel: normalizeLevel(
+          params.doc.nivelEducativo ||
+            params.doc.datosInformativos?.nivel ||
+            params.proyecto.parametrosBase.nivel
+        ),
+        title: docTitle,
+        content: params.doc,
+        clientWorkspaceId: wsId,
+        createWorkspaceIfMissing: true,
+        expectedUpdatedAt: params.expectedUpdatedAt ?? docUpdatedAtMapRef.current[params.doc.id] ?? null,
+        forceOverwrite: Boolean(params.forceOverwrite),
+      });
+      docUpdatedAtMapRef.current[params.doc.id] = docRes.document.updatedAt || null;
+
+      const wsRes = await saveWorkspaceStateRemote(wsId, wsState, { forceOverwrite: true });
+      workspaceUpdatedAtRef.current = wsRes.workspace.updatedAt || null;
+      setSyncStatus('synced');
+      setSyncError(null);
+      lastFailedSyncActionRef.current = null;
+    };
+
+    try {
+      await run();
+      return true;
+    } catch (error) {
+      const msg =
+        error instanceof Error
+          ? error.message
+          : 'No se pudo guardar el documento en tu cuenta.';
+      const isConflict =
+        typeof error === 'object' &&
+        error !== null &&
+        'status' in error &&
+        (error as { status?: number }).status === 409;
+      setSyncStatus(isConflict ? 'conflict' : 'error');
+      setSyncError(msg);
+      setErrorNotificacion(
+        isConflict
+          ? 'Existe una versión más reciente de este documento en tu cuenta. Recarga tus planificaciones antes de sobrescribirlo.'
+          : `Cambios visibles en pantalla, pero pendientes de guardar en tu cuenta: ${msg}`
+      );
+      lastFailedSyncActionRef.current = async () => {
+        try {
+          await run();
+          setErrorNotificacion(null);
+          setAvisoExito('Documento sincronizado correctamente con tu cuenta.');
+          setTimeout(() => setAvisoExito(null), 3500);
+        } catch (retryErr) {
+          const retryMsg =
+            retryErr instanceof Error ? retryErr.message : 'No se pudo completar la sincronización.';
+          setSyncStatus('error');
+          setSyncError(retryMsg);
+        }
+      };
+      return false;
+    }
+  };
+
+  const sincronizarProyectoCompleto = async (params: {
+    proyecto: ConversacionPlanificacion;
+    nextHistorial: ConversacionPlanificacion[];
+    nextConversacionActivaId?: string | null;
+    nextDocumentoEnfocadoId?: string | null;
+    nextProyectosExpandidos?: Record<string, boolean>;
+    conflictStrategy?: 'reject' | 'keep_remote' | 'overwrite';
+  }): Promise<{ ok: boolean; conflicts: SyncDocumentResult[] }> => {
+    const wsId = workspaceId || defaultWorkspaceId;
+    const docsPayload = extractProjectDocuments(
+      params.proyecto,
+      wsId,
+      docUpdatedAtMapRef.current
+    );
+    const wsState = buildWorkspaceRemoteState({
+      conversacionActivaId:
+        params.nextConversacionActivaId !== undefined
+          ? params.nextConversacionActivaId
+          : conversacionActivaId,
+      documentoEnfocadoId:
+        params.nextDocumentoEnfocadoId !== undefined
+          ? params.nextDocumentoEnfocadoId
+          : documentoEnfocadoId,
+      proyectosExpandidos: params.nextProyectosExpandidos || proyectosExpandidos,
+      parametrosFormulario: construirParametrosFormularioActual(params.proyecto.parametrosBase.nivel),
+      historial: params.nextHistorial,
+    });
+
+    const run = async (): Promise<SyncDocumentResult[]> => {
+      setSyncStatus('saving');
+      setSyncError(null);
+      const res = await syncDocumentsBatchRemote({
+        clientWorkspaceId: wsId,
+        workspaceState: wsState,
+        documents: docsPayload,
+        conflictStrategy: params.conflictStrategy || 'overwrite',
+      });
+      if (res.workspace?.updatedAt) {
+        workspaceUpdatedAtRef.current = res.workspace.updatedAt;
+      }
+      for (const item of res.results) {
+        if (item.document?.updatedAt) {
+          docUpdatedAtMapRef.current[item.clientDocumentId] = item.document.updatedAt;
+        }
+      }
+      const conflicts = res.results.filter((r) => r.status === 'conflict');
+      if (conflicts.length > 0) {
+        setSyncStatus('conflict');
+        setSyncError('Algunos documentos tienen una versión diferente guardada en tu cuenta.');
+      } else {
+        setSyncStatus('synced');
+        setSyncError(null);
+        lastFailedSyncActionRef.current = null;
+      }
+      return conflicts;
+    };
+
+    try {
+      const conflicts = await run();
+      return { ok: conflicts.length === 0, conflicts };
+    } catch (error) {
+      const msg =
+        error instanceof Error
+          ? error.message
+          : 'No se pudo sincronizar el proyecto con tu cuenta.';
+      setSyncStatus('error');
+      setSyncError(msg);
+      lastFailedSyncActionRef.current = async () => {
+        try {
+          await run();
+          setErrorNotificacion(null);
+        } catch (retryErr) {
+          setSyncStatus('error');
+          setSyncError(retryErr instanceof Error ? retryErr.message : msg);
+        }
+      };
+      return { ok: false, conflicts: [] };
+    }
+  };
+
+  const handleImportarProyectosLocales = async () => {
+    if (!userId || !pendingLocalMigration || isMigratingLocal) return;
+    setIsMigratingLocal(true);
+    setSyncStatus('saving');
+    setSyncError(null);
+
+    try {
+      const wsId = workspaceId || defaultWorkspaceId;
+      const mergedHistorial = [...historialRef.current];
+      for (const proj of pendingLocalMigration.projects) {
+        if (!mergedHistorial.some((h) => h.id === proj.id)) {
+          mergedHistorial.push(proj);
+        }
+      }
+
+      const allDocs = pendingLocalMigration.projects.flatMap((proj) =>
+        extractProjectDocuments(proj, wsId)
+      );
+
+      const newConflicts: typeof pendingConflicts = [];
+      const docMapById = new Map<string, { doc: DocumentoCurricularCNEB; proj: ConversacionPlanificacion }>();
+      for (const proj of pendingLocalMigration.projects) {
+        for (const msg of proj.mensajes) {
+          if (msg.documento?.id && !docMapById.has(msg.documento.id)) {
+            docMapById.set(msg.documento.id, { doc: msg.documento, proj });
+          }
+        }
+      }
+
+      const chunkSize = 20;
+      for (let i = 0; i < allDocs.length; i += chunkSize) {
+        const chunk = allDocs.slice(i, i + chunkSize);
+        const isLast = i + chunkSize >= allDocs.length;
+        const batchRes = await syncDocumentsBatchRemote({
+          clientWorkspaceId: wsId,
+          workspaceState: isLast
+            ? buildWorkspaceRemoteState({
+                conversacionActivaId: conversacionActivaId || mergedHistorial[0]?.id || null,
+                documentoEnfocadoId,
+                proyectosExpandidos,
+                parametrosFormulario: construirParametrosFormularioActual(),
+                historial: mergedHistorial,
+              })
+            : undefined,
+          documents: chunk,
+          conflictStrategy: 'reject',
+        });
+
+        for (const item of batchRes.results) {
+          if (item.document?.updatedAt) {
+            docUpdatedAtMapRef.current[item.clientDocumentId] = item.document.updatedAt;
+          }
+          if (item.status === 'conflict' && item.remote) {
+            const localEntry = docMapById.get(item.clientDocumentId);
+            if (localEntry) {
+              newConflicts.push({
+                clientDocumentId: item.clientDocumentId,
+                projectId: localEntry.proj.id,
+                title: localEntry.doc.tituloDocumento || item.remote.title,
+                localDoc: localEntry.doc,
+                remoteDoc: item.remote,
+                project: localEntry.proj,
+              });
+            }
+          }
+        }
+      }
+
+      if (newConflicts.length > 0) {
+        setPendingConflicts(newConflicts);
+        setSyncStatus('conflict');
+        setSyncError('Detectamos documentos que ya existen en tu cuenta con contenido distinto. Elige qué versión conservar.');
+      } else {
+        markProjectsMigratedForUser(
+          userId,
+          pendingLocalMigration.projects.map((p) => p.id)
+        );
+        setPendingLocalMigration(null);
+        await cargarEspacioDesdeCuenta(userId);
+        setAvisoExito(
+          'Tus proyectos locales se sincronizaron con tu cuenta. Los datos originales del navegador se conservaron sin eliminarse.'
+        );
+        setTimeout(() => setAvisoExito(null), 5000);
+      }
+    } catch (error) {
+      setSyncStatus('error');
+      const msg =
+        error instanceof Error
+          ? error.message
+          : 'No se pudieron importar los proyectos locales. Tus datos del navegador permanecen intactos.';
+      setSyncError(msg);
+      setErrorNotificacion(msg);
+    } finally {
+      setIsMigratingLocal(false);
+    }
+  };
+
+  const handleResolverConflictoLocal = async (
+    clientDocumentId: string,
+    decision: 'keep_remote' | 'overwrite'
+  ) => {
+    const conflicto = pendingConflicts.find((c) => c.clientDocumentId === clientDocumentId);
+    if (!conflicto) return;
+    setIsMigratingLocal(true);
+    try {
+      if (decision === 'overwrite') {
+        const res = await upsertDocumentRemote({
+          clientDocumentId: conflicto.clientDocumentId,
+          projectId: conflicto.projectId,
+          documentType: conflicto.localDoc.tipoDocumento,
+          educationalLevel: normalizeLevel(
+            conflicto.localDoc.nivelEducativo || conflicto.project.parametrosBase.nivel
+          ),
+          title: conflicto.title,
+          content: conflicto.localDoc,
+          clientWorkspaceId: workspaceId || defaultWorkspaceId,
+          createWorkspaceIfMissing: true,
+          forceOverwrite: true,
+        });
+        docUpdatedAtMapRef.current[conflicto.clientDocumentId] = res.document.updatedAt || null;
+      }
+
+      const restantes = pendingConflicts.filter((c) => c.clientDocumentId !== clientDocumentId);
+      setPendingConflicts(restantes);
+      if (restantes.length === 0) {
+        if (pendingLocalMigration && userId) {
+          markProjectsMigratedForUser(
+            userId,
+            pendingLocalMigration.projects.map((p) => p.id)
+          );
+        }
+        setPendingLocalMigration(null);
+        await cargarEspacioDesdeCuenta(userId);
+        setAvisoExito('Conflictos resueltos y sincronizados con tu cuenta.');
+        setTimeout(() => setAvisoExito(null), 4000);
+      }
+    } catch (error) {
+      setSyncStatus('error');
+      setErrorNotificacion(
+        error instanceof Error ? error.message : 'No se pudo resolver el conflicto.'
+      );
+    } finally {
+      setIsMigratingLocal(false);
+    }
+  };
+
+  const handlePosponerMigracionLocal = () => {
+    if (userId) {
+      markLocalMigrationDismissedForUser(userId);
+    }
+    setPendingLocalMigration(null);
+  };
 
   const mostrarAvisoBloqueoMultitarea = () => {
     setAlertaMultitarea(MENSAJE_BLOQUEO_MULTITAREA);
@@ -677,18 +1087,57 @@ export default function PlanificadorCurricularPage() {
     setModalConfiguradorAbierto(true);
   };
 
-  const handleEliminarProyecto = (id: string, e: React.MouseEvent) => {
+  const handleEliminarProyecto = async (id: string, e: React.MouseEvent) => {
     e.stopPropagation();
     if (isGenerating) {
       mostrarAvisoBloqueoMultitarea();
       return;
     }
-    const filtrado = historial.filter((c) => c.id !== id);
-    setHistorial(filtrado);
-    if (conversacionActivaId === id) {
-      const siguiente = filtrado.length > 0 ? filtrado[0] : null;
-      setConversacionActivaId(siguiente ? siguiente.id : null);
-      setDocumentoEnfocadoId(siguiente?.ultimoDocumento?.id || null);
+    const filtrado = historialRef.current.filter((c) => c.id !== id);
+    const nextActiva =
+      conversacionActivaId === id
+        ? filtrado.length > 0
+          ? filtrado[0].id
+          : null
+        : conversacionActivaId;
+    const nextDocId =
+      conversacionActivaId === id
+        ? filtrado.length > 0
+          ? filtrado[0].ultimoDocumento?.id || null
+          : null
+        : documentoEnfocadoId;
+
+    setSyncStatus('saving');
+    setSyncError(null);
+    try {
+      await deleteProjectDocumentsRemote(id);
+      const wsState = buildWorkspaceRemoteState({
+        conversacionActivaId: nextActiva,
+        documentoEnfocadoId: nextDocId,
+        proyectosExpandidos,
+        parametrosFormulario: construirParametrosFormularioActual(),
+        historial: filtrado,
+      });
+      const wsRes = await saveWorkspaceStateRemote(workspaceId || defaultWorkspaceId, wsState, {
+        forceOverwrite: true,
+      });
+      workspaceUpdatedAtRef.current = wsRes.workspace.updatedAt || null;
+
+      setHistorial(filtrado);
+      historialRef.current = filtrado;
+      if (conversacionActivaId === id) {
+        setConversacionActivaId(nextActiva);
+        setDocumentoEnfocadoId(nextDocId);
+      }
+      setSyncStatus('synced');
+      setAvisoExito('Proyecto eliminado correctamente de tu cuenta.');
+      setTimeout(() => setAvisoExito(null), 3500);
+    } catch (error) {
+      const msg =
+        error instanceof Error ? error.message : 'No se pudo eliminar el proyecto de tu cuenta.';
+      setSyncStatus('error');
+      setSyncError(msg);
+      setErrorNotificacion(msg);
     }
   };
 
@@ -708,81 +1157,97 @@ export default function PlanificadorCurricularPage() {
 
     if (!conversacionActivaId) return;
 
-    setHistorial((prev) =>
-      prev.map((c) => {
-        if (c.id !== conversacionActivaId) return c;
-        const nuevosParametros: ParametrosPlanificacionCNEB = {
-          ...c.parametrosBase,
-          [campo]: valor,
-        };
-        const mensajesActualizados = c.mensajes.map((m) => {
-          if (!m.documento) return m;
-          return {
-            ...m,
-            documento: {
-              ...m.documento,
-              datosInformativos: {
-                ...m.documento.datosInformativos,
-                ...(campo === 'institucion' ? { institucionEducativa: valor } : {}),
-                ...(campo === 'ugel' ? { ugel: valor } : {}),
-                ...(campo === 'docente' ? { docenteResponsable: valor } : {}),
-                ...(campo === 'dre' ? { dre: valor } : {}),
-                ...(campo === 'director' ? { directorIE: valor } : {}),
-              },
-            },
-          };
-        });
+    const fechaISO = new Date().toISOString();
+    let proyectoActualizado: ConversacionPlanificacion | null = null;
+    const nextHistorial = historialRef.current.map((c) => {
+      if (c.id !== conversacionActivaId) return c;
+      const nuevosParametros: ParametrosPlanificacionCNEB = {
+        ...c.parametrosBase,
+        [campo]: valor,
+      };
+      const mensajesActualizados = c.mensajes.map((m) => {
+        if (!m.documento) return m;
         return {
-          ...c,
-          parametrosBase: nuevosParametros,
-          mensajes: mensajesActualizados,
+          ...m,
+          documento: {
+            ...m.documento,
+            datosInformativos: {
+              ...m.documento.datosInformativos,
+              ...(campo === 'institucion' ? { institucionEducativa: valor } : {}),
+              ...(campo === 'ugel' ? { ugel: valor } : {}),
+              ...(campo === 'docente' ? { docenteResponsable: valor } : {}),
+              ...(campo === 'dre' ? { dre: valor } : {}),
+              ...(campo === 'director' ? { directorIE: valor } : {}),
+            },
+          },
         };
-      })
-    );
+      });
+      proyectoActualizado = {
+        ...c,
+        fechaActualizacion: fechaISO,
+        parametrosBase: nuevosParametros,
+        mensajes: mensajesActualizados,
+      };
+      return proyectoActualizado;
+    });
+
+    setHistorial(nextHistorial);
+    historialRef.current = nextHistorial;
+
+    if (paramSyncTimerRef.current) {
+      clearTimeout(paramSyncTimerRef.current);
+    }
+    if (proyectoActualizado) {
+      const targetProj = proyectoActualizado;
+      paramSyncTimerRef.current = setTimeout(() => {
+        void sincronizarProyectoCompleto({
+          proyecto: targetProj,
+          nextHistorial: historialRef.current,
+          conflictStrategy: 'overwrite',
+        });
+      }, 900);
+    }
   };
 
   /**
-   * Limpia por completo el espacio de trabajo actual del navegador.
+   * Restablece el formulario activo sin eliminar documentos guardados en Neon ni datos locales legacy.
    */
   const handleLimpiarEspacioTrabajo = () => {
     if (isGenerating) {
       mostrarAvisoBloqueoMultitarea();
       return;
     }
-    const estadoLimpio = limpiarEspacioTrabajoActual();
-    setWorkspaceId(estadoLimpio.workspaceId);
-    setHistorial(estadoLimpio.historial);
-    setConversacionActivaId(estadoLimpio.conversacionActivaId);
-    setDocumentoEnfocadoId(estadoLimpio.documentoEnfocadoId);
-    setProyectosExpandidos(estadoLimpio.proyectosExpandidos);
-    setGrado(estadoLimpio.parametrosFormulario.grado);
-    setArea(estadoLimpio.parametrosFormulario.area);
+    setConversacionActivaId(null);
+    setDocumentoEnfocadoId(null);
+    setNivel(normalizeLevel(PARAMETROS_INICIALES_POR_DEFECTO.nivel));
+    setGrado(PARAMETROS_INICIALES_POR_DEFECTO.grado);
+    setArea(PARAMETROS_INICIALES_POR_DEFECTO.area);
     setPeriodo(
-      estadoLimpio.parametrosFormulario.periodo ||
+      PARAMETROS_INICIALES_POR_DEFECTO.periodo ||
         'Año Lectivo 2026 (I al IV Bimestre — 8 Unidades Didácticas)'
     );
-    setDiagnostico(estadoLimpio.parametrosFormulario.diagnostico);
-    setContexto(estadoLimpio.parametrosFormulario.contexto);
+    setDiagnostico(PARAMETROS_INICIALES_POR_DEFECTO.diagnostico);
+    setContexto(PARAMETROS_INICIALES_POR_DEFECTO.contexto);
     setInstitucion(
-      estadoLimpio.parametrosFormulario.institucion ||
+      PARAMETROS_INICIALES_POR_DEFECTO.institucion ||
         'I.E. N.° 1145 República de Colombia'
     );
-    setDre(estadoLimpio.parametrosFormulario.dre || 'DRE Lima Metropolitana');
+    setDre(PARAMETROS_INICIALES_POR_DEFECTO.dre || 'DRE Lima Metropolitana');
     setUgel(
-      estadoLimpio.parametrosFormulario.ugel || 'UGEL 05 San Juan de Lurigancho'
+      PARAMETROS_INICIALES_POR_DEFECTO.ugel || 'UGEL 05 San Juan de Lurigancho'
     );
     setDocente(
-      estadoLimpio.parametrosFormulario.docente ||
+      PARAMETROS_INICIALES_POR_DEFECTO.docente ||
         'Lic. María Elena Paredes Rengifo'
     );
     setDirector(
-      estadoLimpio.parametrosFormulario.director ||
+      PARAMETROS_INICIALES_POR_DEFECTO.director ||
         'Dr. Jorge Luis Mendoza Castro'
     );
     setErrorNotificacion(null);
     setDebugErrorDetalle(null);
     setAvisoExito(
-      'Espacio de trabajo local limpiado correctamente. Puedes crear un nuevo proyecto PCA o importar un archivo .json.'
+      'Vista restablecida. Tus proyectos guardados en tu cuenta permanecen disponibles en «Mis planificaciones».'
     );
     setTimeout(() => setAvisoExito(null), 4000);
   };
@@ -825,25 +1290,29 @@ export default function PlanificadorCurricularPage() {
         return;
       }
 
-      const proyectoImportado = resultado.proyecto;
-      setHistorial((prev) => {
-        const existe = prev.some((c) => c.id === proyectoImportado.id);
-        if (existe) {
-          return prev.map((c) =>
+      const proyectoImportado: ConversacionPlanificacion = {
+        ...resultado.proyecto,
+        fechaActualizacion: new Date().toISOString(),
+      };
+      const existe = historialRef.current.some((c) => c.id === proyectoImportado.id);
+      const nextHistorial = existe
+        ? historialRef.current.map((c) =>
             c.id === proyectoImportado.id ? proyectoImportado : c
-          );
-        }
-        return [proyectoImportado, ...prev];
-      });
-
-      setConversacionActivaId(proyectoImportado.id);
-      setProyectosExpandidos((prev) => ({
-        ...prev,
+          )
+        : [proyectoImportado, ...historialRef.current];
+      const nextExpandidos = {
+        ...proyectosExpandidos,
         [proyectoImportado.id]: true,
-      }));
-      setDocumentoEnfocadoId(proyectoImportado.ultimoDocumento?.id || null);
+      };
+      const nextDocId = proyectoImportado.ultimoDocumento?.id || null;
 
-      setNivel(proyectoImportado.parametrosBase.nivel || 'Primaria');
+      setHistorial(nextHistorial);
+      historialRef.current = nextHistorial;
+      setConversacionActivaId(proyectoImportado.id);
+      setProyectosExpandidos(nextExpandidos);
+      setDocumentoEnfocadoId(nextDocId);
+
+      setNivel(normalizeLevel(proyectoImportado.parametrosBase.nivel));
       setGrado(proyectoImportado.parametrosBase.grado);
       setArea(proyectoImportado.parametrosBase.area);
       setPeriodo(proyectoImportado.parametrosBase.periodo);
@@ -857,12 +1326,50 @@ export default function PlanificadorCurricularPage() {
       setErrorNotificacion(null);
       setDebugErrorDetalle(null);
 
-      setAvisoExito(
-        resultado.reemplazoExistente
-          ? `Proyecto "${proyectoImportado.tituloSidebar}" actualizado desde el archivo JSON.`
-          : `Proyecto "${proyectoImportado.tituloSidebar}" importado y restaurado en tu espacio de trabajo.`
-      );
-      setTimeout(() => setAvisoExito(null), 4500);
+      const syncRes = await sincronizarProyectoCompleto({
+        proyecto: proyectoImportado,
+        nextHistorial,
+        nextConversacionActivaId: proyectoImportado.id,
+        nextDocumentoEnfocadoId: nextDocId,
+        nextProyectosExpandidos: nextExpandidos,
+        conflictStrategy: 'reject',
+      });
+
+      if (syncRes.conflicts.length > 0) {
+        const nuevosConflictos = syncRes.conflicts
+          .map((item) => {
+            const localDoc = proyectoImportado.mensajes.find(
+              (m) => m.documento?.id === item.clientDocumentId
+            )?.documento;
+            if (!localDoc || !item.remote) return null;
+            return {
+              clientDocumentId: item.clientDocumentId,
+              projectId: proyectoImportado.id,
+              title: localDoc.tituloDocumento || item.remote.title,
+              localDoc,
+              remoteDoc: item.remote,
+              project: proyectoImportado,
+            };
+          })
+          .filter((x): x is NonNullable<typeof x> => Boolean(x));
+        if (nuevosConflictos.length > 0) {
+          setPendingConflicts((prev) => [...prev, ...nuevosConflictos]);
+        }
+        setErrorNotificacion(
+          'Algunos documentos del archivo JSON ya existen en tu cuenta con contenido distinto. Elige qué versión conservar.'
+        );
+      } else if (syncRes.ok) {
+        setAvisoExito(
+          resultado.reemplazoExistente
+            ? `Proyecto "${proyectoImportado.tituloSidebar}" actualizado y guardado en tu cuenta.`
+            : `Proyecto "${proyectoImportado.tituloSidebar}" importado y guardado en tu cuenta.`
+        );
+        setTimeout(() => setAvisoExito(null), 4500);
+      } else {
+        setErrorNotificacion(
+          'El proyecto se abrió en pantalla, pero no se pudo guardar en tu cuenta. Usa «Reintentar» para sincronizarlo.'
+        );
+      }
     } catch {
       setErrorNotificacion(
         'No se pudo leer el archivo seleccionado. Asegúrate de seleccionar un archivo .json válido.'
@@ -883,16 +1390,29 @@ export default function PlanificadorCurricularPage() {
     const demoLocal: ConversacionPlanificacion = {
       ...baseDemo,
       id: `demo-local-${workspaceId}-${Date.now()}`,
-      fechaActualizacion: 'Ejemplo demostrativo',
+      fechaActualizacion: new Date().toISOString(),
     };
-    setHistorial((prev) => [demoLocal, ...prev]);
+    const nextHistorial = [demoLocal, ...historialRef.current];
+    const nextExpandidos = { ...proyectosExpandidos, [demoLocal.id]: true };
+    const nextDocId = demoLocal.ultimoDocumento?.id || null;
+    setHistorial(nextHistorial);
+    historialRef.current = nextHistorial;
     setConversacionActivaId(demoLocal.id);
-    setProyectosExpandidos((prev) => ({ ...prev, [demoLocal.id]: true }));
-    setDocumentoEnfocadoId(demoLocal.ultimoDocumento?.id || null);
-    setAvisoExito(
-      'Proyecto demostrativo cargado en tu espacio de trabajo local.'
-    );
-    setTimeout(() => setAvisoExito(null), 3500);
+    setProyectosExpandidos(nextExpandidos);
+    setDocumentoEnfocadoId(nextDocId);
+    void sincronizarProyectoCompleto({
+      proyecto: demoLocal,
+      nextHistorial,
+      nextConversacionActivaId: demoLocal.id,
+      nextDocumentoEnfocadoId: nextDocId,
+      nextProyectosExpandidos: nextExpandidos,
+      conflictStrategy: 'overwrite',
+    }).then((res) => {
+      if (res.ok) {
+        setAvisoExito('Proyecto demostrativo guardado en tu cuenta.');
+        setTimeout(() => setAvisoExito(null), 3500);
+      }
+    });
   };
 
   /**
@@ -910,7 +1430,11 @@ export default function PlanificadorCurricularPage() {
     try {
       const response = await fetch('/api/generar-documento', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        credentials: 'include',
+        headers: {
+          'Content-Type': 'application/json',
+          'X-Requested-With': 'XMLHttpRequest',
+        },
         body: JSON.stringify(payload),
         signal: clientAbortController.signal,
       });
@@ -1161,16 +1685,19 @@ export default function PlanificadorCurricularPage() {
 
       const nuevaConvInicial: ConversacionPlanificacion = {
         id: nuevoProyectoId,
-        tituloSidebar: `${nombreTipo} — ${nivel} · ${formatearGradoCorto(grado)} · ${area}`, 
-        fechaActualizacion: `Hoy, ${horaActual}`,
+        tituloSidebar: `${nombreTipo} — ${nivel} · ${formatearGradoCorto(grado)} · ${area}`,
+        fechaActualizacion: new Date().toISOString(),
         parametrosBase: payloadBase,
         mensajes: [msgUsuario, msgPCA],
         ultimoDocumento: docPCA,
       };
 
-      setHistorial((prev) => [nuevaConvInicial, ...prev]);
+      const nextHistorial = [nuevaConvInicial, ...historialRef.current];
+      const nextExpandidos = { ...proyectosExpandidos, [nuevoProyectoId]: true };
+      setHistorial(nextHistorial);
+      historialRef.current = nextHistorial;
       setConversacionActivaId(nuevoProyectoId);
-      setProyectosExpandidos((prev) => ({ ...prev, [nuevoProyectoId]: true }));
+      setProyectosExpandidos(nextExpandidos);
       // Mantener la vista de origen como fondo y abrir el documento recién generado.
       setDocumentoEnfocadoId(docPCA.id);
       setModalConfiguradorAbierto(false);
@@ -1179,6 +1706,14 @@ export default function PlanificadorCurricularPage() {
       setAsistenteAbierto(false);
 
       registrarDocumentoNuevoConControlFeedback(docPCA);
+      await sincronizarDocumentoYWorkspace({
+        doc: docPCA,
+        proyecto: nuevaConvInicial,
+        nextHistorial,
+        nextConversacionActivaId: nuevoProyectoId,
+        nextDocumentoEnfocadoId: docPCA.id,
+        nextProyectosExpandidos: nextExpandidos,
+      });
     } catch (err) {
       setErrorNotificacion(
         err instanceof Error ? err.message : MENSAJE_ALTA_DEMANDA_503
@@ -1277,54 +1812,68 @@ export default function PlanificadorCurricularPage() {
         unidadNumero,
       };
 
-      setHistorial((prev) =>
-        prev.map((c) => {
-          if (c.id !== conversacionActiva.id) return c;
+      const fechaISO = new Date().toISOString();
+      let proyectoUnidadActualizado: ConversacionPlanificacion | null = null;
+      const nextHistorial = historialRef.current.map((c) => {
+        if (c.id !== conversacionActiva.id) return c;
 
-          if (esRegeneracion && unidadExistente) {
-            const mensajesActualizados = c.mensajes.map((m) =>
-              m.documento?.id === unidadExistente.id
-                ? {
-                    ...m,
-                    contenidoTexto: `Aquí tienes la Unidad Didáctica ${unidadNumero} actualizada con los ajustes solicitados.`,
-                    fecha: `Hoy, ${horaActual}`,
-                    documento: docFinal,
-                  }
-                : m
-            );
-            return {
-              ...c,
-              fechaActualizacion: `Hoy, ${horaActual}`,
-              mensajes: mensajesActualizados,
-              ultimoDocumento: docFinal,
-            };
-          } else {
-            const nuevoMsgAsistente: MensajeChatCNEB = {
-              id: `msg-a-u${unidadNumero}-${Date.now()}`,
-              rol: 'assistant',
-              contenidoTexto: `Aquí tienes la Unidad Didáctica ${unidadNumero} articulada con tu Proyecto PCA. Cuando gustes, puedes continuar generando la Sesión 1 de esta unidad.`,
-              fecha: `Hoy, ${horaActual}`,
-              documento: docFinal,
-              parentDocumentoId: pcaDoc?.id,
-              etiquetaRama: `Unidad Didáctica ${unidadNumero}`,
-              unidadNumero,
-            };
-            return {
-              ...c,
-              fechaActualizacion: `Hoy, ${horaActual}`,
-              mensajes: [...c.mensajes, nuevoMsgAsistente],
-              ultimoDocumento: docFinal,
-            };
-          }
-        })
-      );
+        if (esRegeneracion && unidadExistente) {
+          const mensajesActualizados = c.mensajes.map((m) =>
+            m.documento?.id === unidadExistente.id
+              ? {
+                  ...m,
+                  contenidoTexto: `Aquí tienes la Unidad Didáctica ${unidadNumero} actualizada con los ajustes solicitados.`,
+                  fecha: `Hoy, ${horaActual}`,
+                  documento: docFinal,
+                }
+              : m
+          );
+          proyectoUnidadActualizado = {
+            ...c,
+            fechaActualizacion: fechaISO,
+            mensajes: mensajesActualizados,
+            ultimoDocumento: docFinal,
+          };
+          return proyectoUnidadActualizado;
+        } else {
+          const nuevoMsgAsistente: MensajeChatCNEB = {
+            id: `msg-a-u${unidadNumero}-${Date.now()}`,
+            rol: 'assistant',
+            contenidoTexto: `Aquí tienes la Unidad Didáctica ${unidadNumero} articulada con tu Proyecto PCA. Cuando gustes, puedes continuar generando la Sesión 1 de esta unidad.`,
+            fecha: `Hoy, ${horaActual}`,
+            documento: docFinal,
+            parentDocumentoId: pcaDoc?.id,
+            etiquetaRama: `Unidad Didáctica ${unidadNumero}`,
+            unidadNumero,
+          };
+          proyectoUnidadActualizado = {
+            ...c,
+            fechaActualizacion: fechaISO,
+            mensajes: [...c.mensajes, nuevoMsgAsistente],
+            ultimoDocumento: docFinal,
+          };
+          return proyectoUnidadActualizado;
+        }
+      });
 
+      setHistorial(nextHistorial);
+      historialRef.current = nextHistorial;
       setDocumentoEnfocadoId(docFinal.id);
       setPanelDocumentoAbierto(true);
       setPanelDocumentoExpandido(true);
       setAsistenteAbierto(false);
       if (!esRegeneracion) {
         registrarDocumentoNuevoConControlFeedback(docFinal);
+      }
+      if (proyectoUnidadActualizado) {
+        await sincronizarDocumentoYWorkspace({
+          doc: docFinal,
+          proyecto: proyectoUnidadActualizado,
+          nextHistorial,
+          nextConversacionActivaId: conversacionActiva.id,
+          nextDocumentoEnfocadoId: docFinal.id,
+          forceOverwrite: esRegeneracion,
+        });
       }
       return true;
     } catch (err) {
@@ -1452,55 +2001,69 @@ export default function PlanificadorCurricularPage() {
         sesionNumero,
       };
 
-      setHistorial((prev) =>
-        prev.map((c) => {
-          if (c.id !== conversacionActiva.id) return c;
+      const fechaISO = new Date().toISOString();
+      let proyectoSesionActualizado: ConversacionPlanificacion | null = null;
+      const nextHistorial = historialRef.current.map((c) => {
+        if (c.id !== conversacionActiva.id) return c;
 
-          if (esRegeneracion && sesionExistente) {
-            const mensajesActualizados = c.mensajes.map((m) =>
-              m.documento?.id === sesionExistente.id
-                ? {
-                    ...m,
-                    contenidoTexto: `Aquí tienes la Sesión ${sesionNumero} de la Unidad Didáctica ${unidadNumero} actualizada según tus indicaciones.`,
-                    fecha: `Hoy, ${horaActual}`,
-                    documento: docFinal,
-                  }
-                : m
-            );
-            return {
-              ...c,
-              fechaActualizacion: `Hoy, ${horaActual}`,
-              mensajes: mensajesActualizados,
-              ultimoDocumento: docFinal,
-            };
-          } else {
-            const nuevoMsgAsistente: MensajeChatCNEB = {
-              id: `msg-a-u${unidadNumero}-s${sesionNumero}-${Date.now()}`,
-              rol: 'assistant',
-              contenidoTexto: `Aquí tienes la Sesión de Aprendizaje ${sesionNumero} de la Unidad Didáctica ${unidadNumero}, articulada con la unidad y las sesiones previas de tu programación.`,
-              fecha: `Hoy, ${horaActual}`,
-              documento: docFinal,
-              parentDocumentoId: parentId,
-              etiquetaRama: `Sesión ${sesionNumero}`,
-              unidadNumero,
-              sesionNumero,
-            };
-            return {
-              ...c,
-              fechaActualizacion: `Hoy, ${horaActual}`,
-              mensajes: [...c.mensajes, nuevoMsgAsistente],
-              ultimoDocumento: docFinal,
-            };
-          }
-        })
-      );
+        if (esRegeneracion && sesionExistente) {
+          const mensajesActualizados = c.mensajes.map((m) =>
+            m.documento?.id === sesionExistente.id
+              ? {
+                  ...m,
+                  contenidoTexto: `Aquí tienes la Sesión ${sesionNumero} de la Unidad Didáctica ${unidadNumero} actualizada según tus indicaciones.`,
+                  fecha: `Hoy, ${horaActual}`,
+                  documento: docFinal,
+                }
+              : m
+          );
+          proyectoSesionActualizado = {
+            ...c,
+            fechaActualizacion: fechaISO,
+            mensajes: mensajesActualizados,
+            ultimoDocumento: docFinal,
+          };
+          return proyectoSesionActualizado;
+        } else {
+          const nuevoMsgAsistente: MensajeChatCNEB = {
+            id: `msg-a-u${unidadNumero}-s${sesionNumero}-${Date.now()}`,
+            rol: 'assistant',
+            contenidoTexto: `Aquí tienes la Sesión de Aprendizaje ${sesionNumero} de la Unidad Didáctica ${unidadNumero}, articulada con la unidad y las sesiones previas de tu programación.`,
+            fecha: `Hoy, ${horaActual}`,
+            documento: docFinal,
+            parentDocumentoId: parentId,
+            etiquetaRama: `Sesión ${sesionNumero}`,
+            unidadNumero,
+            sesionNumero,
+          };
+          proyectoSesionActualizado = {
+            ...c,
+            fechaActualizacion: fechaISO,
+            mensajes: [...c.mensajes, nuevoMsgAsistente],
+            ultimoDocumento: docFinal,
+          };
+          return proyectoSesionActualizado;
+        }
+      });
 
+      setHistorial(nextHistorial);
+      historialRef.current = nextHistorial;
       setDocumentoEnfocadoId(docFinal.id);
       setPanelDocumentoAbierto(true);
       setPanelDocumentoExpandido(true);
       setAsistenteAbierto(false);
       if (!esRegeneracion) {
         registrarDocumentoNuevoConControlFeedback(docFinal);
+      }
+      if (proyectoSesionActualizado) {
+        await sincronizarDocumentoYWorkspace({
+          doc: docFinal,
+          proyecto: proyectoSesionActualizado,
+          nextHistorial,
+          nextConversacionActivaId: conversacionActiva.id,
+          nextDocumentoEnfocadoId: docFinal.id,
+          forceOverwrite: esRegeneracion,
+        });
       }
       return true;
     } catch (err) {
@@ -1588,27 +2151,40 @@ export default function PlanificadorCurricularPage() {
         id: docActual.id,
       };
 
-      setHistorial((prev) =>
-        prev.map((c) => {
-          if (c.id !== conversacionActiva.id) return c;
-          return {
-            ...c,
-            fechaActualizacion: `Hoy, ${horaActual}`,
-            ultimoDocumento: docFinal,
-            mensajes: c.mensajes.map((m) =>
-              m.id === mensajeId
-                ? {
-                    ...m,
-                    contenidoTexto:
-                      'Aquí tienes la Matriz Maestra de tu PCA Anual actualizada y sincronizada con los ajustes indicados.',
-                    fecha: `Hoy, ${horaActual}`,
-                    documento: docFinal,
-                  }
-                : m
-            ),
-          };
-        })
-      );
+      const fechaISO = new Date().toISOString();
+      let proyectoPcaActualizado: ConversacionPlanificacion | null = null;
+      const nextHistorial = historialRef.current.map((c) => {
+        if (c.id !== conversacionActiva.id) return c;
+        proyectoPcaActualizado = {
+          ...c,
+          fechaActualizacion: fechaISO,
+          ultimoDocumento: docFinal,
+          mensajes: c.mensajes.map((m) =>
+            m.id === mensajeId
+              ? {
+                  ...m,
+                  contenidoTexto:
+                    'Aquí tienes la Matriz Maestra de tu PCA Anual actualizada y sincronizada con los ajustes indicados.',
+                  fecha: `Hoy, ${horaActual}`,
+                  documento: docFinal,
+                }
+              : m
+          ),
+        };
+        return proyectoPcaActualizado;
+      });
+      setHistorial(nextHistorial);
+      historialRef.current = nextHistorial;
+      if (proyectoPcaActualizado) {
+        await sincronizarDocumentoYWorkspace({
+          doc: docFinal,
+          proyecto: proyectoPcaActualizado,
+          nextHistorial,
+          nextConversacionActivaId: conversacionActiva.id,
+          nextDocumentoEnfocadoId: docFinal.id,
+          forceOverwrite: true,
+        });
+      }
       return true;
     } catch (err) {
       setIsGenerating(false);
@@ -1758,44 +2334,65 @@ export default function PlanificadorCurricularPage() {
     )?.documento;
     docFinal = registrarEdicionesManuales(documentoPrevio, docFinal);
 
-    setHistorial((prev) =>
-      prev.map((c) => {
-        if (c.id !== conversacionActivaId) return c;
-        const mensajesSincronizados = c.mensajes.map((m) => {
-          if (m.id === mensajeIdEnModal) {
-            return { ...m, documento: docFinal };
-          }
-          if (m.documento) {
-            return {
-              ...m,
-              documento: {
-                ...m.documento,
-                datosInformativos: {
-                  ...m.documento.datosInformativos,
-                  institucionEducativa: docFinal.datosInformativos.institucionEducativa,
-                  dre: docFinal.datosInformativos.dre,
-                  ugel: docFinal.datosInformativos.ugel,
-                  docenteResponsable: docFinal.datosInformativos.docenteResponsable,
-                  directorIE: docFinal.datosInformativos.directorIE,
-                },
+    const fechaISO = new Date().toISOString();
+    let proyectoEditado: ConversacionPlanificacion | null = null;
+    const nextHistorial = historialRef.current.map((c) => {
+      if (c.id !== conversacionActivaId) return c;
+      const mensajesSincronizados = c.mensajes.map((m) => {
+        if (m.id === mensajeIdEnModal) {
+          return { ...m, documento: docFinal };
+        }
+        if (m.documento) {
+          return {
+            ...m,
+            documento: {
+              ...m.documento,
+              datosInformativos: {
+                ...m.documento.datosInformativos,
+                institucionEducativa: docFinal.datosInformativos.institucionEducativa,
+                dre: docFinal.datosInformativos.dre,
+                ugel: docFinal.datosInformativos.ugel,
+                docenteResponsable: docFinal.datosInformativos.docenteResponsable,
+                directorIE: docFinal.datosInformativos.directorIE,
               },
-            };
-          }
-          return m;
-        });
+            },
+          };
+        }
+        return m;
+      });
 
-        return {
-          ...c,
-          mensajes: mensajesSincronizados,
-          ultimoDocumento:
-            c.ultimoDocumento?.id === docFinal.id ? docFinal : c.ultimoDocumento,
-        };
-      })
-    );
+      proyectoEditado = {
+        ...c,
+        fechaActualizacion: fechaISO,
+        mensajes: mensajesSincronizados,
+        ultimoDocumento:
+          c.ultimoDocumento?.id === docFinal.id ? docFinal : c.ultimoDocumento,
+      };
+      return proyectoEditado;
+    });
 
+    setHistorial(nextHistorial);
+    historialRef.current = nextHistorial;
     setJsonBorrador(JSON.stringify(docFinal, null, 2));
-    setAvisoGuardadoExito('Cambios guardados y sincronizados en las ramas del proyecto.');
-    setTimeout(() => setAvisoGuardadoExito(null), 3000);
+    setAvisoGuardadoExito('Guardando cambios en tu cuenta…');
+
+    if (proyectoEditado) {
+      void sincronizarProyectoCompleto({
+        proyecto: proyectoEditado,
+        nextHistorial,
+        nextConversacionActivaId: conversacionActivaId,
+        nextDocumentoEnfocadoId: docFinal.id,
+        conflictStrategy: 'overwrite',
+      }).then((res) => {
+        if (res.ok) {
+          setAvisoGuardadoExito('Cambios guardados y sincronizados en tu cuenta.');
+          setTimeout(() => setAvisoGuardadoExito(null), 3000);
+        } else {
+          setAvisoGuardadoExito(null);
+          setErrorNotificacion('Los cambios se aplicaron en pantalla, pero no se pudieron guardar en tu cuenta. Usa «Reintentar».');
+        }
+      });
+    }
     return docFinal;
   };
 
@@ -2044,16 +2641,31 @@ export default function PlanificadorCurricularPage() {
                 <AlertCircle className="w-4 h-4 text-red-700 shrink-0" />
                 <span className="font-semibold">{errorNotificacion}</span>
               </div>
-              <button
-                type="button"
-                onClick={() => {
-                  setErrorNotificacion(null);
-                  setDebugErrorDetalle(null);
-                }}
-                className="text-red-700 hover:underline font-semibold shrink-0 cursor-pointer"
-              >
-                Cerrar
-              </button>
+              <div className="flex items-center gap-3 shrink-0">
+                {lastFailedSyncActionRef.current && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      if (lastFailedSyncActionRef.current) {
+                        void lastFailedSyncActionRef.current();
+                      }
+                    }}
+                    className="rounded-md border border-red-300 bg-white px-2.5 py-1 text-[11px] font-semibold text-red-700 hover:bg-red-100 cursor-pointer"
+                  >
+                    Reintentar
+                  </button>
+                )}
+                <button
+                  type="button"
+                  onClick={() => {
+                    setErrorNotificacion(null);
+                    setDebugErrorDetalle(null);
+                  }}
+                  className="text-red-700 hover:underline font-semibold shrink-0 cursor-pointer"
+                >
+                  Cerrar
+                </button>
+              </div>
             </div>
           </div>
         )}
@@ -2068,44 +2680,132 @@ export default function PlanificadorCurricularPage() {
         )}
 
         {/* CONTENIDO CENTRAL: FORMULARIO DE NUEVO PROYECTO O WORKSPACE CONVERSACIONAL */}
-        {vistaPrincipal === 'mis-planificaciones' ? (
-          <MisPlanificacionesPage
-            historial={historial}
-            onAbrirDocumento={(proyectoId, documentoId) => {
-              const proyecto = historial.find((item) => item.id === proyectoId);
-              const mensaje = proyecto?.mensajes.find((item) => item.documento?.id === documentoId);
-              if (!proyecto || !mensaje?.documento) return;
-              handleSeleccionarProyecto(proyectoId, documentoId);
-              setDocumentoEnfocadoId(documentoId);
-              setPanelDocumentoAbierto(true);
-              setPanelDocumentoExpandido(true);
-              setAsistenteAbierto(false);
-            }}
-            onGenerarUnidad={(proyectoId, unidadNumero) => {
-              if (isGenerating || bloqueoRetroalimentacionActivo) {
-                if (isGenerating) mostrarAvisoBloqueoMultitarea();
-                else mostrarAvisoBloqueoRetroalimentacion();
-                return;
-              }
-              setModalGeneracionRama(true);
-              setAccionPendienteDesdePlanificaciones({ tipo: 'unidad', proyectoId, unidadNumero });
-              handleSeleccionarProyecto(proyectoId);
-            }}
-            onGenerarSesion={(proyectoId, unidadNumero, sesionNumero) => {
-              if (isGenerating || bloqueoRetroalimentacionActivo) {
-                if (isGenerating) mostrarAvisoBloqueoMultitarea();
-                else mostrarAvisoBloqueoRetroalimentacion();
-                return;
-              }
-              setModalGeneracionRama(true);
-              setAccionPendienteDesdePlanificaciones({ tipo: 'sesion', proyectoId, unidadNumero, sesionNumero });
-              handleSeleccionarProyecto(proyectoId);
-            }}
-            onNuevaPlanificacion={handleNuevaPlanificacion}
-            onEnviarRetroalimentacion={() => setModalFeedbackAbierto(true)}
-            onSobreNexus={() => setSobreNexusAbierto(true)}
-          />
-        ) : !conversacionActiva ? (
+        {(() => {
+          const bannerMigracion =
+            pendingConflicts.length > 0 ? (
+              <div className="rounded-xl border border-amber-200 bg-amber-50 p-3 text-xs text-amber-950 space-y-2">
+                <p className="font-semibold">
+                  Se encontraron {pendingConflicts.length} documento(s) con diferencias entre este dispositivo y tu cuenta.
+                </p>
+                <div className="space-y-2">
+                  {pendingConflicts.map((conf) => (
+                    <div
+                      key={conf.clientDocumentId}
+                      className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 rounded-lg border border-amber-200 bg-white p-2.5"
+                    >
+                      <span className="font-medium text-[#101D49] break-words min-w-0">
+                        {conf.title}
+                      </span>
+                      <div className="flex flex-wrap items-center gap-2 shrink-0">
+                        <button
+                          type="button"
+                          disabled={isMigratingLocal}
+                          onClick={() => void handleResolverConflictoLocal(conf.clientDocumentId, 'keep_remote')}
+                          className="min-h-[34px] rounded-lg border border-[#DCE5F5] bg-white px-2.5 py-1 text-[11px] font-semibold text-[#101D49] hover:bg-[#F8FAFF] disabled:opacity-50 cursor-pointer"
+                        >
+                          Conservar en la nube
+                        </button>
+                        <button
+                          type="button"
+                          disabled={isMigratingLocal}
+                          onClick={() => void handleResolverConflictoLocal(conf.clientDocumentId, 'overwrite')}
+                          className="min-h-[34px] rounded-lg bg-[#2457E8] px-2.5 py-1 text-[11px] font-semibold text-white hover:bg-[#1D4ED8] disabled:opacity-50 cursor-pointer"
+                        >
+                          Usar versión local
+                        </button>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            ) : pendingLocalMigration ? (
+              <div className="rounded-xl border border-[#C9DCFF] bg-[#EEF4FF] p-3 text-xs text-[#101D49] flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+                <div className="min-w-0 space-y-0.5">
+                  <p className="font-semibold">
+                    Encontramos {pendingLocalMigration.projects.length} proyecto(s) ({pendingLocalMigration.totalDocuments} documento(s)) guardados en este dispositivo.
+                  </p>
+                  <p className="text-[11px] text-[#475569]">
+                    ¿Deseas importarlos a tu cuenta? Los datos originales del navegador no se eliminarán.
+                  </p>
+                </div>
+                <div className="flex flex-wrap items-center gap-2 shrink-0">
+                  <button
+                    type="button"
+                    disabled={isMigratingLocal}
+                    onClick={handlePosponerMigracionLocal}
+                    className="min-h-[36px] rounded-lg border border-[#C9DCFF] bg-white px-3 py-1.5 text-[11px] font-semibold text-[#475569] hover:bg-[#F8FAFF] disabled:opacity-50 cursor-pointer"
+                  >
+                    Más tarde
+                  </button>
+                  <button
+                    type="button"
+                    disabled={isMigratingLocal}
+                    onClick={() => void handleImportarProyectosLocales()}
+                    className="min-h-[36px] inline-flex items-center gap-1.5 rounded-lg bg-[#2457E8] px-3 py-1.5 text-[11px] font-semibold text-white hover:bg-[#1D4ED8] disabled:opacity-50 cursor-pointer"
+                  >
+                    {isMigratingLocal && <Loader2 className="w-3.5 h-3.5 animate-spin" />}
+                    <span>{isMigratingLocal ? 'Importando…' : 'Importar a mi cuenta'}</span>
+                  </button>
+                </div>
+              </div>
+            ) : null;
+
+          if (vistaPrincipal !== 'mis-planificaciones') {
+            return bannerMigracion ? (
+              <div className="px-4 sm:px-6 pt-2.5 shrink-0">{bannerMigracion}</div>
+            ) : null;
+          }
+
+          return (
+            <MisPlanificacionesPage
+              historial={historial}
+              syncStatus={syncStatus}
+              syncError={syncError}
+              onRetrySync={() => {
+                if (lastFailedSyncActionRef.current) {
+                  void lastFailedSyncActionRef.current();
+                } else if (userId) {
+                  void cargarEspacioDesdeCuenta(userId);
+                }
+              }}
+              localMigrationBanner={bannerMigracion}
+              onAbrirDocumento={(proyectoId, documentoId) => {
+                const proyecto = historial.find((item) => item.id === proyectoId);
+                const mensaje = proyecto?.mensajes.find((item) => item.documento?.id === documentoId);
+                if (!proyecto || !mensaje?.documento) return;
+                handleSeleccionarProyecto(proyectoId, documentoId);
+                setDocumentoEnfocadoId(documentoId);
+                setPanelDocumentoAbierto(true);
+                setPanelDocumentoExpandido(true);
+                setAsistenteAbierto(false);
+              }}
+              onGenerarUnidad={(proyectoId, unidadNumero) => {
+                if (isGenerating || bloqueoRetroalimentacionActivo) {
+                  if (isGenerating) mostrarAvisoBloqueoMultitarea();
+                  else mostrarAvisoBloqueoRetroalimentacion();
+                  return;
+                }
+                setModalGeneracionRama(true);
+                setAccionPendienteDesdePlanificaciones({ tipo: 'unidad', proyectoId, unidadNumero });
+                handleSeleccionarProyecto(proyectoId);
+              }}
+              onGenerarSesion={(proyectoId, unidadNumero, sesionNumero) => {
+                if (isGenerating || bloqueoRetroalimentacionActivo) {
+                  if (isGenerating) mostrarAvisoBloqueoMultitarea();
+                  else mostrarAvisoBloqueoRetroalimentacion();
+                  return;
+                }
+                setModalGeneracionRama(true);
+                setAccionPendienteDesdePlanificaciones({ tipo: 'sesion', proyectoId, unidadNumero, sesionNumero });
+                handleSeleccionarProyecto(proyectoId);
+              }}
+              onNuevaPlanificacion={handleNuevaPlanificacion}
+              onEnviarRetroalimentacion={() => setModalFeedbackAbierto(true)}
+              onSobreNexus={() => setSobreNexusAbierto(true)}
+            />
+          );
+        })()}
+        {vistaPrincipal !== 'mis-planificaciones' && (!conversacionActiva ? (
           <main className="flex-1 min-h-0 overflow-y-auto lg:overflow-hidden px-4 sm:px-6 lg:px-8 py-4 sm:py-5 lg:py-3 flex items-center justify-center">
             <section className="w-full max-w-5xl mx-auto flex flex-col justify-center gap-5 sm:gap-6 lg:gap-5">
               <div className="text-center space-y-3 sm:space-y-4">
@@ -2649,7 +3349,7 @@ export default function PlanificadorCurricularPage() {
             {/* La lectura documental se presenta exclusivamente en el modal unificado. */}
 
           </div>
-        )}
+        ))}
       </div>
 
       {/* MODAL UNIFICADO DE LECTURA: se monta fuera de las vistas para conservar el fondo de origen. */}

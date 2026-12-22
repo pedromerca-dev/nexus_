@@ -11,13 +11,13 @@ import {
 } from '../lib/geo/peru-ubigeo.ts';
 
 const router = Router();
-const SESSION_COOKIE = 'nexus_session';
+export const SESSION_COOKIE = 'nexus_session';
 const SESSION_DAYS = 14;
 const DB_CONNECT_TIMEOUT_MS = 8000;
 const DB_QUERY_TIMEOUT_MS = 8000;
 const DB_IDLE_TIMEOUT_MS = 30000;
 
-const pool = new Pool({
+export const pool = new Pool({
   connectionString: process.env.DATABASE_URL,
   ssl: { rejectUnauthorized: false },
   max: 10,
@@ -50,19 +50,19 @@ function logStage(flow: string, stage: string, startedAt: number, detail = 'ok')
   console.info(`[AUTH][${flow}] stage=${stage} status=${detail} durationMs=${durationMs}`);
 }
 
-function getSafeDbErrorCode(error: unknown): string {
+export function getSafeDbErrorCode(error: unknown): string {
   const err = error as { code?: string; name?: string } | null;
   return err?.code || err?.name || 'UNKNOWN';
 }
 
-function isTimeoutError(error: unknown): boolean {
+export function isTimeoutError(error: unknown): boolean {
   const err = error as { code?: string; message?: string } | null;
   if (!err) return false;
   if (err.code === 'ETIMEDOUT' || err.code === '57014') return true;
   return /timeout|timed out|Connection terminated/i.test(String(err.message || ''));
 }
 
-function ensureDatabaseConfigured() {
+export function ensureDatabaseConfigured() {
   if (!process.env.DATABASE_URL) {
     throw new AuthConfigError('DATABASE_URL');
   }
@@ -76,12 +76,12 @@ function ensureSessionSecretConfigured(): string {
   return secret;
 }
 
-function hashToken(value: string) {
+export function hashToken(value: string) {
   const secret = ensureSessionSecretConfigured();
   return createHmac('sha256', secret).update(value).digest('hex');
 }
 
-function readCookie(req: Request, name: string) {
+export function readCookie(req: Request, name: string) {
   const raw = req.headers.cookie || '';
   const item = raw.split(';').map(part => part.trim()).find(part => part.startsWith(`${name}=`));
   if (!item) return '';
@@ -170,7 +170,7 @@ function clearSessionCookie(req: Request, res: Response) {
   );
 }
 
-function validateOrigin(requireProofWhenCookiePresent: boolean) {
+export function validateOrigin(requireProofWhenCookiePresent: boolean) {
   return (req: Request, res: Response, next: NextFunction) => {
     const originHeader = String(req.get('origin') || '').trim();
     const fetchSite = String(req.get('sec-fetch-site') || '').trim().toLowerCase();
@@ -240,7 +240,7 @@ async function createSessionWithClient(client: PoolClient, userId: string, req: 
   return token;
 }
 
-async function getCurrentUser(req: Request, flow: string) {
+export async function getCurrentUser(req: Request, flow: string) {
   const cookieStartedAt = Date.now();
   const token = readCookie(req, SESSION_COOKIE);
   if (!token) {
@@ -288,7 +288,7 @@ async function getCurrentUser(req: Request, flow: string) {
   return result.rows[0];
 }
 
-function handleAuthError(flow: string, error: unknown, res: Response, fallbackMessage: string) {
+export function handleAuthError(flow: string, error: unknown, res: Response, fallbackMessage: string) {
   if (error instanceof AuthConfigError) {
     console.error(`[AUTH][${flow}] Variable requerida no configurada correctamente: ${error.missingKey}`);
     return res.status(503).json({ error: 'El servicio de autenticación no está configurado en el servidor.' });

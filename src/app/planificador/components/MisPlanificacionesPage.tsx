@@ -2,12 +2,17 @@
 
 import React, { useMemo, useState } from 'react';
 import {
+  AlertCircle,
   BookOpen,
   CalendarDays,
+  CheckCircle2,
+  Cloud,
   FileText,
   FolderOpen,
+  Loader2,
   MessageSquarePlus,
   Plus,
+  RefreshCw,
   Search,
 } from 'lucide-react';
 import {
@@ -23,6 +28,10 @@ interface MisPlanificacionesPageProps {
   onNuevaPlanificacion: () => void;
   onEnviarRetroalimentacion: () => void;
   onSobreNexus: () => void;
+  syncStatus?: 'idle' | 'loading' | 'saving' | 'synced' | 'error' | 'conflict';
+  syncError?: string | null;
+  onRetrySync?: () => void;
+  localMigrationBanner?: React.ReactNode;
 }
 
 function formatearFecha(fecha?: string): string {
@@ -44,6 +53,10 @@ export function MisPlanificacionesPage({
   onNuevaPlanificacion,
   onEnviarRetroalimentacion,
   onSobreNexus,
+  syncStatus = 'idle',
+  syncError = null,
+  onRetrySync,
+  localMigrationBanner,
 }: MisPlanificacionesPageProps) {
   const [busqueda, setBusqueda] = useState('');
   const [filtroNivel, setFiltroNivel] = useState<'Todos' | 'Inicial' | 'Primaria' | 'Secundaria'>('Todos');
@@ -126,11 +139,56 @@ export function MisPlanificacionesPage({
       <div className="max-w-6xl mx-auto w-full min-h-full lg:h-full lg:min-h-0 px-3 sm:px-5 lg:px-6 pt-3 pb-[max(1rem,env(safe-area-inset-bottom))] sm:py-4 flex flex-col gap-3 lg:overflow-hidden">
         <section className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-2 shrink-0">
           <div className="space-y-1 min-w-0">
-            <h1 className="text-xl font-bold tracking-tight text-[#101D49] leading-tight">
-              Mis planificaciones
-            </h1>
+            <div className="flex flex-wrap items-center gap-2">
+              <h1 className="text-xl font-bold tracking-tight text-[#101D49] leading-tight">
+                Mis planificaciones
+              </h1>
+              {syncStatus !== 'idle' && (
+                <span
+                  className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-medium ${
+                    syncStatus === 'error' || syncStatus === 'conflict'
+                      ? 'bg-red-50 text-red-700 border border-red-200'
+                      : syncStatus === 'synced'
+                        ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
+                        : 'bg-[#EEF4FF] text-[#2457E8] border border-[#D4E2FF]'
+                  }`}
+                >
+                  {syncStatus === 'loading' || syncStatus === 'saving' ? (
+                    <Loader2 className="w-3 h-3 animate-spin shrink-0" />
+                  ) : syncStatus === 'synced' ? (
+                    <CheckCircle2 className="w-3 h-3 shrink-0" />
+                  ) : syncStatus === 'error' || syncStatus === 'conflict' ? (
+                    <AlertCircle className="w-3 h-3 shrink-0" />
+                  ) : (
+                    <Cloud className="w-3 h-3 shrink-0" />
+                  )}
+                  <span>
+                    {syncStatus === 'loading'
+                      ? 'Cargando…'
+                      : syncStatus === 'saving'
+                        ? 'Guardando…'
+                        : syncStatus === 'synced'
+                          ? 'Guardado en tu cuenta'
+                          : syncStatus === 'conflict'
+                            ? 'Revisión pendiente'
+                            : 'Sin sincronizar'}
+                  </span>
+                  {(syncStatus === 'error' || syncStatus === 'conflict') && onRetrySync && (
+                    <button
+                      type="button"
+                      onClick={onRetrySync}
+                      className="ml-0.5 inline-flex items-center gap-0.5 underline font-semibold hover:opacity-80 cursor-pointer"
+                    >
+                      <RefreshCw className="w-2.5 h-2.5" /> Reintentar
+                    </button>
+                  )}
+                </span>
+              )}
+            </div>
             <p className="text-xs text-[#64748B] leading-relaxed max-w-2xl">
-              Organiza tus proyectos curriculares y continúa trabajando donde los dejaste.
+              {syncError
+                ? syncError
+                : 'Organiza tus proyectos curriculares y continúa trabajando donde los dejaste.'}
             </p>
           </div>
           <button
@@ -141,6 +199,10 @@ export function MisPlanificacionesPage({
             <Plus className="w-4 h-4 shrink-0" /> Nueva planificación
           </button>
         </section>
+
+        {localMigrationBanner && (
+          <div className="shrink-0 min-w-0">{localMigrationBanner}</div>
+        )}
 
         <section className="rounded-xl border border-[#E5EAF3] bg-white p-2.5 shrink-0 min-w-0">
           <div className="flex items-center gap-2 overflow-x-auto overflow-y-hidden flex-nowrap pb-0.5 -mb-0.5">
@@ -223,7 +285,7 @@ export function MisPlanificacionesPage({
               </h2>
               <p className="mx-auto mt-1.5 max-w-md text-xs sm:text-sm leading-relaxed text-[#64748B]">
                 {historial.length === 0
-                  ? 'Crea tu primer proyecto curricular. Se guardará en este espacio de trabajo para que puedas continuarlo después.'
+                  ? 'Crea tu primer proyecto curricular. Se guardará en tu cuenta para que puedas continuarlo desde cualquier dispositivo.'
                   : 'Prueba con otro término para encontrar tus proyectos.'}
               </p>
               {historial.length === 0 && (

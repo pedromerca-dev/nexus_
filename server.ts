@@ -10,7 +10,8 @@
 
 import 'dotenv/config';
 import express from 'express';
-import authRouter from './src/server/auth.ts';
+import authRouter, { validateOrigin } from './src/server/auth.ts';
+import persistenceRouter, { requireAuthenticatedSession } from './src/server/persistence.ts';
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
@@ -77,6 +78,7 @@ async function startServer() {
   });
 
   app.use('/api/auth', authRouter);
+  app.use('/api', persistenceRouter);
 
   // 1. Ruta exclusiva para la prueba de salud (Health Check) en Cloud Run
   app.get('/health', (_req, res) => {
@@ -87,8 +89,8 @@ async function startServer() {
     res.status(200).send('OK');
   });
 
-  // 2. Validación explícita del contrato PCA V2 (sin alterar el flujo legacy de generación).
-  app.post('/api/validar-pca-v2', async (req, res) => {
+  // 2. Validación explícita del contrato PCA V2 (protegida por sesión autenticada).
+  app.post('/api/validar-pca-v2', validateOrigin(true), requireAuthenticatedSession, async (req, res) => {
     try {
       const { validatePcaV2Document } = await import('./src/lib/curriculum/services/pca-v2-validation.service.ts');
       const resultado = validatePcaV2Document(req.body);
@@ -110,8 +112,8 @@ async function startServer() {
     }
   });
 
-  // 3. Ruta API existente: POST /api/generar-documento (se conserva sin cambios).
-  app.post('/api/generar-documento', async (req, res) => {
+  // 3. Ruta API existente: POST /api/generar-documento (protegida por sesión autenticada; lógica curricular sin cambios).
+  app.post('/api/generar-documento', validateOrigin(true), requireAuthenticatedSession, async (req, res) => {
     try {
       const {
         generarDocumentoCurricularCore,
