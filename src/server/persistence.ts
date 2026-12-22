@@ -537,7 +537,9 @@ router.get('/documents', requireAuthenticatedSession, async (req: AuthedRequest,
       const wsKey = req.query.workspaceId.trim();
       if (UUID_REGEX.test(wsKey)) {
         params.push(wsKey);
-        conditions.push(`d.workspace_id = $${params.length}`);
+        conditions.push(
+          `d.workspace_id IN (SELECT id FROM workspaces WHERE user_id = $1 AND id = $${params.length}::uuid)`
+        );
       } else if (isValidClientId(wsKey)) {
         params.push(wsKey);
         conditions.push(
