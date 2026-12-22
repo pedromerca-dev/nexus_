@@ -44870,9 +44870,37 @@ var SESSION_DAYS = 14;
 var DB_CONNECT_TIMEOUT_MS = 8e3;
 var DB_QUERY_TIMEOUT_MS = 8e3;
 var DB_IDLE_TIMEOUT_MS = 3e4;
+var MAX_PASSWORD_BYTES = 72;
+var PASSWORD_TOO_LONG_ERROR = "La contrase\xF1a no puede superar los 72 bytes (aproximadamente 72 caracteres sin acentos ni s\xEDmbolos especiales).";
+function exceedsPasswordByteLimit(password) {
+  return Buffer.byteLength(password, "utf8") > MAX_PASSWORD_BYTES;
+}
+function buildPostgresSslConfig() {
+  const connectionString = String(process.env.DATABASE_URL || "");
+  const isProd = process.env.NODE_ENV === "production";
+  const rawCa = String(process.env.PG_CA_CERT || "").trim();
+  const ca = rawCa ? rawCa.replace(/\\n/g, "\n") : void 0;
+  const rejectOverride = String(process.env.PG_SSL_REJECT_UNAUTHORIZED || "").trim().toLowerCase();
+  if (!isProd && /sslmode=disable/i.test(connectionString)) {
+    return false;
+  }
+  if (ca) {
+    return {
+      ca,
+      rejectUnauthorized: rejectOverride !== "false"
+    };
+  }
+  if (rejectOverride === "true") {
+    return { rejectUnauthorized: true };
+  }
+  if (rejectOverride === "false") {
+    return { rejectUnauthorized: false };
+  }
+  return { rejectUnauthorized: isProd };
+}
 var pool = new Pool({
   connectionString: process.env.DATABASE_URL,
-  ssl: { rejectUnauthorized: false },
+  ssl: buildPostgresSslConfig(),
   max: 10,
   connectionTimeoutMillis: DB_CONNECT_TIMEOUT_MS,
   idleTimeoutMillis: DB_IDLE_TIMEOUT_MS,
@@ -45129,11 +45157,11 @@ function createRateLimiter(options) {
       }
     }
   };
-  return (req, res, next) => {
+  const middleware = (req, res, next) => {
     const now = Date.now();
     if (hits.size > 500) prune(now);
-    const clientKey = sanitizeClientIp(req) || "unknown";
-    const key = `${options.name}:${clientKey}`;
+    const rawKey = options.keyGenerator ? options.keyGenerator(req) : sanitizeClientIp(req) || "unknown";
+    const key = `${options.name}:${rawKey}`;
     const existing = hits.get(key);
     if (!existing || existing.resetAt <= now) {
       hits.set(key, { count: 1, resetAt: now + options.windowMs });
@@ -45144,11 +45172,56 @@ function createRateLimiter(options) {
       res.setHeader("Retry-After", String(retryAfterSec));
       console.warn(`[AUTH][RATE_LIMIT] limiter=${options.name} retryAfterSec=${retryAfterSec}`);
       return res.status(429).json({
-        error: "Demasiados intentos en poco tiempo. Espera unos minutos e intenta nuevamente."
+        error: options.message || "Demasiados intentos en poco tiempo. Espera unos minutos e intenta nuevamente."
       });
     }
     existing.count += 1;
     return next();
+  };
+  return middleware;
+}
+function createUserRateLimiter(options) {
+  return createRateLimiter({
+    ...options,
+    keyGenerator: (req) => {
+      const authUser = req.authUser;
+      if (authUser?.id) return `user:${authUser.id}`;
+      return `ip:${sanitizeClientIp(req) || "unknown"}`;
+    }
+  });
+}
+function createKeyedRateTracker(options) {
+  const hits = /* @__PURE__ */ new Map();
+  return (rawKey) => {
+    const now = Date.now();
+    if (hits.size > 500) {
+      for (const [k, entry] of hits) {
+        if (entry.resetAt <= now) hits.delete(k);
+      }
+      if (hits.size > MAX_RATE_LIMIT_ENTRIES) {
+        const excess = hits.size - MAX_RATE_LIMIT_ENTRIES;
+        let removed = 0;
+        for (const k of hits.keys()) {
+          hits.delete(k);
+          removed += 1;
+          if (removed >= excess) break;
+        }
+      }
+    }
+    const key = `${options.name}:${rawKey}`;
+    const existing = hits.get(key);
+    if (!existing || existing.resetAt <= now) {
+      hits.set(key, { count: 1, resetAt: now + options.windowMs });
+      return { allowed: true, retryAfterSec: 0 };
+    }
+    if (existing.count >= options.max) {
+      return {
+        allowed: false,
+        retryAfterSec: Math.max(1, Math.ceil((existing.resetAt - now) / 1e3))
+      };
+    }
+    existing.count += 1;
+    return { allowed: true, retryAfterSec: 0 };
   };
 }
 var registerLimiter = createRateLimiter({ name: "register", windowMs: 15 * 60 * 1e3, max: 8 });
@@ -45156,6 +45229,7 @@ var loginLimiter = createRateLimiter({ name: "login", windowMs: 15 * 60 * 1e3, m
 var googleLimiter = createRateLimiter({ name: "google", windowMs: 15 * 60 * 1e3, max: 15 });
 var emailActionLimiter = createRateLimiter({ name: "email_action", windowMs: 15 * 60 * 1e3, max: 5 });
 var tokenVerifyLimiter = createRateLimiter({ name: "token_verify", windowMs: 15 * 60 * 1e3, max: 12 });
+var profileUpdateTracker = createKeyedRateTracker({ name: "profile_update", windowMs: 5 * 60 * 1e3, max: 15 });
 function mapSafePgType(udtName) {
   switch (udtName) {
     case "uuid":
@@ -45490,11 +45564,19 @@ router.get("/me", async (req, res) => {
   }
 });
 router.post("/register", registerLimiter, validateOrigin(false), async (req, res) => {
-  const email = String(req.body?.email || "").trim().toLowerCase();
-  const password = String(req.body?.password || "");
+  if (typeof req.body?.email !== "string") return res.status(400).json({ error: "Ingresa un correo v\xE1lido." });
+  if (typeof req.body?.password !== "string") {
+    return res.status(400).json({ error: "La contrase\xF1a debe tener al menos 10 caracteres." });
+  }
+  if (req.body?.confirmPassword !== void 0 && req.body?.confirmPassword !== null && typeof req.body.confirmPassword !== "string") {
+    return res.status(400).json({ error: "Las contrase\xF1as no coinciden." });
+  }
+  const email = req.body.email.trim().toLowerCase();
+  const password = req.body.password;
   const confirmPassword = typeof req.body?.confirmPassword === "string" ? req.body.confirmPassword : null;
   if (!/^\S+@\S+\.\S+$/.test(email)) return res.status(400).json({ error: "Ingresa un correo v\xE1lido." });
   if (password.length < 10) return res.status(400).json({ error: "La contrase\xF1a debe tener al menos 10 caracteres." });
+  if (exceedsPasswordByteLimit(password)) return res.status(400).json({ error: PASSWORD_TOO_LONG_ERROR });
   if (confirmPassword !== null && password !== confirmPassword) {
     return res.status(400).json({ error: "Las contrase\xF1as no coinciden." });
   }
@@ -45590,10 +45672,16 @@ router.post("/register", registerLimiter, validateOrigin(false), async (req, res
   }
 });
 router.post("/login", loginLimiter, validateOrigin(false), async (req, res) => {
-  const email = String(req.body?.email || "").trim().toLowerCase();
-  const password = String(req.body?.password || "");
+  if (typeof req.body?.email !== "string" || typeof req.body?.password !== "string") {
+    return res.status(400).json({ error: "Ingresa tu correo y contrase\xF1a." });
+  }
+  const email = req.body.email.trim().toLowerCase();
+  const password = req.body.password;
   if (!email || !password) {
     return res.status(400).json({ error: "Ingresa tu correo y contrase\xF1a." });
+  }
+  if (exceedsPasswordByteLimit(password)) {
+    return res.status(400).json({ error: PASSWORD_TOO_LONG_ERROR });
   }
   let client = null;
   try {
@@ -45931,10 +46019,19 @@ router.post("/link-google", googleLimiter, validateOrigin(true), async (req, res
   }
 });
 router.post("/set-password", googleLimiter, validateOrigin(true), async (req, res) => {
-  const password = String(req.body?.password || "");
+  if (typeof req.body?.password !== "string") {
+    return res.status(400).json({ error: "La contrase\xF1a debe tener al menos 10 caracteres." });
+  }
+  if (req.body?.confirmPassword !== void 0 && typeof req.body.confirmPassword !== "string") {
+    return res.status(400).json({ error: "Las contrase\xF1as no coinciden." });
+  }
+  const password = req.body.password;
   const confirmPassword = typeof req.body?.confirmPassword === "string" ? req.body.confirmPassword : password;
   if (password.length < 10) {
     return res.status(400).json({ error: "La contrase\xF1a debe tener al menos 10 caracteres." });
+  }
+  if (exceedsPasswordByteLimit(password)) {
+    return res.status(400).json({ error: PASSWORD_TOO_LONG_ERROR });
   }
   if (password !== confirmPassword) {
     return res.status(400).json({ error: "Las contrase\xF1as no coinciden." });
@@ -46007,11 +46104,20 @@ router.post("/set-password", googleLimiter, validateOrigin(true), async (req, re
   }
 });
 router.post("/change-password", googleLimiter, validateOrigin(true), async (req, res) => {
-  const currentPassword = String(req.body?.currentPassword || "");
-  const newPassword = String(req.body?.newPassword || "");
+  if (typeof req.body?.currentPassword !== "string" || typeof req.body?.newPassword !== "string") {
+    return res.status(400).json({ error: "Ingresa tu contrase\xF1a actual y la nueva contrase\xF1a." });
+  }
+  if (req.body?.confirmPassword !== void 0 && typeof req.body.confirmPassword !== "string") {
+    return res.status(400).json({ error: "La confirmaci\xF3n de la nueva contrase\xF1a no coincide." });
+  }
+  const currentPassword = req.body.currentPassword;
+  const newPassword = req.body.newPassword;
   const confirmPassword = typeof req.body?.confirmPassword === "string" ? req.body.confirmPassword : "";
   if (!currentPassword) {
     return res.status(400).json({ error: "Ingresa tu contrase\xF1a actual." });
+  }
+  if (exceedsPasswordByteLimit(currentPassword) || exceedsPasswordByteLimit(newPassword)) {
+    return res.status(400).json({ error: PASSWORD_TOO_LONG_ERROR });
   }
   if (newPassword.length < 10) {
     return res.status(400).json({ error: "La nueva contrase\xF1a debe tener al menos 10 caracteres." });
@@ -46277,14 +46383,23 @@ router.post("/validate-reset-token", tokenVerifyLimiter, validateOrigin(false), 
   }
 });
 router.post("/reset-password", tokenVerifyLimiter, validateOrigin(false), async (req, res) => {
+  if (typeof req.body?.password !== "string") {
+    return res.status(400).json({ error: "La nueva contrase\xF1a debe tener al menos 10 caracteres." });
+  }
+  if (req.body?.confirmPassword !== void 0 && typeof req.body.confirmPassword !== "string") {
+    return res.status(400).json({ error: "Las contrase\xF1as no coinciden." });
+  }
   const token = typeof req.body?.token === "string" ? req.body.token.trim() : "";
-  const password = String(req.body?.password || "");
+  const password = req.body.password;
   const confirmPassword = typeof req.body?.confirmPassword === "string" ? req.body.confirmPassword : "";
   if (!token || token.length < 16) {
     return res.status(400).json({ error: "El enlace de recuperaci\xF3n no es v\xE1lido." });
   }
   if (password.length < 10) {
     return res.status(400).json({ error: "La nueva contrase\xF1a debe tener al menos 10 caracteres." });
+  }
+  if (exceedsPasswordByteLimit(password)) {
+    return res.status(400).json({ error: PASSWORD_TOO_LONG_ERROR });
   }
   if (password !== confirmPassword) {
     return res.status(400).json({ error: "Las contrase\xF1as no coinciden." });
@@ -46389,18 +46504,26 @@ router.post("/profile", validateOrigin(true), async (req, res) => {
   try {
     const user = await getCurrentUser(req, "profile");
     if (!user) return res.status(401).json({ error: "Inicia sesi\xF3n para actualizar tu perfil." });
+    const limitCheck = profileUpdateTracker(`user:${String(user.id)}`);
+    if (!limitCheck.allowed) {
+      res.setHeader("Retry-After", String(limitCheck.retryAfterSec));
+      console.warn(`[AUTH][RATE_LIMIT] limiter=profile_update retryAfterSec=${limitCheck.retryAfterSec}`);
+      return res.status(429).json({
+        error: "Demasiadas actualizaciones de perfil en poco tiempo. Espera unos minutos e intenta nuevamente."
+      });
+    }
     await ensureTeacherProfileGeoColumns();
-    const body = req.body || {};
+    const body = req.body && typeof req.body === "object" && !Array.isArray(req.body) ? req.body : {};
     const nombres = typeof body.nombres === "string" ? body.nombres.trim().slice(0, 120) : "";
     const apellidos = typeof body.apellidos === "string" ? body.apellidos.trim().slice(0, 120) : "";
     const niveles = Array.isArray(body.nivelEducativo) ? Array.from(
       new Set(
-        body.nivelEducativo.map((x) => String(x)).filter((x) => ["Inicial", "Primaria", "Secundaria"].includes(x))
+        body.nivelEducativo.filter((x) => typeof x === "string").filter((x) => ["Inicial", "Primaria", "Secundaria"].includes(x))
       )
     ) : [];
     const areasCurriculares = Array.isArray(body.areasCurriculares) ? Array.from(
       new Set(
-        body.areasCurriculares.map((x) => String(x).trim().slice(0, 100)).filter(Boolean)
+        body.areasCurriculares.filter((x) => typeof x === "string").map((x) => x.trim().slice(0, 100)).filter(Boolean)
       )
     ).slice(0, 20) : [];
     const rawPaisCodigo = typeof body.paisCodigo === "string" ? body.paisCodigo.trim().toUpperCase() : "";
@@ -46524,6 +46647,24 @@ var MAX_ID_LENGTH = 160;
 var MAX_TITLE_LENGTH = 300;
 var MAX_LEVEL_LENGTH = 40;
 var MAX_SYNC_BATCH = 50;
+var workspaceMutationLimiter = createUserRateLimiter({
+  name: "workspace_mutation",
+  windowMs: 60 * 1e3,
+  max: 40,
+  message: "Se alcanz\xF3 el l\xEDmite temporal de guardado del espacio de trabajo. Intenta en un momento."
+});
+var documentMutationLimiter = createUserRateLimiter({
+  name: "document_mutation",
+  windowMs: 60 * 1e3,
+  max: 60,
+  message: "Se alcanz\xF3 el l\xEDmite temporal de cambios en documentos. Intenta en un momento."
+});
+var documentSyncLimiter = createUserRateLimiter({
+  name: "document_sync",
+  windowMs: 60 * 1e3,
+  max: 20,
+  message: "Demasiadas sincronizaciones seguidas. Espera unos segundos e intenta nuevamente."
+});
 function isPlainObject(value) {
   return Boolean(value) && typeof value === "object" && !Array.isArray(value);
 }
@@ -46533,15 +46674,58 @@ function isValidClientId(value) {
   if (!trimmed || trimmed.length > MAX_ID_LENGTH) return false;
   return /^[\w.:-]+$/.test(trimmed);
 }
+var UUID_SHAPE_REGEX = /^[0-9a-z]{8}-[0-9a-z]{4}-[0-9a-z]{4}-[0-9a-z]{4}-[0-9a-z]{12}$/i;
+var EDUCATIONAL_LEVEL_MAP = /* @__PURE__ */ new Map([
+  ["inicial", "Inicial"],
+  ["educacion inicial", "Inicial"],
+  ["educaci\xF3n inicial", "Inicial"],
+  ["primaria", "Primaria"],
+  ["educacion primaria", "Primaria"],
+  ["educaci\xF3n primaria", "Primaria"],
+  ["secundaria", "Secundaria"],
+  ["educacion secundaria", "Secundaria"],
+  ["educaci\xF3n secundaria", "Secundaria"]
+]);
+var MAX_NULL_SCAN_DEPTH = 32;
+function isMalformedUuidCandidate(value) {
+  return UUID_SHAPE_REGEX.test(value) && !UUID_REGEX.test(value);
+}
+function containsNullByte(value, depth = 0, seen = /* @__PURE__ */ new WeakSet()) {
+  if (depth > MAX_NULL_SCAN_DEPTH || value === null || value === void 0) return false;
+  if (typeof value === "string") {
+    return value.includes("\0");
+  }
+  if (typeof value !== "object") return false;
+  if (seen.has(value)) return false;
+  seen.add(value);
+  if (Array.isArray(value)) {
+    for (const item of value) {
+      if (containsNullByte(item, depth + 1, seen)) return true;
+    }
+    return false;
+  }
+  for (const [key, entry] of Object.entries(value)) {
+    if (key.includes("\0") || containsNullByte(entry, depth + 1, seen)) return true;
+  }
+  return false;
+}
+function rejectNullBytes(req, res, next) {
+  let decodedPath = req.path;
+  try {
+    decodedPath = decodeURIComponent(req.path);
+  } catch {
+    return res.status(400).json({ error: "La ruta solicitada no es v\xE1lida." });
+  }
+  if (decodedPath.includes("\0") || containsNullByte(req.params) || containsNullByte(req.query) || containsNullByte(req.body)) {
+    return res.status(400).json({ error: "Los datos enviados contienen caracteres no v\xE1lidos." });
+  }
+  next();
+}
 function normalizeEducationalLevel(value) {
   if (typeof value !== "string") return null;
-  const trimmed = value.trim();
+  const trimmed = value.trim().replace(/\s+/g, " ");
   if (!trimmed || trimmed.length > MAX_LEVEL_LENGTH) return null;
-  const lower = trimmed.toLowerCase();
-  if (lower.startsWith("ini")) return "Inicial";
-  if (lower.startsWith("pri")) return "Primaria";
-  if (lower.startsWith("sec")) return "Secundaria";
-  return trimmed;
+  return EDUCATIONAL_LEVEL_MAP.get(trimmed.toLowerCase()) ?? null;
 }
 function normalizeDocumentType(value) {
   if (typeof value !== "string") return null;
@@ -46664,11 +46848,17 @@ async function requireAuthenticatedSession(req, res, next) {
   }
 }
 async function resolveOwnedWorkspaceId(client, userId, options) {
+  if (options.workspaceId !== void 0 && options.workspaceId !== null && typeof options.workspaceId !== "string") {
+    return { id: null, clientWorkspaceId: null, invalid: true, notFound: false };
+  }
+  if (options.clientWorkspaceId !== void 0 && options.clientWorkspaceId !== null && typeof options.clientWorkspaceId !== "string") {
+    return { id: null, clientWorkspaceId: null, invalid: true, notFound: false };
+  }
   const rawUuid = typeof options.workspaceId === "string" ? options.workspaceId.trim() : "";
   const rawClientId = typeof options.clientWorkspaceId === "string" ? options.clientWorkspaceId.trim() : "";
   if (rawUuid) {
     if (!UUID_REGEX.test(rawUuid)) {
-      return { id: null, clientWorkspaceId: null, notFound: true };
+      return { id: null, clientWorkspaceId: null, invalid: true, notFound: false };
     }
     const found = await client.query(
       `SELECT id, client_workspace_id
@@ -46678,17 +46868,18 @@ async function resolveOwnedWorkspaceId(client, userId, options) {
       [rawUuid, userId]
     );
     if (!found.rowCount) {
-      return { id: null, clientWorkspaceId: null, notFound: true };
+      return { id: null, clientWorkspaceId: null, invalid: false, notFound: true };
     }
     return {
       id: found.rows[0].id,
       clientWorkspaceId: found.rows[0].client_workspace_id,
+      invalid: false,
       notFound: false
     };
   }
   if (rawClientId) {
-    if (!isValidClientId(rawClientId)) {
-      return { id: null, clientWorkspaceId: null, notFound: true };
+    if (!isValidClientId(rawClientId) || isMalformedUuidCandidate(rawClientId)) {
+      return { id: null, clientWorkspaceId: null, invalid: true, notFound: false };
     }
     const found = await client.query(
       `SELECT id, client_workspace_id
@@ -46701,6 +46892,7 @@ async function resolveOwnedWorkspaceId(client, userId, options) {
       return {
         id: found.rows[0].id,
         clientWorkspaceId: found.rows[0].client_workspace_id,
+        invalid: false,
         notFound: false
       };
     }
@@ -46716,12 +46908,13 @@ async function resolveOwnedWorkspaceId(client, userId, options) {
       return {
         id: created.rows[0].id,
         clientWorkspaceId: created.rows[0].client_workspace_id,
+        invalid: false,
         notFound: false
       };
     }
-    return { id: null, clientWorkspaceId: null, notFound: true };
+    return { id: null, clientWorkspaceId: null, invalid: false, notFound: true };
   }
-  return { id: null, clientWorkspaceId: null, notFound: false };
+  return { id: null, clientWorkspaceId: null, invalid: false, notFound: false };
 }
 function handlePersistenceError(flow, error, res, fallbackMessage) {
   const code = getSafeDbErrorCode(error);
@@ -46790,11 +46983,11 @@ router2.get("/workspaces", requireAuthenticatedSession, async (req, res) => {
     return handlePersistenceError("WORKSPACES_LIST", error, res, "No se pudieron listar tus espacios de trabajo.");
   }
 });
-router2.get("/workspaces/:clientWorkspaceId", requireAuthenticatedSession, async (req, res) => {
+router2.get("/workspaces/:clientWorkspaceId", rejectNullBytes, requireAuthenticatedSession, async (req, res) => {
   try {
     const userId = req.authUser.id;
     const key = String(req.params.clientWorkspaceId || "").trim();
-    if (!isValidClientId(key)) {
+    if (!isValidClientId(key) || isMalformedUuidCandidate(key)) {
       return res.status(400).json({ error: "Identificador de espacio de trabajo no v\xE1lido." });
     }
     const wsResult = await pool.query(
@@ -46828,12 +47021,14 @@ router2.get("/workspaces/:clientWorkspaceId", requireAuthenticatedSession, async
 router2.put(
   "/workspaces/:clientWorkspaceId",
   validateOrigin(true),
+  rejectNullBytes,
   requireAuthenticatedSession,
+  workspaceMutationLimiter,
   async (req, res) => {
     try {
       const userId = req.authUser.id;
       const clientWorkspaceId = String(req.params.clientWorkspaceId || "").trim();
-      if (!isValidClientId(clientWorkspaceId)) {
+      if (!isValidClientId(clientWorkspaceId) || isMalformedUuidCandidate(clientWorkspaceId)) {
         return res.status(400).json({ error: "Identificador de espacio de trabajo no v\xE1lido." });
       }
       const body = isPlainObject(req.body) ? req.body : null;
@@ -46888,7 +47083,7 @@ router2.put(
     }
   }
 );
-router2.get("/documents", requireAuthenticatedSession, async (req, res) => {
+router2.get("/documents", rejectNullBytes, requireAuthenticatedSession, async (req, res) => {
   try {
     const userId = req.authUser.id;
     const conditions = ["d.user_id = $1"];
@@ -46904,14 +47099,14 @@ router2.get("/documents", requireAuthenticatedSession, async (req, res) => {
     if (typeof req.query.educationalLevel === "string" && req.query.educationalLevel.trim()) {
       const normalizedLevel = normalizeEducationalLevel(req.query.educationalLevel);
       if (!normalizedLevel) {
-        return res.status(400).json({ error: "Nivel educativo no v\xE1lido." });
+        return res.status(400).json({ error: "Nivel educativo no v\xE1lido. Usa Inicial, Primaria o Secundaria." });
       }
       params.push(normalizedLevel);
       conditions.push(`d.educational_level = $${params.length}`);
     }
     if (typeof req.query.projectId === "string" && req.query.projectId.trim()) {
       const projectId = req.query.projectId.trim();
-      if (!isValidClientId(projectId)) {
+      if (!isValidClientId(projectId) || isMalformedUuidCandidate(projectId)) {
         return res.status(400).json({ error: "Identificador de proyecto no v\xE1lido." });
       }
       params.push(projectId);
@@ -46924,7 +47119,7 @@ router2.get("/documents", requireAuthenticatedSession, async (req, res) => {
         conditions.push(
           `d.workspace_id IN (SELECT id FROM workspaces WHERE user_id = $1 AND id = $${params.length}::uuid)`
         );
-      } else if (isValidClientId(wsKey)) {
+      } else if (isValidClientId(wsKey) && !isMalformedUuidCandidate(wsKey)) {
         params.push(wsKey);
         conditions.push(
           `d.workspace_id IN (SELECT id FROM workspaces WHERE user_id = $1 AND client_workspace_id = $${params.length})`
@@ -46952,7 +47147,9 @@ router2.get("/documents", requireAuthenticatedSession, async (req, res) => {
 router2.post(
   "/documents/sync",
   validateOrigin(true),
+  rejectNullBytes,
   requireAuthenticatedSession,
+  documentSyncLimiter,
   async (req, res) => {
     try {
       const userId = req.authUser.id;
@@ -47136,7 +47333,9 @@ router2.post(
 router2.post(
   "/documents",
   validateOrigin(true),
+  rejectNullBytes,
   requireAuthenticatedSession,
+  documentMutationLimiter,
   async (req, res) => {
     try {
       const userId = req.authUser.id;
@@ -47176,6 +47375,10 @@ router2.post(
           clientWorkspaceId: body.clientWorkspaceId,
           createIfMissing: Boolean(body.createWorkspaceIfMissing)
         });
+        if (workspaceRef.invalid) {
+          await client.query("ROLLBACK");
+          return res.status(400).json({ error: "Identificador de espacio de trabajo no v\xE1lido." });
+        }
         if (workspaceRef.notFound) {
           await client.query("ROLLBACK");
           return res.status(404).json({ error: "Espacio de trabajo no encontrado." });
@@ -47273,12 +47476,14 @@ router2.post(
 router2.delete(
   "/documents/by-project/:projectId",
   validateOrigin(true),
+  rejectNullBytes,
   requireAuthenticatedSession,
+  documentMutationLimiter,
   async (req, res) => {
     try {
       const userId = req.authUser.id;
       const projectId = String(req.params.projectId || "").trim();
-      if (!isValidClientId(projectId)) {
+      if (!isValidClientId(projectId) || isMalformedUuidCandidate(projectId)) {
         return res.status(400).json({ error: "Identificador de proyecto no v\xE1lido." });
       }
       const client = await pool.connect();
@@ -47308,11 +47513,11 @@ router2.delete(
     }
   }
 );
-router2.get("/documents/:idOrClientId", requireAuthenticatedSession, async (req, res) => {
+router2.get("/documents/:idOrClientId", rejectNullBytes, requireAuthenticatedSession, async (req, res) => {
   try {
     const userId = req.authUser.id;
     const key = String(req.params.idOrClientId || "").trim();
-    if (!isValidClientId(key)) {
+    if (!isValidClientId(key) || isMalformedUuidCandidate(key)) {
       return res.status(400).json({ error: "Identificador de documento no v\xE1lido." });
     }
     const isUuid = UUID_REGEX.test(key);
@@ -47336,12 +47541,14 @@ router2.get("/documents/:idOrClientId", requireAuthenticatedSession, async (req,
 router2.put(
   "/documents/:idOrClientId",
   validateOrigin(true),
+  rejectNullBytes,
   requireAuthenticatedSession,
+  documentMutationLimiter,
   async (req, res) => {
     try {
       const userId = req.authUser.id;
       const key = String(req.params.idOrClientId || "").trim();
-      if (!isValidClientId(key)) {
+      if (!isValidClientId(key) || isMalformedUuidCandidate(key)) {
         return res.status(400).json({ error: "Identificador de documento no v\xE1lido." });
       }
       const body = isPlainObject(req.body) ? req.body : null;
@@ -47435,12 +47642,14 @@ router2.put(
 router2.delete(
   "/documents/:idOrClientId",
   validateOrigin(true),
+  rejectNullBytes,
   requireAuthenticatedSession,
+  documentMutationLimiter,
   async (req, res) => {
     try {
       const userId = req.authUser.id;
       const key = String(req.params.idOrClientId || "").trim();
-      if (!isValidClientId(key)) {
+      if (!isValidClientId(key) || isMalformedUuidCandidate(key)) {
         return res.status(400).json({ error: "Identificador de documento no v\xE1lido." });
       }
       const isUuid = UUID_REGEX.test(key);
@@ -47491,7 +47700,45 @@ function getRouteModule() {
 }
 async function startServer() {
   const app = express();
+  const isProd = process.env.NODE_ENV === "production";
+  app.disable("x-powered-by");
   app.set("trust proxy", 1);
+  const cspScriptSrc = isProd ? "script-src 'self' https://accounts.google.com" : "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://accounts.google.com";
+  const cspDirectives = [
+    "default-src 'self'",
+    cspScriptSrc,
+    "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://accounts.google.com",
+    "font-src 'self' data: https://fonts.gstatic.com",
+    "img-src 'self' data: blob: https://*.googleusercontent.com https://lh3.googleusercontent.com https://nexusperu.ai.studio",
+    "connect-src 'self' blob: https://accounts.google.com https://oauth2.googleapis.com https://fonts.googleapis.com https://fonts.gstatic.com",
+    "frame-src 'self' https://accounts.google.com",
+    "worker-src 'self' blob:",
+    "frame-ancestors 'self' https://aistudio.google.com https://*.google.com https://*.run.app https://*.googleusercontent.com https://*.usercontent.goog",
+    "base-uri 'self'",
+    "object-src 'none'"
+  ].join("; ");
+  app.use((req, res, next) => {
+    res.setHeader("X-Content-Type-Options", "nosniff");
+    res.setHeader("Referrer-Policy", "strict-origin-when-cross-origin");
+    res.setHeader("Content-Security-Policy", cspDirectives);
+    const proto = String(req.headers["x-forwarded-proto"] || "").split(",")[0].trim().toLowerCase();
+    if (isProd && (req.secure || proto === "https")) {
+      res.setHeader("Strict-Transport-Security", "max-age=31536000; includeSubDomains");
+    }
+    next();
+  });
+  const generateDocumentLimiter = createUserRateLimiter({
+    name: "generar_documento",
+    windowMs: 10 * 60 * 1e3,
+    max: 20,
+    message: "Has alcanzado el l\xEDmite temporal de generaci\xF3n curricular. Espera unos minutos antes de generar otro documento."
+  });
+  const validatePcaV2Limiter = createUserRateLimiter({
+    name: "validar_pca_v2",
+    windowMs: 5 * 60 * 1e3,
+    max: 40,
+    message: "Demasiadas validaciones en poco tiempo. Espera unos segundos e intenta nuevamente."
+  });
   app.use(express.json({ limit: "2mb" }));
   let authReqCounter = 0;
   app.use("/api/auth", (req, res, next) => {
@@ -47522,7 +47769,7 @@ async function startServer() {
   app.get(["/healthz", "/_ah/health"], (_req, res) => {
     res.status(200).send("OK");
   });
-  app.post("/api/validar-pca-v2", validateOrigin(true), requireAuthenticatedSession, async (req, res) => {
+  app.post("/api/validar-pca-v2", validateOrigin(true), requireAuthenticatedSession, validatePcaV2Limiter, async (req, res) => {
     try {
       const { validatePcaV2Document: validatePcaV2Document2 } = await Promise.resolve().then(() => (init_pca_v2_validation_service(), pca_v2_validation_service_exports));
       const resultado = validatePcaV2Document2(req.body);
@@ -47533,16 +47780,15 @@ async function startServer() {
       });
     } catch (error) {
       const message = error instanceof Error ? error.message : "Error interno al validar el PCA V2.";
-      console.error("[Server] Error en POST /api/validar-pca-v2:", error);
+      console.error("[Server] Error en POST /api/validar-pca-v2:", { message });
       res.status(500).json({
         ok: false,
         success: false,
-        error: "No se pudo ejecutar la validaci\xF3n del PCA V2.",
-        debugError: message
+        error: "No se pudo ejecutar la validaci\xF3n del PCA V2."
       });
     }
   });
-  app.post("/api/generar-documento", validateOrigin(true), requireAuthenticatedSession, async (req, res) => {
+  app.post("/api/generar-documento", validateOrigin(true), requireAuthenticatedSession, generateDocumentLimiter, async (req, res) => {
     try {
       const {
         generarDocumentoCurricularCore: generarDocumentoCurricularCore2,

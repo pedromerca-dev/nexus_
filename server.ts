@@ -10,7 +10,7 @@
 
 import 'dotenv/config';
 import express from 'express';
-import authRouter, { validateOrigin } from './src/server/auth.ts';
+import authRouter, { createUserRateLimiter, validateOrigin } from './src/server/auth.ts';
 import persistenceRouter, { requireAuthenticatedSession } from './src/server/persistence.ts';
 import fs from 'fs';
 import path from 'path';
@@ -47,10 +47,56 @@ function getRouteModule() {
 
 async function startServer() {
   const app = express();
+  const isProd = process.env.NODE_ENV === 'production';
+
+  app.disable('x-powered-by');
 
   // Detrás del proxy inverso de Google AI Studio / Cloud Run (1 salto TLS -> HTTP).
   // Necesario para que req.secure y req.ip reflejen la conexión real sin confiar en cadenas arbitrarias.
   app.set('trust proxy', 1);
+
+  // Cabeceras HTTP de seguridad compatibles con Google Identity Services, Google OAuth y el iframe de Google AI Studio.
+  const cspScriptSrc = isProd
+    ? "script-src 'self' https://accounts.google.com"
+    : "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://accounts.google.com";
+  const cspDirectives = [
+    "default-src 'self'",
+    cspScriptSrc,
+    "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://accounts.google.com",
+    "font-src 'self' data: https://fonts.gstatic.com",
+    "img-src 'self' data: blob: https://*.googleusercontent.com https://lh3.googleusercontent.com https://nexusperu.ai.studio",
+    "connect-src 'self' blob: https://accounts.google.com https://oauth2.googleapis.com https://fonts.googleapis.com https://fonts.gstatic.com",
+    "frame-src 'self' https://accounts.google.com",
+    "worker-src 'self' blob:",
+    "frame-ancestors 'self' https://aistudio.google.com https://*.google.com https://*.run.app https://*.googleusercontent.com https://*.usercontent.goog",
+    "base-uri 'self'",
+    "object-src 'none'",
+  ].join('; ');
+
+  app.use((req, res, next) => {
+    res.setHeader('X-Content-Type-Options', 'nosniff');
+    res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
+    res.setHeader('Content-Security-Policy', cspDirectives);
+    const proto = String(req.headers['x-forwarded-proto'] || '').split(',')[0].trim().toLowerCase();
+    if (isProd && (req.secure || proto === 'https')) {
+      res.setHeader('Strict-Transport-Security', 'max-age=31536000; includeSubDomains');
+    }
+    next();
+  });
+
+  // Limitadores en memoria por user.id (para múltiples instancias, respaldar con almacén compartido).
+  const generateDocumentLimiter = createUserRateLimiter({
+    name: 'generar_documento',
+    windowMs: 10 * 60 * 1000,
+    max: 20,
+    message: 'Has alcanzado el límite temporal de generación curricular. Espera unos minutos antes de generar otro documento.',
+  });
+  const validatePcaV2Limiter = createUserRateLimiter({
+    name: 'validar_pca_v2',
+    windowMs: 5 * 60 * 1000,
+    max: 40,
+    message: 'Demasiadas validaciones en poco tiempo. Espera unos segundos e intenta nuevamente.',
+  });
 
   app.use(express.json({ limit: '2mb' }));
 
@@ -90,7 +136,7 @@ async function startServer() {
   });
 
   // 2. Validación explícita del contrato PCA V2 (protegida por sesión autenticada).
-  app.post('/api/validar-pca-v2', validateOrigin(true), requireAuthenticatedSession, async (req, res) => {
+  app.post('/api/validar-pca-v2', validateOrigin(true), requireAuthenticatedSession, validatePcaV2Limiter, async (req, res) => {
     try {
       const { validatePcaV2Document } = await import('./src/lib/curriculum/services/pca-v2-validation.service.ts');
       const resultado = validatePcaV2Document(req.body);
@@ -102,18 +148,17 @@ async function startServer() {
       });
     } catch (error) {
       const message = error instanceof Error ? error.message : 'Error interno al validar el PCA V2.';
-      console.error('[Server] Error en POST /api/validar-pca-v2:', error);
+      console.error('[Server] Error en POST /api/validar-pca-v2:', { message });
       res.status(500).json({
         ok: false,
         success: false,
         error: 'No se pudo ejecutar la validación del PCA V2.',
-        debugError: message,
       });
     }
   });
 
   // 3. Ruta API existente: POST /api/generar-documento (protegida por sesión autenticada; lógica curricular sin cambios).
-  app.post('/api/generar-documento', validateOrigin(true), requireAuthenticatedSession, async (req, res) => {
+  app.post('/api/generar-documento', validateOrigin(true), requireAuthenticatedSession, generateDocumentLimiter, async (req, res) => {
     try {
       const {
         generarDocumentoCurricularCore,

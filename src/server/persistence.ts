@@ -10,6 +10,7 @@ import {
   validateOrigin,
   handleAuthError,
   getSafeDbErrorCode,
+  createUserRateLimiter,
 } from './auth.ts';
 
 const router = Router();
@@ -20,6 +21,26 @@ const MAX_ID_LENGTH = 160;
 const MAX_TITLE_LENGTH = 300;
 const MAX_LEVEL_LENGTH = 40;
 const MAX_SYNC_BATCH = 50;
+
+// Limitadores en memoria por user.id (para múltiples instancias, respaldar con almacén compartido).
+const workspaceMutationLimiter = createUserRateLimiter({
+  name: 'workspace_mutation',
+  windowMs: 60 * 1000,
+  max: 40,
+  message: 'Se alcanzó el límite temporal de guardado del espacio de trabajo. Intenta en un momento.',
+});
+const documentMutationLimiter = createUserRateLimiter({
+  name: 'document_mutation',
+  windowMs: 60 * 1000,
+  max: 60,
+  message: 'Se alcanzó el límite temporal de cambios en documentos. Intenta en un momento.',
+});
+const documentSyncLimiter = createUserRateLimiter({
+  name: 'document_sync',
+  windowMs: 60 * 1000,
+  max: 20,
+  message: 'Demasiadas sincronizaciones seguidas. Espera unos segundos e intenta nuevamente.',
+});
 
 export interface AuthenticatedSessionInfo {
   id: string;
@@ -62,15 +83,67 @@ function isValidClientId(value: unknown): value is string {
   return /^[\w.:-]+$/.test(trimmed);
 }
 
-function normalizeEducationalLevel(value: unknown): string | null {
+const UUID_SHAPE_REGEX = /^[0-9a-z]{8}-[0-9a-z]{4}-[0-9a-z]{4}-[0-9a-z]{4}-[0-9a-z]{12}$/i;
+const EDUCATIONAL_LEVEL_MAP = new Map<string, 'Inicial' | 'Primaria' | 'Secundaria'>([
+  ['inicial', 'Inicial'],
+  ['educacion inicial', 'Inicial'],
+  ['educación inicial', 'Inicial'],
+  ['primaria', 'Primaria'],
+  ['educacion primaria', 'Primaria'],
+  ['educación primaria', 'Primaria'],
+  ['secundaria', 'Secundaria'],
+  ['educacion secundaria', 'Secundaria'],
+  ['educación secundaria', 'Secundaria'],
+]);
+const MAX_NULL_SCAN_DEPTH = 32;
+
+function isMalformedUuidCandidate(value: string): boolean {
+  return UUID_SHAPE_REGEX.test(value) && !UUID_REGEX.test(value);
+}
+
+function containsNullByte(value: unknown, depth = 0, seen = new WeakSet<object>()): boolean {
+  if (depth > MAX_NULL_SCAN_DEPTH || value === null || value === undefined) return false;
+  if (typeof value === 'string') {
+    return value.includes('\0');
+  }
+  if (typeof value !== 'object') return false;
+  if (seen.has(value)) return false;
+  seen.add(value);
+  if (Array.isArray(value)) {
+    for (const item of value) {
+      if (containsNullByte(item, depth + 1, seen)) return true;
+    }
+    return false;
+  }
+  for (const [key, entry] of Object.entries(value as Record<string, unknown>)) {
+    if (key.includes('\0') || containsNullByte(entry, depth + 1, seen)) return true;
+  }
+  return false;
+}
+
+function rejectNullBytes(req: Request, res: Response, next: NextFunction) {
+  let decodedPath = req.path;
+  try {
+    decodedPath = decodeURIComponent(req.path);
+  } catch {
+    return res.status(400).json({ error: 'La ruta solicitada no es válida.' });
+  }
+  if (
+    decodedPath.includes('\0') ||
+    containsNullByte(req.params) ||
+    containsNullByte(req.query) ||
+    containsNullByte(req.body)
+  ) {
+    return res.status(400).json({ error: 'Los datos enviados contienen caracteres no válidos.' });
+  }
+  next();
+}
+
+function normalizeEducationalLevel(value: unknown): 'Inicial' | 'Primaria' | 'Secundaria' | null {
   if (typeof value !== 'string') return null;
-  const trimmed = value.trim();
+  const trimmed = value.trim().replace(/\s+/g, ' ');
   if (!trimmed || trimmed.length > MAX_LEVEL_LENGTH) return null;
-  const lower = trimmed.toLowerCase();
-  if (lower.startsWith('ini')) return 'Inicial';
-  if (lower.startsWith('pri')) return 'Primaria';
-  if (lower.startsWith('sec')) return 'Secundaria';
-  return trimmed;
+  return EDUCATIONAL_LEVEL_MAP.get(trimmed.toLowerCase()) ?? null;
 }
 
 function normalizeDocumentType(value: unknown): 'PCA' | 'UNIDAD' | 'SESION' | null {
@@ -223,13 +296,28 @@ async function resolveOwnedWorkspaceId(
     clientWorkspaceId?: unknown;
     createIfMissing?: boolean;
   }
-): Promise<{ id: string | null; clientWorkspaceId: string | null; notFound: boolean }> {
+): Promise<{ id: string | null; clientWorkspaceId: string | null; invalid: boolean; notFound: boolean }> {
+  if (
+    options.workspaceId !== undefined &&
+    options.workspaceId !== null &&
+    typeof options.workspaceId !== 'string'
+  ) {
+    return { id: null, clientWorkspaceId: null, invalid: true, notFound: false };
+  }
+  if (
+    options.clientWorkspaceId !== undefined &&
+    options.clientWorkspaceId !== null &&
+    typeof options.clientWorkspaceId !== 'string'
+  ) {
+    return { id: null, clientWorkspaceId: null, invalid: true, notFound: false };
+  }
+
   const rawUuid = typeof options.workspaceId === 'string' ? options.workspaceId.trim() : '';
   const rawClientId = typeof options.clientWorkspaceId === 'string' ? options.clientWorkspaceId.trim() : '';
 
   if (rawUuid) {
     if (!UUID_REGEX.test(rawUuid)) {
-      return { id: null, clientWorkspaceId: null, notFound: true };
+      return { id: null, clientWorkspaceId: null, invalid: true, notFound: false };
     }
     const found = await client.query<{ id: string; client_workspace_id: string }>(
       `SELECT id, client_workspace_id
@@ -239,18 +327,19 @@ async function resolveOwnedWorkspaceId(
       [rawUuid, userId]
     );
     if (!found.rowCount) {
-      return { id: null, clientWorkspaceId: null, notFound: true };
+      return { id: null, clientWorkspaceId: null, invalid: false, notFound: true };
     }
     return {
       id: found.rows[0].id,
       clientWorkspaceId: found.rows[0].client_workspace_id,
+      invalid: false,
       notFound: false,
     };
   }
 
   if (rawClientId) {
-    if (!isValidClientId(rawClientId)) {
-      return { id: null, clientWorkspaceId: null, notFound: true };
+    if (!isValidClientId(rawClientId) || isMalformedUuidCandidate(rawClientId)) {
+      return { id: null, clientWorkspaceId: null, invalid: true, notFound: false };
     }
     const found = await client.query<{ id: string; client_workspace_id: string }>(
       `SELECT id, client_workspace_id
@@ -263,6 +352,7 @@ async function resolveOwnedWorkspaceId(
       return {
         id: found.rows[0].id,
         clientWorkspaceId: found.rows[0].client_workspace_id,
+        invalid: false,
         notFound: false,
       };
     }
@@ -278,13 +368,14 @@ async function resolveOwnedWorkspaceId(
       return {
         id: created.rows[0].id,
         clientWorkspaceId: created.rows[0].client_workspace_id,
+        invalid: false,
         notFound: false,
       };
     }
-    return { id: null, clientWorkspaceId: null, notFound: true };
+    return { id: null, clientWorkspaceId: null, invalid: false, notFound: true };
   }
 
-  return { id: null, clientWorkspaceId: null, notFound: false };
+  return { id: null, clientWorkspaceId: null, invalid: false, notFound: false };
 }
 
 function handlePersistenceError(flow: string, error: unknown, res: Response, fallbackMessage: string) {
@@ -378,11 +469,11 @@ router.get('/workspaces', requireAuthenticatedSession, async (req: AuthedRequest
  * GET /api/workspaces/:clientWorkspaceId
  * Retrieves a single workspace and all documents belonging to it for the authenticated user.
  */
-router.get('/workspaces/:clientWorkspaceId', requireAuthenticatedSession, async (req: AuthedRequest, res: Response) => {
+router.get('/workspaces/:clientWorkspaceId', rejectNullBytes, requireAuthenticatedSession, async (req: AuthedRequest, res: Response) => {
   try {
     const userId = req.authUser!.id;
     const key = String(req.params.clientWorkspaceId || '').trim();
-    if (!isValidClientId(key)) {
+    if (!isValidClientId(key) || isMalformedUuidCandidate(key)) {
       return res.status(400).json({ error: 'Identificador de espacio de trabajo no válido.' });
     }
 
@@ -425,12 +516,14 @@ router.get('/workspaces/:clientWorkspaceId', requireAuthenticatedSession, async 
 router.put(
   '/workspaces/:clientWorkspaceId',
   validateOrigin(true),
+  rejectNullBytes,
   requireAuthenticatedSession,
+  workspaceMutationLimiter,
   async (req: AuthedRequest, res: Response) => {
     try {
       const userId = req.authUser!.id;
       const clientWorkspaceId = String(req.params.clientWorkspaceId || '').trim();
-      if (!isValidClientId(clientWorkspaceId)) {
+      if (!isValidClientId(clientWorkspaceId) || isMalformedUuidCandidate(clientWorkspaceId)) {
         return res.status(400).json({ error: 'Identificador de espacio de trabajo no válido.' });
       }
 
@@ -500,7 +593,7 @@ router.put(
  * GET /api/documents
  * Lists documents owned by the authenticated user with optional type, workspace, project, and level filters.
  */
-router.get('/documents', requireAuthenticatedSession, async (req: AuthedRequest, res: Response) => {
+router.get('/documents', rejectNullBytes, requireAuthenticatedSession, async (req: AuthedRequest, res: Response) => {
   try {
     const userId = req.authUser!.id;
     const conditions: string[] = ['d.user_id = $1'];
@@ -518,7 +611,7 @@ router.get('/documents', requireAuthenticatedSession, async (req: AuthedRequest,
     if (typeof req.query.educationalLevel === 'string' && req.query.educationalLevel.trim()) {
       const normalizedLevel = normalizeEducationalLevel(req.query.educationalLevel);
       if (!normalizedLevel) {
-        return res.status(400).json({ error: 'Nivel educativo no válido.' });
+        return res.status(400).json({ error: 'Nivel educativo no válido. Usa Inicial, Primaria o Secundaria.' });
       }
       params.push(normalizedLevel);
       conditions.push(`d.educational_level = $${params.length}`);
@@ -526,7 +619,7 @@ router.get('/documents', requireAuthenticatedSession, async (req: AuthedRequest,
 
     if (typeof req.query.projectId === 'string' && req.query.projectId.trim()) {
       const projectId = req.query.projectId.trim();
-      if (!isValidClientId(projectId)) {
+      if (!isValidClientId(projectId) || isMalformedUuidCandidate(projectId)) {
         return res.status(400).json({ error: 'Identificador de proyecto no válido.' });
       }
       params.push(projectId);
@@ -540,7 +633,7 @@ router.get('/documents', requireAuthenticatedSession, async (req: AuthedRequest,
         conditions.push(
           `d.workspace_id IN (SELECT id FROM workspaces WHERE user_id = $1 AND id = $${params.length}::uuid)`
         );
-      } else if (isValidClientId(wsKey)) {
+      } else if (isValidClientId(wsKey) && !isMalformedUuidCandidate(wsKey)) {
         params.push(wsKey);
         conditions.push(
           `d.workspace_id IN (SELECT id FROM workspaces WHERE user_id = $1 AND client_workspace_id = $${params.length})`
@@ -576,7 +669,9 @@ router.get('/documents', requireAuthenticatedSession, async (req: AuthedRequest,
 router.post(
   '/documents/sync',
   validateOrigin(true),
+  rejectNullBytes,
   requireAuthenticatedSession,
+  documentSyncLimiter,
   async (req: AuthedRequest, res: Response) => {
     try {
       const userId = req.authUser!.id;
@@ -809,7 +904,9 @@ router.post(
 router.post(
   '/documents',
   validateOrigin(true),
+  rejectNullBytes,
   requireAuthenticatedSession,
+  documentMutationLimiter,
   async (req: AuthedRequest, res: Response) => {
     try {
       const userId = req.authUser!.id;
@@ -859,6 +956,10 @@ router.post(
           createIfMissing: Boolean(body.createWorkspaceIfMissing),
         });
 
+        if (workspaceRef.invalid) {
+          await client.query('ROLLBACK');
+          return res.status(400).json({ error: 'Identificador de espacio de trabajo no válido.' });
+        }
         if (workspaceRef.notFound) {
           await client.query('ROLLBACK');
           return res.status(404).json({ error: 'Espacio de trabajo no encontrado.' });
@@ -971,12 +1072,14 @@ router.post(
 router.delete(
   '/documents/by-project/:projectId',
   validateOrigin(true),
+  rejectNullBytes,
   requireAuthenticatedSession,
+  documentMutationLimiter,
   async (req: AuthedRequest, res: Response) => {
     try {
       const userId = req.authUser!.id;
       const projectId = String(req.params.projectId || '').trim();
-      if (!isValidClientId(projectId)) {
+      if (!isValidClientId(projectId) || isMalformedUuidCandidate(projectId)) {
         return res.status(400).json({ error: 'Identificador de proyecto no válido.' });
       }
 
@@ -1011,11 +1114,11 @@ router.delete(
  * GET /api/documents/:idOrClientId
  * Retrieves a single document owned by the authenticated user.
  */
-router.get('/documents/:idOrClientId', requireAuthenticatedSession, async (req: AuthedRequest, res: Response) => {
+router.get('/documents/:idOrClientId', rejectNullBytes, requireAuthenticatedSession, async (req: AuthedRequest, res: Response) => {
   try {
     const userId = req.authUser!.id;
     const key = String(req.params.idOrClientId || '').trim();
-    if (!isValidClientId(key)) {
+    if (!isValidClientId(key) || isMalformedUuidCandidate(key)) {
       return res.status(400).json({ error: 'Identificador de documento no válido.' });
     }
 
@@ -1047,12 +1150,14 @@ router.get('/documents/:idOrClientId', requireAuthenticatedSession, async (req: 
 router.put(
   '/documents/:idOrClientId',
   validateOrigin(true),
+  rejectNullBytes,
   requireAuthenticatedSession,
+  documentMutationLimiter,
   async (req: AuthedRequest, res: Response) => {
     try {
       const userId = req.authUser!.id;
       const key = String(req.params.idOrClientId || '').trim();
-      if (!isValidClientId(key)) {
+      if (!isValidClientId(key) || isMalformedUuidCandidate(key)) {
         return res.status(400).json({ error: 'Identificador de documento no válido.' });
       }
 
@@ -1177,12 +1282,14 @@ router.put(
 router.delete(
   '/documents/:idOrClientId',
   validateOrigin(true),
+  rejectNullBytes,
   requireAuthenticatedSession,
+  documentMutationLimiter,
   async (req: AuthedRequest, res: Response) => {
     try {
       const userId = req.authUser!.id;
       const key = String(req.params.idOrClientId || '').trim();
-      if (!isValidClientId(key)) {
+      if (!isValidClientId(key) || isMalformedUuidCandidate(key)) {
         return res.status(400).json({ error: 'Identificador de documento no válido.' });
       }
 

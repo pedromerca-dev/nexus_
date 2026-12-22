@@ -17,9 +17,48 @@ const DB_CONNECT_TIMEOUT_MS = 8000;
 const DB_QUERY_TIMEOUT_MS = 8000;
 const DB_IDLE_TIMEOUT_MS = 30000;
 
+const MAX_PASSWORD_BYTES = 72;
+const PASSWORD_TOO_LONG_ERROR =
+  'La contraseña no puede superar los 72 bytes (aproximadamente 72 caracteres sin acentos ni símbolos especiales).';
+
+function exceedsPasswordByteLimit(password: string): boolean {
+  return Buffer.byteLength(password, 'utf8') > MAX_PASSWORD_BYTES;
+}
+
+function buildPostgresSslConfig(): false | { rejectUnauthorized: boolean; ca?: string } {
+  const connectionString = String(process.env.DATABASE_URL || '');
+  const isProd = process.env.NODE_ENV === 'production';
+  const rawCa = String(process.env.PG_CA_CERT || '').trim();
+  const ca = rawCa ? rawCa.replace(/\\n/g, '\n') : undefined;
+  const rejectOverride = String(process.env.PG_SSL_REJECT_UNAUTHORIZED || '').trim().toLowerCase();
+
+  // Permite conexiones locales sin SSL cuando DATABASE_URL lo indica explícitamente (solo fuera de producción).
+  if (!isProd && /sslmode=disable/i.test(connectionString)) {
+    return false;
+  }
+
+  if (ca) {
+    return {
+      ca,
+      rejectUnauthorized: rejectOverride !== 'false',
+    };
+  }
+
+  if (rejectOverride === 'true') {
+    return { rejectUnauthorized: true };
+  }
+  if (rejectOverride === 'false') {
+    return { rejectUnauthorized: false };
+  }
+
+  // En producción se valida el certificado TLS (compatible con Neon *.neon.tech).
+  // En desarrollo local se conserva compatibilidad si el entorno no expone CA personalizada.
+  return { rejectUnauthorized: isProd };
+}
+
 export const pool = new Pool({
   connectionString: process.env.DATABASE_URL,
-  ssl: { rejectUnauthorized: false },
+  ssl: buildPostgresSslConfig(),
   max: 10,
   connectionTimeoutMillis: DB_CONNECT_TIMEOUT_MS,
   idleTimeoutMillis: DB_IDLE_TIMEOUT_MS,
@@ -307,7 +346,17 @@ const ACTION_TOKEN_TTL_MINUTES = 30;
 const MAIL_TIMEOUT_MS = 10000;
 const MAX_RATE_LIMIT_ENTRIES = 5000;
 
-function createRateLimiter(options: { name: string; windowMs: number; max: number }) {
+/**
+ * Limitador en memoria por proceso (adecuado para una sola instancia).
+ * Para despliegues con múltiples instancias, respaldar con un almacén compartido (p. ej. Redis).
+ */
+export function createRateLimiter(options: {
+  name: string;
+  windowMs: number;
+  max: number;
+  keyGenerator?: (req: Request) => string;
+  message?: string;
+}) {
   const hits = new Map<string, { count: number; resetAt: number }>();
 
   const prune = (now: number) => {
@@ -325,11 +374,13 @@ function createRateLimiter(options: { name: string; windowMs: number; max: numbe
     }
   };
 
-  return (req: Request, res: Response, next: NextFunction) => {
+  const middleware = (req: Request, res: Response, next: NextFunction) => {
     const now = Date.now();
     if (hits.size > 500) prune(now);
-    const clientKey = sanitizeClientIp(req) || 'unknown';
-    const key = `${options.name}:${clientKey}`;
+    const rawKey = options.keyGenerator
+      ? options.keyGenerator(req)
+      : sanitizeClientIp(req) || 'unknown';
+    const key = `${options.name}:${rawKey}`;
     const existing = hits.get(key);
 
     if (!existing || existing.resetAt <= now) {
@@ -342,12 +393,67 @@ function createRateLimiter(options: { name: string; windowMs: number; max: numbe
       res.setHeader('Retry-After', String(retryAfterSec));
       console.warn(`[AUTH][RATE_LIMIT] limiter=${options.name} retryAfterSec=${retryAfterSec}`);
       return res.status(429).json({
-        error: 'Demasiados intentos en poco tiempo. Espera unos minutos e intenta nuevamente.',
+        error:
+          options.message ||
+          'Demasiados intentos en poco tiempo. Espera unos minutos e intenta nuevamente.',
       });
     }
 
     existing.count += 1;
     return next();
+  };
+
+  return middleware;
+}
+
+export function createUserRateLimiter(options: {
+  name: string;
+  windowMs: number;
+  max: number;
+  message?: string;
+}) {
+  return createRateLimiter({
+    ...options,
+    keyGenerator: (req: Request) => {
+      const authUser = (req as Request & { authUser?: { id?: string } }).authUser;
+      if (authUser?.id) return `user:${authUser.id}`;
+      return `ip:${sanitizeClientIp(req) || 'unknown'}`;
+    },
+  });
+}
+
+function createKeyedRateTracker(options: { name: string; windowMs: number; max: number }) {
+  const hits = new Map<string, { count: number; resetAt: number }>();
+  return (rawKey: string): { allowed: boolean; retryAfterSec: number } => {
+    const now = Date.now();
+    if (hits.size > 500) {
+      for (const [k, entry] of hits) {
+        if (entry.resetAt <= now) hits.delete(k);
+      }
+      if (hits.size > MAX_RATE_LIMIT_ENTRIES) {
+        const excess = hits.size - MAX_RATE_LIMIT_ENTRIES;
+        let removed = 0;
+        for (const k of hits.keys()) {
+          hits.delete(k);
+          removed += 1;
+          if (removed >= excess) break;
+        }
+      }
+    }
+    const key = `${options.name}:${rawKey}`;
+    const existing = hits.get(key);
+    if (!existing || existing.resetAt <= now) {
+      hits.set(key, { count: 1, resetAt: now + options.windowMs });
+      return { allowed: true, retryAfterSec: 0 };
+    }
+    if (existing.count >= options.max) {
+      return {
+        allowed: false,
+        retryAfterSec: Math.max(1, Math.ceil((existing.resetAt - now) / 1000)),
+      };
+    }
+    existing.count += 1;
+    return { allowed: true, retryAfterSec: 0 };
   };
 }
 
@@ -356,6 +462,7 @@ const loginLimiter = createRateLimiter({ name: 'login', windowMs: 15 * 60 * 1000
 const googleLimiter = createRateLimiter({ name: 'google', windowMs: 15 * 60 * 1000, max: 15 });
 const emailActionLimiter = createRateLimiter({ name: 'email_action', windowMs: 15 * 60 * 1000, max: 5 });
 const tokenVerifyLimiter = createRateLimiter({ name: 'token_verify', windowMs: 15 * 60 * 1000, max: 12 });
+const profileUpdateTracker = createKeyedRateTracker({ name: 'profile_update', windowMs: 5 * 60 * 1000, max: 15 });
 
 function mapSafePgType(udtName: string): string {
   switch (udtName) {
@@ -746,12 +853,24 @@ router.get('/me', async (req, res) => {
 });
 
 router.post('/register', registerLimiter, validateOrigin(false), async (req, res) => {
-  const email = String(req.body?.email || '').trim().toLowerCase();
-  const password = String(req.body?.password || '');
+  if (typeof req.body?.email !== 'string') return res.status(400).json({ error: 'Ingresa un correo válido.' });
+  if (typeof req.body?.password !== 'string') {
+    return res.status(400).json({ error: 'La contraseña debe tener al menos 10 caracteres.' });
+  }
+  if (
+    req.body?.confirmPassword !== undefined &&
+    req.body?.confirmPassword !== null &&
+    typeof req.body.confirmPassword !== 'string'
+  ) {
+    return res.status(400).json({ error: 'Las contraseñas no coinciden.' });
+  }
+  const email = req.body.email.trim().toLowerCase();
+  const password = req.body.password;
   const confirmPassword =
     typeof req.body?.confirmPassword === 'string' ? req.body.confirmPassword : null;
   if (!/^\S+@\S+\.\S+$/.test(email)) return res.status(400).json({ error: 'Ingresa un correo válido.' });
   if (password.length < 10) return res.status(400).json({ error: 'La contraseña debe tener al menos 10 caracteres.' });
+  if (exceedsPasswordByteLimit(password)) return res.status(400).json({ error: PASSWORD_TOO_LONG_ERROR });
   if (confirmPassword !== null && password !== confirmPassword) {
     return res.status(400).json({ error: 'Las contraseñas no coinciden.' });
   }
@@ -858,10 +977,16 @@ router.post('/register', registerLimiter, validateOrigin(false), async (req, res
 });
 
 router.post('/login', loginLimiter, validateOrigin(false), async (req, res) => {
-  const email = String(req.body?.email || '').trim().toLowerCase();
-  const password = String(req.body?.password || '');
+  if (typeof req.body?.email !== 'string' || typeof req.body?.password !== 'string') {
+    return res.status(400).json({ error: 'Ingresa tu correo y contraseña.' });
+  }
+  const email = req.body.email.trim().toLowerCase();
+  const password = req.body.password;
   if (!email || !password) {
     return res.status(400).json({ error: 'Ingresa tu correo y contraseña.' });
+  }
+  if (exceedsPasswordByteLimit(password)) {
+    return res.status(400).json({ error: PASSWORD_TOO_LONG_ERROR });
   }
 
   let client: PoolClient | null = null;
@@ -1261,10 +1386,19 @@ router.post('/link-google', googleLimiter, validateOrigin(true), async (req, res
 
 // Agregar contraseña a una cuenta con correo verificado (p. ej. registrada con Google) sin sobrescribir una existente
 router.post('/set-password', googleLimiter, validateOrigin(true), async (req, res) => {
-  const password = String(req.body?.password || '');
+  if (typeof req.body?.password !== 'string') {
+    return res.status(400).json({ error: 'La contraseña debe tener al menos 10 caracteres.' });
+  }
+  if (req.body?.confirmPassword !== undefined && typeof req.body.confirmPassword !== 'string') {
+    return res.status(400).json({ error: 'Las contraseñas no coinciden.' });
+  }
+  const password = req.body.password;
   const confirmPassword = typeof req.body?.confirmPassword === 'string' ? req.body.confirmPassword : password;
   if (password.length < 10) {
     return res.status(400).json({ error: 'La contraseña debe tener al menos 10 caracteres.' });
+  }
+  if (exceedsPasswordByteLimit(password)) {
+    return res.status(400).json({ error: PASSWORD_TOO_LONG_ERROR });
   }
   if (password !== confirmPassword) {
     return res.status(400).json({ error: 'Las contraseñas no coinciden.' });
@@ -1347,11 +1481,20 @@ router.post('/set-password', googleLimiter, validateOrigin(true), async (req, re
 
 // Cambiar contraseña existente (requiere sesión autenticada + validación estricta de contraseña actual)
 router.post('/change-password', googleLimiter, validateOrigin(true), async (req, res) => {
-  const currentPassword = String(req.body?.currentPassword || '');
-  const newPassword = String(req.body?.newPassword || '');
+  if (typeof req.body?.currentPassword !== 'string' || typeof req.body?.newPassword !== 'string') {
+    return res.status(400).json({ error: 'Ingresa tu contraseña actual y la nueva contraseña.' });
+  }
+  if (req.body?.confirmPassword !== undefined && typeof req.body.confirmPassword !== 'string') {
+    return res.status(400).json({ error: 'La confirmación de la nueva contraseña no coincide.' });
+  }
+  const currentPassword = req.body.currentPassword;
+  const newPassword = req.body.newPassword;
   const confirmPassword = typeof req.body?.confirmPassword === 'string' ? req.body.confirmPassword : '';
   if (!currentPassword) {
     return res.status(400).json({ error: 'Ingresa tu contraseña actual.' });
+  }
+  if (exceedsPasswordByteLimit(currentPassword) || exceedsPasswordByteLimit(newPassword)) {
+    return res.status(400).json({ error: PASSWORD_TOO_LONG_ERROR });
   }
   if (newPassword.length < 10) {
     return res.status(400).json({ error: 'La nueva contraseña debe tener al menos 10 caracteres.' });
@@ -1658,14 +1801,23 @@ router.post('/validate-reset-token', tokenVerifyLimiter, validateOrigin(false), 
 
 // Restablecimiento efectivo: token de un solo uso + actualización de contraseña + revocación total de sesiones
 router.post('/reset-password', tokenVerifyLimiter, validateOrigin(false), async (req, res) => {
+  if (typeof req.body?.password !== 'string') {
+    return res.status(400).json({ error: 'La nueva contraseña debe tener al menos 10 caracteres.' });
+  }
+  if (req.body?.confirmPassword !== undefined && typeof req.body.confirmPassword !== 'string') {
+    return res.status(400).json({ error: 'Las contraseñas no coinciden.' });
+  }
   const token = typeof req.body?.token === 'string' ? req.body.token.trim() : '';
-  const password = String(req.body?.password || '');
+  const password = req.body.password;
   const confirmPassword = typeof req.body?.confirmPassword === 'string' ? req.body.confirmPassword : '';
   if (!token || token.length < 16) {
     return res.status(400).json({ error: 'El enlace de recuperación no es válido.' });
   }
   if (password.length < 10) {
     return res.status(400).json({ error: 'La nueva contraseña debe tener al menos 10 caracteres.' });
+  }
+  if (exceedsPasswordByteLimit(password)) {
+    return res.status(400).json({ error: PASSWORD_TOO_LONG_ERROR });
   }
   if (password !== confirmPassword) {
     return res.status(400).json({ error: 'Las contraseñas no coinciden.' });
@@ -1790,9 +1942,20 @@ router.post('/profile', validateOrigin(true), async (req, res) => {
   try {
     const user = await getCurrentUser(req, 'profile');
     if (!user) return res.status(401).json({ error: 'Inicia sesión para actualizar tu perfil.' });
+    const limitCheck = profileUpdateTracker(`user:${String(user.id)}`);
+    if (!limitCheck.allowed) {
+      res.setHeader('Retry-After', String(limitCheck.retryAfterSec));
+      console.warn(`[AUTH][RATE_LIMIT] limiter=profile_update retryAfterSec=${limitCheck.retryAfterSec}`);
+      return res.status(429).json({
+        error: 'Demasiadas actualizaciones de perfil en poco tiempo. Espera unos minutos e intenta nuevamente.',
+      });
+    }
     await ensureTeacherProfileGeoColumns();
 
-    const body = req.body || {};
+    const body =
+      req.body && typeof req.body === 'object' && !Array.isArray(req.body)
+        ? (req.body as Record<string, unknown>)
+        : {};
     // Todos los campos del perfil docente son opcionales.
     // Se usan cadenas vacías / arreglo vacío para columnas de texto/arreglo si no se envían,
     // evitando conflictos con posibles restricciones NOT NULL existentes en Neon.
@@ -1802,7 +1965,7 @@ router.post('/profile', validateOrigin(true), async (req, res) => {
       ? Array.from(
           new Set(
             body.nivelEducativo
-              .map((x: unknown) => String(x))
+              .filter((x: unknown): x is string => typeof x === 'string')
               .filter((x: string) => ['Inicial', 'Primaria', 'Secundaria'].includes(x))
           )
         )
@@ -1811,7 +1974,8 @@ router.post('/profile', validateOrigin(true), async (req, res) => {
       ? Array.from(
           new Set(
             body.areasCurriculares
-              .map((x: unknown) => String(x).trim().slice(0, 100))
+              .filter((x: unknown): x is string => typeof x === 'string')
+              .map((x: string) => x.trim().slice(0, 100))
               .filter(Boolean)
           )
         ).slice(0, 20)
