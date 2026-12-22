@@ -35,6 +35,14 @@ export function buildContextPlanningPrompt(input: ContextPlanningInputInicialV1)
 
 ${catalogBlock}
 
+
+REGLAS DE ALINEACIÓN CURRICULAR:
+- Si el docente seleccionó referencias en "referenciasCatalogoSeleccionadas", consérvalas como trazabilidad en los propósitos pertinentes mediante catalogRef, competenciaReferencia y/o capacidadesReferencia.
+- Cada referencia mantiene exactamente catalogId, catalogVersion, status, itemId, itemType y label recibidos. No inventes identificadores ni cambies el estado.
+- Mientras status sea "pending-extraction", el nombre seleccionado sirve como referencia preliminar para orientar la observación, pero NO afirmes que el estándar o desempeño está validado ni completes textos oficiales ausentes.
+- No generes desempeños por edad cuando no estén disponibles y verificados en el catálogo. No deduzcas desempeños a partir de ejemplos.
+- Si una referencia no guarda relación con los intereses y necesidades observados, no la fuerces: explica la falta de correspondencia en notasDocente o deja el propósito como observación contextual.
+
 DATOS DE ENTRADA DEL DOCENTE:
 - Institución / Servicio: ${input.institucionEducativa}
 - Grupo / Aula: ${input.nombreGrupoAula}
