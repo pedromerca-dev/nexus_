@@ -1,20 +1,21 @@
 'use client';
 
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import {
   AlertCircle,
   ArrowLeft,
   ArrowRight,
   Baby,
   Check,
+  Eraser,
   FileText,
   Info,
+  Lightbulb,
   Loader2,
   Plus,
   X,
 } from 'lucide-react';
 import { NexusLogo } from './NexusLogo';
-import { AccionesSeccionEjemplo } from './AccionesSeccionEjemplo';
 import { getInicialCicloICatalogStatus } from '../../../lib/catalogs/inicial/catalog.adapter';
 import type { ContextCatalogReference, ContextPlanningInputInicialV1 } from '../../../lib/contracts/inicial/context-planning.types';
 import {
@@ -146,10 +147,20 @@ export function ModalPlanificacionContextoInicial({
   const [form, setForm] = useState<ContextPlanningInputInicialV1>(createEmptyForm);
   const [nuevaEdadMeses, setNuevaEdadMeses] = useState<string>('');
   const [nuevoProposito, setNuevoProposito] = useState<string>('');
-  const [erroresCampos, setErroresCampos] = useState<Record<string, string>>({});
-  const [errorGlobal, setErrorGlobal] = useState<string | null>(null);
+  const [errores, setErrores] = useState<string[]>([]);
   const [competenciaCnebId, setCompetenciaCnebId] = useState<string>('');
   const [capacidadesCnebIds, setCapacidadesCnebIds] = useState<string[]>([]);
+
+  useEffect(() => {
+    if (!open) return;
+    setPaso(1);
+    setForm(createEmptyForm());
+    setNuevaEdadMeses('');
+    setNuevoProposito('');
+    setErrores([]);
+    setCompetenciaCnebId('');
+    setCapacidadesCnebIds([]);
+  }, [open]);
 
   const catalog = useMemo(() => getInicialCicloICatalogStatus(), []);
   const competenciasCicloI = catalog.competencies || [];
@@ -203,48 +214,12 @@ export function ModalPlanificacionContextoInicial({
 
   if (!open) return null;
 
-  const limpiarErrorCampo = (campo: string) => {
-    setErroresCampos((prev) => {
-      if (!(campo in prev)) return prev;
-      const next = { ...prev };
-      delete next[campo];
-      return next;
-    });
-    if (errorGlobal) setErrorGlobal(null);
-  };
-
-  const limpiarErroresCampos = (campos: string[]) => {
-    setErroresCampos((prev) => {
-      let changed = false;
-      const next = { ...prev };
-      for (const campo of campos) {
-        if (campo in next) {
-          delete next[campo];
-          changed = true;
-        }
-      }
-      return changed ? next : prev;
-    });
-    if (errorGlobal) setErrorGlobal(null);
-  };
-
-  const enfocarCampo = (elementId: string) => {
-    requestAnimationFrame(() => {
-      const el = document.getElementById(elementId);
-      if (!el) return;
-      el.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      if (typeof (el as HTMLElement).focus === 'function') {
-        (el as HTMLElement).focus({ preventScroll: true });
-      }
-    });
-  };
-
   const updateField = <K extends keyof ContextPlanningInputInicialV1>(
     key: K,
     value: ContextPlanningInputInicialV1[K]
   ) => {
     setForm((prev) => ({ ...prev, [key]: value }));
-    limpiarErrorCampo(String(key));
+    if (errores.length > 0) setErrores([]);
   };
 
   const toggleEdadMes = (mes: number) => {
@@ -255,20 +230,15 @@ export function ModalPlanificacionContextoInicial({
         : [...prev.edadesMeses, mes].sort((a, b) => a - b);
       return { ...prev, edadesMeses: next };
     });
-    limpiarErrorCampo('edadesMeses');
+    if (errores.length > 0) setErrores([]);
   };
 
   const agregarEdadPersonalizada = () => {
     const num = Math.round(Number(nuevaEdadMeses));
     if (!Number.isFinite(num) || num < 0 || num > 36) {
-      setErroresCampos((prev) => ({
-        ...prev,
-        nuevaEdadMeses: 'Ingresa una edad válida en meses entre 0 y 36 (Ciclo I).',
-      }));
-      enfocarCampo('ctx-nueva-edad');
+      setErrores(['Ingresa una edad válida en meses entre 0 y 36 (Ciclo I).']);
       return;
     }
-    limpiarErrorCampo('nuevaEdadMeses');
     if (!form.edadesMeses.includes(num)) {
       updateField(
         'edadesMeses',
@@ -300,226 +270,99 @@ export function ModalPlanificacionContextoInicial({
     );
   };
 
-  const updateFields = (patch: Partial<ContextPlanningInputInicialV1>) => {
-    setForm((prev) => ({ ...prev, ...patch }));
-    limpiarErroresCampos(Object.keys(patch));
-  };
-
-  const tieneContenidoPaso = (p: 1 | 2 | 3 | 4): boolean => {
-    if (p === 1) {
-      return Boolean(
-        form.institucionEducativa.trim() ||
-          form.nombreGrupoAula.trim() ||
-          (form.docente || '').trim() ||
-          (form.periodo || '').trim() ||
-          form.cantidadNinos !== undefined ||
-          (form.fechaInicio || '').trim() ||
-          (form.fechaFin || '').trim() ||
-          (form.duracionReferencial || '').trim() ||
-          form.edadesMeses.length > 0 ||
-          form.caracteristicasGrupo.trim() ||
-          (form.necesidadesParticulares || '').trim()
-      );
-    }
-    if (p === 2) {
-      return Boolean(
-        form.interesesObservados.trim() ||
-          form.necesidadesIdentificadas.trim() ||
-          (form.accionesJuegoLibre || '').trim() ||
-          (form.exploracionObjetosEspacios || '').trim() ||
-          (form.interaccionesObservadas || '').trim() ||
-          (form.situacionesMomentosCuidado || '').trim()
-      );
-    }
-    if (p === 3) {
-      return Boolean(
-        competenciaCnebId ||
-          (form.enfoqueIntencionalidad || '').trim() ||
-          (form.propositosContextuales || []).length > 0
-      );
-    }
-    return Boolean(
-      form.espacioEducativo.trim() ||
-        (form.organizacionYDisposicion || '').trim() ||
-        form.materialesYObjetos.trim() ||
-        (form.momentosCuidadoRelacionados || []).length > 0 ||
-        (form.actividadAutonomaYJuegoLibre || '').trim() ||
-        (form.acompanamientoAdulto || '').trim() ||
-        (form.criteriosObservacion || '').trim() ||
-        (form.evidenciasEInstrumentos || '').trim()
-    );
-  };
-
-  const cargarEjemploPaso = (p: 1 | 2 | 3 | 4) => {
-    if (p === 1) {
-      updateFields({
+  const cargarEjemplo = () => {
+    if (paso === 1) {
+      setForm((prev) => ({
+        ...prev,
         institucionEducativa: EJEMPLO_CICLO_I.institucionEducativa,
         nombreGrupoAula: EJEMPLO_CICLO_I.nombreGrupoAula,
         docente: EJEMPLO_CICLO_I.docente,
         periodo: EJEMPLO_CICLO_I.periodo,
-        cantidadNinos: EJEMPLO_CICLO_I.cantidadNinos,
-        fechaInicio: EJEMPLO_CICLO_I.fechaInicio,
-        fechaFin: EJEMPLO_CICLO_I.fechaFin,
-        duracionReferencial: EJEMPLO_CICLO_I.duracionReferencial,
         edadesMeses: [...EJEMPLO_CICLO_I.edadesMeses],
+        cantidadNinos: EJEMPLO_CICLO_I.cantidadNinos,
         caracteristicasGrupo: EJEMPLO_CICLO_I.caracteristicasGrupo,
-        necesidadesParticulares: EJEMPLO_CICLO_I.necesidadesParticulares,
-      });
-      limpiarErroresCampos(['institucionEducativa', 'nombreGrupoAula', 'edadesMeses', 'nuevaEdadMeses', 'caracteristicasGrupo']);
-    } else if (p === 2) {
-      updateFields({
+      }));
+    } else if (paso === 2) {
+      setForm((prev) => ({
+        ...prev,
         interesesObservados: EJEMPLO_CICLO_I.interesesObservados,
-        necesidadesIdentificadas: EJEMPLO_CICLO_I.necesidadesIdentificadas,
         accionesJuegoLibre: EJEMPLO_CICLO_I.accionesJuegoLibre,
         exploracionObjetosEspacios: EJEMPLO_CICLO_I.exploracionObjetosEspacios,
+        necesidadesIdentificadas: EJEMPLO_CICLO_I.necesidadesIdentificadas,
         interaccionesObservadas: EJEMPLO_CICLO_I.interaccionesObservadas,
         situacionesMomentosCuidado: EJEMPLO_CICLO_I.situacionesMomentosCuidado,
-      });
-      limpiarErroresCampos(['interesesObservados', 'necesidadesIdentificadas']);
-    } else if (p === 3) {
-      const primeraComp = competenciasCicloI[0];
-      const capIds = primeraComp ? primeraComp.capacities.map((c) => c.id) : [];
-      if (primeraComp) {
-        setCompetenciaCnebId(primeraComp.id);
-        setCapacidadesCnebIds(capIds);
-        guardarReferenciasCneb(primeraComp.id, capIds);
-      }
-      updateFields({
+      }));
+    } else if (paso === 3) {
+      setForm((prev) => ({
+        ...prev,
         enfoqueIntencionalidad: EJEMPLO_CICLO_I.enfoqueIntencionalidad,
         propositosContextuales: [...(EJEMPLO_CICLO_I.propositosContextuales || [])],
-      });
-    } else if (p === 4) {
-      updateFields({
+      }));
+    } else {
+      setForm((prev) => ({
+        ...prev,
         espacioEducativo: EJEMPLO_CICLO_I.espacioEducativo,
-        organizacionYDisposicion: EJEMPLO_CICLO_I.organizacionYDisposicion,
         materialesYObjetos: EJEMPLO_CICLO_I.materialesYObjetos,
+        organizacionYDisposicion: EJEMPLO_CICLO_I.organizacionYDisposicion,
         momentosCuidadoRelacionados: [...(EJEMPLO_CICLO_I.momentosCuidadoRelacionados || [])],
         actividadAutonomaYJuegoLibre: EJEMPLO_CICLO_I.actividadAutonomaYJuegoLibre,
         acompanamientoAdulto: EJEMPLO_CICLO_I.acompanamientoAdulto,
-        criteriosObservacion: EJEMPLO_CICLO_I.criteriosObservacion,
-        evidenciasEInstrumentos: EJEMPLO_CICLO_I.evidenciasEInstrumentos,
-      });
-      limpiarErroresCampos(['espacioEducativo', 'materialesYObjetos']);
+      }));
     }
+    setErrores([]);
   };
 
-  const limpiarPaso = (p: 1 | 2 | 3 | 4) => {
-    if (p === 1) {
-      updateFields({
-        institucionEducativa: '',
-        nombreGrupoAula: '',
-        docente: '',
-        periodo: '',
-        cantidadNinos: undefined,
-        fechaInicio: '',
-        fechaFin: '',
-        duracionReferencial: '',
-        edadesMeses: [],
-        caracteristicasGrupo: '',
-        necesidadesParticulares: '',
-      });
-      setNuevaEdadMeses('');
-      limpiarErroresCampos(['institucionEducativa', 'nombreGrupoAula', 'edadesMeses', 'nuevaEdadMeses', 'caracteristicasGrupo']);
-    } else if (p === 2) {
-      updateFields({
-        interesesObservados: '',
-        necesidadesIdentificadas: '',
-        accionesJuegoLibre: '',
-        exploracionObjetosEspacios: '',
-        interaccionesObservadas: '',
-        situacionesMomentosCuidado: '',
-      });
-      limpiarErroresCampos(['interesesObservados', 'necesidadesIdentificadas']);
-    } else if (p === 3) {
+  const limpiarCampos = () => {
+    const empty = createEmptyForm();
+    const keysByStep: Record<number, (keyof ContextPlanningInputInicialV1)[]> = {
+      1: ['institucionEducativa', 'nombreGrupoAula', 'docente', 'periodo', 'edadesMeses', 'cantidadNinos', 'caracteristicasGrupo'],
+      2: ['interesesObservados', 'accionesJuegoLibre', 'exploracionObjetosEspacios', 'necesidadesIdentificadas', 'interaccionesObservadas', 'situacionesMomentosCuidado'],
+      3: ['enfoqueIntencionalidad', 'propositosContextuales', 'referenciasCatalogoSeleccionadas'],
+      4: ['espacioEducativo', 'materialesYObjetos', 'organizacionYDisposicion', 'momentosCuidadoRelacionados', 'actividadAutonomaYJuegoLibre', 'acompanamientoAdulto'],
+    };
+    const keys = keysByStep[paso] || [];
+    setForm((prev) => {
+      const next = { ...prev };
+      keys.forEach((key) => { (next as any)[key] = (empty as any)[key]; });
+      return next;
+    });
+    if (paso === 3) {
       setCompetenciaCnebId('');
       setCapacidadesCnebIds([]);
-      setNuevoProposito('');
-      updateFields({
-        referenciasCatalogoSeleccionadas: [],
-        enfoqueIntencionalidad: '',
-        propositosContextuales: [],
-      });
-    } else if (p === 4) {
-      updateFields({
-        espacioEducativo: '',
-        organizacionYDisposicion: '',
-        materialesYObjetos: '',
-        momentosCuidadoRelacionados: [],
-        actividadAutonomaYJuegoLibre: '',
-        acompanamientoAdulto: '',
-        criteriosObservacion: '',
-        evidenciasEInstrumentos: '',
-      });
-      limpiarErroresCampos(['espacioEducativo', 'materialesYObjetos']);
     }
+    setNuevaEdadMeses('');
+    setNuevoProposito('');
+    setErrores([]);
   };
 
-  const obtenerErroresPaso = (p: 1 | 2 | 3 | 4): Array<{ campo: string; id: string; mensaje: string }> => {
-    const lista: Array<{ campo: string; id: string; mensaje: string }> = [];
+  const validarPasoActual = (p: 1 | 2 | 3 | 4): string[] => {
+    const errs: string[] = [];
     if (p === 1) {
-      if (!form.institucionEducativa.trim()) {
-        lista.push({ campo: 'institucionEducativa', id: 'ctx-institucion', mensaje: 'Ingresa el nombre de la institución educativa o servicio.' });
-      }
-      if (!form.nombreGrupoAula.trim()) {
-        lista.push({ campo: 'nombreGrupoAula', id: 'ctx-grupo', mensaje: 'Ingresa el nombre del grupo o aula.' });
-      }
-      if (form.edadesMeses.length === 0) {
-        lista.push({ campo: 'edadesMeses', id: 'ctx-edades', mensaje: 'Selecciona al menos una edad en meses (0 a 36).' });
-      }
-      if (!form.caracteristicasGrupo.trim()) {
-        lista.push({ campo: 'caracteristicasGrupo', id: 'ctx-caracteristicas', mensaje: 'Describe brevemente las características generales del grupo.' });
-      }
+      if (!form.institucionEducativa.trim()) errs.push('Ingresa el nombre de la institución educativa o servicio.');
+      if (!form.nombreGrupoAula.trim()) errs.push('Ingresa el nombre del grupo o aula.');
+      if (form.edadesMeses.length === 0) errs.push('Selecciona al menos una edad en meses (0 a 36).');
+      if (!form.caracteristicasGrupo.trim()) errs.push('Describe brevemente las características generales del grupo.');
     } else if (p === 2) {
-      if (!form.interesesObservados.trim()) {
-        lista.push({ campo: 'interesesObservados', id: 'ctx-intereses', mensaje: 'Describe al menos un interés observado en el grupo.' });
-      }
-      if (!form.necesidadesIdentificadas.trim()) {
-        lista.push({ campo: 'necesidadesIdentificadas', id: 'ctx-necesidades', mensaje: 'Describe las necesidades identificadas desde la observación.' });
-      }
+      if (!form.interesesObservados.trim()) errs.push('Describe al menos un interés observado en el grupo.');
+      if (!form.necesidadesIdentificadas.trim()) errs.push('Describe las necesidades identificadas desde la observación.');
     } else if (p === 4) {
-      if (!form.espacioEducativo.trim()) {
-        lista.push({ campo: 'espacioEducativo', id: 'ctx-espacio', mensaje: 'Describe el espacio educativo a organizar.' });
-      }
-      if (!form.materialesYObjetos.trim()) {
-        lista.push({ campo: 'materialesYObjetos', id: 'ctx-materiales', mensaje: 'Indica los materiales y objetos que dispondrás.' });
-      }
+      if (!form.espacioEducativo.trim()) errs.push('Describe el espacio educativo a organizar.');
+      if (!form.materialesYObjetos.trim()) errs.push('Indica los materiales y objetos que dispondrás.');
     }
-    return lista;
-  };
-
-  const validarYMostrarPaso = (p: 1 | 2 | 3 | 4): boolean => {
-    const lista = obtenerErroresPaso(p);
-    if (lista.length === 0) {
-      setErroresCampos({});
-      setErrorGlobal(null);
-      return true;
-    }
-    const mapa: Record<string, string> = {};
-    for (const item of lista) mapa[item.campo] = item.mensaje;
-    setErroresCampos(mapa);
-    setErrorGlobal(null);
-    enfocarCampo(lista[0].id);
-    return false;
+    return errs;
   };
 
   const irSiguiente = () => {
-    if (!validarYMostrarPaso(paso)) return;
+    const errs = validarPasoActual(paso);
+    if (errs.length > 0) {
+      setErrores(errs);
+      return;
+    }
+    setErrores([]);
     if (paso < 4) setPaso((paso + 1) as 1 | 2 | 3 | 4);
   };
 
   const manejarEnvio = async () => {
-    for (const p of [1, 2, 3, 4] as const) {
-      const lista = obtenerErroresPaso(p);
-      if (lista.length > 0) {
-        setPaso(p);
-        const mapa: Record<string, string> = {};
-        for (const item of lista) mapa[item.campo] = item.mensaje;
-        setErroresCampos(mapa);
-        setErrorGlobal(null);
-        enfocarCampo(lista[0].id);
-        return;
-      }
-    }
     const check = validateContextPlanningPayload({
       tipoDocumento: 'PLANIFICACION_CONTEXTO',
       nivelEducativo: 'Inicial',
@@ -527,11 +370,10 @@ export function ModalPlanificacionContextoInicial({
       ...form,
     });
     if (!check.valido) {
-      setErrorGlobal(check.errores.join(' '));
+      setErrores(check.errores);
       return;
     }
-    setErroresCampos({});
-    setErrorGlobal(null);
+    setErrores([]);
     await onSubmit(form);
   };
 
@@ -539,10 +381,6 @@ export function ModalPlanificacionContextoInicial({
     'w-full px-3.5 py-2.5 bg-white border border-[#E5EAF3] rounded-lg text-xs sm:text-sm text-[#101D49] placeholder:text-[#94A3B8] focus:outline-none focus:border-[#2457E8] focus:ring-2 focus:ring-[#2457E8]/20 disabled:opacity-60 transition-all shadow-2xs';
   const textareaCls = `${inputCls} leading-relaxed resize-y`;
   const labelCls = 'block text-xs font-semibold text-[#101D49] mb-1.5';
-  const inputErrorCls = (campo: string, base: string) =>
-    erroresCampos[campo]
-      ? `${base} border-red-500 ring-1 ring-red-500/30 focus:border-red-500 focus:ring-red-500/20`
-      : base;
 
   const progresoPct = (paso / PASOS.length) * 100;
 
@@ -582,16 +420,10 @@ export function ModalPlanificacionContextoInicial({
               >
                 Planificación de Contexto
               </h2>
-              <p className="mt-0.5 text-xs text-[#64748B] leading-relaxed">
-                Organiza ambientes, materiales y experiencias que favorecen la autonomía, exploración, juego libre y momentos de cuidado.
-              </p>
               {!catalog.isReady && (
-                <p className="mt-1.5 inline-flex items-start gap-1.5 text-[11px] text-[#64748B] leading-snug">
-                  <Info className="w-3.5 h-3.5 shrink-0 mt-0.5 text-[#94A3B8]" />
-                  <span>
-                    Alineación CNEB disponible con referencias preliminares. Los estándares y desempeños por edad se mostrarán como pendientes hasta completar su verificación oficial.
-                  </span>
-                </p>
+                <span className="mt-1 inline-flex items-center rounded-full bg-amber-50 px-2 py-1 text-[10px] font-semibold text-amber-700">
+                  Catálogo CNEB en revisión documental
+                </span>
               )}
             </div>
           </div>
@@ -623,8 +455,7 @@ export function ModalPlanificacionContextoInicial({
                     disabled={!puedeIr}
                     onClick={() => {
                       if (puedeIr) {
-                        setErroresCampos({});
-                        setErrorGlobal(null);
+                        setErrores([]);
                         setPaso(item.num);
                       }
                     }}
@@ -713,32 +544,46 @@ export function ModalPlanificacionContextoInicial({
             </section>
           ) : (
             <div className="max-w-5xl mx-auto space-y-4">
-              {/* Barra única de ejemplo y limpieza del paso completo */}
-              <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#E5EAF3] bg-[#F8FAFD] px-3.5 py-2.5">
+              {/* Barra de acciones rápidas idéntica al configurador PCA */}
+              <div className="flex flex-wrap items-center justify-between gap-2">
                 <p className="text-xs text-[#64748B]">
                   <strong className="font-semibold text-[#101D49]">
                     Paso {paso}: {PASOS[paso - 1].titulo}
                   </strong>
-                  {' · '}
-                  Completa o prueba con un ejemplo solo los campos de este paso.
                 </p>
-                <AccionesSeccionEjemplo
-                  key={`acciones-ctx-paso-${paso}`}
-                  etiquetaSeccion={`Paso ${paso}: ${PASOS[paso - 1].titulo}`}
-                  disabled={isGenerating}
-                  tieneContenido={tieneContenidoPaso(paso)}
-                  textoCargar="Cargar ejemplo del paso"
-                  textoLimpiar="Limpiar paso"
-                  textoConfirmar="¿Reemplazar el contenido de este paso?"
-                  onCargarEjemplo={() => cargarEjemploPaso(paso)}
-                  onLimpiarSeccion={() => limpiarPaso(paso)}
-                />
+                <div className="flex flex-wrap items-center gap-2">
+                  <button
+                    type="button"
+                    disabled={isGenerating}
+                    onClick={cargarEjemplo}
+                    className="inline-flex items-center gap-2 rounded-lg border border-[#2457E8]/25 bg-[#2457E8]/5 px-3 py-2 text-xs font-semibold text-[#2457E8] hover:bg-[#2457E8]/10 disabled:opacity-50 transition-colors cursor-pointer"
+                  >
+                    <Lightbulb className="h-3.5 w-3.5" />
+                    Ejemplo del paso
+                  </button>
+                  <button
+                    type="button"
+                    disabled={isGenerating}
+                    onClick={limpiarCampos}
+                    className="inline-flex items-center gap-2 rounded-lg border border-[#E5EAF3] bg-white px-3 py-2 text-xs font-semibold text-[#64748B] hover:bg-[#F6F8FC] disabled:opacity-50 transition-colors cursor-pointer"
+                  >
+                    <Eraser className="h-3.5 w-3.5" />
+                    Limpiar campos
+                  </button>
+                </div>
               </div>
 
-              {errorGlobal && (
-                <div className="rounded-xl border border-red-200 bg-red-50/80 p-3.5 text-xs text-red-800 flex items-start gap-2">
-                  <AlertCircle className="h-4 w-4 shrink-0 mt-0.5" />
-                  <span>{errorGlobal}</span>
+              {errores.length > 0 && (
+                <div className="rounded-xl border border-red-200 bg-red-50/80 p-3.5 text-xs text-red-800">
+                  <div className="flex items-center gap-2 font-semibold mb-1">
+                    <AlertCircle className="h-4 w-4 shrink-0" />
+                    Revisa los siguientes campos antes de continuar:
+                  </div>
+                  <ul className="list-disc pl-5 space-y-0.5 leading-relaxed">
+                    {errores.map((err, i) => (
+                      <li key={i}>{err}</li>
+                    ))}
+                  </ul>
                 </div>
               )}
 
@@ -754,32 +599,24 @@ export function ModalPlanificacionContextoInicial({
                     </div>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                       <div>
-                        <label htmlFor="ctx-institucion" className={labelCls}>Institución educativa o servicio *</label>
+                        <label className={labelCls}>Institución educativa o servicio *</label>
                         <input
-                          id="ctx-institucion"
                           type="text"
-                          className={inputErrorCls('institucionEducativa', inputCls)}
+                          className={inputCls}
                           placeholder="Ej. Cuna Jardín N.° 028 Los Peques"
                           value={form.institucionEducativa}
                           onChange={(e) => updateField('institucionEducativa', e.target.value)}
                         />
-                        {erroresCampos.institucionEducativa && (
-                          <p className="mt-1 text-[11px] font-medium text-red-600">{erroresCampos.institucionEducativa}</p>
-                        )}
                       </div>
                       <div>
-                        <label htmlFor="ctx-grupo" className={labelCls}>Nombre del grupo o aula *</label>
+                        <label className={labelCls}>Nombre del grupo o aula *</label>
                         <input
-                          id="ctx-grupo"
                           type="text"
-                          className={inputErrorCls('nombreGrupoAula', inputCls)}
+                          className={inputCls}
                           placeholder="Ej. Sala Semillitas (Grupo Mixto)"
                           value={form.nombreGrupoAula}
                           onChange={(e) => updateField('nombreGrupoAula', e.target.value)}
                         />
-                        {erroresCampos.nombreGrupoAula && (
-                          <p className="mt-1 text-[11px] font-medium text-red-600">{erroresCampos.nombreGrupoAula}</p>
-                        )}
                       </div>
                     </div>
 
@@ -855,31 +692,21 @@ export function ModalPlanificacionContextoInicial({
                     </div>
                   </section>
 
-                  <section
-                    id="ctx-edades"
-                    tabIndex={-1}
-                    className={`rounded-xl border bg-white p-4 sm:p-5 space-y-3 outline-none ${
-                      erroresCampos.edadesMeses
-                        ? 'border-red-500 ring-1 ring-red-500/30'
-                        : 'border-[#E5EAF3]'
-                    }`}
-                  >
-                    <div>
-                      <h3 className="text-sm font-bold text-[#101D49]">
-                        Edades del grupo en meses (0 a 36) *
-                      </h3>
-                      <p className="text-[11px] text-[#64748B] mt-0.5">
-                        Selecciona una o varias edades para grupos homogéneos o mixtos.
-                        {' '}
-                        <span className="font-semibold text-[#2457E8]">
-                          {form.edadesMeses.length > 0
-                            ? formatAgesMonthsLabel(form.edadesMeses)
-                            : 'Sin edades seleccionadas'}
-                        </span>
-                      </p>
-                      {erroresCampos.edadesMeses && (
-                        <p className="mt-1 text-[11px] font-medium text-red-600">{erroresCampos.edadesMeses}</p>
-                      )}
+                  <section className="rounded-xl border border-[#E5EAF3] bg-white p-4 sm:p-5 space-y-3">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <div>
+                        <h3 className="text-sm font-bold text-[#101D49]">
+                          Edades del grupo en meses (0 a 36) *
+                        </h3>
+                        <p className="text-[11px] text-[#64748B] mt-0.5">
+                          Selecciona una o varias edades para grupos homogéneos o mixtos.
+                        </p>
+                      </div>
+                      <span className="text-xs font-semibold text-[#2457E8]">
+                        {form.edadesMeses.length > 0
+                          ? formatAgesMonthsLabel(form.edadesMeses)
+                          : 'Sin edades seleccionadas'}
+                      </span>
                     </div>
 
                     <div className="flex flex-wrap gap-2">
@@ -902,43 +729,30 @@ export function ModalPlanificacionContextoInicial({
                       })}
                     </div>
 
-                    <div className="space-y-1 pt-1">
-                      <div className="flex flex-wrap items-center gap-2">
-                        <input
-                          id="ctx-nueva-edad"
-                          type="number"
-                          min={0}
-                          max={36}
-                          className={`w-44 px-3 py-2 bg-white border rounded-lg text-xs sm:text-sm text-[#101D49] placeholder:text-[#94A3B8] focus:outline-none focus:ring-2 ${
-                            erroresCampos.nuevaEdadMeses
-                              ? 'border-red-500 ring-1 ring-red-500/30 focus:border-red-500 focus:ring-red-500/20'
-                              : 'border-[#E5EAF3] focus:border-[#2457E8] focus:ring-[#2457E8]/20'
-                          }`}
-                          placeholder="Otra edad (0-36)"
-                          value={nuevaEdadMeses}
-                          onChange={(e) => {
-                            setNuevaEdadMeses(e.target.value);
-                            limpiarErrorCampo('nuevaEdadMeses');
-                          }}
-                          onKeyDown={(e) => {
-                            if (e.key === 'Enter') {
-                              e.preventDefault();
-                              agregarEdadPersonalizada();
-                            }
-                          }}
-                        />
-                        <button
-                          type="button"
-                          onClick={agregarEdadPersonalizada}
-                          className="inline-flex items-center gap-1.5 rounded-lg border border-[#E5EAF3] bg-[#F6F8FC] px-3 py-2 text-xs font-semibold text-[#101D49] hover:bg-[#E5EAF3] transition-colors cursor-pointer"
-                        >
-                          <Plus className="h-3.5 w-3.5" />
-                          Agregar edad
-                        </button>
-                      </div>
-                      {erroresCampos.nuevaEdadMeses && (
-                        <p className="text-[11px] font-medium text-red-600">{erroresCampos.nuevaEdadMeses}</p>
-                      )}
+                    <div className="flex flex-wrap items-center gap-2 pt-1">
+                      <input
+                        type="number"
+                        min={0}
+                        max={36}
+                        className="w-44 px-3 py-2 bg-white border border-[#E5EAF3] rounded-lg text-xs sm:text-sm text-[#101D49] placeholder:text-[#94A3B8] focus:outline-none focus:border-[#2457E8] focus:ring-2 focus:ring-[#2457E8]/20"
+                        placeholder="Otra edad (0-36)"
+                        value={nuevaEdadMeses}
+                        onChange={(e) => setNuevaEdadMeses(e.target.value)}
+                        onKeyDown={(e) => {
+                          if (e.key === 'Enter') {
+                            e.preventDefault();
+                            agregarEdadPersonalizada();
+                          }
+                        }}
+                      />
+                      <button
+                        type="button"
+                        onClick={agregarEdadPersonalizada}
+                        className="inline-flex items-center gap-1.5 rounded-lg border border-[#E5EAF3] bg-[#F6F8FC] px-3 py-2 text-xs font-semibold text-[#101D49] hover:bg-[#E5EAF3] transition-colors cursor-pointer"
+                      >
+                        <Plus className="h-3.5 w-3.5" />
+                        Agregar edad
+                      </button>
                     </div>
 
                     {form.edadesMeses.length > 0 && (
@@ -964,25 +778,19 @@ export function ModalPlanificacionContextoInicial({
                   </section>
 
                   <section className="rounded-xl border border-[#E5EAF3] bg-white p-4 sm:p-5 space-y-3.5">
-                    <h3 className="text-sm font-bold text-[#101D49]">Caracterización del grupo</h3>
                     <div>
-                      <label htmlFor="ctx-caracteristicas" className={labelCls}>Características generales del grupo *</label>
+                      <label className={labelCls}>Características generales del grupo *</label>
                       <textarea
-                        id="ctx-caracteristicas"
                         rows={3}
-                        className={inputErrorCls('caracteristicasGrupo', textareaCls)}
+                        className={textareaCls}
                         placeholder="Describe desplazamientos, formas de comunicación, ritmos y dinámicas generales observadas..."
                         value={form.caracteristicasGrupo}
                         onChange={(e) => updateField('caracteristicasGrupo', e.target.value)}
                       />
-                      {erroresCampos.caracteristicasGrupo && (
-                        <p className="mt-1 text-[11px] font-medium text-red-600">{erroresCampos.caracteristicasGrupo}</p>
-                      )}
                     </div>
                     <div>
-                      <label htmlFor="ctx-nec-particulares" className={labelCls}>Necesidades particulares (opcional)</label>
+                      <label className={labelCls}>Necesidades particulares (opcional)</label>
                       <textarea
-                        id="ctx-nec-particulares"
                         rows={2}
                         className={textareaCls}
                         placeholder="Ej. procesos de adaptación, apoyos posturales, rutinas familiares relevantes..."
@@ -999,43 +807,35 @@ export function ModalPlanificacionContextoInicial({
                 <div className="space-y-4 animate-in fade-in duration-200">
                   <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
                     <div className="rounded-xl border border-[#E5EAF3] bg-white p-4 sm:p-5 space-y-2.5">
-                      <label htmlFor="ctx-intereses" className="text-xs font-bold text-[#101D49] uppercase tracking-wider block">
+                      <label className="text-xs font-bold text-[#101D49] uppercase tracking-wider block">
                         Intereses observados *
                       </label>
                       <p className="text-[11px] text-[#64748B]">
                         Objetos, texturas, sonidos, movimientos o acciones que sostienen su curiosidad.
                       </p>
                       <textarea
-                        id="ctx-intereses"
                         rows={4}
-                        className={inputErrorCls('interesesObservados', textareaCls)}
+                        className={textareaCls}
                         placeholder="¿Qué objetos, texturas, sonidos, movimientos o acciones atraen su curiosidad?"
                         value={form.interesesObservados}
                         onChange={(e) => updateField('interesesObservados', e.target.value)}
                       />
-                      {erroresCampos.interesesObservados && (
-                        <p className="text-[11px] font-medium text-red-600">{erroresCampos.interesesObservados}</p>
-                      )}
                     </div>
 
                     <div className="rounded-xl border border-[#E5EAF3] bg-white p-4 sm:p-5 space-y-2.5">
-                      <label htmlFor="ctx-necesidades" className="text-xs font-bold text-[#101D49] uppercase tracking-wider block">
+                      <label className="text-xs font-bold text-[#101D49] uppercase tracking-wider block">
                         Necesidades identificadas *
                       </label>
                       <p className="text-[11px] text-[#64748B]">
                         Apoyos emocionales, motrices, comunicativos o de ambiente observados en el grupo.
                       </p>
                       <textarea
-                        id="ctx-necesidades"
                         rows={4}
-                        className={inputErrorCls('necesidadesIdentificadas', textareaCls)}
+                        className={textareaCls}
                         placeholder="¿Qué apoyos emocionales, motrices, comunicativos o de ambiente requiere el grupo?"
                         value={form.necesidadesIdentificadas}
                         onChange={(e) => updateField('necesidadesIdentificadas', e.target.value)}
                       />
-                      {erroresCampos.necesidadesIdentificadas && (
-                        <p className="text-[11px] font-medium text-red-600">{erroresCampos.necesidadesIdentificadas}</p>
-                      )}
                     </div>
                   </div>
 
@@ -1282,23 +1082,18 @@ export function ModalPlanificacionContextoInicial({
                     </div>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                       <div>
-                        <label htmlFor="ctx-espacio" className={labelCls}>Espacio educativo a organizar *</label>
+                        <label className={labelCls}>Espacio educativo a organizar *</label>
                         <input
-                          id="ctx-espacio"
                           type="text"
-                          className={inputErrorCls('espacioEducativo', inputCls)}
+                          className={inputCls}
                           placeholder="Ej. Zona de movimiento libre y exploración en piso"
                           value={form.espacioEducativo}
                           onChange={(e) => updateField('espacioEducativo', e.target.value)}
                         />
-                        {erroresCampos.espacioEducativo && (
-                          <p className="mt-1 text-[11px] font-medium text-red-600">{erroresCampos.espacioEducativo}</p>
-                        )}
                       </div>
                       <div>
-                        <label htmlFor="ctx-organizacion" className={labelCls}>Organización y disposición (opcional)</label>
+                        <label className={labelCls}>Organización y disposición (opcional)</label>
                         <input
-                          id="ctx-organizacion"
                           type="text"
                           className={inputCls}
                           placeholder="Ej. Colchonetas firmes, cestos bajos accesibles..."
@@ -1308,18 +1103,14 @@ export function ModalPlanificacionContextoInicial({
                       </div>
                     </div>
                     <div>
-                      <label htmlFor="ctx-materiales" className={labelCls}>Materiales y objetos *</label>
+                      <label className={labelCls}>Materiales y objetos *</label>
                       <textarea
-                        id="ctx-materiales"
                         rows={2}
-                        className={inputErrorCls('materialesYObjetos', textareaCls)}
+                        className={textareaCls}
                         placeholder="Materiales naturales, cotidianos, no estructurados, sensoriales o motrices seguros para la edad..."
                         value={form.materialesYObjetos}
                         onChange={(e) => updateField('materialesYObjetos', e.target.value)}
                       />
-                      {erroresCampos.materialesYObjetos && (
-                        <p className="mt-1 text-[11px] font-medium text-red-600">{erroresCampos.materialesYObjetos}</p>
-                      )}
                     </div>
                   </section>
 
@@ -1413,8 +1204,7 @@ export function ModalPlanificacionContextoInicial({
                   type="button"
                   disabled={isGenerating}
                   onClick={() => {
-                    setErroresCampos({});
-                    setErrorGlobal(null);
+                    setErrores([]);
                     setPaso((paso - 1) as 1 | 2 | 3 | 4);
                   }}
                   className="px-4 py-2.5 bg-white hover:bg-[#F6F8FC] border border-[#E5EAF3] rounded-lg text-xs font-semibold text-[#101D49] flex items-center gap-1.5 transition-colors cursor-pointer disabled:opacity-40"

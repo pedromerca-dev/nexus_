@@ -110,8 +110,8 @@ import { ModalRetroalimentacionBeta } from './components/ModalRetroalimentacionB
 import { ModalRetroalimentacionObligatoria } from './components/ModalRetroalimentacionObligatoria';
 import { ModalConfiguradorCurricular } from './components/ModalConfiguradorCurricular';
 import { ModalPlanificacionContextoInicial } from './components/ModalPlanificacionContextoInicial';
+import { PanelCurricularInicialJardin } from './components/PanelCurricularInicialJardin';
 import { ModalPlanificacionInicialJardin } from './components/ModalPlanificacionInicialJardin';
-import { CONFIGURACION_NIVELES } from '../../lib/curriculum/niveles-educativos';
 import type {
   JardinPlanningInputV1,
   TipoDocumentoJardin,
@@ -331,7 +331,9 @@ export default function PlanificadorCurricularPage() {
   const [nivel, setNivel] = useState<NivelEducativoCNEB>(
     () => normalizeLevel(PARAMETROS_INICIALES_POR_DEFECTO.nivel)
   );
-  const modalKeyRef = useRef<number>(0);
+  const [cicloInicial, setCicloInicial] = useState<'I' | 'II'>('II');
+  const [modalPlanificacionContextoAbierto, setModalPlanificacionContextoAbierto] =
+    useState<boolean>(false);
   const [grado, setGrado] = useState<string>(
     () => PARAMETROS_INICIALES_POR_DEFECTO.grado
   );
@@ -373,39 +375,13 @@ export default function PlanificadorCurricularPage() {
       'Dr. Jorge Luis Mendoza Castro'
   );
 
-  // 2.1. Estado explícito y único del modal activo (cada apertura usa una clave nueva
-  // para desmontar el modal anterior y garantizar paso 1 + estado temporal limpio).
-  const [modalActivo, setModalActivo] = useState<
-    | { tipo: 'pca' | 'unidad' | 'sesion'; key: number }
-    | { tipo: 'contexto'; key: number }
-    | null
-  >(null);
+  // 2.1. Estado del Asistente Progresivo de Configuración Curricular y Selección de Proyecto
+  const [modalConfiguradorAbierto, setModalConfiguradorAbierto] = useState<boolean>(false);
+  const [tareaEnfoqueModal, setTareaEnfoqueModal] = useState<'pca' | 'unidad' | 'sesion' | null>('pca');
   const [modalSeleccionRama, setModalSeleccionRama] = useState<'unidad' | 'sesion' | null>(null);
-
-  const abrirModal = (tipo: 'pca' | 'unidad' | 'sesion' | 'contexto') => {
-    setErrorNotificacion(null);
-    setAlertaMultitarea(null);
-    modalKeyRef.current += 1;
-    setModalActivo({ tipo, key: modalKeyRef.current });
-  };
-
-  const cerrarModal = () => {
-    setModalActivo(null);
-    setErrorNotificacion(null);
-    setProgresoGeneracionTexto(null);
-    // En flujo de creación (sin documento/proyecto activo abierto) limpiamos los
-    // campos temporales compartidos sin tocar nunca los documentos guardados.
-    if (!conversacionActivaId) {
-      setPeriodo('');
-      setDiagnostico('');
-      setContexto('');
-      setInstitucion('');
-      setDre('');
-      setUgel('');
-      setDocente('');
-      setDirector('');
-    }
-  };
+  const [modalInicialJardinAbierto, setModalInicialJardinAbierto] = useState<boolean>(false);
+  const [tipoInicialJardin, setTipoInicialJardin] = useState<TipoDocumentoJardin>('PCA');
+  const [panelExploradorJardinAbierto, setPanelExploradorJardinAbierto] = useState<boolean>(false);
 
   // 3. Estado Conversacional, Carga Interactiva (isGenerating) y Control de Multitarea
   const [promptChatInput, setPromptChatInput] = useState<string>('');
@@ -538,7 +514,7 @@ export default function PlanificadorCurricularPage() {
   const cargarEspacioDesdeCuenta = async (targetUserId: string) => {
     if (!targetUserId) return;
     // Nunca restaurar modales ni visores temporales al iniciar sesión.
-    cerrarModal();
+    setModalConfiguradorAbierto(false);
     setModalSeleccionRama(null);
     setPanelDocumentoAbierto(false);
     setPanelDocumentoExpandido(false);
@@ -1038,8 +1014,7 @@ export default function PlanificadorCurricularPage() {
     if (!conv) return;
     setConversacionActivaId(conv.id);
     setProyectosExpandidos((prev) => ({ ...prev, [conv.id]: true }));
-    const nivelProyecto = conv.parametrosBase.nivel || 'Primaria';
-    setNivel(nivelProyecto);
+    setNivel(conv.parametrosBase.nivel || 'Primaria');
     setGrado(conv.parametrosBase.grado);
     setArea(conv.parametrosBase.area);
     setPeriodo(conv.parametrosBase.periodo);
@@ -1136,32 +1111,22 @@ export default function PlanificadorCurricularPage() {
     setVistaPrincipal('mis-planificaciones');
   };
 
-  const handleCambiarNivelEducativo = (nuevoNivel: NivelEducativoCNEB) => {
-    setNivel(nuevoNivel);
-    setGrado(CONFIGURACION_NIVELES[nuevoNivel].grados[0]);
-    setArea(CONFIGURACION_NIVELES[nuevoNivel].areas[0]);
-    setDiagnostico('');
-    setContexto('');
-  };
-
-  const asegurarEstadoNivelParaNuevoDocumento = (nivelDestino: NivelEducativoCNEB) => {
-    if (nivelDestino === 'Inicial') return;
-    const cfg = CONFIGURACION_NIVELES[nivelDestino];
-    if (!cfg.grados.includes(grado)) {
-      setGrado(cfg.grados[0]);
-    }
-    if (!cfg.areas.includes(area)) {
-      setArea(cfg.areas[0]);
-    }
-  };
-
   const handleAbrirConfiguradorPCA = () => {
     if (isGenerating) {
       mostrarAvisoBloqueoMultitarea();
       return;
     }
-    asegurarEstadoNivelParaNuevoDocumento(nivel);
-    abrirModal('pca');
+    if (nivel === 'Inicial' && cicloInicial === 'II') {
+      setTipoInicialJardin('PCA');
+      setModalInicialJardinAbierto(true);
+      return;
+    }
+    if (nivel === 'Inicial' && cicloInicial === 'I') {
+      setModalPlanificacionContextoAbierto(true);
+      return;
+    }
+    setTareaEnfoqueModal('pca');
+    setModalConfiguradorAbierto(true);
   };
 
   const handleAbrirConfiguradorUnidad = () => {
@@ -1169,8 +1134,17 @@ export default function PlanificadorCurricularPage() {
       mostrarAvisoBloqueoMultitarea();
       return;
     }
-    asegurarEstadoNivelParaNuevoDocumento(nivel);
-    abrirModal('unidad');
+    if (nivel === 'Inicial' && cicloInicial === 'II') {
+      setTipoInicialJardin('UNIDAD');
+      setModalInicialJardinAbierto(true);
+      return;
+    }
+    if (nivel === 'Inicial' && cicloInicial === 'I') {
+      setModalPlanificacionContextoAbierto(true);
+      return;
+    }
+    setTareaEnfoqueModal('unidad');
+    setModalConfiguradorAbierto(true);
   };
 
   const handleAbrirConfiguradorSesion = () => {
@@ -1178,8 +1152,17 @@ export default function PlanificadorCurricularPage() {
       mostrarAvisoBloqueoMultitarea();
       return;
     }
-    asegurarEstadoNivelParaNuevoDocumento(nivel);
-    abrirModal('sesion');
+    if (nivel === 'Inicial' && cicloInicial === 'II') {
+      setTipoInicialJardin('SESION');
+      setModalInicialJardinAbierto(true);
+      return;
+    }
+    if (nivel === 'Inicial' && cicloInicial === 'I') {
+      setModalPlanificacionContextoAbierto(true);
+      return;
+    }
+    setTareaEnfoqueModal('sesion');
+    setModalConfiguradorAbierto(true);
   };
 
   const handleEliminarProyecto = async (id: string, e: React.MouseEvent) => {
@@ -1725,21 +1708,31 @@ export default function PlanificadorCurricularPage() {
       mostrarAvisoBloqueoMultitarea();
       return;
     }
-    const enfoqueActual =
-      modalActivo && modalActivo.tipo !== 'contexto' ? modalActivo.tipo : 'pca';
     if (nivel === 'Inicial') {
-      abrirModal(enfoqueActual);
+      setModalConfiguradorAbierto(false);
+      if (cicloInicial === 'I') {
+        setModalPlanificacionContextoAbierto(true);
+      } else {
+        setTipoInicialJardin(
+          tareaEnfoqueModal === 'unidad'
+            ? 'UNIDAD'
+            : tareaEnfoqueModal === 'sesion'
+              ? 'SESION'
+              : 'PCA'
+        );
+        setModalInicialJardinAbierto(true);
+      }
       return;
     }
 
     setIsGenerating(true);
     setErrorNotificacion(null);
-    const tipoGeneracion = enfoqueActual === 'unidad' ? 'UNIDAD' : enfoqueActual === 'sesion' ? 'SESION' : 'PCA';
+    const tipoGeneracion = tareaEnfoqueModal === 'unidad' ? 'UNIDAD' : tareaEnfoqueModal === 'sesion' ? 'SESION' : 'PCA';
     const nombreTipo = tipoGeneracion === 'UNIDAD' ? 'Unidad Didáctica' : tipoGeneracion === 'SESION' ? 'Sesión de Aprendizaje' : 'Matriz Maestra PCA Anual';
     setProgresoGeneracionTexto(`Diseñando tu ${nombreTipo} de ${area} para ${grado}...`);
 
     const payloadBase: ParametrosPlanificacionCNEB = {
-      tipoDocumento: tipoGeneracion,
+      tipoDocumento: tareaEnfoqueModal === 'unidad' ? 'UNIDAD' : tareaEnfoqueModal === 'sesion' ? 'SESION' : 'PCA',
       nivel,
       grado,
       area,
@@ -1801,7 +1794,7 @@ export default function PlanificadorCurricularPage() {
       setProyectosExpandidos(nextExpandidos);
       // Mantener la vista de origen como fondo y abrir el documento recién generado.
       setDocumentoEnfocadoId(docPCA.id);
-      cerrarModal();
+      setModalConfiguradorAbierto(false);
       setPanelDocumentoAbierto(true);
       setPanelDocumentoExpandido(true);
       setAsistenteAbierto(false);
@@ -1902,7 +1895,7 @@ export default function PlanificadorCurricularPage() {
       setConversacionActivaId(nuevoProyectoId);
       setProyectosExpandidos(nextExpandidos);
       setDocumentoEnfocadoId(docCtx.id);
-      cerrarModal();
+      setModalPlanificacionContextoAbierto(false);
       setPanelDocumentoAbierto(true);
       setPanelDocumentoExpandido(true);
       setAsistenteAbierto(false);
@@ -2014,7 +2007,7 @@ export default function PlanificadorCurricularPage() {
       setConversacionActivaId(nuevoProyectoId);
       setProyectosExpandidos(nextExpandidos);
       setDocumentoEnfocadoId(docJardin.id);
-      cerrarModal();
+      setModalInicialJardinAbierto(false);
       setPanelDocumentoAbierto(true);
       setPanelDocumentoExpandido(true);
       setAsistenteAbierto(false);
@@ -2064,9 +2057,12 @@ export default function PlanificadorCurricularPage() {
         conversacionActiva.parametrosBase.tipoDocumento === 'PLANIFICACION_CONTEXTO' ||
         /ciclo\s*i\b|cuna/i.test(String(conversacionActiva.parametrosBase.grado || ''));
       if (esCuna) {
-        abrirModal('contexto');
+        setCicloInicial('I');
+        setModalPlanificacionContextoAbierto(true);
       } else {
-        abrirModal('unidad');
+        setCicloInicial('II');
+        setTipoInicialJardin('UNIDAD');
+        setModalInicialJardinAbierto(true);
       }
       return false;
     }
@@ -2250,9 +2246,12 @@ export default function PlanificadorCurricularPage() {
         conversacionActiva.parametrosBase.tipoDocumento === 'PLANIFICACION_CONTEXTO' ||
         /ciclo\s*i\b|cuna/i.test(String(conversacionActiva.parametrosBase.grado || ''));
       if (esCuna) {
-        abrirModal('contexto');
+        setCicloInicial('I');
+        setModalPlanificacionContextoAbierto(true);
       } else {
-        abrirModal('sesion');
+        setCicloInicial('II');
+        setTipoInicialJardin('SESION');
+        setModalInicialJardinAbierto(true);
       }
       return false;
     }
@@ -2556,18 +2555,22 @@ export default function PlanificadorCurricularPage() {
     // Proteger Planificación de Contexto (Ciclo I) y cualquier doc Inicial sin seleccionCurricularInicial
     // para que nunca caiga al motor PCA de Primaria.
     if (docActual.tipoDocumento === 'PLANIFICACION_CONTEXTO') {
-      abrirModal('contexto');
+      setNivel('Inicial');
+      setCicloInicial('I');
+      setModalPlanificacionContextoAbierto(true);
       return false;
     }
     if (docActual.nivelEducativo === 'Inicial') {
       setNivel('Inicial');
-      abrirModal(
+      setCicloInicial('II');
+      setTipoInicialJardin(
         docActual.tipoDocumento === 'UNIDAD'
-          ? 'unidad'
+          ? 'UNIDAD'
           : docActual.tipoDocumento === 'SESION'
-            ? 'sesion'
-            : 'pca'
+            ? 'SESION'
+            : 'PCA'
       );
+      setModalInicialJardinAbierto(true);
       return false;
     }
 
@@ -3384,9 +3387,12 @@ export default function PlanificadorCurricularPage() {
                     proyecto.parametrosBase.tipoDocumento === 'PLANIFICACION_CONTEXTO' ||
                     /ciclo\s*i\b|cuna/i.test(String(proyecto.parametrosBase.grado || ''));
                   if (esCuna) {
-                    abrirModal('contexto');
+                    setCicloInicial('I');
+                    setModalPlanificacionContextoAbierto(true);
                   } else {
-                    abrirModal('unidad');
+                    setCicloInicial('II');
+                    setTipoInicialJardin('UNIDAD');
+                    setModalInicialJardinAbierto(true);
                   }
                   return;
                 }
@@ -3407,9 +3413,12 @@ export default function PlanificadorCurricularPage() {
                     proyecto.parametrosBase.tipoDocumento === 'PLANIFICACION_CONTEXTO' ||
                     /ciclo\s*i\b|cuna/i.test(String(proyecto.parametrosBase.grado || ''));
                   if (esCuna) {
-                    abrirModal('contexto');
+                    setCicloInicial('I');
+                    setModalPlanificacionContextoAbierto(true);
                   } else {
-                    abrirModal('sesion');
+                    setCicloInicial('II');
+                    setTipoInicialJardin('SESION');
+                    setModalInicialJardinAbierto(true);
                   }
                   return;
                 }
@@ -3441,7 +3450,7 @@ export default function PlanificadorCurricularPage() {
               </div>
 
             
-              {/* Selector global de nivel educativo (3 niveles) */}
+              {/* Selectores globales para las herramientas curriculares generales */}
               <div className="flex flex-wrap items-center justify-center gap-2">
                 <div className="inline-flex items-center rounded-xl border border-[#DCE5F5] bg-white p-1 shadow-sm">
                   {(['Inicial', 'Primaria', 'Secundaria'] as NivelEducativoCNEB[]).map((niv) => {
@@ -3450,10 +3459,12 @@ export default function PlanificadorCurricularPage() {
                       <button
                         key={niv}
                         type="button"
-                        onClick={() => handleCambiarNivelEducativo(niv)}
+                        onClick={() => setNivel(niv)}
                         className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition cursor-pointer ${
                           activo
-                            ? niv === 'Secundaria'
+                            ? niv === 'Inicial'
+                              ? 'bg-[#2457E8] text-white'
+                              : niv === 'Secundaria'
                               ? 'bg-[#7042B8] text-white'
                               : 'bg-[#2457E8] text-white'
                             : 'text-[#64748B] hover:text-[#101D49]'
@@ -3464,6 +3475,36 @@ export default function PlanificadorCurricularPage() {
                     );
                   })}
                 </div>
+                {nivel === 'Inicial' && (
+                  <div className="inline-flex items-center rounded-xl border border-[#DCE5F5] bg-white p-1 shadow-sm">
+                    {(['I', 'II'] as const).map((cicloOpt) => {
+                      const activo = cicloInicial === cicloOpt;
+                      return (
+                        <button
+                          key={cicloOpt}
+                          type="button"
+                          onClick={() => setCicloInicial(cicloOpt)}
+                          className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition cursor-pointer ${
+                            activo
+                              ? 'bg-[#101D49] text-white'
+                              : 'text-[#64748B] hover:text-[#101D49]'
+                          }`}
+                        >
+                          {cicloOpt === 'I' ? 'Ciclo I (Cuna)' : 'Ciclo II (Jardín)'}
+                        </button>
+                      );
+                    })}
+                  </div>
+                )}
+                {nivel === 'Inicial' && cicloInicial === 'II' && (
+                  <button
+                    type="button"
+                    onClick={() => setPanelExploradorJardinAbierto(true)}
+                    className="rounded-xl border border-[#7654E8]/30 bg-[#7654E8]/8 px-3 py-1.5 text-xs font-semibold text-[#5935D8] hover:bg-[#7654E8]/15 transition cursor-pointer"
+                  >
+                    Ver catálogo Ciclo II
+                  </button>
+                )}
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 text-left">
@@ -3490,16 +3531,15 @@ export default function PlanificadorCurricularPage() {
                   data-testid="card-planificacion-contexto"
                   onClick={() => {
                     if (isGenerating || bloqueoRetroalimentacionActivo) return;
-                    // No mutar nivel/cicloInicial global: Planificación de Contexto es independiente
-                    // y no debe condicionar la siguiente apertura de PCA, Unidad o Sesión.
-                    abrirModal('contexto');
+                    setModalPlanificacionContextoAbierto(true);
                   }}
                   disabled={isGenerating || bloqueoRetroalimentacionActivo}
                   className="group flex flex-col min-h-[150px] sm:min-h-[178px] rounded-2xl border border-[#DCE5F5] bg-white p-5 sm:p-6 shadow-nexus-sm hover:-translate-y-1 hover:border-[#2457E8] hover:shadow-nexus-md transition-all disabled:opacity-50 disabled:hover:translate-y-0"
                 >
                   <span className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-[#2457E8]/10 text-[#2457E8]"><Baby className="h-5 w-5" /></span>
-                  <span className="block text-sm sm:text-base font-bold text-[#101D49]">Planificación de Contexto</span>
-                  <span className="mt-1 block text-xs leading-relaxed text-[#64748B]">Organiza ambientes, materiales, juego libre y momentos de cuidado.</span>
+                  <span className="block text-[10.5px] font-semibold uppercase tracking-wide text-[#64748B]">Cunas · Ciclo I · 0 a 36 meses</span>
+                  <span className="mt-0.5 block text-sm sm:text-base font-bold text-[#101D49]">Planificación de Contexto</span>
+                  <span className="mt-1 block text-xs leading-relaxed text-[#64748B]">Organiza ambientes, materiales, experiencias de exploración, juego libre y momentos de cuidado para bebés y niños pequeños.</span>
                   <span className="mt-auto pt-3 inline-flex items-center gap-1 text-xs font-bold text-[#2457E8]">Crear contexto <ArrowRight className="h-3.5 w-3.5" /></span>
                 </button>
               </div>
@@ -4068,97 +4108,68 @@ export default function PlanificadorCurricularPage() {
         </div>
       )}
 
-      {/* ASISTENTE PROGRESIVO DE CONFIGURACIÓN CURRICULAR (PRIMARIA / SECUNDARIA) */}
-      {modalActivo && modalActivo.tipo !== 'contexto' && nivel !== 'Inicial' && (
-        <ModalConfiguradorCurricular
-          key={modalActivo.key}
-          abierto
-          nivel={nivel}
-          setNivel={setNivel}
-          onCerrar={cerrarModal}
-          grado={grado}
-          setGrado={setGrado}
-          area={area}
-          setArea={setArea}
-          periodo={periodo}
-          setPeriodo={setPeriodo}
-          institucion={institucion}
-          setInstitucion={setInstitucion}
-          ugel={ugel}
-          setUgel={setUgel}
-          docente={docente}
-          setDocente={setDocente}
-          dre={dre}
-          setDre={setDre}
-          director={director}
-          setDirector={setDirector}
-          diagnostico={diagnostico}
-          setDiagnostico={setDiagnostico}
-          contexto={contexto}
-          setContexto={setContexto}
-          onSubmit={handleCrearNuevoProyectoPCA}
-          isGenerating={isGenerating}
-          bloqueoRetroalimentacionActivo={bloqueoRetroalimentacionActivo}
-          progresoGeneracionTexto={progresoGeneracionTexto}
-          recomendacionActual={recomendacionActual}
-          indiceRecomendacionCarga={indiceRecomendacionCarga}
-          totalRecomendaciones={RECOMENDACIONES_CNEB_CARGA.length}
-          tareaEnfoque={modalActivo.tipo}
-          onCambiarTipoDocumento={(nuevoTipo) => {
-            setModalActivo((prev) =>
-              prev && prev.tipo !== 'contexto' ? { ...prev, tipo: nuevoTipo } : prev
-            );
-          }}
-          onCambiarNivel={(nuevoNivel, tipoActual) => {
-            handleCambiarNivelEducativo(nuevoNivel);
-            const enfoque =
-              tipoActual === 'UNIDAD' ? 'unidad' : tipoActual === 'SESION' ? 'sesion' : 'pca';
-            abrirModal(enfoque);
-          }}
-        />
-      )}
+      {/* ASISTENTE PROGRESIVO DE CONFIGURACIÓN CURRICULAR (FASE 3.3) */}
+      <ModalConfiguradorCurricular
+        abierto={modalConfiguradorAbierto}
+        nivel={nivel}
+        setNivel={setNivel}
+        onCerrar={() => setModalConfiguradorAbierto(false)}
+        grado={grado}
+        setGrado={setGrado}
+        area={area}
+        setArea={setArea}
+        periodo={periodo}
+        setPeriodo={setPeriodo}
+        institucion={institucion}
+        setInstitucion={setInstitucion}
+        ugel={ugel}
+        setUgel={setUgel}
+        docente={docente}
+        setDocente={setDocente}
+        dre={dre}
+        setDre={setDre}
+        director={director}
+        setDirector={setDirector}
+        diagnostico={diagnostico}
+        setDiagnostico={setDiagnostico}
+        contexto={contexto}
+        setContexto={setContexto}
+        onSubmit={handleCrearNuevoProyectoPCA}
+        isGenerating={isGenerating}
+        bloqueoRetroalimentacionActivo={bloqueoRetroalimentacionActivo}
+        progresoGeneracionTexto={progresoGeneracionTexto}
+        recomendacionActual={recomendacionActual}
+        indiceRecomendacionCarga={indiceRecomendacionCarga}
+        totalRecomendaciones={RECOMENDACIONES_CNEB_CARGA.length}
+        tareaEnfoque={tareaEnfoqueModal}
+      />
 
       {/* MODAL INDEPENDIENTE: PLANIFICACIÓN DE CONTEXTO — EDUCACIÓN INICIAL, CICLO I (CUNA) */}
-      {modalActivo?.tipo === 'contexto' && (
-        <ModalPlanificacionContextoInicial
-          key={modalActivo.key}
-          open
-          isGenerating={isGenerating}
-          onClose={cerrarModal}
-          onSubmit={handleGenerarPlanificacionContexto}
-        />
-      )}
+      <ModalPlanificacionContextoInicial
+        open={modalPlanificacionContextoAbierto}
+        isGenerating={isGenerating}
+        onClose={() => setModalPlanificacionContextoAbierto(false)}
+        onSubmit={handleGenerarPlanificacionContexto}
+      />
 
-      {/* MODAL INDEPENDIENTE: EDUCACIÓN INICIAL — CICLO II (JARDÍN) */}
-      {modalActivo && modalActivo.tipo !== 'contexto' && nivel === 'Inicial' && (
-        <ModalPlanificacionInicialJardin
-          key={modalActivo.key}
-          abierto
-          tipoInicial={
-            modalActivo.tipo === 'unidad'
-              ? 'UNIDAD'
-              : modalActivo.tipo === 'sesion'
-                ? 'SESION'
-                : 'PCA'
-          }
-          isGenerating={isGenerating}
-          onCerrar={cerrarModal}
-          onGenerar={handleGenerarDocumentoInicialJardin}
-          onCambiarTipoDocumento={(nuevoTipo) => {
-            const enfoque =
-              nuevoTipo === 'UNIDAD' ? 'unidad' : nuevoTipo === 'SESION' ? 'sesion' : 'pca';
-            setModalActivo((prev) =>
-              prev && prev.tipo !== 'contexto' ? { ...prev, tipo: enfoque } : prev
-            );
-          }}
-          onCambiarNivel={(destino, tipoActual) => {
-            handleCambiarNivelEducativo(destino);
-            const enfoque =
-              tipoActual === 'UNIDAD' ? 'unidad' : tipoActual === 'SESION' ? 'sesion' : 'pca';
-            abrirModal(enfoque);
-          }}
-        />
-      )}
+      {/* MODAL INDEPENDIENTE: JARDÍN — EDUCACIÓN INICIAL, CICLO II (PCA / UNIDAD / SESIÓN) */}
+      <ModalPlanificacionInicialJardin
+        abierto={modalInicialJardinAbierto}
+        tipoInicial={tipoInicialJardin}
+        isGenerating={isGenerating}
+        onCerrar={() => setModalInicialJardinAbierto(false)}
+        onGenerar={handleGenerarDocumentoInicialJardin}
+      />
+
+      {/* EXPLORADOR CURRICULAR — EDUCACIÓN INICIAL, CICLO II (JARDÍN) */}
+      <PanelCurricularInicialJardin
+        open={panelExploradorJardinAbierto}
+        onClose={() => setPanelExploradorJardinAbierto(false)}
+        onPlanificar={() => {
+          setTipoInicialJardin('PCA');
+          setModalInicialJardinAbierto(true);
+        }}
+      />
 
       {/* MODAL PARA SELECCIONAR PROYECTO O CREAR NUEVO PARA UNIDADES/SESIONES */}
       <ModalSeleccionProyectoRama
@@ -4173,10 +4184,8 @@ export default function PlanificadorCurricularPage() {
         onCrearNuevoProyecto={() => {
           const tipo = modalSeleccionRama;
           setModalSeleccionRama(null);
-          if (tipo === 'unidad' || tipo === 'sesion') {
-            asegurarEstadoNivelParaNuevoDocumento(nivel);
-            abrirModal(tipo);
-          }
+          setTareaEnfoqueModal(tipo);
+          setModalConfiguradorAbierto(true);
         }}
       />
 
