@@ -110,6 +110,7 @@ import { ModalRetroalimentacionBeta } from './components/ModalRetroalimentacionB
 import { ModalRetroalimentacionObligatoria } from './components/ModalRetroalimentacionObligatoria';
 import { ModalConfiguradorCurricular } from './components/ModalConfiguradorCurricular';
 import { ModalPlanificacionContextoInicial } from './components/ModalPlanificacionContextoInicial';
+import { PanelCurricularInicialJardin } from './components/PanelCurricularInicialJardin';
 import { ModalSeleccionProyectoRama } from './components/ModalSeleccionProyectoRama';
 import type { ContextPlanningInputInicialV1 } from '../../lib/contracts/inicial/context-planning.types';
 import { NexusLogo } from './components/NexusLogo';
@@ -3787,12 +3788,19 @@ export default function PlanificadorCurricularPage() {
       />
 
       {/* MODAL INDEPENDIENTE: PLANIFICACIÓN DE CONTEXTO — EDUCACIÓN INICIAL, CICLO I (CUNA) */}
-      <ModalPlanificacionContextoInicial
-        open={modalPlanificacionContextoAbierto}
-        isGenerating={isGenerating}
-        onClose={() => setModalPlanificacionContextoAbierto(false)}
-        onSubmit={handleGenerarPlanificacionContexto}
-      />
+      {cicloInicial === 'I' ? (
+        <ModalPlanificacionContextoInicial
+          open={modalPlanificacionContextoAbierto}
+          isGenerating={isGenerating}
+          onClose={() => setModalPlanificacionContextoAbierto(false)}
+          onSubmit={handleGenerarPlanificacionContexto}
+        />
+      ) : (
+        <PanelCurricularInicialJardin
+          open={modalPlanificacionContextoAbierto}
+          onClose={() => setModalPlanificacionContextoAbierto(false)}
+        />
+      )}
 
       {/* MODAL PARA SELECCIONAR PROYECTO O CREAR NUEVO PARA UNIDADES/SESIONES */}
       <ModalSeleccionProyectoRama

@@ -1,0 +1,916 @@
+{
+  "catalogId": "CNEB-INICIAL",
+  "source": "Programa Curricular de Educación Inicial — MINEDU (2017)",
+  "sourcePdf": "programa-curricular-educacion-inicial(1).pdf",
+  "records": [
+    {
+      "competencyId": "PERSONAL_SOCIAL_I_01",
+      "name": "Construye su identidad",
+      "cycle": "I",
+      "area": "Personal Social",
+      "sourceDocument": "Programa Curricular de Educación Inicial — MINEDU, 2017",
+      "sourcePages": [
+        {
+          "pdfPage": 75,
+          "printedPage": 73,
+          "textAvailable": true,
+          "charCount": 2313
+        },
+        {
+          "pdfPage": 76,
+          "printedPage": 1,
+          "textAvailable": true,
+          "charCount": 1333
+        },
+        {
+          "pdfPage": 77,
+          "printedPage": 1,
+          "textAvailable": true,
+          "charCount": 7320
+        },
+        {
+          "pdfPage": 78,
+          "printedPage": 76,
+          "textAvailable": true,
+          "charCount": 3848
+        }
+      ],
+      "evidenceStatus": "located-text-extracted; curricular-structure-review-required",
+      "limitations": [
+        "La extracción de texto no conserva necesariamente la disposición de columnas/tablas.",
+        "No se asignan desempeños a edades sin cotejo visual de la página fuente.",
+        "La localización de una sección no equivale a verificación curricular."
+      ]
+    },
+    {
+      "competencyId": "PERSONAL_SOCIAL_I_02",
+      "name": "Convive y participa democráticamente en la búsqueda del bien común",
+      "cycle": "I",
+      "area": "Personal Social",
+      "sourceDocument": "Programa Curricular de Educación Inicial — MINEDU, 2017",
+      "sourcePages": [
+        {
+          "pdfPage": 83,
+          "printedPage": 81,
+          "textAvailable": true,
+          "charCount": 1658
+        },
+        {
+          "pdfPage": 84,
+          "printedPage": 1,
+          "textAvailable": true,
+          "charCount": 1173
+        },
+        {
+          "pdfPage": 85,
+          "printedPage": 1,
+          "textAvailable": true,
+          "charCount": 5304
+        },
+        {
+          "pdfPage": 86,
+          "printedPage": 84,
+          "textAvailable": true,
+          "charCount": 1951
+        }
+      ],
+      "evidenceStatus": "located-text-extracted; curricular-structure-review-required",
+      "limitations": [
+        "La extracción de texto no conserva necesariamente la disposición de columnas/tablas.",
+        "No se asignan desempeños a edades sin cotejo visual de la página fuente.",
+        "La localización de una sección no equivale a verificación curricular."
+      ]
+    },
+    {
+      "competencyId": "PERSONAL_SOCIAL_II_03",
+      "name": "Construye su identidad, como persona humana, amada por Dios, digna, libre y trascendente",
+      "cycle": "II",
+      "area": "Personal Social",
+      "sourceDocument": "Programa Curricular de Educación Inicial — MINEDU, 2017",
+      "sourcePages": [
+        {
+          "pdfPage": 91,
+          "printedPage": 89,
+          "textAvailable": true,
+          "charCount": 2271
+        },
+        {
+          "pdfPage": 92,
+          "printedPage": 1,
+          "textAvailable": true,
+          "charCount": 1295
+        },
+        {
+          "pdfPage": 93,
+          "printedPage": 1,
+          "textAvailable": true,
+          "charCount": 3630
+        },
+        {
+          "pdfPage": 94,
+          "printedPage": 92,
+          "textAvailable": true,
+          "charCount": 2210
+        }
+      ],
+      "evidenceStatus": "located-text-extracted; curricular-structure-review-required",
+      "limitations": [
+        "La extracción de texto no conserva necesariamente la disposición de columnas/tablas.",
+        "No se asignan desempeños a edades sin cotejo visual de la página fuente.",
+        "La localización de una sección no equivale a verificación curricular."
+      ]
+    },
+    {
+      "competencyId": "PSICOMOTRIZ_I_01",
+      "name": "Se desenvuelve de manera autónoma a través de su motricidad",
+      "cycle": "I",
+      "area": "Psicomotriz",
+      "sourceDocument": "Programa Curricular de Educación Inicial — MINEDU, 2017",
+      "sourcePages": [
+        {
+          "pdfPage": 101,
+          "printedPage": 99,
+          "textAvailable": true,
+          "charCount": 3112
+        },
+        {
+          "pdfPage": 102,
+          "printedPage": 100,
+          "textAvailable": true,
+          "charCount": 1439
+        },
+        {
+          "pdfPage": 103,
+          "printedPage": 1,
+          "textAvailable": true,
+          "charCount": 3966
+        },
+        {
+          "pdfPage": 104,
+          "printedPage": 102,
+          "textAvailable": true,
+          "charCount": 2683
+        }
+      ],
+      "evidenceStatus": "located-text-extracted; curricular-structure-review-required",
+      "limitations": [
+        "La extracción de texto no conserva necesariamente la disposición de columnas/tablas.",
+        "No se asignan desempeños a edades sin cotejo visual de la página fuente.",
+        "La localización de una sección no equivale a verificación curricular."
+      ]
+    },
+    {
+      "competencyId": "COMUNICACION_I_01",
+      "name": "Se comunica oralmente en su lengua materna",
+      "cycle": "I",
+      "area": "Comunicación",
+      "sourceDocument": "Programa Curricular de Educación Inicial — MINEDU, 2017",
+      "sourcePages": [
+        {
+          "pdfPage": 114,
+          "printedPage": 112,
+          "textAvailable": true,
+          "charCount": 3544
+        },
+        {
+          "pdfPage": 115,
+          "printedPage": 113,
+          "textAvailable": true,
+          "charCount": 49
+        },
+        {
+          "pdfPage": 116,
+          "printedPage": 1,
+          "textAvailable": true,
+          "charCount": 1702
+        },
+        {
+          "pdfPage": 117,
+          "printedPage": 4,
+          "textAvailable": true,
+          "charCount": 5975
+        },
+        {
+          "pdfPage": 118,
+          "printedPage": 116,
+          "textAvailable": true,
+          "charCount": 2755
+        }
+      ],
+      "evidenceStatus": "located-text-extracted; curricular-structure-review-required",
+      "limitations": [
+        "La extracción de texto no conserva necesariamente la disposición de columnas/tablas.",
+        "No se asignan desempeños a edades sin cotejo visual de la página fuente.",
+        "La localización de una sección no equivale a verificación curricular."
+      ]
+    },
+    {
+      "competencyId": "DESCUBRIMIENTO_DEL_MUNDO_I_03",
+      "name": "Indaga mediante métodos científicos para construir sus conocimientos",
+      "cycle": "I",
+      "area": "Descubrimiento del Mundo",
+      "sourceDocument": "Programa Curricular de Educación Inicial — MINEDU, 2017",
+      "sourcePages": [
+        {
+          "pdfPage": 153,
+          "printedPage": 151,
+          "textAvailable": true,
+          "charCount": 1934
+        },
+        {
+          "pdfPage": 154,
+          "printedPage": 152,
+          "textAvailable": true,
+          "charCount": 1221
+        },
+        {
+          "pdfPage": 155,
+          "printedPage": 1,
+          "textAvailable": true,
+          "charCount": 4303
+        },
+        {
+          "pdfPage": 156,
+          "printedPage": 154,
+          "textAvailable": true,
+          "charCount": 2096
+        }
+      ],
+      "evidenceStatus": "located-text-extracted; curricular-structure-review-required",
+      "limitations": [
+        "La extracción de texto no conserva necesariamente la disposición de columnas/tablas.",
+        "No se asignan desempeños a edades sin cotejo visual de la página fuente.",
+        "La localización de una sección no equivale a verificación curricular."
+      ]
+    },
+    {
+      "competencyId": "DESCUBRIMIENTO_DEL_MUNDO_I_01",
+      "name": "Resuelve problemas de cantidad",
+      "cycle": "I",
+      "area": "Descubrimiento del Mundo",
+      "sourceDocument": "Programa Curricular de Educación Inicial — MINEDU, 2017",
+      "sourcePages": [
+        {
+          "pdfPage": 159,
+          "printedPage": 157,
+          "textAvailable": true,
+          "charCount": 1862
+        },
+        {
+          "pdfPage": 160,
+          "printedPage": 158,
+          "textAvailable": true,
+          "charCount": 1422
+        },
+        {
+          "pdfPage": 161,
+          "printedPage": 1,
+          "textAvailable": true,
+          "charCount": 7581
+        },
+        {
+          "pdfPage": 162,
+          "printedPage": 160,
+          "textAvailable": true,
+          "charCount": 2002
+        }
+      ],
+      "evidenceStatus": "located-text-extracted; curricular-structure-review-required",
+      "limitations": [
+        "La extracción de texto no conserva necesariamente la disposición de columnas/tablas.",
+        "No se asignan desempeños a edades sin cotejo visual de la página fuente.",
+        "La localización de una sección no equivale a verificación curricular."
+      ]
+    },
+    {
+      "competencyId": "DESCUBRIMIENTO_DEL_MUNDO_I_02",
+      "name": "Resuelve problemas de forma, movimiento y localización",
+      "cycle": "I",
+      "area": "Descubrimiento del Mundo",
+      "sourceDocument": "Programa Curricular de Educación Inicial — MINEDU, 2017",
+      "sourcePages": [
+        {
+          "pdfPage": 165,
+          "printedPage": 163,
+          "textAvailable": true,
+          "charCount": 1823
+        },
+        {
+          "pdfPage": 166,
+          "printedPage": 164,
+          "textAvailable": true,
+          "charCount": 1296
+        },
+        {
+          "pdfPage": 167,
+          "printedPage": 1,
+          "textAvailable": true,
+          "charCount": 6768
+        },
+        {
+          "pdfPage": 168,
+          "printedPage": 166,
+          "textAvailable": true,
+          "charCount": 2300
+        }
+      ],
+      "evidenceStatus": "located-text-extracted; curricular-structure-review-required",
+      "limitations": [
+        "La extracción de texto no conserva necesariamente la disposición de columnas/tablas.",
+        "No se asignan desempeños a edades sin cotejo visual de la página fuente.",
+        "La localización de una sección no equivale a verificación curricular."
+      ]
+    },
+    {
+      "competencyId": "COMUNICACION_II_02",
+      "name": "Lee diversos tipos de textos escritos en lengua materna",
+      "cycle": "II",
+      "area": "Comunicación",
+      "sourceDocument": "Programa Curricular de Educación Inicial — MINEDU, 2017",
+      "sourcePages": [
+        {
+          "pdfPage": 122,
+          "printedPage": 120,
+          "textAvailable": true,
+          "charCount": 2841
+        },
+        {
+          "pdfPage": 123,
+          "printedPage": 121,
+          "textAvailable": true,
+          "charCount": 49
+        },
+        {
+          "pdfPage": 124,
+          "printedPage": 122,
+          "textAvailable": true,
+          "charCount": 1255
+        }
+      ],
+      "evidenceStatus": "located-text-extracted; curricular-structure-review-required",
+      "limitations": [
+        "La extracción de texto no conserva necesariamente la disposición de columnas/tablas.",
+        "No se asignan desempeños a edades sin cotejo visual de la página fuente.",
+        "La localización de una sección no equivale a verificación curricular."
+      ]
+    },
+    {
+      "competencyId": "COMUNICACION_II_03",
+      "name": "Escribe diversos tipos de textos en su lengua materna",
+      "cycle": "II",
+      "area": "Comunicación",
+      "sourceDocument": "Programa Curricular de Educación Inicial — MINEDU, 2017",
+      "sourcePages": [
+        {
+          "pdfPage": 128,
+          "printedPage": 126,
+          "textAvailable": true,
+          "charCount": 3307
+        },
+        {
+          "pdfPage": 129,
+          "printedPage": 127,
+          "textAvailable": true,
+          "charCount": 49
+        },
+        {
+          "pdfPage": 130,
+          "printedPage": 128,
+          "textAvailable": true,
+          "charCount": 3604
+        }
+      ],
+      "evidenceStatus": "located-text-extracted; curricular-structure-review-required",
+      "limitations": [
+        "La extracción de texto no conserva necesariamente la disposición de columnas/tablas.",
+        "No se asignan desempeños a edades sin cotejo visual de la página fuente.",
+        "La localización de una sección no equivale a verificación curricular."
+      ]
+    },
+    {
+      "competencyId": "COMUNICACION_II_04",
+      "name": "Crea proyectos desde los lenguajes artísticos",
+      "cycle": "II",
+      "area": "Comunicación",
+      "sourceDocument": "Programa Curricular de Educación Inicial — MINEDU, 2017",
+      "sourcePages": [
+        {
+          "pdfPage": 134,
+          "printedPage": 132,
+          "textAvailable": true,
+          "charCount": 2935
+        },
+        {
+          "pdfPage": 135,
+          "printedPage": 133,
+          "textAvailable": true,
+          "charCount": 98
+        },
+        {
+          "pdfPage": 136,
+          "printedPage": 134,
+          "textAvailable": true,
+          "charCount": 1197
+        }
+      ],
+      "evidenceStatus": "located-text-extracted; curricular-structure-review-required",
+      "limitations": [
+        "La extracción de texto no conserva necesariamente la disposición de columnas/tablas.",
+        "No se asignan desempeños a edades sin cotejo visual de la página fuente.",
+        "La localización de una sección no equivale a verificación curricular."
+      ]
+    },
+    {
+      "competencyId": "CASTELLANO_SEGUNDA_LENGUA_II_01",
+      "name": "Se comunica oralmente en castellano como segunda lengua",
+      "cycle": "II",
+      "area": "Castellano como segunda lengua",
+      "sourceDocument": "Programa Curricular de Educación Inicial — MINEDU, 2017",
+      "sourcePages": [
+        {
+          "pdfPage": 145,
+          "printedPage": 143,
+          "textAvailable": true,
+          "charCount": 1958
+        },
+        {
+          "pdfPage": 146,
+          "printedPage": 144,
+          "textAvailable": true,
+          "charCount": 1377
+        },
+        {
+          "pdfPage": 147,
+          "printedPage": 145,
+          "textAvailable": true,
+          "charCount": 4088
+        },
+        {
+          "pdfPage": 148,
+          "printedPage": 146,
+          "textAvailable": true,
+          "charCount": 2494
+        }
+      ],
+      "evidenceStatus": "located-text-extracted; curricular-structure-review-required",
+      "limitations": [
+        "La extracción de texto no conserva necesariamente la disposición de columnas/tablas.",
+        "No se asignan desempeños a edades sin cotejo visual de la página fuente.",
+        "La localización de una sección no equivale a verificación curricular."
+      ]
+    },
+    {
+      "competencyId": "CIENCIA_TECNOLOGIA_II_01",
+      "name": "Indaga mediante métodos científicos para construir sus conocimientos",
+      "cycle": "II",
+      "area": "Ciencia y Tecnología",
+      "sourceDocument": "Programa Curricular de Educación Inicial — MINEDU, 2017",
+      "sourcePages": [
+        {
+          "pdfPage": 189,
+          "printedPage": 187,
+          "textAvailable": true,
+          "charCount": 2542
+        },
+        {
+          "pdfPage": 190,
+          "printedPage": 188,
+          "textAvailable": true,
+          "charCount": 1265
+        },
+        {
+          "pdfPage": 191,
+          "printedPage": 1,
+          "textAvailable": true,
+          "charCount": 4325
+        },
+        {
+          "pdfPage": 192,
+          "printedPage": 190,
+          "textAvailable": true,
+          "charCount": 2129
+        }
+      ],
+      "evidenceStatus": "located-text-extracted; curricular-structure-review-required",
+      "limitations": [
+        "La extracción de texto no conserva necesariamente la disposición de columnas/tablas.",
+        "No se asignan desempeños a edades sin cotejo visual de la página fuente.",
+        "La localización de una sección no equivale a verificación curricular."
+      ]
+    },
+    {
+      "competencyId": "MATEMATICA_II_01",
+      "name": "Resuelve problemas de cantidad",
+      "cycle": "II",
+      "area": "Matemática",
+      "sourceDocument": "Programa Curricular de Educación Inicial — MINEDU, 2017",
+      "sourcePages": [
+        {
+          "pdfPage": 173,
+          "printedPage": 171,
+          "textAvailable": true,
+          "charCount": 2974
+        },
+        {
+          "pdfPage": 174,
+          "printedPage": 1,
+          "textAvailable": true,
+          "charCount": 1469
+        },
+        {
+          "pdfPage": 175,
+          "printedPage": 1,
+          "textAvailable": true,
+          "charCount": 7596
+        },
+        {
+          "pdfPage": 176,
+          "printedPage": 174,
+          "textAvailable": true,
+          "charCount": 2409
+        }
+      ],
+      "evidenceStatus": "located-text-extracted; curricular-structure-review-required",
+      "limitations": [
+        "La extracción de texto no conserva necesariamente la disposición de columnas/tablas.",
+        "No se asignan desempeños a edades sin cotejo visual de la página fuente.",
+        "La localización de una sección no equivale a verificación curricular."
+      ]
+    },
+    {
+      "competencyId": "MATEMATICA_II_02",
+      "name": "Resuelve problemas de forma, movimiento y localización",
+      "cycle": "II",
+      "area": "Matemática",
+      "sourceDocument": "Programa Curricular de Educación Inicial — MINEDU, 2017",
+      "sourcePages": [
+        {
+          "pdfPage": 179,
+          "printedPage": null,
+          "textAvailable": true,
+          "charCount": 2656
+        },
+        {
+          "pdfPage": 180,
+          "printedPage": 1,
+          "textAvailable": true,
+          "charCount": 1253
+        },
+        {
+          "pdfPage": 181,
+          "printedPage": 1,
+          "textAvailable": true,
+          "charCount": 6740
+        },
+        {
+          "pdfPage": 182,
+          "printedPage": 180,
+          "textAvailable": true,
+          "charCount": 2208
+        }
+      ],
+      "evidenceStatus": "located-text-extracted; curricular-structure-review-required",
+      "limitations": [
+        "La extracción de texto no conserva necesariamente la disposición de columnas/tablas.",
+        "No se asignan desempeños a edades sin cotejo visual de la página fuente.",
+        "La localización de una sección no equivale a verificación curricular."
+      ]
+    },
+    {
+      "competencyId": "TRANSVERSAL_TIC_II",
+      "name": "Se desenvuelve en los entornos virtuales generados por las TIC",
+      "cycle": "transversal",
+      "area": "Competencias transversales",
+      "sourceDocument": "Programa Curricular de Educación Inicial — MINEDU, 2017",
+      "sourcePages": [
+        {
+          "pdfPage": 202,
+          "printedPage": 200,
+          "textAvailable": true,
+          "charCount": 2180
+        },
+        {
+          "pdfPage": 203,
+          "printedPage": 201,
+          "textAvailable": true,
+          "charCount": 49
+        },
+        {
+          "pdfPage": 204,
+          "printedPage": 202,
+          "textAvailable": true,
+          "charCount": 1224
+        },
+        {
+          "pdfPage": 205,
+          "printedPage": 1,
+          "textAvailable": true,
+          "charCount": 2262
+        },
+        {
+          "pdfPage": 206,
+          "printedPage": 204,
+          "textAvailable": true,
+          "charCount": 1626
+        }
+      ],
+      "evidenceStatus": "located-text-extracted; curricular-structure-review-required",
+      "limitations": [
+        "La extracción de texto no conserva necesariamente la disposición de columnas/tablas.",
+        "No se asignan desempeños a edades sin cotejo visual de la página fuente.",
+        "La localización de una sección no equivale a verificación curricular."
+      ]
+    },
+    {
+      "competencyId": "TRANSVERSAL_AUTONOMOUS_II",
+      "name": "Gestiona su aprendizaje de manera autónoma",
+      "cycle": "transversal",
+      "area": "Competencias transversales",
+      "sourceDocument": "Programa Curricular de Educación Inicial — MINEDU, 2017",
+      "sourcePages": [
+        {
+          "pdfPage": 209,
+          "printedPage": 207,
+          "textAvailable": true,
+          "charCount": 2759
+        },
+        {
+          "pdfPage": 210,
+          "printedPage": 208,
+          "textAvailable": true,
+          "charCount": 1162
+        },
+        {
+          "pdfPage": 211,
+          "printedPage": 1,
+          "textAvailable": true,
+          "charCount": 5477
+        },
+        {
+          "pdfPage": 212,
+          "printedPage": 210,
+          "textAvailable": true,
+          "charCount": 3062
+        }
+      ],
+      "evidenceStatus": "located-text-extracted; curricular-structure-review-required",
+      "limitations": [
+        "La extracción de texto no conserva necesariamente la disposición de columnas/tablas.",
+        "No se asignan desempeños a edades sin cotejo visual de la página fuente.",
+        "La localización de una sección no equivale a verificación curricular."
+      ]
+    },
+    {
+      "competencyId": "PERSONAL_SOCIAL_II_01",
+      "name": "Construye su identidad",
+      "cycle": "II",
+      "area": "Personal Social",
+      "sourceDocument": "Programa Curricular de Educación Inicial — MINEDU, 2017",
+      "sourcePages": [
+        {
+          "pdfPage": 75,
+          "printedPage": 73,
+          "textAvailable": true,
+          "charCount": 2313
+        },
+        {
+          "pdfPage": 76,
+          "printedPage": 1,
+          "textAvailable": true,
+          "charCount": 1333
+        },
+        {
+          "pdfPage": 77,
+          "printedPage": 1,
+          "textAvailable": true,
+          "charCount": 7320
+        },
+        {
+          "pdfPage": 78,
+          "printedPage": 76,
+          "textAvailable": true,
+          "charCount": 3848
+        },
+        {
+          "pdfPage": 79,
+          "printedPage": 77,
+          "textAvailable": true,
+          "charCount": 3111
+        },
+        {
+          "pdfPage": 80,
+          "printedPage": 78,
+          "textAvailable": true,
+          "charCount": 2760
+        },
+        {
+          "pdfPage": 81,
+          "printedPage": 79,
+          "textAvailable": true,
+          "charCount": 3181
+        }
+      ],
+      "evidenceStatus": "located-text-extracted; curricular-structure-review-required",
+      "limitations": [
+        "La extracción de texto no conserva necesariamente la disposición de columnas/tablas.",
+        "No se asignan desempeños a edades sin cotejo visual de la página fuente.",
+        "La localización de una sección no equivale a verificación curricular."
+      ]
+    },
+    {
+      "competencyId": "PERSONAL_SOCIAL_II_02",
+      "name": "Convive y participa democráticamente en la búsqueda del bien común",
+      "cycle": "II",
+      "area": "Personal Social",
+      "sourceDocument": "Programa Curricular de Educación Inicial — MINEDU, 2017",
+      "sourcePages": [
+        {
+          "pdfPage": 83,
+          "printedPage": 81,
+          "textAvailable": true,
+          "charCount": 1658
+        },
+        {
+          "pdfPage": 84,
+          "printedPage": 1,
+          "textAvailable": true,
+          "charCount": 1173
+        },
+        {
+          "pdfPage": 85,
+          "printedPage": 1,
+          "textAvailable": true,
+          "charCount": 5304
+        },
+        {
+          "pdfPage": 86,
+          "printedPage": 84,
+          "textAvailable": true,
+          "charCount": 1951
+        },
+        {
+          "pdfPage": 87,
+          "printedPage": 85,
+          "textAvailable": true,
+          "charCount": 1038
+        },
+        {
+          "pdfPage": 88,
+          "printedPage": 86,
+          "textAvailable": true,
+          "charCount": 1545
+        },
+        {
+          "pdfPage": 89,
+          "printedPage": 87,
+          "textAvailable": true,
+          "charCount": 2430
+        }
+      ],
+      "evidenceStatus": "located-text-extracted; curricular-structure-review-required",
+      "limitations": [
+        "La extracción de texto no conserva necesariamente la disposición de columnas/tablas.",
+        "No se asignan desempeños a edades sin cotejo visual de la página fuente.",
+        "La localización de una sección no equivale a verificación curricular."
+      ]
+    },
+    {
+      "competencyId": "PSICOMOTRIZ_II_01",
+      "name": "Se desenvuelve de manera autónoma a través de su motricidad",
+      "cycle": "II",
+      "area": "Psicomotriz",
+      "sourceDocument": "Programa Curricular de Educación Inicial — MINEDU, 2017",
+      "sourcePages": [
+        {
+          "pdfPage": 101,
+          "printedPage": 99,
+          "textAvailable": true,
+          "charCount": 3112
+        },
+        {
+          "pdfPage": 102,
+          "printedPage": 100,
+          "textAvailable": true,
+          "charCount": 1439
+        },
+        {
+          "pdfPage": 103,
+          "printedPage": 1,
+          "textAvailable": true,
+          "charCount": 3966
+        },
+        {
+          "pdfPage": 104,
+          "printedPage": 102,
+          "textAvailable": true,
+          "charCount": 2683
+        },
+        {
+          "pdfPage": 105,
+          "printedPage": 103,
+          "textAvailable": true,
+          "charCount": 2058
+        },
+        {
+          "pdfPage": 106,
+          "printedPage": 104,
+          "textAvailable": true,
+          "charCount": 2236
+        },
+        {
+          "pdfPage": 107,
+          "printedPage": 105,
+          "textAvailable": true,
+          "charCount": 3395
+        },
+        {
+          "pdfPage": 108,
+          "printedPage": 106,
+          "textAvailable": true,
+          "charCount": 3154
+        }
+      ],
+      "evidenceStatus": "located-text-extracted; curricular-structure-review-required",
+      "limitations": [
+        "La extracción de texto no conserva necesariamente la disposición de columnas/tablas.",
+        "No se asignan desempeños a edades sin cotejo visual de la página fuente.",
+        "La localización de una sección no equivale a verificación curricular."
+      ]
+    },
+    {
+      "competencyId": "COMUNICACION_II_01",
+      "name": "Se comunica oralmente en su lengua materna",
+      "cycle": "II",
+      "area": "Comunicación",
+      "sourceDocument": "Programa Curricular de Educación Inicial — MINEDU, 2017",
+      "sourcePages": [
+        {
+          "pdfPage": 114,
+          "printedPage": 112,
+          "textAvailable": true,
+          "charCount": 3544
+        },
+        {
+          "pdfPage": 115,
+          "printedPage": 113,
+          "textAvailable": true,
+          "charCount": 49
+        },
+        {
+          "pdfPage": 116,
+          "printedPage": 1,
+          "textAvailable": true,
+          "charCount": 1702
+        },
+        {
+          "pdfPage": 117,
+          "printedPage": 4,
+          "textAvailable": true,
+          "charCount": 5975
+        },
+        {
+          "pdfPage": 118,
+          "printedPage": 116,
+          "textAvailable": true,
+          "charCount": 2755
+        },
+        {
+          "pdfPage": 119,
+          "printedPage": 117,
+          "textAvailable": true,
+          "charCount": 1768
+        },
+        {
+          "pdfPage": 120,
+          "printedPage": 118,
+          "textAvailable": true,
+          "charCount": 2996
+        },
+        {
+          "pdfPage": 121,
+          "printedPage": 119,
+          "textAvailable": true,
+          "charCount": 3757
+        },
+        {
+          "pdfPage": 122,
+          "printedPage": 120,
+          "textAvailable": true,
+          "charCount": 2841
+        }
+      ],
+      "evidenceStatus": "located-text-extracted; curricular-structure-review-required",
+      "limitations": [
+        "La extracción de texto no conserva necesariamente la disposición de columnas/tablas.",
+        "No se asignan desempeños a edades sin cotejo visual de la página fuente.",
+        "La localización de una sección no equivale a verificación curricular."
+      ]
+    }
+  ],
+  "counts": {
+    "areaCompetencyRecords": 19,
+    "transversalRecords": 2,
+    "evidenceRecords": 21
+  },
+  "status": "source-location-stage; not curriculum-verified"
+}

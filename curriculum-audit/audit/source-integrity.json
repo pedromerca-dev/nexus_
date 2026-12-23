@@ -1,0 +1,15 @@
+{
+  "status": "source-audit",
+  "source_pdf": "programa-curricular-educacion-inicial(1).pdf",
+  "pdf_pages": 256,
+  "extracted_physical_pages": [
+    70,
+    210
+  ],
+  "pages_extracted": 141,
+  "nonempty_pages": 137,
+  "original_primary_catalog_must_not_be_reused": true,
+  "catalog_path_in_original_project": "src/lib/cneb-catalog.json",
+  "catalog_declared_title": "Programa Curricular de Educación Primaria",
+  "installable": false
+}

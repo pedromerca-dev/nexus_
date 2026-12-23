@@ -1,0 +1,164 @@
+{
+  "type": "object",
+  "required": [
+    "id",
+    "name",
+    "areaId",
+    "areaName",
+    "level",
+    "cycle",
+    "capacities",
+    "standard",
+    "performancesByAge",
+    "sourceRef",
+    "verificationStatus"
+  ],
+  "properties": {
+    "id": {
+      "type": "string"
+    },
+    "name": {
+      "type": "string"
+    },
+    "areaId": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "areaName": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "level": {
+      "const": "Inicial"
+    },
+    "cycle": {
+      "enum": [
+        "I",
+        "II"
+      ]
+    },
+    "isTransversal": {
+      "type": "boolean"
+    },
+    "ageBands": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "capacities": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "name"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "verificationStatus": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "standard": {
+      "type": "object",
+      "required": [
+        "text",
+        "verificationStatus",
+        "sourceRef"
+      ],
+      "properties": {
+        "text": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "verificationStatus": {
+          "type": "string"
+        },
+        "sourceRef": {
+          "$ref": "#/$defs/sourceRef"
+        }
+      }
+    },
+    "performancesByAge": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/performance"
+      }
+    },
+    "sourceRef": {
+      "$ref": "#/$defs/sourceRef"
+    },
+    "verificationStatus": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": true,
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://nexus.local/schemas/inicial/competencia.schema.json",
+  "$defs": {
+    "sourceRef": {
+      "type": "object",
+      "required": [
+        "document",
+        "printedPage"
+      ],
+      "properties": {
+        "document": {
+          "type": "string"
+        },
+        "printedPage": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "pdfPage": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "performance": {
+      "type": "object",
+      "required": [
+        "age",
+        "text",
+        "sourceRef",
+        "verificationStatus"
+      ],
+      "properties": {
+        "age": {
+          "type": "string"
+        },
+        "text": {
+          "type": "string"
+        },
+        "example": {
+          "type": "string"
+        },
+        "sourceRef": {
+          "$ref": "#/$defs/sourceRef"
+        },
+        "verificationStatus": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

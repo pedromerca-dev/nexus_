@@ -1,0 +1,81 @@
+{
+  "type": "object",
+  "required": [
+    "age",
+    "text",
+    "sourceRef",
+    "verificationStatus"
+  ],
+  "properties": {
+    "age": {
+      "type": "string"
+    },
+    "text": {
+      "type": "string"
+    },
+    "example": {
+      "type": "string"
+    },
+    "sourceRef": {
+      "$ref": "#/$defs/sourceRef"
+    },
+    "verificationStatus": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://nexus.local/schemas/inicial/desempeno.schema.json",
+  "$defs": {
+    "sourceRef": {
+      "type": "object",
+      "required": [
+        "document",
+        "printedPage"
+      ],
+      "properties": {
+        "document": {
+          "type": "string"
+        },
+        "printedPage": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "pdfPage": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "performance": {
+      "type": "object",
+      "required": [
+        "age",
+        "text",
+        "sourceRef",
+        "verificationStatus"
+      ],
+      "properties": {
+        "age": {
+          "type": "string"
+        },
+        "text": {
+          "type": "string"
+        },
+        "example": {
+          "type": "string"
+        },
+        "sourceRef": {
+          "$ref": "#/$defs/sourceRef"
+        },
+        "verificationStatus": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

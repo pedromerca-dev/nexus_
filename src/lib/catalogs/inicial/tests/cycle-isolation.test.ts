@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { getInicialCatalog } from '../catalog.adapter.ts';
+import { getInicialCatalog, getInicialTransversalCompetencies } from '../catalog.adapter.ts';
 const c1 = getInicialCatalog('I');
 const c2 = getInicialCatalog('II');
 assert.ok(c1.competencies.every((x) => x.cycle === 'I'));
@@ -8,8 +8,7 @@ assert.ok(c1.areas.every((x) => x.cycle === 'I'));
 assert.ok(c2.areas.every((x) => x.cycle === 'II'));
 assert.equal(c1.service, 'Cuna');
 assert.equal(c2.service, 'Jardín');
-assert.equal(c1.transversalCompetencies.length, 0);
-assert.equal(c2.transversalCompetencies.length, 2);
-assert.ok([...c1.competencies, ...c2.competencies].every((x) => !x.isTransversal));
-assert.ok([...c1.transversalCompetencies, ...c2.transversalCompetencies].every((x) => x.isTransversal));
+assert.equal(c1.competencies.some((x) => x.isTransversal), false);
+assert.equal(getInicialTransversalCompetencies().length, 2);
+assert.ok(getInicialTransversalCompetencies().every((x) => x.isTransversal));
 console.log('OK: aislamiento entre Ciclo I, Ciclo II y competencias transversales.');
