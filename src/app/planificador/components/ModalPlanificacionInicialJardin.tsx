@@ -1,0 +1,834 @@
+'use client';
+
+import React, { useEffect, useMemo, useState } from 'react';
+import {
+  AlertCircle,
+  ArrowLeft,
+  ArrowRight,
+  BookOpen,
+  Building2,
+  Calendar,
+  Check,
+  Eraser,
+  FileText,
+  Info,
+  Lightbulb,
+  Loader2,
+  Sparkles,
+  X,
+} from 'lucide-react';
+import { NexusLogo } from './NexusLogo';
+import {
+  getInicialCatalog,
+  getInicialPerformanceAbsences,
+  getInicialPerformancesByAge,
+  getInicialTransversalCompetencies,
+  type InicialAgeCycleII,
+} from '../../../lib/catalogs/inicial/catalog.adapter';
+import type {
+  JardinPlanningInputV1,
+  TipoDocumentoJardin,
+} from '../../../lib/contracts/inicial/jardin-planning.types';
+
+export interface ModalPlanificacionInicialJardinProps {
+  abierto: boolean;
+  onCerrar: () => void;
+  tipoInicial?: TipoDocumentoJardin;
+  isGenerating: boolean;
+  onGenerar: (payload: JardinPlanningInputV1) => Promise<void> | void;
+}
+
+const EDADES_CICLO_II: InicialAgeCycleII[] = ['3 años', '4 años', '5 años'];
+const TIPOS_DOC: Array<{ valor: TipoDocumentoJardin; etiqueta: string; descripcion: string }> = [
+  { valor: 'PCA', etiqueta: 'PCA', descripcion: 'Planificación Curricular Anual' },
+  { valor: 'UNIDAD', etiqueta: 'Unidad Didáctica', descripcion: 'Proyecto o unidad independiente' },
+  { valor: 'SESION', etiqueta: 'Sesión', descripcion: 'Actividad diaria independiente' },
+];
+
+const PASOS = [
+  { num: 1 as const, label: 'Configuración', sub: 'Tipo, edad y área' },
+  { num: 2 as const, label: 'CNEB Inicial', sub: 'Competencias y edad' },
+  { num: 3 as const, label: 'Institución', sub: 'Datos de la I.E.I.' },
+  { num: 4 as const, label: 'Contexto', sub: 'Aula y necesidades' },
+];
+
+const INPUT_CLASS =
+  'w-full px-3.5 py-2.5 bg-white border border-[#E5EAF3] rounded-lg text-xs sm:text-sm text-[#101D49] focus:outline-none focus:border-[#2457E8] focus:ring-2 focus:ring-[#2457E8]/20 disabled:opacity-60 transition-all';
+
+export const ModalPlanificacionInicialJardin: React.FC<ModalPlanificacionInicialJardinProps> = ({
+  abierto,
+  onCerrar,
+  tipoInicial = 'PCA',
+  isGenerating,
+  onGenerar,
+}) => {
+  const catalog = useMemo(() => getInicialCatalog('II'), []);
+  const transversales = useMemo(() => getInicialTransversalCompetencies(), []);
+
+  const [paso, setPaso] = useState<1 | 2 | 3 | 4>(1);
+  const [tipoDocumento, setTipoDocumento] = useState<TipoDocumentoJardin>(tipoInicial);
+  const [edad, setEdad] = useState<InicialAgeCycleII>('4 años');
+  const [areaId, setAreaId] = useState<string>(catalog.areas[0]?.id || 'PERSONAL_SOCIAL_II');
+  const [periodo, setPeriodo] = useState<string>('');
+  const [selectedCompIds, setSelectedCompIds] = useState<string[]>([]);
+  const [capsByComp, setCapsByComp] = useState<Record<string, string[]>>({});
+  const [selectedTransIds, setSelectedTransIds] = useState<string[]>([]);
+
+  const [institucion, setInstitucion] = useState('');
+  const [dre, setDre] = useState('');
+  const [ugel, setUgel] = useState('');
+  const [docente, setDocente] = useState('');
+  const [director, setDirector] = useState('');
+
+  const [contexto, setContexto] = useState('');
+  const [necesidades, setNecesidades] = useState('');
+  const [detalles, setDetalles] = useState({
+    titulo: '',
+    duracion: '',
+    situacionSignificativa: '',
+    proposito: '',
+    producto: '',
+    evidencia: '',
+    instrumento: '',
+    recursos: '',
+  });
+  const [errores, setErrores] = useState<string[]>([]);
+
+  useEffect(() => {
+    if (abierto) {
+      setTipoDocumento(tipoInicial);
+      setPaso(1);
+      setErrores([]);
+    }
+  }, [abierto, tipoInicial]);
+
+  const areaActual = useMemo(
+    () => catalog.areas.find((a) => a.id === areaId) || catalog.areas[0],
+    [catalog.areas, areaId]
+  );
+
+  const competenciasDelArea = useMemo(
+    () => catalog.competencies.filter((c) => c.areaId === areaActual?.id),
+    [catalog.competencies, areaActual]
+  );
+
+  useEffect(() => {
+    setSelectedCompIds([]);
+    setCapsByComp({});
+  }, [areaId, edad]);
+
+  if (!abierto) return null;
+
+  const toggleCompetencia = (compId: string) => {
+    const comp = competenciasDelArea.find((c) => c.id === compId);
+    if (!comp) return;
+    setSelectedCompIds((prev) => {
+      if (prev.includes(compId)) {
+        setCapsByComp((curr) => {
+          const next = { ...curr };
+          delete next[compId];
+          return next;
+        });
+        return prev.filter((id) => id !== compId);
+      }
+      setCapsByComp((curr) => ({
+        ...curr,
+        [compId]: comp.capacities.map((cap) => cap.name),
+      }));
+      return [...prev, compId];
+    });
+  };
+
+  const toggleCapacidad = (compId: string, capName: string) => {
+    setCapsByComp((curr) => {
+      const actual = curr[compId] || [];
+      return {
+        ...curr,
+        [compId]: actual.includes(capName)
+          ? actual.filter((n) => n !== capName)
+          : [...actual, capName],
+      };
+    });
+  };
+
+  const toggleTransversal = (id: string) => {
+    setSelectedTransIds((prev) =>
+      prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]
+    );
+  };
+
+  const cargarEjemplo = () => {
+    setPeriodo(
+      tipoDocumento === 'PCA'
+        ? 'Año Lectivo 2026 (Flexible por proyectos y juego libre)'
+        : 'Año Lectivo 2026'
+    );
+    setInstitucion('I.E.I. N.° 042 Semillitas de Luz');
+    setDre('DRE Lima Metropolitana');
+    setUgel('UGEL 05 San Juan de Lurigancho');
+    setDocente('Prof. Ana Lucía Quispe Paredes');
+    setDirector('Lic. Rosa Elena Vargas Soto');
+    setContexto(
+      'Aula de Jardín con niños y niñas alegres y curiosos, con acceso a patio con plantas, biblioteca infantil y sectores de juego simbólico, construcción y arte. Las familias participan activamente.'
+    );
+    setNecesidades(
+      'Fortalecer la expresión oral en asamblea, la autorregulación emocional en el juego compartido y la exploración autónoma de materiales naturales y cotidianos.'
+    );
+    setDetalles({
+      titulo:
+        tipoDocumento === 'PCA'
+          ? `Planificación Anual — ${areaActual?.name || 'Inicial'} (${edad})`
+          : tipoDocumento === 'UNIDAD'
+            ? 'Exploramos y cuidamos el jardín de nuestra escuela'
+            : 'Jugamos a clasificar hojas y semillas del patio',
+      duracion: tipoDocumento === 'PCA' ? 'Año lectivo' : tipoDocumento === 'UNIDAD' ? '3 semanas' : '45 minutos',
+      situacionSignificativa:
+        'Durante el juego en el patio, los niños y niñas recogieron hojas secas y semillas preguntándose por qué tienen distintas formas y colores.',
+      proposito: `Acompañar la exploración activa y la expresión libre de los niños y niñas de ${edad} respetando sus ritmos individuales.`,
+      producto: tipoDocumento === 'UNIDAD' ? 'Mesa de exploración sensorial y galería de dibujos infantiles.' : '',
+      evidencia: tipoDocumento === 'SESION' ? 'Observación del juego y producciones libres.' : '',
+      instrumento: 'Cuaderno de campo y lista de cotejo',
+      recursos: 'Hojas secas, cestas de mimbre, lupas plásticas, bloques de madera, crayolas gruesas.',
+    });
+    if (selectedCompIds.length === 0 && competenciasDelArea[0]) {
+      const first = competenciasDelArea[0];
+      setSelectedCompIds([first.id]);
+      setCapsByComp({ [first.id]: first.capacities.map((c) => c.name) });
+    }
+    setErrores([]);
+  };
+
+  const limpiarCampos = () => {
+    setPeriodo('');
+    setInstitucion('');
+    setDre('');
+    setUgel('');
+    setDocente('');
+    setDirector('');
+    setContexto('');
+    setNecesidades('');
+    setDetalles({
+      titulo: '',
+      duracion: '',
+      situacionSignificativa: '',
+      proposito: '',
+      producto: '',
+      evidencia: '',
+      instrumento: '',
+      recursos: '',
+    });
+    setSelectedCompIds([]);
+    setCapsByComp({});
+    setSelectedTransIds([]);
+    setErrores([]);
+  };
+
+  const validarPaso = (p: number): string[] => {
+    const errs: string[] = [];
+    if (p === 1) {
+      if (!areaActual) errs.push('Selecciona un área curricular de Ciclo II.');
+      if (!periodo.trim() || periodo.trim().length < 3) {
+        errs.push('Indica el periodo de planificación.');
+      }
+    }
+    if (p === 2) {
+      if (selectedCompIds.length === 0) {
+        errs.push('Selecciona al menos una competencia del área para Continuar.');
+      } else {
+        for (const id of selectedCompIds) {
+          if ((capsByComp[id] || []).length === 0) {
+            const c = competenciasDelArea.find((x) => x.id === id);
+            errs.push(`Selecciona al menos una capacidad para "${c?.name || id}".`);
+          }
+        }
+      }
+    }
+    if (p === 3) {
+      if (!institucion.trim()) errs.push('Indica el nombre de la I.E.I.');
+      if (!docente.trim()) errs.push('Indica el nombre de la docente responsable.');
+    }
+    if (p === 4) {
+      if (contexto.trim().length < 15) {
+        errs.push('Describe el contexto del aula (mínimo 15 caracteres).');
+      }
+      if (necesidades.trim().length < 15) {
+        errs.push('Describe las necesidades de aprendizaje (mínimo 15 caracteres).');
+      }
+    }
+    return errs;
+  };
+
+  const handleNext = () => {
+    const errs = validarPaso(paso);
+    if (errs.length > 0) {
+      setErrores(errs);
+      return;
+    }
+    setErrores([]);
+    setPaso((prev) => Math.min(4, prev + 1) as 1 | 2 | 3 | 4);
+  };
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    const allErrs = [...validarPaso(1), ...validarPaso(2), ...validarPaso(3), ...validarPaso(4)];
+    if (allErrs.length > 0 || !areaActual) {
+      setErrores(allErrs);
+      return;
+    }
+    setErrores([]);
+
+    const payload: JardinPlanningInputV1 = {
+      tipoDocumento,
+      nivel: 'Inicial',
+      ciclo: 'II',
+      servicio: 'Jardín',
+      edad,
+      areaId: areaActual.id,
+      area: areaActual.name,
+      periodo: periodo.trim(),
+      contexto: contexto.trim(),
+      necesidadesAprendizaje: necesidades.trim(),
+      institucion: institucion.trim(),
+      dre: dre.trim() || 'DRE correspondiente',
+      ugel: ugel.trim() || 'UGEL correspondiente',
+      docente: docente.trim(),
+      director: director.trim() || 'Dirección de la I.E.I.',
+      detallesDocumento: detalles,
+      seleccionCurricularInicial: {
+        catalogId: 'CNEB-INICIAL',
+        catalogVersion: catalog.version,
+        catalogStatus: catalog.status,
+        cycle: 'II',
+        service: 'Jardín',
+        age: edad,
+        areaId: areaActual.id,
+        areaName: areaActual.name,
+        competencies: selectedCompIds.map((compId) => {
+          const comp = competenciasDelArea.find((c) => c.id === compId)!;
+          const perfs = getInicialPerformancesByAge(comp.id, edad);
+          const abs = getInicialPerformanceAbsences(comp.id, edad);
+          return {
+            catalogId: 'CNEB-INICIAL',
+            catalogVersion: catalog.version,
+            cycle: 'II',
+            areaId: areaActual.id,
+            competencyId: comp.id,
+            competencyName: comp.name,
+            age: edad,
+            capacities: capsByComp[compId] || comp.capacities.map((c) => c.name),
+            standardText: comp.standard?.text ?? null,
+            performances: perfs.map((p) => ({
+              text: p.text,
+              ...(p.example ? { example: p.example } : {}),
+              ...(p.printedPage ? { printedPage: p.printedPage } : {}),
+              ...(p.pdfPage !== undefined ? { pdfPage: p.pdfPage } : {}),
+            })),
+            ...(perfs.length === 0 && abs[0]?.note ? { sourceAbsenceNote: abs[0].note } : {}),
+          };
+        }),
+        transversalCompetencyIds: selectedTransIds,
+      },
+    };
+
+    await onGenerar(payload);
+  };
+
+  return (
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 bg-black/60 backdrop-blur-xs overflow-hidden animate-in fade-in duration-200"
+      onClick={(e) => {
+        if (e.target === e.currentTarget && !isGenerating) onCerrar();
+      }}
+    >
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="titulo-modal-jardin"
+        className="bg-white rounded-2xl border border-[#E5EAF3] shadow-xl w-full max-w-6xl h-[min(94dvh,900px)] flex flex-col overflow-hidden"
+        onClick={(e) => e.stopPropagation()}
+      >
+        {/* Cabecera unificada NEXUS */}
+        <div className="px-4 sm:px-6 py-3.5 bg-white border-b border-[#E5EAF3] flex items-start justify-between gap-3 shrink-0">
+          <div className="flex items-start gap-3 min-w-0">
+            <div className="mt-0.5 shrink-0 hidden sm:block">
+              <NexusLogo size="sm" />
+            </div>
+            <div className="min-w-0">
+              <span className="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-[#7654E8]">
+                <Sparkles className="w-3.5 h-3.5 text-[#7654E8]" />
+                <span>Jardín · Educación Inicial · Ciclo II</span>
+              </span>
+              <h2
+                id="titulo-modal-jardin"
+                className="text-base sm:text-lg font-extrabold text-[#101D49] font-display mt-0.5"
+              >
+                Configurador Curricular — Jardín (3, 4 y 5 años)
+              </h2>
+              <p className="mt-0.5 text-xs text-[#64748B] leading-relaxed">
+                Crea de forma independiente tu PCA, Unidad Didáctica o Sesión de Aprendizaje usando exclusivamente el catálogo CNEB-INICIAL Ciclo II.
+              </p>
+              <p className="mt-1 inline-flex items-start gap-1.5 text-[11px] text-[#64748B]">
+                <Info className="w-3.5 h-3.5 shrink-0 mt-0.5 text-[#94A3B8]" />
+                <span>
+                  Catálogo {catalog.catalogId} v{catalog.version} ({catalog.status}): los textos provienen del extracto oficial MINEDU (2017) y se conservan las ausencias oficiales sin fallback a Primaria.
+                </span>
+              </p>
+            </div>
+          </div>
+
+          <button
+            type="button"
+            disabled={isGenerating}
+            onClick={onCerrar}
+            className="p-2 rounded-xl text-[#64748B] hover:text-[#101D49] hover:bg-[#F6F8FC] cursor-pointer disabled:opacity-40 shrink-0"
+            aria-label="Cerrar modal"
+          >
+            <X className="w-5 h-5" />
+          </button>
+        </div>
+
+        {/* Barra de pasos */}
+        <div className="bg-white border-b border-[#E5EAF3] shrink-0">
+          <div className="px-3 sm:px-6 py-2 grid grid-cols-4 gap-1 sm:gap-2">
+            {PASOS.map((item) => {
+              const activo = !isGenerating && paso === item.num;
+              const completado = isGenerating || paso > item.num;
+              const puedeIr = !isGenerating && item.num <= paso;
+              return (
+                <button
+                  key={item.num}
+                  type="button"
+                  disabled={!puedeIr}
+                  onClick={() => puedeIr && setPaso(item.num)}
+                  className={`flex items-center gap-2 rounded-xl px-2.5 py-2 text-left transition-colors ${
+                    activo
+                      ? 'bg-[#2457E8]/8 text-[#101D49]'
+                      : completado
+                        ? 'text-[#101D49] hover:bg-[#F8FAFD] cursor-pointer'
+                        : 'text-[#94A3B8] cursor-not-allowed'
+                  }`}
+                >
+                  <span
+                    className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-[11px] font-bold ${
+                      completado
+                        ? 'bg-[#2457E8] text-white'
+                        : activo
+                          ? 'border-2 border-[#2457E8] text-[#2457E8]'
+                          : 'border border-[#CBD5E1] text-[#94A3B8]'
+                    }`}
+                  >
+                    {completado ? <Check className="h-3.5 w-3.5" /> : item.num}
+                  </span>
+                  <span className="min-w-0 hidden sm:block">
+                    <span className="block text-xs font-bold truncate">{item.label}</span>
+                    <span className="block text-[10px] text-[#64748B] truncate">{item.sub}</span>
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+          <div className="h-0.5 bg-[#EEF2F8]">
+            <div
+              className="h-full bg-[#2457E8] transition-all duration-300"
+              style={{ width: `${(paso / 4) * 100}%` }}
+            />
+          </div>
+        </div>
+
+        {/* Cuerpo */}
+        <form onSubmit={handleSubmit} className="flex-1 flex flex-col min-h-0 overflow-hidden">
+          <div className="flex-1 overflow-y-auto px-4 sm:px-6 py-5 space-y-4">
+            {isGenerating ? (
+              <div className="h-full flex flex-col items-center justify-center text-center py-12 space-y-4">
+                <Loader2 className="h-10 w-10 animate-spin text-[#2457E8]" />
+                <div>
+                  <h3 className="text-base font-bold text-[#101D49]">
+                    Elaborando {tipoDocumento} de Jardín ({edad})…
+                  </h3>
+                  <p className="mt-1 text-xs text-[#64748B] max-w-md">
+                    Alineando propósitos, juego libre, exploración e instrumentos de observación con CNEB-INICIAL Ciclo II.
+                  </p>
+                </div>
+              </div>
+            ) : (
+              <>
+                {errores.length > 0 && (
+                  <div className="rounded-xl border border-amber-200 bg-amber-50 p-3 text-xs text-amber-900 space-y-1">
+                    {errores.map((err, i) => (
+                      <p key={i} className="flex items-start gap-1.5">
+                        <AlertCircle className="h-3.5 w-3.5 shrink-0 mt-0.5" />
+                        <span>{err}</span>
+                      </p>
+                    ))}
+                  </div>
+                )}
+
+                <div className="flex flex-wrap items-center justify-end gap-2">
+                  <button
+                    type="button"
+                    onClick={cargarEjemplo}
+                    className="inline-flex items-center gap-1.5 rounded-lg border border-[#2457E8]/25 bg-[#2457E8]/5 px-3 py-1.5 text-xs font-semibold text-[#2457E8] hover:bg-[#2457E8]/10 cursor-pointer"
+                  >
+                    <Lightbulb className="h-3.5 w-3.5" /> Cargar ejemplo
+                  </button>
+                  <button
+                    type="button"
+                    onClick={limpiarCampos}
+                    className="inline-flex items-center gap-1.5 rounded-lg border border-[#E5EAF3] bg-white px-3 py-1.5 text-xs font-semibold text-[#64748B] hover:bg-[#F6F8FC] cursor-pointer"
+                  >
+                    <Eraser className="h-3.5 w-3.5" /> Limpiar campos
+                  </button>
+                </div>
+
+                {paso === 1 && (
+                  <div className="space-y-4">
+                    <div>
+                      <p className="text-xs font-bold text-[#101D49] mb-2">
+                        Tipo de documento (creación independiente)
+                      </p>
+                      <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                        {TIPOS_DOC.map((t) => {
+                          const activo = tipoDocumento === t.valor;
+                          return (
+                            <button
+                              key={t.valor}
+                              type="button"
+                              onClick={() => setTipoDocumento(t.valor)}
+                              className={`rounded-xl border p-3.5 text-left transition cursor-pointer ${
+                                activo
+                                  ? 'border-[#2457E8] bg-[#2457E8]/5 ring-1 ring-[#2457E8]/20'
+                                  : 'border-[#E5EAF3] bg-white hover:border-[#2457E8]/40'
+                              }`}
+                            >
+                              <p className="text-xs font-bold text-[#101D49]">{t.etiqueta}</p>
+                              <p className="mt-0.5 text-[11px] text-[#64748B]">{t.descripcion}</p>
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </div>
+
+                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+                      <div>
+                        <label className="block text-xs font-bold text-[#101D49] mb-1.5">
+                          Edad del grupo (Ciclo II)
+                        </label>
+                        <select
+                          value={edad}
+                          onChange={(e) => setEdad(e.target.value as InicialAgeCycleII)}
+                          className={INPUT_CLASS}
+                        >
+                          {EDADES_CICLO_II.map((ed) => (
+                            <option key={ed} value={ed}>
+                              {ed}
+                            </option>
+                          ))}
+                        </select>
+                      </div>
+
+                      <div>
+                        <label className="block text-xs font-bold text-[#101D49] mb-1.5 flex items-center gap-1.5">
+                          <BookOpen className="h-3.5 w-3.5 text-[#2457E8]" />
+                          <span>Área curricular CNEB-INICIAL</span>
+                        </label>
+                        <select
+                          value={areaId}
+                          onChange={(e) => setAreaId(e.target.value)}
+                          className={INPUT_CLASS}
+                        >
+                          {catalog.areas.map((a) => (
+                            <option key={a.id} value={a.id}>
+                              {a.name}
+                            </option>
+                          ))}
+                        </select>
+                      </div>
+
+                      <div>
+                        <label className="block text-xs font-bold text-[#101D49] mb-1.5 flex items-center gap-1.5">
+                          <Calendar className="h-3.5 w-3.5 text-[#2457E8]" />
+                          <span>Periodo de planificación</span>
+                        </label>
+                        <input
+                          type="text"
+                          value={periodo}
+                          onChange={(e) => setPeriodo(e.target.value)}
+                          placeholder="Ej. Año Lectivo 2026 — II Bimestre"
+                          className={INPUT_CLASS}
+                        />
+                      </div>
+                    </div>
+                  </div>
+                )}
+
+                {paso === 2 && (
+                  <div className="space-y-4">
+                    <div className="grid grid-cols-1 lg:grid-cols-2 gap-3.5">
+                      <div className="rounded-xl border border-[#E5EAF3] bg-white p-3.5 space-y-2">
+                        <div className="flex items-center justify-between">
+                          <h3 className="text-[11px] font-bold uppercase tracking-wide text-[#64748B]">
+                            Competencias — {areaActual?.name} (Ciclo II)
+                          </h3>
+                          <span className="text-[10px] font-semibold text-[#2457E8]">
+                            {selectedCompIds.length} / {competenciasDelArea.length}
+                          </span>
+                        </div>
+                        <div className="space-y-1.5">
+                          {competenciasDelArea.map((comp) => {
+                            const checked = selectedCompIds.includes(comp.id);
+                            return (
+                              <label
+                                key={comp.id}
+                                className={`flex items-start gap-2.5 rounded-lg p-2.5 cursor-pointer transition ${
+                                  checked ? 'bg-[#2457E8]/6' : 'hover:bg-[#F8FAFC]'
+                                }`}
+                              >
+                                <input
+                                  type="checkbox"
+                                  checked={checked}
+                                  onChange={() => toggleCompetencia(comp.id)}
+                                  className="mt-0.5 h-4 w-4 accent-[#2457E8]"
+                                />
+                                <span className="min-w-0">
+                                  <span className="block text-xs font-medium text-[#101D49]">
+                                    {comp.name}
+                                  </span>
+                                  <span className="block text-[10px] text-[#64748B]">
+                                    p. {comp.sourceRef.printedPage} / PDF {comp.sourceRef.pdfPage ?? 's/d'}
+                                  </span>
+                                </span>
+                              </label>
+                            );
+                          })}
+                        </div>
+
+                        <div className="border-t border-[#E5EAF3] pt-3 mt-3 space-y-1.5">
+                          <p className="text-[11px] font-bold uppercase tracking-wide text-[#64748B]">
+                            Competencias transversales (opcional)
+                          </p>
+                          {transversales.map((t) => {
+                            const checked = selectedTransIds.includes(t.id);
+                            return (
+                              <label
+                                key={t.id}
+                                className="flex items-start gap-2 rounded-lg p-2 text-xs hover:bg-[#F8FAFC] cursor-pointer"
+                              >
+                                <input
+                                  type="checkbox"
+                                  checked={checked}
+                                  onChange={() => toggleTransversal(t.id)}
+                                  className="mt-0.5 h-3.5 w-3.5 accent-[#7654E8]"
+                                />
+                                <span className="text-[#334155]">
+                                  {t.name}
+                                  {!t.standard?.text && (
+                                    <span className="ml-1 text-[10px] text-[#64748B]">
+                                      (estándar/desempeños pendientes &gt; PDF p. 210)
+                                    </span>
+                                  )}
+                                </span>
+                              </label>
+                            );
+                          })}
+                        </div>
+                      </div>
+
+                      <div className="rounded-xl border border-[#E5EAF3] bg-white p-3.5 space-y-3 max-h-[420px] overflow-y-auto">
+                        <h3 className="text-[11px] font-bold uppercase tracking-wide text-[#64748B]">
+                          Capacidades, estándar y desempeños ({edad})
+                        </h3>
+                        {selectedCompIds.length === 0 ? (
+                          <p className="rounded-lg bg-[#F8FAFD] p-5 text-center text-xs text-[#64748B]">
+                            Selecciona una competencia para ver sus capacidades, estándar del Ciclo II y desempeños de {edad}.
+                          </p>
+                        ) : (
+                          selectedCompIds.map((compId) => {
+                            const comp = competenciasDelArea.find((c) => c.id === compId)!;
+                            const perfs = getInicialPerformancesByAge(comp.id, edad);
+                            const abs = getInicialPerformanceAbsences(comp.id, edad);
+                            const selectedCaps = capsByComp[compId] || [];
+                            return (
+                              <div key={comp.id} className="space-y-2 border-b last:border-b-0 border-[#EEF2F8] pb-3">
+                                <p className="text-xs font-bold text-[#101D49]">{comp.name}</p>
+                                <div className="space-y-1">
+                                  {comp.capacities.map((cap) => (
+                                    <label key={cap.id} className="flex items-start gap-2 text-[11px] text-[#475569] cursor-pointer">
+                                      <input
+                                        type="checkbox"
+                                        checked={selectedCaps.includes(cap.name)}
+                                        onChange={() => toggleCapacidad(comp.id, cap.name)}
+                                        className="mt-0.5 h-3.5 w-3.5 accent-[#2457E8]"
+                                      />
+                                      <span>{cap.name}</span>
+                                    </label>
+                                  ))}
+                                </div>
+                                <div className="rounded-lg bg-[#F8FAFD] border border-[#E5EAF3] p-2.5 text-[11px] text-[#334155]">
+                                  <span className="block font-bold text-[#101D49] mb-0.5">
+                                    Estándar de aprendizaje — Ciclo II
+                                  </span>
+                                  <p className="leading-relaxed">
+                                    {comp.standard?.text || 'No disponible en el extracto local.'}
+                                  </p>
+                                </div>
+                                <div className="space-y-1.5">
+                                  <p className="text-[10px] font-bold uppercase tracking-wide text-[#64748B]">
+                                    Desempeños de {edad} (ejemplos separados)
+                                  </p>
+                                  {perfs.length > 0 ? (
+                                    perfs.map((perf, i) => (
+                                      <div key={i} className="rounded-lg border border-[#EEF2F8] bg-[#FCFDFF] p-2 text-[11px] text-[#334155] space-y-1">
+                                        <p className="leading-relaxed">{perf.text}</p>
+                                        {perf.example && (
+                                          <p className="text-[10.5px] italic text-[#64748B] border-l-2 border-[#CBD5E1] pl-2">
+                                            Ejemplo de la fuente: {perf.example}
+                                          </p>
+                                        )}
+                                      </div>
+                                    ))
+                                  ) : (
+                                    <p className="rounded-lg bg-amber-50 border border-amber-200 p-2 text-[11px] text-amber-900">
+                                      {abs[0]?.note || `No hay desempeño registrado en la fuente para ${edad}. No se inventará texto oficial.`}
+                                    </p>
+                                  )}
+                                </div>
+                              </div>
+                            );
+                          })
+                        )}
+                      </div>
+                    </div>
+                  </div>
+                )}
+
+                {paso === 3 && (
+                  <div className="space-y-4">
+                    <div className="rounded-xl bg-[#F8FAFD] border border-[#E5EAF3] p-3.5 flex items-start gap-2.5 text-xs text-[#101D49]">
+                      <Building2 className="h-4 w-4 text-[#00A9CF] shrink-0 mt-0.5" />
+                      <p>Estos datos se incluyen en los encabezados y firmas de la planificación de Jardín.</p>
+                    </div>
+                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+                      <label className="text-xs font-bold text-[#101D49] space-y-1">
+                        <span>Institución / I.E.I. *</span>
+                        <input value={institucion} onChange={(e) => setInstitucion(e.target.value)} className={INPUT_CLASS} />
+                      </label>
+                      <label className="text-xs font-bold text-[#101D49] space-y-1">
+                        <span>DRE</span>
+                        <input value={dre} onChange={(e) => setDre(e.target.value)} className={INPUT_CLASS} />
+                      </label>
+                      <label className="text-xs font-bold text-[#101D49] space-y-1">
+                        <span>UGEL</span>
+                        <input value={ugel} onChange={(e) => setUgel(e.target.value)} className={INPUT_CLASS} />
+                      </label>
+                      <label className="text-xs font-bold text-[#101D49] space-y-1">
+                        <span>Docente responsable *</span>
+                        <input value={docente} onChange={(e) => setDocente(e.target.value)} className={INPUT_CLASS} />
+                      </label>
+                      <label className="text-xs font-bold text-[#101D49] space-y-1">
+                        <span>Dirección</span>
+                        <input value={director} onChange={(e) => setDirector(e.target.value)} className={INPUT_CLASS} />
+                      </label>
+                    </div>
+                  </div>
+                )}
+
+                {paso === 4 && (
+                  <div className="space-y-4">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                      <label className="text-xs font-bold text-[#101D49] space-y-1">
+                        <span>Contexto del aula y comunidad *</span>
+                        <textarea
+                          rows={4}
+                          value={contexto}
+                          onChange={(e) => setContexto(e.target.value)}
+                          placeholder="Describe los sectores, intereses, características del patio y vínculo con las familias."
+                          className={INPUT_CLASS}
+                        />
+                      </label>
+                      <label className="text-xs font-bold text-[#101D49] space-y-1">
+                        <span>Necesidades de aprendizaje observadas *</span>
+                        <textarea
+                          rows={4}
+                          value={necesidades}
+                          onChange={(e) => setNecesidades(e.target.value)}
+                          placeholder="¿Qué aspectos observas que requieren acompañamiento en el grupo?"
+                          className={INPUT_CLASS}
+                        />
+                      </label>
+                    </div>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                      <label className="text-xs font-semibold text-[#101D49] space-y-1">
+                        <span>Título (opcional)</span>
+                        <input
+                          value={detalles.titulo}
+                          onChange={(e) => setDetalles((v) => ({ ...v, titulo: e.target.value }))}
+                          className={INPUT_CLASS}
+                        />
+                      </label>
+                      <label className="text-xs font-semibold text-[#101D49] space-y-1">
+                        <span>Duración referencial (opcional)</span>
+                        <input
+                          value={detalles.duracion}
+                          onChange={(e) => setDetalles((v) => ({ ...v, duracion: e.target.value }))}
+                          placeholder={tipoDocumento === 'SESION' ? '45 minutos' : tipoDocumento === 'UNIDAD' ? '3 semanas' : 'Año lectivo'}
+                          className={INPUT_CLASS}
+                        />
+                      </label>
+                      <label className="text-xs font-semibold text-[#101D49] space-y-1 sm:col-span-2">
+                        <span>Recursos y materiales disponibles (opcional)</span>
+                        <input
+                          value={detalles.recursos}
+                          onChange={(e) => setDetalles((v) => ({ ...v, recursos: e.target.value }))}
+                          placeholder="Bloques de madera, cuentos, elementos naturales, sector del hogar..."
+                          className={INPUT_CLASS}
+                        />
+                      </label>
+                    </div>
+                  </div>
+                )}
+              </>
+            )}
+          </div>
+
+          {/* Pie unificado */}
+          <footer className="px-4 sm:px-6 py-3 bg-[#F8FAFD] border-t border-[#E5EAF3] flex items-center justify-between gap-3 shrink-0">
+            <span className="text-xs text-[#64748B]">Paso {paso} de 4</span>
+            <div className="flex items-center gap-2">
+              {paso > 1 && (
+                <button
+                  type="button"
+                  disabled={isGenerating}
+                  onClick={() => {
+                    setErrores([]);
+                    setPaso((prev) => Math.max(1, prev - 1) as 1 | 2 | 3 | 4);
+                  }}
+                  className="inline-flex items-center gap-1.5 rounded-xl border border-[#DCE5F5] bg-white px-4 py-2 text-xs font-semibold text-[#101D49] hover:bg-[#F6F8FC] cursor-pointer disabled:opacity-40"
+                >
+                  <ArrowLeft className="h-3.5 w-3.5" /> Anterior
+                </button>
+              )}
+              {paso < 4 ? (
+                <button
+                  type="button"
+                  disabled={isGenerating}
+                  onClick={handleNext}
+                  className="inline-flex items-center gap-1.5 rounded-xl bg-[#101D49] px-5 py-2 text-xs font-semibold text-white hover:bg-[#1a2c6b] cursor-pointer disabled:opacity-40"
+                >
+                  Siguiente <ArrowRight className="h-3.5 w-3.5" />
+                </button>
+              ) : (
+                <button
+                  type="submit"
+                  disabled={isGenerating}
+                  className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#2457E8] via-[#101D49] to-[#5935D8] px-5 py-2 text-xs font-bold text-white shadow-sm hover:opacity-95 cursor-pointer disabled:opacity-50"
+                >
+                  <FileText className="h-3.5 w-3.5 text-[#00A9CF]" /> Generar {tipoDocumento}
+                </button>
+              )}
+            </div>
+          </footer>
+        </form>
+      </div>
+    </div>
+  );
+};

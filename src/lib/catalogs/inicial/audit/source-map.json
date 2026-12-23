@@ -8,7 +8,7 @@
     "modification": "RM N.° 159-2017-ED",
     "sourceFile": "programa-curricular-educacion-inicial(1).pdf"
   },
-  "paginationRule": "La página PDF física queda sin asignar hasta cotejar cada página renderizada. No inferir equivalencia a partir del número impreso.",
+  "paginationRule": "En el PDF oficial adjunto (programa-curricular-educacion-inicial(1).pdf) se verificó pdfPage = printedPage + 2 en las páginas 70–210. Cotejo visual final del PDF original pendiente.",
   "sections": [
     {
       "section": "Personal Social",
@@ -62,172 +62,247 @@
       "name": "Construye su identidad",
       "area": "Personal Social",
       "cycle": "I",
-      "printedPage": 70,
-      "pdfPage": null
+      "printedPage": 76,
+      "pdfPage": 78,
+      "pdfPages": [
+        78,
+        79
+      ]
     },
     {
       "competencyId": "PERSONAL_SOCIAL_I_02",
       "name": "Convive y participa democráticamente en la búsqueda del bien común",
       "area": "Personal Social",
       "cycle": "I",
-      "printedPage": 70,
-      "pdfPage": null
+      "printedPage": 84,
+      "pdfPage": 86,
+      "pdfPages": [
+        86,
+        87
+      ]
     },
     {
       "competencyId": "PSICOMOTRIZ_I_01",
       "name": "Se desenvuelve de manera autónoma a través de su motricidad",
       "area": "Psicomotriz",
       "cycle": "I",
-      "printedPage": 96,
-      "pdfPage": null
+      "printedPage": 102,
+      "pdfPage": 104,
+      "pdfPages": [
+        104,
+        105
+      ]
     },
     {
       "competencyId": "COMUNICACION_I_01",
       "name": "Se comunica oralmente en su lengua materna",
       "area": "Comunicación",
       "cycle": "I",
-      "printedPage": 108,
-      "pdfPage": null
+      "printedPage": 116,
+      "pdfPage": 118,
+      "pdfPages": [
+        118,
+        119
+      ]
     },
     {
       "competencyId": "DESCUBRIMIENTO_DEL_MUNDO_I_01",
       "name": "Resuelve problemas de cantidad",
       "area": "Descubrimiento del Mundo",
       "cycle": "I",
-      "printedPage": 147,
-      "pdfPage": null
+      "printedPage": 160,
+      "pdfPage": 162,
+      "pdfPages": [
+        162,
+        163
+      ]
     },
     {
       "competencyId": "DESCUBRIMIENTO_DEL_MUNDO_I_02",
       "name": "Resuelve problemas de forma, movimiento y localización",
       "area": "Descubrimiento del Mundo",
       "cycle": "I",
-      "printedPage": 147,
-      "pdfPage": null
+      "printedPage": 166,
+      "pdfPage": 168,
+      "pdfPages": [
+        168,
+        169
+      ]
     },
     {
       "competencyId": "DESCUBRIMIENTO_DEL_MUNDO_I_03",
       "name": "Indaga mediante métodos científicos para construir sus conocimientos",
       "area": "Descubrimiento del Mundo",
       "cycle": "I",
-      "printedPage": 147,
-      "pdfPage": null
+      "printedPage": 154,
+      "pdfPage": 156,
+      "pdfPages": [
+        156,
+        157
+      ]
     },
     {
       "competencyId": "PERSONAL_SOCIAL_II_01",
       "name": "Construye su identidad",
       "area": "Personal Social",
       "cycle": "II",
-      "printedPage": 70,
-      "pdfPage": null
+      "printedPage": 78,
+      "pdfPage": 80,
+      "pdfPages": [
+        80,
+        81
+      ]
     },
     {
       "competencyId": "PERSONAL_SOCIAL_II_02",
       "name": "Convive y participa democráticamente en la búsqueda del bien común",
       "area": "Personal Social",
       "cycle": "II",
-      "printedPage": 70,
-      "pdfPage": null
+      "printedPage": 86,
+      "pdfPage": 88,
+      "pdfPages": [
+        88,
+        89
+      ]
     },
     {
       "competencyId": "PERSONAL_SOCIAL_II_03",
       "name": "Construye su identidad, como persona humana, amada por Dios, digna, libre y trascendente, comprendiendo la doctrina de su propia religión, abierto al diálogo con las que le son cercanas",
       "area": "Personal Social",
       "cycle": "II",
-      "printedPage": 70,
-      "pdfPage": null
+      "printedPage": 92,
+      "pdfPage": 94,
+      "pdfPages": [
+        94,
+        95
+      ]
     },
     {
       "competencyId": "PSICOMOTRIZ_II_01",
       "name": "Se desenvuelve de manera autónoma a través de su motricidad",
       "area": "Psicomotriz",
       "cycle": "II",
-      "printedPage": 96,
-      "pdfPage": null
+      "printedPage": 104,
+      "pdfPage": 106,
+      "pdfPages": [
+        106,
+        107
+      ]
     },
     {
       "competencyId": "COMUNICACION_II_01",
       "name": "Se comunica oralmente en su lengua materna",
       "area": "Comunicación",
       "cycle": "II",
-      "printedPage": 108,
-      "pdfPage": null
+      "printedPage": 118,
+      "pdfPage": 120,
+      "pdfPages": [
+        120,
+        121
+      ]
     },
     {
       "competencyId": "COMUNICACION_II_02",
       "name": "Lee diversos tipos de textos escritos en su lengua materna",
       "area": "Comunicación",
       "cycle": "II",
-      "printedPage": 108,
-      "pdfPage": null
+      "printedPage": 124,
+      "pdfPage": 126,
+      "pdfPages": [
+        126,
+        127
+      ]
     },
     {
       "competencyId": "COMUNICACION_II_03",
       "name": "Escribe diversos tipos de textos en su lengua materna",
       "area": "Comunicación",
       "cycle": "II",
-      "printedPage": 108,
-      "pdfPage": null
+      "printedPage": 130,
+      "pdfPage": 132,
+      "pdfPages": [
+        132,
+        133
+      ]
     },
     {
       "competencyId": "COMUNICACION_II_04",
       "name": "Crea proyectos desde los lenguajes artísticos",
       "area": "Comunicación",
       "cycle": "II",
-      "printedPage": 108,
-      "pdfPage": null
+      "printedPage": 136,
+      "pdfPage": 138,
+      "pdfPages": [
+        138,
+        139
+      ]
     },
     {
       "competencyId": "CASTELLANO_SEGUNDA_LENGUA_II_01",
       "name": "Se comunica oralmente en castellano como segunda lengua",
       "area": "Castellano como Segunda Lengua",
       "cycle": "II",
-      "printedPage": 139,
-      "pdfPage": null
+      "printedPage": 146,
+      "pdfPage": 148,
+      "pdfPages": [
+        148
+      ]
     },
     {
       "competencyId": "MATEMATICA_II_01",
       "name": "Resuelve problemas de cantidad",
       "area": "Matemática",
       "cycle": "II",
-      "printedPage": 167,
-      "pdfPage": null
+      "printedPage": 174,
+      "pdfPage": 176,
+      "pdfPages": [
+        176,
+        177
+      ]
     },
     {
       "competencyId": "MATEMATICA_II_02",
       "name": "Resuelve problemas de forma, movimiento y localización",
       "area": "Matemática",
       "cycle": "II",
-      "printedPage": 167,
-      "pdfPage": null
+      "printedPage": 180,
+      "pdfPage": 182,
+      "pdfPages": [
+        182,
+        183
+      ]
     },
     {
       "competencyId": "CIENCIA_TECNOLOGIA_II_01",
       "name": "Indaga mediante métodos científicos para construir sus conocimientos",
       "area": "Ciencia y Tecnología",
       "cycle": "II",
-      "printedPage": 183,
-      "pdfPage": null
-    },
-    {
-      "competencyId": "TRANSVERSAL_TIC_II",
-      "name": "Se desenvuelve en entornos virtuales generados por las TIC",
-      "area": null,
-      "cycle": "II",
-      "printedPage": 196,
-      "pdfPage": null
-    },
-    {
-      "competencyId": "TRANSVERSAL_AUTONOMOUS_II",
-      "name": "Gestiona su aprendizaje de manera autónoma",
-      "area": null,
-      "cycle": "II",
-      "printedPage": 203,
-      "pdfPage": null
+      "printedPage": 190,
+      "pdfPage": 192,
+      "pdfPages": [
+        192,
+        193
+      ]
     }
   ],
   "limitations": [
     "Los localizadores de área apuntan al inicio del bloque curricular, no necesariamente a la página exacta de la matriz de estándares/desempeños.",
     "La paginación física se calcula con offset preliminar y requiere comprobación visual por matriz."
+  ],
+  "transversalLocators": [
+    {
+      "competencyId": "TRANSVERSAL_TIC_II",
+      "name": "Se desenvuelve en entornos virtuales generados por las TIC",
+      "cycle": "II",
+      "printedPage": 204,
+      "pdfPage": 206
+    },
+    {
+      "competencyId": "TRANSVERSAL_AUTONOMOUS_II",
+      "name": "Gestiona su aprendizaje de manera autónoma",
+      "cycle": "II",
+      "printedPage": 205,
+      "pdfPage": 207
+    }
   ]
 }

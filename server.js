@@ -42509,8 +42509,8 @@ function validateContextPlanningInicialV1(doc) {
       if (prop.catalogRef && prop.catalogRef.catalogId !== "CNEB-INICIAL") {
         errores.push("Ning\xFAn prop\xF3sito puede referenciar un cat\xE1logo distinto de CNEB-INICIAL.");
       }
-      if (d.catalogMeta?.status === "pending-extraction" && prop.origenCatalogo === "catalogo-verificado") {
-        errores.push('No se pueden marcar prop\xF3sitos como "catalogo-verificado" mientras CNEB-INICIAL est\xE9 en pending-extraction.');
+      if (d.catalogMeta?.status !== "verified" && prop.origenCatalogo === "catalogo-verificado") {
+        errores.push(`No se pueden marcar prop\xF3sitos como "catalogo-verificado" mientras CNEB-INICIAL est\xE9 en ${d.catalogMeta?.status || "estado no verificado"}.`);
       }
     }
   }
@@ -42574,8 +42574,8 @@ var init_metadata = __esm({
   "src/lib/catalogs/inicial/metadata.json"() {
     metadata_default = {
       catalogId: "CNEB-INICIAL",
-      version: "0.2.0-audit",
-      status: "pending-extraction",
+      version: "1.8.0-extracted-audit",
+      status: "pending-visual-audit",
       level: "Inicial",
       sourceDocument: "Programa Curricular de Educaci\xF3n Inicial \u2014 MINEDU (2017), aprobado por RM N.\xB0 281-2016-ED y modificado por RM N.\xB0 159-2017-ED",
       sourceFile: "programa-curricular-educacion-inicial(1).pdf",
@@ -42595,8 +42595,7 @@ var init_metadata = __esm({
         cycleI: {
           areaCount: 4,
           competencyCount: 7,
-          ageReference: [
-            "0\u20139 meses (orientaciones sin inventar desempe\xF1os)",
+          ageBands: [
             "9 meses",
             "18 meses",
             "24 meses",
@@ -42606,14 +42605,16 @@ var init_metadata = __esm({
         cycleII: {
           areaCount: 6,
           competencyCount: 12,
-          ageReference: [
+          ageBands: [
             "3 a\xF1os",
             "4 a\xF1os",
             "5 a\xF1os"
           ]
         },
         areaCompetencyRecords: 19,
-        transversalCompetencies: 2
+        transversalCompetencies: 2,
+        totalPerformancesExtracted: 182,
+        totalExamplesSeparated: 122
       },
       areas: [
         {
@@ -42765,12 +42766,14 @@ var init_metadata = __esm({
         "CASTELLANO_SEGUNDA_LENGUA_II_01",
         "MATEMATICA_II_01",
         "MATEMATICA_II_02",
-        "CIENCIA_TECNOLOGIA_II_01",
-        "TRANSVERSAL_TIC_II",
-        "TRANSVERSAL_AUTONOMOUS_II"
+        "CIENCIA_TECNOLOGIA_II_01"
       ],
       transversalApproaches: [],
-      notes: "Cat\xE1logo estructurado en fase de auditor\xEDa. Se preserva el contrato ContextPlanningInicialV1 existente. Las etiquetas y capacidades est\xE1n organizadas; est\xE1ndares y desempe\xF1os por edad requieren transcripci\xF3n y verificaci\xF3n exacta antes de marcar el cat\xE1logo como verified. No usar fallback a Primaria."
+      notes: "19 competencias de \xE1rea y TRANSVERSAL_TIC_II extra\xEDdas con capacidades, est\xE1ndares, desempe\xF1os por edad y ejemplos separados desde inicial-pages-70-210.json (pdfPage = printedPage + 2). TRANSVERSAL_AUTONOMOUS_II requiere p\xE1ginas f\xEDsicas > 210 para completar est\xE1ndar y desempe\xF1os. Se mantiene estado pending-visual-audit hasta cotejo visual final con el PDF original.",
+      transversalCompetencies: [
+        "TRANSVERSAL_TIC_II",
+        "TRANSVERSAL_AUTONOMOUS_II"
+      ]
     };
   }
 });
@@ -42781,8 +42784,8 @@ var init_catalog = __esm({
   "src/lib/catalogs/inicial/catalog.json"() {
     catalog_default = {
       catalogId: "CNEB-INICIAL",
-      version: "1.7.1-cycle-I-corrections",
-      status: "partial-review",
+      version: "1.8.0-extracted-audit",
+      status: "pending-visual-audit",
       sourceDocument: {
         title: "Programa Curricular de Educaci\xF3n Inicial",
         publisher: "Ministerio de Educaci\xF3n del Per\xFA",
@@ -42803,7 +42806,8 @@ var init_catalog = __esm({
           ],
           sourceRef: {
             document: "Programa Curricular de Educaci\xF3n Inicial \u2014 MINEDU, 2017",
-            printedPage: 70
+            printedPage: 70,
+            pdfPage: 72
           }
         },
         {
@@ -42815,7 +42819,8 @@ var init_catalog = __esm({
           ],
           sourceRef: {
             document: "Programa Curricular de Educaci\xF3n Inicial \u2014 MINEDU, 2017",
-            printedPage: 96
+            printedPage: 96,
+            pdfPage: 98
           }
         },
         {
@@ -42827,7 +42832,8 @@ var init_catalog = __esm({
           ],
           sourceRef: {
             document: "Programa Curricular de Educaci\xF3n Inicial \u2014 MINEDU, 2017",
-            printedPage: 108
+            printedPage: 108,
+            pdfPage: 110
           }
         },
         {
@@ -42841,7 +42847,8 @@ var init_catalog = __esm({
           ],
           sourceRef: {
             document: "Programa Curricular de Educaci\xF3n Inicial \u2014 MINEDU, 2017",
-            printedPage: 147
+            printedPage: 147,
+            pdfPage: 149
           }
         },
         {
@@ -42855,7 +42862,8 @@ var init_catalog = __esm({
           ],
           sourceRef: {
             document: "Programa Curricular de Educaci\xF3n Inicial \u2014 MINEDU, 2017",
-            printedPage: 70
+            printedPage: 70,
+            pdfPage: 72
           }
         },
         {
@@ -42867,7 +42875,8 @@ var init_catalog = __esm({
           ],
           sourceRef: {
             document: "Programa Curricular de Educaci\xF3n Inicial \u2014 MINEDU, 2017",
-            printedPage: 96
+            printedPage: 96,
+            pdfPage: 98
           }
         },
         {
@@ -42882,7 +42891,8 @@ var init_catalog = __esm({
           ],
           sourceRef: {
             document: "Programa Curricular de Educaci\xF3n Inicial \u2014 MINEDU, 2017",
-            printedPage: 108
+            printedPage: 108,
+            pdfPage: 110
           }
         },
         {
@@ -42894,7 +42904,8 @@ var init_catalog = __esm({
           ],
           sourceRef: {
             document: "Programa Curricular de Educaci\xF3n Inicial \u2014 MINEDU, 2017",
-            printedPage: 139
+            printedPage: 139,
+            pdfPage: 141
           }
         },
         {
@@ -42907,7 +42918,8 @@ var init_catalog = __esm({
           ],
           sourceRef: {
             document: "Programa Curricular de Educaci\xF3n Inicial \u2014 MINEDU, 2017",
-            printedPage: 167
+            printedPage: 167,
+            pdfPage: 169
           }
         },
         {
@@ -42919,7 +42931,8 @@ var init_catalog = __esm({
           ],
           sourceRef: {
             document: "Programa Curricular de Educaci\xF3n Inicial \u2014 MINEDU, 2017",
-            printedPage: 183
+            printedPage: 183,
+            pdfPage: 185
           }
         }
       ],
@@ -42940,32 +42953,174 @@ var init_catalog = __esm({
           capacities: [
             {
               id: "PERSONAL_SOCIAL_I_01_CAP_01",
-              name: "Se valora a s\xED mismo",
-              verificationStatus: "label-transcribed; page-level audit required"
+              name: "Se valora a s\xED mismo.",
+              printedPage: 76,
+              pdfPage: 78,
+              verificationStatus: "extracted-from-source-text-pending-visual-audit"
             },
             {
               id: "PERSONAL_SOCIAL_I_01_CAP_02",
-              name: "Autorregula sus emociones",
-              verificationStatus: "label-transcribed; page-level audit required"
+              name: "Autorregula sus emociones.",
+              printedPage: 76,
+              pdfPage: 78,
+              verificationStatus: "extracted-from-source-text-pending-visual-audit"
             }
           ],
           standard: {
-            text: null,
-            verificationStatus: "not-yet-transcribed",
+            text: "Construye su identidad al tomar conciencia de los aspectos que lo hacen \xFAnico. Se identifica con algunas de sus caracter\xEDsticas f\xEDsicas, sus gustos, disgustos e intereses, su nombre y los miembros de su familia. Participa en sus cuidados personales y en diversas actividades desde su iniciativa y posibilidades. Busca y acepta el consuelo y compa\xF1\xEDa de su adulto significativo cuando se siente vulnerado e inseguro, as\xED como cuando algunas de sus acciones afectan a otro. Cuando el ni\xF1o construye su identidad y se encuentra en proceso al nivel esperado del ciclo I, realiza",
+            verificationStatus: "extracted-from-source-text-pending-visual-audit",
             sourceRef: {
               document: "Programa Curricular de Educaci\xF3n Inicial \u2014 MINEDU, 2017",
-              printedPage: 70
+              printedPage: 76,
+              pdfPage: 78
             }
           },
-          performancesByAge: [],
-          performanceExtractionStatus: "not-yet-transcribed",
+          performancesByAge: [
+            {
+              age: "9 meses",
+              text: "Diferencia su cuerpo del cuerpo del adulto que lo cuida y reconoce su nombre cuando lo llaman, lo manifiesta a trav\xE9s del tono, acciones y gestos (sonrisas, miradas).",
+              printedPage: 76,
+              pdfPage: 78,
+              verificationStatus: "extracted-from-source-text-pending-visual-audit",
+              example: "En el momento de cambio de ropa colabora. Brinda su mano para colocarle el polo, o su pie para que le pongan su pantal\xF3n.",
+              examples: [
+                "En el momento de cambio de ropa colabora. Brinda su mano para colocarle el polo, o su pie para que le pongan su pantal\xF3n."
+              ]
+            },
+            {
+              age: "9 meses",
+              text: "Toma la iniciativa en actividades cotidianas, como explorar espacios cercanos y jugar con su cuerpo o con objetos peque\xF1os desde sus intereses y sus posibilidades motrices. Colabora con agrado e iniciativa en los momentos de cuidado: higiene, alimentaci\xF3n y cambio de ropa. Lo manifiesta con acciones, gestos y movimientos frente a un adulto que lo atiende con respeto y afecto. Muestra comodidad al estar en compa\xF1\xEDa del adulto significativo.",
+              printedPage: 76,
+              pdfPage: 78,
+              verificationStatus: "extracted-from-source-text-pending-visual-audit",
+              example: "El ni\xF1o mueve el cuerpo, escucha a la mam\xE1 decirle que le va a cambiar el pa\xF1al y levanta ligeramente los pies al momento del cambio de pa\xF1al.",
+              examples: [
+                "El ni\xF1o mueve el cuerpo, escucha a la mam\xE1 decirle que le va a cambiar el pa\xF1al y levanta ligeramente los pies al momento del cambio de pa\xF1al."
+              ]
+            },
+            {
+              age: "9 meses",
+              text: "Expresa sus emociones de forma espont\xE1nea y reacciona ante las expresiones emocionales que percibe de otros a trav\xE9s de gestos (sonrisas, miradas), llantos o movimientos corporales.",
+              printedPage: 76,
+              pdfPage: 78,
+              verificationStatus: "extracted-from-source-text-pending-visual-audit",
+              example: "Sonr\xEDe cuando su mam\xE1 se le acerca o cuando la docente lo recibe en la cuna.",
+              examples: [
+                "Sonr\xEDe cuando su mam\xE1 se le acerca o cuando la docente lo recibe en la cuna."
+              ]
+            },
+            {
+              age: "18 meses",
+              text: "Reconoce sus intereses, necesidades y las sensaciones que percibe de su cuerpo, y las manifiesta a trav\xE9s de acciones, gestos o movimientos. Desde su iniciativa se aleja de su adulto significativo para explorar nuevos ambientes, y retorna de manera espont\xE1nea. Voltea, mira o camina cuando lo llaman por su nombre y reconoce a los miembros m\xE1s cercanos de su familia.",
+              printedPage: 76,
+              pdfPage: 78,
+              verificationStatus: "extracted-from-source-text-pending-visual-audit"
+            },
+            {
+              age: "18 meses",
+              text: "Toma la iniciativa para desplazarse de un espacio a otro y realiza actividades cotidianas de exploraci\xF3n y juego desde sus intereses y sus posibilidades motrices. Participa con agrado e iniciativa en acciones de su cuidado cuando el adulto significativo le solicita de forma amable. Muestra comodidad al estar en compa\xF1\xEDa de su adulto significativo y de otras personas cercanas a \xE9l. Lo manifiesta acerc\xE1ndose a ellos: les sonr\xEDe, les dice algunas palabras, juega cerca de ellos.",
+              printedPage: 76,
+              pdfPage: 78,
+              verificationStatus: "extracted-from-source-text-pending-visual-audit",
+              example: "Cuando el ni\xF1o ve que se acerca una persona a saludarlo, entonces regresa donde su madre. Al ver que su madre conversa con esta persona y es alguien conocido, se pone a jugar nuevamente.",
+              examples: [
+                "Cuando el ni\xF1o ve que se acerca una persona a saludarlo, entonces regresa donde su madre. Al ver que su madre conversa con esta persona y es alguien conocido, se pone a jugar nuevamente."
+              ]
+            },
+            {
+              age: "18 meses",
+              text: "Expresa sus emociones y reacciona ante las expresiones emocionales de otros a trav\xE9s de risas, llantos, gestos o movimientos corporales. Busca consuelo y atenci\xF3n del adulto significativo para sentirse seguro y contenido frente a una emoci\xF3n. Con acompa\xF1amiento del adulto, tolera tiempos cortos de espera y maneja la frustraci\xF3n de algunos deseos, excepto cuando se trata de sus necesidades (alimentaci\xF3n, aseo y sue\xF1o).",
+              printedPage: 76,
+              pdfPage: 78,
+              verificationStatus: "extracted-from-source-text-pending-visual-audit"
+            },
+            {
+              age: "24 meses",
+              text: "Reconoce sus intereses, necesidades y las sensaciones que percibe de su cuerpo, las diferencia de las de los otros, a trav\xE9s de palabras, acciones, gestos o movimientos. Hace algunas cosas por s\xED solo, se aleja del adulto por per\xEDodos m\xE1s largos y retorna de manera espont\xE1nea. Se siente c\xF3modo en compa\xF1\xEDa de su familia y la reconoce.",
+              printedPage: 77,
+              pdfPage: 79,
+              verificationStatus: "extracted-from-source-text-pending-visual-audit",
+              example: "Cuando el ni\xF1o va a comer, toma su cuchara y comunica al adulto con gestos o palabras, \u201Cyo solo\u201D, y comienza a hacerlo.",
+              examples: [
+                "Cuando el ni\xF1o va a comer, toma su cuchara y comunica al adulto con gestos o palabras, \u201Cyo solo\u201D, y comienza a hacerlo."
+              ]
+            },
+            {
+              age: "24 meses",
+              text: "Toma la iniciativa para realizar actividades cotidianas de exploraci\xF3n y juego desde sus intereses y sus posibilidades motrices. Participa con agrado e iniciativa en acciones de su cuidado cuando el adulto cuidador las realiza de forma amable y respetuosa. Muestra comodidad al estar en compa\xF1\xEDa de su adulto cuidador, otros ni\xF1os y de otras personas cercanas a \xE9l.",
+              printedPage: 77,
+              pdfPage: 79,
+              verificationStatus: "extracted-from-source-text-pending-visual-audit"
+            },
+            {
+              age: "24 meses",
+              text: "Expresa sus emociones y responde a las expresiones emocionales de otros a trav\xE9s de palabras, risas, llantos, gestos o movimientos corporales. Busca consuelo y atenci\xF3n del adulto para sentirse seguro frente a una emoci\xF3n intensa. Tolera tiempos cortos de espera y maneja la frustraci\xF3n de algunos deseos cuando es anticipado y sostenido por la presencia o la palabra del adulto.",
+              printedPage: 77,
+              pdfPage: 79,
+              verificationStatus: "extracted-from-source-text-pending-visual-audit",
+              example: "Es capaz de posponer su deseo de jugar con un objeto que est\xE1 siendo usado por otro ni\xF1o y jugar con otra cosa mientras espera que su compa\xF1ero termine de usar lo que \xE9l quer\xEDa.",
+              examples: [
+                "Es capaz de posponer su deseo de jugar con un objeto que est\xE1 siendo usado por otro ni\xF1o y jugar con otra cosa mientras espera que su compa\xF1ero termine de usar lo que \xE9l quer\xEDa."
+              ]
+            },
+            {
+              age: "36 meses",
+              text: "Reconoce sus necesidades, sensaciones e intereses, las diferencia de las de los otros, a trav\xE9s de palabras, acciones, gestos o movimientos. Hace algunas cosas por s\xED solo y hace valer sus decisiones. Se siente parte de su familia, reconoce a sus miembros y a otras personas conocidas.",
+              printedPage: 77,
+              pdfPage: 79,
+              verificationStatus: "extracted-from-source-text-pending-visual-audit",
+              example: "El ni\xF1o elige entre alternativas de ropa lo que se quiere poner y participa en el cambio de su ropa.",
+              examples: [
+                "El ni\xF1o elige entre alternativas de ropa lo que se quiere poner y participa en el cambio de su ropa."
+              ]
+            },
+            {
+              age: "36 meses",
+              text: "Toma la iniciativa para realizar actividades cotidianas de juego y algunas acciones de cuidado personal de acuerdo con sus intereses y posibilidades motrices, muestra alegr\xEDa y orgullo por hacerlo. Solicita la ayuda del adulto cuando lo necesita.",
+              printedPage: 77,
+              pdfPage: 79,
+              verificationStatus: "extracted-from-source-text-pending-visual-audit",
+              example: "El ni\xF1o saca de su mochila su casaca y su gorra y se la pone solo cuando la madre le dice que hay que abrigarse porque afuera est\xE1 lloviendo.",
+              examples: [
+                "El ni\xF1o saca de su mochila su casaca y su gorra y se la pone solo cuando la madre le dice que hay que abrigarse porque afuera est\xE1 lloviendo."
+              ]
+            },
+            {
+              age: "36 meses",
+              text: "Expresa sus emociones a trav\xE9s de gestos, movimientos corporales o palabras, y reconoce algunas emociones en los dem\xE1s cuando el adulto se lo menciona. Ejemplo, Cuando ve a uno de sus compa\xF1eros llorando se acerca y lo acaricia para consolarlo.",
+              printedPage: 77,
+              pdfPage: 79,
+              verificationStatus: "extracted-from-source-text-pending-visual-audit"
+            },
+            {
+              age: "36 meses",
+              text: "Busca consuelo y atenci\xF3n del adulto para sentirse seguro y regular una emoci\xF3n intensa. Tolera la espera de tiempos cortos y maneja la frustraci\xF3n de algunos deseos.",
+              printedPage: 77,
+              pdfPage: 79,
+              verificationStatus: "extracted-from-source-text-pending-visual-audit",
+              example: "Espera su turno para lavarse las manos despu\xE9s o antes de una actividad. DESEMPE\xD1OS A LOS 24 MESES DESEMPE\xD1OS A LOS 36 MESES",
+              examples: [
+                "Espera su turno para lavarse las manos despu\xE9s o antes de una actividad. DESEMPE\xD1OS A LOS 24 MESES DESEMPE\xD1OS A LOS 36 MESES"
+              ]
+            }
+          ],
+          performanceAbsences: [],
+          performanceExtractionStatus: "extracted-from-source-text-pending-visual-audit",
           examplesSeparatedFromPerformances: true,
           sourceRef: {
             document: "Programa Curricular de Educaci\xF3n Inicial \u2014 MINEDU, 2017",
-            printedPage: 70,
-            pdfPage: null
+            printedPage: 76,
+            pdfPage: 78,
+            pdfPages: [
+              78,
+              79
+            ],
+            printedPages: [
+              76,
+              77
+            ]
           },
-          verificationStatus: "partial; competency/capacity labels structured, standard and age performances pending exact extraction"
+          verificationStatus: "extracted-from-source-text-pending-visual-audit"
         },
         {
           id: "PERSONAL_SOCIAL_I_02",
@@ -42983,37 +43138,101 @@ var init_catalog = __esm({
           capacities: [
             {
               id: "PERSONAL_SOCIAL_I_02_CAP_01",
-              name: "Interact\xFAa con todas las personas",
-              verificationStatus: "label-transcribed; page-level audit required"
+              name: "Interact\xFAa con todas las personas.",
+              printedPage: 84,
+              pdfPage: 86,
+              verificationStatus: "extracted-from-source-text-pending-visual-audit"
             },
             {
               id: "PERSONAL_SOCIAL_I_02_CAP_02",
-              name: "Construye normas y asume acuerdos y leyes",
-              verificationStatus: "label-transcribed; page-level audit required"
+              name: "Construye normas, y asume acuerdos y leyes.",
+              printedPage: 84,
+              pdfPage: 86,
+              verificationStatus: "extracted-from-source-text-pending-visual-audit"
             },
             {
               id: "PERSONAL_SOCIAL_I_02_CAP_03",
-              name: "Participa en acciones que promueven el bienestar com\xFAn",
-              verificationStatus: "label-transcribed; page-level audit required"
+              name: "Participa en acciones que promueven el bienestar com\xFAn.",
+              printedPage: 84,
+              pdfPage: 86,
+              verificationStatus: "extracted-from-source-text-pending-visual-audit"
             }
           ],
           standard: {
-            text: null,
-            verificationStatus: "not-yet-transcribed",
+            text: "Convive y participa cuando se relaciona con ni\xF1os y adultos de su espacio cotidiano desde su propia iniciativa. Manifiesta a trav\xE9s de movimientos, gestos o palabras las situaciones que le agradan o le incomodan. Colabora en el cuidado de los materiales y espacios comunes.",
+            verificationStatus: "extracted-from-source-text-pending-visual-audit",
             sourceRef: {
               document: "Programa Curricular de Educaci\xF3n Inicial \u2014 MINEDU, 2017",
-              printedPage: 70
+              printedPage: 84,
+              pdfPage: 86
             }
           },
-          performancesByAge: [],
-          performanceExtractionStatus: "not-yet-transcribed",
+          performancesByAge: [
+            {
+              age: "9 meses",
+              text: "Reconoce al adulto significativo, se siente seguro y protegido, le muestra afecto a trav\xE9s de gestos, movimientos, balbuceos y una postura relajada. Llora o se muestra inseguro ante la presencia de una persona desconocida.",
+              printedPage: 84,
+              pdfPage: 86,
+              verificationStatus: "extracted-from-source-text-pending-visual-audit",
+              example: "Cuando un beb\xE9 est\xE1 en los brazos de su madre y se le acerca una persona que no conoce, el beb\xE9 acerca m\xE1s su cuerpo y coloca su rostro pegado al cuerpo de su madre.",
+              examples: [
+                "Cuando un beb\xE9 est\xE1 en los brazos de su madre y se le acerca una persona que no conoce, el beb\xE9 acerca m\xE1s su cuerpo y coloca su rostro pegado al cuerpo de su madre."
+              ]
+            },
+            {
+              age: "18 meses",
+              text: "Reconoce al adulto significativo, se siente seguro y protegido en su presencia, se relaciona con otros adultos que conoce. Muestra inter\xE9s en otras personas que se le acercan sin alejarse del adulto que lo cuida.",
+              printedPage: 84,
+              pdfPage: 86,
+              verificationStatus: "extracted-from-source-text-pending-visual-audit",
+              example: "Cuando llega a la cuna una persona desconocida, los ni\xF1os la miran y se acercan m\xE1s al docente, miran de lejos al extra\xF1o, se acercan un poco, pero regresan donde la docente.",
+              examples: [
+                "Cuando llega a la cuna una persona desconocida, los ni\xF1os la miran y se acercan m\xE1s al docente, miran de lejos al extra\xF1o, se acercan un poco, pero regresan donde la docente."
+              ]
+            },
+            {
+              age: "24 meses",
+              text: "Interact\xFAa por momentos cortos con otros ni\xF1os que est\xE1n en el mismo espacio. Juega junto a ellos, pero no necesariamente con ellos. Reconoce al adulto significativo; en algunos momentos, se aleja sinti\xE9ndose seguro y luego regresa para recibir contenci\xF3n.",
+              printedPage: 85,
+              pdfPage: 87,
+              verificationStatus: "extracted-from-source-text-pending-visual-audit"
+            },
+            {
+              age: "36 meses",
+              text: "Interact\xFAa con el adulto significativo, se aleja sinti\xE9ndose seguro y luego regresa para recibir contenci\xF3n. En algunos momentos, se relaciona con otros adultos que conoce. Juega con otros ni\xF1os a partir de sus propios intereses y posibilidades.",
+              printedPage: 85,
+              pdfPage: 87,
+              verificationStatus: "extracted-from-source-text-pending-visual-audit"
+            },
+            {
+              age: "36 meses",
+              text: "Colabora en el cuidado y orden de los materiales y espacios que utiliza.",
+              printedPage: 85,
+              pdfPage: 87,
+              verificationStatus: "extracted-from-source-text-pending-visual-audit",
+              example: "Despu\xE9s de comer una fruta, un ni\xF1o bota la c\xE1scara en el tacho de basura.",
+              examples: [
+                "Despu\xE9s de comer una fruta, un ni\xF1o bota la c\xE1scara en el tacho de basura."
+              ]
+            }
+          ],
+          performanceAbsences: [],
+          performanceExtractionStatus: "extracted-from-source-text-pending-visual-audit",
           examplesSeparatedFromPerformances: true,
           sourceRef: {
             document: "Programa Curricular de Educaci\xF3n Inicial \u2014 MINEDU, 2017",
-            printedPage: 70,
-            pdfPage: null
+            printedPage: 84,
+            pdfPage: 86,
+            pdfPages: [
+              86,
+              87
+            ],
+            printedPages: [
+              84,
+              85
+            ]
           },
-          verificationStatus: "partial; competency/capacity labels structured, standard and age performances pending exact extraction"
+          verificationStatus: "extracted-from-source-text-pending-visual-audit"
         },
         {
           id: "PSICOMOTRIZ_I_01",
@@ -43031,32 +43250,137 @@ var init_catalog = __esm({
           capacities: [
             {
               id: "PSICOMOTRIZ_I_01_CAP_01",
-              name: "Comprende su cuerpo",
-              verificationStatus: "label-transcribed; page-level audit required"
+              name: "Comprende su cuerpo.",
+              printedPage: 102,
+              pdfPage: 104,
+              verificationStatus: "extracted-from-source-text-pending-visual-audit"
             },
             {
               id: "PSICOMOTRIZ_I_01_CAP_02",
-              name: "Se expresa corporalmente",
-              verificationStatus: "label-transcribed; page-level audit required"
+              name: "Se expresa corporalmente.",
+              printedPage: 102,
+              pdfPage: 104,
+              verificationStatus: "extracted-from-source-text-pending-visual-audit"
             }
           ],
           standard: {
-            text: null,
-            verificationStatus: "not-yet-transcribed",
+            text: "Se desenvuelve de manera aut\xF3noma a trav\xE9s de su motricidad cuando explora y descubre sus posibilidades de movimiento y las partes de su cuerpo. Realiza acciones motrices b\xE1sicas en las que coordina movimientos para desplazarse y manipular objetos. Expresa corporalmente a trav\xE9s del gesto, el tono, las posturas y movimientos sus sensaciones y emociones en situaciones cotidianas.",
+            verificationStatus: "extracted-from-source-text-pending-visual-audit",
             sourceRef: {
               document: "Programa Curricular de Educaci\xF3n Inicial \u2014 MINEDU, 2017",
-              printedPage: 96
+              printedPage: 102,
+              pdfPage: 104
             }
           },
-          performancesByAge: [],
-          performanceExtractionStatus: "not-yet-transcribed",
+          performancesByAge: [
+            {
+              age: "9 meses",
+              text: "Realiza acciones y movimientos de manera aut\xF3noma \u2013en los que expresa sus emociones\u2013, que le permiten adquirir posturas, desplazarse en el espacio, explorar su cuerpo e interactuar con el entorno: pasa de la posici\xF3n boca arriba a boca abajo o viceversa, se coloca de lado o semisentado, y manipula objetos que son de su inter\xE9s.",
+              printedPage: 102,
+              pdfPage: 104,
+              verificationStatus: "extracted-from-source-text-pending-visual-audit"
+            },
+            {
+              age: "9 meses",
+              text: "Manifiesta las sensaciones que percibe de su cuerpo, y da muestra de que reconoce algunas partes del mismo, a trav\xE9s de gestos, movimientos y al responder a las solicitudes que surgen en la interacci\xF3n cotidiana con el adulto que lo cuida.",
+              printedPage: 102,
+              pdfPage: 104,
+              verificationStatus: "extracted-from-source-text-pending-visual-audit",
+              example: "Un beb\xE9, durante el cambio de ropa, extiende sus piernas cuando el adulto que lo atiende se lo solicita.",
+              examples: [
+                "Un beb\xE9, durante el cambio de ropa, extiende sus piernas cuando el adulto que lo atiende se lo solicita."
+              ]
+            },
+            {
+              age: "18 meses",
+              text: "Realiza acciones y movimientos de manera aut\xF3noma \u2013en los que expresa sus emociones\u2013, que le permiten adquirir posturas, desplazarse en el espacio, explorar su cuerpo e interactuar con el entorno: se sienta, gatea, se para y da algunos pasos apoy\xE1ndose en un elemento fijo, manipula objetos que son de su inter\xE9s y al hacerlo demuestra mayor precisi\xF3n en los movimientos de su mano.",
+              printedPage: 102,
+              pdfPage: 104,
+              verificationStatus: "extracted-from-source-text-pending-visual-audit"
+            },
+            {
+              age: "18 meses",
+              text: "Manifiesta las sensaciones que percibe de su cuerpo y da muestras de que reconoce las partes de su cuerpo a trav\xE9s de gestos o acciones, y se reconoce a s\xED mismo cuando observa su imagen en el espejo.",
+              printedPage: 102,
+              pdfPage: 104,
+              verificationStatus: "extracted-from-source-text-pending-visual-audit",
+              example: "Un ni\xF1o al darse cuenta de que la imagen reflejada en el espejo, es \xE9l, se sonr\xEDe, hace algunos movimientos, gestos y juega a aparecer y desaparecer .",
+              examples: [
+                "Un ni\xF1o al darse cuenta de que la imagen reflejada en el espejo, es \xE9l, se sonr\xEDe, hace algunos movimientos, gestos y juega a aparecer y desaparecer ."
+              ]
+            },
+            {
+              age: "24 meses",
+              text: "Realiza acciones y movimientos de manera aut\xF3noma \u2013en los que expresa sus emociones\u2013, que le permiten desplazarse por el espacio, explorar con su cuerpo e interactuar con el entorno: camina con soltura y sin apoyo, se desplaza arrastrando o empujando objetos, corre e intenta subir o bajar peque\xF1as pendientes, sube escalones con el mismo pie y crea sus propias maneras para bajarlos.",
+              printedPage: 103,
+              pdfPage: 105,
+              verificationStatus: "extracted-from-source-text-pending-visual-audit"
+            },
+            {
+              age: "24 meses",
+              text: "Realiza acciones de exploraci\xF3n y juego, en las que utiliza ambas manos de manera coordinada.",
+              printedPage: 103,
+              pdfPage: 105,
+              verificationStatus: "extracted-from-source-text-pending-visual-audit",
+              example: "Un ni\xF1o coge piedritas y juega a meterlas dentro una botella.",
+              examples: [
+                "Un ni\xF1o coge piedritas y juega a meterlas dentro una botella."
+              ]
+            },
+            {
+              age: "24 meses",
+              text: "Manifiesta sus sensaciones y necesidades corporales, y reconoce las partes de su cuerpo a trav\xE9s de gestos, acciones y algunas palabras. Da muestras de que reconoce su imagen al mirarse en el espejo o al mirar fotos en las que aparece.",
+              printedPage: 103,
+              pdfPage: 105,
+              verificationStatus: "extracted-from-source-text-pending-visual-audit"
+            },
+            {
+              age: "36 meses",
+              text: "Realiza acciones y movimientos de manera aut\xF3noma \u2013en los que expresa sus emociones\u2013 para explorar con su cuerpo e interactuar con el entorno: corre, sube y baja escalones alternando los pies, salta desde peque\xF1as alturas, experimenta con su cuerpo el equilibrio y desequilibrio, hace giros, trepa y se desliza por peque\xF1as pendientes con seguridad.",
+              printedPage: 103,
+              pdfPage: 105,
+              verificationStatus: "extracted-from-source-text-pending-visual-audit"
+            },
+            {
+              age: "36 meses",
+              text: "Realiza acciones de exploraci\xF3n y juego, en las que coordina movimientos de sus manos y pies.",
+              printedPage: 103,
+              pdfPage: 105,
+              verificationStatus: "extracted-from-source-text-pending-visual-audit",
+              example: "Un ni\xF1o juega con una pelota e intenta patearla hacia un lugar determinado.",
+              examples: [
+                "Un ni\xF1o juega con una pelota e intenta patearla hacia un lugar determinado."
+              ]
+            },
+            {
+              age: "36 meses",
+              text: "Manifiesta sus sensaciones y necesidades corporales al mencionarlas en diferentes situaciones de interacci\xF3n, juego y cuidado cotidiano.",
+              printedPage: 103,
+              pdfPage: 105,
+              verificationStatus: "extracted-from-source-text-pending-visual-audit",
+              example: "Un ni\xF1o solicita agua cuando tiene sed, avisa a un adulto cuando quiere ir al ba\xF1o, se lava las manos cuando las siente pegajosas.",
+              examples: [
+                "Un ni\xF1o solicita agua cuando tiene sed, avisa a un adulto cuando quiere ir al ba\xF1o, se lava las manos cuando las siente pegajosas."
+              ]
+            }
+          ],
+          performanceAbsences: [],
+          performanceExtractionStatus: "extracted-from-source-text-pending-visual-audit",
           examplesSeparatedFromPerformances: true,
           sourceRef: {
             document: "Programa Curricular de Educaci\xF3n Inicial \u2014 MINEDU, 2017",
-            printedPage: 96,
-            pdfPage: null
+            printedPage: 102,
+            pdfPage: 104,
+            pdfPages: [
+              104,
+              105
+            ],
+            printedPages: [
+              102,
+              103
+            ]
           },
-          verificationStatus: "partial; competency/capacity labels structured, standard and age performances pending exact extraction"
+          verificationStatus: "extracted-from-source-text-pending-visual-audit"
         },
         {
           id: "COMUNICACION_I_01",
@@ -43074,52 +43398,159 @@ var init_catalog = __esm({
           capacities: [
             {
               id: "COMUNICACION_I_01_CAP_01",
-              name: "Obtiene informaci\xF3n del texto oral",
-              verificationStatus: "label-transcribed; page-level audit required"
+              name: "Obtiene informaci\xF3n del texto oral.",
+              printedPage: 116,
+              pdfPage: 118,
+              verificationStatus: "extracted-from-source-text-pending-visual-audit"
             },
             {
               id: "COMUNICACION_I_01_CAP_02",
-              name: "Infiere e interpreta informaci\xF3n del texto oral",
-              verificationStatus: "label-transcribed; page-level audit required"
+              name: "Infiere e interpreta informaci\xF3n del texto oral.",
+              printedPage: 116,
+              pdfPage: 118,
+              verificationStatus: "extracted-from-source-text-pending-visual-audit"
             },
             {
               id: "COMUNICACION_I_01_CAP_03",
-              name: "Adec\xFAa, organiza y desarrolla el texto de forma coherente y cohesionada",
-              verificationStatus: "label-transcribed; page-level audit required"
+              name: "Adec\xFAa, organiza y desarrolla el texto de forma coherente y cohesionada.",
+              printedPage: 116,
+              pdfPage: 118,
+              verificationStatus: "extracted-from-source-text-pending-visual-audit"
             },
             {
               id: "COMUNICACION_I_01_CAP_04",
-              name: "Utiliza recursos no verbales y paraverbales de forma estrat\xE9gica",
-              verificationStatus: "label-transcribed; page-level audit required"
+              name: "Utiliza recursos no verbales y paraverbales de forma estrat\xE9gica.",
+              printedPage: 116,
+              pdfPage: 118,
+              verificationStatus: "extracted-from-source-text-pending-visual-audit"
             },
             {
               id: "COMUNICACION_I_01_CAP_05",
-              name: "Interact\xFAa estrat\xE9gicamente con distintos interlocutores",
-              verificationStatus: "label-transcribed; page-level audit required"
+              name: "Interact\xFAa estrat\xE9gicamente con distintos interlocutores.",
+              printedPage: 116,
+              pdfPage: 118,
+              verificationStatus: "extracted-from-source-text-pending-visual-audit"
             },
             {
               id: "COMUNICACION_I_01_CAP_06",
-              name: "Reflexiona y eval\xFAa la forma, el contenido y contexto del texto oral",
-              verificationStatus: "label-transcribed; page-level audit required"
+              name: "Reflexiona y eval\xFAa la forma, el contenido y contexto del texto oral.",
+              printedPage: 116,
+              pdfPage: 118,
+              verificationStatus: "extracted-from-source-text-pending-visual-audit"
             }
           ],
           standard: {
-            text: null,
-            verificationStatus: "not-yet-transcribed",
+            text: "Se comunica oralmente, escucha lo que otros le dicen, pregunta y responde. Se expresa espont\xE1neamente a trav\xE9s del lenguaje verbal apoy\xE1ndose en gestos y lenguaje corporal, con el prop\xF3sito de interactuar con otras personas de su entorno.",
+            verificationStatus: "extracted-from-source-text-pending-visual-audit",
             sourceRef: {
               document: "Programa Curricular de Educaci\xF3n Inicial \u2014 MINEDU, 2017",
-              printedPage: 108
+              printedPage: 116,
+              pdfPage: 118
             }
           },
-          performancesByAge: [],
-          performanceExtractionStatus: "not-yet-transcribed",
+          performancesByAge: [
+            {
+              age: "9 meses",
+              text: "Expresa sus necesidades, emociones e intereses \u2013al interactuar con personas conocidas de su entorno familiar\u2013 a trav\xE9s de balbuceos, se\xF1as, gestos, sonrisas, miradas, movimientos corporales y, en algunas ocasiones, con el llanto, con la intenci\xF3n de comunicarse o lograr su prop\xF3sito.",
+              printedPage: 116,
+              pdfPage: 118,
+              verificationStatus: "extracted-from-source-text-pending-visual-audit",
+              example: "El ni\xF1o se\xF1ala con el dedo alg\xFAn alimento cuando quiere que la docente se lo d\xE9, porque tiene hambre.",
+              examples: [
+                "El ni\xF1o se\xF1ala con el dedo alg\xFAn alimento cuando quiere que la docente se lo d\xE9, porque tiene hambre."
+              ]
+            },
+            {
+              age: "9 meses",
+              text: "Responde \u2013a las personas conocidas de su entorno familiar que le hablan\u2013 a trav\xE9s de balbuceos, sonrisas, miradas, se\xF1as, gestos y movimientos corporales.",
+              printedPage: 116,
+              pdfPage: 118,
+              verificationStatus: "extracted-from-source-text-pending-visual-audit",
+              example: "Cuando la docente pregunta tiernamente al beb\xE9: \u201C\xBFC\xF3mo est\xE1s beb\xE9?\u201D, este responde sonriendo, haciendo sonidos, \u201Cguguuu\u201D, y moviendo sus piernas y brazos.",
+              examples: [
+                "Cuando la docente pregunta tiernamente al beb\xE9: \u201C\xBFC\xF3mo est\xE1s beb\xE9?\u201D, este responde sonriendo, haciendo sonidos, \u201Cguguuu\u201D, y moviendo sus piernas y brazos."
+              ]
+            },
+            {
+              age: "18 meses",
+              text: "Expresa sus necesidades, emociones e intereses \u2013al interactuar con otras personas conocidas de su entorno familiar\u2013 a trav\xE9s de se\xF1as, gestos, sonrisas, miradas, movimientos corporales y/o algunas palabras con la intenci\xF3n de comunicarse o lograr su prop\xF3sito.",
+              printedPage: 116,
+              pdfPage: 118,
+              verificationStatus: "extracted-from-source-text-pending-visual-audit",
+              example: "La ni\xF1a dice \u201CPato\u201D, y se\xF1ala su pie para pedir a la docente que le ponga sus zapatos.",
+              examples: [
+                "La ni\xF1a dice \u201CPato\u201D, y se\xF1ala su pie para pedir a la docente que le ponga sus zapatos."
+              ]
+            },
+            {
+              age: "18 meses",
+              text: "Responde \u2013a las personas conocidas de su entorno familiar que le hablan\u2013 con se\xF1as, gestos, sonrisas, miradas, movimientos corporales y algunas palabras.",
+              printedPage: 116,
+              pdfPage: 118,
+              verificationStatus: "extracted-from-source-text-pending-visual-audit",
+              example: "La docente le dice a Juan: \u201CJuan, \xBFqu\xE9 es lo que te envi\xF3 pap\xE1 en la lonchera?\u201D y \xE9l le responde con una sonrisa: \u201CNina\u201D, se\xF1alando la mandarina.",
+              examples: [
+                "La docente le dice a Juan: \u201CJuan, \xBFqu\xE9 es lo que te envi\xF3 pap\xE1 en la lonchera?\u201D y \xE9l le responde con una sonrisa: \u201CNina\u201D, se\xF1alando la mandarina."
+              ]
+            },
+            {
+              age: "24 meses",
+              text: "Expresa sus necesidades, emociones e intereses \u2013al interactuar con otras personas de su entorno familiar\u2013 usando algunas palabras y sonidos combinados que se asemejan a palabras, as\xED como movimientos corporales, se\xF1as, gestos, sonrisas y miradas con la intenci\xF3n de comunicarse o lograr su prop\xF3sito.",
+              printedPage: 117,
+              pdfPage: 119,
+              verificationStatus: "extracted-from-source-text-pending-visual-audit",
+              example: "La ni\xF1a dice \u201CMiya\u201D, y coge de la mano a la docente para mostrarle que ha podido construir una torre con bloques de madera.",
+              examples: [
+                "La ni\xF1a dice \u201CMiya\u201D, y coge de la mano a la docente para mostrarle que ha podido construir una torre con bloques de madera."
+              ]
+            },
+            {
+              age: "24 meses",
+              text: "Participa en conversaciones con personas de su entorno respondiendo con algunas palabras, as\xED como movimientos corporales, se\xF1as, gestos, sonrisas, miradas.",
+              printedPage: 117,
+              pdfPage: 119,
+              verificationStatus: "extracted-from-source-text-pending-visual-audit",
+              example: "La ni\xF1a elige el polo que se quiere poner diciendo: \u201CEte\u201D, \u201Cpolo osho\u201D, se\xF1alando el oso del polo.",
+              examples: [
+                "La ni\xF1a elige el polo que se quiere poner diciendo: \u201CEte\u201D, \u201Cpolo osho\u201D, se\xF1alando el oso del polo."
+              ]
+            },
+            {
+              age: "36 meses",
+              text: "Expresa sus necesidades, emociones, intereses y da cuenta de algunas experiencias al interactuar con personas de su entorno familiar y local. Utiliza palabras de uso frecuente, se\xF1as, sonrisas, miradas, gestos, as\xED como movimientos corporales, con la intenci\xF3n de comunicarse.",
+              printedPage: 117,
+              pdfPage: 119,
+              verificationStatus: "extracted-from-source-text-pending-visual-audit",
+              example: "El ni\xF1o le dice a la docente \u201CNo, yo solito\u201D, y de manera simult\xE1nea, le aparta la mano del tim\xF3n de su triciclo para que lo deje manejar solo.",
+              examples: [
+                "El ni\xF1o le dice a la docente \u201CNo, yo solito\u201D, y de manera simult\xE1nea, le aparta la mano del tim\xF3n de su triciclo para que lo deje manejar solo."
+              ]
+            },
+            {
+              age: "36 meses",
+              text: "Participa \u2013en conversaciones o cuando escucha cuentos, f\xE1bulas, adivinanzas y otros relatos de la tradici\xF3n oral\u2013 formulando preguntas o respondiendo con palabras de uso cotidiano a preguntas que le hacen.",
+              printedPage: 117,
+              pdfPage: 119,
+              verificationStatus: "extracted-from-source-text-pending-visual-audit"
+            }
+          ],
+          performanceAbsences: [],
+          performanceExtractionStatus: "extracted-from-source-text-pending-visual-audit",
           examplesSeparatedFromPerformances: true,
           sourceRef: {
             document: "Programa Curricular de Educaci\xF3n Inicial \u2014 MINEDU, 2017",
-            printedPage: 108,
-            pdfPage: null
+            printedPage: 116,
+            pdfPage: 118,
+            pdfPages: [
+              118,
+              119
+            ],
+            printedPages: [
+              116,
+              117
+            ]
           },
-          verificationStatus: "partial; competency/capacity labels structured, standard and age performances pending exact extraction"
+          verificationStatus: "extracted-from-source-text-pending-visual-audit"
         },
         {
           id: "DESCUBRIMIENTO_DEL_MUNDO_I_01",
@@ -43137,37 +43568,116 @@ var init_catalog = __esm({
           capacities: [
             {
               id: "DESCUBRIMIENTO_DEL_MUNDO_I_01_CAP_01",
-              name: "Traduce cantidades a expresiones num\xE9ricas",
-              verificationStatus: "label-transcribed; page-level audit required"
+              name: "Traduce cantidades a expresiones num\xE9ricas.",
+              printedPage: 160,
+              pdfPage: 162,
+              verificationStatus: "extracted-from-source-text-pending-visual-audit"
             },
             {
               id: "DESCUBRIMIENTO_DEL_MUNDO_I_01_CAP_02",
-              name: "Comunica su comprensi\xF3n sobre los n\xFAmeros y las operaciones",
-              verificationStatus: "label-transcribed; page-level audit required"
+              name: "Comunica su comprensi\xF3n sobre los n\xFAmeros y las operaciones.",
+              printedPage: 160,
+              pdfPage: 162,
+              verificationStatus: "extracted-from-source-text-pending-visual-audit"
             },
             {
               id: "DESCUBRIMIENTO_DEL_MUNDO_I_01_CAP_03",
-              name: "Usa estrategias y procedimientos de estimaci\xF3n y c\xE1lculo",
-              verificationStatus: "label-transcribed; page-level audit required"
+              name: "Usa estrategias y procedimientos de estimaci\xF3n y c\xE1lculo.",
+              printedPage: 160,
+              pdfPage: 162,
+              verificationStatus: "extracted-from-source-text-pending-visual-audit"
             }
           ],
           standard: {
-            text: null,
-            verificationStatus: "not-yet-transcribed",
+            text: "Explora por propia iniciativa los objetos y situaciones de su entorno cotidiano utilizando sus sentidos, sus propias estrategias y criterios reconociendo algunas caracter\xEDsticas y estableciendo relaciones o agrupaciones entre ellos y comprende algunas expresiones sencillas relacionadas con la cantidad y el tiempo.",
+            verificationStatus: "extracted-from-source-text-pending-visual-audit",
             sourceRef: {
               document: "Programa Curricular de Educaci\xF3n Inicial \u2014 MINEDU, 2017",
-              printedPage: 147
+              printedPage: 160,
+              pdfPage: 162
             }
           },
-          performancesByAge: [],
-          performanceExtractionStatus: "not-yet-transcribed",
+          performancesByAge: [
+            {
+              age: "9 meses",
+              text: "Descubre algunas caracter\xEDsticas perceptuales de los objetos de su entorno inmediato durante la exploraci\xF3n con todos sus sentidos y seg\xFAn sus intereses.",
+              printedPage: 160,
+              pdfPage: 162,
+              verificationStatus: "extracted-from-source-text-pending-visual-audit",
+              example: "Un beb\xE9 manipula una sonaja, descubre que suena y la vuelve a agitar para escucharla.",
+              examples: [
+                "Un beb\xE9 manipula una sonaja, descubre que suena y la vuelve a agitar para escucharla."
+              ]
+            },
+            {
+              age: "18 meses",
+              text: "Establece relaciones 28 entre las caracter\xEDsticas perceptuales y los usos que le asigna a los objetos de su entorno inmediato durante la exploraci\xF3n con todos sus sentidos y seg\xFAn sus intereses.",
+              printedPage: 160,
+              pdfPage: 162,
+              verificationStatus: "extracted-from-source-text-pending-visual-audit",
+              example: "Un ni\xF1o junta aquellos objetos que le gustan o guarda en una bolsa lo que va a usar para jugar con su mu\xF1eco.",
+              examples: [
+                "Un ni\xF1o junta aquellos objetos que le gustan o guarda en una bolsa lo que va a usar para jugar con su mu\xF1eco."
+              ]
+            },
+            {
+              age: "24 meses",
+              text: "Establece relaciones entre las caracter\xEDsticas perceptuales que le asigna a los objetos de su entorno, los junta o separa durante la exploraci\xF3n con todos sus sentidos, seg\xFAn sus intereses y con una intenci\xF3n determinada.",
+              printedPage: 161,
+              pdfPage: 163,
+              verificationStatus: "extracted-from-source-text-pending-visual-audit",
+              example: "Una ni\xF1a quiere jugar a la granja. Para ello, junta palitos, animalitos de juguete, bloques y construye un corral.",
+              examples: [
+                "Una ni\xF1a quiere jugar a la granja. Para ello, junta palitos, animalitos de juguete, bloques y construye un corral."
+              ]
+            },
+            {
+              age: "24 meses",
+              text: "Utiliza gestos, movimientos y/u otras expresiones no verbales en respuesta a preguntas o expresiones que surgen en la vida cotidiana relacionadas con la cantidad y el tiempo.",
+              printedPage: 161,
+              pdfPage: 163,
+              verificationStatus: "extracted-from-source-text-pending-visual-audit"
+            },
+            {
+              age: "36 meses",
+              text: "Establece relaciones entre las caracter\xEDsticas perceptuales de los objetos en su entorno, los agrupa, empareja, separa y ordena durante la exploraci\xF3n con todos sus sentidos, y seg\xFAn sus intereses y propios criterios.",
+              printedPage: 161,
+              pdfPage: 163,
+              verificationStatus: "extracted-from-source-text-pending-visual-audit",
+              example: "Un ni\xF1o, jugando a la casita, junta una taza con un platito para servir el t\xE9.",
+              examples: [
+                "Un ni\xF1o, jugando a la casita, junta una taza con un platito para servir el t\xE9."
+              ]
+            },
+            {
+              age: "36 meses",
+              text: "Utiliza gestos, movimientos y otras expresiones no verbales y verbales, en respuesta a preguntas o expresiones que surgen en la vida cotidiana, y est\xE1n relacionadas con la cantidad y el tiempo.",
+              printedPage: 161,
+              pdfPage: 163,
+              verificationStatus: "extracted-from-source-text-pending-visual-audit",
+              example: "Un ni\xF1o dice: \u201CDame m\xE1s\u201D, al comer algo que le gusta. O dice: \u201CUn ratito m\xE1s\u201D, cuando quiere seguir jugando.",
+              examples: [
+                "Un ni\xF1o dice: \u201CDame m\xE1s\u201D, al comer algo que le gusta. O dice: \u201CUn ratito m\xE1s\u201D, cuando quiere seguir jugando."
+              ]
+            }
+          ],
+          performanceAbsences: [],
+          performanceExtractionStatus: "extracted-from-source-text-pending-visual-audit",
           examplesSeparatedFromPerformances: true,
           sourceRef: {
             document: "Programa Curricular de Educaci\xF3n Inicial \u2014 MINEDU, 2017",
-            printedPage: 147,
-            pdfPage: null
+            printedPage: 160,
+            pdfPage: 162,
+            pdfPages: [
+              162,
+              163
+            ],
+            printedPages: [
+              160,
+              161
+            ]
           },
-          verificationStatus: "partial; competency/capacity labels structured, standard and age performances pending exact extraction"
+          verificationStatus: "extracted-from-source-text-pending-visual-audit"
         },
         {
           id: "DESCUBRIMIENTO_DEL_MUNDO_I_02",
@@ -43185,37 +43695,109 @@ var init_catalog = __esm({
           capacities: [
             {
               id: "DESCUBRIMIENTO_DEL_MUNDO_I_02_CAP_01",
-              name: "Modela objetos con formas geom\xE9tricas y sus transformaciones",
-              verificationStatus: "label-transcribed; page-level audit required"
+              name: "Modela objetos con formas geom\xE9tricas y sus transformaciones.",
+              printedPage: 166,
+              pdfPage: 168,
+              verificationStatus: "extracted-from-source-text-pending-visual-audit"
             },
             {
               id: "DESCUBRIMIENTO_DEL_MUNDO_I_02_CAP_02",
-              name: "Comunica su comprensi\xF3n sobre las formas y relaciones geom\xE9tricas",
-              verificationStatus: "label-transcribed; page-level audit required"
+              name: "Comunica su comprensi\xF3n sobre las formas y relaciones geom\xE9tricas.",
+              printedPage: 166,
+              pdfPage: 168,
+              verificationStatus: "extracted-from-source-text-pending-visual-audit"
             },
             {
               id: "DESCUBRIMIENTO_DEL_MUNDO_I_02_CAP_03",
-              name: "Usa estrategias y procedimientos para orientarse en el espacio",
-              verificationStatus: "label-transcribed; page-level audit required"
+              name: "Usa estrategias y procedimientos para orientarse en el espacio.",
+              printedPage: 166,
+              pdfPage: 168,
+              verificationStatus: "extracted-from-source-text-pending-visual-audit"
             }
           ],
           standard: {
-            text: null,
-            verificationStatus: "not-yet-transcribed",
+            text: "Explora el espacio en situaciones cotidianas utilizando sus sentidos y sus propias estrategias, se desplaza y reconoce su posici\xF3n o la ubicaci\xF3n de los objetos y comprende algunas expresiones sencillas relacionadas a su ubicaci\xF3n.",
+            verificationStatus: "extracted-from-source-text-pending-visual-audit",
             sourceRef: {
               document: "Programa Curricular de Educaci\xF3n Inicial \u2014 MINEDU, 2017",
-              printedPage: 147
+              printedPage: 166,
+              pdfPage: 168
             }
           },
-          performancesByAge: [],
-          performanceExtractionStatus: "not-yet-transcribed",
+          performancesByAge: [
+            {
+              age: "9 meses",
+              text: "Descubre relaciones de espacio y medida a partir de la exploraci\xF3n con su cuerpo y todos sus sentidos en su entorno inmediato. Lo hace seg\xFAn sus intereses, y desde sus posibilidades de movimiento y desplazamiento.",
+              printedPage: 166,
+              pdfPage: 168,
+              verificationStatus: "extracted-from-source-text-pending-visual-audit",
+              example: "Un beb\xE9 observa un objeto que le interesa, acomoda su cuerpo, y trata de alcanzarlo o cogerlo: se estira, se apoya, gira y retrocede, y cuando lo alcanza realiza varias acciones con este: lo toma en su mano, lo mira, lo gira, lo sacude, lo lleva a la boca, lo hacer caer, lo recoge, lo hace rodar, lo huele. O, tambi\xE9n, busca un objeto que antes hab\xEDa manipulado levantando o jalando la manta bajo la cual sabe que est\xE1 el objeto.",
+              examples: [
+                "Un beb\xE9 observa un objeto que le interesa, acomoda su cuerpo, y trata de alcanzarlo o cogerlo: se estira, se apoya, gira y retrocede, y cuando lo alcanza realiza varias acciones con este: lo toma en su mano, lo mira, lo gira, lo sacude, lo lleva a la boca, lo hacer caer, lo recoge, lo hace rodar, lo huele. O, tambi\xE9n, busca un objeto que antes hab\xEDa manipulado levantando o jalando la manta bajo la cual sabe que est\xE1 el objeto."
+              ]
+            },
+            {
+              age: "18 meses",
+              text: "Establece relaciones de espacio y medida, se organiza y organiza los objetos a partir de la exploraci\xF3n con su cuerpo y todos sus sentidos en su entorno inmediato. Lo hace seg\xFAn sus intereses, y desde sus posibilidades de movimiento y desplazamiento.",
+              printedPage: 166,
+              pdfPage: 168,
+              verificationStatus: "extracted-from-source-text-pending-visual-audit",
+              example: "Una ni\xF1a mete objetos peque\xF1os dentro de otros m\xE1s grandes para jugar o transportarlos. O logra quitarse la chompa que le incomoda luego de varios intentos. O tira objetos para ver qu\xE9 pasa con ellos.",
+              examples: [
+                "Una ni\xF1a mete objetos peque\xF1os dentro de otros m\xE1s grandes para jugar o transportarlos. O logra quitarse la chompa que le incomoda luego de varios intentos. O tira objetos para ver qu\xE9 pasa con ellos."
+              ]
+            },
+            {
+              age: "24 meses",
+              text: "Establece relaciones de espacio y medida, se organiza y organiza los objetos al sortear obst\xE1culos que est\xE1n en su camino, transportar los objetos, empujarlos, arrastrarlos, encajarlos, apilarlos por formas similares u ordenarlos a partir de la exploraci\xF3n con su cuerpo y todos sus sentidos. Lo hace seg\xFAn sus intereses, y desde sus posibilidades de movimiento y desplazamiento.",
+              printedPage: 167,
+              pdfPage: 169,
+              verificationStatus: "extracted-from-source-text-pending-visual-audit",
+              example: "Una ni\xF1a elige con acierto la pieza que necesita su construcci\xF3n para que no se desarme. O, tal vez, se arrastra debajo de una mesa o estante para alcanzar el juguete que se le cay\xF3 sin golpearse.",
+              examples: [
+                "Una ni\xF1a elige con acierto la pieza que necesita su construcci\xF3n para que no se desarme. O, tal vez, se arrastra debajo de una mesa o estante para alcanzar el juguete que se le cay\xF3 sin golpearse."
+              ]
+            },
+            {
+              age: "36 meses",
+              text: "Establece relaciones de espacio y medida, se organiza y organiza los objetos al sortear obst\xE1culos que est\xE1n en su camino, transportar los objetos, empujarlos, arrastrarlos u ordenarlos a partir de la exploraci\xF3n con su cuerpo y todos sus sentidos, y en interacci\xF3n con los otros. Lo hace seg\xFAn sus intereses, y desde sus posibilidades de movimiento y desplazamiento.",
+              printedPage: 167,
+              pdfPage: 169,
+              verificationStatus: "extracted-from-source-text-pending-visual-audit",
+              example: "Un ni\xF1o ayuda a un compa\xF1ero a empujar un objeto pesado luego de haberlo visto intent\xE1ndolo. O pide ayuda a un compa\xF1ero o al adulto para mover algo que no puede hacerlo solo. O, se viste coloc\xE1ndose una prenda que le representa algunos retos.",
+              examples: [
+                "Un ni\xF1o ayuda a un compa\xF1ero a empujar un objeto pesado luego de haberlo visto intent\xE1ndolo. O pide ayuda a un compa\xF1ero o al adulto para mover algo que no puede hacerlo solo. O, se viste coloc\xE1ndose una prenda que le representa algunos retos."
+              ]
+            },
+            {
+              age: "36 meses",
+              text: "Utiliza expresiones verbales y no verbales en su cotidianidad, como algunas palabras sencillas: \u201Carriba\u201D, \u201Cabajo\u201D, \u201Cdentro\u201D, \u201Cfuera\u201D.",
+              printedPage: 167,
+              pdfPage: 169,
+              verificationStatus: "extracted-from-source-text-pending-visual-audit",
+              example: "El ni\xF1o dice que \u201Clas piedritas est\xE1n adentro\u201D.",
+              examples: [
+                "El ni\xF1o dice que \u201Clas piedritas est\xE1n adentro\u201D."
+              ]
+            }
+          ],
+          performanceAbsences: [],
+          performanceExtractionStatus: "extracted-from-source-text-pending-visual-audit",
           examplesSeparatedFromPerformances: true,
           sourceRef: {
             document: "Programa Curricular de Educaci\xF3n Inicial \u2014 MINEDU, 2017",
-            printedPage: 147,
-            pdfPage: null
+            printedPage: 166,
+            pdfPage: 168,
+            pdfPages: [
+              168,
+              169
+            ],
+            printedPages: [
+              166,
+              167
+            ]
           },
-          verificationStatus: "partial; competency/capacity labels structured, standard and age performances pending exact extraction"
+          verificationStatus: "extracted-from-source-text-pending-visual-audit"
         },
         {
           id: "DESCUBRIMIENTO_DEL_MUNDO_I_03",
@@ -43233,33 +43815,84 @@ var init_catalog = __esm({
           capacities: [
             {
               id: "DESCUBRIMIENTO_DEL_MUNDO_I_03_CAP_01",
-              name: "Genera y registra datos o informaci\xF3n",
-              verificationStatus: "source-confirmed",
-              sourceRef: {
-                document: "Programa Curricular de Educaci\xF3n Inicial \u2014 MINEDU, 2017",
-                printedPage: 151,
-                pdfPage: 154
-              }
+              name: "Genera y registra datos o informaci\xF3n.",
+              printedPage: 154,
+              pdfPage: 156,
+              verificationStatus: "extracted-from-source-text-pending-visual-audit"
             }
           ],
           standard: {
-            text: null,
-            verificationStatus: "not-yet-transcribed",
+            text: "Explora los objetos, el espacio y hechos que acontecen en su entorno, los observa y manipula con todos sus sentidos para obtener informaci\xF3n sobre sus caracter\xEDsticas o usos, experimenta y observa los efectos que sus acciones causan sobre ellos.",
+            verificationStatus: "extracted-from-source-text-pending-visual-audit",
             sourceRef: {
               document: "Programa Curricular de Educaci\xF3n Inicial \u2014 MINEDU, 2017",
-              printedPage: 147
+              printedPage: 154,
+              pdfPage: 156
             }
           },
-          performancesByAge: [],
-          performanceExtractionStatus: "not-yet-transcribed",
+          performancesByAge: [
+            {
+              age: "9 meses",
+              text: "Explora, con todos sus sentidos (mira, toca, huele, chupa, escucha) y desde su iniciativa, los hechos que ocurren en su entorno inmediato y algunas caracter\xEDsticas de los objetos que est\xE1n a su alcance.",
+              printedPage: 154,
+              pdfPage: 156,
+              verificationStatus: "extracted-from-source-text-pending-visual-audit",
+              example: "Un beb\xE9 observa los objetos que est\xE1n a su alrededor . Desde su iniciativa, realiza diferentes movimientos para alcanzar el objeto que le interesa; luego, lo explora con la boca, lo manipula y, al sacudirlo, escucha un sonido. Vuelve a repetir la misma acci\xF3n y se da cuenta de que, al sacudir el objeto, puede hacer que suene. Intenta sacudir otros objetos y descubre que algunos suenan al ser sacudidos y otros no.",
+              examples: [
+                "Un beb\xE9 observa los objetos que est\xE1n a su alrededor . Desde su iniciativa, realiza diferentes movimientos para alcanzar el objeto que le interesa; luego, lo explora con la boca, lo manipula y, al sacudirlo, escucha un sonido. Vuelve a repetir la misma acci\xF3n y se da cuenta de que, al sacudir el objeto, puede hacer que suene. Intenta sacudir otros objetos y descubre que algunos suenan al ser sacudidos y otros no."
+              ]
+            },
+            {
+              age: "18 meses",
+              text: "Explora, con todos sus sentidos (mira, toca, huele, chupa, escucha) y desde su iniciativa, los hechos que ocurren en su entorno y hace uso de los objetos que est\xE1n a su alcance seg\xFAn sus caracter\xEDsticas",
+              printedPage: 154,
+              pdfPage: 156,
+              verificationStatus: "extracted-from-source-text-pending-visual-audit",
+              example: "Un ni\xF1o frente a una cesta de ropa encuentra diferentes prendas; las observa, toca y frota para sentir su textura. Coge el gorro y se lo pone encima de la cabeza.",
+              examples: [
+                "Un ni\xF1o frente a una cesta de ropa encuentra diferentes prendas; las observa, toca y frota para sentir su textura. Coge el gorro y se lo pone encima de la cabeza."
+              ]
+            },
+            {
+              age: "24 meses",
+              text: "Explora desde su iniciativa los hechos que ocurren en su entorno y hace uso de los objetos que est\xE1n a su alcance, seg\xFAn sus caracter\xEDsticas, para resolver problemas cotidianos.",
+              printedPage: 155,
+              pdfPage: 157,
+              verificationStatus: "extracted-from-source-text-pending-visual-audit",
+              example: "Un ni\xF1o explora vasitos de pl\xE1stico, cestos de paja y envases de pl\xE1stico; prueba diferentes acciones con ellos: los apila y usa para meter y trasladar objetos. Otro ni\xF1o utiliza un objeto largo para alcanzar la pelota que est\xE1 debajo de un mueble.",
+              examples: [
+                "Un ni\xF1o explora vasitos de pl\xE1stico, cestos de paja y envases de pl\xE1stico; prueba diferentes acciones con ellos: los apila y usa para meter y trasladar objetos. Otro ni\xF1o utiliza un objeto largo para alcanzar la pelota que est\xE1 debajo de un mueble."
+              ]
+            },
+            {
+              age: "36 meses",
+              text: "Explora desde su iniciativa los hechos que ocurren en su entorno. Explora y hace uso de los objetos que est\xE1n a su alcance, seg\xFAn sus caracter\xEDsticas, para resolver problemas cotidianos, y experimenta con sus propiedades; descubre los efectos que sus acciones producen sobre ellos.",
+              printedPage: 155,
+              pdfPage: 157,
+              verificationStatus: "extracted-from-source-text-pending-visual-audit",
+              example: "Un ni\xF1o explora con arena y agua. Se da cuenta de que al echar agua produce un cambio en la arena (tanto en su apariencia como en su textura y consistencia), lo que llama su atenci\xF3n. Empieza a experimentar echando m\xE1s agua y tocando la arena para sentir los cambios que produce en ella.",
+              examples: [
+                "Un ni\xF1o explora con arena y agua. Se da cuenta de que al echar agua produce un cambio en la arena (tanto en su apariencia como en su textura y consistencia), lo que llama su atenci\xF3n. Empieza a experimentar echando m\xE1s agua y tocando la arena para sentir los cambios que produce en ella."
+              ]
+            }
+          ],
+          performanceAbsences: [],
+          performanceExtractionStatus: "extracted-from-source-text-pending-visual-audit",
           examplesSeparatedFromPerformances: true,
           sourceRef: {
             document: "Programa Curricular de Educaci\xF3n Inicial \u2014 MINEDU, 2017",
-            printedPage: 151,
-            pdfPage: 154
+            printedPage: 154,
+            pdfPage: 156,
+            pdfPages: [
+              156,
+              157
+            ],
+            printedPages: [
+              154,
+              155
+            ]
           },
-          verificationStatus: "partially-verified",
-          capacityScopeNote: "En Ciclo I, la fuente indica que los ni\xF1os y ni\xF1as construyen principalmente esta capacidad. No se deben importar las cinco capacidades del desarrollo de la competencia en otros niveles."
+          verificationStatus: "extracted-from-source-text-pending-visual-audit"
         },
         {
           id: "PERSONAL_SOCIAL_II_01",
@@ -43276,32 +43909,215 @@ var init_catalog = __esm({
           capacities: [
             {
               id: "PERSONAL_SOCIAL_II_01_CAP_01",
-              name: "Se valora a s\xED mismo",
-              verificationStatus: "label-transcribed; page-level audit required"
+              name: "Se valora a s\xED mismo.",
+              printedPage: 78,
+              pdfPage: 80,
+              verificationStatus: "extracted-from-source-text-pending-visual-audit"
             },
             {
               id: "PERSONAL_SOCIAL_II_01_CAP_02",
-              name: "Autorregula sus emociones",
-              verificationStatus: "label-transcribed; page-level audit required"
+              name: "Autorregula sus emociones.",
+              printedPage: 78,
+              pdfPage: 80,
+              verificationStatus: "extracted-from-source-text-pending-visual-audit"
             }
           ],
           standard: {
-            text: null,
-            verificationStatus: "not-yet-transcribed",
+            text: "Construye su identidad al tomar conciencia de los aspectos que lo hacen \xFAnico. Se identifica en algunas de sus caracter\xEDsticas f\xEDsicas, as\xED como sus cualidades e intereses, gustos y preferencias. Se siente miembro de su familia y del grupo de aula al que pertenece. Practica h\xE1bitos saludables reconociendo que son importantes para \xE9l. Act\xFAa de manera aut\xF3noma en las actividades que realiza y es capaz de tomar decisiones, desde sus posibilidades y considerando a los dem\xE1s. Expresa sus emociones e identifica el motivo que las originan. Busca y acepta la compa\xF1\xEDa de un adulto significativo ante situaciones que lo hacen sentir vulnerable, inseguro, con ira, triste o alegre.",
+            verificationStatus: "extracted-from-source-text-pending-visual-audit",
             sourceRef: {
               document: "Programa Curricular de Educaci\xF3n Inicial \u2014 MINEDU, 2017",
-              printedPage: 70
+              printedPage: 78,
+              pdfPage: 80
             }
           },
-          performancesByAge: [],
-          performanceExtractionStatus: "not-yet-transcribed",
+          performancesByAge: [
+            {
+              age: "3 a\xF1os",
+              text: "Reconoce sus necesidades, sensaciones, intereses y preferencias; las diferencia de las de los otros a trav\xE9s de palabras, acciones, gestos o movimientos.",
+              printedPage: 78,
+              pdfPage: 80,
+              verificationStatus: "extracted-from-source-text-pending-visual-audit",
+              example: "En el momento del juego, un ni\xF1o busca entre los juguetes uno de su preferencia y escoge un balde. Dice a sus amigos: \u201CYo quiero este\u201D.",
+              examples: [
+                "En el momento del juego, un ni\xF1o busca entre los juguetes uno de su preferencia y escoge un balde. Dice a sus amigos: \u201CYo quiero este\u201D."
+              ]
+            },
+            {
+              age: "3 a\xF1os",
+              text: "Se reconoce como miembro de su familia y grupo de aula. Identifica a los integrantes de ambos grupos.",
+              printedPage: 78,
+              pdfPage: 80,
+              verificationStatus: "extracted-from-source-text-pending-visual-audit",
+              example: "Un ni\xF1o hace un dibujo de su familia en donde aparece \xE9l, su mam\xE1, su pap\xE1, su hermanito, su abuelita y su mascota.",
+              examples: [
+                "Un ni\xF1o hace un dibujo de su familia en donde aparece \xE9l, su mam\xE1, su pap\xE1, su hermanito, su abuelita y su mascota."
+              ]
+            },
+            {
+              age: "3 a\xF1os",
+              text: "Toma la iniciativa para realizar actividades cotidianas y juegos desde sus intereses. Realiza acciones de cuidado personal, h\xE1bitos de alimentaci\xF3n e higiene.",
+              printedPage: 78,
+              pdfPage: 80,
+              verificationStatus: "extracted-from-source-text-pending-visual-audit",
+              example: "Cuando la docente les anticipa que ya llegar\xE1 el momento de la lonchera, la ni\xF1a avisa que se va a lavar las manos porque va a comer.",
+              examples: [
+                "Cuando la docente les anticipa que ya llegar\xE1 el momento de la lonchera, la ni\xF1a avisa que se va a lavar las manos porque va a comer."
+              ]
+            },
+            {
+              age: "3 a\xF1os",
+              text: "Expresa sus emociones; utiliza para ello gestos, movimientos corporales y palabras. Identifica sus emociones y las que observa en los dem\xE1s cuando el adulto las nombra.",
+              printedPage: 78,
+              pdfPage: 80,
+              verificationStatus: "extracted-from-source-text-pending-visual-audit",
+              example: "Un ni\xF1o est\xE1 construyendo una torre, pero al querer hacerla muy alta se le cae varias veces. Tira todo, gru\xF1e, frunce el ce\xF1o, lloriquea en se\xF1al de fastidio y frustraci\xF3n. Busca a la docente para que lo ayude y lo consuele.",
+              examples: [
+                "Un ni\xF1o est\xE1 construyendo una torre, pero al querer hacerla muy alta se le cae varias veces. Tira todo, gru\xF1e, frunce el ce\xF1o, lloriquea en se\xF1al de fastidio y frustraci\xF3n. Busca a la docente para que lo ayude y lo consuele."
+              ]
+            },
+            {
+              age: "3 a\xF1os",
+              text: "Busca la compa\xF1\xEDa y consuelo del adulto en situaciones en las que lo necesita para sentirse seguro. Tolera algunos tiempos de espera anticipados por el adulto.",
+              printedPage: 78,
+              pdfPage: 80,
+              verificationStatus: "extracted-from-source-text-pending-visual-audit",
+              example: "Una ni\xF1a camina hacia su adulto o lo llama al observar la pelea de otros compa\xF1eros; espera que el adulto intervenga.",
+              examples: [
+                "Una ni\xF1a camina hacia su adulto o lo llama al observar la pelea de otros compa\xF1eros; espera que el adulto intervenga."
+              ]
+            },
+            {
+              age: "4 a\xF1os",
+              text: "Reconoce sus intereses, preferencias y caracter\xEDsticas; las diferencia de las de los otros a trav\xE9s de palabras o acciones, dentro de su familia o grupo de aula.",
+              printedPage: 79,
+              pdfPage: 81,
+              verificationStatus: "extracted-from-source-text-pending-visual-audit"
+            },
+            {
+              age: "4 a\xF1os",
+              text: "Se reconoce como miembro de su familia y grupo de aula. Comparte hechos importantes de su historia familiar .",
+              printedPage: 79,
+              pdfPage: 81,
+              verificationStatus: "extracted-from-source-text-pending-visual-audit",
+              example: "Una ni\xF1a cuenta a sus compa\xF1eros que ya naci\xF3 su hermanito.",
+              examples: [
+                "Una ni\xF1a cuenta a sus compa\xF1eros que ya naci\xF3 su hermanito."
+              ]
+            },
+            {
+              age: "4 a\xF1os",
+              text: "Toma la iniciativa para realizar acciones de cuidado personal, de alimentaci\xF3n e higiene de manera aut\xF3noma. Explica la importancia de estos h\xE1bitos para su salud. Busca realizar con otros algunas actividades cotidianas y juegos seg\xFAn sus intereses.",
+              printedPage: 79,
+              pdfPage: 81,
+              verificationStatus: "extracted-from-source-text-pending-visual-audit",
+              example: "El ni\xF1o se cepilla los dientes luego de tomar la lonchera y explica que con ello evita las caries.",
+              examples: [
+                "El ni\xF1o se cepilla los dientes luego de tomar la lonchera y explica que con ello evita las caries."
+              ]
+            },
+            {
+              age: "4 a\xF1os",
+              text: "Expresa sus emociones; utiliza palabras, gestos y movimientos corporales. Reconoce las emociones en los dem\xE1s, y muestra su simpat\xEDa o trata de ayudar .",
+              printedPage: 79,
+              pdfPage: 81,
+              verificationStatus: "extracted-from-source-text-pending-visual-audit",
+              example: "Una ni\xF1a observa que otro compa\xF1ero est\xE1 llorando porque le cay\xF3 un pelotazo. Se acerca para darle la mano y consolarlo.",
+              examples: [
+                "Una ni\xF1a observa que otro compa\xF1ero est\xE1 llorando porque le cay\xF3 un pelotazo. Se acerca para darle la mano y consolarlo."
+              ]
+            },
+            {
+              age: "4 a\xF1os",
+              text: "Busca la compa\xF1\xEDa y consuelo del adulto en situaciones en las que lo necesita para sentirse seguro o contenido. Da raz\xF3n de lo que le sucedi\xF3.",
+              printedPage: 79,
+              pdfPage: 81,
+              verificationStatus: "extracted-from-source-text-pending-visual-audit",
+              example: "El ni\xF1o va en busca del adulto o le avisa al ser rechazado en el juego por otro compa\xF1ero.",
+              examples: [
+                "El ni\xF1o va en busca del adulto o le avisa al ser rechazado en el juego por otro compa\xF1ero."
+              ]
+            },
+            {
+              age: "5 a\xF1os",
+              text: "Reconoce sus intereses, preferencias, caracter\xEDsticas f\xEDsicas y cualidades, las diferencia de las de los otros a trav\xE9s de palabras o acciones.",
+              printedPage: 79,
+              pdfPage: 81,
+              verificationStatus: "extracted-from-source-text-pending-visual-audit",
+              example: "Durante el juego una ni\xF1a dice que no la atrapar\xE1n porque ella corre muy r\xE1pido.",
+              examples: [
+                "Durante el juego una ni\xF1a dice que no la atrapar\xE1n porque ella corre muy r\xE1pido."
+              ]
+            },
+            {
+              age: "5 a\xF1os",
+              text: "Participa de diferentes acciones de juego o de la vida cotidiana asumiendo distintos roles, sin hacer distinciones de g\xE9nero.",
+              printedPage: 79,
+              pdfPage: 81,
+              verificationStatus: "extracted-from-source-text-pending-visual-audit",
+              example: "Un ni\xF1o se ofrece para barrer el piso de su aula despu\xE9s de la lonchera mientras su compa\xF1era mueve las sillas.",
+              examples: [
+                "Un ni\xF1o se ofrece para barrer el piso de su aula despu\xE9s de la lonchera mientras su compa\xF1era mueve las sillas."
+              ]
+            },
+            {
+              age: "5 a\xF1os",
+              text: "Se reconoce como parte de su familia, grupo de aula e IE. Comparte hechos y momentos importantes de su historia familiar .",
+              printedPage: 79,
+              pdfPage: 81,
+              verificationStatus: "extracted-from-source-text-pending-visual-audit",
+              example: "Cuenta c\xF3mo se conocieron sus padres.",
+              examples: [
+                "Cuenta c\xF3mo se conocieron sus padres."
+              ]
+            },
+            {
+              age: "5 a\xF1os",
+              text: "Toma la iniciativa para realizar acciones de cuidado personal, de manera aut\xF3noma, y da raz\xF3n sobre las decisiones que toma. Se organiza con sus compa\xF1eros y realiza algunas actividades cotidianas y juegos seg\xFAn sus intereses.",
+              printedPage: 79,
+              pdfPage: 81,
+              verificationStatus: "extracted-from-source-text-pending-visual-audit",
+              example: "El ni\xF1o, propone traer chicha morada en lugar de gaseosa, y dice que la chicha es m\xE1s sana que la gaseosa.",
+              examples: [
+                "El ni\xF1o, propone traer chicha morada en lugar de gaseosa, y dice que la chicha es m\xE1s sana que la gaseosa."
+              ]
+            },
+            {
+              age: "5 a\xF1os",
+              text: "Expresa sus emociones; utiliza palabras, gestos y movimientos corporales e identifica las causas que las originan. Reconoce las emociones de los dem\xE1s, y muestra su simpat\xEDa, desacuerdo o preocupaci\xF3n.",
+              printedPage: 79,
+              pdfPage: 81,
+              verificationStatus: "extracted-from-source-text-pending-visual-audit",
+              example: "El ni\xF1o dice que est\xE1 molesto porque en casa le llamaron la atenci\xF3n por no tomar r\xE1pido el desayuno.",
+              examples: [
+                "El ni\xF1o dice que est\xE1 molesto porque en casa le llamaron la atenci\xF3n por no tomar r\xE1pido el desayuno."
+              ]
+            },
+            {
+              age: "5 a\xF1os",
+              text: "Busca la compa\xF1\xEDa y consuelo del adulto en situaciones en que lo requiere. Utiliza la palabra para expresar y explicar lo que le sucede. Reconoce los l\xEDmites establecidos para su seguridad y contenci\xF3n.",
+              printedPage: 79,
+              pdfPage: 81,
+              verificationStatus: "extracted-from-source-text-pending-visual-audit"
+            }
+          ],
+          performanceAbsences: [],
+          performanceExtractionStatus: "extracted-from-source-text-pending-visual-audit",
           examplesSeparatedFromPerformances: true,
           sourceRef: {
             document: "Programa Curricular de Educaci\xF3n Inicial \u2014 MINEDU, 2017",
-            printedPage: 70,
-            pdfPage: null
+            printedPage: 78,
+            pdfPage: 80,
+            pdfPages: [
+              80,
+              81
+            ],
+            printedPages: [
+              78,
+              79
+            ]
           },
-          verificationStatus: "partial; competency/capacity labels structured, standard and age performances pending exact extraction"
+          verificationStatus: "extracted-from-source-text-pending-visual-audit"
         },
         {
           id: "PERSONAL_SOCIAL_II_02",
@@ -43318,37 +44134,146 @@ var init_catalog = __esm({
           capacities: [
             {
               id: "PERSONAL_SOCIAL_II_02_CAP_01",
-              name: "Interact\xFAa con todas las personas",
-              verificationStatus: "label-transcribed; page-level audit required"
+              name: "Interact\xFAa con todas las personas.",
+              printedPage: 86,
+              pdfPage: 88,
+              verificationStatus: "extracted-from-source-text-pending-visual-audit"
             },
             {
               id: "PERSONAL_SOCIAL_II_02_CAP_02",
-              name: "Construye normas y asume acuerdos y leyes",
-              verificationStatus: "label-transcribed; page-level audit required"
+              name: "Construye normas, y asume acuerdos y leyes.",
+              printedPage: 86,
+              pdfPage: 88,
+              verificationStatus: "extracted-from-source-text-pending-visual-audit"
             },
             {
               id: "PERSONAL_SOCIAL_II_02_CAP_03",
-              name: "Participa en acciones que promueven el bienestar com\xFAn",
-              verificationStatus: "label-transcribed; page-level audit required"
+              name: "Participa en acciones que promueven el bienestar com\xFAn.",
+              printedPage: 86,
+              pdfPage: 88,
+              verificationStatus: "extracted-from-source-text-pending-visual-audit"
             }
           ],
           standard: {
-            text: null,
-            verificationStatus: "not-yet-transcribed",
+            text: "Convive y participa democr\xE1ticamente cuando interact\xFAa de manera respetuosa con sus compa\xF1eros desde su propia iniciativa, cumple con sus deberes y se interesa por conocer m\xE1s sobre las diferentes costumbres y caracter\xEDsticas de las personas de su entorno inmediato. Participa y propone acuerdos y normas de convivencia para el bien com\xFAn. Realiza acciones con otros para el buen uso de los espacios, materiales y recursos comunes.",
+            verificationStatus: "extracted-from-source-text-pending-visual-audit",
             sourceRef: {
               document: "Programa Curricular de Educaci\xF3n Inicial \u2014 MINEDU, 2017",
-              printedPage: 70
+              printedPage: 86,
+              pdfPage: 88
             }
           },
-          performancesByAge: [],
-          performanceExtractionStatus: "not-yet-transcribed",
+          performancesByAge: [
+            {
+              age: "3 a\xF1os",
+              text: "Se relaciona con adultos y ni\xF1os de su entorno en diferentes actividades del aula y juega en peque\xF1os grupos.",
+              printedPage: 86,
+              pdfPage: 88,
+              verificationStatus: "extracted-from-source-text-pending-visual-audit",
+              example: "Un ni\xF1o, le propone jugar con bloques a otros ni\xF1os. Construyen de manera conjunta una torre.",
+              examples: [
+                "Un ni\xF1o, le propone jugar con bloques a otros ni\xF1os. Construyen de manera conjunta una torre."
+              ]
+            },
+            {
+              age: "3 a\xF1os",
+              text: "Participa en actividades grupales poniendo en pr\xE1ctica las normas de convivencia y los l\xEDmites que conoce.",
+              printedPage: 86,
+              pdfPage: 88,
+              verificationStatus: "extracted-from-source-text-pending-visual-audit"
+            },
+            {
+              age: "3 a\xF1os",
+              text: "Colabora en el cuidado del uso de recursos, materiales y espacios compartidos.",
+              printedPage: 86,
+              pdfPage: 88,
+              verificationStatus: "extracted-from-source-text-pending-visual-audit"
+            },
+            {
+              age: "4 a\xF1os",
+              text: "Se relaciona con adultos de su entorno, juega con otros ni\xF1os y se integra en actividades grupales del aula. Propone ideas de juego y las normas del mismo, sigue las reglas de los dem\xE1s de acuerdo con sus intereses.",
+              printedPage: 87,
+              pdfPage: 89,
+              verificationStatus: "extracted-from-source-text-pending-visual-audit",
+              example: "Un ni\xF1o propone a sus amigos jugar \u201Cmatagente\u201D con lo que el grupo est\xE1 de acuerdo y les dice que no vale agarrar la pelota con la mano.",
+              examples: [
+                "Un ni\xF1o propone a sus amigos jugar \u201Cmatagente\u201D con lo que el grupo est\xE1 de acuerdo y les dice que no vale agarrar la pelota con la mano."
+              ]
+            },
+            {
+              age: "4 a\xF1os",
+              text: "Realiza actividades cotidianas con sus compa\xF1eros y se interesa por conocer sus costumbres, as\xED como los lugares de los que proceden. Realiza preguntas acerca de lo que le llam\xF3 la atenci\xF3n.",
+              printedPage: 87,
+              pdfPage: 89,
+              verificationStatus: "extracted-from-source-text-pending-visual-audit"
+            },
+            {
+              age: "4 a\xF1os",
+              text: "Participa en la construcci\xF3n colectiva de acuerdos y normas, basados en el respeto y el bienestar de todos, en situaciones que lo afectan o incomodan a \xE9l o a alguno de sus compa\xF1eros. Muestra, en las actividades que realiza, comportamientos de acuerdo con las normas de convivencia asumidos.",
+              printedPage: 87,
+              pdfPage: 89,
+              verificationStatus: "extracted-from-source-text-pending-visual-audit"
+            },
+            {
+              age: "4 a\xF1os",
+              text: "Colabora en actividades colectivas orientadas al cuidado de los recursos, materiales y espacios compartidos.",
+              printedPage: 87,
+              pdfPage: 89,
+              verificationStatus: "extracted-from-source-text-pending-visual-audit"
+            },
+            {
+              age: "5 a\xF1os",
+              text: "Se relaciona con adultos de su entorno, juega con otros ni\xF1os y se integra en actividades grupales del aula. Propone ideas de juego y sus normas. Se pone de acuerdo con el grupo para elegir un juego y las reglas del mismo.",
+              printedPage: 87,
+              pdfPage: 89,
+              verificationStatus: "extracted-from-source-text-pending-visual-audit"
+            },
+            {
+              age: "5 a\xF1os",
+              text: "Realiza actividades cotidianas con sus compa\xF1eros, y se interesa por compartir las costumbres de su familia y conocer los lugares de donde proceden. Muestra inter\xE9s por conocer las costumbres de las familias de sus compa\xF1eros. Realiza preguntas para obtener m\xE1s informaci\xF3n.",
+              printedPage: 87,
+              pdfPage: 89,
+              verificationStatus: "extracted-from-source-text-pending-visual-audit"
+            },
+            {
+              age: "5 a\xF1os",
+              text: "Participa en la construcci\xF3n colectiva de acuerdos y normas basadas en el respeto y el bienestar de todos considerando las situaciones que afectan o incomodan a todo el grupo. Muestra en las actividades que realiza comportamientos de acuerdo con las normas de convivencia asumidos.",
+              printedPage: 87,
+              pdfPage: 89,
+              verificationStatus: "extracted-from-source-text-pending-visual-audit"
+            },
+            {
+              age: "5 a\xF1os",
+              text: "Asume responsabilidades en su aula para colaborar con el orden, limpieza y bienestar de todos.",
+              printedPage: 87,
+              pdfPage: 89,
+              verificationStatus: "extracted-from-source-text-pending-visual-audit"
+            },
+            {
+              age: "5 a\xF1os",
+              text: "Propone y colabora en actividades colectivas \u2013en el nivel de aula e IE\u2013 orientadas al cuidado de recursos, materiales y espacios compartidos.",
+              printedPage: 87,
+              pdfPage: 89,
+              verificationStatus: "extracted-from-source-text-pending-visual-audit"
+            }
+          ],
+          performanceAbsences: [],
+          performanceExtractionStatus: "extracted-from-source-text-pending-visual-audit",
           examplesSeparatedFromPerformances: true,
           sourceRef: {
             document: "Programa Curricular de Educaci\xF3n Inicial \u2014 MINEDU, 2017",
-            printedPage: 70,
-            pdfPage: null
+            printedPage: 86,
+            pdfPage: 88,
+            pdfPages: [
+              88,
+              89
+            ],
+            printedPages: [
+              86,
+              87
+            ]
           },
-          verificationStatus: "partial; competency/capacity labels structured, standard and age performances pending exact extraction"
+          verificationStatus: "extracted-from-source-text-pending-visual-audit"
         },
         {
           id: "PERSONAL_SOCIAL_II_03",
@@ -43365,32 +44290,131 @@ var init_catalog = __esm({
           capacities: [
             {
               id: "PERSONAL_SOCIAL_II_03_CAP_01",
-              name: "Conoce a Dios y asume su identidad religiosa y espiritual como persona digna, libre y trascendente",
-              verificationStatus: "label-transcribed; page-level audit required"
+              name: "Conoce a Dios y asume su identidad religiosa y espiritual como persona digna, libre y trascendente.",
+              printedPage: 92,
+              pdfPage: 94,
+              verificationStatus: "extracted-from-source-text-pending-visual-audit"
             },
             {
               id: "PERSONAL_SOCIAL_II_03_CAP_02",
-              name: "Cultiva y valora las manifestaciones religiosas de su entorno argumentando su fe de manera comprensible y respetuosa",
-              verificationStatus: "label-transcribed; page-level audit required"
+              name: "Cultiva y valora las manifestaciones religiosas de su entorno argumentando su fe de manera comprensible y respetuosa.",
+              printedPage: 92,
+              pdfPage: 94,
+              verificationStatus: "extracted-from-source-text-pending-visual-audit"
             }
           ],
           standard: {
-            text: null,
-            verificationStatus: "not-yet-transcribed",
+            text: "Realiza acciones por propia iniciativa para agradecer el amor que recibe de su familia y de su entorno. Participa de acciones que muestren su solidaridad y generosidad hacia su pr\xF3jimo como muestra del amor que recibe de Dios.",
+            verificationStatus: "extracted-from-source-text-pending-visual-audit",
             sourceRef: {
               document: "Programa Curricular de Educaci\xF3n Inicial \u2014 MINEDU, 2017",
-              printedPage: 70
+              printedPage: 92,
+              pdfPage: 94
             }
           },
-          performancesByAge: [],
-          performanceExtractionStatus: "not-yet-transcribed",
+          performancesByAge: [
+            {
+              age: "3 a\xF1os",
+              text: "Reconoce de manera espont\xE1nea, a trav\xE9s de sus acciones diarias, el amor y cuidado que le brinda su familia, como un indicio del amor de Dios, y da inicio a acciones como colaborar, saludar, despedirse y agradecer por propia iniciativa.",
+              printedPage: 92,
+              pdfPage: 94,
+              verificationStatus: "extracted-from-source-text-pending-visual-audit"
+            },
+            {
+              age: "3 a\xF1os",
+              text: "Participa en las pr\xE1cticas de la confesi\xF3n religiosa de sus padres y lo comenta a sus compa\xF1eros de aula.",
+              printedPage: 92,
+              pdfPage: 94,
+              verificationStatus: "extracted-from-source-text-pending-visual-audit"
+            },
+            {
+              age: "3 a\xF1os",
+              text: "Disfruta por iniciativa propia de la naturaleza creada por Dios con amor .",
+              printedPage: 92,
+              pdfPage: 94,
+              verificationStatus: "extracted-from-source-text-pending-visual-audit"
+            },
+            {
+              age: "3 a\xF1os",
+              text: "Demuestra su amor al pr\xF3jimo acogiendo y compartiendo con todos como amigos de Jes\xFAs.",
+              printedPage: 92,
+              pdfPage: 94,
+              verificationStatus: "extracted-from-source-text-pending-visual-audit"
+            },
+            {
+              age: "4 a\xF1os",
+              text: "Expresa, por propia iniciativa, el amor y cuidado que recibe de su entorno (padres, docentes y compa\xF1eros) como un indicio del amor de Dios. Lo hace a trav\xE9s de la interacci\xF3n con los otros, y da inicio a acciones como compartir, ayudar y colaborar .",
+              printedPage: 93,
+              pdfPage: 95,
+              verificationStatus: "extracted-from-source-text-pending-visual-audit"
+            },
+            {
+              age: "4 a\xF1os",
+              text: "Participa en las pr\xE1cticas de la confesi\xF3n religiosa de sus padres y lo comenta a sus compa\xF1eros de aula y comunidad educativa.",
+              printedPage: 93,
+              pdfPage: 95,
+              verificationStatus: "extracted-from-source-text-pending-visual-audit"
+            },
+            {
+              age: "4 a\xF1os",
+              text: "Participa por iniciativa propia del cuidado de la Creaci\xF3n en el lugar en donde se encuentra.",
+              printedPage: 93,
+              pdfPage: 95,
+              verificationStatus: "extracted-from-source-text-pending-visual-audit"
+            },
+            {
+              age: "4 a\xF1os",
+              text: "Demuestra su amor al pr\xF3jimo acogiendo y siendo solidario con los que necesitan ayuda en su entorno m\xE1s cercano.",
+              printedPage: 93,
+              pdfPage: 95,
+              verificationStatus: "extracted-from-source-text-pending-visual-audit"
+            },
+            {
+              age: "5 a\xF1os",
+              text: "Expresa por propia iniciativa el amor y cuidado que recibe de su entorno, como un indicio del amor de Dios. Lo hace a trav\xE9s de la interacci\xF3n con los otros, al realizar acciones como compartir, ayudar y colaborar .",
+              printedPage: 93,
+              pdfPage: 95,
+              verificationStatus: "extracted-from-source-text-pending-visual-audit"
+            },
+            {
+              age: "5 a\xF1os",
+              text: "Participa en las pr\xE1cticas de la confesi\xF3n religiosa de sus padres o comunidad \u2013como rituales y fiestas\u2013, y lo comparte con sus compa\xF1eros.",
+              printedPage: 93,
+              pdfPage: 95,
+              verificationStatus: "extracted-from-source-text-pending-visual-audit"
+            },
+            {
+              age: "5 a\xF1os",
+              text: "Participa del uso responsable de los recursos creados por Dios en su entorno.",
+              printedPage: 93,
+              pdfPage: 95,
+              verificationStatus: "extracted-from-source-text-pending-visual-audit"
+            },
+            {
+              age: "5 a\xF1os",
+              text: "Demuestra su amor al pr\xF3jimo respetando y siendo solidario con los que necesitan de su ayuda material y espiritual.",
+              printedPage: 93,
+              pdfPage: 95,
+              verificationStatus: "extracted-from-source-text-pending-visual-audit"
+            }
+          ],
+          performanceAbsences: [],
+          performanceExtractionStatus: "extracted-from-source-text-pending-visual-audit",
           examplesSeparatedFromPerformances: true,
           sourceRef: {
             document: "Programa Curricular de Educaci\xF3n Inicial \u2014 MINEDU, 2017",
-            printedPage: 70,
-            pdfPage: null
+            printedPage: 92,
+            pdfPage: 94,
+            pdfPages: [
+              94,
+              95
+            ],
+            printedPages: [
+              92,
+              93
+            ]
           },
-          verificationStatus: "partial; competency/capacity labels structured, standard and age performances pending exact extraction"
+          verificationStatus: "extracted-from-source-text-pending-visual-audit"
         },
         {
           id: "PSICOMOTRIZ_II_01",
@@ -43407,32 +44431,134 @@ var init_catalog = __esm({
           capacities: [
             {
               id: "PSICOMOTRIZ_II_01_CAP_01",
-              name: "Comprende su cuerpo",
-              verificationStatus: "label-transcribed; page-level audit required"
+              name: "Comprende su cuerpo.",
+              printedPage: 104,
+              pdfPage: 106,
+              verificationStatus: "extracted-from-source-text-pending-visual-audit"
             },
             {
               id: "PSICOMOTRIZ_II_01_CAP_02",
-              name: "Se expresa corporalmente",
-              verificationStatus: "label-transcribed; page-level audit required"
+              name: "Se expresa corporalmente.",
+              printedPage: 104,
+              pdfPage: 106,
+              verificationStatus: "extracted-from-source-text-pending-visual-audit"
             }
           ],
           standard: {
-            text: null,
-            verificationStatus: "not-yet-transcribed",
+            text: "Se desenvuelve de manera aut\xF3noma a trav\xE9s de su motricidad cuando explora y descubre su lado dominante y sus posibilidades de movimiento por propia iniciativa en situaciones cotidianas. Realiza acciones motrices b\xE1sicas en las que coordina movimientos para desplazarse con seguridad y utiliza objetos con precisi\xF3n, orient\xE1ndose y regulando sus acciones en relaci\xF3n a estos, a las personas, el espacio y el tiempo. Expresa corporalmente sus sensaciones, emociones y sentimientos a trav\xE9s del tono, gesto, posturas, ritmo y movimiento en situaciones de juego.",
+            verificationStatus: "extracted-from-source-text-pending-visual-audit",
             sourceRef: {
               document: "Programa Curricular de Educaci\xF3n Inicial \u2014 MINEDU, 2017",
-              printedPage: 96
+              printedPage: 104,
+              pdfPage: 106
             }
           },
-          performancesByAge: [],
-          performanceExtractionStatus: "not-yet-transcribed",
+          performancesByAge: [
+            {
+              age: "3 a\xF1os",
+              text: "Realiza acciones y movimientos como correr, saltar desde peque\xF1as alturas, trepar, rodar, deslizarse \u2013en los que expresa sus emociones\u2013 explorando las posibilidades de su cuerpo con relaci\xF3n al espacio, la superficie y los objetos.",
+              printedPage: 104,
+              pdfPage: 106,
+              verificationStatus: "extracted-from-source-text-pending-visual-audit",
+              example: "Un ni\xF1o juega a trepar un peque\xF1o muro, camina intentando mantener el equilibrio y salta desde cierta altura.",
+              examples: [
+                "Un ni\xF1o juega a trepar un peque\xF1o muro, camina intentando mantener el equilibrio y salta desde cierta altura."
+              ]
+            },
+            {
+              age: "3 a\xF1os",
+              text: "Realiza acciones y movimientos de coordinaci\xF3n \xF3culo-manual y \xF3culo-podal en diferentes situaciones cotidianas y de juego seg\xFAn sus intereses.",
+              printedPage: 104,
+              pdfPage: 106,
+              verificationStatus: "extracted-from-source-text-pending-visual-audit",
+              example: "Un ni\xF1o desenrosca la tapa de su botella, pela una fruta, y puede abrir y cerrar sus envases coloc\xE1ndoles las tapas.",
+              examples: [
+                "Un ni\xF1o desenrosca la tapa de su botella, pela una fruta, y puede abrir y cerrar sus envases coloc\xE1ndoles las tapas."
+              ]
+            },
+            {
+              age: "3 a\xF1os",
+              text: "Reconoce sus sensaciones corporales, e identifica algunas de las necesidades y cambios en el estado de su cuerpo, como la respiraci\xF3n despu\xE9s de una actividad f\xEDsica. Reconoce las partes de su cuerpo al relacionarlas con sus acciones y nombrarlas espont\xE1neamente en diferentes situaciones cotidianas. Representa su cuerpo (o los de otros) a su manera y utilizando diferentes materiales.",
+              printedPage: 104,
+              pdfPage: 106,
+              verificationStatus: "extracted-from-source-text-pending-visual-audit"
+            },
+            {
+              age: "4 a\xF1os",
+              text: "Realiza acciones y juegos de manera aut\xF3noma, como correr, saltar, trepar, rodar, deslizarse, hacer giros, patear y lanzar pelotas, etc. \u2013en los que expresa sus emociones\u2013explorando las posibilidades de sus cuerpo con relaci\xF3n al espacio, la superficie y los objetos, regulando su fuerza, velocidad y con cierto control de su equilibrio.",
+              printedPage: 105,
+              pdfPage: 107,
+              verificationStatus: "extracted-from-source-text-pending-visual-audit",
+              example: "Un ni\xF1o, al jugar a perseguir y atrapar a su compa\xF1ero, corre y aumenta su velocidad, cambia de direcci\xF3n al correr y salta peque\xF1os obst\xE1culos.",
+              examples: [
+                "Un ni\xF1o, al jugar a perseguir y atrapar a su compa\xF1ero, corre y aumenta su velocidad, cambia de direcci\xF3n al correr y salta peque\xF1os obst\xE1culos."
+              ]
+            },
+            {
+              age: "4 a\xF1os",
+              text: "Realiza acciones y movimientos de coordinaci\xF3n \xF3culo-manual y \xF3culo-podal, acorde con sus necesidades e intereses, y seg\xFAn las caracter\xEDsticas de los objetos o materiales que emplea en diferentes situaciones cotidianas de exploraci\xF3n y juego.",
+              printedPage: 105,
+              pdfPage: 107,
+              verificationStatus: "extracted-from-source-text-pending-visual-audit",
+              example: "Un ni\xF1o juega a poner un pie delante del otro sin perder el equilibrio.",
+              examples: [
+                "Un ni\xF1o juega a poner un pie delante del otro sin perder el equilibrio."
+              ]
+            },
+            {
+              age: "4 a\xF1os",
+              text: "Reconoce sus sensaciones corporales, e identifica las necesidades y cambios en el estado de su cuerpo, como la respiraci\xF3n y sudoraci\xF3n despu\xE9s de una actividad f\xEDsica. Reconoce las partes de su cuerpo al relacionarlas con sus acciones y nombrarlas espont\xE1neamente en diferentes situaciones cotidianas. Representa su cuerpo (o los de otros) a su manera, utilizando diferentes materiales y haciendo evidentes algunas partes, como la cabeza, los brazos, las piernas y algunos elementos del rostro.",
+              printedPage: 105,
+              pdfPage: 107,
+              verificationStatus: "extracted-from-source-text-pending-visual-audit"
+            },
+            {
+              age: "5 a\xF1os",
+              text: "Realiza acciones y juegos de manera aut\xF3noma combinando habilidades motrices b\xE1sicas como correr, saltar, trepar, rodar, deslizarse, hacer giros y volteretas \u2013en los que expresa sus emociones\u2013 explorando las posibilidades de su cuerpo con relaci\xF3n al espacio, el tiempo, la superficie y los objetos; en estas acciones, muestra predominio y mayor control de un lado de su cuerpo.",
+              printedPage: 105,
+              pdfPage: 107,
+              verificationStatus: "extracted-from-source-text-pending-visual-audit",
+              example: "Un ni\xF1o juega a caminar detr\xE1s de otro ni\xF1o. Aceleran la marcha, inventan diferentes formas de caminar, corren saltando, caminan hacia atr\xE1s, se impulsan y hacen saltos largos, entre otros movimientos.",
+              examples: [
+                "Un ni\xF1o juega a caminar detr\xE1s de otro ni\xF1o. Aceleran la marcha, inventan diferentes formas de caminar, corren saltando, caminan hacia atr\xE1s, se impulsan y hacen saltos largos, entre otros movimientos."
+              ]
+            },
+            {
+              age: "5 a\xF1os",
+              text: "Realiza acciones y movimientos de coordinaci\xF3n \xF3culo-manual y \xF3culo-podal que requieren mayor precisi\xF3n. Lo hace en diferentes situaciones cotidianas, de juego o de representaci\xF3n gr\xE1fico-pl\xE1stica, ajust\xE1ndose a los l\xEDmites espaciales y a las caracter\xEDsticas de los objetos, materiales y/o herramientas que utilizan, seg\xFAn sus necesidades, intereses y posibilidades.",
+              printedPage: 105,
+              pdfPage: 107,
+              verificationStatus: "extracted-from-source-text-pending-visual-audit",
+              example: "En el patio, un ni\xF1o dibuja c\xEDrculos en el suelo para jugar con canicas tratando de hacerlas caer dentro de los c\xEDrculos que dibuj\xF3.",
+              examples: [
+                "En el patio, un ni\xF1o dibuja c\xEDrculos en el suelo para jugar con canicas tratando de hacerlas caer dentro de los c\xEDrculos que dibuj\xF3."
+              ]
+            },
+            {
+              age: "5 a\xF1os",
+              text: "Reconoce sus sensaciones corporales, e identifica las necesidades y cambios en el estado de su cuerpo, como la respiraci\xF3n y sudoraci\xF3n. Reconoce las partes de su cuerpo al relacionarlas con sus acciones y nombrarlas espont\xE1neamente en diferentes situaciones cotidianas. Representa su cuerpo (o el de otro) a su manera, incorporando m\xE1s detalles de la figura humana, e incluyendo algunas caracter\xEDsticas propias (cabello corto, largo, lacio, rizado, etc.).",
+              printedPage: 105,
+              pdfPage: 107,
+              verificationStatus: "extracted-from-source-text-pending-visual-audit"
+            }
+          ],
+          performanceAbsences: [],
+          performanceExtractionStatus: "extracted-from-source-text-pending-visual-audit",
           examplesSeparatedFromPerformances: true,
           sourceRef: {
             document: "Programa Curricular de Educaci\xF3n Inicial \u2014 MINEDU, 2017",
-            printedPage: 96,
-            pdfPage: null
+            printedPage: 104,
+            pdfPage: 106,
+            pdfPages: [
+              106,
+              107
+            ],
+            printedPages: [
+              104,
+              105
+            ]
           },
-          verificationStatus: "partial; competency/capacity labels structured, standard and age performances pending exact extraction"
+          verificationStatus: "extracted-from-source-text-pending-visual-audit"
         },
         {
           id: "COMUNICACION_II_01",
@@ -43449,52 +44575,200 @@ var init_catalog = __esm({
           capacities: [
             {
               id: "COMUNICACION_II_01_CAP_01",
-              name: "Obtiene informaci\xF3n del texto oral",
-              verificationStatus: "label-transcribed; page-level audit required"
+              name: "Obtiene informaci\xF3n del texto oral.",
+              printedPage: 118,
+              pdfPage: 120,
+              verificationStatus: "extracted-from-source-text-pending-visual-audit"
             },
             {
               id: "COMUNICACION_II_01_CAP_02",
-              name: "Infiere e interpreta informaci\xF3n del texto oral",
-              verificationStatus: "label-transcribed; page-level audit required"
+              name: "Infiere e interpreta informaci\xF3n del texto oral.",
+              printedPage: 118,
+              pdfPage: 120,
+              verificationStatus: "extracted-from-source-text-pending-visual-audit"
             },
             {
               id: "COMUNICACION_II_01_CAP_03",
-              name: "Adec\xFAa, organiza y desarrolla el texto de forma coherente y cohesionada",
-              verificationStatus: "label-transcribed; page-level audit required"
+              name: "Adec\xFAa, organiza y desarrolla el texto de forma coherente y cohesionada.",
+              printedPage: 118,
+              pdfPage: 120,
+              verificationStatus: "extracted-from-source-text-pending-visual-audit"
             },
             {
               id: "COMUNICACION_II_01_CAP_04",
-              name: "Utiliza recursos no verbales y paraverbales de forma estrat\xE9gica",
-              verificationStatus: "label-transcribed; page-level audit required"
+              name: "Utiliza recursos no verbales y paraverbales de forma estrat\xE9gica.",
+              printedPage: 118,
+              pdfPage: 120,
+              verificationStatus: "extracted-from-source-text-pending-visual-audit"
             },
             {
               id: "COMUNICACION_II_01_CAP_05",
-              name: "Interact\xFAa estrat\xE9gicamente con distintos interlocutores",
-              verificationStatus: "label-transcribed; page-level audit required"
+              name: "Interact\xFAa estrat\xE9gicamente con distintos interlocutores.",
+              printedPage: 118,
+              pdfPage: 120,
+              verificationStatus: "extracted-from-source-text-pending-visual-audit"
             },
             {
               id: "COMUNICACION_II_01_CAP_06",
-              name: "Reflexiona y eval\xFAa la forma, el contenido y contexto del texto oral",
-              verificationStatus: "label-transcribed; page-level audit required"
+              name: "Reflexiona y eval\xFAa la forma, el contenido y contexto del texto oral.",
+              printedPage: 118,
+              pdfPage: 120,
+              verificationStatus: "extracted-from-source-text-pending-visual-audit"
             }
           ],
           standard: {
-            text: null,
-            verificationStatus: "not-yet-transcribed",
+            text: "Se comunica oralmente mediante diversos tipos de textos; identifica informaci\xF3n expl\xEDcita; realiza inferencias sencillas a partir de esta informaci\xF3n e interpreta recursos no verbales y paraverbales de las personas de su entorno. Opina sobre lo que m\xE1s/ menos le gust\xF3 del contenido del texto. Se expresa espont\xE1neamente a partir de sus conocimientos previos, con el prop\xF3sito de interactuar con uno o m\xE1s interlocutores conocidos en una situaci\xF3n comunicativa. Desarrolla sus ideas manteni\xE9ndose por lo general en el tema; utiliza vocabulario de uso frecuente 13 y una pronunciaci\xF3n entendible, se apoya en gestos y lenguaje corporal. En un intercambio, generalmente participa y responde en forma pertinente a lo que le dicen.",
+            verificationStatus: "extracted-from-source-text-pending-visual-audit",
             sourceRef: {
               document: "Programa Curricular de Educaci\xF3n Inicial \u2014 MINEDU, 2017",
-              printedPage: 108
+              printedPage: 118,
+              pdfPage: 120
             }
           },
-          performancesByAge: [],
-          performanceExtractionStatus: "not-yet-transcribed",
+          performancesByAge: [
+            {
+              age: "3 a\xF1os",
+              text: "Expresa sus necesidades, emociones, intereses y da cuenta de algunas experiencias al interactuar con personas de su entorno familiar, escolar o local. Utiliza palabras de uso frecuente, sonrisas, miradas, se\xF1as, gestos, movimientos corporales y diversos vol\xFAmenes de voz con la intenci\xF3n de lograr su prop\xF3sito: informar, pedir, convencer o agradecer.",
+              printedPage: 118,
+              pdfPage: 120,
+              verificationStatus: "extracted-from-source-text-pending-visual-audit",
+              example: "Un ni\xF1o dice a la docente: \u201CNo me quiele dal dompecabezas\u201D, moviendo la cabeza en se\xF1al de negaci\xF3n.",
+              examples: [
+                "Un ni\xF1o dice a la docente: \u201CNo me quiele dal dompecabezas\u201D, moviendo la cabeza en se\xF1al de negaci\xF3n."
+              ]
+            },
+            {
+              age: "3 a\xF1os",
+              text: "Participa en conversaciones o escucha cuentos, leyendas y otros relatos de la tradici\xF3n oral. Formula preguntas sobre lo que le interesa saber o responde a lo que le preguntan.",
+              printedPage: 118,
+              pdfPage: 120,
+              verificationStatus: "extracted-from-source-text-pending-visual-audit"
+            },
+            {
+              age: "3 a\xF1os",
+              text: "Recupera informaci\xF3n expl\xEDcita de un texto oral. Menciona el nombre de personas y personajes, sigue indicaciones orales o vuelve a contar con sus propias palabras los sucesos que m\xE1s le gustaron.",
+              printedPage: 118,
+              pdfPage: 120,
+              verificationStatus: "extracted-from-source-text-pending-visual-audit"
+            },
+            {
+              age: "3 a\xF1os",
+              text: "Deduce caracter\xEDsticas de personas, personajes, animales y objetos en an\xE9cdotas, cuentos y rimas orales.",
+              printedPage: 118,
+              pdfPage: 120,
+              verificationStatus: "extracted-from-source-text-pending-visual-audit"
+            },
+            {
+              age: "3 a\xF1os",
+              text: "Comenta lo que le gusta o le disgusta de personas, personajes, hechos o situaciones de la vida cotidiana a partir de sus experiencias y del contexto en que se desenvuelve.",
+              printedPage: 118,
+              pdfPage: 120,
+              verificationStatus: "extracted-from-source-text-pending-visual-audit"
+            },
+            {
+              age: "4 a\xF1os",
+              text: "Expresa sus necesidades, emociones, intereses y da cuenta de sus experiencias al interactuar con personas de su entorno familiar, escolar o local. Utiliza palabras de uso frecuente, sonrisas, miradas, se\xF1as, gestos, movimientos corporales y diversos vol\xFAmenes de voz seg\xFAn su interlocutor y prop\xF3sito: informar, pedir, convencer o agradecer .",
+              printedPage: 119,
+              pdfPage: 121,
+              verificationStatus: "extracted-from-source-text-pending-visual-audit"
+            },
+            {
+              age: "4 a\xF1os",
+              text: "Participa en conversaciones o escucha cuentos, leyendas, adivinanzas y otros relatos de la tradici\xF3n oral. Formula preguntas sobre lo que le interesa saber o lo que no ha comprendido o responde a lo que le preguntan.",
+              printedPage: 119,
+              pdfPage: 121,
+              verificationStatus: "extracted-from-source-text-pending-visual-audit",
+              example: "Un ni\xF1o comenta sobre la leyenda \u201CLa quena de oro\u201D que escuch\xF3 y dice: La flauta no sonaba porque el jefe era malo.",
+              examples: [
+                "Un ni\xF1o comenta sobre la leyenda \u201CLa quena de oro\u201D que escuch\xF3 y dice: La flauta no sonaba porque el jefe era malo."
+              ]
+            },
+            {
+              age: "4 a\xF1os",
+              text: "Recupera informaci\xF3n expl\xEDcita de un texto oral. Menciona algunos hechos, el nombre de personas y personajes. Sigue indicaciones orales o vuelve a contar con sus propias palabras los sucesos que m\xE1s le gustaron.",
+              printedPage: 119,
+              pdfPage: 121,
+              verificationStatus: "extracted-from-source-text-pending-visual-audit"
+            },
+            {
+              age: "4 a\xF1os",
+              text: "Deduce relaciones de causa-efecto, as\xED como caracter\xEDsticas de personas, personajes, animales y objetos en an\xE9cdotas, cuentos, leyendas y rimas orales.",
+              printedPage: 119,
+              pdfPage: 121,
+              verificationStatus: "extracted-from-source-text-pending-visual-audit",
+              example: "Una ni\xF1a responde sobre porqu\xE9 en la leyenda la estrella fue convertida en gusano y dice: \u201CPorque Ap\xED la quer\xEDa mucho\u201D, \u201Cpara que Ap\xED y la estrella est\xE9n juntos\u201D, \u201Cpara que la estrella hable con Ap\xED\u201D.",
+              examples: [
+                "Una ni\xF1a responde sobre porqu\xE9 en la leyenda la estrella fue convertida en gusano y dice: \u201CPorque Ap\xED la quer\xEDa mucho\u201D, \u201Cpara que Ap\xED y la estrella est\xE9n juntos\u201D, \u201Cpara que la estrella hable con Ap\xED\u201D."
+              ]
+            },
+            {
+              age: "4 a\xF1os",
+              text: "Comenta lo que le gusta o le disgusta de personas, personajes, hechos o situaciones de la vida cotidiana a partir de sus experiencias y del contexto en que se desenvuelve.",
+              printedPage: 119,
+              pdfPage: 121,
+              verificationStatus: "extracted-from-source-text-pending-visual-audit"
+            },
+            {
+              age: "5 a\xF1os",
+              text: "Expresa sus necesidades, emociones, intereses y da cuenta de sus experiencias al interactuar con personas de su entorno familiar, escolar o local. Utiliza palabras de uso frecuente y, estrat\xE9gicamente, sonrisas, miradas, se\xF1as, gestos, movimientos corporales y diversos vol\xFAmenes de voz, seg\xFAn su interlocutor y prop\xF3sito: informar, pedir, convencer, agradecer. Desarrolla sus ideas en torno a un tema, aunque en ocasiones puede salirse de este.",
+              printedPage: 119,
+              pdfPage: 121,
+              verificationStatus: "extracted-from-source-text-pending-visual-audit",
+              example: "Sergio comenta que las vacas que vio en el paseo del sal\xF3n eran muy grandes, algunas ten\xEDan cachos y ol\xEDan horrible, mientras se tapa la nariz con su mano\u201D.",
+              examples: [
+                "Sergio comenta que las vacas que vio en el paseo del sal\xF3n eran muy grandes, algunas ten\xEDan cachos y ol\xEDan horrible, mientras se tapa la nariz con su mano\u201D."
+              ]
+            },
+            {
+              age: "5 a\xF1os",
+              text: "Participa en conversaciones, di\xE1logos o escucha cuentos, leyendas, rimas, adivinanzas y otros relatos de la tradici\xF3n oral. Espera su turno para hablar, escucha mientras su interlocutor habla, pregunta y responde sobre lo que le interesa saber o lo que no ha comprendido con la intenci\xF3n de obtener informaci\xF3n.",
+              printedPage: 119,
+              pdfPage: 121,
+              verificationStatus: "extracted-from-source-text-pending-visual-audit"
+            },
+            {
+              age: "5 a\xF1os",
+              text: "Recupera informaci\xF3n expl\xEDcita de un texto oral. Menciona algunos hechos y lugares, el nombre de personas y personajes. Sigue indicaciones orales o vuelve a contar con sus propias palabras los sucesos que m\xE1s le gustaron.",
+              printedPage: 119,
+              pdfPage: 121,
+              verificationStatus: "extracted-from-source-text-pending-visual-audit",
+              example: "Un ni\xF1o comenta despu\xE9s de escuchar la leyenda \u201CLa Ciudad Encantada de Huancabamba\u201D dice: \u201CEl ni\xF1o camin\xF3, camin\xF3 y se perdi\xF3 y se puso a llorar, apareci\xF3 el se\xF1or con una corona y un palo, y se lo llev\xF3 al ni\xF1o\u201D. Y una ni\xF1a dice: \u201CEl ni\xF1o llev\xF3 a las personas a la ciudad y no le cre\xEDan.\u201D",
+              examples: [
+                "Un ni\xF1o comenta despu\xE9s de escuchar la leyenda \u201CLa Ciudad Encantada de Huancabamba\u201D dice: \u201CEl ni\xF1o camin\xF3, camin\xF3 y se perdi\xF3 y se puso a llorar, apareci\xF3 el se\xF1or con una corona y un palo, y se lo llev\xF3 al ni\xF1o\u201D. Y una ni\xF1a dice: \u201CEl ni\xF1o llev\xF3 a las personas a la ciudad y no le cre\xEDan.\u201D"
+              ]
+            },
+            {
+              age: "5 a\xF1os",
+              text: "Deduce relaciones de causa-efecto, as\xED como caracter\xEDsticas de personas, personajes, animales y objetos en an\xE9cdotas, cuentos, leyendas y rimas orales.",
+              printedPage: 119,
+              pdfPage: 121,
+              verificationStatus: "extracted-from-source-text-pending-visual-audit"
+            },
+            {
+              age: "5 a\xF1os",
+              text: "Comenta sobre lo que le gusta o disgusta de personas, personajes, hechos o situaciones de la vida cotidiana dando razones sencillas a partir de sus experiencias y del contexto en que se desenvuelve.",
+              printedPage: 119,
+              pdfPage: 121,
+              verificationStatus: "extracted-from-source-text-pending-visual-audit"
+            }
+          ],
+          performanceAbsences: [],
+          performanceExtractionStatus: "extracted-from-source-text-pending-visual-audit",
           examplesSeparatedFromPerformances: true,
           sourceRef: {
             document: "Programa Curricular de Educaci\xF3n Inicial \u2014 MINEDU, 2017",
-            printedPage: 108,
-            pdfPage: null
+            printedPage: 118,
+            pdfPage: 120,
+            pdfPages: [
+              120,
+              121
+            ],
+            printedPages: [
+              118,
+              119
+            ]
           },
-          verificationStatus: "partial; competency/capacity labels structured, standard and age performances pending exact extraction"
+          verificationStatus: "extracted-from-source-text-pending-visual-audit"
         },
         {
           id: "COMUNICACION_II_02",
@@ -43511,37 +44785,145 @@ var init_catalog = __esm({
           capacities: [
             {
               id: "COMUNICACION_II_02_CAP_01",
-              name: "Obtiene informaci\xF3n del texto escrito",
-              verificationStatus: "label-transcribed; page-level audit required"
+              name: "Obtiene informaci\xF3n del texto escrito.",
+              printedPage: 124,
+              pdfPage: 126,
+              verificationStatus: "extracted-from-source-text-pending-visual-audit"
             },
             {
               id: "COMUNICACION_II_02_CAP_02",
-              name: "Infiere e interpreta informaci\xF3n del texto",
-              verificationStatus: "label-transcribed; page-level audit required"
+              name: "Infiere e interpreta informaci\xF3n del texto escrito.",
+              printedPage: 124,
+              pdfPage: 126,
+              verificationStatus: "extracted-from-source-text-pending-visual-audit"
             },
             {
               id: "COMUNICACION_II_02_CAP_03",
-              name: "Reflexiona y eval\xFAa la forma, el contenido y contexto del texto",
-              verificationStatus: "label-transcribed; page-level audit required"
+              name: "Reflexiona y eval\xFAa la forma, el contenido y contexto del texto escrito.",
+              printedPage: 124,
+              pdfPage: 126,
+              verificationStatus: "extracted-from-source-text-pending-visual-audit"
             }
           ],
           standard: {
-            text: null,
-            verificationStatus: "not-yet-transcribed",
+            text: "Lee 15 diversos tipos de textos que tratan temas reales o imaginarios que le son cotidianos, en los que predominan palabras conocidas y que se acompa\xF1an con ilustraciones. Construye hip\xF3tesis o predicciones sobre la informaci\xF3n contenida en los textos y demuestra comprensi\xF3n de las ilustraciones y de algunos s\xEDmbolos escritos que transmiten informaci\xF3n. Expresa sus gustos y preferencias en relaci\xF3n a los textos le\xEDdos a partir de su propia experiencia. Utiliza algunas convenciones b\xE1sicas de los textos escritos.",
+            verificationStatus: "extracted-from-source-text-pending-visual-audit",
             sourceRef: {
               document: "Programa Curricular de Educaci\xF3n Inicial \u2014 MINEDU, 2017",
-              printedPage: 108
+              printedPage: 124,
+              pdfPage: 126
             }
           },
-          performancesByAge: [],
-          performanceExtractionStatus: "not-yet-transcribed",
+          performancesByAge: [
+            {
+              age: "3 a\xF1os",
+              text: "Identifica caracter\xEDsticas de personas, personajes, animales u objetos a partir de lo que observa en las ilustraciones cuando explora cuentos, etiquetas, carteles, que se presenta en variados soportes.",
+              printedPage: 124,
+              pdfPage: 126,
+              verificationStatus: "extracted-from-source-text-pending-visual-audit",
+              example: "Un ni\xF1o est\xE1 viendo un cat\xE1logo de productos de alimentos, y dice: \u201CEste compra mi mam\xE1\u201D. \u201CEs rico, me gusta\u201D, a\xF1ade mientras se\xF1ala la imagen del yogurt.",
+              examples: [
+                "Un ni\xF1o est\xE1 viendo un cat\xE1logo de productos de alimentos, y dice: \u201CEste compra mi mam\xE1\u201D. \u201CEs rico, me gusta\u201D, a\xF1ade mientras se\xF1ala la imagen del yogurt."
+              ]
+            },
+            {
+              age: "3 a\xF1os",
+              text: "Dice de qu\xE9 tratar\xE1, c\xF3mo continuar\xE1 o c\xF3mo terminar\xE1 el texto a partir de las ilustraciones o im\xE1genes que observa antes y durante la lectura que realiza (por s\xED mismo o a trav\xE9s de un adulto).",
+              printedPage: 124,
+              pdfPage: 126,
+              verificationStatus: "extracted-from-source-text-pending-visual-audit",
+              example: "El ni\xF1o al ver la caratula del cuento \u201CLos tres chanchitos\u201D dice: \u201Cel de los chanchitos\u201D.",
+              examples: [
+                "El ni\xF1o al ver la caratula del cuento \u201CLos tres chanchitos\u201D dice: \u201Cel de los chanchitos\u201D."
+              ]
+            },
+            {
+              age: "3 a\xF1os",
+              text: "Comenta las emociones que le gener\xF3 el texto le\xEDdo (por s\xED mismo o a trav\xE9s de un adulto), a partir de sus intereses y experiencias.",
+              printedPage: 124,
+              pdfPage: 126,
+              verificationStatus: "extracted-from-source-text-pending-visual-audit",
+              example: "Un ni\xF1o dice: \u201CEl lobo me dio miedo\u201D, despu\xE9s de escuchar el cuento de los tres chanchitos.",
+              examples: [
+                "Un ni\xF1o dice: \u201CEl lobo me dio miedo\u201D, despu\xE9s de escuchar el cuento de los tres chanchitos."
+              ]
+            },
+            {
+              age: "4 a\xF1os",
+              text: "Identifica caracter\xEDsticas de personas, personajes, animales, objetos o acciones a partir de lo que observa en ilustraciones cuando explora cuentos, etiquetas, carteles, que se presentan en variados soportes.",
+              printedPage: 125,
+              pdfPage: 127,
+              verificationStatus: "extracted-from-source-text-pending-visual-audit",
+              example: "Cuando un ni\xF1o explora el cuento \u201CBuenas noches Gorila\u201D, en el momento de intercambio sobre lo le\xEDdo con los dem\xE1s ni\xF1os, \xE9l dice: \u201CEl gorila le quit\xF3 las llaves al se\xF1or\u201D.",
+              examples: [
+                "Cuando un ni\xF1o explora el cuento \u201CBuenas noches Gorila\u201D, en el momento de intercambio sobre lo le\xEDdo con los dem\xE1s ni\xF1os, \xE9l dice: \u201CEl gorila le quit\xF3 las llaves al se\xF1or\u201D."
+              ]
+            },
+            {
+              age: "4 a\xF1os",
+              text: "Dice de qu\xE9 tratar\xE1, c\xF3mo continuar\xE1 o c\xF3mo terminar\xE1 el texto a partir de las ilustraciones o im\xE1genes que observa antes y durante la lectura que realiza (por s\xED mismo o a trav\xE9s de un adulto).",
+              printedPage: 125,
+              pdfPage: 127,
+              verificationStatus: "extracted-from-source-text-pending-visual-audit",
+              example: "Cuando un ni\xF1o est\xE1 buscando informaci\xF3n sobre las tortugas para el mural que elaborar\xE1n sobre los animales de mar, observa la portada de una revista que muestra a una tortuga en el mar . El ni\xF1o coge esa revista y dice: \u201CAqu\xED hay tortugas y est\xE1n en el agua\u201D.",
+              examples: [
+                "Cuando un ni\xF1o est\xE1 buscando informaci\xF3n sobre las tortugas para el mural que elaborar\xE1n sobre los animales de mar, observa la portada de una revista que muestra a una tortuga en el mar . El ni\xF1o coge esa revista y dice: \u201CAqu\xED hay tortugas y est\xE1n en el agua\u201D."
+              ]
+            },
+            {
+              age: "4 a\xF1os",
+              text: "Comenta las emociones que le gener\xF3 el texto le\xEDdo (por s\xED mismo o a trav\xE9s de un adulto), a partir de sus intereses y experiencias.",
+              printedPage: 125,
+              pdfPage: 127,
+              verificationStatus: "extracted-from-source-text-pending-visual-audit"
+            },
+            {
+              age: "5 a\xF1os",
+              text: "Identifica caracter\xEDsticas de personas, personajes, animales, objetos o acciones a partir de lo que observa en las ilustraciones, as\xED como de algunas palabras conocidas por \xE9l: su nombre o el de otros, palabras que aparecen frecuentemente en los cuentos, canciones, rondas, rimas, anuncios publicitarios o carteles del aula (calendario, cumplea\xF1os, acuerdos de convivencia) que se presentan en variados soportes.",
+              printedPage: 125,
+              pdfPage: 127,
+              verificationStatus: "extracted-from-source-text-pending-visual-audit"
+            },
+            {
+              age: "5 a\xF1os",
+              text: "Dice de qu\xE9 tratar\xE1, c\xF3mo continuar\xE1 o c\xF3mo terminar\xE1 el texto a partir de algunos indicios, como el t\xEDtulo, las ilustraciones, palabras, expresiones o sucesos significativos, que observa o escucha antes y durante la lectura que realiza (por s\xED mismo o a trav\xE9s de un adulto).",
+              printedPage: 125,
+              pdfPage: 127,
+              verificationStatus: "extracted-from-source-text-pending-visual-audit",
+              example: "Cuando el docente lee el t\xEDtulo del cuento \u201CGato asustadizo y Buuu\u201D uno de los ni\xF1os dice: \u201CEs del gato\u201D. El docente pregunta: \u201C\xBFPor qu\xE9 crees que tratar\xE1 de un gato?\u201D. El ni\xF1o responde: \u201CMira aqu\xED dice gato\u201D, mientras se\xF1alan la palabra \u201Cgato\u201D en el t\xEDtulo del cuento.",
+              examples: [
+                "Cuando el docente lee el t\xEDtulo del cuento \u201CGato asustadizo y Buuu\u201D uno de los ni\xF1os dice: \u201CEs del gato\u201D. El docente pregunta: \u201C\xBFPor qu\xE9 crees que tratar\xE1 de un gato?\u201D. El ni\xF1o responde: \u201CMira aqu\xED dice gato\u201D, mientras se\xF1alan la palabra \u201Cgato\u201D en el t\xEDtulo del cuento."
+              ]
+            },
+            {
+              age: "5 a\xF1os",
+              text: "Opina dando razones sobre alg\xFAn aspecto del texto le\xEDdo (por s\xED mismo o a trav\xE9s de un adulto), a partir de sus intereses y experiencia.",
+              printedPage: 125,
+              pdfPage: 127,
+              verificationStatus: "extracted-from-source-text-pending-visual-audit",
+              example: "Despu\xE9s de escuchar a la docente leer el cuento La ni\xF1a del papagayo, una ni\xF1a dice: \u201CNo estaba triste la ni\xF1a porque se fue con su amiguito\u201D. La docente pregunta \u201C\xBFY por qu\xE9 piensas que no estaba triste?\u201D. La ni\xF1a responde: \u201CPorque se fue con su amiguito a jugar y no lloraba\u201D.",
+              examples: [
+                "Despu\xE9s de escuchar a la docente leer el cuento La ni\xF1a del papagayo, una ni\xF1a dice: \u201CNo estaba triste la ni\xF1a porque se fue con su amiguito\u201D. La docente pregunta \u201C\xBFY por qu\xE9 piensas que no estaba triste?\u201D. La ni\xF1a responde: \u201CPorque se fue con su amiguito a jugar y no lloraba\u201D."
+              ]
+            }
+          ],
+          performanceAbsences: [],
+          performanceExtractionStatus: "extracted-from-source-text-pending-visual-audit",
           examplesSeparatedFromPerformances: true,
           sourceRef: {
             document: "Programa Curricular de Educaci\xF3n Inicial \u2014 MINEDU, 2017",
-            printedPage: 108,
-            pdfPage: null
+            printedPage: 124,
+            pdfPage: 126,
+            pdfPages: [
+              126,
+              127
+            ],
+            printedPages: [
+              124,
+              125
+            ]
           },
-          verificationStatus: "partial; competency/capacity labels structured, standard and age performances pending exact extraction"
+          verificationStatus: "extracted-from-source-text-pending-visual-audit"
         },
         {
           id: "COMUNICACION_II_03",
@@ -43558,42 +44940,90 @@ var init_catalog = __esm({
           capacities: [
             {
               id: "COMUNICACION_II_03_CAP_01",
-              name: "Adec\xFAa el texto a la situaci\xF3n comunicativa",
-              verificationStatus: "label-transcribed; page-level audit required"
+              name: "Adec\xFAa el texto a la situaci\xF3n comunicativa.",
+              printedPage: 130,
+              pdfPage: 132,
+              verificationStatus: "extracted-from-source-text-pending-visual-audit"
             },
             {
               id: "COMUNICACION_II_03_CAP_02",
-              name: "Organiza y desarrolla las ideas de forma coherente y cohesionada",
-              verificationStatus: "label-transcribed; page-level audit required"
+              name: "Organiza y desarrolla las ideas de forma coherente y cohesionada.",
+              printedPage: 130,
+              pdfPage: 132,
+              verificationStatus: "extracted-from-source-text-pending-visual-audit"
             },
             {
               id: "COMUNICACION_II_03_CAP_03",
-              name: "Utiliza convenciones del lenguaje escrito de forma pertinente",
-              verificationStatus: "label-transcribed; page-level audit required"
+              name: "Utiliza convenciones del lenguaje escrito de forma pertinente.",
+              printedPage: 130,
+              pdfPage: 132,
+              verificationStatus: "extracted-from-source-text-pending-visual-audit"
             },
             {
               id: "COMUNICACION_II_03_CAP_04",
-              name: "Reflexiona y eval\xFAa la forma, el contenido y contexto del texto escrito",
-              verificationStatus: "label-transcribed; page-level audit required"
+              name: "Reflexiona y eval\xFAa la forma, el contenido y contexto del texto escrito.",
+              printedPage: 130,
+              pdfPage: 132,
+              verificationStatus: "extracted-from-source-text-pending-visual-audit"
             }
           ],
           standard: {
-            text: null,
-            verificationStatus: "not-yet-transcribed",
+            text: "Escribe 23 a partir de sus hip\xF3tesis de escritura diversos tipos de textos sobre temas variados considerando el prop\xF3sito y el destinatario a partir de su experiencia previa. Desarrolla sus ideas en torno a un tema con la intenci\xF3n de transmitir ideas o emociones. Sigue la linealidad y direccionalidad de la escritura.",
+            verificationStatus: "extracted-from-source-text-pending-visual-audit",
             sourceRef: {
               document: "Programa Curricular de Educaci\xF3n Inicial \u2014 MINEDU, 2017",
-              printedPage: 108
+              printedPage: 130,
+              pdfPage: 132
             }
           },
-          performancesByAge: [],
-          performanceExtractionStatus: "not-yet-transcribed",
+          performancesByAge: [
+            {
+              age: "4 a\xF1os",
+              text: "Escribe por propia iniciativa y a su manera sobre lo que le interesa. Utiliza trazos, grafismos u otras formas para expresar sus ideas y emociones a trav\xE9s de una nota, para relatar una vivencia o un cuento.",
+              printedPage: 131,
+              pdfPage: 133,
+              verificationStatus: "extracted-from-source-text-pending-visual-audit"
+            },
+            {
+              age: "5 a\xF1os",
+              text: "Escribe por propia iniciativa y a su manera sobre lo que le interesa: considera a qui\xE9n le escribir\xE1n y para qu\xE9 lo escribir\xE1; utiliza trazos, grafismos, letras ordenadas de izquierda a derecha y sobre una l\xEDnea imaginaria para expresar sus ideas o emociones en torno a un tema a trav\xE9s de una nota o carta, para relatar una vivencia o un cuento.",
+              printedPage: 131,
+              pdfPage: 133,
+              verificationStatus: "extracted-from-source-text-pending-visual-audit"
+            },
+            {
+              age: "5 a\xF1os",
+              text: "Revisa el escrito que ha dictado, en funci\xF3n de lo que quiere comunicar .",
+              printedPage: 131,
+              pdfPage: 133,
+              verificationStatus: "extracted-from-source-text-pending-visual-audit"
+            }
+          ],
+          performanceAbsences: [
+            {
+              age: "3 a\xF1os",
+              status: "no-performances-in-source",
+              note: 'La fuente oficial indica expl\xEDcitamente: "No se evidencian desempe\xF1os en esta edad."',
+              printedPage: 130,
+              pdfPage: 132
+            }
+          ],
+          performanceExtractionStatus: "extracted-from-source-text-pending-visual-audit",
           examplesSeparatedFromPerformances: true,
           sourceRef: {
             document: "Programa Curricular de Educaci\xF3n Inicial \u2014 MINEDU, 2017",
-            printedPage: 108,
-            pdfPage: null
+            printedPage: 130,
+            pdfPage: 132,
+            pdfPages: [
+              132,
+              133
+            ],
+            printedPages: [
+              130,
+              131
+            ]
           },
-          verificationStatus: "partial; competency/capacity labels structured, standard and age performances pending exact extraction"
+          verificationStatus: "extracted-from-source-text-pending-visual-audit"
         },
         {
           id: "COMUNICACION_II_04",
@@ -43610,37 +45040,153 @@ var init_catalog = __esm({
           capacities: [
             {
               id: "COMUNICACION_II_04_CAP_01",
-              name: "Explora y experimenta los lenguajes del arte",
-              verificationStatus: "label-transcribed; page-level audit required"
+              name: "Explora y experimenta los lenguajes del arte.",
+              printedPage: 136,
+              pdfPage: 138,
+              verificationStatus: "extracted-from-source-text-pending-visual-audit"
             },
             {
               id: "COMUNICACION_II_04_CAP_02",
-              name: "Aplica procesos creativos",
-              verificationStatus: "label-transcribed; page-level audit required"
+              name: "Aplica procesos creativos.",
+              printedPage: 136,
+              pdfPage: 138,
+              verificationStatus: "extracted-from-source-text-pending-visual-audit"
             },
             {
               id: "COMUNICACION_II_04_CAP_03",
-              name: "Socializa sus procesos y proyectos",
-              verificationStatus: "label-transcribed; page-level audit required"
+              name: "Socializa sus procesos y proyectos.",
+              printedPage: 136,
+              pdfPage: 138,
+              verificationStatus: "extracted-from-source-text-pending-visual-audit"
             }
           ],
           standard: {
-            text: null,
-            verificationStatus: "not-yet-transcribed",
+            text: "Crea proyectos art\xEDsticos al experimentar y manipular libremente diversos medios y materiales para descubrir sus propiedades expresivas. Explora los elementos b\xE1sicos de los lenguajes del arte como el sonido, los colores y el movimiento. Explora sus propias ideas imaginativas que construye a partir de sus vivencias y las transforma en algo nuevo mediante el juego simb\xF3lico, el dibujo, la pintura, la construcci\xF3n, la m\xFAsica y el movimiento creativo. Comparte espont\xE1neamente sus experiencias y creaciones.",
+            verificationStatus: "extracted-from-source-text-pending-visual-audit",
             sourceRef: {
               document: "Programa Curricular de Educaci\xF3n Inicial \u2014 MINEDU, 2017",
-              printedPage: 108
+              printedPage: 136,
+              pdfPage: 138
             }
           },
-          performancesByAge: [],
-          performanceExtractionStatus: "not-yet-transcribed",
+          performancesByAge: [
+            {
+              age: "3 a\xF1os",
+              text: "Explora por iniciativa propia diversos materiales de acuerdo con sus necesidades e intereses. Descubre las posibilidades expresivas de sus movimientos y de los materiales con los que trabaja.",
+              printedPage: 136,
+              pdfPage: 138,
+              verificationStatus: "extracted-from-source-text-pending-visual-audit",
+              example: "En el taller de danza, uno de los ni\xF1os toma una cinta y empieza a moverla y a moverse con ella, crea movimientos, como ondear la cinta en diferentes direcciones, girarla en su cabeza, serpentearla en el piso.",
+              examples: [
+                "En el taller de danza, uno de los ni\xF1os toma una cinta y empieza a moverla y a moverse con ella, crea movimientos, como ondear la cinta en diferentes direcciones, girarla en su cabeza, serpentearla en el piso."
+              ]
+            },
+            {
+              age: "3 a\xF1os",
+              text: "Representa sus ideas acerca de sus vivencias personales usando diferentes lenguajes art\xEDsticos (el dibujo, la pintura, la danza o el movimiento, el teatro, la m\xFAsica, los t\xEDteres, etc.).",
+              printedPage: 136,
+              pdfPage: 138,
+              verificationStatus: "extracted-from-source-text-pending-visual-audit",
+              example: "Mario toma crayolas y papel para dibujar un chancho y de esta manera representar lo que m\xE1s le gust\xF3 del paseo al campo.",
+              examples: [
+                "Mario toma crayolas y papel para dibujar un chancho y de esta manera representar lo que m\xE1s le gust\xF3 del paseo al campo."
+              ]
+            },
+            {
+              age: "3 a\xF1os",
+              text: "Muestra y comenta de forma espont\xE1nea, a compa\xF1eros y adultos de su entorno, lo que ha realizado al jugar y crear proyectos a trav\xE9s de los lenguajes art\xEDsticos.",
+              printedPage: 136,
+              pdfPage: 138,
+              verificationStatus: "extracted-from-source-text-pending-visual-audit",
+              example: "Ra\xFAl realiza un dibujo por propia iniciativa, sobre el proyecto de la tienda que imagina construir y lo muestra a su profesora y amigos con entusiasmo mientras le cuenta lo que ha dibujado",
+              examples: [
+                "Ra\xFAl realiza un dibujo por propia iniciativa, sobre el proyecto de la tienda que imagina construir y lo muestra a su profesora y amigos con entusiasmo mientras le cuenta lo que ha dibujado"
+              ]
+            },
+            {
+              age: "4 a\xF1os",
+              text: "Explora por iniciativa propia diversos materiales de acuerdo con sus necesidades e intereses. Descubre los efectos que se producen al combinar un material con otro.",
+              printedPage: 137,
+              pdfPage: 139,
+              verificationStatus: "extracted-from-source-text-pending-visual-audit",
+              example: "En el taller de m\xFAsica, una de las ni\xF1as elige un par de latas y las golpea entre s\xED. Luego, las golpea con diferentes superficies: sobre la mesa, con plumones, con ramitas, con una cuchara y descubre diversos sonidos.",
+              examples: [
+                "En el taller de m\xFAsica, una de las ni\xF1as elige un par de latas y las golpea entre s\xED. Luego, las golpea con diferentes superficies: sobre la mesa, con plumones, con ramitas, con una cuchara y descubre diversos sonidos."
+              ]
+            },
+            {
+              age: "4 a\xF1os",
+              text: "Representa ideas acerca de sus vivencias personales usando diferentes lenguajes art\xEDsticos (el dibujo, la pintura, la danza o el movimiento, el teatro, la m\xFAsica, los t\xEDteres, etc.).",
+              printedPage: 137,
+              pdfPage: 139,
+              verificationStatus: "extracted-from-source-text-pending-visual-audit",
+              example: "Al iniciar la semana, la docente invita a los ni\xF1os a compartir lo que hicieron el fin de semana. Uno de ellos, dice: \u201CLlegaron mis t\xEDos, y cantaron y tocaban un tambor \u2026 as\xED. Espera [va corriendo al sector de m\xFAsica y regresa con el tambor]\u201D. \u201CAs\xED, mira\u201D, dice mientras toca el tambor .",
+              examples: [
+                "Al iniciar la semana, la docente invita a los ni\xF1os a compartir lo que hicieron el fin de semana. Uno de ellos, dice: \u201CLlegaron mis t\xEDos, y cantaron y tocaban un tambor \u2026 as\xED. Espera [va corriendo al sector de m\xFAsica y regresa con el tambor]\u201D. \u201CAs\xED, mira\u201D, dice mientras toca el tambor ."
+              ]
+            },
+            {
+              age: "4 a\xF1os",
+              text: "Muestra y comenta de forma espont\xE1nea a compa\xF1eros y adultos de su entorno, lo que ha realizado, al jugar y crear proyectos a trav\xE9s de los lenguajes art\xEDsticos.",
+              printedPage: 137,
+              pdfPage: 139,
+              verificationStatus: "extracted-from-source-text-pending-visual-audit",
+              example: "Marcela construy\xF3 una casita con material reusable y comunica a sus compa\xF1eritos lo que hizo y c\xF3mo lo hizo: \u201CMiren, con las cajitas de medicina, he construido mi casita y, con la cajita de f\xF3sforos, hice la puerta, porque era m\xE1s chiquita\u201D",
+              examples: [
+                "Marcela construy\xF3 una casita con material reusable y comunica a sus compa\xF1eritos lo que hizo y c\xF3mo lo hizo: \u201CMiren, con las cajitas de medicina, he construido mi casita y, con la cajita de f\xF3sforos, hice la puerta, porque era m\xE1s chiquita\u201D"
+              ]
+            },
+            {
+              age: "5 a\xF1os",
+              text: "Explora de manera individual y/o grupal diversos materiales de acuerdo con sus necesidades e intereses. Descubre los efectos que se producen al combinar un material con otro.",
+              printedPage: 137,
+              pdfPage: 139,
+              verificationStatus: "extracted-from-source-text-pending-visual-audit",
+              example: "El docente les ha narrado el cuento Buenas noches, gorila de Peggy Rathmann, y los ni\xF1os desean representar el cuento, Sandra experimenta con movimientos \xE1giles y grandes para hacer de gorila, y Natalia pr\xE1ctica gestos para hacer de guardi\xE1n. Ambas se juntan para hacer un di\xE1logo.",
+              examples: [
+                "El docente les ha narrado el cuento Buenas noches, gorila de Peggy Rathmann, y los ni\xF1os desean representar el cuento, Sandra experimenta con movimientos \xE1giles y grandes para hacer de gorila, y Natalia pr\xE1ctica gestos para hacer de guardi\xE1n. Ambas se juntan para hacer un di\xE1logo."
+              ]
+            },
+            {
+              age: "5 a\xF1os",
+              text: "Representa ideas acerca de sus vivencias personales y del contexto en el que se desenvuelve usando diferentes lenguajes art\xEDsticos (el dibujo, la pintura, la danza o el movimiento, el teatro, la m\xFAsica, los t\xEDteres, etc.).",
+              printedPage: 137,
+              pdfPage: 139,
+              verificationStatus: "extracted-from-source-text-pending-visual-audit",
+              example: "Juan representa usando diferentes materiales ramitas que encuentren en la zona, t\xE9mpera, crayolas, plumones, papeles de colores), un puente, y comenta que cerca de su casa han construido un puente y que todos est\xE1n de fiesta en su comunidad.",
+              examples: [
+                "Juan representa usando diferentes materiales ramitas que encuentren en la zona, t\xE9mpera, crayolas, plumones, papeles de colores), un puente, y comenta que cerca de su casa han construido un puente y que todos est\xE1n de fiesta en su comunidad."
+              ]
+            },
+            {
+              age: "5 a\xF1os",
+              text: "Muestra sus creaciones y observa las creaciones de otros. Describe lo que ha creado. A solicitud de la docente, manifiesta lo que le gusta de la experiencia, o de su proyecto y del proyecto de otros.",
+              printedPage: 137,
+              pdfPage: 139,
+              verificationStatus: "extracted-from-source-text-pending-visual-audit",
+              example: "Despu\xE9s de observar objetos de cer\xE1mica creados por artistas de su comunidad, Julio ha hecho un coraz\xF3n para su mam\xE1 con arcilla y t\xE9mpera. Le comenta a la docente y a sus compa\xF1eros c\xF3mo lo hizo. Les dice que lo que m\xE1s le gust\xF3 de todo fue pintar con t\xE9mpera. Adem\xE1s dice que le gusta el cami\xF3n que cre\xF3 Renato, porque es muy grande y tiene muchos colores.",
+              examples: [
+                "Despu\xE9s de observar objetos de cer\xE1mica creados por artistas de su comunidad, Julio ha hecho un coraz\xF3n para su mam\xE1 con arcilla y t\xE9mpera. Le comenta a la docente y a sus compa\xF1eros c\xF3mo lo hizo. Les dice que lo que m\xE1s le gust\xF3 de todo fue pintar con t\xE9mpera. Adem\xE1s dice que le gusta el cami\xF3n que cre\xF3 Renato, porque es muy grande y tiene muchos colores."
+              ]
+            }
+          ],
+          performanceAbsences: [],
+          performanceExtractionStatus: "extracted-from-source-text-pending-visual-audit",
           examplesSeparatedFromPerformances: true,
           sourceRef: {
             document: "Programa Curricular de Educaci\xF3n Inicial \u2014 MINEDU, 2017",
-            printedPage: 108,
-            pdfPage: null
+            printedPage: 136,
+            pdfPage: 138,
+            pdfPages: [
+              138,
+              139
+            ],
+            printedPages: [
+              136,
+              137
+            ]
           },
-          verificationStatus: "partial; competency/capacity labels structured, standard and age performances pending exact extraction"
+          verificationStatus: "extracted-from-source-text-pending-visual-audit"
         },
         {
           id: "CASTELLANO_SEGUNDA_LENGUA_II_01",
@@ -43657,52 +45203,110 @@ var init_catalog = __esm({
           capacities: [
             {
               id: "CASTELLANO_SEGUNDA_LENGUA_II_01_CAP_01",
-              name: "Obtiene informaci\xF3n del texto oral",
-              verificationStatus: "label-transcribed; page-level audit required"
+              name: "Obtiene informaci\xF3n del texto oral.",
+              printedPage: 146,
+              pdfPage: 148,
+              verificationStatus: "extracted-from-source-text-pending-visual-audit"
             },
             {
               id: "CASTELLANO_SEGUNDA_LENGUA_II_01_CAP_02",
-              name: "Infiere e interpreta informaci\xF3n del texto oral",
-              verificationStatus: "label-transcribed; page-level audit required"
+              name: "Infiere e interpreta informaci\xF3n del texto oral.",
+              printedPage: 146,
+              pdfPage: 148,
+              verificationStatus: "extracted-from-source-text-pending-visual-audit"
             },
             {
               id: "CASTELLANO_SEGUNDA_LENGUA_II_01_CAP_03",
-              name: "Adec\xFAa, organiza y desarrolla el texto de forma coherente y cohesionada",
-              verificationStatus: "label-transcribed; page-level audit required"
+              name: "Adec\xFAa, organiza y desarrolla el texto de forma coherente y cohesionada.",
+              printedPage: 146,
+              pdfPage: 148,
+              verificationStatus: "extracted-from-source-text-pending-visual-audit"
             },
             {
               id: "CASTELLANO_SEGUNDA_LENGUA_II_01_CAP_04",
-              name: "Utiliza recursos no verbales y paraverbales de forma estrat\xE9gica",
-              verificationStatus: "label-transcribed; page-level audit required"
+              name: "Utiliza recursos no verbales y paraverbales de forma estrat\xE9gica.",
+              printedPage: 146,
+              pdfPage: 148,
+              verificationStatus: "extracted-from-source-text-pending-visual-audit"
             },
             {
               id: "CASTELLANO_SEGUNDA_LENGUA_II_01_CAP_05",
-              name: "Interact\xFAa estrat\xE9gicamente con distintos interlocutores",
-              verificationStatus: "label-transcribed; page-level audit required"
+              name: "Interact\xFAa estrat\xE9gicamente con distintos interlocutores.",
+              printedPage: 146,
+              pdfPage: 148,
+              verificationStatus: "extracted-from-source-text-pending-visual-audit"
             },
             {
               id: "CASTELLANO_SEGUNDA_LENGUA_II_01_CAP_06",
-              name: "Reflexiona y eval\xFAa la forma, el contenido y contexto del texto oral",
-              verificationStatus: "label-transcribed; page-level audit required"
+              name: "Reflexiona y eval\xFAa la forma, el contenido y contexto del texto oral.",
+              printedPage: 146,
+              pdfPage: 148,
+              verificationStatus: "extracted-from-source-text-pending-visual-audit"
             }
           ],
           standard: {
-            text: null,
-            verificationStatus: "not-yet-transcribed",
+            text: "Se comunica oralmente mediante palabras o frases breves. Obtiene informaci\xF3n de textos acompa\xF1ados de expresiones corporales, gestos y tono de voz de su interlocutor. Responde a trav\xE9s de algunas palabras aisladas, con apoyo de gestos y expresiones corporales y de su lengua materna.",
+            verificationStatus: "extracted-from-source-text-pending-visual-audit",
             sourceRef: {
               document: "Programa Curricular de Educaci\xF3n Inicial \u2014 MINEDU, 2017",
-              printedPage: 139
+              printedPage: 146,
+              pdfPage: 148
             }
           },
-          performancesByAge: [],
-          performanceExtractionStatus: "not-yet-transcribed",
+          performancesByAge: [
+            {
+              age: "5 a\xF1os",
+              text: "Recupera informaci\xF3n expl\xEDcita (algunos hechos y lugares, el nombre de personas y personajes) de un texto oral donde predominan palabras de uso frecuente (IE, familia y comunidad) y son expresados con apoyo de gestos, expresiones corporales y tono de voz del interlocutor .",
+              printedPage: 146,
+              pdfPage: 148,
+              verificationStatus: "extracted-from-source-text-pending-visual-audit",
+              example: "Cuando escucha informaci\xF3n sobre los animales, un ni\xF1o o ni\xF1a dice en su lengua materna de qu\xE9 animal se trat\xF3.",
+              examples: [
+                "Cuando escucha informaci\xF3n sobre los animales, un ni\xF1o o ni\xF1a dice en su lengua materna de qu\xE9 animal se trat\xF3."
+              ]
+            },
+            {
+              age: "5 a\xF1os",
+              text: "Responde a un interlocutor (compa\xF1ero de clases o docente) utilizando palabras y frases de su lengua materna.",
+              printedPage: 146,
+              pdfPage: 148,
+              verificationStatus: "extracted-from-source-text-pending-visual-audit",
+              example: "\u201C\xBFC\xF3mo te llamas?\u201D, dice \xE9l o la docente. Y el ni\xF1o o ni\xF1a responde en ashaninka: \u201CNaro Elvis\u201D (\u201CYo soy Elvis\u201D). \u201C\xBFA d\xF3nde vas?\u201D, dice \xE9l o la la docente, y el ni\xF1o o ni\xF1a responde en jaqaru: \u201CWakaru\u201D (\u201CMe voy a donde la vaca\u201D).",
+              examples: [
+                "\u201C\xBFC\xF3mo te llamas?\u201D, dice \xE9l o la docente. Y el ni\xF1o o ni\xF1a responde en ashaninka: \u201CNaro Elvis\u201D (\u201CYo soy Elvis\u201D). \u201C\xBFA d\xF3nde vas?\u201D, dice \xE9l o la la docente, y el ni\xF1o o ni\xF1a responde en jaqaru: \u201CWakaru\u201D (\u201CMe voy a donde la vaca\u201D)."
+              ]
+            }
+          ],
+          performanceAbsences: [
+            {
+              age: "3 a\xF1os",
+              status: "not-present-in-source",
+              note: "No se localiz\xF3 bloque de desempe\xF1os para 3 a\xF1os en la fuente oficial extra\xEDda.",
+              printedPage: 146,
+              pdfPage: 148
+            },
+            {
+              age: "4 a\xF1os",
+              status: "not-present-in-source",
+              note: "No se localiz\xF3 bloque de desempe\xF1os para 4 a\xF1os en la fuente oficial extra\xEDda.",
+              printedPage: 146,
+              pdfPage: 148
+            }
+          ],
+          performanceExtractionStatus: "extracted-from-source-text-pending-visual-audit",
           examplesSeparatedFromPerformances: true,
           sourceRef: {
             document: "Programa Curricular de Educaci\xF3n Inicial \u2014 MINEDU, 2017",
-            printedPage: 139,
-            pdfPage: null
+            printedPage: 146,
+            pdfPage: 148,
+            pdfPages: [
+              148
+            ],
+            printedPages: [
+              146
+            ]
           },
-          verificationStatus: "partial; competency/capacity labels structured, standard and age performances pending exact extraction"
+          verificationStatus: "extracted-from-source-text-pending-visual-audit"
         },
         {
           id: "MATEMATICA_II_01",
@@ -43719,37 +45323,226 @@ var init_catalog = __esm({
           capacities: [
             {
               id: "MATEMATICA_II_01_CAP_01",
-              name: "Traduce cantidades a expresiones num\xE9ricas",
-              verificationStatus: "label-transcribed; page-level audit required"
+              name: "Traduce cantidades a expresiones num\xE9ricas.",
+              printedPage: 174,
+              pdfPage: 176,
+              verificationStatus: "extracted-from-source-text-pending-visual-audit"
             },
             {
               id: "MATEMATICA_II_01_CAP_02",
-              name: "Comunica su comprensi\xF3n sobre los n\xFAmeros y las operaciones",
-              verificationStatus: "label-transcribed; page-level audit required"
+              name: "Comunica su comprensi\xF3n sobre los n\xFAmeros y las operaciones.",
+              printedPage: 174,
+              pdfPage: 176,
+              verificationStatus: "extracted-from-source-text-pending-visual-audit"
             },
             {
               id: "MATEMATICA_II_01_CAP_03",
-              name: "Usa estrategias y procedimientos de estimaci\xF3n y c\xE1lculo",
-              verificationStatus: "label-transcribed; page-level audit required"
+              name: "Usa estrategias y procedimientos de estimaci\xF3n y c\xE1lculo.",
+              printedPage: 174,
+              pdfPage: 176,
+              verificationStatus: "extracted-from-source-text-pending-visual-audit"
             }
           ],
           standard: {
-            text: null,
-            verificationStatus: "not-yet-transcribed",
+            text: "Resuelve problemas referidos a relacionar objetos de su entorno seg\xFAn sus caracter\xEDsticas perceptuales; agrupar, ordenar hasta el quinto lugar, seriar hasta 5 objetos, comparar cantidades de objetos y pesos, agregar y quitar hasta 5 elementos, realizando representaciones con su cuerpo, material concreto o dibujos. Expresa la cantidad de hasta 10 objetos, usando estrategias como el conteo. Usa cuantificadores: \u201Cmuchos\u201D \u201Cpocos\u201D, \u201Cninguno\u201D, y expresiones: \u201Cm\xE1s que\u201D \u201Cmenos que\u201D. Expresa el peso de los objetos \u201Cpesa m\xE1s\u201D, \u201Cpesa menos\u201D y el tiempo con nociones temporales como \u201Cantes o despu\xE9s\u201D, \u201Cayer\u201D \u201Choy\u201D o \u201Cma\xF1ana\u201D.",
+            verificationStatus: "extracted-from-source-text-pending-visual-audit",
             sourceRef: {
               document: "Programa Curricular de Educaci\xF3n Inicial \u2014 MINEDU, 2017",
-              printedPage: 167
+              printedPage: 174,
+              pdfPage: 176
             }
           },
-          performancesByAge: [],
-          performanceExtractionStatus: "not-yet-transcribed",
+          performancesByAge: [
+            {
+              age: "3 a\xF1os",
+              text: "Establece relaciones entre los objetos de su entorno seg\xFAn sus caracter\xEDsticas perceptuales al comparar y agrupar aquellos objetos similares que le sirven para alg\xFAn fin, y dejar algunos elementos sueltos.",
+              printedPage: 174,
+              pdfPage: 176,
+              verificationStatus: "extracted-from-source-text-pending-visual-audit",
+              example: "Al llegar a su aula, un ni\xF1o elige ir al sector del hogar y busca entre los objetos lo que le servir\xE1 para cocinar y servir la comida a sus hijitos. Selecciona las verduras, frutas, platos, cubiertos y ollas; sin embargo, deja de lado un peluche y un peine, que no le son de utilidad para su juego.",
+              examples: [
+                "Al llegar a su aula, un ni\xF1o elige ir al sector del hogar y busca entre los objetos lo que le servir\xE1 para cocinar y servir la comida a sus hijitos. Selecciona las verduras, frutas, platos, cubiertos y ollas; sin embargo, deja de lado un peluche y un peine, que no le son de utilidad para su juego."
+              ]
+            },
+            {
+              age: "3 a\xF1os",
+              text: "Usa algunas expresiones que muestran su comprensi\xF3n acerca de la cantidad, peso y el tiempo \u2013\u201Cmuchos\u201D, \u201Cpocos\u201D, \u201Cpesa mucho\u201D, \u201Cpesa poco\u201D, \u201Cun ratito\u201D\u2013 en situaciones cotidianas.",
+              printedPage: 174,
+              pdfPage: 176,
+              verificationStatus: "extracted-from-source-text-pending-visual-audit",
+              example: "Un ni\xF1o trata de cargar una caja grande llena de juguetes y dice: \u201CUhmm\u2026 no puedo, pesa mucho\u201D.",
+              examples: [
+                "Un ni\xF1o trata de cargar una caja grande llena de juguetes y dice: \u201CUhmm\u2026 no puedo, pesa mucho\u201D."
+              ]
+            },
+            {
+              age: "3 a\xF1os",
+              text: "Utiliza el conteo espont\xE1neo en situaciones cotidianas siguiendo un orden no convencional respecto de la serie num\xE9rica.",
+              printedPage: 174,
+              pdfPage: 176,
+              verificationStatus: "extracted-from-source-text-pending-visual-audit",
+              example: "Al jugar a las escondidas, una ni\xF1a cuenta con los ojos cerrados: \u201CUno, dos, cinco, nueve, veinte...\u201D.",
+              examples: [
+                "Al jugar a las escondidas, una ni\xF1a cuenta con los ojos cerrados: \u201CUno, dos, cinco, nueve, veinte...\u201D."
+              ]
+            },
+            {
+              age: "4 a\xF1os",
+              text: "Establece relaciones entre los objetos de su entorno seg\xFAn sus caracter\xEDsticas perceptuales al comparar y agrupar aquellos objetos similares que le sirven para alg\xFAn fin, y dejar algunos elementos sueltos.",
+              printedPage: 175,
+              pdfPage: 177,
+              verificationStatus: "extracted-from-source-text-pending-visual-audit",
+              example: "Una ni\xF1a quiere construir una casa y para ello selecciona de sus bloques de madera aquellos que le pueden servir, y realiza su construcci\xF3n colocando los m\xE1s peque\xF1os y livianos encima, y los m\xE1s grandes y pesados como base.",
+              examples: [
+                "Una ni\xF1a quiere construir una casa y para ello selecciona de sus bloques de madera aquellos que le pueden servir, y realiza su construcci\xF3n colocando los m\xE1s peque\xF1os y livianos encima, y los m\xE1s grandes y pesados como base."
+              ]
+            },
+            {
+              age: "4 a\xF1os",
+              text: "Realiza seriaciones por tama\xF1o de hasta tres objetos.",
+              printedPage: 175,
+              pdfPage: 177,
+              verificationStatus: "extracted-from-source-text-pending-visual-audit",
+              example: "Luisa ayuda a su mam\xE1 a ordenar los platos en la cocina. Ella decide colocar primero los platos grandes, luego los medianos y despu\xE9s los peque\xF1os.",
+              examples: [
+                "Luisa ayuda a su mam\xE1 a ordenar los platos en la cocina. Ella decide colocar primero los platos grandes, luego los medianos y despu\xE9s los peque\xF1os."
+              ]
+            },
+            {
+              age: "4 a\xF1os",
+              text: "Establece correspondencia uno a uno en situaciones cotidianas.",
+              printedPage: 175,
+              pdfPage: 177,
+              verificationStatus: "extracted-from-source-text-pending-visual-audit",
+              example: "Durante el juego libre en los sectores, Oscar juega al restaurante en el sector del hogar con sus compa\xF1eros. Prepara el almuerzo, una vez que est\xE1 listo pone la mesa, coloca una cuchara y un vaso para cada uno, y luego reparte un plato con comida para cada uno.",
+              examples: [
+                "Durante el juego libre en los sectores, Oscar juega al restaurante en el sector del hogar con sus compa\xF1eros. Prepara el almuerzo, una vez que est\xE1 listo pone la mesa, coloca una cuchara y un vaso para cada uno, y luego reparte un plato con comida para cada uno."
+              ]
+            },
+            {
+              age: "4 a\xF1os",
+              text: "Usa algunas expresiones que muestran su comprensi\xF3n acerca de la cantidad, el tiempo y el peso \u2013\u201Cmuchos\u201D, \u201Cpocos\u201D, \u201Cpesa mucho\u201D, \u201Cpesa poco\u201D, \u201Cantes\u201D o \u201Cdespu\xE9s\u201D\u2013 en situaciones cotidianas.",
+              printedPage: 175,
+              pdfPage: 177,
+              verificationStatus: "extracted-from-source-text-pending-visual-audit",
+              example: "Un ni\xF1o comenta: \u201CNos toca comer los alimentos que hemos tra\xEDdo, pero antes tenemos que lavarnos las manos\u201D.",
+              examples: [
+                "Un ni\xF1o comenta: \u201CNos toca comer los alimentos que hemos tra\xEDdo, pero antes tenemos que lavarnos las manos\u201D."
+              ]
+            },
+            {
+              age: "4 a\xF1os",
+              text: "Utiliza el conteo hasta 5, en situaciones cotidianas en las que requiere contar, empleando material concreto o su propio cuerpo.",
+              printedPage: 175,
+              pdfPage: 177,
+              verificationStatus: "extracted-from-source-text-pending-visual-audit",
+              example: "Una ni\xF1a va la granja de su IE y de vuelta al aula le dice a su docente: \u201CLas gallinas han puesto cinco huevos\u201D.",
+              examples: [
+                "Una ni\xF1a va la granja de su IE y de vuelta al aula le dice a su docente: \u201CLas gallinas han puesto cinco huevos\u201D."
+              ]
+            },
+            {
+              age: "4 a\xF1os",
+              text: "Utiliza los n\xFAmeros ordinales \u201Cprimero\u201D, \u201Csegundo\u201D y \u201Ctercero\u201D para establecer la posici\xF3n de un objeto o persona en situaciones cotidianas, empleando, en algunos casos, materiales concreto.",
+              printedPage: 175,
+              pdfPage: 177,
+              verificationStatus: "extracted-from-source-text-pending-visual-audit",
+              example: "Una ni\xF1a pide ser la primera en patear la pelota, otro ni\xF1o pide ser el segundo y, Adriano, ser el tercero.",
+              examples: [
+                "Una ni\xF1a pide ser la primera en patear la pelota, otro ni\xF1o pide ser el segundo y, Adriano, ser el tercero."
+              ]
+            },
+            {
+              age: "5 a\xF1os",
+              text: "Establece relaciones entre los objetos de su entorno seg\xFAn sus caracter\xEDsticas perceptuales al comparar y agrupar, y dejar algunos elementos sueltos. El ni\xF1o dice el criterio que us\xF3 para agrupar .",
+              printedPage: 175,
+              pdfPage: 177,
+              verificationStatus: "extracted-from-source-text-pending-visual-audit",
+              example: "Despu\xE9s de una salida al parque, la docente les pregunta a los ni\xF1os c\xF3mo creen que pueden agrupar las cosas que han tra\xEDdo. Un ni\xF1o, despu\xE9s de observar y comparar las cosas que ha recolectado, dice que puede separar las piedritas de las hojas de los \xE1rboles.",
+              examples: [
+                "Despu\xE9s de una salida al parque, la docente les pregunta a los ni\xF1os c\xF3mo creen que pueden agrupar las cosas que han tra\xEDdo. Un ni\xF1o, despu\xE9s de observar y comparar las cosas que ha recolectado, dice que puede separar las piedritas de las hojas de los \xE1rboles."
+              ]
+            },
+            {
+              age: "5 a\xF1os",
+              text: "Realiza seriaciones por tama\xF1o, longitud y grosor hasta con cinco objetos.",
+              printedPage: 175,
+              pdfPage: 177,
+              verificationStatus: "extracted-from-source-text-pending-visual-audit",
+              example: "Durante su juego, Oscar ordena sus bloques de madera formando cinco torres de diferentes tama\xF1os. Las ordena desde la m\xE1s peque\xF1a hasta la m\xE1s grande.",
+              examples: [
+                "Durante su juego, Oscar ordena sus bloques de madera formando cinco torres de diferentes tama\xF1os. Las ordena desde la m\xE1s peque\xF1a hasta la m\xE1s grande."
+              ]
+            },
+            {
+              age: "5 a\xF1os",
+              text: "Establece correspondencia uno a uno en situaciones cotidianas.",
+              printedPage: 175,
+              pdfPage: 177,
+              verificationStatus: "extracted-from-source-text-pending-visual-audit",
+              example: "Antes de desarrollar una actividad de dibujo, la docente le pide a una ni\xF1a que le ayude a repartir los materiales a sus compa\xF1eros. Le comenta que a cada mesa le tocar\xE1 un pliego de cartulina y le pregunta: \u201C\xBFCu\xE1ntas cartulinas necesitaremos?\u201D. La ni\xF1a cuenta las mesas y dice: \u201Cseis cartulinas\u201D.",
+              examples: [
+                "Antes de desarrollar una actividad de dibujo, la docente le pide a una ni\xF1a que le ayude a repartir los materiales a sus compa\xF1eros. Le comenta que a cada mesa le tocar\xE1 un pliego de cartulina y le pregunta: \u201C\xBFCu\xE1ntas cartulinas necesitaremos?\u201D. La ni\xF1a cuenta las mesas y dice: \u201Cseis cartulinas\u201D."
+              ]
+            },
+            {
+              age: "5 a\xF1os",
+              text: "Usa diversas expresiones que muestran su comprensi\xF3n sobre la cantidad, el peso y el tiempo \u2013\u201Cmuchos\u201D, \u201Cpocos\u201D, \u201Cninguno\u201D, \u201Cm\xE1s que\u201D, \u201Cmenos que\u201D, \u201Cpesa m\xE1s\u201D, \u201Cpesa menos\u201D, \u201Cayer\u201D, \u201Choy\u201D y \u201Cma\xF1ana\u201D\u2013, en situaciones cotidianas.",
+              printedPage: 175,
+              pdfPage: 177,
+              verificationStatus: "extracted-from-source-text-pending-visual-audit",
+              example: "Un ni\xF1o se\xF1ala el calendario y le dice a su docente: \u201CFaltan pocos d\xEDas para el paseo\u201D.",
+              examples: [
+                "Un ni\xF1o se\xF1ala el calendario y le dice a su docente: \u201CFaltan pocos d\xEDas para el paseo\u201D."
+              ]
+            },
+            {
+              age: "5 a\xF1os",
+              text: "Utiliza el conteo hasta 10, en situaciones cotidianas en las que requiere contar, empleando material concreto o su propio cuerpo.",
+              printedPage: 175,
+              pdfPage: 177,
+              verificationStatus: "extracted-from-source-text-pending-visual-audit",
+              example: "Los ni\xF1os al jugar tumbalatas. Luego de lanzar la pelota, cuentan y dicen: \u201C\xA1Tumbamos 10 latas!\u201D.",
+              examples: [
+                "Los ni\xF1os al jugar tumbalatas. Luego de lanzar la pelota, cuentan y dicen: \u201C\xA1Tumbamos 10 latas!\u201D."
+              ]
+            },
+            {
+              age: "5 a\xF1os",
+              text: "Utiliza los n\xFAmeros ordinales \u201Cprimero\u201D, \u201Csegundo\u201D, \u201Ctercero\u201D, \u201Ccuarto\u201D y \u201Cquinto\u201D para establecer el lugar o posici\xF3n de un objeto o persona, empleando material concreto o su propio cuerpo.",
+              printedPage: 175,
+              pdfPage: 177,
+              verificationStatus: "extracted-from-source-text-pending-visual-audit",
+              example: "Una ni\xF1a cuenta c\xF3mo se hace una ensalada de frutas. Dice: \u201CPrimero, eliges las frutas que vas a usar; segundo, lavas las frutas; tercero, las pelas y cortas en trozos; y, cuarto, las pones en un plato y las mezclas con una cuchara\u201D.",
+              examples: [
+                "Una ni\xF1a cuenta c\xF3mo se hace una ensalada de frutas. Dice: \u201CPrimero, eliges las frutas que vas a usar; segundo, lavas las frutas; tercero, las pelas y cortas en trozos; y, cuarto, las pones en un plato y las mezclas con una cuchara\u201D."
+              ]
+            },
+            {
+              age: "5 a\xF1os",
+              text: "Utiliza el conteo en situaciones cotidianas en las que requiere juntar, agregar o quitar hasta cinco objetos.",
+              printedPage: 175,
+              pdfPage: 177,
+              verificationStatus: "extracted-from-source-text-pending-visual-audit"
+            }
+          ],
+          performanceAbsences: [],
+          performanceExtractionStatus: "extracted-from-source-text-pending-visual-audit",
           examplesSeparatedFromPerformances: true,
           sourceRef: {
             document: "Programa Curricular de Educaci\xF3n Inicial \u2014 MINEDU, 2017",
-            printedPage: 167,
-            pdfPage: null
+            printedPage: 174,
+            pdfPage: 176,
+            pdfPages: [
+              176,
+              177
+            ],
+            printedPages: [
+              174,
+              175
+            ]
           },
-          verificationStatus: "partial; competency/capacity labels structured, standard and age performances pending exact extraction"
+          verificationStatus: "extracted-from-source-text-pending-visual-audit"
         },
         {
           id: "MATEMATICA_II_02",
@@ -43766,37 +45559,181 @@ var init_catalog = __esm({
           capacities: [
             {
               id: "MATEMATICA_II_02_CAP_01",
-              name: "Modela objetos con formas geom\xE9tricas y sus transformaciones",
-              verificationStatus: "label-transcribed; page-level audit required"
+              name: "Modela objetos con formas geom\xE9tricas y sus transformaciones.",
+              printedPage: 180,
+              pdfPage: 182,
+              verificationStatus: "extracted-from-source-text-pending-visual-audit"
             },
             {
               id: "MATEMATICA_II_02_CAP_02",
-              name: "Comunica su comprensi\xF3n sobre las formas y relaciones geom\xE9tricas",
-              verificationStatus: "label-transcribed; page-level audit required"
+              name: "Comunica su comprensi\xF3n sobre las formas y relaciones geom\xE9tricas.",
+              printedPage: 180,
+              pdfPage: 182,
+              verificationStatus: "extracted-from-source-text-pending-visual-audit"
             },
             {
               id: "MATEMATICA_II_02_CAP_03",
-              name: "Usa estrategias y procedimientos para orientarse en el espacio",
-              verificationStatus: "label-transcribed; page-level audit required"
+              name: "Usa estrategias y procedimientos para orientarse en el espacio.",
+              printedPage: 180,
+              pdfPage: 182,
+              verificationStatus: "extracted-from-source-text-pending-visual-audit"
             }
           ],
           standard: {
-            text: null,
-            verificationStatus: "not-yet-transcribed",
+            text: "Resuelve problemas al relacionar los objetos del entorno con formas bidimensionales y tridimensionales. Expresa la ubicaci\xF3n de personas en relaci\xF3n a objetos en el espacio \u201Ccerca de\u201D \u201Clejos de\u201D \u201Cal lado de\u201D, y de desplazamientos \u201Chacia adelante, hacia atr\xE1s\u201D, \u201Chacia un lado, hacia el otro\u201D. As\xED tambi\xE9n expresa la comparaci\xF3n de la longitud de dos objetos: \u201Ces m\xE1s largo que\u201D, \u201Ces m\xE1s corto que\u201D. Emplea estrategias para resolver problemas, al construir objetos con material concreto o realizar desplazamientos en el espacio.",
+            verificationStatus: "extracted-from-source-text-pending-visual-audit",
             sourceRef: {
               document: "Programa Curricular de Educaci\xF3n Inicial \u2014 MINEDU, 2017",
-              printedPage: 167
+              printedPage: 180,
+              pdfPage: 182
             }
           },
-          performancesByAge: [],
-          performanceExtractionStatus: "not-yet-transcribed",
+          performancesByAge: [
+            {
+              age: "3 a\xF1os",
+              text: "Establece relaciones de medida en situaciones cotidianas. Expresa con su cuerpo o mediante algunas acciones cuando algo es grande o peque\xF1o.",
+              printedPage: 180,
+              pdfPage: 182,
+              verificationStatus: "extracted-from-source-text-pending-visual-audit"
+            },
+            {
+              age: "3 a\xF1os",
+              text: "Se ubica a s\xED mismo y ubica objetos en el espacio en el que se encuentra; a partir de ello, organiza sus movimientos y acciones para desplazarse. Utiliza expresiones como \u201Carriba\u201D, \u201Cabajo\u201D, \u201Cdentro\u201D y \u201Cfuera\u201D, que muestran las relaciones que establece entre su cuerpo, el espacio y los objetos que hay en el entorno.",
+              printedPage: 180,
+              pdfPage: 182,
+              verificationStatus: "extracted-from-source-text-pending-visual-audit"
+            },
+            {
+              age: "3 a\xF1os",
+              text: "Prueba diferentes formas de resolver una determinada situaci\xF3n relacionada con la ubicaci\xF3n, desplazamiento en el espacio y la construcci\xF3n de objetos con material concreto.",
+              printedPage: 180,
+              pdfPage: 182,
+              verificationStatus: "extracted-from-source-text-pending-visual-audit",
+              example: "Un ni\xF1o quiere alcanzar un juguete que est\xE1 fuera de su alcance Intenta primero alcanzarlo por sus propios medios y se da cuenta de que no puede. Luego, jala una silla, se sube y puede coger el juguete.",
+              examples: [
+                "Un ni\xF1o quiere alcanzar un juguete que est\xE1 fuera de su alcance Intenta primero alcanzarlo por sus propios medios y se da cuenta de que no puede. Luego, jala una silla, se sube y puede coger el juguete."
+              ]
+            },
+            {
+              age: "4 a\xF1os",
+              text: "Establece relaciones entre las formas de los objetos que est\xE1n en su entorno.",
+              printedPage: 181,
+              pdfPage: 183,
+              verificationStatus: "extracted-from-source-text-pending-visual-audit",
+              example: "El plato tiene la misma forma que la tapa de la olla.",
+              examples: [
+                "El plato tiene la misma forma que la tapa de la olla."
+              ]
+            },
+            {
+              age: "4 a\xF1os",
+              text: "Establece relaciones de medida en situaciones cotidianas. Expresa con su cuerpo o mediante algunas palabras cuando algo es grande o peque\xF1o.",
+              printedPage: 181,
+              pdfPage: 183,
+              verificationStatus: "extracted-from-source-text-pending-visual-audit",
+              example: "Los ni\xF1os est\xE1n jugando a encajar cajas de diferentes tama\xF1os y una ni\xF1a dice: \u201C\xA1Ahora me toca a m\xED! Mi caja es grande\u201D.",
+              examples: [
+                "Los ni\xF1os est\xE1n jugando a encajar cajas de diferentes tama\xF1os y una ni\xF1a dice: \u201C\xA1Ahora me toca a m\xED! Mi caja es grande\u201D."
+              ]
+            },
+            {
+              age: "4 a\xF1os",
+              text: "Se ubica a s\xED mismo y ubica objetos en el espacio en el que se encuentra; a partir de ello, organiza sus movimientos y acciones para desplazarse. Utiliza expresiones como \u201Carriba\u201D, \u201Cabajo\u201D, \u201Cdentro\u201D, \u201Cfuera\u201D, \u201Cdelante de\u201D, \u201Cdetr\xE1s de\u201D, \u201Cencima\u201D, \u201Cdebajo\u201D, \u201Chacia adelante\u201D y \u201Chacia atr\xE1s\u201D, que muestran las relaciones que establece entre su cuerpo, el espacio y los objetos que hay en el entorno.",
+              printedPage: 181,
+              pdfPage: 183,
+              verificationStatus: "extracted-from-source-text-pending-visual-audit"
+            },
+            {
+              age: "4 a\xF1os",
+              text: "Expresa con material concreto y dibujos sus vivencias, en los que muestra relaciones espaciales entre personas y objetos.",
+              printedPage: 181,
+              pdfPage: 183,
+              verificationStatus: "extracted-from-source-text-pending-visual-audit",
+              example: "Un ni\xF1o dibuja a su familia en el parque. Ubica a sus hermanas jugando con la pelota y a \xE9l mismo meci\xE9ndose en el columpio.",
+              examples: [
+                "Un ni\xF1o dibuja a su familia en el parque. Ubica a sus hermanas jugando con la pelota y a \xE9l mismo meci\xE9ndose en el columpio."
+              ]
+            },
+            {
+              age: "4 a\xF1os",
+              text: "Prueba diferentes formas de resolver una determinada situaci\xF3n relacionada con la ubicaci\xF3n, desplazamiento en el espacio y la construcci\xF3n de objetos con material concreto, y elige una para lograr su prop\xF3sito.",
+              printedPage: 181,
+              pdfPage: 183,
+              verificationStatus: "extracted-from-source-text-pending-visual-audit",
+              example: "Una ni\xF1a quiere jugar con las pelotas y tiene que alcanzar la caja con pelotas que est\xE1 distante al lugar donde se encuentra; para ello, tiene que desplazarse sorteando varios obst\xE1culos que encuentra en su camino. Ella intenta desplazarse de diferentes formas y elige el saltar sobre los obst\xE1culos como la estrategia que m\xE1s le ayuda a llegar al lugar indicado.",
+              examples: [
+                "Una ni\xF1a quiere jugar con las pelotas y tiene que alcanzar la caja con pelotas que est\xE1 distante al lugar donde se encuentra; para ello, tiene que desplazarse sorteando varios obst\xE1culos que encuentra en su camino. Ella intenta desplazarse de diferentes formas y elige el saltar sobre los obst\xE1culos como la estrategia que m\xE1s le ayuda a llegar al lugar indicado."
+              ]
+            },
+            {
+              age: "5 a\xF1os",
+              text: "Establece relaciones, entre las formas de los objetos que est\xE1n en su entorno y las formas geom\xE9tricas que conoce, utilizando material concreto.",
+              printedPage: 181,
+              pdfPage: 183,
+              verificationStatus: "extracted-from-source-text-pending-visual-audit",
+              example: "La ni\xF1a Karina elige un cubo, explora el entorno y dice que un dado y una caja de cart\xF3n se parecen a la forma que eligi\xF3 del cubo.",
+              examples: [
+                "La ni\xF1a Karina elige un cubo, explora el entorno y dice que un dado y una caja de cart\xF3n se parecen a la forma que eligi\xF3 del cubo."
+              ]
+            },
+            {
+              age: "5 a\xF1os",
+              text: "Establece relaciones de medida en situaciones cotidianas y usa expresiones como \u201Ces m\xE1s largo\u201D, \u201Ces m\xE1s corto\u201D.",
+              printedPage: 181,
+              pdfPage: 183,
+              verificationStatus: "extracted-from-source-text-pending-visual-audit",
+              example: "Franco dice que su cinta es m\xE1s larga y Luisa dice que la suya lo es. Franco y Luisa colocan sus cintas una al lado de la otra para compararlas y finalmente se dan cuenta de que la cinta de Luisa es m\xE1s larga. Le dicen: \u201CLa cinta que tiene Luisa es m\xE1s larga\u201D.",
+              examples: [
+                "Franco dice que su cinta es m\xE1s larga y Luisa dice que la suya lo es. Franco y Luisa colocan sus cintas una al lado de la otra para compararlas y finalmente se dan cuenta de que la cinta de Luisa es m\xE1s larga. Le dicen: \u201CLa cinta que tiene Luisa es m\xE1s larga\u201D."
+              ]
+            },
+            {
+              age: "5 a\xF1os",
+              text: "Se ubica a s\xED mismo y ubica objetos en el espacio en el que se encuentra; a partir de ello, organiza sus movimientos y acciones para desplazarse. Establece relaciones espaciales al orientar sus movimientos y acciones al desplazarse, ubicarse y ubicar objetos en situaciones cotidianas. Las expresa con su cuerpo o algunas palabras \u2013como \u201Ccerca de\u201D \u201Clejos de\u201D, \u201Cal lado de\u201D; \u201Chacia adelante\u201D \u201Chacia atr\xE1s\u201D, \u201Chacia un lado\u201D, \u201Chacia el otro lado\u201D\u2013 que muestran las relaciones que establece entre su cuerpo, el espacio y los objetos que hay en el entorno.",
+              printedPage: 181,
+              pdfPage: 183,
+              verificationStatus: "extracted-from-source-text-pending-visual-audit"
+            },
+            {
+              age: "5 a\xF1os",
+              text: "Expresa con material concreto y dibujos sus vivencias, en los que muestra relaciones espaciales y de medida entre personas y objetos.",
+              printedPage: 181,
+              pdfPage: 183,
+              verificationStatus: "extracted-from-source-text-pending-visual-audit",
+              example: "Un ni\xF1o dibuja los puestos del mercado de su localidad y los productos que se venden. En el dibujo, se ubica a s\xED mismo en proporci\xF3n a las personas y los objetos que observ\xF3 en su visita.",
+              examples: [
+                "Un ni\xF1o dibuja los puestos del mercado de su localidad y los productos que se venden. En el dibujo, se ubica a s\xED mismo en proporci\xF3n a las personas y los objetos que observ\xF3 en su visita."
+              ]
+            },
+            {
+              age: "5 a\xF1os",
+              text: "Prueba diferentes formas de resolver una determinada situaci\xF3n relacionada con la ubicaci\xF3n, desplazamiento en el espacio y la construcci\xF3n de objetos con material concreto. Elige una manera para lograr su prop\xF3sito y dice por qu\xE9 la us\xF3.",
+              printedPage: 181,
+              pdfPage: 183,
+              verificationStatus: "extracted-from-source-text-pending-visual-audit",
+              example: "Los ni\xF1os ensayan diferentes formas de encestar las pelotas y un ni\xF1o le dice: \u201C\xA1Yo me acerqu\xE9 m\xE1s a la caja y tir\xE9 la pelota!\u201D. Otra ni\xF1a dice: \u201C\xA1Yo tire con m\xE1s fuerza la pelota!\u201D.",
+              examples: [
+                "Los ni\xF1os ensayan diferentes formas de encestar las pelotas y un ni\xF1o le dice: \u201C\xA1Yo me acerqu\xE9 m\xE1s a la caja y tir\xE9 la pelota!\u201D. Otra ni\xF1a dice: \u201C\xA1Yo tire con m\xE1s fuerza la pelota!\u201D."
+              ]
+            }
+          ],
+          performanceAbsences: [],
+          performanceExtractionStatus: "extracted-from-source-text-pending-visual-audit",
           examplesSeparatedFromPerformances: true,
           sourceRef: {
             document: "Programa Curricular de Educaci\xF3n Inicial \u2014 MINEDU, 2017",
-            printedPage: 167,
-            pdfPage: null
+            printedPage: 180,
+            pdfPage: 182,
+            pdfPages: [
+              182,
+              183
+            ],
+            printedPages: [
+              180,
+              181
+            ]
           },
-          verificationStatus: "partial; competency/capacity labels structured, standard and age performances pending exact extraction"
+          verificationStatus: "extracted-from-source-text-pending-visual-audit"
         },
         {
           id: "CIENCIA_TECNOLOGIA_II_01",
@@ -43813,137 +45750,211 @@ var init_catalog = __esm({
           capacities: [
             {
               id: "CIENCIA_TECNOLOGIA_II_01_CAP_01",
-              name: "Problematiza situaciones para hacer indagaci\xF3n",
-              verificationStatus: "label-transcribed; page-level audit required"
+              name: "Problematiza situaciones para hacer indagaci\xF3n.",
+              printedPage: 190,
+              pdfPage: 192,
+              verificationStatus: "extracted-from-source-text-pending-visual-audit"
             },
             {
               id: "CIENCIA_TECNOLOGIA_II_01_CAP_02",
-              name: "Dise\xF1a estrategias para hacer indagaci\xF3n",
-              verificationStatus: "label-transcribed; page-level audit required"
+              name: "Dise\xF1a estrategias para hacer indagaci\xF3n.",
+              printedPage: 190,
+              pdfPage: 192,
+              verificationStatus: "extracted-from-source-text-pending-visual-audit"
             },
             {
               id: "CIENCIA_TECNOLOGIA_II_01_CAP_03",
-              name: "Genera y registra datos o informaci\xF3n",
-              verificationStatus: "label-transcribed; page-level audit required"
+              name: "Genera y registra datos o informaci\xF3n.",
+              printedPage: 190,
+              pdfPage: 192,
+              verificationStatus: "extracted-from-source-text-pending-visual-audit"
             },
             {
               id: "CIENCIA_TECNOLOGIA_II_01_CAP_04",
-              name: "Analiza datos e informaci\xF3n",
-              verificationStatus: "label-transcribed; page-level audit required"
+              name: "Analiza datos e informaci\xF3n.",
+              printedPage: 190,
+              pdfPage: 192,
+              verificationStatus: "extracted-from-source-text-pending-visual-audit"
             },
             {
               id: "CIENCIA_TECNOLOGIA_II_01_CAP_05",
-              name: "Eval\xFAa y comunica el proceso y resultado de su indagaci\xF3n",
-              verificationStatus: "label-transcribed; page-level audit required"
+              name: "Eval\xFAa y comunica el proceso y resultado de su indagaci\xF3n.",
+              printedPage: 190,
+              pdfPage: 192,
+              verificationStatus: "extracted-from-source-text-pending-visual-audit"
             }
           ],
           standard: {
-            text: null,
-            verificationStatus: "not-yet-transcribed",
+            text: "Explora los objetos, el espacio y hechos que acontecen en su entorno, hace preguntas con base en su curiosidad, propone posibles respuestas, obtiene informaci\xF3n al observar, manipular y describir; compara aspectos del objeto o fen\xF3meno para comprobar la respuesta y expresa en forma oral o gr\xE1fica lo que hizo y aprendi\xF3.",
+            verificationStatus: "extracted-from-source-text-pending-visual-audit",
             sourceRef: {
               document: "Programa Curricular de Educaci\xF3n Inicial \u2014 MINEDU, 2017",
-              printedPage: 183
+              printedPage: 190,
+              pdfPage: 192
             }
           },
-          performancesByAge: [],
-          performanceExtractionStatus: "not-yet-transcribed",
+          performancesByAge: [
+            {
+              age: "3 a\xF1os",
+              text: "Hace preguntas que expresan su curiosidad sobre los objetos, seres vivos, hechos o fen\xF3menos que acontecen en su ambiente.",
+              printedPage: 190,
+              pdfPage: 192,
+              verificationStatus: "extracted-from-source-text-pending-visual-audit",
+              example: "Un ni\xF1o pregunta a la docente: \u201C\xBFQu\xE9 es eso?\u201D. \u201CUna hormiga\u201D, responde el adulto. \u201C\xBFPor qu\xE9 la hormiga entr\xF3 a la casa?\u201D, vuelve a preguntar el ni\xF1o. \u201CPorque hay comida en el piso\u201D, responde el adulto. \u201C\xBFY por qu\xE9 hay comida en el piso?\u201D, repregunta el ni\xF1o.",
+              examples: [
+                "Un ni\xF1o pregunta a la docente: \u201C\xBFQu\xE9 es eso?\u201D. \u201CUna hormiga\u201D, responde el adulto. \u201C\xBFPor qu\xE9 la hormiga entr\xF3 a la casa?\u201D, vuelve a preguntar el ni\xF1o. \u201CPorque hay comida en el piso\u201D, responde el adulto. \u201C\xBFY por qu\xE9 hay comida en el piso?\u201D, repregunta el ni\xF1o."
+              ]
+            },
+            {
+              age: "3 a\xF1os",
+              text: "Obtiene informaci\xF3n sobre las caracter\xEDsticas de los objetos y materiales que explora a trav\xE9s de sus sentidos. Usa algunos objetos y herramientas en su exploraci\xF3n.",
+              printedPage: 190,
+              pdfPage: 192,
+              verificationStatus: "extracted-from-source-text-pending-visual-audit",
+              example: "Utiliza una lupa para observar algo peque\xF1o, como una hormiga, y descubre que tiene seis pata y dos antenas.",
+              examples: [
+                "Utiliza una lupa para observar algo peque\xF1o, como una hormiga, y descubre que tiene seis pata y dos antenas."
+              ]
+            },
+            {
+              age: "3 a\xF1os",
+              text: "Comunica los descubrimientos que hace cuando explora. Utiliza gestos o se\xF1as, movimientos corporales o lo hace oralmente.",
+              printedPage: 190,
+              pdfPage: 192,
+              verificationStatus: "extracted-from-source-text-pending-visual-audit",
+              example: "Un ni\xF1o se\xF1ala con el dedo un gusano en el piso y salta emocionado; mientras, otro le dice a su profesora: \u201CMira, hay un gusano en el piso. Hay que ponerlo en el jard\xEDn\u201D.",
+              examples: [
+                "Un ni\xF1o se\xF1ala con el dedo un gusano en el piso y salta emocionado; mientras, otro le dice a su profesora: \u201CMira, hay un gusano en el piso. Hay que ponerlo en el jard\xEDn\u201D."
+              ]
+            },
+            {
+              age: "4 a\xF1os",
+              text: "Hace preguntas que expresan su curiosidad sobre los objetos, seres vivos, hechos o fen\xF3menos que acontecen en su ambiente; y, al responder, da a conocer lo que sabe acerca de ellos.",
+              printedPage: 191,
+              pdfPage: 193,
+              verificationStatus: "extracted-from-source-text-pending-visual-audit",
+              example: "Un grupo de ni\xF1os al descubrir una fila de hormigas le pregunta a la docente: \u201C\xBFD\xF3nde viven las hormigas?\u201D. Para promover la expresi\xF3n de las ideas de los ni\xF1os, la docente les responde: \u201C\xBFD\xF3nde creen que viven?\u201D. Los ni\xF1os dan diversas respuestas con base en lo que saben de ellas: \u201CLas hormigas viven en el jard\xEDn\u201D; \u201CViven en los huequitos de las paredes de mi casa\u201D.",
+              examples: [
+                "Un grupo de ni\xF1os al descubrir una fila de hormigas le pregunta a la docente: \u201C\xBFD\xF3nde viven las hormigas?\u201D. Para promover la expresi\xF3n de las ideas de los ni\xF1os, la docente les responde: \u201C\xBFD\xF3nde creen que viven?\u201D. Los ni\xF1os dan diversas respuestas con base en lo que saben de ellas: \u201CLas hormigas viven en el jard\xEDn\u201D; \u201CViven en los huequitos de las paredes de mi casa\u201D."
+              ]
+            },
+            {
+              age: "4 a\xF1os",
+              text: "Propone acciones, y el uso de materiales e instrumentos para buscar informaci\xF3n del objeto, ser vivo o hecho de inter\xE9s que le genera interrogantes.",
+              printedPage: 191,
+              pdfPage: 193,
+              verificationStatus: "extracted-from-source-text-pending-visual-audit",
+              example: "Para averiguar d\xF3nde viven las hormigas, los ni\xF1os proponen utilizar lupas, salir al patio para encontrarlas y seguirlas.",
+              examples: [
+                "Para averiguar d\xF3nde viven las hormigas, los ni\xF1os proponen utilizar lupas, salir al patio para encontrarlas y seguirlas."
+              ]
+            },
+            {
+              age: "4 a\xF1os",
+              text: "Obtiene informaci\xF3n sobre las caracter\xEDsticas de los objetos, seres vivos o fen\xF3menos naturales que observa y/o explora, y establece relaciones entre ellos. Registra la informaci\xF3n de diferentes formas (dibujos, fotos, modelados).",
+              printedPage: 191,
+              pdfPage: 193,
+              verificationStatus: "extracted-from-source-text-pending-visual-audit",
+              example: "Al observar y hacer seguimiento a las hormigas los ni\xF1os descubren que salen y entran, llevando pedacitos de pan, a un peque\xF1o orificio en el piso del patio.",
+              examples: [
+                "Al observar y hacer seguimiento a las hormigas los ni\xF1os descubren que salen y entran, llevando pedacitos de pan, a un peque\xF1o orificio en el piso del patio."
+              ]
+            },
+            {
+              age: "4 a\xF1os",
+              text: "Compara su respuesta inicial con respecto al objeto, ser vivo o hecho de inter\xE9s, con la informaci\xF3n obtenida posteriormente.",
+              printedPage: 191,
+              pdfPage: 193,
+              verificationStatus: "extracted-from-source-text-pending-visual-audit",
+              example: "Fabiola dice: \u201CLas hormigas no solo viven en el jard\xEDn, sino tambi\xE9n en los huequitos del piso\u201D. tambi\xE9n \u201CLas hormigas construyen sus casa en diferentes lugares\u201D.",
+              examples: [
+                "Fabiola dice: \u201CLas hormigas no solo viven en el jard\xEDn, sino tambi\xE9n en los huequitos del piso\u201D. tambi\xE9n \u201CLas hormigas construyen sus casa en diferentes lugares\u201D."
+              ]
+            },
+            {
+              age: "4 a\xF1os",
+              text: "Comunica las acciones que realiz\xF3 para obtener informaci\xF3n y comparte sus resultados. Utiliza sus registros (dibujos, fotos u otras formas de representaci\xF3n, como el modelado) o lo hace verbalmente.",
+              printedPage: 191,
+              pdfPage: 193,
+              verificationStatus: "extracted-from-source-text-pending-visual-audit",
+              example: "Juan explica sus dibujos sobre donde viven las hormigas a los dem\xE1s compa\xF1eros.",
+              examples: [
+                "Juan explica sus dibujos sobre donde viven las hormigas a los dem\xE1s compa\xF1eros."
+              ]
+            },
+            {
+              age: "5 a\xF1os",
+              text: "Hace preguntas que expresan su curiosidad sobre los objetos, seres vivos, hechos o fen\xF3menos que acontecen en su ambiente; da a conocer lo que sabe y las ideas 33 que tiene acerca de ellos. Plantea posibles explicaciones y/o alternativas de soluci\xF3n frente a una pregunta o situaci\xF3n problem\xE1tica.",
+              printedPage: 191,
+              pdfPage: 193,
+              verificationStatus: "extracted-from-source-text-pending-visual-audit",
+              example: "Un ni\xF1o comenta que el queso que ha tra\xEDdo, lo hizo su abuelita con la leche que saca de su vaca. Esta situaci\xF3n genera curiosidad y otro ni\xF1o pregunta: \u201C\xBFC\xF3mo hace tu abuelita para que la leche sea queso?\u201D. La docente recoge la inquietud y pregunta al grupo: \u201C\xBFC\xF3mo creen que la leche \u2018se convierte\u2019 en queso?\u201D. Frente a esta interrogante, tres ni\xF1os expresan sus ideas y explican c\xF3mo creen que se hace el queso: \u201CLa leche la sacan de la vaca y luego la meten en la refrigeradora, y se vuelve queso\u201D; \u201CSacan la leche de la vaca, despu\xE9s la llevan la leche a una f\xE1brica donde hay moldes y un se\xF1or la convierte en queso\u201D; \u201CPonen la leche en una olla hasta que est\xE9 caliente y luego la enfr\xEDan con hielo\u201D.",
+              examples: [
+                "Un ni\xF1o comenta que el queso que ha tra\xEDdo, lo hizo su abuelita con la leche que saca de su vaca. Esta situaci\xF3n genera curiosidad y otro ni\xF1o pregunta: \u201C\xBFC\xF3mo hace tu abuelita para que la leche sea queso?\u201D. La docente recoge la inquietud y pregunta al grupo: \u201C\xBFC\xF3mo creen que la leche \u2018se convierte\u2019 en queso?\u201D. Frente a esta interrogante, tres ni\xF1os expresan sus ideas y explican c\xF3mo creen que se hace el queso: \u201CLa leche la sacan de la vaca y luego la meten en la refrigeradora, y se vuelve queso\u201D; \u201CSacan la leche de la vaca, despu\xE9s la llevan la leche a una f\xE1brica donde hay moldes y un se\xF1or la convierte en queso\u201D; \u201CPonen la leche en una olla hasta que est\xE9 caliente y luego la enfr\xEDan con hielo\u201D."
+              ]
+            },
+            {
+              age: "5 a\xF1os",
+              text: "Propone acciones, y el uso de materiales e instrumentos para buscar informaci\xF3n del objeto, ser vivo o hecho de inter\xE9s que genera interrogantes, o para resolver un problema planteado.",
+              printedPage: 191,
+              pdfPage: 193,
+              verificationStatus: "extracted-from-source-text-pending-visual-audit",
+              example: "Para obtener informaci\xF3n acerca de c\xF3mo la leche \u201Cse convierte\u201D en queso, los ni\xF1os proponen diferentes acciones y materiales: comprar leche, ponerla en un vaso y ponerla en la refrigeradora/hielo; otros proponen visitar y hablar con la abuelita de Juan, y ver c\xF3mo hace el queso; tambi\xE9n se propone visitar la tienda donde fabrican quesos.",
+              examples: [
+                "Para obtener informaci\xF3n acerca de c\xF3mo la leche \u201Cse convierte\u201D en queso, los ni\xF1os proponen diferentes acciones y materiales: comprar leche, ponerla en un vaso y ponerla en la refrigeradora/hielo; otros proponen visitar y hablar con la abuelita de Juan, y ver c\xF3mo hace el queso; tambi\xE9n se propone visitar la tienda donde fabrican quesos."
+              ]
+            },
+            {
+              age: "5 a\xF1os",
+              text: "Obtiene informaci\xF3n sobre las caracter\xEDsticas de los objetos, seres vivos, hechos y fen\xF3menos de la naturaleza, y establece relaciones entre ellos a trav\xE9s de la observaci\xF3n, experimentaci\xF3n y otras fuentes proporcionadas (libros, noticias, videos, im\xE1genes, entrevistas). Describe sus caracter\xEDsticas, necesidades, funciones, relaciones o cambios en su apariencia f\xEDsica. Registra la informaci\xF3n de diferentes formas (con fotos, dibujos, modelado o de acuerdo con su nivel de escritura).",
+              printedPage: 191,
+              pdfPage: 193,
+              verificationStatus: "extracted-from-source-text-pending-visual-audit",
+              example: "Para comprobar la idea \u201Cpara hacer queso hay que meter la leche a la refrigeradora/hielo\u201D. Observan y registran los resultados.",
+              examples: [
+                "Para comprobar la idea \u201Cpara hacer queso hay que meter la leche a la refrigeradora/hielo\u201D. Observan y registran los resultados."
+              ]
+            },
+            {
+              age: "5 a\xF1os",
+              text: "Compara sus explicaciones y predicciones con los datos e informaci\xF3n que ha obtenido, y participa en la construcci\xF3n de las conclusiones.",
+              printedPage: 191,
+              pdfPage: 193,
+              verificationStatus: "extracted-from-source-text-pending-visual-audit",
+              example: "Pepe dice: \u201CNo, porque la leche no se convirti\xF3 en queso cuando la metimos en la refrigeradora\u201D, \u201CLa abuelita nos ense\xF1\xF3 que hay que mezclar la leche con el cuajo y ponerla en el molde\u201D.",
+              examples: [
+                "Pepe dice: \u201CNo, porque la leche no se convirti\xF3 en queso cuando la metimos en la refrigeradora\u201D, \u201CLa abuelita nos ense\xF1\xF3 que hay que mezclar la leche con el cuajo y ponerla en el molde\u201D."
+              ]
+            },
+            {
+              age: "5 a\xF1os",
+              text: "Comunica \u2013de manera verbal, a trav\xE9s de dibujos, fotos, modelado o seg\xFAn su nivel de escritura\u2013 las acciones que realiz\xF3 para obtener informaci\xF3n. Comparte sus resultados y lo que aprendi\xF3.",
+              printedPage: 191,
+              pdfPage: 193,
+              verificationStatus: "extracted-from-source-text-pending-visual-audit",
+              example: "Luisa explica a trav\xE9s de las fotos que tomaron sobre la elaboraci\xF3n del queso, acerca de los ingredientes, objetos y acciones que hizo la abuelita para preparar el queso; y terminar la actividad comiendo queso.",
+              examples: [
+                "Luisa explica a trav\xE9s de las fotos que tomaron sobre la elaboraci\xF3n del queso, acerca de los ingredientes, objetos y acciones que hizo la abuelita para preparar el queso; y terminar la actividad comiendo queso."
+              ]
+            }
+          ],
+          performanceAbsences: [],
+          performanceExtractionStatus: "extracted-from-source-text-pending-visual-audit",
           examplesSeparatedFromPerformances: true,
           sourceRef: {
             document: "Programa Curricular de Educaci\xF3n Inicial \u2014 MINEDU, 2017",
-            printedPage: 183,
-            pdfPage: null
+            printedPage: 190,
+            pdfPage: 192,
+            pdfPages: [
+              192,
+              193
+            ],
+            printedPages: [
+              190,
+              191
+            ]
           },
-          verificationStatus: "partial; competency/capacity labels structured, standard and age performances pending exact extraction"
-        },
-        {
-          id: "TRANSVERSAL_TIC_II",
-          name: "Se desenvuelve en entornos virtuales generados por las TIC",
-          areaId: null,
-          areaName: null,
-          level: "Inicial",
-          cycle: "II",
-          isTransversal: true,
-          ageBands: [
-            "5 a\xF1os; revisar el alcance curricular exacto en la fuente"
-          ],
-          capacities: [
-            {
-              id: "TRANSVERSAL_TIC_II_CAP_1",
-              name: "Personaliza entornos virtuales",
-              verificationStatus: "label-transcribed; page-level audit required"
-            },
-            {
-              id: "TRANSVERSAL_TIC_II_CAP_2",
-              name: "Gestiona informaci\xF3n del entorno virtual",
-              verificationStatus: "label-transcribed; page-level audit required"
-            },
-            {
-              id: "TRANSVERSAL_TIC_II_CAP_3",
-              name: "Crea objetos virtuales en diversos formatos",
-              verificationStatus: "label-transcribed; page-level audit required"
-            }
-          ],
-          standard: {
-            text: null,
-            verificationStatus: "not-yet-transcribed",
-            sourceRef: {
-              document: "Programa Curricular de Educaci\xF3n Inicial \u2014 MINEDU, 2017",
-              printedPage: 196
-            }
-          },
-          performancesByAge: [],
-          performanceExtractionStatus: "not-yet-transcribed",
-          sourceRef: {
-            document: "Programa Curricular de Educaci\xF3n Inicial \u2014 MINEDU, 2017",
-            printedPage: 196,
-            pdfPage: null
-          },
-          verificationStatus: "partial; transversal record kept separate"
-        },
-        {
-          id: "TRANSVERSAL_AUTONOMOUS_II",
-          name: "Gestiona su aprendizaje de manera aut\xF3noma",
-          areaId: null,
-          areaName: null,
-          level: "Inicial",
-          cycle: "II",
-          isTransversal: true,
-          ageBands: [
-            "5 a\xF1os; revisar el alcance curricular exacto en la fuente"
-          ],
-          capacities: [
-            {
-              id: "TRANSVERSAL_AUTONOMOUS_II_CAP_1",
-              name: "Define metas de aprendizaje",
-              verificationStatus: "label-transcribed; page-level audit required"
-            },
-            {
-              id: "TRANSVERSAL_AUTONOMOUS_II_CAP_2",
-              name: "Organiza acciones estrat\xE9gicas para alcanzar sus metas de aprendizaje",
-              verificationStatus: "label-transcribed; page-level audit required"
-            },
-            {
-              id: "TRANSVERSAL_AUTONOMOUS_II_CAP_3",
-              name: "Monitorea y ajusta su desempe\xF1o durante el proceso de aprendizaje",
-              verificationStatus: "label-transcribed; page-level audit required"
-            }
-          ],
-          standard: {
-            text: null,
-            verificationStatus: "not-yet-transcribed",
-            sourceRef: {
-              document: "Programa Curricular de Educaci\xF3n Inicial \u2014 MINEDU, 2017",
-              printedPage: 203
-            }
-          },
-          performancesByAge: [],
-          performanceExtractionStatus: "not-yet-transcribed",
-          sourceRef: {
-            document: "Programa Curricular de Educaci\xF3n Inicial \u2014 MINEDU, 2017",
-            printedPage: 203,
-            pdfPage: null
-          },
-          verificationStatus: "partial; transversal record kept separate"
+          verificationStatus: "extracted-from-source-text-pending-visual-audit"
         }
       ],
       transversalCompetencies: [
@@ -43954,43 +45965,81 @@ var init_catalog = __esm({
           areaName: null,
           level: "Inicial",
           cycle: "II",
-          isTransversal: true,
           ageBands: [
-            "5 a\xF1os; revisar el alcance curricular exacto en la fuente"
+            "5 a\xF1os"
           ],
           capacities: [
             {
-              id: "TRANSVERSAL_TIC_II_CAP_1",
-              name: "Personaliza entornos virtuales",
-              verificationStatus: "label-transcribed; page-level audit required"
+              id: "TRANSVERSAL_TIC_II_CAP_01",
+              name: "Personaliza entornos virtuales.",
+              printedPage: 204,
+              pdfPage: 206,
+              verificationStatus: "extracted-from-source-text-pending-visual-audit"
             },
             {
-              id: "TRANSVERSAL_TIC_II_CAP_2",
-              name: "Gestiona informaci\xF3n del entorno virtual",
-              verificationStatus: "label-transcribed; page-level audit required"
+              id: "TRANSVERSAL_TIC_II_CAP_02",
+              name: "Gestiona informaci\xF3n del entorno virtual.",
+              printedPage: 204,
+              pdfPage: 206,
+              verificationStatus: "extracted-from-source-text-pending-visual-audit"
             },
             {
-              id: "TRANSVERSAL_TIC_II_CAP_3",
-              name: "Crea objetos virtuales en diversos formatos",
-              verificationStatus: "label-transcribed; page-level audit required"
+              id: "TRANSVERSAL_TIC_II_CAP_03",
+              name: "Crea objetos virtuales en diversos formatos.",
+              printedPage: 204,
+              pdfPage: 206,
+              verificationStatus: "extracted-from-source-text-pending-visual-audit"
             }
           ],
           standard: {
-            text: null,
-            verificationStatus: "not-yet-transcribed",
+            text: "Se desenvuelve en los entornos virtuales cuando busca y manipula objetos del entorno virtual para realizar actividades preferidas que le permita registrar, comunicar ideas y emociones.",
+            verificationStatus: "extracted-from-source-text-pending-visual-audit",
             sourceRef: {
               document: "Programa Curricular de Educaci\xF3n Inicial \u2014 MINEDU, 2017",
-              printedPage: 196
+              printedPage: 204,
+              pdfPage: 206
             }
           },
-          performancesByAge: [],
-          performanceExtractionStatus: "not-yet-transcribed",
+          performancesByAge: [
+            {
+              age: "5 a\xF1os",
+              text: "Explora, con el acompa\xF1amiento del docente, entornos virtuales y dispositivos tecnol\xF3gicos, como grabador de sonido o de video, c\xE1mara fotogr\xE1fica, radio, computadora o tablet, y reconoce algunas funciones b\xE1sicas para su uso y cuidado.",
+              printedPage: 204,
+              pdfPage: 206,
+              verificationStatus: "extracted-from-source-text-pending-visual-audit",
+              example: "Los ni\xF1os graban un mensaje de voz para el compa\xF1ero que se encuentra ausente (capacidades 1 y 2).",
+              examples: [
+                "Los ni\xF1os graban un mensaje de voz para el compa\xF1ero que se encuentra ausente (capacidades 1 y 2)."
+              ]
+            },
+            {
+              age: "5 a\xF1os",
+              text: "Produce im\xE1genes, audio o videos para comunicar ideas, hallazgos, afectos o registrar un acontecimiento utilizando dispositivos y herramientas tecnol\xF3gicas.",
+              printedPage: 204,
+              pdfPage: 206,
+              verificationStatus: "extracted-from-source-text-pending-visual-audit",
+              example: "Los ni\xF1os, al sembrar una semilla, registran con una c\xE1mara fotogr\xE1fica el crecimiento de la planta, o realizan trazos y dibujos mediante un graficador visual para hacer una tarjeta de cumplea\xF1os (capacidad 3).",
+              examples: [
+                "Los ni\xF1os, al sembrar una semilla, registran con una c\xE1mara fotogr\xE1fica el crecimiento de la planta, o realizan trazos y dibujos mediante un graficador visual para hacer una tarjeta de cumplea\xF1os (capacidad 3)."
+              ]
+            }
+          ],
+          performanceAbsences: [],
+          performanceExtractionStatus: "extracted-from-source-text-pending-visual-audit",
+          examplesSeparatedFromPerformances: true,
           sourceRef: {
             document: "Programa Curricular de Educaci\xF3n Inicial \u2014 MINEDU, 2017",
-            printedPage: 196,
-            pdfPage: null
+            printedPage: 204,
+            pdfPage: 206,
+            pdfPages: [
+              206
+            ],
+            printedPages: [
+              204
+            ]
           },
-          verificationStatus: "partial; transversal record kept separate"
+          verificationStatus: "extracted-from-source-text-pending-visual-audit",
+          isTransversal: true
         },
         {
           id: "TRANSVERSAL_AUTONOMOUS_II",
@@ -44001,7 +46050,9 @@ var init_catalog = __esm({
           cycle: "II",
           isTransversal: true,
           ageBands: [
-            "5 a\xF1os; revisar el alcance curricular exacto en la fuente"
+            "3 a\xF1os",
+            "4 a\xF1os",
+            "5 a\xF1os"
           ],
           capacities: [
             {
@@ -44022,28 +46073,39 @@ var init_catalog = __esm({
           ],
           standard: {
             text: null,
-            verificationStatus: "not-yet-transcribed",
+            verificationStatus: "pending-pdf-pages-after-210",
             sourceRef: {
               document: "Programa Curricular de Educaci\xF3n Inicial \u2014 MINEDU, 2017",
-              printedPage: 203
+              printedPage: 209,
+              pdfPage: 211,
+              note: "El extracto local inicial-pages-70-210.json concluye en la p\xE1gina f\xEDsica 210 (impresa 208). No se inventa el texto oficial."
             }
           },
           performancesByAge: [],
-          performanceExtractionStatus: "not-yet-transcribed",
+          performanceExtractionStatus: "pending-pdf-pages-after-210",
           sourceRef: {
             document: "Programa Curricular de Educaci\xF3n Inicial \u2014 MINEDU, 2017",
-            printedPage: 203,
-            pdfPage: null
+            printedPage: 205,
+            pdfPage: 207
           },
-          verificationStatus: "partial; transversal record kept separate"
+          verificationStatus: "partial; source pages after pdf 210 required for standard and age performances",
+          performanceAbsences: [
+            {
+              age: "Ciclo II",
+              status: "pending-pdf-pages-after-210",
+              note: "Las p\xE1ginas f\xEDsicas 211\u2013213 (tabla de desempe\xF1os) est\xE1n fuera del extracto JSON local.",
+              printedPage: 209,
+              pdfPage: 211
+            }
+          ],
+          examplesSeparatedFromPerformances: true
         }
       ],
       scopeSummary: {
         cycleI: {
           areaCount: 4,
           competencyCount: 7,
-          ageReference: [
-            "0\u20139 meses (orientaciones sin inventar desempe\xF1os)",
+          ageBands: [
             "9 meses",
             "18 meses",
             "24 meses",
@@ -44053,41 +46115,53 @@ var init_catalog = __esm({
         cycleII: {
           areaCount: 6,
           competencyCount: 12,
-          ageReference: [
+          ageBands: [
             "3 a\xF1os",
             "4 a\xF1os",
             "5 a\xF1os"
           ]
         },
         areaCompetencyRecords: 19,
-        transversalCompetencies: 2
+        transversalCompetencies: 2,
+        totalCompetencies: 21,
+        totalPerformancesExtracted: 182,
+        totalExamplesSeparated: 122
       },
       contentPolicy: {
-        officialText: "Use concise labels and source locators; do not reproduce long copyrighted passages.",
-        examples: "Examples in the source are not performances and must be stored separately.",
-        missingData: "Do not infer missing standards, achievement levels, or age-specific performances.",
-        primariaIsolation: "Never fallback to CNEB-PRIMARIA or src/lib/cneb-catalog.json."
+        noPrimaryFallback: true,
+        noInventedPerformances: true,
+        examplesSeparatedFromPerformances: true,
+        honestVerificationStatus: "Textos extra\xEDdos fielmente de curriculum-audit/audit/inicial-pages-70-210.json (programa-curricular-educacion-inicial(1).pdf). Se mantiene estado pending-visual-audit hasta cotejo visual de las p\xE1ginas PDF originales y extracci\xF3n de p\xE1ginas f\xEDsicas > 210 para TRANSVERSAL_AUTONOMOUS_II."
       }
     };
   }
 });
 
 // src/lib/catalogs/inicial/catalog.adapter.ts
+function normalizeKey(value) {
+  return String(value ?? "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLocaleLowerCase("es").replace(/[^a-z0-9]+/g, " ").trim();
+}
+function normalizeInicialCycleIIAge(value) {
+  const m = String(value || "").match(/\b(3|4|5)\s*a[ñn]os?\b/i) || String(value || "").match(/^\s*([345])\s*$/);
+  if (!m) return null;
+  return `${m[1]} a\xF1os`;
+}
 function getInicialCatalog(cycle) {
-  const cycleCompetencies = competencies.filter((item) => item.cycle === cycle && !item.isTransversal);
-  const cycleAreas = catalog_default.areas.filter((item) => item.cycle === cycle).map((item) => ({ ...item, competencyIds: [...item.competencyIds] }));
+  const cycleCompetencies = areaCompetencies.filter((item) => item.cycle === cycle);
+  const cycleAreas = allAreas.filter((item) => item.cycle === cycle).map((item) => ({ ...item, competencyIds: [...item.competencyIds] }));
   const complete = cycleCompetencies.length > 0 && cycleCompetencies.every(
-    (item) => item.capacities.length > 0 && Boolean(item.standard?.text) && Boolean(item.performancesByAge?.length)
+    (item) => item.capacities.length > 0 && Boolean(item.standard?.text) && ((item.performancesByAge?.length ?? 0) > 0 || (item.performanceAbsences?.length ?? 0) > 0)
   );
   return {
     catalogId: "CNEB-INICIAL",
-    version: String(metadata_default.version || "0.2.0-audit"),
+    version: String(metadata_default.version || "1.8.0-extracted-audit"),
     status,
     level: "Inicial",
     cycle,
     service: cycle === "I" ? "Cuna" : "Jard\xEDn",
     competencies: cycleCompetencies,
     areas: cycleAreas,
+    // Solo isReady === true cuando el estado documental esté en verified.
     isReady: status === "verified" && complete
   };
 }
@@ -44101,20 +46175,187 @@ function getInicialCicloICatalogStatus() {
     cycle: "I",
     service: "Cuna",
     ageRangeMonths: { min: 0, max: 36 },
+    ageBands: ["9 meses", "18 meses", "24 meses", "36 meses"],
     sourceDocument: String(metadata_default.sourceDocument || ""),
     notes: String(metadata_default.notes || ""),
+    areas: snapshot.areas,
     competencies: snapshot.competencies,
     isReady: snapshot.isReady
   };
 }
-var status, competencies, transversals;
+function getInicialAreaByIdOrName(cycle, areaIdOrName) {
+  const key = normalizeKey(areaIdOrName);
+  if (!key) return null;
+  const found = allAreas.find(
+    (area) => area.cycle === cycle && (normalizeKey(area.id) === key || normalizeKey(area.name) === key)
+  );
+  return found ? { ...found, competencyIds: [...found.competencyIds] } : null;
+}
+function getInicialCompetencyById(id) {
+  return [...areaCompetencies, ...transversals].find((item) => item.id === id) ?? null;
+}
+function getInicialPerformancesByAge(id, age) {
+  const item = getInicialCompetencyById(id);
+  if (!item) return [];
+  const normAge = normalizeKey(age);
+  return (item.performancesByAge || []).filter(
+    (performance) => normalizeKey(performance.age) === normAge
+  );
+}
+function getInicialPerformanceAbsences(id, age) {
+  const item = getInicialCompetencyById(id);
+  if (!item) return [];
+  const absences = item.performanceAbsences || [];
+  if (!age) return absences;
+  const normAge = normalizeKey(age);
+  return absences.filter(
+    (absence) => normalizeKey(absence.age) === normAge || normalizeKey(absence.age) === "ciclo ii"
+  );
+}
+function validateInicialSelection(params) {
+  const errors = [];
+  const warnings = [];
+  const area = getInicialAreaByIdOrName(params.cycle, params.areaIdOrName);
+  if (!area) {
+    errors.push(
+      `El \xE1rea "${params.areaIdOrName}" no pertenece al cat\xE1logo CNEB-INICIAL Ciclo ${params.cycle}.`
+    );
+    return { valid: false, errors, warnings };
+  }
+  if (status !== "verified") {
+    warnings.push(
+      `Cat\xE1logo CNEB-INICIAL v${metadata_default.version} en estado "${status}": los textos provienen del extracto oficial de programa-curricular-educacion-inicial(1).pdf y requieren cotejo visual final.`
+    );
+  }
+  if (!params.competencies || params.competencies.length === 0) {
+    errors.push("Selecciona al menos una competencia del cat\xE1logo CNEB-INICIAL.");
+  }
+  for (const sel of params.competencies || []) {
+    const comp = getInicialCompetencyById(sel.competencyId);
+    if (!comp || comp.isTransversal) {
+      errors.push(`La competencia "${sel.competencyId}" no existe como competencia de \xE1rea en CNEB-INICIAL.`);
+      continue;
+    }
+    if (comp.cycle !== params.cycle) {
+      errors.push(
+        `Aislamiento de ciclo: la competencia "${comp.name}" pertenece al Ciclo ${comp.cycle}, no al Ciclo ${params.cycle}.`
+      );
+      continue;
+    }
+    if (comp.areaId !== area.id) {
+      errors.push(
+        `La competencia "${comp.name}" no pertenece al \xE1rea "${area.name}" del Ciclo ${params.cycle}.`
+      );
+      continue;
+    }
+    const validCapNames = new Set(comp.capacities.map((c) => normalizeKey(c.name)));
+    const validCapIds = new Set(comp.capacities.map((c) => c.id));
+    if (sel.capacities && sel.capacities.length > 0) {
+      for (const cap of sel.capacities) {
+        if (!validCapIds.has(cap) && !validCapNames.has(normalizeKey(cap))) {
+          errors.push(`La capacidad "${cap}" no pertenece a la competencia "${comp.name}".`);
+        }
+      }
+    }
+    if (!comp.standard?.text) {
+      warnings.push(
+        `La competencia "${comp.name}" no tiene est\xE1ndar transcrito en el extracto local; no se atribuir\xE1 texto al MINEDU.`
+      );
+    }
+    if (params.age) {
+      const perfs = getInicialPerformancesByAge(comp.id, params.age);
+      const absences = getInicialPerformanceAbsences(comp.id, params.age);
+      if (perfs.length === 0) {
+        const note = absences[0]?.note || `No hay desempe\xF1o registrado en la fuente oficial extra\xEDda para ${params.age} en "${comp.name}".`;
+        warnings.push(note);
+      }
+    }
+  }
+  for (const tId of params.transversalCompetencyIds || []) {
+    const t = getInicialCompetencyById(tId);
+    if (!t || !t.isTransversal) {
+      errors.push(`La competencia transversal "${tId}" no pertenece a CNEB-INICIAL.`);
+      continue;
+    }
+    if (!t.standard?.text || (t.performancesByAge?.length ?? 0) === 0) {
+      warnings.push(
+        `La competencia transversal "${t.name}" a\xFAn tiene est\xE1ndar/desempe\xF1os pendientes fuera del rango de p\xE1ginas f\xEDsicas 70\u2013210; no se inventar\xE1n.`
+      );
+    }
+  }
+  return { valid: errors.length === 0, errors, warnings };
+}
+function buildInicialContextoCurricular(params) {
+  const validation = validateInicialSelection(params);
+  if (!validation.valid) {
+    throw new Error(validation.errors.join(" "));
+  }
+  const area = getInicialAreaByIdOrName(params.cycle, params.areaIdOrName);
+  const blocks = [
+    `FUENTE CURRICULAR EXCLUSIVA: Cat\xE1logo CNEB-INICIAL v${metadata_default.version} (Programa Curricular de Educaci\xF3n Inicial \u2014 MINEDU, 2017; R.M. N.\xB0 281-2016-ED / R.M. N.\xB0 159-2017-ED).`,
+    `ESTADO DEL CAT\xC1LOGO: ${status} (NO usar referencias de Primaria ni inventar desempe\xF1os oficiales).`,
+    `CICLO: Ciclo ${params.cycle} (${params.cycle === "I" ? "Cuna" : "Jard\xEDn"}) | \xC1REA: ${area.name} (${area.id}) | EDAD: ${params.age}.`
+  ];
+  for (const sel of params.competencies) {
+    const comp = getInicialCompetencyById(sel.competencyId);
+    const selectedCaps = sel.capacities && sel.capacities.length > 0 ? comp.capacities.filter(
+      (c) => sel.capacities.includes(c.id) || sel.capacities.some((sc) => normalizeKey(sc) === normalizeKey(c.name))
+    ) : comp.capacities;
+    const perfs = getInicialPerformancesByAge(comp.id, params.age);
+    const absences = getInicialPerformanceAbsences(comp.id, params.age);
+    blocks.push(
+      [
+        `COMPETENCIA [${comp.id}]: ${comp.name} (p. impresa ${comp.sourceRef.printedPage} / PDF p. ${comp.sourceRef.pdfPage ?? "s/d"})`,
+        `CAPACIDADES OFICIALES:
+${selectedCaps.map((c) => `- ${c.name}`).join("\n") || "- Ninguna seleccionada."}`,
+        comp.standard?.text ? `EST\xC1NDAR DEL CICLO ${comp.cycle}: ${comp.standard.text}` : `EST\xC1NDAR DEL CICLO ${comp.cycle}: No disponible en el extracto local; NO inventar ni citar texto no verificado.`,
+        perfs.length > 0 ? `DESEMPE\xD1OS OFICIALES (${params.age}):
+${perfs.map(
+          (p) => `- ${p.text} [p. ${p.printedPage ?? "s/d"} / PDF ${p.pdfPage ?? "s/d"}]${p.example ? `
+  (Ejemplo referencial de la fuente \u2014 separado del desempe\xF1o): ${p.example}` : ""}`
+        ).join("\n")}` : `DESEMPE\xD1OS (${params.age}): ${absences[0]?.note || "Sin desempe\xF1o individualizado en la fuente para esta edad."} NO inventar desempe\xF1o oficial; si planteas un criterio pedag\xF3gico observable, m\xE1rcalo expl\xEDcitamente como propuesta docente.`
+      ].join("\n")
+    );
+  }
+  for (const tId of params.transversalCompetencyIds || []) {
+    const t = getInicialCompetencyById(tId);
+    const perfs = getInicialPerformancesByAge(t.id, params.age);
+    blocks.push(
+      [
+        `COMPETENCIA TRANSVERSAL [${t.id}]: ${t.name}`,
+        `CAPACIDADES: ${t.capacities.map((c) => c.name).join("; ")}`,
+        t.standard?.text ? `EST\xC1NDAR: ${t.standard.text}` : `EST\xC1NDAR: Pendiente de extracci\xF3n (p\xE1ginas f\xEDsicas > 210 no presentes en el extracto local). NO inventar.`,
+        perfs.length > 0 ? `DESEMPE\xD1OS (${params.age}):
+${perfs.map((p) => `- ${p.text}`).join("\n")}` : `DESEMPE\xD1OS (${params.age}): Sin registro para esta edad en el extracto local.`
+      ].join("\n")
+    );
+  }
+  return {
+    contextText: blocks.join("\n\n"),
+    warnings: validation.warnings
+  };
+}
+function getInicialCatalogRefMeta() {
+  return {
+    catalogId: "CNEB-INICIAL",
+    catalogVersion: String(metadata_default.version || "1.8.0-extracted-audit"),
+    status
+  };
+}
+var rawStatus, status, areaCompetencies, transversals, allAreas;
 var init_catalog_adapter = __esm({
   "src/lib/catalogs/inicial/catalog.adapter.ts"() {
     init_metadata();
     init_catalog();
-    status = metadata_default.status === "verified" ? "verified" : "pending-extraction";
-    competencies = catalog_default.competencies;
-    transversals = catalog_default.transversalCompetencies;
+    rawStatus = String(metadata_default.status || "pending-visual-audit");
+    status = rawStatus === "verified" ? "verified" : rawStatus === "pending-visual-audit" ? "pending-visual-audit" : "pending-extraction";
+    areaCompetencies = catalog_default.competencies.filter(
+      (item) => !item.isTransversal
+    );
+    transversals = catalog_default.transversalCompetencies.map(
+      (item) => ({ ...item, isTransversal: true })
+    );
+    allAreas = catalog_default.areas;
   }
 });
 
@@ -44122,7 +46363,7 @@ var init_catalog_adapter = __esm({
 function buildContextPlanningPrompt(input) {
   const catalog = getInicialCicloICatalogStatus();
   const ageGroupLabel = formatAgesMonthsLabel(input.edadesMeses);
-  const catalogBlock = catalog.isReady ? `Cat\xE1logo verificado disponible (${catalog.catalogId} v${catalog.version}). Utiliza \xFAnicamente referencias seleccionadas por el docente.` : `ATENCI\xD3N: El cat\xE1logo oficial ${catalog.catalogId} v${catalog.version} se encuentra en estado "pending-extraction" (extracci\xF3n oficial pendiente). NO inventes textos, c\xF3digos ni competencias oficiales del MINEDU. Marca "origenCatalogo": "pendiente-extraccion" o "observacion-docente", y omite competencias/capacidades/est\xE1ndares/desempe\xF1os oficiales inventados.`;
+  const catalogBlock = catalog.isReady ? `Cat\xE1logo verificado disponible (${catalog.catalogId} v${catalog.version}). Utiliza \xFAnicamente referencias seleccionadas por el docente.` : `ATENCI\xD3N: El cat\xE1logo oficial ${catalog.catalogId} v${catalog.version} se encuentra en estado "${catalog.status}" (auditor\xEDa visual del PDF oficial pendiente). NO inventes textos, c\xF3digos ni competencias oficiales del MINEDU. Marca "origenCatalogo": "pendiente-extraccion" o "observacion-docente", y omite competencias/capacidades/est\xE1ndares/desempe\xF1os oficiales inventados.`;
   const fechaHoy = (/* @__PURE__ */ new Date()).toLocaleDateString("es-PE");
   return `Genera una Planificaci\xF3n de Contexto para Educaci\xF3n Inicial \u2014 Ciclo I (Cuna) en formato JSON estricto con schemaVersion "ContextPlanningInicialV1".
 
@@ -44132,7 +46373,7 @@ ${catalogBlock}
 REGLAS DE ALINEACI\xD3N CURRICULAR:
 - Si el docente seleccion\xF3 referencias en "referenciasCatalogoSeleccionadas", cons\xE9rvalas como trazabilidad en los prop\xF3sitos pertinentes mediante catalogRef, competenciaReferencia y/o capacidadesReferencia.
 - Cada referencia mantiene exactamente catalogId, catalogVersion, status, itemId, itemType y label recibidos. No inventes identificadores ni cambies el estado.
-- Mientras status sea "pending-extraction", el nombre seleccionado sirve como referencia preliminar para orientar la observaci\xF3n, pero NO afirmes que el est\xE1ndar o desempe\xF1o est\xE1 validado ni completes textos oficiales ausentes.
+- Mientras status no sea "verified", el nombre seleccionado sirve como referencia preliminar para orientar la observaci\xF3n, pero NO afirmes que el est\xE1ndar o desempe\xF1o est\xE1 validado ni completes textos oficiales ausentes.
 - No generes desempe\xF1os por edad cuando no est\xE9n disponibles y verificados en el cat\xE1logo. No deduzcas desempe\xF1os a partir de ejemplos.
 - Si una referencia no guarda relaci\xF3n con los intereses y necesidades observados, no la fuerces: explica la falta de correspondencia en notasDocente o deja el prop\xF3sito como observaci\xF3n contextual.
 
@@ -44334,7 +46575,7 @@ function construirContingenciaPlanificacionContexto(input) {
       catalogId: "CNEB-INICIAL",
       catalogVersion: catalog.version,
       status: catalog.status,
-      avisoCatalogo: "Cat\xE1logo oficial CNEB-INICIAL pendiente de extracci\xF3n verificada en NEXUS. Los prop\xF3sitos se registran como intencionalidad pedag\xF3gica contextual sin inventar competencias, capacidades, est\xE1ndares ni desempe\xF1os oficiales."
+      avisoCatalogo: "Cat\xE1logo oficial CNEB-INICIAL extra\xEDdo del texto fuente del Programa Curricular y pendiente de auditor\xEDa visual del PDF original. Los prop\xF3sitos se registran como intencionalidad pedag\xF3gica contextual sin inventar competencias, capacidades, est\xE1ndares ni desempe\xF1os oficiales."
     },
     caracterizacionGrupo: {
       descripcionGeneral: input.caracteristicasGrupo,
@@ -44451,9 +46692,511 @@ PRINCIPIOS OBLIGATORIOS (CUMPLE TODOS SIN EXCEPCI\xD3N):
 5. Considera los momentos de cuidado (alimentaci\xF3n, higiene/cambio de pa\xF1al, descanso/sue\xF1o, vestido, acogida) como momentos privilegiados con intenci\xF3n pedag\xF3gica, v\xEDnculo afectivo y anticipaci\xF3n respetuosa.
 6. Describe un acompa\xF1amiento adulto sensible, disponible, atento, que observa antes de intervenir, verbaliza con calma y sostiene emocionalmente.
 7. Incluye la diversidad del grupo mixto de edades en meses cuando corresponda. No uses "Ciclo III", "Ciclo IV", "Ciclo V", "Ciclo VI", "Ciclo VII" ni referencias a Primaria.
-8. PROHIBIDO inventar c\xF3digos, competencias, capacidades, est\xE1ndares o desempe\xF1os oficiales del MINEDU. Mientras el cat\xE1logo CNEB-INICIAL est\xE9 en estado "pending-extraction", redacta los prop\xF3sitos como intencionalidad/observaci\xF3n pedag\xF3gica contextual con "origenCatalogo": "pendiente-extraccion" (o "observacion-docente") y deja claros los campos oficiales opcionales sin inventarlos.
+8. PROHIBIDO inventar c\xF3digos, competencias, capacidades, est\xE1ndares o desempe\xF1os oficiales del MINEDU. Mientras el cat\xE1logo CNEB-INICIAL no est\xE9 en estado "verified", redacta los prop\xF3sitos como intencionalidad/observaci\xF3n pedag\xF3gica contextual con "origenCatalogo": "pendiente-extraccion" (o "observacion-docente") y deja claros los campos oficiales opcionales sin inventarlos.
 9. Incluye revisi\xF3n y reajuste continuo del contexto en funci\xF3n de lo que se siga observando.
 10. Responde \xDANICAMENTE con un objeto JSON v\xE1lido que respete exactamente la estructura ContextPlanningInicialV1 solicitada.`;
+  }
+});
+
+// src/lib/contracts/inicial/jardin-planning.validator.ts
+function str(value) {
+  return typeof value === "string" ? value.trim() : "";
+}
+function validateJardinPlanningPayload(body) {
+  const errores = [];
+  const advertencias = [];
+  if (!body || typeof body !== "object") {
+    return { valido: false, errores: ["El payload de Jard\xEDn (Ciclo II) debe ser un objeto JSON v\xE1lido."], advertencias };
+  }
+  const raw = body;
+  const rawType = str(raw.tipoDocumento).toUpperCase();
+  if (!VALID_DOC_TYPES2.has(rawType)) {
+    errores.push("Tipo de documento inv\xE1lido para Jard\xEDn (Ciclo II). Usa PCA, UNIDAD o SESION.");
+  }
+  const rawCiclo = str(raw.ciclo).toUpperCase().replace(/^CICLO\s*/i, "");
+  if (rawCiclo && rawCiclo !== "II") {
+    errores.push("El configurador de Jard\xEDn es exclusivo del Ciclo II (3, 4 y 5 a\xF1os).");
+  }
+  const edadRaw = str(raw.edad || raw.grado);
+  const edad = normalizeInicialCycleIIAge(edadRaw);
+  if (!edad) {
+    errores.push("Selecciona una edad v\xE1lida para Jard\xEDn (Ciclo II): 3 a\xF1os, 4 a\xF1os o 5 a\xF1os.");
+  }
+  const areaInput = str(raw.areaId || raw.area);
+  const area = areaInput ? getInicialAreaByIdOrName("II", areaInput) : null;
+  if (!area) {
+    errores.push(`El \xE1rea "${areaInput || "(vac\xEDa)"}" no pertenece al cat\xE1logo CNEB-INICIAL Ciclo II.`);
+  }
+  const periodo = str(raw.periodo);
+  if (periodo.length < 3) {
+    errores.push("El periodo de planificaci\xF3n es obligatorio.");
+  }
+  const necesidades = str(raw.necesidadesAprendizaje || raw.diagnostico);
+  if (necesidades.length < 15) {
+    errores.push("Describe las necesidades de aprendizaje del grupo (m\xEDnimo 15 caracteres).");
+  }
+  const contexto = str(raw.contexto);
+  if (contexto.length < 15) {
+    errores.push("Describe el contexto del aula/comunidad (m\xEDnimo 15 caracteres).");
+  }
+  if (FORBIDDEN_PRIMARIA_REGEX.test(JSON.stringify(raw))) {
+    errores.push("No se permiten referencias al cat\xE1logo de Primaria en Educaci\xF3n Inicial Ciclo II.");
+  }
+  const selRaw = raw.seleccionCurricularInicial && typeof raw.seleccionCurricularInicial === "object" ? raw.seleccionCurricularInicial : null;
+  const rawCompetencies = Array.isArray(selRaw?.competencies) ? selRaw.competencies : [];
+  const rawTransversals = Array.isArray(selRaw?.transversalCompetencyIds) ? selRaw.transversalCompetencyIds.map((x) => str(x)).filter(Boolean) : [];
+  if (selRaw?.catalogId && selRaw.catalogId !== "CNEB-INICIAL") {
+    errores.push("La selecci\xF3n curricular de Jard\xEDn debe provenir exclusivamente de CNEB-INICIAL.");
+  }
+  if (area && edad) {
+    const selValidation = validateInicialSelection({
+      cycle: "II",
+      areaIdOrName: area.id,
+      age: edad,
+      competencies: rawCompetencies.map((c) => {
+        const obj = c || {};
+        return {
+          competencyId: str(obj.competencyId),
+          capacities: Array.isArray(obj.capacities) ? obj.capacities.map((x) => str(x)).filter(Boolean) : []
+        };
+      }),
+      transversalCompetencyIds: rawTransversals
+    });
+    errores.push(...selValidation.errors);
+    advertencias.push(...selValidation.warnings);
+  }
+  if (errores.length > 0 || !area || !edad) {
+    return { valido: false, errores, advertencias };
+  }
+  const meta = getInicialCatalogRefMeta();
+  const normalizedCompetencies = rawCompetencies.map((c) => {
+    const obj = c;
+    const compId = str(obj.competencyId);
+    const comp = getInicialCompetencyById(compId);
+    const requestedCaps = Array.isArray(obj.capacities) ? obj.capacities.map((x) => str(x)).filter(Boolean) : [];
+    const caps = requestedCaps.length > 0 ? comp.capacities.filter((cap) => requestedCaps.includes(cap.id) || requestedCaps.includes(cap.name)).map((cap) => cap.name) : comp.capacities.map((cap) => cap.name);
+    const perfs = getInicialPerformancesByAge(comp.id, edad).map((p) => ({
+      text: p.text,
+      ...p.example ? { example: p.example } : {},
+      ...p.printedPage ? { printedPage: p.printedPage } : {},
+      ...p.pdfPage !== void 0 ? { pdfPage: p.pdfPage } : {}
+    }));
+    const absences = getInicialPerformanceAbsences(comp.id, edad);
+    return {
+      catalogId: "CNEB-INICIAL",
+      catalogVersion: meta.catalogVersion,
+      cycle: "II",
+      areaId: area.id,
+      competencyId: comp.id,
+      competencyName: comp.name,
+      age: edad,
+      capacities: caps,
+      standardText: comp.standard?.text ?? null,
+      performances: perfs,
+      ...perfs.length === 0 && absences[0]?.note ? { sourceAbsenceNote: absences[0].note } : {}
+    };
+  });
+  const detRaw = raw.detallesDocumento && typeof raw.detallesDocumento === "object" ? raw.detallesDocumento : void 0;
+  const datos = {
+    tipoDocumento: rawType,
+    nivel: "Inicial",
+    ciclo: "II",
+    servicio: "Jard\xEDn",
+    edad,
+    areaId: area.id,
+    area: area.name,
+    periodo,
+    contexto,
+    necesidadesAprendizaje: necesidades,
+    institucion: str(raw.institucion) || "I.E.I. de Educaci\xF3n Inicial",
+    dre: str(raw.dre) || "DRE correspondiente",
+    ugel: str(raw.ugel) || "UGEL correspondiente",
+    docente: str(raw.docente) || "Docente de aula",
+    director: str(raw.director) || "Direcci\xF3n de la I.E.I.",
+    ...detRaw ? {
+      detallesDocumento: {
+        ...str(detRaw.titulo) ? { titulo: str(detRaw.titulo) } : {},
+        ...str(detRaw.situacionSignificativa) ? { situacionSignificativa: str(detRaw.situacionSignificativa) } : {},
+        ...str(detRaw.proposito) ? { proposito: str(detRaw.proposito) } : {},
+        ...str(detRaw.duracion) ? { duracion: str(detRaw.duracion) } : {},
+        ...str(detRaw.producto) ? { producto: str(detRaw.producto) } : {},
+        ...str(detRaw.criteriosEvaluacion) ? { criteriosEvaluacion: str(detRaw.criteriosEvaluacion) } : {},
+        ...str(detRaw.evidencia) ? { evidencia: str(detRaw.evidencia) } : {},
+        ...str(detRaw.instrumento) ? { instrumento: str(detRaw.instrumento) } : {},
+        ...str(detRaw.recursos) ? { recursos: str(detRaw.recursos) } : {}
+      }
+    } : {},
+    seleccionCurricularInicial: {
+      catalogId: "CNEB-INICIAL",
+      catalogVersion: meta.catalogVersion,
+      catalogStatus: meta.status,
+      cycle: "II",
+      service: "Jard\xEDn",
+      age: edad,
+      areaId: area.id,
+      areaName: area.name,
+      competencies: normalizedCompetencies,
+      transversalCompetencyIds: rawTransversals
+    },
+    ...str(raw.instruccionRegeneracion) ? { instruccionRegeneracion: str(raw.instruccionRegeneracion) } : {}
+  };
+  return { valido: true, errores: [], advertencias, datos };
+}
+var VALID_DOC_TYPES2, FORBIDDEN_PRIMARIA_REGEX;
+var init_jardin_planning_validator = __esm({
+  "src/lib/contracts/inicial/jardin-planning.validator.ts"() {
+    init_catalog_adapter();
+    VALID_DOC_TYPES2 = /* @__PURE__ */ new Set(["PCA", "UNIDAD", "SESION"]);
+    FORBIDDEN_PRIMARIA_REGEX = /cneb-primaria|r\.m\.\s*649/i;
+  }
+});
+
+// src/lib/prompts/inicial-jardin.prompt.ts
+function buildInicialJardinPrompt(input) {
+  const { contextText, warnings } = buildInicialContextoCurricular({
+    cycle: "II",
+    areaIdOrName: input.areaId,
+    age: input.edad,
+    competencies: input.seleccionCurricularInicial.competencies.map((c) => ({
+      competencyId: c.competencyId,
+      capacities: c.capacities
+    })),
+    transversalCompetencyIds: input.seleccionCurricularInicial.transversalCompetencyIds
+  });
+  const tipoLabel = input.tipoDocumento === "PCA" ? "PLANIFICACI\xD3N CURRICULAR ANUAL (PCA) DE EDUCACI\xD3N INICIAL \u2014 CICLO II (JARD\xCDN)" : input.tipoDocumento === "UNIDAD" ? "UNIDAD DID\xC1CTICA / PROYECTO DE APRENDIZAJE DE EDUCACI\xD3N INICIAL \u2014 CICLO II (JARD\xCDN)" : "SESI\xD3N / ACTIVIDAD DE APRENDIZAJE DE EDUCACI\xD3N INICIAL \u2014 CICLO II (JARD\xCDN)";
+  const d = input.detallesDocumento || {};
+  const secuenciaInstruccion = input.tipoDocumento === "PCA" ? "Organiza en secuenciaDidactica 6 a 8 unidades o proyectos de aprendizaje anuales apropiados para Jard\xEDn (incluyendo periodo de adaptaci\xF3n, juego libre en sectores, exploraci\xF3n del entorno, expresi\xF3n art\xEDstica y convivencia). Cada item debe incluir sesionesSugeridas con t\xEDtulos breves acordes a la edad." : input.tipoDocumento === "UNIDAD" ? "Organiza en secuenciaDidactica una secuencia de 5 a 8 actividades o sesiones articuladas alrededor de la situaci\xF3n significativa, priorizando el juego, la exploraci\xF3n y la expresi\xF3n libre de los ni\xF1os y ni\xF1as." : "Organiza en secuenciaDidactica los momentos pedag\xF3gicos propios de Inicial: 1) Inicio / Asamblea o motivaci\xF3n l\xFAdica, 2) Desarrollo / Exploraci\xF3n, juego e interacci\xF3n significativa, 3) Cierre / Socializaci\xF3n, recuento y metacognici\xF3n breve acorde a la edad.";
+  const prompt = `Elabora una ${tipoLabel} completa y coherente en formato JSON v\xE1lido.
+
+DATOS DE LA PLANIFICACI\xD3N:
+- Tipo de documento: ${input.tipoDocumento} (generaci\xF3n independiente; no requiere otro documento previo).
+- Nivel: Educaci\xF3n Inicial | Ciclo: II (Jard\xEDn) | Edad: ${input.edad}
+- \xC1rea curricular: ${input.area}
+- Periodo: ${input.periodo}
+- Instituci\xF3n / Servicio: ${input.institucion} | DRE: ${input.dre} | UGEL: ${input.ugel}
+- Docente responsable: ${input.docente} | Direcci\xF3n: ${input.director}
+- Contexto del aula y comunidad: ${input.contexto}
+- Necesidades de aprendizaje observadas: ${input.necesidadesAprendizaje}
+${d.titulo ? `- T\xEDtulo sugerido: ${d.titulo}` : ""}
+${d.duracion ? `- Duraci\xF3n estimada: ${d.duracion}` : ""}
+${d.situacionSignificativa ? `- Situaci\xF3n significativa: ${d.situacionSignificativa}` : ""}
+${d.proposito ? `- Prop\xF3sito: ${d.proposito}` : ""}
+${d.producto ? `- Producto / actuaci\xF3n integradora: ${d.producto}` : ""}
+${d.evidencia ? `- Evidencia observable: ${d.evidencia}` : ""}
+${d.instrumento ? `- Instrumento de observaci\xF3n/evaluaci\xF3n: ${d.instrumento}` : ""}
+${d.recursos ? `- Recursos y materiales del aula: ${d.recursos}` : ""}
+${input.instruccionRegeneracion ? `- Instrucci\xF3n espec\xEDfica de mejora/regeneraci\xF3n (respetar ediciones manuales previas): ${input.instruccionRegeneracion}` : ""}
+
+${contextText}
+
+${secuenciaInstruccion}
+
+FORMATO JSON EXACTO (devuelve \xFAnicamente JSON sin bloques markdown):
+{
+  "tituloDocumento": "string",
+  "codigoNormativo": "CNEB-INICIAL \xB7 Ciclo II (R.M. N.\xB0 281-2016-ED / R.M. N.\xB0 159-2017-ED)",
+  "datosInformativos": {
+    "dre": "${input.dre}",
+    "ugel": "${input.ugel}",
+    "institucionEducativa": "${input.institucion}",
+    "nivel": "Educaci\xF3n Inicial",
+    "ciclo": "Ciclo II",
+    "gradoYSeccion": "${input.edad}",
+    "areaCurricular": "${input.area}",
+    "periodoLectivo": "${input.periodo}",
+    "duracionEstimada": "string",
+    "docenteResponsable": "${input.docente}",
+    "directorIE": "${input.director}"
+  },
+  "descripcionGeneralYCaracterizacion": "string (ritmos, caracter\xEDsticas evolutivas e intereses del grupo de ${input.edad})",
+  "situacionSignificativa": {
+    "contextoReal": "string",
+    "retoPedagogico": "string (pregunta o desaf\xEDo l\xFAdico comprensible para ${input.edad})",
+    "productoIntegrador": "string (actuaci\xF3n o producci\xF3n infantil flexible y no homog\xE9nea)"
+  },
+  "propositosAprendizaje": [
+    {
+      "competencia": "string (nombre exacto de CNEB-INICIAL)",
+      "capacidades": ["string (exactamente las capacidades seleccionadas)"],
+      "estandarCiclo": "string (usar el est\xE1ndar oficial provisto; si no existe en la fuente, indicarlo expl\xEDcitamente)",
+      "desempenosPrecisados": ["string (basados en los desempe\xF1os oficiales provistos para ${input.edad}; si no hay registro oficial, indicarlo como criterio pedag\xF3gico propuesto por el docente)"],
+      "criteriosEvaluacion": ["string (observables en la acci\xF3n y juego)"],
+      "evidenciaAprendizaje": "string",
+      "instrumentoEvaluacion": "string (ej. Registro de observaci\xF3n / Cuaderno de campo / Lista de cotejo)"
+    }
+  ],
+  "competenciasTransversales": [
+    {
+      "competencia": "string",
+      "capacidad": "string",
+      "desempenoContextualizado": "string"
+    }
+  ],
+  "enfoquesTransversales": [
+    { "enfoque": "string", "valor": "string", "actitudesObservables": "string" }
+  ],
+  "secuenciaDidactica": [
+    {
+      "numero": "string",
+      "titulo": "string",
+      "duracion": "string",
+      "faseOMomento": "string",
+      "proposito": "string",
+      "actividadesEstrategicas": ["string"],
+      "recursosEducativos": ["string (materiales concretos, naturales y de sectores de Inicial)"],
+      "productoOEvidencia": "string",
+      "sesionesSugeridas": [{ "numero": "Actividad 1", "titulo": "string", "proposito": "string", "duracion": "45 minutos" }]
+    }
+  ],
+  "orientacionesEvaluacion": [
+    {
+      "tipoEvaluacion": "Diagn\xF3stica | Formativa | Sumativa",
+      "orientacionPedagogica": "string (observaci\xF3n y acompa\xF1amiento respetuoso del proceso infantil)",
+      "tecnicasEInstrumentos": "string"
+    }
+  ],
+  "materialesYBibliografia": {
+    "paraElDocente": ["Programa Curricular de Educaci\xF3n Inicial \u2014 MINEDU (2017)", "string"],
+    "paraElEstudiante": ["string (materiales manipulativos, cuentos, bloques de madera, elementos naturales seguros)"]
+  }
+}`;
+  return { prompt, advertencias: warnings };
+}
+function construirContingenciaInicialJardin(input) {
+  const meta = getInicialCatalogRefMeta();
+  const d = input.detallesDocumento || {};
+  const propositosAprendizaje = input.seleccionCurricularInicial.competencies.map((comp) => ({
+    competencia: comp.competencyName,
+    capacidades: comp.capacities,
+    estandarCiclo: comp.standardText || "Est\xE1ndar pendiente de verificaci\xF3n en la fuente oficial CNEB-INICIAL. No se inventa texto normativo.",
+    desempenosPrecisados: comp.performances.length > 0 ? comp.performances.map((p) => p.text) : [
+      `[Propuesta pedag\xF3gica contextual \u2014 sin desempe\xF1o oficial disponible para ${input.edad}] Acompa\xF1a y observa las acciones espont\xE1neas, juegos e intereses del ni\xF1o o ni\xF1a vinculados con ${comp.competencyName}.`
+    ],
+    criteriosEvaluacion: [
+      `Participa desde su iniciativa y ritmo propio en experiencias l\xFAdicas vinculadas con ${comp.competencyName.toLowerCase()}.`,
+      "Expresa sus descubrimientos, emociones o ideas mediante gestos, palabras, movimiento o representaciones libres."
+    ],
+    evidenciaAprendizaje: d.evidencia || `Registro de observaci\xF3n y producciones espont\xE1neas de los ni\xF1os y ni\xF1as de ${input.edad} durante la exploraci\xF3n y el juego.`,
+    instrumentoEvaluacion: d.instrumento || "Cuaderno de campo y lista de cotejo de observaci\xF3n"
+  }));
+  const competenciasTransversales = input.seleccionCurricularInicial.transversalCompetencyIds.map((id) => getInicialCompetencyById(id)).filter((item) => Boolean(item)).map((t) => ({
+    competencia: t.name,
+    capacidad: t.capacities[0]?.name || "Participaci\xF3n aut\xF3noma contextualizada",
+    desempenoContextualizado: t.performancesByAge?.find((p) => p.age === input.edad)?.text || `Orientaci\xF3n contextual sin desempe\xF1o oficial transcrito para ${input.edad}: acompa\xF1a el uso guiado o la iniciativa progresiva de los ni\xF1os y ni\xF1as.`
+  }));
+  const secuenciaDidactica = input.tipoDocumento === "PCA" ? [
+    {
+      numero: "Proyecto 1",
+      titulo: "Nos reencontramos, jugamos y exploramos nuestra aula",
+      duracion: "4 semanas",
+      faseOMomento: "I Bimestre \u2014 Adaptaci\xF3n y v\xEDnculos",
+      proposito: "Fortalecer el v\xEDnculo afectivo, la confianza en los sectores de juego y los acuerdos sencillos de convivencia.",
+      actividadesEstrategicas: [
+        "Asamblea de bienvenida con canciones, t\xEDteres y exploraci\xF3n libre de los sectores del aula.",
+        "Acuerdos visuales construidos con im\xE1genes y participaci\xF3n de los ni\xF1os y ni\xF1as."
+      ],
+      recursosEducativos: ["Cuentos ilustrados", "Bloques de madera", "Telas suaves", "Sector del hogar"],
+      productoOEvidencia: "Mural colectivo de juegos y acuerdos visuales del aula.",
+      sesionesSugeridas: [
+        { numero: "Actividad 1", titulo: "Recorremos y descubrimos los sectores", proposito: "Explorar espacios de juego con seguridad.", duracion: "45 minutos" },
+        { numero: "Actividad 2", titulo: "Elegimos c\xF3mo cuidarnos en el aula", proposito: "Acordar rutinas sencillas con apoyo visual.", duracion: "45 minutos" }
+      ]
+    },
+    {
+      numero: "Proyecto 2",
+      titulo: "Exploramos nuestro entorno y descubrimos con los sentidos",
+      duracion: "4 semanas",
+      faseOMomento: "II Bimestre \u2014 Exploraci\xF3n e indagaci\xF3n infantil",
+      proposito: `Despertar la curiosidad natural de los ni\xF1os y ni\xF1as de ${input.edad} mediante experiencias sensoriales y juego al aire libre.`,
+      actividadesEstrategicas: [
+        "Caminata de observaci\xF3n en el patio para recolectar hojas, piedras y elementos naturales seguros.",
+        "Clasificaci\xF3n libre, juego simb\xF3lico y conversaci\xF3n en c\xEDrculo sobre lo observado."
+      ],
+      recursosEducativos: ["Elementos naturales seguros", "Lupas pl\xE1sticas", "Cestas de mimbre", "Plastilina casera"],
+      productoOEvidencia: "Mesa de exploraci\xF3n y galer\xEDa de dibujos o registros infantiles.",
+      sesionesSugeridas: [
+        { numero: "Actividad 1", titulo: "Tesoros de la naturaleza", proposito: "Manipular y comparar objetos naturales seg\xFAn sus caracter\xEDsticas.", duracion: "45 minutos" },
+        { numero: "Actividad 2", titulo: "Creamos con texturas y formas", proposito: "Expresar impresiones a trav\xE9s de lenguajes art\xEDsticos.", duracion: "45 minutos" }
+      ]
+    },
+    {
+      numero: "Proyecto 3",
+      titulo: "Cuidamos nuestra comunidad y celebramos lo que aprendimos",
+      duracion: "4 semanas",
+      faseOMomento: "III y IV Bimestre \u2014 Convivencia y expresi\xF3n",
+      proposito: "Promover h\xE1bitos de cuidado, juego cooperativo y expresi\xF3n creativa involucrando a las familias.",
+      actividadesEstrategicas: [
+        "Juego de roles comunitario y relatos compartidos con las familias.",
+        "Exposici\xF3n abierta de producciones libres elaboradas a lo largo del periodo."
+      ],
+      recursosEducativos: ["Material reciclado limpio", "T\xE9mperas no t\xF3xicas", "Instrumentos de percusi\xF3n simple"],
+      productoOEvidencia: "Encuentro l\xFAdico y portafolio infantil compartido con las familias.",
+      sesionesSugeridas: [
+        { numero: "Actividad 1", titulo: "Jugamos a cuidar nuestros espacios", proposito: "Asumir peque\xF1as responsabilidades con acompa\xF1amiento.", duracion: "45 minutos" },
+        { numero: "Actividad 2", titulo: "Compartimos nuestras creaciones", proposito: "Comunicar oralmente o con gestos lo que disfrutamos aprender.", duracion: "45 minutos" }
+      ]
+    }
+  ] : input.tipoDocumento === "UNIDAD" ? [
+    {
+      numero: "Actividad 1",
+      titulo: "Asamblea de descubrimiento y recojo de ideas previas",
+      duracion: "45 minutos",
+      faseOMomento: "Inicio del proyecto/unidad",
+      proposito: "Escuchar intereses, preguntas e ideas espont\xE1neas de los ni\xF1os y ni\xF1as frente al reto l\xFAdico.",
+      actividadesEstrategicas: [
+        "Presentar un objeto sorpresa o cuento breve vinculado al contexto.",
+        "Registrar en un papelote las preguntas y dibujos libres del grupo."
+      ],
+      recursosEducativos: ["Caja sorpresa", "Cuento ilustrado", "Papelotes y crayolas gruesas"],
+      productoOEvidencia: "Mapa visual de ideas e intereses del grupo."
+    },
+    {
+      numero: "Actividad 2",
+      titulo: "Exploraci\xF3n libre y juego en sectores",
+      duracion: "60 minutos",
+      faseOMomento: "Desarrollo vivencial",
+      proposito: "Favorecer la actividad aut\xF3noma, la manipulaci\xF3n de materiales concretos y las interacciones respetuosas.",
+      actividadesEstrategicas: [
+        "Acompa\xF1ar el juego en los sectores observando iniciativas y haciendo preguntas abiertas.",
+        "Invitar a los ni\xF1os y ni\xF1as a compartir sus hallazgos al finalizar el tiempo de juego."
+      ],
+      recursosEducativos: ["Bloques de madera", "Materiales naturales seguros", "Elementos del sector hogar"],
+      productoOEvidencia: "Registro anecd\xF3tico de interacciones y descubrimientos."
+    },
+    {
+      numero: "Actividad 3",
+      titulo: "Expresamos y compartimos lo vivido",
+      duracion: "45 minutos",
+      faseOMomento: "Cierre y socializaci\xF3n",
+      proposito: "Representar libremente lo experimentado respetando la diversidad de formas de expresi\xF3n infantil.",
+      actividadesEstrategicas: [
+        "Ofrecer diversos materiales (papel, arcilla, t\xE9mperas, telas) para representar libremente la experiencia.",
+        "Conversaci\xF3n breve en asamblea sobre c\xF3mo se sintieron y qu\xE9 disfrutaron."
+      ],
+      recursosEducativos: ["Cartulinas", "T\xE9mperas no t\xF3xicas", "Arcilla o masa blanda"],
+      productoOEvidencia: "Producciones libres del portafolio infantil."
+    }
+  ] : [
+    {
+      numero: "Momento 1",
+      titulo: "Inicio \u2014 Asamblea y motivaci\xF3n l\xFAdica",
+      duracion: "10 minutos",
+      faseOMomento: "Inicio",
+      proposito: "Despertar el inter\xE9s y escuchar las ideas previas en un clima afectivo y seguro.",
+      actividadesEstrategicas: [
+        "Saludo c\xE1lido, canci\xF3n breve o elemento sorpresa conectado al tema de la jornada.",
+        "Conversaci\xF3n abierta con preguntas sencillas acordes a la edad."
+      ],
+      recursosEducativos: ["T\xEDtere o l\xE1mina ilustrada", "Cojines o petate para asamblea"],
+      productoOEvidencia: "Participaci\xF3n oral, gestual o corporal en la asamblea."
+    },
+    {
+      numero: "Momento 2",
+      titulo: "Desarrollo \u2014 Exploraci\xF3n, juego e interacci\xF3n significativa",
+      duracion: "25 minutos",
+      faseOMomento: "Desarrollo",
+      proposito: d.proposito || `Promover la exploraci\xF3n activa y el juego aut\xF3nomo de los ni\xF1os y ni\xF1as de ${input.edad}.`,
+      actividadesEstrategicas: [
+        "Brindar materiales concretos y seguros al alcance de todos para la exploraci\xF3n libre y guiada.",
+        "Acompa\xF1ar respetando ritmos individuales, validando emociones y promoviendo el di\xE1logo entre pares."
+      ],
+      recursosEducativos: d.recursos ? [d.recursos] : ["Material concreto y natural seguro del aula"],
+      productoOEvidencia: d.evidencia || "Observaci\xF3n de acciones, interacciones y producciones espont\xE1neas."
+    },
+    {
+      numero: "Momento 3",
+      titulo: "Cierre \u2014 Recuento y metacognici\xF3n infantil",
+      duracion: "10 minutos",
+      faseOMomento: "Cierre",
+      proposito: "Compartir de forma breve y alegre qu\xE9 hicieron y c\xF3mo se sintieron.",
+      actividadesEstrategicas: [
+        "Invitar voluntariamente a mostrar o contar lo que descubrieron o crearon.",
+        "Cierre con canci\xF3n de guardado colaborativo y transici\xF3n tranquila hacia la siguiente rutina."
+      ],
+      recursosEducativos: ["Producciones de los ni\xF1os y ni\xF1as", "Cestas de guardado"],
+      productoOEvidencia: "Expresi\xF3n breve de sensaciones y acuerdos durante el cierre."
+    }
+  ];
+  const doc = {
+    id: `doc-ini-ii-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+    fechaGeneracion: (/* @__PURE__ */ new Date()).toISOString(),
+    tipoDocumento: input.tipoDocumento,
+    nivelEducativo: "Inicial",
+    codigoNormativo: `CNEB-INICIAL v${meta.catalogVersion} \xB7 Ciclo II (R.M. N.\xB0 281-2016-ED / R.M. N.\xB0 159-2017-ED)`,
+    tituloDocumento: d.titulo || `${input.tipoDocumento === "PCA" ? "Planificaci\xF3n Curricular Anual" : input.tipoDocumento === "UNIDAD" ? "Unidad Did\xE1ctica" : "Sesi\xF3n de Aprendizaje"} \u2014 ${input.area} (${input.edad})`,
+    datosInformativos: {
+      dre: input.dre,
+      ugel: input.ugel,
+      institucionEducativa: input.institucion,
+      nivel: "Educaci\xF3n Inicial",
+      ciclo: "Ciclo II",
+      gradoYSeccion: input.edad,
+      areaCurricular: input.area,
+      periodoLectivo: input.periodo,
+      duracionEstimada: d.duracion || (input.tipoDocumento === "PCA" ? "A\xF1o lectivo (flexible)" : input.tipoDocumento === "UNIDAD" ? "3 a 4 semanas" : "45 minutos"),
+      docenteResponsable: input.docente,
+      directorIE: input.director
+    },
+    descripcionGeneralYCaracterizacion: `Planificaci\xF3n elaborada para el grupo de ${input.edad} del servicio de Jard\xEDn (Educaci\xF3n Inicial \u2014 Ciclo II). Contexto del aula: ${input.contexto}. Necesidades observadas: ${input.necesidadesAprendizaje}. Se prioriza el juego libre, la exploraci\xF3n activa, las interacciones afectivas y el respeto por el ritmo individual de cada ni\xF1o y ni\xF1a.`,
+    situacionSignificativa: {
+      contextoReal: d.situacionSignificativa || input.contexto,
+      retoPedagogico: `\xBFQu\xE9 podemos descubrir, crear o compartir juntos a partir de nuestros intereses en ${input.area}?`,
+      productoIntegrador: d.producto || "Producciones infantiles libres, registros de observaci\xF3n y socializaci\xF3n con compa\xF1eros o familias."
+    },
+    propositosAprendizaje,
+    competenciasTransversales,
+    enfoquesTransversales: [
+      {
+        enfoque: "Enfoque de Derechos",
+        valor: "Respeto y participaci\xF3n infantil",
+        actitudesObservables: "La docente escucha y acoge la voz, gestos e iniciativas de cada ni\xF1o y ni\xF1a en la vida cotidiana del aula."
+      },
+      {
+        enfoque: "Enfoque Inclusivo o de Atenci\xF3n a la Diversidad",
+        valor: "Equidad y confianza en el desarrollo infantil",
+        actitudesObservables: "Se respeta el ritmo propio de aprendizaje ofreciendo materiales accesibles y acompa\xF1amiento afectuoso."
+      }
+    ],
+    secuenciaDidactica,
+    orientacionesEvaluacion: [
+      {
+        tipoEvaluacion: "Diagn\xF3stica",
+        orientacionPedagogica: "Observaci\xF3n inicial del juego libre, rutinas de adaptaci\xF3n e interacciones con pares y adultos.",
+        tecnicasEInstrumentos: "Observaci\xF3n directa, ficha de entrevista familiar y cuaderno de campo."
+      },
+      {
+        tipoEvaluacion: "Formativa",
+        orientacionPedagogica: "Seguimiento continuo de avances sin presionar resultados homog\xE9neos ni calificaciones r\xEDgidas.",
+        tecnicasEInstrumentos: d.instrumento || "Registro anecd\xF3tico, portafolio infantil y lista de cotejo."
+      }
+    ],
+    materialesYBibliografia: {
+      paraElDocente: [
+        "Programa Curricular de Educaci\xF3n Inicial \u2014 MINEDU (2017), R.M. N.\xB0 281-2016-ED y R.M. N.\xB0 159-2017-ED.",
+        "Orientaciones pedag\xF3gicas para el juego libre en los sectores \u2014 MINEDU."
+      ],
+      paraElEstudiante: [
+        "Materiales concretos, bloques de madera, telas, cestas, cuentos ilustrados y elementos naturales seguros.",
+        ...d.recursos ? [d.recursos] : []
+      ]
+    }
+  };
+  return doc;
+}
+var SYSTEM_INSTRUCTION_INICIAL_CICLO_II;
+var init_inicial_jardin_prompt = __esm({
+  "src/lib/prompts/inicial-jardin.prompt.ts"() {
+    init_catalog_adapter();
+    SYSTEM_INSTRUCTION_INICIAL_CICLO_II = `Eres un especialista pedag\xF3gico en Educaci\xF3n Inicial \u2014 Ciclo II (Jard\xEDn, 3, 4 y 5 a\xF1os) del Per\xFA, alineado al Programa Curricular de Educaci\xF3n Inicial (R.M. N.\xB0 281-2016-ED / R.M. N.\xB0 159-2017-ED).
+
+REGLAS OBLIGATORIAS:
+1. Lenguaje claro, c\xE1lido, respetuoso y adecuado al desarrollo de ni\xF1as y ni\xF1os de la edad seleccionada (3, 4 o 5 a\xF1os).
+2. Enfoque l\xFAdico y vivencial: aprendizaje mediante el juego libre en sectores, la exploraci\xF3n sensorial, el movimiento, la actividad aut\xF3noma y las interacciones significativas con pares y adultos.
+3. Evaluaci\xF3n formativa basada en la observaci\xF3n atenta, registro anecd\xF3tico, cuaderno de campo, portafolio o lista de cotejo contextualizada. Evidencias acordes al desarrollo infantil (producciones libres, juego, expresi\xF3n oral/corporal, hip\xF3tesis escritas no convencionales).
+4. Respeto absoluto por los ritmos y caracter\xEDsticas individuales de cada ni\xF1o y ni\xF1a.
+5. Utiliza EXCLUSIVAMENTE el cat\xE1logo CNEB-INICIAL Ciclo II proporcionado en el prompt. NUNCA uses competencias, est\xE1ndares, materiales (ej. Material Base Diez, Regletas de Cuisenaire) ni normas de Educaci\xF3n Primaria (R.M. N.\xB0 649).
+6. Si un est\xE1ndar o desempe\xF1o oficial no est\xE1 disponible en la fuente para la edad solicitada, NO lo inventes ni lo atribuyas al MINEDU; declara expl\xEDcitamente esa ausencia o se\xF1ala la propuesta docente como orientaci\xF3n contextual.
+7. Responde \xDANICAMENTE con un objeto JSON v\xE1lido que cumpla la estructura DocumentoCurricularCNEB solicitada.`;
   }
 });
 
@@ -44491,6 +47234,7 @@ __export(route_exports, {
   extraerJsonDeRespuestaIA: () => extraerJsonDeRespuestaIA,
   formatearMensajeErrorAmigable: () => formatearMensajeErrorAmigable,
   generarDocumentoCurricularCore: () => generarDocumentoCurricularCore,
+  generarDocumentoInicialJardinCore: () => generarDocumentoInicialJardinCore,
   generarPlanificacionContextoInicialCore: () => generarPlanificacionContextoInicialCore,
   obtenerEstadoCreditosOpenAI: () => obtenerEstadoCreditosOpenAI,
   registrarErrorProveedorConsola: () => registrarErrorProveedorConsola,
@@ -44499,6 +47243,7 @@ __export(route_exports, {
   validarDocumentoCurricularCompleto: () => validarDocumentoCurricularCompleto,
   validarDocumentoPlanificacionContexto: () => validarDocumentoPlanificacionContexto,
   validarPayloadCurricular: () => validarPayloadCurricular,
+  validarPayloadInicialJardin: () => validarPayloadInicialJardin,
   validarPayloadPlanificacionContexto: () => validarPayloadPlanificacionContexto
 });
 import { GoogleGenAI, ThinkingLevel, Type } from "@google/genai";
@@ -46074,7 +48819,7 @@ function normalizarContextPlanningResultado(parsedRaw, input, base) {
   const raw = parsedRaw && typeof parsedRaw === "object" ? parsedRaw : {};
   const catalog = getInicialCicloICatalogStatus();
   const ageGroupLabel = formatAgesMonthsLabel(input.edadesMeses);
-  const str = (v, fb) => typeof v === "string" && v.trim().length > 0 ? v.trim() : fb;
+  const str2 = (v, fb) => typeof v === "string" && v.trim().length > 0 ? v.trim() : fb;
   const arrStr = (v, fb) => {
     if (!Array.isArray(v)) return fb;
     const cleaned = v.map((item) => typeof item === "string" ? item.trim() : "").filter(Boolean);
@@ -46088,13 +48833,13 @@ function normalizarContextPlanningResultado(parsedRaw, input, base) {
   const propositosRaw = Array.isArray(raw.propositosAprendizaje) ? raw.propositosAprendizaje : [];
   const propositos = propositosRaw.length > 0 ? propositosRaw.map((item, idx) => {
     const p = item && typeof item === "object" ? item : {};
-    const descripcion = str(p.descripcion, "");
+    const descripcion = str2(p.descripcion, "");
     if (!descripcion) return null;
     return {
-      id: str(p.id, `prop-ctx-${idx + 1}`),
+      id: str2(p.id, `prop-ctx-${idx + 1}`),
       descripcion,
-      origenCatalogo: catalog.status === "pending-extraction" ? "pendiente-extraccion" : p.origenCatalogo === "catalogo-verificado" ? "catalogo-verificado" : "observacion-docente",
-      criterioObservacion: str(
+      origenCatalogo: catalog.status !== "verified" ? "pendiente-extraccion" : p.origenCatalogo === "catalogo-verificado" ? "catalogo-verificado" : "observacion-docente",
+      criterioObservacion: str2(
         p.criterioObservacion,
         base.propositosAprendizaje[0]?.criterioObservacion || "Observar iniciativa y bienestar del ni\xF1o."
       ),
@@ -46109,24 +48854,24 @@ function normalizarContextPlanningResultado(parsedRaw, input, base) {
   }).filter((x) => Boolean(x)) : base.propositosAprendizaje;
   const espacios = Array.isArray(raw.espaciosEducativos) && raw.espaciosEducativos.length > 0 ? raw.espaciosEducativos.map((item) => {
     const e = item && typeof item === "object" ? item : {};
-    const nombre = str(e.nombre, input.espacioEducativo);
+    const nombre = str2(e.nombre, input.espacioEducativo);
     return {
       nombre,
-      descripcionDisposicion: str(e.descripcionDisposicion, base.espaciosEducativos[0].descripcionDisposicion),
-      propositoDesarrollo: str(e.propositoDesarrollo, base.espaciosEducativos[0].propositoDesarrollo),
-      seguridadYAccesibilidad: str(e.seguridadYAccesibilidad, base.espaciosEducativos[0].seguridadYAccesibilidad)
+      descripcionDisposicion: str2(e.descripcionDisposicion, base.espaciosEducativos[0].descripcionDisposicion),
+      propositoDesarrollo: str2(e.propositoDesarrollo, base.espaciosEducativos[0].propositoDesarrollo),
+      seguridadYAccesibilidad: str2(e.seguridadYAccesibilidad, base.espaciosEducativos[0].seguridadYAccesibilidad)
     };
   }) : base.espaciosEducativos;
   const tiposMat = /* @__PURE__ */ new Set(["natural", "no-estructurado", "cotidiano", "sensorial", "motriz", "lectura", "otro"]);
   const materiales = Array.isArray(raw.materialesYRecursos) && raw.materialesYRecursos.length > 0 ? raw.materialesYRecursos.map((item) => {
     const m = item && typeof item === "object" ? item : {};
-    const rawTipo = str(m.tipo, "no-estructurado");
+    const rawTipo = str2(m.tipo, "no-estructurado");
     return {
-      nombre: str(m.nombre, "Material de exploraci\xF3n seguro"),
+      nombre: str2(m.nombre, "Material de exploraci\xF3n seguro"),
       tipo: tiposMat.has(rawTipo) ? rawTipo : "no-estructurado",
-      disposicion: str(m.disposicion, "Al alcance directo de los ni\xF1os en cestos o repisas bajas."),
-      posibilidadesExploracion: str(m.posibilidadesExploracion, "Exploraci\xF3n sensorial, manipulaci\xF3n y juego espont\xE1neo."),
-      criterioSeguridad: str(m.criterioSeguridad, "Tama\xF1o seguro, limpio y sin bordes cortantes.")
+      disposicion: str2(m.disposicion, "Al alcance directo de los ni\xF1os en cestos o repisas bajas."),
+      posibilidadesExploracion: str2(m.posibilidadesExploracion, "Exploraci\xF3n sensorial, manipulaci\xF3n y juego espont\xE1neo."),
+      criterioSeguridad: str2(m.criterioSeguridad, "Tama\xF1o seguro, limpio y sin bordes cortantes.")
     };
   }) : base.materialesYRecursos;
   const momentosValidos = /* @__PURE__ */ new Set([
@@ -46139,29 +48884,29 @@ function normalizarContextPlanningResultado(parsedRaw, input, base) {
   ]);
   const momentos = Array.isArray(raw.momentosCuidado) && raw.momentosCuidado.length > 0 ? raw.momentosCuidado.map((item) => {
     const mc = item && typeof item === "object" ? item : {};
-    const mom = str(mc.momento, "Otro momento de cuidado");
+    const mom = str2(mc.momento, "Otro momento de cuidado");
     return {
       momento: momentosValidos.has(mom) ? mom : "Otro momento de cuidado",
-      intencionPedagogica: str(mc.intencionPedagogica, base.momentosCuidado[0].intencionPedagogica),
-      anticipacionYParticipacion: str(mc.anticipacionYParticipacion, base.momentosCuidado[0].anticipacionYParticipacion),
-      acompanamientoAdulto: str(mc.acompanamientoAdulto, base.momentosCuidado[0].acompanamientoAdulto)
+      intencionPedagogica: str2(mc.intencionPedagogica, base.momentosCuidado[0].intencionPedagogica),
+      anticipacionYParticipacion: str2(mc.anticipacionYParticipacion, base.momentosCuidado[0].anticipacionYParticipacion),
+      acompanamientoAdulto: str2(mc.acompanamientoAdulto, base.momentosCuidado[0].acompanamientoAdulto)
     };
   }) : base.momentosCuidado;
   const evidencias = Array.isArray(raw.evidenciasAprendizaje) && raw.evidenciasAprendizaje.length > 0 ? raw.evidenciasAprendizaje.map((item) => {
     const ev = item && typeof item === "object" ? item : {};
     return {
-      tipoEvidencia: str(ev.tipoEvidencia, "Observaci\xF3n de juego libre"),
-      queObservar: str(ev.queObservar, "Iniciativa, desplazamientos e interacciones espont\xE1neas."),
-      instrumento: str(ev.instrumento, "Registro anecd\xF3tico"),
-      frecuenciaRegistro: str(ev.frecuenciaRegistro, "Semanal")
+      tipoEvidencia: str2(ev.tipoEvidencia, "Observaci\xF3n de juego libre"),
+      queObservar: str2(ev.queObservar, "Iniciativa, desplazamientos e interacciones espont\xE1neas."),
+      instrumento: str2(ev.instrumento, "Registro anecd\xF3tico"),
+      frecuenciaRegistro: str2(ev.frecuenciaRegistro, "Semanal")
     };
   }) : base.evidenciasAprendizaje;
   return {
     schemaVersion: "ContextPlanningInicialV1",
     tipoDocumento: "PLANIFICACION_CONTEXTO",
-    titulo: str(raw.titulo, base.titulo),
-    subtitulo: str(raw.subtitulo, base.subtitulo || `Educaci\xF3n Inicial \xB7 Ciclo I (Cuna) \xB7 ${ageGroupLabel}`),
-    fechaGeneracion: str(raw.fechaGeneracion, base.fechaGeneracion),
+    titulo: str2(raw.titulo, base.titulo),
+    subtitulo: str2(raw.subtitulo, base.subtitulo || `Educaci\xF3n Inicial \xB7 Ciclo I (Cuna) \xB7 ${ageGroupLabel}`),
+    fechaGeneracion: str2(raw.fechaGeneracion, base.fechaGeneracion),
     identificacion: {
       institucionEducativa: input.institucionEducativa,
       nombreGrupoAula: input.nombreGrupoAula,
@@ -46184,10 +48929,10 @@ function normalizarContextPlanningResultado(parsedRaw, input, base) {
       avisoCatalogo: base.catalogMeta.avisoCatalogo
     },
     caracterizacionGrupo: {
-      descripcionGeneral: str(carRaw.descripcionGeneral, base.caracterizacionGrupo.descripcionGeneral),
-      diversidadEdadesYEtapas: str(carRaw.diversidadEdadesYEtapas, base.caracterizacionGrupo.diversidadEdadesYEtapas),
-      necesidadesParticulares: str(carRaw.necesidadesParticulares, base.caracterizacionGrupo.necesidadesParticulares),
-      caracterizacionPorObservacion: str(carRaw.caracterizacionPorObservacion, base.caracterizacionGrupo.caracterizacionPorObservacion)
+      descripcionGeneral: str2(carRaw.descripcionGeneral, base.caracterizacionGrupo.descripcionGeneral),
+      diversidadEdadesYEtapas: str2(carRaw.diversidadEdadesYEtapas, base.caracterizacionGrupo.diversidadEdadesYEtapas),
+      necesidadesParticulares: str2(carRaw.necesidadesParticulares, base.caracterizacionGrupo.necesidadesParticulares),
+      caracterizacionPorObservacion: str2(carRaw.caracterizacionPorObservacion, base.caracterizacionGrupo.caracterizacionPorObservacion)
     },
     observacionPedagogica: {
       interesesObservados: arrStr(obsRaw.interesesObservados, base.observacionPedagogica.interesesObservados),
@@ -46198,7 +48943,7 @@ function normalizarContextPlanningResultado(parsedRaw, input, base) {
       ),
       interaccionesObservadas: arrStr(obsRaw.interaccionesObservadas, base.observacionPedagogica.interaccionesObservadas),
       situacionesEnCuidados: arrStr(obsRaw.situacionesEnCuidados, base.observacionPedagogica.situacionesEnCuidados),
-      sintesisInterpretativa: str(obsRaw.sintesisInterpretativa, base.observacionPedagogica.sintesisInterpretativa)
+      sintesisInterpretativa: str2(obsRaw.sintesisInterpretativa, base.observacionPedagogica.sintesisInterpretativa)
     },
     propositosAprendizaje: propositos.length > 0 ? propositos : base.propositosAprendizaje,
     criteriosObservacion: arrStr(raw.criteriosObservacion, base.criteriosObservacion),
@@ -46206,18 +48951,18 @@ function normalizarContextPlanningResultado(parsedRaw, input, base) {
     materialesYRecursos: materiales,
     momentosCuidado: momentos,
     actividadAutonomaYJuegoLibre: {
-      descripcionGeneral: str(juegoRaw.descripcionGeneral, base.actividadAutonomaYJuegoLibre.descripcionGeneral),
-      rolDelNino: str(juegoRaw.rolDelNino, base.actividadAutonomaYJuegoLibre.rolDelNino),
-      organizacionTiempoYEspacio: str(juegoRaw.organizacionTiempoYEspacio, base.actividadAutonomaYJuegoLibre.organizacionTiempoYEspacio),
-      respetoRitmoEIniciativa: str(juegoRaw.respetoRitmoEIniciativa, base.actividadAutonomaYJuegoLibre.respetoRitmoEIniciativa),
-      alertasNoDirectividad: str(juegoRaw.alertasNoDirectividad, base.actividadAutonomaYJuegoLibre.alertasNoDirectividad)
+      descripcionGeneral: str2(juegoRaw.descripcionGeneral, base.actividadAutonomaYJuegoLibre.descripcionGeneral),
+      rolDelNino: str2(juegoRaw.rolDelNino, base.actividadAutonomaYJuegoLibre.rolDelNino),
+      organizacionTiempoYEspacio: str2(juegoRaw.organizacionTiempoYEspacio, base.actividadAutonomaYJuegoLibre.organizacionTiempoYEspacio),
+      respetoRitmoEIniciativa: str2(juegoRaw.respetoRitmoEIniciativa, base.actividadAutonomaYJuegoLibre.respetoRitmoEIniciativa),
+      alertasNoDirectividad: str2(juegoRaw.alertasNoDirectividad, base.actividadAutonomaYJuegoLibre.alertasNoDirectividad)
     },
     acompanamientoEInteraccionesAdulto: {
-      presenciaYDisponibilidad: str(acompRaw.presenciaYDisponibilidad, base.acompanamientoEInteraccionesAdulto.presenciaYDisponibilidad),
-      interaccionesSensibles: str(acompRaw.interaccionesSensibles, base.acompanamientoEInteraccionesAdulto.interaccionesSensibles),
-      comunicacionYLenguaje: str(acompRaw.comunicacionYLenguaje, base.acompanamientoEInteraccionesAdulto.comunicacionYLenguaje),
-      contencionEmocional: str(acompRaw.contencionEmocional, base.acompanamientoEInteraccionesAdulto.contencionEmocional),
-      intervencionesRespetuosas: str(acompRaw.intervencionesRespetuosas, base.acompanamientoEInteraccionesAdulto.intervencionesRespetuosas)
+      presenciaYDisponibilidad: str2(acompRaw.presenciaYDisponibilidad, base.acompanamientoEInteraccionesAdulto.presenciaYDisponibilidad),
+      interaccionesSensibles: str2(acompRaw.interaccionesSensibles, base.acompanamientoEInteraccionesAdulto.interaccionesSensibles),
+      comunicacionYLenguaje: str2(acompRaw.comunicacionYLenguaje, base.acompanamientoEInteraccionesAdulto.comunicacionYLenguaje),
+      contencionEmocional: str2(acompRaw.contencionEmocional, base.acompanamientoEInteraccionesAdulto.contencionEmocional),
+      intervencionesRespetuosas: str2(acompRaw.intervencionesRespetuosas, base.acompanamientoEInteraccionesAdulto.intervencionesRespetuosas)
     },
     evidenciasAprendizaje: evidencias,
     instrumentosObservacion: arrStr(raw.instrumentosObservacion, base.instrumentosObservacion),
@@ -46225,7 +48970,7 @@ function normalizarContextPlanningResultado(parsedRaw, input, base) {
       aspectosARevisar: arrStr(revRaw.aspectosARevisar, base.revisionYReajusteContexto.aspectosARevisar),
       preguntasReflexionDocente: arrStr(revRaw.preguntasReflexionDocente, base.revisionYReajusteContexto.preguntasReflexionDocente),
       posiblesReajustesContexto: arrStr(revRaw.posiblesReajustesContexto, base.revisionYReajusteContexto.posiblesReajustesContexto),
-      notasReajuste: str(revRaw.notasReajuste, base.revisionYReajusteContexto.notasReajuste || "")
+      notasReajuste: str2(revRaw.notasReajuste, base.revisionYReajusteContexto.notasReajuste || "")
     }
   };
 }
@@ -46450,6 +49195,256 @@ async function generarPlanificacionContextoInicialCore(input) {
   console.warn("[Inicial Ciclo I] Utilizando contingencia local determinista de Planificaci\xF3n de Contexto.");
   return baseContingencia;
 }
+function validarPayloadInicialJardin(body) {
+  return validateJardinPlanningPayload(body);
+}
+function esSolicitudInicialCicloII(body) {
+  if (!body || typeof body !== "object") return false;
+  const raw = body;
+  const nivel = String(raw.nivel || raw.nivelEducativo || "").trim().toLowerCase();
+  const ciclo = String(raw.ciclo || "").trim().toUpperCase().replace(/^CICLO\s*/i, "");
+  const tipo = String(raw.tipoDocumento || "").trim().toUpperCase();
+  if (tipo === "PLANIFICACION_CONTEXTO") return false;
+  return nivel === "inicial" && (ciclo === "II" || Boolean(raw.seleccionCurricularInicial));
+}
+function normalizarResultadoInicialJardin(parsed, input, base) {
+  if (!parsed || typeof parsed !== "object") return base;
+  const p = parsed;
+  const safeStr = (val, fallback) => typeof val === "string" && val.trim().length > 0 ? val.trim() : fallback;
+  const safeArr = (val, fallback) => Array.isArray(val) && val.length > 0 ? val : fallback;
+  const infoRaw = p.datosInformativos && typeof p.datosInformativos === "object" ? p.datosInformativos : {};
+  const sitRaw = p.situacionSignificativa && typeof p.situacionSignificativa === "object" ? p.situacionSignificativa : {};
+  const matRaw = p.materialesYBibliografia && typeof p.materialesYBibliografia === "object" ? p.materialesYBibliografia : {};
+  const rawJson = JSON.stringify(parsed);
+  if (/R\.M\.?\s*(?:N\.?°?\s*)?649/i.test(rawJson)) {
+    console.warn("[Inicial Ciclo II] Se detect\xF3 referencia a Primaria (R.M. 649); usando contingencia oficial de Inicial.");
+    return base;
+  }
+  return {
+    ...base,
+    tituloDocumento: safeStr(p.tituloDocumento, base.tituloDocumento),
+    codigoNormativo: base.codigoNormativo,
+    tipoDocumento: input.tipoDocumento,
+    nivelEducativo: "Inicial",
+    datosInformativos: {
+      dre: safeStr(infoRaw.dre, base.datosInformativos.dre),
+      ugel: safeStr(infoRaw.ugel, base.datosInformativos.ugel),
+      institucionEducativa: safeStr(infoRaw.institucionEducativa, base.datosInformativos.institucionEducativa),
+      nivel: "Educaci\xF3n Inicial",
+      ciclo: "Ciclo II",
+      gradoYSeccion: input.edad,
+      areaCurricular: input.area,
+      periodoLectivo: input.periodo,
+      duracionEstimada: safeStr(infoRaw.duracionEstimada, base.datosInformativos.duracionEstimada),
+      docenteResponsable: safeStr(infoRaw.docenteResponsable, base.datosInformativos.docenteResponsable),
+      directorIE: safeStr(infoRaw.directorIE, base.datosInformativos.directorIE)
+    },
+    descripcionGeneralYCaracterizacion: safeStr(
+      p.descripcionGeneralYCaracterizacion,
+      base.descripcionGeneralYCaracterizacion
+    ),
+    situacionSignificativa: {
+      contextoReal: safeStr(sitRaw.contextoReal, base.situacionSignificativa.contextoReal),
+      retoPedagogico: safeStr(sitRaw.retoPedagogico, base.situacionSignificativa.retoPedagogico),
+      productoIntegrador: safeStr(sitRaw.productoIntegrador, base.situacionSignificativa.productoIntegrador)
+    },
+    propositosAprendizaje: safeArr(p.propositosAprendizaje, base.propositosAprendizaje),
+    competenciasTransversales: safeArr(p.competenciasTransversales, base.competenciasTransversales),
+    enfoquesTransversales: safeArr(p.enfoquesTransversales, base.enfoquesTransversales),
+    secuenciaDidactica: safeArr(p.secuenciaDidactica, base.secuenciaDidactica),
+    orientacionesEvaluacion: safeArr(p.orientacionesEvaluacion, base.orientacionesEvaluacion),
+    materialesYBibliografia: {
+      paraElDocente: safeArr(matRaw.paraElDocente, base.materialesYBibliografia.paraElDocente),
+      paraElEstudiante: safeArr(matRaw.paraElEstudiante, base.materialesYBibliografia.paraElEstudiante)
+    },
+    seleccionCurricularInicial: input.seleccionCurricularInicial
+  };
+}
+async function generarDocumentoInicialJardinCore(input) {
+  const baseContingencia = {
+    ...construirContingenciaInicialJardin(input),
+    seleccionCurricularInicial: input.seleccionCurricularInicial
+  };
+  const { prompt, advertencias } = buildInicialJardinPrompt(input);
+  const geminiApiKey = (process.env.GEMINI_API_KEY || "").trim().replace(/^["']|["']$/g, "");
+  const groqApiKey = (process.env.GROQ_API_KEY || "").trim().replace(/^["']|["']$/g, "");
+  const openRouterApiKey = (process.env.OPENROUTER_API_KEY || "").trim().replace(/^["']|["']$/g, "");
+  const openaiApiKey = (process.env.OPENAI_API_KEY || "").trim().replace(/^["']|["']$/g, "");
+  const tieneGemini = esApiKeyValida(geminiApiKey, "MY_GEMINI_API_KEY");
+  const tieneGroq = esApiKeyValida(groqApiKey, "MY_GROQ_API_KEY");
+  const tieneOpenRouter = esApiKeyValida(openRouterApiKey, "MY_OPENROUTER_API_KEY");
+  const tieneClaveOpenAI = esApiKeyValida(openaiApiKey, "MY_OPENAI_API_KEY");
+  const openaiCreditosDeshabilitadosPorEnv = (process.env.OPENAI_HAS_CREDITS || "").trim().toLowerCase() === "false" || (process.env.OPENAI_DISABLED || "").trim().toLowerCase() === "true";
+  const tieneOpenAI = tieneClaveOpenAI && !openaiSinCreditosDetectado && !openaiCreditosDeshabilitadosPorEnv;
+  const validarOCaer = (parsed, label) => {
+    const normalized = normalizarResultadoInicialJardin(parsed, input, baseContingencia);
+    const check = validarDocumentoCurricularCompleto(normalized);
+    if (!check.valido) {
+      console.warn(`[Inicial Ciclo II] Respuesta de ${label} incompleta:`, check.errores);
+      return null;
+    }
+    return normalized;
+  };
+  if (tieneGemini) {
+    const ac = new AbortController();
+    try {
+      const genAI = new GoogleGenAI({
+        apiKey: geminiApiKey,
+        httpOptions: { headers: { "User-Agent": "aistudio-build" } }
+      });
+      const response = await ejecutarConTimeout(
+        genAI.models.generateContent({
+          model: MODELO_PRINCIPAL_GEMINI,
+          contents: prompt,
+          config: {
+            systemInstruction: SYSTEM_INSTRUCTION_INICIAL_CICLO_II,
+            thinkingConfig: { thinkingLevel: ThinkingLevel.LOW },
+            responseMimeType: "application/json",
+            abortSignal: ac.signal
+          }
+        }),
+        TIMEOUT_GEMINI_NIVEL_1_MS,
+        `Gemini (${MODELO_PRINCIPAL_GEMINI})`,
+        ac
+      );
+      if (response.text) {
+        const ok = validarOCaer(extraerJsonDeRespuestaIA(response.text), "Gemini");
+        if (ok) return { documento: ok, advertencias };
+      }
+    } catch (err) {
+      if (!ac.signal.aborted) ac.abort();
+      registrarErrorProveedorConsola("GEMINI", MODELO_PRINCIPAL_GEMINI, err);
+    }
+  }
+  if (tieneGroq) {
+    const groqClient = new OpenAI({
+      apiKey: groqApiKey,
+      baseURL: GROQ_BASE_URL,
+      timeout: TIMEOUT_GROQ_POR_MODELO_MS,
+      maxRetries: 0,
+      fetch: (...args) => globalThis.fetch(...args)
+    });
+    for (const modeloGroq of MODELOS_GROQ_NIVEL_2) {
+      const ac = new AbortController();
+      try {
+        const completion = await ejecutarConTimeout(
+          groqClient.chat.completions.create(
+            {
+              model: modeloGroq,
+              messages: [
+                { role: "system", content: SYSTEM_INSTRUCTION_INICIAL_CICLO_II },
+                { role: "user", content: prompt }
+              ],
+              temperature: 0.4,
+              max_tokens: 6144,
+              response_format: { type: "json_object" }
+            },
+            { signal: ac.signal }
+          ),
+          TIMEOUT_GROQ_POR_MODELO_MS,
+          `Groq (${modeloGroq})`,
+          ac
+        );
+        const rawText = completion.choices?.[0]?.message?.content;
+        if (rawText) {
+          const ok = validarOCaer(extraerJsonDeRespuestaIA(rawText), `Groq (${modeloGroq})`);
+          if (ok) return { documento: ok, advertencias };
+        }
+      } catch (err) {
+        if (!ac.signal.aborted) ac.abort();
+        registrarErrorProveedorConsola("GROQ", modeloGroq, err);
+      }
+    }
+  }
+  if (tieneOpenRouter) {
+    const openRouterHeaders = {
+      "HTTP-Referer": process.env.APP_URL || "http://localhost:3000",
+      "X-Title": "NEXUS Planificador Inicial Ciclo II"
+    };
+    const openRouterClient = new OpenAI({
+      apiKey: openRouterApiKey,
+      baseURL: OPENROUTER_BASE_URL,
+      timeout: TIMEOUT_OPENROUTER_MS,
+      maxRetries: 0,
+      defaultHeaders: openRouterHeaders,
+      fetch: (...args) => globalThis.fetch(...args)
+    });
+    for (const modelo of MODELOS_OPENROUTER_NIVEL_3) {
+      const ac = new AbortController();
+      try {
+        const completion = await ejecutarConTimeout(
+          openRouterClient.chat.completions.create(
+            {
+              model: modelo,
+              messages: [
+                { role: "system", content: SYSTEM_INSTRUCTION_INICIAL_CICLO_II },
+                { role: "user", content: prompt }
+              ],
+              temperature: 0.4,
+              max_tokens: 4096
+            },
+            { signal: ac.signal, headers: openRouterHeaders }
+          ),
+          TIMEOUT_OPENROUTER_MS,
+          `OpenRouter (${modelo})`,
+          ac
+        );
+        const rawText = completion.choices?.[0]?.message?.content;
+        if (rawText) {
+          const ok = validarOCaer(extraerJsonDeRespuestaIA(rawText), `OpenRouter (${modelo})`);
+          if (ok) return { documento: ok, advertencias };
+        }
+      } catch (err) {
+        if (!ac.signal.aborted) ac.abort();
+        registrarErrorProveedorConsola("OPENROUTER", modelo, err);
+      }
+    }
+  }
+  if (tieneOpenAI) {
+    const ac = new AbortController();
+    try {
+      const openaiClient = new OpenAI({
+        apiKey: openaiApiKey,
+        timeout: TIMEOUT_OPENAI_MS,
+        maxRetries: 0,
+        fetch: (...args) => globalThis.fetch(...args)
+      });
+      const completion = await ejecutarConTimeout(
+        openaiClient.chat.completions.create(
+          {
+            model: OPENAI_MODEL,
+            messages: [
+              { role: "system", content: SYSTEM_INSTRUCTION_INICIAL_CICLO_II },
+              { role: "user", content: prompt }
+            ],
+            response_format: { type: "json_object" }
+          },
+          { signal: ac.signal }
+        ),
+        TIMEOUT_OPENAI_MS,
+        `OpenAI (${OPENAI_MODEL})`,
+        ac
+      );
+      const rawText = completion.choices?.[0]?.message?.content;
+      if (rawText) {
+        const ok = validarOCaer(extraerJsonDeRespuestaIA(rawText), `OpenAI (${OPENAI_MODEL})`);
+        if (ok) return { documento: ok, advertencias };
+      }
+    } catch (err) {
+      if (!ac.signal.aborted) ac.abort();
+      if (esErrorSinCreditosOpenAI(err)) openaiSinCreditosDetectado = true;
+      registrarErrorProveedorConsola("OPENAI", OPENAI_MODEL, err);
+    }
+  }
+  console.warn("[Inicial Ciclo II] Utilizando contingencia local determinista exclusiva de Educaci\xF3n Inicial.");
+  return {
+    documento: baseContingencia,
+    advertencias: [
+      ...advertencias,
+      "Se emple\xF3 la contingencia pedag\xF3gica local de Educaci\xF3n Inicial (Ciclo II) porque no hubo respuesta v\xE1lida de los proveedores externos de IA."
+    ]
+  };
+}
 async function POST(request) {
   try {
     const body = await request.json();
@@ -46491,6 +49486,31 @@ async function POST(request) {
           data: documento2,
           planificacionContexto,
           advertencias: [...validacionCtx.advertencias, ...checkSalida.advertencias]
+        },
+        { status: 200 }
+      );
+    }
+    if (esSolicitudInicialCicloII(body)) {
+      const validacionJardin = validarPayloadInicialJardin(body);
+      if (!validacionJardin.valido || !validacionJardin.datos) {
+        return Response.json(
+          {
+            ok: false,
+            success: false,
+            error: "Datos de planificaci\xF3n de Jard\xEDn (Inicial Ciclo II) incompletos o inv\xE1lidos.",
+            detalles: validacionJardin.errores
+          },
+          { status: 400 }
+        );
+      }
+      const { documento: documento2, advertencias } = await generarDocumentoInicialJardinCore(validacionJardin.datos);
+      return Response.json(
+        {
+          ok: true,
+          success: true,
+          documento: documento2,
+          data: documento2,
+          advertencias: Array.from(/* @__PURE__ */ new Set([...validacionJardin.advertencias, ...advertencias]))
         },
         { status: 200 }
       );
@@ -46556,6 +49576,8 @@ var init_route = __esm({
     init_context_planning_validator();
     init_context_planning_prompt();
     init_catalog_adapter();
+    init_jardin_planning_validator();
+    init_inicial_jardin_prompt();
     MODELO_PRINCIPAL_GEMINI = "gemini-3.8-flash";
     MODELOS_GEMINI_NIVEL_1 = ["gemini-3.8-flash"];
     GROQ_BASE_URL = "https://api.groq.com/openai/v1";
@@ -50405,6 +53427,43 @@ async function startServer() {
           data: documento2,
           planificacionContexto,
           advertencias: [...validacionCtx.advertencias, ...verificacionCtx.advertencias]
+        });
+        return;
+      }
+      const bodyRec = req.body && typeof req.body === "object" ? req.body : {};
+      const nivelReq = String(bodyRec.nivel || bodyRec.nivelEducativo || "").trim().toLowerCase();
+      const cicloReq = String(bodyRec.ciclo || "").trim().toUpperCase().replace(/^CICLO\s*/i, "");
+      if (nivelReq === "inicial" && (cicloReq === "II" || Boolean(bodyRec.seleccionCurricularInicial))) {
+        const validacionJardin = routeMod.validarPayloadInicialJardin(req.body);
+        if (!validacionJardin.valido || !validacionJardin.datos) {
+          res.status(400).json({
+            ok: false,
+            success: false,
+            error: "Datos de planificaci\xF3n de Jard\xEDn (Inicial Ciclo II) incompletos o inv\xE1lidos.",
+            detalles: validacionJardin.errores
+          });
+          return;
+        }
+        const { documento: documento2, advertencias } = await routeMod.generarDocumentoInicialJardinCore(
+          validacionJardin.datos
+        );
+        const verificacionJardin = routeMod.validarDocumentoCurricularCompleto(documento2);
+        if (!verificacionJardin.valido) {
+          res.status(422).json({
+            ok: false,
+            success: false,
+            code: "CURRICULAR_VALIDATION_FAILED",
+            error: "El documento generado no cumpli\xF3 la integridad estructural de Inicial \u2014 Ciclo II.",
+            detalles: verificacionJardin.errores
+          });
+          return;
+        }
+        res.status(200).json({
+          ok: true,
+          success: true,
+          documento: documento2,
+          data: documento2,
+          advertencias: Array.from(/* @__PURE__ */ new Set([...validacionJardin.advertencias, ...advertencias]))
         });
         return;
       }

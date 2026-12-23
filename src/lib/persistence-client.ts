@@ -253,7 +253,10 @@ export function extractProjectDocuments(
     seen.add(doc.id);
 
     const docType =
-      doc.tipoDocumento === 'PCA' || doc.tipoDocumento === 'UNIDAD' || doc.tipoDocumento === 'SESION'
+      doc.tipoDocumento === 'PCA' ||
+      doc.tipoDocumento === 'UNIDAD' ||
+      doc.tipoDocumento === 'SESION' ||
+      doc.tipoDocumento === 'PLANIFICACION_CONTEXTO'
         ? doc.tipoDocumento
         : 'PCA';
 
@@ -318,7 +321,10 @@ export function rehydrateFromRemote(
               nivelEducativo: normalizeLevel(
                 remoteDoc.content.nivelEducativo || remoteDoc.educationalLevel || proyecto.parametrosBase?.nivel
               ),
-              tipoDocumento: remoteDoc.documentType || remoteDoc.content.tipoDocumento,
+              tipoDocumento:
+                remoteDoc.content.tipoDocumento === 'PLANIFICACION_CONTEXTO'
+                  ? 'PLANIFICACION_CONTEXTO'
+                  : remoteDoc.documentType || remoteDoc.content.tipoDocumento,
             } as DocumentoCurricularCNEB)
           : undefined;
 

@@ -649,7 +649,7 @@ export function VistaPlanificacionContextoInicial({
       </section>
 
       {/* Única nota discreta sobre el estado del catálogo oficial en el apartado de referencias */}
-      {plan.catalogMeta.status === 'pending-extraction' && (
+      {plan.catalogMeta.status !== 'verified' && (
         <footer className="border-t border-[#E5EAF3] pt-4">
           <div className="flex items-start gap-2 rounded-lg bg-[#F8FAFD] border border-[#E5EAF3] px-3.5 py-2.5 text-[11px] text-[#64748B]">
             <Info className="h-3.5 w-3.5 shrink-0 mt-0.5 text-[#94A3B8]" />

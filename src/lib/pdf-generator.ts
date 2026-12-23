@@ -200,7 +200,13 @@ export function construirMetadatosPropiedadesPDF(
 
   const defaultTitle = `[${documento.tipoDocumento}] ${info.areaCurricular} — ${info.gradoYSeccion} (${info.institucionEducativa})`;
   const defaultAuthor = `${info.docenteResponsable} · ${info.institucionEducativa} (${info.dre} / ${info.ugel})`;
-  const defaultSubject = `${etiquetaTipo} de Educación Primaria (${info.ciclo}) · Área: ${info.areaCurricular} · Periodo: ${info.periodoLectivo} · ${documento.codigoNormativo}`;
+  const nivelEtiqueta =
+    documento.nivelEducativo === 'Inicial'
+      ? 'Educación Inicial'
+      : documento.nivelEducativo === 'Secundaria'
+      ? 'Educación Secundaria'
+      : 'Educación Primaria';
+  const defaultSubject = `${etiquetaTipo} de ${nivelEtiqueta} (${info.ciclo}) · Área: ${info.areaCurricular} · Periodo: ${info.periodoLectivo} · ${documento.codigoNormativo}`;
   const defaultKeywords = [
     'Minedu Perú',
     'CNEB',
@@ -1031,7 +1037,7 @@ function construirInstanciaPDFPlanificacionContexto(
     ],
   });
 
-  if (plan.catalogMeta.status === 'pending-extraction') {
+  if (plan.catalogMeta.status !== 'verified') {
     y = (doc.lastAutoTable?.finalY ?? y + 20) + 4;
     autoTable(doc, {
       startY: y,

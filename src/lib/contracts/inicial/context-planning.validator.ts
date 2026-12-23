@@ -247,10 +247,10 @@ export function validateContextPlanningInicialV1(doc: unknown): ContextValidatio
         errores.push('Ningún propósito puede referenciar un catálogo distinto de CNEB-INICIAL.');
       }
       if (
-        d.catalogMeta?.status === 'pending-extraction' &&
+        d.catalogMeta?.status !== 'verified' &&
         prop.origenCatalogo === 'catalogo-verificado'
       ) {
-        errores.push('No se pueden marcar propósitos como "catalogo-verificado" mientras CNEB-INICIAL esté en pending-extraction.');
+        errores.push(`No se pueden marcar propósitos como "catalogo-verificado" mientras CNEB-INICIAL esté en ${d.catalogMeta?.status || 'estado no verificado'}.`);
       }
     }
   }

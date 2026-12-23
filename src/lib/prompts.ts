@@ -17,6 +17,7 @@ import {
 } from './cneb-catalog.ts';
 
 import type { ContextPlanningInicialV1 } from './contracts/inicial/context-planning.types.ts';
+import type { SeleccionCurricularInicialCicloII } from './contracts/inicial/jardin-planning.types.ts';
 
 export type TipoDocumentoCurricular = 'PCA' | 'UNIDAD' | 'SESION' | 'PLANIFICACION_CONTEXTO';
 
@@ -170,6 +171,8 @@ export interface DocumentoCurricularCNEB {
   };
   /** Contrato independiente exclusivo de Educación Inicial — Ciclo I (Cuna). */
   planificacionContexto?: ContextPlanningInicialV1;
+  /** Referencia curricular trazable exclusiva de Educación Inicial — Ciclo II (Jardín). */
+  seleccionCurricularInicial?: SeleccionCurricularInicialCicloII;
 }
 
 /**

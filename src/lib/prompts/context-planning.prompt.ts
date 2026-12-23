@@ -17,7 +17,7 @@ PRINCIPIOS OBLIGATORIOS (CUMPLE TODOS SIN EXCEPCIÓN):
 5. Considera los momentos de cuidado (alimentación, higiene/cambio de pañal, descanso/sueño, vestido, acogida) como momentos privilegiados con intención pedagógica, vínculo afectivo y anticipación respetuosa.
 6. Describe un acompañamiento adulto sensible, disponible, atento, que observa antes de intervenir, verbaliza con calma y sostiene emocionalmente.
 7. Incluye la diversidad del grupo mixto de edades en meses cuando corresponda. No uses "Ciclo III", "Ciclo IV", "Ciclo V", "Ciclo VI", "Ciclo VII" ni referencias a Primaria.
-8. PROHIBIDO inventar códigos, competencias, capacidades, estándares o desempeños oficiales del MINEDU. Mientras el catálogo CNEB-INICIAL esté en estado "pending-extraction", redacta los propósitos como intencionalidad/observación pedagógica contextual con "origenCatalogo": "pendiente-extraccion" (o "observacion-docente") y deja claros los campos oficiales opcionales sin inventarlos.
+8. PROHIBIDO inventar códigos, competencias, capacidades, estándares o desempeños oficiales del MINEDU. Mientras el catálogo CNEB-INICIAL no esté en estado "verified", redacta los propósitos como intencionalidad/observación pedagógica contextual con "origenCatalogo": "pendiente-extraccion" (o "observacion-docente") y deja claros los campos oficiales opcionales sin inventarlos.
 9. Incluye revisión y reajuste continuo del contexto en función de lo que se siga observando.
 10. Responde ÚNICAMENTE con un objeto JSON válido que respete exactamente la estructura ContextPlanningInicialV1 solicitada.`;
 
@@ -27,7 +27,7 @@ export function buildContextPlanningPrompt(input: ContextPlanningInputInicialV1)
 
   const catalogBlock = catalog.isReady
     ? `Catálogo verificado disponible (${catalog.catalogId} v${catalog.version}). Utiliza únicamente referencias seleccionadas por el docente.`
-    : `ATENCIÓN: El catálogo oficial ${catalog.catalogId} v${catalog.version} se encuentra en estado "pending-extraction" (extracción oficial pendiente). NO inventes textos, códigos ni competencias oficiales del MINEDU. Marca "origenCatalogo": "pendiente-extraccion" o "observacion-docente", y omite competencias/capacidades/estándares/desempeños oficiales inventados.`;
+    : `ATENCIÓN: El catálogo oficial ${catalog.catalogId} v${catalog.version} se encuentra en estado "${catalog.status}" (auditoría visual del PDF oficial pendiente). NO inventes textos, códigos ni competencias oficiales del MINEDU. Marca "origenCatalogo": "pendiente-extraccion" o "observacion-docente", y omite competencias/capacidades/estándares/desempeños oficiales inventados.`;
 
   const fechaHoy = new Date().toLocaleDateString('es-PE');
 
@@ -39,7 +39,7 @@ ${catalogBlock}
 REGLAS DE ALINEACIÓN CURRICULAR:
 - Si el docente seleccionó referencias en "referenciasCatalogoSeleccionadas", consérvalas como trazabilidad en los propósitos pertinentes mediante catalogRef, competenciaReferencia y/o capacidadesReferencia.
 - Cada referencia mantiene exactamente catalogId, catalogVersion, status, itemId, itemType y label recibidos. No inventes identificadores ni cambies el estado.
-- Mientras status sea "pending-extraction", el nombre seleccionado sirve como referencia preliminar para orientar la observación, pero NO afirmes que el estándar o desempeño está validado ni completes textos oficiales ausentes.
+- Mientras status no sea "verified", el nombre seleccionado sirve como referencia preliminar para orientar la observación, pero NO afirmes que el estándar o desempeño está validado ni completes textos oficiales ausentes.
 - No generes desempeños por edad cuando no estén disponibles y verificados en el catálogo. No deduzcas desempeños a partir de ejemplos.
 - Si una referencia no guarda relación con los intereses y necesidades observados, no la fuerces: explica la falta de correspondencia en notasDocente o deja el propósito como observación contextual.
 
@@ -264,7 +264,7 @@ export function construirContingenciaPlanificacionContexto(
       catalogVersion: catalog.version,
       status: catalog.status,
       avisoCatalogo:
-        'Catálogo oficial CNEB-INICIAL pendiente de extracción verificada en NEXUS. Los propósitos se registran como intencionalidad pedagógica contextual sin inventar competencias, capacidades, estándares ni desempeños oficiales.',
+        'Catálogo oficial CNEB-INICIAL extraído del texto fuente del Programa Curricular y pendiente de auditoría visual del PDF original. Los propósitos se registran como intencionalidad pedagógica contextual sin inventar competencias, capacidades, estándares ni desempeños oficiales.',
     },
     caracterizacionGrupo: {
       descripcionGeneral: input.caracteristicasGrupo,

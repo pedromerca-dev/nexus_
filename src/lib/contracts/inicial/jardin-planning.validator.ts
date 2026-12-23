@@ -1,0 +1,206 @@
+import {
+  getInicialAreaByIdOrName,
+  getInicialCatalogRefMeta,
+  getInicialCompetencyById,
+  getInicialPerformanceAbsences,
+  getInicialPerformancesByAge,
+  normalizeInicialCycleIIAge,
+  validateInicialSelection,
+} from '../../catalogs/inicial/catalog.adapter.ts';
+import type {
+  JardinCompetencySelectionV1,
+  JardinPlanningInputV1,
+  TipoDocumentoJardin,
+} from './jardin-planning.types.ts';
+
+export interface JardinValidationResult {
+  valido: boolean;
+  errores: string[];
+  advertencias: string[];
+  datos?: JardinPlanningInputV1;
+}
+
+const VALID_DOC_TYPES = new Set<TipoDocumentoJardin>(['PCA', 'UNIDAD', 'SESION']);
+const FORBIDDEN_PRIMARIA_REGEX = /cneb-primaria|r\.m\.\s*649/i;
+
+function str(value: unknown): string {
+  return typeof value === 'string' ? value.trim() : '';
+}
+
+export function validateJardinPlanningPayload(body: unknown): JardinValidationResult {
+  const errores: string[] = [];
+  const advertencias: string[] = [];
+
+  if (!body || typeof body !== 'object') {
+    return { valido: false, errores: ['El payload de Jardín (Ciclo II) debe ser un objeto JSON válido.'], advertencias };
+  }
+
+  const raw = body as Record<string, unknown>;
+  const rawType = str(raw.tipoDocumento).toUpperCase() as TipoDocumentoJardin;
+  if (!VALID_DOC_TYPES.has(rawType)) {
+    errores.push('Tipo de documento inválido para Jardín (Ciclo II). Usa PCA, UNIDAD o SESION.');
+  }
+
+  const rawCiclo = str(raw.ciclo).toUpperCase().replace(/^CICLO\s*/i, '');
+  if (rawCiclo && rawCiclo !== 'II') {
+    errores.push('El configurador de Jardín es exclusivo del Ciclo II (3, 4 y 5 años).');
+  }
+
+  const edadRaw = str(raw.edad || raw.grado);
+  const edad = normalizeInicialCycleIIAge(edadRaw);
+  if (!edad) {
+    errores.push('Selecciona una edad válida para Jardín (Ciclo II): 3 años, 4 años o 5 años.');
+  }
+
+  const areaInput = str(raw.areaId || raw.area);
+  const area = areaInput ? getInicialAreaByIdOrName('II', areaInput) : null;
+  if (!area) {
+    errores.push(`El área "${areaInput || '(vacía)'}" no pertenece al catálogo CNEB-INICIAL Ciclo II.`);
+  }
+
+  const periodo = str(raw.periodo);
+  if (periodo.length < 3) {
+    errores.push('El periodo de planificación es obligatorio.');
+  }
+
+  const necesidades = str(raw.necesidadesAprendizaje || raw.diagnostico);
+  if (necesidades.length < 15) {
+    errores.push('Describe las necesidades de aprendizaje del grupo (mínimo 15 caracteres).');
+  }
+
+  const contexto = str(raw.contexto);
+  if (contexto.length < 15) {
+    errores.push('Describe el contexto del aula/comunidad (mínimo 15 caracteres).');
+  }
+
+  if (FORBIDDEN_PRIMARIA_REGEX.test(JSON.stringify(raw))) {
+    errores.push('No se permiten referencias al catálogo de Primaria en Educación Inicial Ciclo II.');
+  }
+
+  const selRaw =
+    raw.seleccionCurricularInicial && typeof raw.seleccionCurricularInicial === 'object'
+      ? (raw.seleccionCurricularInicial as Record<string, unknown>)
+      : null;
+
+  const rawCompetencies = Array.isArray(selRaw?.competencies) ? selRaw!.competencies : [];
+  const rawTransversals = Array.isArray(selRaw?.transversalCompetencyIds)
+    ? (selRaw!.transversalCompetencyIds as unknown[]).map((x) => str(x)).filter(Boolean)
+    : [];
+
+  if (selRaw?.catalogId && selRaw.catalogId !== 'CNEB-INICIAL') {
+    errores.push('La selección curricular de Jardín debe provenir exclusivamente de CNEB-INICIAL.');
+  }
+
+  if (area && edad) {
+    const selValidation = validateInicialSelection({
+      cycle: 'II',
+      areaIdOrName: area.id,
+      age: edad,
+      competencies: rawCompetencies.map((c) => {
+        const obj = (c || {}) as Record<string, unknown>;
+        return {
+          competencyId: str(obj.competencyId),
+          capacities: Array.isArray(obj.capacities) ? obj.capacities.map((x) => str(x)).filter(Boolean) : [],
+        };
+      }),
+      transversalCompetencyIds: rawTransversals,
+    });
+    errores.push(...selValidation.errors);
+    advertencias.push(...selValidation.warnings);
+  }
+
+  if (errores.length > 0 || !area || !edad) {
+    return { valido: false, errores, advertencias };
+  }
+
+  const meta = getInicialCatalogRefMeta();
+  const normalizedCompetencies: JardinCompetencySelectionV1[] = rawCompetencies.map((c) => {
+    const obj = c as Record<string, unknown>;
+    const compId = str(obj.competencyId);
+    const comp = getInicialCompetencyById(compId)!;
+    const requestedCaps = Array.isArray(obj.capacities)
+      ? obj.capacities.map((x) => str(x)).filter(Boolean)
+      : [];
+    const caps =
+      requestedCaps.length > 0
+        ? comp.capacities
+            .filter((cap) => requestedCaps.includes(cap.id) || requestedCaps.includes(cap.name))
+            .map((cap) => cap.name)
+        : comp.capacities.map((cap) => cap.name);
+
+    const perfs = getInicialPerformancesByAge(comp.id, edad).map((p) => ({
+      text: p.text,
+      ...(p.example ? { example: p.example } : {}),
+      ...(p.printedPage ? { printedPage: p.printedPage } : {}),
+      ...(p.pdfPage !== undefined ? { pdfPage: p.pdfPage } : {}),
+    }));
+    const absences = getInicialPerformanceAbsences(comp.id, edad);
+
+    return {
+      catalogId: 'CNEB-INICIAL',
+      catalogVersion: meta.catalogVersion,
+      cycle: 'II',
+      areaId: area.id,
+      competencyId: comp.id,
+      competencyName: comp.name,
+      age: edad,
+      capacities: caps,
+      standardText: comp.standard?.text ?? null,
+      performances: perfs,
+      ...(perfs.length === 0 && absences[0]?.note ? { sourceAbsenceNote: absences[0].note } : {}),
+    };
+  });
+
+  const detRaw =
+    raw.detallesDocumento && typeof raw.detallesDocumento === 'object'
+      ? (raw.detallesDocumento as Record<string, unknown>)
+      : undefined;
+
+  const datos: JardinPlanningInputV1 = {
+    tipoDocumento: rawType,
+    nivel: 'Inicial',
+    ciclo: 'II',
+    servicio: 'Jardín',
+    edad,
+    areaId: area.id,
+    area: area.name,
+    periodo,
+    contexto,
+    necesidadesAprendizaje: necesidades,
+    institucion: str(raw.institucion) || 'I.E.I. de Educación Inicial',
+    dre: str(raw.dre) || 'DRE correspondiente',
+    ugel: str(raw.ugel) || 'UGEL correspondiente',
+    docente: str(raw.docente) || 'Docente de aula',
+    director: str(raw.director) || 'Dirección de la I.E.I.',
+    ...(detRaw
+      ? {
+          detallesDocumento: {
+            ...(str(detRaw.titulo) ? { titulo: str(detRaw.titulo) } : {}),
+            ...(str(detRaw.situacionSignificativa) ? { situacionSignificativa: str(detRaw.situacionSignificativa) } : {}),
+            ...(str(detRaw.proposito) ? { proposito: str(detRaw.proposito) } : {}),
+            ...(str(detRaw.duracion) ? { duracion: str(detRaw.duracion) } : {}),
+            ...(str(detRaw.producto) ? { producto: str(detRaw.producto) } : {}),
+            ...(str(detRaw.criteriosEvaluacion) ? { criteriosEvaluacion: str(detRaw.criteriosEvaluacion) } : {}),
+            ...(str(detRaw.evidencia) ? { evidencia: str(detRaw.evidencia) } : {}),
+            ...(str(detRaw.instrumento) ? { instrumento: str(detRaw.instrumento) } : {}),
+            ...(str(detRaw.recursos) ? { recursos: str(detRaw.recursos) } : {}),
+          },
+        }
+      : {}),
+    seleccionCurricularInicial: {
+      catalogId: 'CNEB-INICIAL',
+      catalogVersion: meta.catalogVersion,
+      catalogStatus: meta.status,
+      cycle: 'II',
+      service: 'Jardín',
+      age: edad,
+      areaId: area.id,
+      areaName: area.name,
+      competencies: normalizedCompetencies,
+      transversalCompetencyIds: rawTransversals,
+    },
+    ...(str(raw.instruccionRegeneracion) ? { instruccionRegeneracion: str(raw.instruccionRegeneracion) } : {}),
+  };
+
+  return { valido: true, errores: [], advertencias, datos };
+}

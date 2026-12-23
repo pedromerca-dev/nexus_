@@ -111,6 +111,11 @@ import { ModalRetroalimentacionObligatoria } from './components/ModalRetroalimen
 import { ModalConfiguradorCurricular } from './components/ModalConfiguradorCurricular';
 import { ModalPlanificacionContextoInicial } from './components/ModalPlanificacionContextoInicial';
 import { PanelCurricularInicialJardin } from './components/PanelCurricularInicialJardin';
+import { ModalPlanificacionInicialJardin } from './components/ModalPlanificacionInicialJardin';
+import type {
+  JardinPlanningInputV1,
+  TipoDocumentoJardin,
+} from '../../lib/contracts/inicial/jardin-planning.types';
 import { ModalSeleccionProyectoRama } from './components/ModalSeleccionProyectoRama';
 import type { ContextPlanningInputInicialV1 } from '../../lib/contracts/inicial/context-planning.types';
 import { NexusLogo } from './components/NexusLogo';
@@ -374,6 +379,9 @@ export default function PlanificadorCurricularPage() {
   const [modalConfiguradorAbierto, setModalConfiguradorAbierto] = useState<boolean>(false);
   const [tareaEnfoqueModal, setTareaEnfoqueModal] = useState<'pca' | 'unidad' | 'sesion' | null>('pca');
   const [modalSeleccionRama, setModalSeleccionRama] = useState<'unidad' | 'sesion' | null>(null);
+  const [modalInicialJardinAbierto, setModalInicialJardinAbierto] = useState<boolean>(false);
+  const [tipoInicialJardin, setTipoInicialJardin] = useState<TipoDocumentoJardin>('PCA');
+  const [panelExploradorJardinAbierto, setPanelExploradorJardinAbierto] = useState<boolean>(false);
 
   // 3. Estado Conversacional, Carga Interactiva (isGenerating) y Control de Multitarea
   const [promptChatInput, setPromptChatInput] = useState<string>('');
@@ -1108,6 +1116,15 @@ export default function PlanificadorCurricularPage() {
       mostrarAvisoBloqueoMultitarea();
       return;
     }
+    if (nivel === 'Inicial' && cicloInicial === 'II') {
+      setTipoInicialJardin('PCA');
+      setModalInicialJardinAbierto(true);
+      return;
+    }
+    if (nivel === 'Inicial' && cicloInicial === 'I') {
+      setModalPlanificacionContextoAbierto(true);
+      return;
+    }
     setTareaEnfoqueModal('pca');
     setModalConfiguradorAbierto(true);
   };
@@ -1117,6 +1134,15 @@ export default function PlanificadorCurricularPage() {
       mostrarAvisoBloqueoMultitarea();
       return;
     }
+    if (nivel === 'Inicial' && cicloInicial === 'II') {
+      setTipoInicialJardin('UNIDAD');
+      setModalInicialJardinAbierto(true);
+      return;
+    }
+    if (nivel === 'Inicial' && cicloInicial === 'I') {
+      setModalPlanificacionContextoAbierto(true);
+      return;
+    }
     setTareaEnfoqueModal('unidad');
     setModalConfiguradorAbierto(true);
   };
@@ -1124,6 +1150,15 @@ export default function PlanificadorCurricularPage() {
   const handleAbrirConfiguradorSesion = () => {
     if (isGenerating) {
       mostrarAvisoBloqueoMultitarea();
+      return;
+    }
+    if (nivel === 'Inicial' && cicloInicial === 'II') {
+      setTipoInicialJardin('SESION');
+      setModalInicialJardinAbierto(true);
+      return;
+    }
+    if (nivel === 'Inicial' && cicloInicial === 'I') {
+      setModalPlanificacionContextoAbierto(true);
       return;
     }
     setTareaEnfoqueModal('sesion');
@@ -1870,6 +1905,118 @@ export default function PlanificadorCurricularPage() {
     }
   };
 
+  const handleGenerarDocumentoInicialJardin = async (payload: JardinPlanningInputV1) => {
+    if (isGenerating || bloqueoRetroalimentacionActivo) return;
+    setErrorNotificacion(null);
+    setIsGenerating(true);
+    setProgresoGeneracionTexto(
+      `Generando ${payload.tipoDocumento} — Jardín (Inicial · Ciclo II · ${payload.edad})…`
+    );
+    try {
+      const response = await fetch('/api/generar-documento', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        credentials: 'include',
+        body: JSON.stringify(payload),
+      });
+      const json = await response.json().catch(() => ({}));
+      if (!response.ok || !json?.ok || !json?.documento) {
+        throw new Error(
+          json?.detalles?.join(' · ') ||
+            json?.error ||
+            'No se pudo generar la planificación de Jardín (Inicial · Ciclo II).'
+        );
+      }
+
+      const docJardin = json.documento as DocumentoCurricularCNEB;
+      docJardin.nivelEducativo = 'Inicial';
+      docJardin.tipoDocumento = payload.tipoDocumento;
+
+      const nuevoProyectoId = `proj-jardin-${payload.tipoDocumento.toLowerCase()}-${Date.now()}`;
+      const horaActual = new Date().toLocaleTimeString('es-PE', {
+        hour: '2-digit',
+        minute: '2-digit',
+      });
+      const parametrosJardin: ParametrosPlanificacionCNEB = {
+        tipoDocumento: payload.tipoDocumento,
+        nivel: 'Inicial',
+        grado: payload.edad,
+        area: payload.area,
+        periodo: payload.periodo,
+        diagnostico: payload.necesidadesAprendizaje,
+        contexto: payload.contexto,
+        institucion: payload.institucion,
+        dre: payload.dre,
+        ugel: payload.ugel,
+        docente: payload.docente,
+        director: payload.director,
+      };
+      const etiqueta =
+        payload.tipoDocumento === 'PCA'
+          ? 'PCA · Jardín (Ciclo II)'
+          : payload.tipoDocumento === 'UNIDAD'
+            ? 'Unidad · Jardín (Ciclo II)'
+            : 'Sesión · Jardín (Ciclo II)';
+      const msgUsuario: MensajeChatCNEB = {
+        id: `msg-u-jar-${Date.now()}`,
+        rol: 'user',
+        contenidoTexto: `Generar ${payload.tipoDocumento} para ${payload.area} (${payload.edad} — Inicial · Ciclo II).`,
+        fecha: `Hoy, ${horaActual}`,
+      };
+      const msgAsistente: MensajeChatCNEB = {
+        id: `msg-a-jar-${Date.now() + 1}`,
+        rol: 'assistant',
+        contenidoTexto: `Aquí tienes tu ${payload.tipoDocumento} de ${payload.area} para ${payload.edad} (Inicial · Ciclo II - Jardín).${
+          Array.isArray(json.advertencias) && json.advertencias.length > 0
+            ? `\n\nAvisos curriculares:\n- ${json.advertencias.join('\n- ')}`
+            : ''
+        }`,
+        fecha: `Hoy, ${horaActual}`,
+        documento: docJardin,
+        etiquetaRama: etiqueta,
+      };
+      const nuevaConvJardin: ConversacionPlanificacion = {
+        id: nuevoProyectoId,
+        tituloSidebar: `${payload.tipoDocumento} Jardín — ${payload.area} (${payload.edad})`,
+        fechaActualizacion: new Date().toISOString(),
+        parametrosBase: parametrosJardin,
+        mensajes: [msgUsuario, msgAsistente],
+        ultimoDocumento: docJardin,
+      };
+
+      const nextHistorial = [nuevaConvJardin, ...historialRef.current];
+      const nextExpandidos = { ...proyectosExpandidos, [nuevoProyectoId]: true };
+      setHistorial(nextHistorial);
+      historialRef.current = nextHistorial;
+      setConversacionActivaId(nuevoProyectoId);
+      setProyectosExpandidos(nextExpandidos);
+      setDocumentoEnfocadoId(docJardin.id);
+      setModalInicialJardinAbierto(false);
+      setPanelDocumentoAbierto(true);
+      setPanelDocumentoExpandido(true);
+      setAsistenteAbierto(false);
+
+      registrarDocumentoNuevoConControlFeedback(docJardin);
+      await sincronizarDocumentoYWorkspace({
+        doc: docJardin,
+        proyecto: nuevaConvJardin,
+        nextHistorial,
+        nextConversacionActivaId: nuevoProyectoId,
+        nextDocumentoEnfocadoId: docJardin.id,
+        nextProyectosExpandidos: nextExpandidos,
+      });
+    } catch (err) {
+      setErrorNotificacion(
+        err instanceof Error
+          ? err.message
+          : 'No se pudo generar la planificación de Jardín (Inicial · Ciclo II).'
+      );
+    } finally {
+      setIsGenerating(false);
+      setProgresoGeneracionTexto(null);
+    }
+  };
+
   /**
    * Generar o Regenerar in-place una Unidad Didáctica específica (1 a 8)
    * usando la Matriz Maestra PCA y el contexto de unidades previas.
@@ -2257,6 +2404,107 @@ export default function PlanificadorCurricularPage() {
     const preservacion: ContextoPreservacionDocumento | undefined = documentoGuardado
       ? { base: documentoGuardado, editado: docActual }
       : undefined;
+
+    // Regeneración aislada para Educación Inicial — Ciclo II (Jardín) con preservación de ediciones manuales
+    if (
+      docActual.nivelEducativo === 'Inicial' &&
+      docActual.seleccionCurricularInicial &&
+      (docActual.tipoDocumento === 'PCA' ||
+        docActual.tipoDocumento === 'UNIDAD' ||
+        docActual.tipoDocumento === 'SESION')
+    ) {
+      const selIni = docActual.seleccionCurricularInicial;
+      const baseParams = conversacionActiva.parametrosBase;
+      const infoDoc = docActual.datosInformativos;
+      const payloadRegen: JardinPlanningInputV1 = {
+        tipoDocumento: docActual.tipoDocumento,
+        nivel: 'Inicial',
+        ciclo: 'II',
+        servicio: 'Jardín',
+        edad: selIni.age,
+        areaId: selIni.areaId,
+        area: selIni.areaName,
+        periodo: infoDoc?.periodoLectivo || baseParams.periodo || 'Año lectivo en curso',
+        contexto: baseParams.contexto || docActual.situacionSignificativa?.contextoReal || 'Contexto de aula de Educación Inicial Ciclo II (Jardín).',
+        necesidadesAprendizaje: baseParams.diagnostico || docActual.situacionSignificativa?.retoPedagogico || 'Necesidades de aprendizaje observadas en el aula.',
+        institucion: infoDoc?.institucionEducativa || baseParams.institucion || 'Institución Educativa Inicial',
+        dre: infoDoc?.dre || baseParams.dre || '',
+        ugel: infoDoc?.ugel || baseParams.ugel || '',
+        docente: infoDoc?.docenteResponsable || baseParams.docente || '',
+        director: infoDoc?.directorIE || baseParams.director || '',
+        seleccionCurricularInicial: selIni,
+        instruccionRegeneracion: instruccion,
+      };
+      setIsGenerating(true);
+      setErrorNotificacion(null);
+      setProgresoGeneracionTexto(`Actualizando ${docActual.tipoDocumento} — Jardín (Inicial · Ciclo II)...`);
+      const horaActual = new Date().toLocaleTimeString('es-PE', { hour: '2-digit', minute: '2-digit' });
+      try {
+        const response = await fetch('/api/generar-documento', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          credentials: 'include',
+          body: JSON.stringify(payloadRegen),
+        });
+        const json = await response.json().catch(() => ({}));
+        if (!response.ok || !json?.ok || !json?.documento) {
+          throw new Error(
+            json?.detalles?.join(' · ') ||
+              json?.error ||
+              'No se pudo actualizar la planificación de Jardín (Inicial · Ciclo II).'
+          );
+        }
+        const nuevoDocIni = json.documento as DocumentoCurricularCNEB;
+        nuevoDocIni.nivelEducativo = 'Inicial';
+        nuevoDocIni.tipoDocumento = docActual.tipoDocumento;
+        const { documento: docPreservado } = preservarEdicionesManuales(nuevoDocIni, preservacion);
+        const docFinal: DocumentoCurricularCNEB = {
+          ...docPreservado,
+          id: docActual.id,
+        };
+        const fechaISO = new Date().toISOString();
+        let proyectoActualizado: ConversacionPlanificacion | null = null;
+        const nextHistorial = historialRef.current.map((c) => {
+          if (c.id !== conversacionActiva.id) return c;
+          proyectoActualizado = {
+            ...c,
+            fechaActualizacion: fechaISO,
+            ultimoDocumento: docFinal,
+            mensajes: c.mensajes.map((m) =>
+              m.id === mensajeId
+                ? {
+                    ...m,
+                    contenidoTexto: `Aquí tienes tu ${docActual.tipoDocumento} de Jardín (Inicial · Ciclo II) actualizado y preservando tus ediciones manuales.`,
+                    fecha: `Hoy, ${horaActual}`,
+                    documento: docFinal,
+                  }
+                : m
+            ),
+          };
+          return proyectoActualizado;
+        });
+        setHistorial(nextHistorial);
+        historialRef.current = nextHistorial;
+        if (proyectoActualizado) {
+          await sincronizarDocumentoYWorkspace({
+            doc: docFinal,
+            proyecto: proyectoActualizado,
+            nextHistorial,
+          });
+        }
+        return true;
+      } catch (err) {
+        setErrorNotificacion(
+          err instanceof Error
+            ? err.message
+            : 'No se pudo regenerar la planificación de Jardín (Inicial · Ciclo II).'
+        );
+        return false;
+      } finally {
+        setIsGenerating(false);
+        setProgresoGeneracionTexto('');
+      }
+    }
 
     if (docActual.tipoDocumento === 'UNIDAD') {
       return await handleGenerarORegenerarUnidad(
@@ -3064,6 +3312,22 @@ export default function PlanificadorCurricularPage() {
                   else mostrarAvisoBloqueoRetroalimentacion();
                   return;
                 }
+                const proyecto = historialRef.current.find((item) => item.id === proyectoId);
+                if (proyecto?.parametrosBase.nivel === 'Inicial') {
+                  setNivel('Inicial');
+                  const esCuna =
+                    proyecto.parametrosBase.tipoDocumento === 'PLANIFICACION_CONTEXTO' ||
+                    /ciclo\s*i\b|cuna/i.test(String(proyecto.parametrosBase.grado || ''));
+                  if (esCuna) {
+                    setCicloInicial('I');
+                    setModalPlanificacionContextoAbierto(true);
+                  } else {
+                    setCicloInicial('II');
+                    setTipoInicialJardin('UNIDAD');
+                    setModalInicialJardinAbierto(true);
+                  }
+                  return;
+                }
                 setModalGeneracionRama(true);
                 setAccionPendienteDesdePlanificaciones({ tipo: 'unidad', proyectoId, unidadNumero });
                 handleSeleccionarProyecto(proyectoId);
@@ -3072,6 +3336,22 @@ export default function PlanificadorCurricularPage() {
                 if (isGenerating || bloqueoRetroalimentacionActivo) {
                   if (isGenerating) mostrarAvisoBloqueoMultitarea();
                   else mostrarAvisoBloqueoRetroalimentacion();
+                  return;
+                }
+                const proyecto = historialRef.current.find((item) => item.id === proyectoId);
+                if (proyecto?.parametrosBase.nivel === 'Inicial') {
+                  setNivel('Inicial');
+                  const esCuna =
+                    proyecto.parametrosBase.tipoDocumento === 'PLANIFICACION_CONTEXTO' ||
+                    /ciclo\s*i\b|cuna/i.test(String(proyecto.parametrosBase.grado || ''));
+                  if (esCuna) {
+                    setCicloInicial('I');
+                    setModalPlanificacionContextoAbierto(true);
+                  } else {
+                    setCicloInicial('II');
+                    setTipoInicialJardin('SESION');
+                    setModalInicialJardinAbierto(true);
+                  }
                   return;
                 }
                 setModalGeneracionRama(true);
@@ -3147,6 +3427,15 @@ export default function PlanificadorCurricularPage() {
                       );
                     })}
                   </div>
+                )}
+                {nivel === 'Inicial' && cicloInicial === 'II' && (
+                  <button
+                    type="button"
+                    onClick={() => setPanelExploradorJardinAbierto(true)}
+                    className="rounded-xl border border-[#7654E8]/30 bg-[#7654E8]/8 px-3 py-1.5 text-xs font-semibold text-[#5935D8] hover:bg-[#7654E8]/15 transition cursor-pointer"
+                  >
+                    Ver catálogo Ciclo II
+                  </button>
                 )}
               </div>
 
@@ -3788,19 +4077,31 @@ export default function PlanificadorCurricularPage() {
       />
 
       {/* MODAL INDEPENDIENTE: PLANIFICACIÓN DE CONTEXTO — EDUCACIÓN INICIAL, CICLO I (CUNA) */}
-      {cicloInicial === 'I' ? (
-        <ModalPlanificacionContextoInicial
-          open={modalPlanificacionContextoAbierto}
-          isGenerating={isGenerating}
-          onClose={() => setModalPlanificacionContextoAbierto(false)}
-          onSubmit={handleGenerarPlanificacionContexto}
-        />
-      ) : (
-        <PanelCurricularInicialJardin
-          open={modalPlanificacionContextoAbierto}
-          onClose={() => setModalPlanificacionContextoAbierto(false)}
-        />
-      )}
+      <ModalPlanificacionContextoInicial
+        open={modalPlanificacionContextoAbierto}
+        isGenerating={isGenerating}
+        onClose={() => setModalPlanificacionContextoAbierto(false)}
+        onSubmit={handleGenerarPlanificacionContexto}
+      />
+
+      {/* MODAL INDEPENDIENTE: JARDÍN — EDUCACIÓN INICIAL, CICLO II (PCA / UNIDAD / SESIÓN) */}
+      <ModalPlanificacionInicialJardin
+        abierto={modalInicialJardinAbierto}
+        tipoInicial={tipoInicialJardin}
+        isGenerating={isGenerating}
+        onCerrar={() => setModalInicialJardinAbierto(false)}
+        onGenerar={handleGenerarDocumentoInicialJardin}
+      />
+
+      {/* EXPLORADOR CURRICULAR — EDUCACIÓN INICIAL, CICLO II (JARDÍN) */}
+      <PanelCurricularInicialJardin
+        open={panelExploradorJardinAbierto}
+        onClose={() => setPanelExploradorJardinAbierto(false)}
+        onPlanificar={() => {
+          setTipoInicialJardin('PCA');
+          setModalInicialJardinAbierto(true);
+        }}
+      />
 
       {/* MODAL PARA SELECCIONAR PROYECTO O CREAR NUEVO PARA UNIDADES/SESIONES */}
       <ModalSeleccionProyectoRama

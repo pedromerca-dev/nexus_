@@ -1,53 +1,53 @@
 {
   "catalogId": "CNEB-INICIAL",
-  "version": "0.2.0-audit",
+  "version": "1.8.0-extracted-audit",
   "overallStatus": "incomplete-not-production-verified",
   "sourceDocumentVerified": true,
   "checks": [
     {
       "id": "source-identity",
       "status": "verified",
-      "evidence": "Cubierta del PDF: MINEDU 2017; RM 281-2016-ED; modificación RM 159-2017-ED; primera edición marzo 2017."
+      "evidence": "MINEDU 2017; RM 281-2016-ED; modificación RM 159-2017-ED; primera edición marzo 2017."
     },
     {
       "id": "cycle-area-counts",
       "status": "verified-at-structure-level",
-      "evidence": "Mapa de organización de competencias por áreas/ciclos y tabla de contenido."
+      "evidence": "Ciclo I: 4 áreas / 7 competencias; Ciclo II: 6 áreas / 12 competencias; 2 transversales independientes."
     },
     {
       "id": "competency-labels",
-      "status": "structured-requires-page-by-page-review",
-      "evidence": "Nombres normalizados en catalog.json; no declarar el catálogo oficial como completo."
+      "status": "extracted-pending-visual-audit",
+      "evidence": "19 competencias de área y 2 transversales normalizadas."
     },
     {
       "id": "capacities",
-      "status": "partial",
-      "evidence": "Etiquetas incorporadas desde bloques de capacidades; requiere cotejo visual completo."
+      "status": "extracted-pending-visual-audit",
+      "evidence": "Capacidades extraídas de inicial-pages-70-210.json para las 20 competencias presentes en páginas 70–210."
     },
     {
       "id": "standards",
-      "status": "pending",
-      "evidence": "No se transcriben textos ni niveles no cotejados."
+      "status": "extracted-20-of-21-pending-visual-audit",
+      "evidence": "19 competencias de área + TRANSVERSAL_TIC_II con estándar extraído. TRANSVERSAL_AUTONOMOUS_II pendiente de páginas físicas > 210."
     },
     {
       "id": "age-performances",
-      "status": "pending",
-      "evidence": "No se incorporan desempeños por edad hasta separar columnas y ejemplos del PDF."
+      "status": "extracted-20-of-21-pending-visual-audit",
+      "evidence": "182 desempeños extraídos y separados por edad; ausencias oficiales preservadas explícitamente."
     },
     {
       "id": "examples",
-      "status": "pending-separation",
-      "evidence": "Los ejemplos deben extraerse a un campo independiente, nunca mezclarse con desempeños."
+      "status": "separated-pending-visual-audit",
+      "evidence": "122 ejemplos separados en campo independiente example/examples."
     },
     {
       "id": "cross-cycle-isolation",
       "status": "implemented-in-data-model",
-      "evidence": "Cada registro tiene ciclo y área; los transversales están fuera de áreas."
+      "evidence": "Aislamiento estricto Ciclo I, Ciclo II y transversales."
     },
     {
       "id": "primary-fallback",
       "status": "prohibited",
-      "evidence": "No se consulta catálogo de Primaria."
+      "evidence": "Ninguna consulta ni fallback al catálogo de Primaria."
     }
   ],
   "releaseGate": [

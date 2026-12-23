@@ -207,6 +207,45 @@ async function startServer() {
         return;
       }
 
+      // Rama independiente exclusiva: Educación Inicial — Ciclo II (Jardín: PCA, UNIDAD, SESION)
+      const bodyRec = req.body && typeof req.body === 'object' ? (req.body as Record<string, unknown>) : {};
+      const nivelReq = String(bodyRec.nivel || bodyRec.nivelEducativo || '').trim().toLowerCase();
+      const cicloReq = String(bodyRec.ciclo || '').trim().toUpperCase().replace(/^CICLO\s*/i, '');
+      if (nivelReq === 'inicial' && (cicloReq === 'II' || Boolean(bodyRec.seleccionCurricularInicial))) {
+        const validacionJardin = routeMod.validarPayloadInicialJardin(req.body);
+        if (!validacionJardin.valido || !validacionJardin.datos) {
+          res.status(400).json({
+            ok: false,
+            success: false,
+            error: 'Datos de planificación de Jardín (Inicial Ciclo II) incompletos o inválidos.',
+            detalles: validacionJardin.errores,
+          });
+          return;
+        }
+        const { documento, advertencias } = await routeMod.generarDocumentoInicialJardinCore(
+          validacionJardin.datos
+        );
+        const verificacionJardin = routeMod.validarDocumentoCurricularCompleto(documento);
+        if (!verificacionJardin.valido) {
+          res.status(422).json({
+            ok: false,
+            success: false,
+            code: 'CURRICULAR_VALIDATION_FAILED',
+            error: 'El documento generado no cumplió la integridad estructural de Inicial — Ciclo II.',
+            detalles: verificacionJardin.errores,
+          });
+          return;
+        }
+        res.status(200).json({
+          ok: true,
+          success: true,
+          documento,
+          data: documento,
+          advertencias: Array.from(new Set([...validacionJardin.advertencias, ...advertencias])),
+        });
+        return;
+      }
+
       const {
         generarDocumentoCurricularCore,
         validarDocumentoCurricularCompleto,

@@ -1,7 +1,7 @@
 {
   "catalogId": "CNEB-INICIAL",
-  "version": "0.2.0-audit",
-  "status": "pending-extraction",
+  "version": "1.8.0-extracted-audit",
+  "status": "pending-visual-audit",
   "level": "Inicial",
   "sourceDocument": "Programa Curricular de Educación Inicial — MINEDU (2017), aprobado por RM N.° 281-2016-ED y modificado por RM N.° 159-2017-ED",
   "sourceFile": "programa-curricular-educacion-inicial(1).pdf",
@@ -21,8 +21,7 @@
     "cycleI": {
       "areaCount": 4,
       "competencyCount": 7,
-      "ageReference": [
-        "0–9 meses (orientaciones sin inventar desempeños)",
+      "ageBands": [
         "9 meses",
         "18 meses",
         "24 meses",
@@ -32,14 +31,16 @@
     "cycleII": {
       "areaCount": 6,
       "competencyCount": 12,
-      "ageReference": [
+      "ageBands": [
         "3 años",
         "4 años",
         "5 años"
       ]
     },
     "areaCompetencyRecords": 19,
-    "transversalCompetencies": 2
+    "transversalCompetencies": 2,
+    "totalPerformancesExtracted": 182,
+    "totalExamplesSeparated": 122
   },
   "areas": [
     {
@@ -191,10 +192,12 @@
     "CASTELLANO_SEGUNDA_LENGUA_II_01",
     "MATEMATICA_II_01",
     "MATEMATICA_II_02",
-    "CIENCIA_TECNOLOGIA_II_01",
-    "TRANSVERSAL_TIC_II",
-    "TRANSVERSAL_AUTONOMOUS_II"
+    "CIENCIA_TECNOLOGIA_II_01"
   ],
   "transversalApproaches": [],
-  "notes": "Catálogo estructurado en fase de auditoría. Se preserva el contrato ContextPlanningInicialV1 existente. Las etiquetas y capacidades están organizadas; estándares y desempeños por edad requieren transcripción y verificación exacta antes de marcar el catálogo como verified. No usar fallback a Primaria."
+  "notes": "19 competencias de área y TRANSVERSAL_TIC_II extraídas con capacidades, estándares, desempeños por edad y ejemplos separados desde inicial-pages-70-210.json (pdfPage = printedPage + 2). TRANSVERSAL_AUTONOMOUS_II requiere páginas físicas > 210 para completar estándar y desempeños. Se mantiene estado pending-visual-audit hasta cotejo visual final con el PDF original.",
+  "transversalCompetencies": [
+    "TRANSVERSAL_TIC_II",
+    "TRANSVERSAL_AUTONOMOUS_II"
+  ]
 }

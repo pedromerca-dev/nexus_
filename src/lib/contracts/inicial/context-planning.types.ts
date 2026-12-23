@@ -6,7 +6,7 @@
 export interface ContextCatalogReference {
   catalogId: 'CNEB-INICIAL';
   catalogVersion: string;
-  status: 'pending-extraction' | 'verified';
+  status: 'pending-extraction' | 'pending-visual-audit' | 'verified';
   itemId?: string;
   itemType?: 'competency' | 'capacity' | 'standard' | 'performance' | 'contextual-note';
   label: string;
@@ -147,7 +147,7 @@ export interface ContextPlanningInicialV1 {
   catalogMeta: {
     catalogId: 'CNEB-INICIAL';
     catalogVersion: string;
-    status: 'pending-extraction' | 'verified';
+    status: 'pending-extraction' | 'pending-visual-audit' | 'verified';
     avisoCatalogo: string;
   };
 

@@ -71,6 +71,21 @@ export function MisPlanificacionesPage({
     const documentoPrincipal = item.documentos.find((d) => d.tipoDocumento === 'PCA') || item.documentos[0];
     return obtenerNivel(documentoPrincipal?.nivelEducativo || item.proyecto.parametrosBase.nivel);
   };
+  const obtenerCicloInicialProyecto = (item: { proyecto: ConversacionPlanificacion; documentos: NonNullable<ConversacionPlanificacion['mensajes'][number]['documento']>[] }): 'I' | 'II' | null => {
+    if (obtenerNivelProyecto(item) !== 'Inicial') return null;
+    if (
+      item.documentos.some(
+        (d) =>
+          d.tipoDocumento === 'PLANIFICACION_CONTEXTO' ||
+          d.planificacionContexto?.identificacion?.cycle === 'I'
+      ) ||
+      item.proyecto.parametrosBase.tipoDocumento === 'PLANIFICACION_CONTEXTO' ||
+      /ciclo\s*i\b|cuna/i.test(String(item.proyecto.parametrosBase.grado || ''))
+    ) {
+      return 'I';
+    }
+    return 'II';
+  };
 
   // Los indicadores se calculan sobre documentos persistidos, no sobre el árbol padre-hijo.
   // Así también cuentan PCA, Unidades y Sesiones creadas de forma independiente.
@@ -311,6 +326,21 @@ export function MisPlanificacionesPage({
                         <span className={`rounded-md px-2 py-1 text-[10px] font-bold uppercase tracking-wide ${estilosNivel[obtenerNivelProyecto(item)]}`}>
                           {obtenerNivelProyecto(item)}
                         </span>
+                        {(() => {
+                          const cicloIni = obtenerCicloInicialProyecto(item);
+                          if (!cicloIni) return null;
+                          return (
+                            <span
+                              className={`rounded-md px-2 py-1 text-[10px] font-bold uppercase tracking-wide border ${
+                                cicloIni === 'I'
+                                  ? 'bg-[#FFF7ED] text-[#B45309] border-[#FED7AA]'
+                                  : 'bg-[#F0FDF4] text-[#15803D] border-[#BBF7D0]'
+                              }`}
+                            >
+                              {cicloIni === 'I' ? 'Ciclo I · Cuna' : 'Ciclo II · Jardín'}
+                            </span>
+                          );
+                        })()}
                         <span className="text-[11px] text-[#64748B]">
                           {item.proyecto.parametrosBase.grado} · {item.proyecto.parametrosBase.area}
                         </span>
@@ -332,7 +362,7 @@ export function MisPlanificacionesPage({
                     {item.arbol.pcaPrincipal ? (
                       <div className="space-y-2">
                         <button type="button" onClick={() => onAbrirDocumento?.(item.proyecto.id, item.arbol.pcaPrincipal!.documento.id)} className="w-full min-h-[42px] flex items-center justify-between gap-3 rounded-lg border border-[#EEF1F6] px-3 py-2 text-left hover:border-[#2457E8]/40 hover:bg-[#F8FAFF] transition cursor-pointer">
-                          <span className="min-w-0 flex items-center gap-2"><FileText className="w-4 h-4 shrink-0 text-[#2457E8]"/><span className="min-w-0"><span className="block truncate text-xs font-semibold text-[#101D49]">Planificación Curricular Anual</span><span className="block truncate text-[10px] text-[#64748B]">PCA · Matriz maestra</span></span></span>
+                          <span className="min-w-0 flex items-center gap-2"><FileText className="w-4 h-4 shrink-0 text-[#2457E8]"/><span className="min-w-0"><span className="block truncate text-xs font-semibold text-[#101D49]">Planificación Curricular Anual</span><span className="block truncate text-[10px] text-[#64748B]">{obtenerCicloInicialProyecto(item) === 'II' ? 'PCA · Inicial Ciclo II (Jardín)' : 'PCA · Matriz maestra'}</span></span></span>
                           <span className="shrink-0 text-[11px] font-semibold text-[#2457E8]">Ver / Editar →</span>
                         </button>
                         {item.arbol.unidades.map((unidad) => (

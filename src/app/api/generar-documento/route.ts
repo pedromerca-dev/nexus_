@@ -50,6 +50,13 @@ import {
   SYSTEM_INSTRUCTION_INICIAL_CICLO_I,
 } from '../../../lib/prompts/context-planning.prompt.ts';
 import { getInicialCicloICatalogStatus } from '../../../lib/catalogs/inicial/catalog.adapter.ts';
+import type { JardinPlanningInputV1 } from '../../../lib/contracts/inicial/jardin-planning.types.ts';
+import { validateJardinPlanningPayload } from '../../../lib/contracts/inicial/jardin-planning.validator.ts';
+import {
+  buildInicialJardinPrompt,
+  construirContingenciaInicialJardin,
+  SYSTEM_INSTRUCTION_INICIAL_CICLO_II,
+} from '../../../lib/prompts/inicial-jardin.prompt.ts';
 
 export interface ValidacionResultado {
   valido: boolean;
@@ -2510,7 +2517,7 @@ function normalizarContextPlanningResultado(
               id: str(p.id, `prop-ctx-${idx + 1}`),
               descripcion,
               origenCatalogo:
-                catalog.status === 'pending-extraction'
+                catalog.status !== 'verified'
                   ? ('pendiente-extraccion' as const)
                   : p.origenCatalogo === 'catalogo-verificado'
                   ? ('catalogo-verificado' as const)
@@ -2928,6 +2935,297 @@ export async function generarPlanificacionContextoInicialCore(
 }
 
 /**
+ * Valida payloads de Educación Inicial — Ciclo II (Jardín: PCA, UNIDAD, SESION)
+ * utilizando exclusivamente el catálogo CNEB-INICIAL sin fallback a Primaria.
+ */
+export function validarPayloadInicialJardin(body: unknown) {
+  return validateJardinPlanningPayload(body);
+}
+
+function esSolicitudInicialCicloII(body: unknown): boolean {
+  if (!body || typeof body !== 'object') return false;
+  const raw = body as Record<string, unknown>;
+  const nivel = String(raw.nivel || raw.nivelEducativo || '').trim().toLowerCase();
+  const ciclo = String(raw.ciclo || '').trim().toUpperCase().replace(/^CICLO\s*/i, '');
+  const tipo = String(raw.tipoDocumento || '').trim().toUpperCase();
+  if (tipo === 'PLANIFICACION_CONTEXTO') return false;
+  return nivel === 'inicial' && (ciclo === 'II' || Boolean(raw.seleccionCurricularInicial));
+}
+
+function normalizarResultadoInicialJardin(
+  parsed: unknown,
+  input: JardinPlanningInputV1,
+  base: DocumentoCurricularCNEB
+): DocumentoCurricularCNEB {
+  if (!parsed || typeof parsed !== 'object') return base;
+  const p = parsed as Record<string, unknown>;
+  const safeStr = (val: unknown, fallback: string) =>
+    typeof val === 'string' && val.trim().length > 0 ? val.trim() : fallback;
+  const safeArr = <T,>(val: unknown, fallback: T[]) =>
+    Array.isArray(val) && val.length > 0 ? (val as T[]) : fallback;
+
+  const infoRaw = p.datosInformativos && typeof p.datosInformativos === 'object'
+    ? (p.datosInformativos as Record<string, unknown>)
+    : {};
+  const sitRaw = p.situacionSignificativa && typeof p.situacionSignificativa === 'object'
+    ? (p.situacionSignificativa as Record<string, unknown>)
+    : {};
+  const matRaw = p.materialesYBibliografia && typeof p.materialesYBibliografia === 'object'
+    ? (p.materialesYBibliografia as Record<string, unknown>)
+    : {};
+
+  // Proteger contra contaminación de Primaria (R.M. 649 / Base Diez)
+  const rawJson = JSON.stringify(parsed);
+  if (/R\.M\.?\s*(?:N\.?°?\s*)?649/i.test(rawJson)) {
+    console.warn('[Inicial Ciclo II] Se detectó referencia a Primaria (R.M. 649); usando contingencia oficial de Inicial.');
+    return base;
+  }
+
+  return {
+    ...base,
+    tituloDocumento: safeStr(p.tituloDocumento, base.tituloDocumento),
+    codigoNormativo: base.codigoNormativo,
+    tipoDocumento: input.tipoDocumento,
+    nivelEducativo: 'Inicial',
+    datosInformativos: {
+      dre: safeStr(infoRaw.dre, base.datosInformativos.dre),
+      ugel: safeStr(infoRaw.ugel, base.datosInformativos.ugel),
+      institucionEducativa: safeStr(infoRaw.institucionEducativa, base.datosInformativos.institucionEducativa),
+      nivel: 'Educación Inicial',
+      ciclo: 'Ciclo II',
+      gradoYSeccion: input.edad,
+      areaCurricular: input.area,
+      periodoLectivo: input.periodo,
+      duracionEstimada: safeStr(infoRaw.duracionEstimada, base.datosInformativos.duracionEstimada),
+      docenteResponsable: safeStr(infoRaw.docenteResponsable, base.datosInformativos.docenteResponsable),
+      directorIE: safeStr(infoRaw.directorIE, base.datosInformativos.directorIE),
+    },
+    descripcionGeneralYCaracterizacion: safeStr(
+      p.descripcionGeneralYCaracterizacion,
+      base.descripcionGeneralYCaracterizacion
+    ),
+    situacionSignificativa: {
+      contextoReal: safeStr(sitRaw.contextoReal, base.situacionSignificativa.contextoReal),
+      retoPedagogico: safeStr(sitRaw.retoPedagogico, base.situacionSignificativa.retoPedagogico),
+      productoIntegrador: safeStr(sitRaw.productoIntegrador, base.situacionSignificativa.productoIntegrador),
+    },
+    propositosAprendizaje: safeArr(p.propositosAprendizaje, base.propositosAprendizaje),
+    competenciasTransversales: safeArr(p.competenciasTransversales, base.competenciasTransversales),
+    enfoquesTransversales: safeArr(p.enfoquesTransversales, base.enfoquesTransversales),
+    secuenciaDidactica: safeArr(p.secuenciaDidactica, base.secuenciaDidactica),
+    orientacionesEvaluacion: safeArr(p.orientacionesEvaluacion, base.orientacionesEvaluacion),
+    materialesYBibliografia: {
+      paraElDocente: safeArr(matRaw.paraElDocente, base.materialesYBibliografia.paraElDocente),
+      paraElEstudiante: safeArr(matRaw.paraElEstudiante, base.materialesYBibliografia.paraElEstudiante),
+    },
+    seleccionCurricularInicial: input.seleccionCurricularInicial,
+  };
+}
+
+/**
+ * Genera PCA, UNIDAD o SESION independiente para Educación Inicial — Ciclo II (Jardín)
+ * reutilizando la cadena de 5 prioridades de NEXUS (Gemini → Groq → OpenRouter → OpenAI → Contingencia Inicial).
+ */
+export async function generarDocumentoInicialJardinCore(
+  input: JardinPlanningInputV1
+): Promise<{ documento: DocumentoCurricularCNEB; advertencias: string[] }> {
+  const baseContingencia: DocumentoCurricularCNEB = {
+    ...construirContingenciaInicialJardin(input),
+    seleccionCurricularInicial: input.seleccionCurricularInicial,
+  };
+  const { prompt, advertencias } = buildInicialJardinPrompt(input);
+
+  const geminiApiKey = (process.env.GEMINI_API_KEY || '').trim().replace(/^["']|["']$/g, '');
+  const groqApiKey = (process.env.GROQ_API_KEY || '').trim().replace(/^["']|["']$/g, '');
+  const openRouterApiKey = (process.env.OPENROUTER_API_KEY || '').trim().replace(/^["']|["']$/g, '');
+  const openaiApiKey = (process.env.OPENAI_API_KEY || '').trim().replace(/^["']|["']$/g, '');
+
+  const tieneGemini = esApiKeyValida(geminiApiKey, 'MY_GEMINI_API_KEY');
+  const tieneGroq = esApiKeyValida(groqApiKey, 'MY_GROQ_API_KEY');
+  const tieneOpenRouter = esApiKeyValida(openRouterApiKey, 'MY_OPENROUTER_API_KEY');
+  const tieneClaveOpenAI = esApiKeyValida(openaiApiKey, 'MY_OPENAI_API_KEY');
+  const openaiCreditosDeshabilitadosPorEnv =
+    (process.env.OPENAI_HAS_CREDITS || '').trim().toLowerCase() === 'false' ||
+    (process.env.OPENAI_DISABLED || '').trim().toLowerCase() === 'true';
+  const tieneOpenAI =
+    tieneClaveOpenAI && !openaiSinCreditosDetectado && !openaiCreditosDeshabilitadosPorEnv;
+
+  const validarOCaer = (parsed: unknown, label: string): DocumentoCurricularCNEB | null => {
+    const normalized = normalizarResultadoInicialJardin(parsed, input, baseContingencia);
+    const check = validarDocumentoCurricularCompleto(normalized);
+    if (!check.valido) {
+      console.warn(`[Inicial Ciclo II] Respuesta de ${label} incompleta:`, check.errores);
+      return null;
+    }
+    return normalized;
+  };
+
+  if (tieneGemini) {
+    const ac = new AbortController();
+    try {
+      const genAI = new GoogleGenAI({
+        apiKey: geminiApiKey,
+        httpOptions: { headers: { 'User-Agent': 'aistudio-build' } },
+      });
+      const response = await ejecutarConTimeout(
+        genAI.models.generateContent({
+          model: MODELO_PRINCIPAL_GEMINI,
+          contents: prompt,
+          config: {
+            systemInstruction: SYSTEM_INSTRUCTION_INICIAL_CICLO_II,
+            thinkingConfig: { thinkingLevel: ThinkingLevel.LOW },
+            responseMimeType: 'application/json',
+            abortSignal: ac.signal,
+          },
+        }),
+        TIMEOUT_GEMINI_NIVEL_1_MS,
+        `Gemini (${MODELO_PRINCIPAL_GEMINI})`,
+        ac
+      );
+      if (response.text) {
+        const ok = validarOCaer(extraerJsonDeRespuestaIA(response.text), 'Gemini');
+        if (ok) return { documento: ok, advertencias };
+      }
+    } catch (err) {
+      if (!ac.signal.aborted) ac.abort();
+      registrarErrorProveedorConsola('GEMINI', MODELO_PRINCIPAL_GEMINI, err);
+    }
+  }
+
+  if (tieneGroq) {
+    const groqClient = new OpenAI({
+      apiKey: groqApiKey,
+      baseURL: GROQ_BASE_URL,
+      timeout: TIMEOUT_GROQ_POR_MODELO_MS,
+      maxRetries: 0,
+      fetch: (...args) => globalThis.fetch(...args),
+    });
+    for (const modeloGroq of MODELOS_GROQ_NIVEL_2) {
+      const ac = new AbortController();
+      try {
+        const completion = await ejecutarConTimeout(
+          groqClient.chat.completions.create(
+            {
+              model: modeloGroq,
+              messages: [
+                { role: 'system', content: SYSTEM_INSTRUCTION_INICIAL_CICLO_II },
+                { role: 'user', content: prompt },
+              ],
+              temperature: 0.4,
+              max_tokens: 6144,
+              response_format: { type: 'json_object' },
+            },
+            { signal: ac.signal }
+          ),
+          TIMEOUT_GROQ_POR_MODELO_MS,
+          `Groq (${modeloGroq})`,
+          ac
+        );
+        const rawText = completion.choices?.[0]?.message?.content;
+        if (rawText) {
+          const ok = validarOCaer(extraerJsonDeRespuestaIA(rawText), `Groq (${modeloGroq})`);
+          if (ok) return { documento: ok, advertencias };
+        }
+      } catch (err) {
+        if (!ac.signal.aborted) ac.abort();
+        registrarErrorProveedorConsola('GROQ', modeloGroq, err);
+      }
+    }
+  }
+
+  if (tieneOpenRouter) {
+    const openRouterHeaders: Record<string, string> = {
+      'HTTP-Referer': process.env.APP_URL || 'http://localhost:3000',
+      'X-Title': 'NEXUS Planificador Inicial Ciclo II',
+    };
+    const openRouterClient = new OpenAI({
+      apiKey: openRouterApiKey,
+      baseURL: OPENROUTER_BASE_URL,
+      timeout: TIMEOUT_OPENROUTER_MS,
+      maxRetries: 0,
+      defaultHeaders: openRouterHeaders,
+      fetch: (...args) => globalThis.fetch(...args),
+    });
+    for (const modelo of MODELOS_OPENROUTER_NIVEL_3) {
+      const ac = new AbortController();
+      try {
+        const completion = await ejecutarConTimeout(
+          openRouterClient.chat.completions.create(
+            {
+              model: modelo,
+              messages: [
+                { role: 'system', content: SYSTEM_INSTRUCTION_INICIAL_CICLO_II },
+                { role: 'user', content: prompt },
+              ],
+              temperature: 0.4,
+              max_tokens: 4096,
+            },
+            { signal: ac.signal, headers: openRouterHeaders }
+          ),
+          TIMEOUT_OPENROUTER_MS,
+          `OpenRouter (${modelo})`,
+          ac
+        );
+        const rawText = completion.choices?.[0]?.message?.content;
+        if (rawText) {
+          const ok = validarOCaer(extraerJsonDeRespuestaIA(rawText), `OpenRouter (${modelo})`);
+          if (ok) return { documento: ok, advertencias };
+        }
+      } catch (err) {
+        if (!ac.signal.aborted) ac.abort();
+        registrarErrorProveedorConsola('OPENROUTER', modelo, err);
+      }
+    }
+  }
+
+  if (tieneOpenAI) {
+    const ac = new AbortController();
+    try {
+      const openaiClient = new OpenAI({
+        apiKey: openaiApiKey,
+        timeout: TIMEOUT_OPENAI_MS,
+        maxRetries: 0,
+        fetch: (...args) => globalThis.fetch(...args),
+      });
+      const completion = await ejecutarConTimeout(
+        openaiClient.chat.completions.create(
+          {
+            model: OPENAI_MODEL,
+            messages: [
+              { role: 'system', content: SYSTEM_INSTRUCTION_INICIAL_CICLO_II },
+              { role: 'user', content: prompt },
+            ],
+            response_format: { type: 'json_object' },
+          },
+          { signal: ac.signal }
+        ),
+        TIMEOUT_OPENAI_MS,
+        `OpenAI (${OPENAI_MODEL})`,
+        ac
+      );
+      const rawText = completion.choices?.[0]?.message?.content;
+      if (rawText) {
+        const ok = validarOCaer(extraerJsonDeRespuestaIA(rawText), `OpenAI (${OPENAI_MODEL})`);
+        if (ok) return { documento: ok, advertencias };
+      }
+    } catch (err) {
+      if (!ac.signal.aborted) ac.abort();
+      if (esErrorSinCreditosOpenAI(err)) openaiSinCreditosDetectado = true;
+      registrarErrorProveedorConsola('OPENAI', OPENAI_MODEL, err);
+    }
+  }
+
+  console.warn('[Inicial Ciclo II] Utilizando contingencia local determinista exclusiva de Educación Inicial.');
+  return {
+    documento: baseContingencia,
+    advertencias: [
+      ...advertencias,
+      'Se empleó la contingencia pedagógica local de Educación Inicial (Ciclo II) porque no hubo respuesta válida de los proveedores externos de IA.',
+    ],
+  };
+}
+
+/**
  * Handler estándar Next.js 14+ App Router: POST /api/generar-documento
  */
 export async function POST(request: Request): Promise<Response> {
@@ -2976,6 +3274,33 @@ export async function POST(request: Request): Promise<Response> {
           data: documento,
           planificacionContexto,
           advertencias: [...validacionCtx.advertencias, ...checkSalida.advertencias],
+        },
+        { status: 200 }
+      );
+    }
+
+    // Rama independiente exclusiva: Educación Inicial — Ciclo II (Jardín: PCA, UNIDAD, SESION)
+    if (esSolicitudInicialCicloII(body)) {
+      const validacionJardin = validarPayloadInicialJardin(body);
+      if (!validacionJardin.valido || !validacionJardin.datos) {
+        return Response.json(
+          {
+            ok: false,
+            success: false,
+            error: 'Datos de planificación de Jardín (Inicial Ciclo II) incompletos o inválidos.',
+            detalles: validacionJardin.errores,
+          },
+          { status: 400 }
+        );
+      }
+      const { documento, advertencias } = await generarDocumentoInicialJardinCore(validacionJardin.datos);
+      return Response.json(
+        {
+          ok: true,
+          success: true,
+          documento,
+          data: documento,
+          advertencias: Array.from(new Set([...validacionJardin.advertencias, ...advertencias])),
         },
         { status: 200 }
       );
