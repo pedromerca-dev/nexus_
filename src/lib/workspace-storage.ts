@@ -194,6 +194,11 @@ function normalizarDocumentoParaRestauracion(
     : {};
 
   const esPlanificacionContexto = rawDoc.tipoDocumento === 'PLANIFICACION_CONTEXTO';
+  const esInicialDoc =
+    esPlanificacionContexto ||
+    rawDoc.nivelEducativo === 'Inicial' ||
+    params.nivel === 'Inicial' ||
+    esObjetoPlano(rawDoc.seleccionCurricularInicial);
   const docBase: DocumentoCurricularCNEB = {
     id:
       typeof rawDoc.id === 'string' && rawDoc.id.trim().length > 0
@@ -204,7 +209,7 @@ function normalizarDocumentoParaRestauracion(
       rawDoc.nivelEducativo === 'Secundaria' ||
       rawDoc.nivelEducativo === 'Primaria'
         ? rawDoc.nivelEducativo
-        : esPlanificacionContexto
+        : esInicialDoc
         ? 'Inicial'
         : params.nivel || 'Primaria',
     tipoDocumento:
@@ -218,7 +223,9 @@ function normalizarDocumentoParaRestauracion(
       typeof rawDoc.codigoNormativo === 'string'
         ? rawDoc.codigoNormativo
         : esPlanificacionContexto
-        ? 'CNEB-INICIAL · Ciclo I (Cuna) — Catálogo pendiente de extracción oficial'
+        ? 'CNEB-INICIAL · Ciclo I (Cuna)'
+        : esInicialDoc
+        ? 'CNEB-INICIAL · Ciclo II (Jardín)'
         : 'R.M. N.° 649-2016-MINEDU / R.M. N.° 587-2023-MINEDU',
     tituloDocumento: rawDoc.tituloDocumento,
     fechaGeneracion:
@@ -321,12 +328,12 @@ function normalizarDocumentoParaRestauracion(
     materialesYBibliografia: {
       paraElDocente: Array.isArray(matRaw.paraElDocente)
         ? (matRaw.paraElDocente as string[])
-        : esPlanificacionContexto
+        : esInicialDoc
         ? []
         : ['Programa Curricular de Educación Primaria (R.M. N.° 649-2016-MINEDU)'],
       paraElEstudiante: Array.isArray(matRaw.paraElEstudiante)
         ? (matRaw.paraElEstudiante as string[])
-        : esPlanificacionContexto
+        : esInicialDoc
         ? []
         : ['Cuaderno de trabajo Minedu'],
     },
@@ -335,6 +342,15 @@ function normalizarDocumentoParaRestauracion(
           planificacionContexto:
             rawDoc.planificacionContexto as unknown as DocumentoCurricularCNEB['planificacionContexto'],
         }
+      : {}),
+    ...(esObjetoPlano(rawDoc.seleccionCurricularInicial)
+      ? {
+          seleccionCurricularInicial:
+            rawDoc.seleccionCurricularInicial as unknown as DocumentoCurricularCNEB['seleccionCurricularInicial'],
+        }
+      : {}),
+    ...(esObjetoPlano(rawDoc.__nexusManualEdits)
+      ? { __nexusManualEdits: rawDoc.__nexusManualEdits }
       : {}),
   };
 

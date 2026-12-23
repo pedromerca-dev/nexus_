@@ -225,7 +225,7 @@ async function startServer() {
         const { documento, advertencias } = await routeMod.generarDocumentoInicialJardinCore(
           validacionJardin.datos
         );
-        const verificacionJardin = routeMod.validarDocumentoCurricularCompleto(documento);
+        const verificacionJardin = routeMod.validarDocumentoInicialJardin(documento);
         if (!verificacionJardin.valido) {
           res.status(422).json({
             ok: false,

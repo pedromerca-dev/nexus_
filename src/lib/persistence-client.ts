@@ -343,8 +343,21 @@ export function rehydrateFromRemote(
     );
 
     const lastDocFromMessages = [...mensajes].reverse().find((m) => m.documento)?.documento;
-    const explicitLastDoc = proyecto.ultimoDocumentoId
-      ? docsByClientId.get(proyecto.ultimoDocumentoId)?.content
+    const explicitLastDocRaw = proyecto.ultimoDocumentoId
+      ? docsByClientId.get(proyecto.ultimoDocumentoId)
+      : undefined;
+    const explicitLastDoc = explicitLastDocRaw?.content
+      ? ({
+          ...explicitLastDocRaw.content,
+          id: explicitLastDocRaw.clientDocumentId,
+          nivelEducativo: normalizeLevel(
+            explicitLastDocRaw.content.nivelEducativo || explicitLastDocRaw.educationalLevel || proyecto.parametrosBase?.nivel
+          ),
+          tipoDocumento:
+            explicitLastDocRaw.content.tipoDocumento === 'PLANIFICACION_CONTEXTO'
+              ? 'PLANIFICACION_CONTEXTO'
+              : explicitLastDocRaw.documentType || explicitLastDocRaw.content.tipoDocumento,
+        } as DocumentoCurricularCNEB)
       : undefined;
 
     return {
@@ -386,11 +399,13 @@ export function rehydrateFromRemote(
         tipoDocumento: doc.documentType,
       },
       etiquetaRama:
-        doc.documentType === 'PCA'
-          ? 'PCA Anual'
-          : doc.documentType === 'UNIDAD'
-            ? `Unidad Didáctica ${doc.content?.unidadNumero || ''}`.trim()
-            : `Sesión ${doc.content?.sesionNumero || ''}`.trim(),
+        doc.documentType === 'PLANIFICACION_CONTEXTO'
+          ? 'Planificación de Contexto'
+          : doc.documentType === 'PCA'
+            ? 'PCA Anual'
+            : doc.documentType === 'UNIDAD'
+              ? `Unidad Didáctica ${doc.content?.unidadNumero || ''}`.trim()
+              : `Sesión ${doc.content?.sesionNumero || ''}`.trim(),
       ...(typeof doc.content?.unidadNumero === 'number' ? { unidadNumero: doc.content.unidadNumero } : {}),
       ...(typeof doc.content?.sesionNumero === 'number' ? { sesionNumero: doc.content.sesionNumero } : {}),
     }));

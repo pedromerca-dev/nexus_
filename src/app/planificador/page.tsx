@@ -1708,6 +1708,22 @@ export default function PlanificadorCurricularPage() {
       mostrarAvisoBloqueoMultitarea();
       return;
     }
+    if (nivel === 'Inicial') {
+      setModalConfiguradorAbierto(false);
+      if (cicloInicial === 'I') {
+        setModalPlanificacionContextoAbierto(true);
+      } else {
+        setTipoInicialJardin(
+          tareaEnfoqueModal === 'unidad'
+            ? 'UNIDAD'
+            : tareaEnfoqueModal === 'sesion'
+              ? 'SESION'
+              : 'PCA'
+        );
+        setModalInicialJardinAbierto(true);
+      }
+      return;
+    }
 
     setIsGenerating(true);
     setErrorNotificacion(null);
@@ -2035,6 +2051,21 @@ export default function PlanificadorCurricularPage() {
       mostrarAvisoBloqueoMultitarea();
       return false;
     }
+    if (conversacionActiva.parametrosBase.nivel === 'Inicial') {
+      setNivel('Inicial');
+      const esCuna =
+        conversacionActiva.parametrosBase.tipoDocumento === 'PLANIFICACION_CONTEXTO' ||
+        /ciclo\s*i\b|cuna/i.test(String(conversacionActiva.parametrosBase.grado || ''));
+      if (esCuna) {
+        setCicloInicial('I');
+        setModalPlanificacionContextoAbierto(true);
+      } else {
+        setCicloInicial('II');
+        setTipoInicialJardin('UNIDAD');
+        setModalInicialJardinAbierto(true);
+      }
+      return false;
+    }
 
     setModalGeneracionRama(true);
     setIsGenerating(true);
@@ -2207,6 +2238,21 @@ export default function PlanificadorCurricularPage() {
     }
     if (isGenerating) {
       mostrarAvisoBloqueoMultitarea();
+      return false;
+    }
+    if (conversacionActiva.parametrosBase.nivel === 'Inicial') {
+      setNivel('Inicial');
+      const esCuna =
+        conversacionActiva.parametrosBase.tipoDocumento === 'PLANIFICACION_CONTEXTO' ||
+        /ciclo\s*i\b|cuna/i.test(String(conversacionActiva.parametrosBase.grado || ''));
+      if (esCuna) {
+        setCicloInicial('I');
+        setModalPlanificacionContextoAbierto(true);
+      } else {
+        setCicloInicial('II');
+        setTipoInicialJardin('SESION');
+        setModalInicialJardinAbierto(true);
+      }
       return false;
     }
 
@@ -2504,6 +2550,28 @@ export default function PlanificadorCurricularPage() {
         setIsGenerating(false);
         setProgresoGeneracionTexto('');
       }
+    }
+
+    // Proteger Planificación de Contexto (Ciclo I) y cualquier doc Inicial sin seleccionCurricularInicial
+    // para que nunca caiga al motor PCA de Primaria.
+    if (docActual.tipoDocumento === 'PLANIFICACION_CONTEXTO') {
+      setNivel('Inicial');
+      setCicloInicial('I');
+      setModalPlanificacionContextoAbierto(true);
+      return false;
+    }
+    if (docActual.nivelEducativo === 'Inicial') {
+      setNivel('Inicial');
+      setCicloInicial('II');
+      setTipoInicialJardin(
+        docActual.tipoDocumento === 'UNIDAD'
+          ? 'UNIDAD'
+          : docActual.tipoDocumento === 'SESION'
+            ? 'SESION'
+            : 'PCA'
+      );
+      setModalInicialJardinAbierto(true);
+      return false;
     }
 
     if (docActual.tipoDocumento === 'UNIDAD') {

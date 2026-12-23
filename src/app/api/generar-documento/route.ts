@@ -2942,6 +2942,48 @@ export function validarPayloadInicialJardin(body: unknown) {
   return validateJardinPlanningPayload(body);
 }
 
+/**
+ * Valida la integridad estructural de un documento de Educación Inicial — Ciclo II (Jardín)
+ * sin imponer las reglas exclusivas de Primaria (p. ej. 8 unidades obligatorias o transversales forzadas).
+ */
+export function validarDocumentoInicialJardin(doc: DocumentoCurricularCNEB): {
+  valido: boolean;
+  errores: string[];
+} {
+  const errores: string[] = [];
+  if (!doc || typeof doc !== 'object') {
+    return { valido: false, errores: ['El documento de Inicial Ciclo II no es un objeto válido.'] };
+  }
+  if (doc.nivelEducativo !== 'Inicial') {
+    errores.push('nivelEducativo debe ser "Inicial".');
+  }
+  if (!['PCA', 'UNIDAD', 'SESION'].includes(String(doc.tipoDocumento))) {
+    errores.push('tipoDocumento inválido para Jardín (Ciclo II).');
+  }
+  if (!doc.tituloDocumento || !doc.tituloDocumento.trim()) {
+    errores.push('El documento debe incluir tituloDocumento.');
+  }
+  if (!doc.datosInformativos || !doc.datosInformativos.gradoYSeccion) {
+    errores.push('Faltan datosInformativos del aula de Ciclo II.');
+  }
+  if (!Array.isArray(doc.propositosAprendizaje) || doc.propositosAprendizaje.length === 0) {
+    errores.push('propositosAprendizaje debe incluir al menos una competencia de Ciclo II.');
+  }
+  if (!Array.isArray(doc.secuenciaDidactica) || doc.secuenciaDidactica.length === 0) {
+    errores.push('secuenciaDidactica debe incluir al menos un bloque/unidad/momento.');
+  }
+  if (!doc.situacionSignificativa || !doc.situacionSignificativa.contextoReal) {
+    errores.push('Falta situacionSignificativa.contextoReal.');
+  }
+  if (!doc.seleccionCurricularInicial || doc.seleccionCurricularInicial.catalogId !== 'CNEB-INICIAL') {
+    errores.push('Falta la trazabilidad seleccionCurricularInicial de CNEB-INICIAL.');
+  }
+  if (/R\.M\.?\s*(?:N\.?°?\s*)?649/i.test(JSON.stringify(doc))) {
+    errores.push('El documento contiene referencias prohibidas a Primaria (R.M. 649).');
+  }
+  return { valido: errores.length === 0, errores };
+}
+
 function esSolicitudInicialCicloII(body: unknown): boolean {
   if (!body || typeof body !== 'object') return false;
   const raw = body as Record<string, unknown>;
@@ -3052,7 +3094,7 @@ export async function generarDocumentoInicialJardinCore(
 
   const validarOCaer = (parsed: unknown, label: string): DocumentoCurricularCNEB | null => {
     const normalized = normalizarResultadoInicialJardin(parsed, input, baseContingencia);
-    const check = validarDocumentoCurricularCompleto(normalized);
+    const check = validarDocumentoInicialJardin(normalized);
     if (!check.valido) {
       console.warn(`[Inicial Ciclo II] Respuesta de ${label} incompleta:`, check.errores);
       return null;
