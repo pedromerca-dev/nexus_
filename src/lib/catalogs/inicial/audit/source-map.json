@@ -8,70 +8,52 @@
     "modification": "RM N.° 159-2017-ED",
     "sourceFile": "programa-curricular-educacion-inicial(1).pdf"
   },
-  "paginationRule": "En el PDF proporcionado, la paginación física se verificó contra páginas visibles: página física = página impresa + 2. Revisar si se sustituye la edición del documento.",
+  "paginationRule": "La página PDF física queda sin asignar hasta cotejar cada página renderizada. No inferir equivalencia a partir del número impreso.",
   "sections": [
     {
       "section": "Personal Social",
       "printedPageStart": 70,
-      "printedPageEnd": 95,
-      "pdfPageStart": 72,
-      "pdfPageEnd": 97
+      "printedPageEnd": 95
     },
     {
       "section": "Psicomotriz",
       "printedPageStart": 96,
-      "printedPageEnd": 107,
-      "pdfPageStart": 98,
-      "pdfPageEnd": 109
+      "printedPageEnd": 107
     },
     {
       "section": "Comunicación",
       "printedPageStart": 108,
-      "printedPageEnd": 138,
-      "pdfPageStart": 110,
-      "pdfPageEnd": 140
+      "printedPageEnd": 138
     },
     {
       "section": "Castellano como Segunda Lengua",
       "printedPageStart": 139,
-      "printedPageEnd": 146,
-      "pdfPageStart": 141,
-      "pdfPageEnd": 148
+      "printedPageEnd": 146
     },
     {
       "section": "Descubrimiento del Mundo",
       "printedPageStart": 147,
-      "printedPageEnd": 166,
-      "pdfPageStart": 149,
-      "pdfPageEnd": 168
+      "printedPageEnd": 166
     },
     {
       "section": "Matemática",
       "printedPageStart": 167,
-      "printedPageEnd": 182,
-      "pdfPageStart": 169,
-      "pdfPageEnd": 184
+      "printedPageEnd": 182
     },
     {
       "section": "Ciencia y Tecnología",
       "printedPageStart": 183,
-      "printedPageEnd": 192,
-      "pdfPageStart": 185,
-      "pdfPageEnd": 194
+      "printedPageEnd": 192
     },
     {
       "section": "Competencia transversal TIC",
       "printedPageStart": 196,
-      "printedPageEnd": 202,
-      "pdfPageStart": 198,
-      "pdfPageEnd": 204
+      "printedPageEnd": 202
     },
     {
       "section": "Competencia transversal Gestiona su aprendizaje",
       "printedPageStart": 203,
-      "printedPageEnd": 209,
-      "pdfPageStart": 205,
-      "pdfPageEnd": 211
+      "printedPageEnd": 209
     }
   ],
   "competencyLocators": [
@@ -81,7 +63,7 @@
       "area": "Personal Social",
       "cycle": "I",
       "printedPage": 70,
-      "pdfPage": 72
+      "pdfPage": null
     },
     {
       "competencyId": "PERSONAL_SOCIAL_I_02",
@@ -89,7 +71,7 @@
       "area": "Personal Social",
       "cycle": "I",
       "printedPage": 70,
-      "pdfPage": 72
+      "pdfPage": null
     },
     {
       "competencyId": "PSICOMOTRIZ_I_01",
@@ -97,7 +79,7 @@
       "area": "Psicomotriz",
       "cycle": "I",
       "printedPage": 96,
-      "pdfPage": 98
+      "pdfPage": null
     },
     {
       "competencyId": "COMUNICACION_I_01",
@@ -105,7 +87,7 @@
       "area": "Comunicación",
       "cycle": "I",
       "printedPage": 108,
-      "pdfPage": 110
+      "pdfPage": null
     },
     {
       "competencyId": "DESCUBRIMIENTO_DEL_MUNDO_I_01",
@@ -113,7 +95,7 @@
       "area": "Descubrimiento del Mundo",
       "cycle": "I",
       "printedPage": 147,
-      "pdfPage": 149
+      "pdfPage": null
     },
     {
       "competencyId": "DESCUBRIMIENTO_DEL_MUNDO_I_02",
@@ -121,7 +103,7 @@
       "area": "Descubrimiento del Mundo",
       "cycle": "I",
       "printedPage": 147,
-      "pdfPage": 149
+      "pdfPage": null
     },
     {
       "competencyId": "DESCUBRIMIENTO_DEL_MUNDO_I_03",
@@ -129,7 +111,7 @@
       "area": "Descubrimiento del Mundo",
       "cycle": "I",
       "printedPage": 147,
-      "pdfPage": 149
+      "pdfPage": null
     },
     {
       "competencyId": "PERSONAL_SOCIAL_II_01",
@@ -137,7 +119,7 @@
       "area": "Personal Social",
       "cycle": "II",
       "printedPage": 70,
-      "pdfPage": 72
+      "pdfPage": null
     },
     {
       "competencyId": "PERSONAL_SOCIAL_II_02",
@@ -145,7 +127,7 @@
       "area": "Personal Social",
       "cycle": "II",
       "printedPage": 70,
-      "pdfPage": 72
+      "pdfPage": null
     },
     {
       "competencyId": "PERSONAL_SOCIAL_II_03",
@@ -153,7 +135,7 @@
       "area": "Personal Social",
       "cycle": "II",
       "printedPage": 70,
-      "pdfPage": 72
+      "pdfPage": null
     },
     {
       "competencyId": "PSICOMOTRIZ_II_01",
@@ -161,7 +143,7 @@
       "area": "Psicomotriz",
       "cycle": "II",
       "printedPage": 96,
-      "pdfPage": 98
+      "pdfPage": null
     },
     {
       "competencyId": "COMUNICACION_II_01",
@@ -169,7 +151,7 @@
       "area": "Comunicación",
       "cycle": "II",
       "printedPage": 108,
-      "pdfPage": 110
+      "pdfPage": null
     },
     {
       "competencyId": "COMUNICACION_II_02",
@@ -177,7 +159,7 @@
       "area": "Comunicación",
       "cycle": "II",
       "printedPage": 108,
-      "pdfPage": 110
+      "pdfPage": null
     },
     {
       "competencyId": "COMUNICACION_II_03",
@@ -185,7 +167,7 @@
       "area": "Comunicación",
       "cycle": "II",
       "printedPage": 108,
-      "pdfPage": 110
+      "pdfPage": null
     },
     {
       "competencyId": "COMUNICACION_II_04",
@@ -193,7 +175,7 @@
       "area": "Comunicación",
       "cycle": "II",
       "printedPage": 108,
-      "pdfPage": 110
+      "pdfPage": null
     },
     {
       "competencyId": "CASTELLANO_SEGUNDA_LENGUA_II_01",
@@ -201,7 +183,7 @@
       "area": "Castellano como Segunda Lengua",
       "cycle": "II",
       "printedPage": 139,
-      "pdfPage": 141
+      "pdfPage": null
     },
     {
       "competencyId": "MATEMATICA_II_01",
@@ -209,7 +191,7 @@
       "area": "Matemática",
       "cycle": "II",
       "printedPage": 167,
-      "pdfPage": 169
+      "pdfPage": null
     },
     {
       "competencyId": "MATEMATICA_II_02",
@@ -217,7 +199,7 @@
       "area": "Matemática",
       "cycle": "II",
       "printedPage": 167,
-      "pdfPage": 169
+      "pdfPage": null
     },
     {
       "competencyId": "CIENCIA_TECNOLOGIA_II_01",
@@ -225,7 +207,7 @@
       "area": "Ciencia y Tecnología",
       "cycle": "II",
       "printedPage": 183,
-      "pdfPage": 185
+      "pdfPage": null
     },
     {
       "competencyId": "TRANSVERSAL_TIC_II",
@@ -233,7 +215,7 @@
       "area": null,
       "cycle": "II",
       "printedPage": 196,
-      "pdfPage": 198
+      "pdfPage": null
     },
     {
       "competencyId": "TRANSVERSAL_AUTONOMOUS_II",
@@ -241,7 +223,7 @@
       "area": null,
       "cycle": "II",
       "printedPage": 203,
-      "pdfPage": 205
+      "pdfPage": null
     }
   ],
   "limitations": [

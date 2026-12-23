@@ -1,7 +1,7 @@
 {
   "catalogId": "CNEB-INICIAL",
-  "version": "0.2.0-audit",
-  "status": "pending-extraction",
+  "version": "1.7.1-cycle-I-corrections",
+  "status": "partial-review",
   "sourceDocument": {
     "title": "Programa Curricular de Educación Inicial",
     "publisher": "Ministerio de Educación del Perú",
@@ -151,7 +151,6 @@
       "level": "Inicial",
       "cycle": "I",
       "ageBands": [
-        "0-9 meses",
         "9 meses",
         "18 meses",
         "24 meses",
@@ -183,7 +182,7 @@
       "sourceRef": {
         "document": "Programa Curricular de Educación Inicial — MINEDU, 2017",
         "printedPage": 70,
-        "pdfPage": 72
+        "pdfPage": null
       },
       "verificationStatus": "partial; competency/capacity labels structured, standard and age performances pending exact extraction"
     },
@@ -195,7 +194,6 @@
       "level": "Inicial",
       "cycle": "I",
       "ageBands": [
-        "0-9 meses",
         "9 meses",
         "18 meses",
         "24 meses",
@@ -232,7 +230,7 @@
       "sourceRef": {
         "document": "Programa Curricular de Educación Inicial — MINEDU, 2017",
         "printedPage": 70,
-        "pdfPage": 72
+        "pdfPage": null
       },
       "verificationStatus": "partial; competency/capacity labels structured, standard and age performances pending exact extraction"
     },
@@ -244,7 +242,6 @@
       "level": "Inicial",
       "cycle": "I",
       "ageBands": [
-        "0-9 meses",
         "9 meses",
         "18 meses",
         "24 meses",
@@ -276,7 +273,7 @@
       "sourceRef": {
         "document": "Programa Curricular de Educación Inicial — MINEDU, 2017",
         "printedPage": 96,
-        "pdfPage": 98
+        "pdfPage": null
       },
       "verificationStatus": "partial; competency/capacity labels structured, standard and age performances pending exact extraction"
     },
@@ -288,7 +285,6 @@
       "level": "Inicial",
       "cycle": "I",
       "ageBands": [
-        "0-9 meses",
         "9 meses",
         "18 meses",
         "24 meses",
@@ -340,7 +336,7 @@
       "sourceRef": {
         "document": "Programa Curricular de Educación Inicial — MINEDU, 2017",
         "printedPage": 108,
-        "pdfPage": 110
+        "pdfPage": null
       },
       "verificationStatus": "partial; competency/capacity labels structured, standard and age performances pending exact extraction"
     },
@@ -352,7 +348,6 @@
       "level": "Inicial",
       "cycle": "I",
       "ageBands": [
-        "0-9 meses",
         "9 meses",
         "18 meses",
         "24 meses",
@@ -389,7 +384,7 @@
       "sourceRef": {
         "document": "Programa Curricular de Educación Inicial — MINEDU, 2017",
         "printedPage": 147,
-        "pdfPage": 149
+        "pdfPage": null
       },
       "verificationStatus": "partial; competency/capacity labels structured, standard and age performances pending exact extraction"
     },
@@ -401,7 +396,6 @@
       "level": "Inicial",
       "cycle": "I",
       "ageBands": [
-        "0-9 meses",
         "9 meses",
         "18 meses",
         "24 meses",
@@ -438,7 +432,7 @@
       "sourceRef": {
         "document": "Programa Curricular de Educación Inicial — MINEDU, 2017",
         "printedPage": 147,
-        "pdfPage": 149
+        "pdfPage": null
       },
       "verificationStatus": "partial; competency/capacity labels structured, standard and age performances pending exact extraction"
     },
@@ -450,7 +444,6 @@
       "level": "Inicial",
       "cycle": "I",
       "ageBands": [
-        "0-9 meses",
         "9 meses",
         "18 meses",
         "24 meses",
@@ -459,28 +452,13 @@
       "capacities": [
         {
           "id": "DESCUBRIMIENTO_DEL_MUNDO_I_03_CAP_01",
-          "name": "Problematiza situaciones para hacer indagación",
-          "verificationStatus": "label-transcribed; page-level audit required"
-        },
-        {
-          "id": "DESCUBRIMIENTO_DEL_MUNDO_I_03_CAP_02",
-          "name": "Diseña estrategias para hacer indagación",
-          "verificationStatus": "label-transcribed; page-level audit required"
-        },
-        {
-          "id": "DESCUBRIMIENTO_DEL_MUNDO_I_03_CAP_03",
           "name": "Genera y registra datos o información",
-          "verificationStatus": "label-transcribed; page-level audit required"
-        },
-        {
-          "id": "DESCUBRIMIENTO_DEL_MUNDO_I_03_CAP_04",
-          "name": "Analiza datos e información",
-          "verificationStatus": "label-transcribed; page-level audit required"
-        },
-        {
-          "id": "DESCUBRIMIENTO_DEL_MUNDO_I_03_CAP_05",
-          "name": "Evalúa y comunica el proceso y resultado de su indagación",
-          "verificationStatus": "label-transcribed; page-level audit required"
+          "verificationStatus": "source-confirmed",
+          "sourceRef": {
+            "document": "Programa Curricular de Educación Inicial — MINEDU, 2017",
+            "printedPage": 151,
+            "pdfPage": 154
+          }
         }
       ],
       "standard": {
@@ -496,10 +474,11 @@
       "examplesSeparatedFromPerformances": true,
       "sourceRef": {
         "document": "Programa Curricular de Educación Inicial — MINEDU, 2017",
-        "printedPage": 147,
-        "pdfPage": 149
+        "printedPage": 151,
+        "pdfPage": 154
       },
-      "verificationStatus": "partial; competency/capacity labels structured, standard and age performances pending exact extraction"
+      "verificationStatus": "partially-verified",
+      "capacityScopeNote": "En Ciclo I, la fuente indica que los niños y niñas construyen principalmente esta capacidad. No se deben importar las cinco capacidades del desarrollo de la competencia en otros niveles."
     },
     {
       "id": "PERSONAL_SOCIAL_II_01",
@@ -539,7 +518,7 @@
       "sourceRef": {
         "document": "Programa Curricular de Educación Inicial — MINEDU, 2017",
         "printedPage": 70,
-        "pdfPage": 72
+        "pdfPage": null
       },
       "verificationStatus": "partial; competency/capacity labels structured, standard and age performances pending exact extraction"
     },
@@ -586,7 +565,7 @@
       "sourceRef": {
         "document": "Programa Curricular de Educación Inicial — MINEDU, 2017",
         "printedPage": 70,
-        "pdfPage": 72
+        "pdfPage": null
       },
       "verificationStatus": "partial; competency/capacity labels structured, standard and age performances pending exact extraction"
     },
@@ -628,7 +607,7 @@
       "sourceRef": {
         "document": "Programa Curricular de Educación Inicial — MINEDU, 2017",
         "printedPage": 70,
-        "pdfPage": 72
+        "pdfPage": null
       },
       "verificationStatus": "partial; competency/capacity labels structured, standard and age performances pending exact extraction"
     },
@@ -670,7 +649,7 @@
       "sourceRef": {
         "document": "Programa Curricular de Educación Inicial — MINEDU, 2017",
         "printedPage": 96,
-        "pdfPage": 98
+        "pdfPage": null
       },
       "verificationStatus": "partial; competency/capacity labels structured, standard and age performances pending exact extraction"
     },
@@ -732,7 +711,7 @@
       "sourceRef": {
         "document": "Programa Curricular de Educación Inicial — MINEDU, 2017",
         "printedPage": 108,
-        "pdfPage": 110
+        "pdfPage": null
       },
       "verificationStatus": "partial; competency/capacity labels structured, standard and age performances pending exact extraction"
     },
@@ -779,7 +758,7 @@
       "sourceRef": {
         "document": "Programa Curricular de Educación Inicial — MINEDU, 2017",
         "printedPage": 108,
-        "pdfPage": 110
+        "pdfPage": null
       },
       "verificationStatus": "partial; competency/capacity labels structured, standard and age performances pending exact extraction"
     },
@@ -831,7 +810,7 @@
       "sourceRef": {
         "document": "Programa Curricular de Educación Inicial — MINEDU, 2017",
         "printedPage": 108,
-        "pdfPage": 110
+        "pdfPage": null
       },
       "verificationStatus": "partial; competency/capacity labels structured, standard and age performances pending exact extraction"
     },
@@ -878,7 +857,7 @@
       "sourceRef": {
         "document": "Programa Curricular de Educación Inicial — MINEDU, 2017",
         "printedPage": 108,
-        "pdfPage": 110
+        "pdfPage": null
       },
       "verificationStatus": "partial; competency/capacity labels structured, standard and age performances pending exact extraction"
     },
@@ -940,7 +919,7 @@
       "sourceRef": {
         "document": "Programa Curricular de Educación Inicial — MINEDU, 2017",
         "printedPage": 139,
-        "pdfPage": 141
+        "pdfPage": null
       },
       "verificationStatus": "partial; competency/capacity labels structured, standard and age performances pending exact extraction"
     },
@@ -987,7 +966,7 @@
       "sourceRef": {
         "document": "Programa Curricular de Educación Inicial — MINEDU, 2017",
         "printedPage": 167,
-        "pdfPage": 169
+        "pdfPage": null
       },
       "verificationStatus": "partial; competency/capacity labels structured, standard and age performances pending exact extraction"
     },
@@ -1034,7 +1013,7 @@
       "sourceRef": {
         "document": "Programa Curricular de Educación Inicial — MINEDU, 2017",
         "printedPage": 167,
-        "pdfPage": 169
+        "pdfPage": null
       },
       "verificationStatus": "partial; competency/capacity labels structured, standard and age performances pending exact extraction"
     },
@@ -1091,12 +1070,10 @@
       "sourceRef": {
         "document": "Programa Curricular de Educación Inicial — MINEDU, 2017",
         "printedPage": 183,
-        "pdfPage": 185
+        "pdfPage": null
       },
       "verificationStatus": "partial; competency/capacity labels structured, standard and age performances pending exact extraction"
-    }
-  ],
-  "transversalCompetencies": [
+    },
     {
       "id": "TRANSVERSAL_TIC_II",
       "name": "Se desenvuelve en entornos virtuales generados por las TIC",
@@ -1138,7 +1115,7 @@
       "sourceRef": {
         "document": "Programa Curricular de Educación Inicial — MINEDU, 2017",
         "printedPage": 196,
-        "pdfPage": 198
+        "pdfPage": null
       },
       "verificationStatus": "partial; transversal record kept separate"
     },
@@ -1183,7 +1160,99 @@
       "sourceRef": {
         "document": "Programa Curricular de Educación Inicial — MINEDU, 2017",
         "printedPage": 203,
-        "pdfPage": 205
+        "pdfPage": null
+      },
+      "verificationStatus": "partial; transversal record kept separate"
+    }
+  ],
+  "transversalCompetencies": [
+    {
+      "id": "TRANSVERSAL_TIC_II",
+      "name": "Se desenvuelve en entornos virtuales generados por las TIC",
+      "areaId": null,
+      "areaName": null,
+      "level": "Inicial",
+      "cycle": "II",
+      "isTransversal": true,
+      "ageBands": [
+        "5 años; revisar el alcance curricular exacto en la fuente"
+      ],
+      "capacities": [
+        {
+          "id": "TRANSVERSAL_TIC_II_CAP_1",
+          "name": "Personaliza entornos virtuales",
+          "verificationStatus": "label-transcribed; page-level audit required"
+        },
+        {
+          "id": "TRANSVERSAL_TIC_II_CAP_2",
+          "name": "Gestiona información del entorno virtual",
+          "verificationStatus": "label-transcribed; page-level audit required"
+        },
+        {
+          "id": "TRANSVERSAL_TIC_II_CAP_3",
+          "name": "Crea objetos virtuales en diversos formatos",
+          "verificationStatus": "label-transcribed; page-level audit required"
+        }
+      ],
+      "standard": {
+        "text": null,
+        "verificationStatus": "not-yet-transcribed",
+        "sourceRef": {
+          "document": "Programa Curricular de Educación Inicial — MINEDU, 2017",
+          "printedPage": 196
+        }
+      },
+      "performancesByAge": [],
+      "performanceExtractionStatus": "not-yet-transcribed",
+      "sourceRef": {
+        "document": "Programa Curricular de Educación Inicial — MINEDU, 2017",
+        "printedPage": 196,
+        "pdfPage": null
+      },
+      "verificationStatus": "partial; transversal record kept separate"
+    },
+    {
+      "id": "TRANSVERSAL_AUTONOMOUS_II",
+      "name": "Gestiona su aprendizaje de manera autónoma",
+      "areaId": null,
+      "areaName": null,
+      "level": "Inicial",
+      "cycle": "II",
+      "isTransversal": true,
+      "ageBands": [
+        "5 años; revisar el alcance curricular exacto en la fuente"
+      ],
+      "capacities": [
+        {
+          "id": "TRANSVERSAL_AUTONOMOUS_II_CAP_1",
+          "name": "Define metas de aprendizaje",
+          "verificationStatus": "label-transcribed; page-level audit required"
+        },
+        {
+          "id": "TRANSVERSAL_AUTONOMOUS_II_CAP_2",
+          "name": "Organiza acciones estratégicas para alcanzar sus metas de aprendizaje",
+          "verificationStatus": "label-transcribed; page-level audit required"
+        },
+        {
+          "id": "TRANSVERSAL_AUTONOMOUS_II_CAP_3",
+          "name": "Monitorea y ajusta su desempeño durante el proceso de aprendizaje",
+          "verificationStatus": "label-transcribed; page-level audit required"
+        }
+      ],
+      "standard": {
+        "text": null,
+        "verificationStatus": "not-yet-transcribed",
+        "sourceRef": {
+          "document": "Programa Curricular de Educación Inicial — MINEDU, 2017",
+          "printedPage": 203
+        }
+      },
+      "performancesByAge": [],
+      "performanceExtractionStatus": "not-yet-transcribed",
+      "sourceRef": {
+        "document": "Programa Curricular de Educación Inicial — MINEDU, 2017",
+        "printedPage": 203,
+        "pdfPage": null
       },
       "verificationStatus": "partial; transversal record kept separate"
     }

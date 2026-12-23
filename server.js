@@ -42574,48 +42574,1547 @@ var init_metadata = __esm({
   "src/lib/catalogs/inicial/metadata.json"() {
     metadata_default = {
       catalogId: "CNEB-INICIAL",
-      version: "0.1.0",
+      version: "0.2.0-audit",
       status: "pending-extraction",
       level: "Inicial",
-      cycle: "I",
-      service: "Cuna",
+      sourceDocument: "Programa Curricular de Educaci\xF3n Inicial \u2014 MINEDU (2017), aprobado por RM N.\xB0 281-2016-ED y modificado por RM N.\xB0 159-2017-ED",
+      sourceFile: "programa-curricular-educacion-inicial(1).pdf",
+      cycles: [
+        "I",
+        "II"
+      ],
+      services: {
+        I: "Cuna",
+        II: "Jard\xEDn"
+      },
       ageRangeMonths: {
         min: 0,
-        max: 36
+        max: 71
       },
-      sourceDocument: "Programa Curricular de Educaci\xF3n Inicial \u2014 MINEDU (pendiente de extracci\xF3n oficial verificada en NEXUS)",
-      notes: "Esqueleto vac\xEDo intencional. No se incluyen competencias, capacidades, est\xE1ndares ni desempe\xF1os oficiales hasta incorporar la extracci\xF3n verificada del documento oficial del MINEDU. Nunca usar fallback hacia cneb-catalog.json (Primaria).",
-      areas: [],
-      competencies: [],
-      transversalApproaches: []
+      scopeSummary: {
+        cycleI: {
+          areaCount: 4,
+          competencyCount: 7,
+          ageReference: [
+            "0\u20139 meses (orientaciones sin inventar desempe\xF1os)",
+            "9 meses",
+            "18 meses",
+            "24 meses",
+            "36 meses"
+          ]
+        },
+        cycleII: {
+          areaCount: 6,
+          competencyCount: 12,
+          ageReference: [
+            "3 a\xF1os",
+            "4 a\xF1os",
+            "5 a\xF1os"
+          ]
+        },
+        areaCompetencyRecords: 19,
+        transversalCompetencies: 2
+      },
+      areas: [
+        {
+          id: "PERSONAL_SOCIAL_I",
+          name: "Personal Social",
+          cycle: "I",
+          competencyIds: [
+            "PERSONAL_SOCIAL_I_01",
+            "PERSONAL_SOCIAL_I_02"
+          ],
+          sourceRef: {
+            document: "Programa Curricular de Educaci\xF3n Inicial \u2014 MINEDU, 2017",
+            printedPage: 70
+          }
+        },
+        {
+          id: "PSICOMOTRIZ_I",
+          name: "Psicomotriz",
+          cycle: "I",
+          competencyIds: [
+            "PSICOMOTRIZ_I_01"
+          ],
+          sourceRef: {
+            document: "Programa Curricular de Educaci\xF3n Inicial \u2014 MINEDU, 2017",
+            printedPage: 96
+          }
+        },
+        {
+          id: "COMUNICACION_I",
+          name: "Comunicaci\xF3n",
+          cycle: "I",
+          competencyIds: [
+            "COMUNICACION_I_01"
+          ],
+          sourceRef: {
+            document: "Programa Curricular de Educaci\xF3n Inicial \u2014 MINEDU, 2017",
+            printedPage: 108
+          }
+        },
+        {
+          id: "DESCUBRIMIENTO_DEL_MUNDO_I",
+          name: "Descubrimiento del Mundo",
+          cycle: "I",
+          competencyIds: [
+            "DESCUBRIMIENTO_DEL_MUNDO_I_01",
+            "DESCUBRIMIENTO_DEL_MUNDO_I_02",
+            "DESCUBRIMIENTO_DEL_MUNDO_I_03"
+          ],
+          sourceRef: {
+            document: "Programa Curricular de Educaci\xF3n Inicial \u2014 MINEDU, 2017",
+            printedPage: 147
+          }
+        },
+        {
+          id: "PERSONAL_SOCIAL_II",
+          name: "Personal Social",
+          cycle: "II",
+          competencyIds: [
+            "PERSONAL_SOCIAL_II_01",
+            "PERSONAL_SOCIAL_II_02",
+            "PERSONAL_SOCIAL_II_03"
+          ],
+          sourceRef: {
+            document: "Programa Curricular de Educaci\xF3n Inicial \u2014 MINEDU, 2017",
+            printedPage: 70
+          }
+        },
+        {
+          id: "PSICOMOTRIZ_II",
+          name: "Psicomotriz",
+          cycle: "II",
+          competencyIds: [
+            "PSICOMOTRIZ_II_01"
+          ],
+          sourceRef: {
+            document: "Programa Curricular de Educaci\xF3n Inicial \u2014 MINEDU, 2017",
+            printedPage: 96
+          }
+        },
+        {
+          id: "COMUNICACION_II",
+          name: "Comunicaci\xF3n",
+          cycle: "II",
+          competencyIds: [
+            "COMUNICACION_II_01",
+            "COMUNICACION_II_02",
+            "COMUNICACION_II_03",
+            "COMUNICACION_II_04"
+          ],
+          sourceRef: {
+            document: "Programa Curricular de Educaci\xF3n Inicial \u2014 MINEDU, 2017",
+            printedPage: 108
+          }
+        },
+        {
+          id: "CASTELLANO_SEGUNDA_LENGUA_II",
+          name: "Castellano como Segunda Lengua",
+          cycle: "II",
+          competencyIds: [
+            "CASTELLANO_SEGUNDA_LENGUA_II_01"
+          ],
+          sourceRef: {
+            document: "Programa Curricular de Educaci\xF3n Inicial \u2014 MINEDU, 2017",
+            printedPage: 139
+          }
+        },
+        {
+          id: "MATEMATICA_II",
+          name: "Matem\xE1tica",
+          cycle: "II",
+          competencyIds: [
+            "MATEMATICA_II_01",
+            "MATEMATICA_II_02"
+          ],
+          sourceRef: {
+            document: "Programa Curricular de Educaci\xF3n Inicial \u2014 MINEDU, 2017",
+            printedPage: 167
+          }
+        },
+        {
+          id: "CIENCIA_TECNOLOGIA_II",
+          name: "Ciencia y Tecnolog\xEDa",
+          cycle: "II",
+          competencyIds: [
+            "CIENCIA_TECNOLOGIA_II_01"
+          ],
+          sourceRef: {
+            document: "Programa Curricular de Educaci\xF3n Inicial \u2014 MINEDU, 2017",
+            printedPage: 183
+          }
+        }
+      ],
+      competencies: [
+        "PERSONAL_SOCIAL_I_01",
+        "PERSONAL_SOCIAL_I_02",
+        "PSICOMOTRIZ_I_01",
+        "COMUNICACION_I_01",
+        "DESCUBRIMIENTO_DEL_MUNDO_I_01",
+        "DESCUBRIMIENTO_DEL_MUNDO_I_02",
+        "DESCUBRIMIENTO_DEL_MUNDO_I_03",
+        "PERSONAL_SOCIAL_II_01",
+        "PERSONAL_SOCIAL_II_02",
+        "PERSONAL_SOCIAL_II_03",
+        "PSICOMOTRIZ_II_01",
+        "COMUNICACION_II_01",
+        "COMUNICACION_II_02",
+        "COMUNICACION_II_03",
+        "COMUNICACION_II_04",
+        "CASTELLANO_SEGUNDA_LENGUA_II_01",
+        "MATEMATICA_II_01",
+        "MATEMATICA_II_02",
+        "CIENCIA_TECNOLOGIA_II_01",
+        "TRANSVERSAL_TIC_II",
+        "TRANSVERSAL_AUTONOMOUS_II"
+      ],
+      transversalApproaches: [],
+      notes: "Cat\xE1logo estructurado en fase de auditor\xEDa. Se preserva el contrato ContextPlanningInicialV1 existente. Las etiquetas y capacidades est\xE1n organizadas; est\xE1ndares y desempe\xF1os por edad requieren transcripci\xF3n y verificaci\xF3n exacta antes de marcar el cat\xE1logo como verified. No usar fallback a Primaria."
+    };
+  }
+});
+
+// src/lib/catalogs/inicial/catalog.json
+var catalog_default;
+var init_catalog = __esm({
+  "src/lib/catalogs/inicial/catalog.json"() {
+    catalog_default = {
+      catalogId: "CNEB-INICIAL",
+      version: "1.7.1-cycle-I-corrections",
+      status: "partial-review",
+      sourceDocument: {
+        title: "Programa Curricular de Educaci\xF3n Inicial",
+        publisher: "Ministerio de Educaci\xF3n del Per\xFA",
+        year: 2017,
+        edition: "Primera edici\xF3n, marzo de 2017",
+        approval: "RM N.\xB0 281-2016-ED",
+        modification: "RM N.\xB0 159-2017-ED",
+        sourceFile: "programa-curricular-educacion-inicial(1).pdf"
+      },
+      areas: [
+        {
+          id: "PERSONAL_SOCIAL_I",
+          name: "Personal Social",
+          cycle: "I",
+          competencyIds: [
+            "PERSONAL_SOCIAL_I_01",
+            "PERSONAL_SOCIAL_I_02"
+          ],
+          sourceRef: {
+            document: "Programa Curricular de Educaci\xF3n Inicial \u2014 MINEDU, 2017",
+            printedPage: 70
+          }
+        },
+        {
+          id: "PSICOMOTRIZ_I",
+          name: "Psicomotriz",
+          cycle: "I",
+          competencyIds: [
+            "PSICOMOTRIZ_I_01"
+          ],
+          sourceRef: {
+            document: "Programa Curricular de Educaci\xF3n Inicial \u2014 MINEDU, 2017",
+            printedPage: 96
+          }
+        },
+        {
+          id: "COMUNICACION_I",
+          name: "Comunicaci\xF3n",
+          cycle: "I",
+          competencyIds: [
+            "COMUNICACION_I_01"
+          ],
+          sourceRef: {
+            document: "Programa Curricular de Educaci\xF3n Inicial \u2014 MINEDU, 2017",
+            printedPage: 108
+          }
+        },
+        {
+          id: "DESCUBRIMIENTO_DEL_MUNDO_I",
+          name: "Descubrimiento del Mundo",
+          cycle: "I",
+          competencyIds: [
+            "DESCUBRIMIENTO_DEL_MUNDO_I_01",
+            "DESCUBRIMIENTO_DEL_MUNDO_I_02",
+            "DESCUBRIMIENTO_DEL_MUNDO_I_03"
+          ],
+          sourceRef: {
+            document: "Programa Curricular de Educaci\xF3n Inicial \u2014 MINEDU, 2017",
+            printedPage: 147
+          }
+        },
+        {
+          id: "PERSONAL_SOCIAL_II",
+          name: "Personal Social",
+          cycle: "II",
+          competencyIds: [
+            "PERSONAL_SOCIAL_II_01",
+            "PERSONAL_SOCIAL_II_02",
+            "PERSONAL_SOCIAL_II_03"
+          ],
+          sourceRef: {
+            document: "Programa Curricular de Educaci\xF3n Inicial \u2014 MINEDU, 2017",
+            printedPage: 70
+          }
+        },
+        {
+          id: "PSICOMOTRIZ_II",
+          name: "Psicomotriz",
+          cycle: "II",
+          competencyIds: [
+            "PSICOMOTRIZ_II_01"
+          ],
+          sourceRef: {
+            document: "Programa Curricular de Educaci\xF3n Inicial \u2014 MINEDU, 2017",
+            printedPage: 96
+          }
+        },
+        {
+          id: "COMUNICACION_II",
+          name: "Comunicaci\xF3n",
+          cycle: "II",
+          competencyIds: [
+            "COMUNICACION_II_01",
+            "COMUNICACION_II_02",
+            "COMUNICACION_II_03",
+            "COMUNICACION_II_04"
+          ],
+          sourceRef: {
+            document: "Programa Curricular de Educaci\xF3n Inicial \u2014 MINEDU, 2017",
+            printedPage: 108
+          }
+        },
+        {
+          id: "CASTELLANO_SEGUNDA_LENGUA_II",
+          name: "Castellano como Segunda Lengua",
+          cycle: "II",
+          competencyIds: [
+            "CASTELLANO_SEGUNDA_LENGUA_II_01"
+          ],
+          sourceRef: {
+            document: "Programa Curricular de Educaci\xF3n Inicial \u2014 MINEDU, 2017",
+            printedPage: 139
+          }
+        },
+        {
+          id: "MATEMATICA_II",
+          name: "Matem\xE1tica",
+          cycle: "II",
+          competencyIds: [
+            "MATEMATICA_II_01",
+            "MATEMATICA_II_02"
+          ],
+          sourceRef: {
+            document: "Programa Curricular de Educaci\xF3n Inicial \u2014 MINEDU, 2017",
+            printedPage: 167
+          }
+        },
+        {
+          id: "CIENCIA_TECNOLOGIA_II",
+          name: "Ciencia y Tecnolog\xEDa",
+          cycle: "II",
+          competencyIds: [
+            "CIENCIA_TECNOLOGIA_II_01"
+          ],
+          sourceRef: {
+            document: "Programa Curricular de Educaci\xF3n Inicial \u2014 MINEDU, 2017",
+            printedPage: 183
+          }
+        }
+      ],
+      competencies: [
+        {
+          id: "PERSONAL_SOCIAL_I_01",
+          name: "Construye su identidad",
+          areaId: "PERSONAL_SOCIAL_I",
+          areaName: "Personal Social",
+          level: "Inicial",
+          cycle: "I",
+          ageBands: [
+            "9 meses",
+            "18 meses",
+            "24 meses",
+            "36 meses"
+          ],
+          capacities: [
+            {
+              id: "PERSONAL_SOCIAL_I_01_CAP_01",
+              name: "Se valora a s\xED mismo",
+              verificationStatus: "label-transcribed; page-level audit required"
+            },
+            {
+              id: "PERSONAL_SOCIAL_I_01_CAP_02",
+              name: "Autorregula sus emociones",
+              verificationStatus: "label-transcribed; page-level audit required"
+            }
+          ],
+          standard: {
+            text: null,
+            verificationStatus: "not-yet-transcribed",
+            sourceRef: {
+              document: "Programa Curricular de Educaci\xF3n Inicial \u2014 MINEDU, 2017",
+              printedPage: 70
+            }
+          },
+          performancesByAge: [],
+          performanceExtractionStatus: "not-yet-transcribed",
+          examplesSeparatedFromPerformances: true,
+          sourceRef: {
+            document: "Programa Curricular de Educaci\xF3n Inicial \u2014 MINEDU, 2017",
+            printedPage: 70,
+            pdfPage: null
+          },
+          verificationStatus: "partial; competency/capacity labels structured, standard and age performances pending exact extraction"
+        },
+        {
+          id: "PERSONAL_SOCIAL_I_02",
+          name: "Convive y participa democr\xE1ticamente en la b\xFAsqueda del bien com\xFAn",
+          areaId: "PERSONAL_SOCIAL_I",
+          areaName: "Personal Social",
+          level: "Inicial",
+          cycle: "I",
+          ageBands: [
+            "9 meses",
+            "18 meses",
+            "24 meses",
+            "36 meses"
+          ],
+          capacities: [
+            {
+              id: "PERSONAL_SOCIAL_I_02_CAP_01",
+              name: "Interact\xFAa con todas las personas",
+              verificationStatus: "label-transcribed; page-level audit required"
+            },
+            {
+              id: "PERSONAL_SOCIAL_I_02_CAP_02",
+              name: "Construye normas y asume acuerdos y leyes",
+              verificationStatus: "label-transcribed; page-level audit required"
+            },
+            {
+              id: "PERSONAL_SOCIAL_I_02_CAP_03",
+              name: "Participa en acciones que promueven el bienestar com\xFAn",
+              verificationStatus: "label-transcribed; page-level audit required"
+            }
+          ],
+          standard: {
+            text: null,
+            verificationStatus: "not-yet-transcribed",
+            sourceRef: {
+              document: "Programa Curricular de Educaci\xF3n Inicial \u2014 MINEDU, 2017",
+              printedPage: 70
+            }
+          },
+          performancesByAge: [],
+          performanceExtractionStatus: "not-yet-transcribed",
+          examplesSeparatedFromPerformances: true,
+          sourceRef: {
+            document: "Programa Curricular de Educaci\xF3n Inicial \u2014 MINEDU, 2017",
+            printedPage: 70,
+            pdfPage: null
+          },
+          verificationStatus: "partial; competency/capacity labels structured, standard and age performances pending exact extraction"
+        },
+        {
+          id: "PSICOMOTRIZ_I_01",
+          name: "Se desenvuelve de manera aut\xF3noma a trav\xE9s de su motricidad",
+          areaId: "PSICOMOTRIZ_I",
+          areaName: "Psicomotriz",
+          level: "Inicial",
+          cycle: "I",
+          ageBands: [
+            "9 meses",
+            "18 meses",
+            "24 meses",
+            "36 meses"
+          ],
+          capacities: [
+            {
+              id: "PSICOMOTRIZ_I_01_CAP_01",
+              name: "Comprende su cuerpo",
+              verificationStatus: "label-transcribed; page-level audit required"
+            },
+            {
+              id: "PSICOMOTRIZ_I_01_CAP_02",
+              name: "Se expresa corporalmente",
+              verificationStatus: "label-transcribed; page-level audit required"
+            }
+          ],
+          standard: {
+            text: null,
+            verificationStatus: "not-yet-transcribed",
+            sourceRef: {
+              document: "Programa Curricular de Educaci\xF3n Inicial \u2014 MINEDU, 2017",
+              printedPage: 96
+            }
+          },
+          performancesByAge: [],
+          performanceExtractionStatus: "not-yet-transcribed",
+          examplesSeparatedFromPerformances: true,
+          sourceRef: {
+            document: "Programa Curricular de Educaci\xF3n Inicial \u2014 MINEDU, 2017",
+            printedPage: 96,
+            pdfPage: null
+          },
+          verificationStatus: "partial; competency/capacity labels structured, standard and age performances pending exact extraction"
+        },
+        {
+          id: "COMUNICACION_I_01",
+          name: "Se comunica oralmente en su lengua materna",
+          areaId: "COMUNICACION_I",
+          areaName: "Comunicaci\xF3n",
+          level: "Inicial",
+          cycle: "I",
+          ageBands: [
+            "9 meses",
+            "18 meses",
+            "24 meses",
+            "36 meses"
+          ],
+          capacities: [
+            {
+              id: "COMUNICACION_I_01_CAP_01",
+              name: "Obtiene informaci\xF3n del texto oral",
+              verificationStatus: "label-transcribed; page-level audit required"
+            },
+            {
+              id: "COMUNICACION_I_01_CAP_02",
+              name: "Infiere e interpreta informaci\xF3n del texto oral",
+              verificationStatus: "label-transcribed; page-level audit required"
+            },
+            {
+              id: "COMUNICACION_I_01_CAP_03",
+              name: "Adec\xFAa, organiza y desarrolla el texto de forma coherente y cohesionada",
+              verificationStatus: "label-transcribed; page-level audit required"
+            },
+            {
+              id: "COMUNICACION_I_01_CAP_04",
+              name: "Utiliza recursos no verbales y paraverbales de forma estrat\xE9gica",
+              verificationStatus: "label-transcribed; page-level audit required"
+            },
+            {
+              id: "COMUNICACION_I_01_CAP_05",
+              name: "Interact\xFAa estrat\xE9gicamente con distintos interlocutores",
+              verificationStatus: "label-transcribed; page-level audit required"
+            },
+            {
+              id: "COMUNICACION_I_01_CAP_06",
+              name: "Reflexiona y eval\xFAa la forma, el contenido y contexto del texto oral",
+              verificationStatus: "label-transcribed; page-level audit required"
+            }
+          ],
+          standard: {
+            text: null,
+            verificationStatus: "not-yet-transcribed",
+            sourceRef: {
+              document: "Programa Curricular de Educaci\xF3n Inicial \u2014 MINEDU, 2017",
+              printedPage: 108
+            }
+          },
+          performancesByAge: [],
+          performanceExtractionStatus: "not-yet-transcribed",
+          examplesSeparatedFromPerformances: true,
+          sourceRef: {
+            document: "Programa Curricular de Educaci\xF3n Inicial \u2014 MINEDU, 2017",
+            printedPage: 108,
+            pdfPage: null
+          },
+          verificationStatus: "partial; competency/capacity labels structured, standard and age performances pending exact extraction"
+        },
+        {
+          id: "DESCUBRIMIENTO_DEL_MUNDO_I_01",
+          name: "Resuelve problemas de cantidad",
+          areaId: "DESCUBRIMIENTO_DEL_MUNDO_I",
+          areaName: "Descubrimiento del Mundo",
+          level: "Inicial",
+          cycle: "I",
+          ageBands: [
+            "9 meses",
+            "18 meses",
+            "24 meses",
+            "36 meses"
+          ],
+          capacities: [
+            {
+              id: "DESCUBRIMIENTO_DEL_MUNDO_I_01_CAP_01",
+              name: "Traduce cantidades a expresiones num\xE9ricas",
+              verificationStatus: "label-transcribed; page-level audit required"
+            },
+            {
+              id: "DESCUBRIMIENTO_DEL_MUNDO_I_01_CAP_02",
+              name: "Comunica su comprensi\xF3n sobre los n\xFAmeros y las operaciones",
+              verificationStatus: "label-transcribed; page-level audit required"
+            },
+            {
+              id: "DESCUBRIMIENTO_DEL_MUNDO_I_01_CAP_03",
+              name: "Usa estrategias y procedimientos de estimaci\xF3n y c\xE1lculo",
+              verificationStatus: "label-transcribed; page-level audit required"
+            }
+          ],
+          standard: {
+            text: null,
+            verificationStatus: "not-yet-transcribed",
+            sourceRef: {
+              document: "Programa Curricular de Educaci\xF3n Inicial \u2014 MINEDU, 2017",
+              printedPage: 147
+            }
+          },
+          performancesByAge: [],
+          performanceExtractionStatus: "not-yet-transcribed",
+          examplesSeparatedFromPerformances: true,
+          sourceRef: {
+            document: "Programa Curricular de Educaci\xF3n Inicial \u2014 MINEDU, 2017",
+            printedPage: 147,
+            pdfPage: null
+          },
+          verificationStatus: "partial; competency/capacity labels structured, standard and age performances pending exact extraction"
+        },
+        {
+          id: "DESCUBRIMIENTO_DEL_MUNDO_I_02",
+          name: "Resuelve problemas de forma, movimiento y localizaci\xF3n",
+          areaId: "DESCUBRIMIENTO_DEL_MUNDO_I",
+          areaName: "Descubrimiento del Mundo",
+          level: "Inicial",
+          cycle: "I",
+          ageBands: [
+            "9 meses",
+            "18 meses",
+            "24 meses",
+            "36 meses"
+          ],
+          capacities: [
+            {
+              id: "DESCUBRIMIENTO_DEL_MUNDO_I_02_CAP_01",
+              name: "Modela objetos con formas geom\xE9tricas y sus transformaciones",
+              verificationStatus: "label-transcribed; page-level audit required"
+            },
+            {
+              id: "DESCUBRIMIENTO_DEL_MUNDO_I_02_CAP_02",
+              name: "Comunica su comprensi\xF3n sobre las formas y relaciones geom\xE9tricas",
+              verificationStatus: "label-transcribed; page-level audit required"
+            },
+            {
+              id: "DESCUBRIMIENTO_DEL_MUNDO_I_02_CAP_03",
+              name: "Usa estrategias y procedimientos para orientarse en el espacio",
+              verificationStatus: "label-transcribed; page-level audit required"
+            }
+          ],
+          standard: {
+            text: null,
+            verificationStatus: "not-yet-transcribed",
+            sourceRef: {
+              document: "Programa Curricular de Educaci\xF3n Inicial \u2014 MINEDU, 2017",
+              printedPage: 147
+            }
+          },
+          performancesByAge: [],
+          performanceExtractionStatus: "not-yet-transcribed",
+          examplesSeparatedFromPerformances: true,
+          sourceRef: {
+            document: "Programa Curricular de Educaci\xF3n Inicial \u2014 MINEDU, 2017",
+            printedPage: 147,
+            pdfPage: null
+          },
+          verificationStatus: "partial; competency/capacity labels structured, standard and age performances pending exact extraction"
+        },
+        {
+          id: "DESCUBRIMIENTO_DEL_MUNDO_I_03",
+          name: "Indaga mediante m\xE9todos cient\xEDficos para construir sus conocimientos",
+          areaId: "DESCUBRIMIENTO_DEL_MUNDO_I",
+          areaName: "Descubrimiento del Mundo",
+          level: "Inicial",
+          cycle: "I",
+          ageBands: [
+            "9 meses",
+            "18 meses",
+            "24 meses",
+            "36 meses"
+          ],
+          capacities: [
+            {
+              id: "DESCUBRIMIENTO_DEL_MUNDO_I_03_CAP_01",
+              name: "Genera y registra datos o informaci\xF3n",
+              verificationStatus: "source-confirmed",
+              sourceRef: {
+                document: "Programa Curricular de Educaci\xF3n Inicial \u2014 MINEDU, 2017",
+                printedPage: 151,
+                pdfPage: 154
+              }
+            }
+          ],
+          standard: {
+            text: null,
+            verificationStatus: "not-yet-transcribed",
+            sourceRef: {
+              document: "Programa Curricular de Educaci\xF3n Inicial \u2014 MINEDU, 2017",
+              printedPage: 147
+            }
+          },
+          performancesByAge: [],
+          performanceExtractionStatus: "not-yet-transcribed",
+          examplesSeparatedFromPerformances: true,
+          sourceRef: {
+            document: "Programa Curricular de Educaci\xF3n Inicial \u2014 MINEDU, 2017",
+            printedPage: 151,
+            pdfPage: 154
+          },
+          verificationStatus: "partially-verified",
+          capacityScopeNote: "En Ciclo I, la fuente indica que los ni\xF1os y ni\xF1as construyen principalmente esta capacidad. No se deben importar las cinco capacidades del desarrollo de la competencia en otros niveles."
+        },
+        {
+          id: "PERSONAL_SOCIAL_II_01",
+          name: "Construye su identidad",
+          areaId: "PERSONAL_SOCIAL_II",
+          areaName: "Personal Social",
+          level: "Inicial",
+          cycle: "II",
+          ageBands: [
+            "3 a\xF1os",
+            "4 a\xF1os",
+            "5 a\xF1os"
+          ],
+          capacities: [
+            {
+              id: "PERSONAL_SOCIAL_II_01_CAP_01",
+              name: "Se valora a s\xED mismo",
+              verificationStatus: "label-transcribed; page-level audit required"
+            },
+            {
+              id: "PERSONAL_SOCIAL_II_01_CAP_02",
+              name: "Autorregula sus emociones",
+              verificationStatus: "label-transcribed; page-level audit required"
+            }
+          ],
+          standard: {
+            text: null,
+            verificationStatus: "not-yet-transcribed",
+            sourceRef: {
+              document: "Programa Curricular de Educaci\xF3n Inicial \u2014 MINEDU, 2017",
+              printedPage: 70
+            }
+          },
+          performancesByAge: [],
+          performanceExtractionStatus: "not-yet-transcribed",
+          examplesSeparatedFromPerformances: true,
+          sourceRef: {
+            document: "Programa Curricular de Educaci\xF3n Inicial \u2014 MINEDU, 2017",
+            printedPage: 70,
+            pdfPage: null
+          },
+          verificationStatus: "partial; competency/capacity labels structured, standard and age performances pending exact extraction"
+        },
+        {
+          id: "PERSONAL_SOCIAL_II_02",
+          name: "Convive y participa democr\xE1ticamente en la b\xFAsqueda del bien com\xFAn",
+          areaId: "PERSONAL_SOCIAL_II",
+          areaName: "Personal Social",
+          level: "Inicial",
+          cycle: "II",
+          ageBands: [
+            "3 a\xF1os",
+            "4 a\xF1os",
+            "5 a\xF1os"
+          ],
+          capacities: [
+            {
+              id: "PERSONAL_SOCIAL_II_02_CAP_01",
+              name: "Interact\xFAa con todas las personas",
+              verificationStatus: "label-transcribed; page-level audit required"
+            },
+            {
+              id: "PERSONAL_SOCIAL_II_02_CAP_02",
+              name: "Construye normas y asume acuerdos y leyes",
+              verificationStatus: "label-transcribed; page-level audit required"
+            },
+            {
+              id: "PERSONAL_SOCIAL_II_02_CAP_03",
+              name: "Participa en acciones que promueven el bienestar com\xFAn",
+              verificationStatus: "label-transcribed; page-level audit required"
+            }
+          ],
+          standard: {
+            text: null,
+            verificationStatus: "not-yet-transcribed",
+            sourceRef: {
+              document: "Programa Curricular de Educaci\xF3n Inicial \u2014 MINEDU, 2017",
+              printedPage: 70
+            }
+          },
+          performancesByAge: [],
+          performanceExtractionStatus: "not-yet-transcribed",
+          examplesSeparatedFromPerformances: true,
+          sourceRef: {
+            document: "Programa Curricular de Educaci\xF3n Inicial \u2014 MINEDU, 2017",
+            printedPage: 70,
+            pdfPage: null
+          },
+          verificationStatus: "partial; competency/capacity labels structured, standard and age performances pending exact extraction"
+        },
+        {
+          id: "PERSONAL_SOCIAL_II_03",
+          name: "Construye su identidad, como persona humana, amada por Dios, digna, libre y trascendente, comprendiendo la doctrina de su propia religi\xF3n, abierto al di\xE1logo con las que le son cercanas",
+          areaId: "PERSONAL_SOCIAL_II",
+          areaName: "Personal Social",
+          level: "Inicial",
+          cycle: "II",
+          ageBands: [
+            "3 a\xF1os",
+            "4 a\xF1os",
+            "5 a\xF1os"
+          ],
+          capacities: [
+            {
+              id: "PERSONAL_SOCIAL_II_03_CAP_01",
+              name: "Conoce a Dios y asume su identidad religiosa y espiritual como persona digna, libre y trascendente",
+              verificationStatus: "label-transcribed; page-level audit required"
+            },
+            {
+              id: "PERSONAL_SOCIAL_II_03_CAP_02",
+              name: "Cultiva y valora las manifestaciones religiosas de su entorno argumentando su fe de manera comprensible y respetuosa",
+              verificationStatus: "label-transcribed; page-level audit required"
+            }
+          ],
+          standard: {
+            text: null,
+            verificationStatus: "not-yet-transcribed",
+            sourceRef: {
+              document: "Programa Curricular de Educaci\xF3n Inicial \u2014 MINEDU, 2017",
+              printedPage: 70
+            }
+          },
+          performancesByAge: [],
+          performanceExtractionStatus: "not-yet-transcribed",
+          examplesSeparatedFromPerformances: true,
+          sourceRef: {
+            document: "Programa Curricular de Educaci\xF3n Inicial \u2014 MINEDU, 2017",
+            printedPage: 70,
+            pdfPage: null
+          },
+          verificationStatus: "partial; competency/capacity labels structured, standard and age performances pending exact extraction"
+        },
+        {
+          id: "PSICOMOTRIZ_II_01",
+          name: "Se desenvuelve de manera aut\xF3noma a trav\xE9s de su motricidad",
+          areaId: "PSICOMOTRIZ_II",
+          areaName: "Psicomotriz",
+          level: "Inicial",
+          cycle: "II",
+          ageBands: [
+            "3 a\xF1os",
+            "4 a\xF1os",
+            "5 a\xF1os"
+          ],
+          capacities: [
+            {
+              id: "PSICOMOTRIZ_II_01_CAP_01",
+              name: "Comprende su cuerpo",
+              verificationStatus: "label-transcribed; page-level audit required"
+            },
+            {
+              id: "PSICOMOTRIZ_II_01_CAP_02",
+              name: "Se expresa corporalmente",
+              verificationStatus: "label-transcribed; page-level audit required"
+            }
+          ],
+          standard: {
+            text: null,
+            verificationStatus: "not-yet-transcribed",
+            sourceRef: {
+              document: "Programa Curricular de Educaci\xF3n Inicial \u2014 MINEDU, 2017",
+              printedPage: 96
+            }
+          },
+          performancesByAge: [],
+          performanceExtractionStatus: "not-yet-transcribed",
+          examplesSeparatedFromPerformances: true,
+          sourceRef: {
+            document: "Programa Curricular de Educaci\xF3n Inicial \u2014 MINEDU, 2017",
+            printedPage: 96,
+            pdfPage: null
+          },
+          verificationStatus: "partial; competency/capacity labels structured, standard and age performances pending exact extraction"
+        },
+        {
+          id: "COMUNICACION_II_01",
+          name: "Se comunica oralmente en su lengua materna",
+          areaId: "COMUNICACION_II",
+          areaName: "Comunicaci\xF3n",
+          level: "Inicial",
+          cycle: "II",
+          ageBands: [
+            "3 a\xF1os",
+            "4 a\xF1os",
+            "5 a\xF1os"
+          ],
+          capacities: [
+            {
+              id: "COMUNICACION_II_01_CAP_01",
+              name: "Obtiene informaci\xF3n del texto oral",
+              verificationStatus: "label-transcribed; page-level audit required"
+            },
+            {
+              id: "COMUNICACION_II_01_CAP_02",
+              name: "Infiere e interpreta informaci\xF3n del texto oral",
+              verificationStatus: "label-transcribed; page-level audit required"
+            },
+            {
+              id: "COMUNICACION_II_01_CAP_03",
+              name: "Adec\xFAa, organiza y desarrolla el texto de forma coherente y cohesionada",
+              verificationStatus: "label-transcribed; page-level audit required"
+            },
+            {
+              id: "COMUNICACION_II_01_CAP_04",
+              name: "Utiliza recursos no verbales y paraverbales de forma estrat\xE9gica",
+              verificationStatus: "label-transcribed; page-level audit required"
+            },
+            {
+              id: "COMUNICACION_II_01_CAP_05",
+              name: "Interact\xFAa estrat\xE9gicamente con distintos interlocutores",
+              verificationStatus: "label-transcribed; page-level audit required"
+            },
+            {
+              id: "COMUNICACION_II_01_CAP_06",
+              name: "Reflexiona y eval\xFAa la forma, el contenido y contexto del texto oral",
+              verificationStatus: "label-transcribed; page-level audit required"
+            }
+          ],
+          standard: {
+            text: null,
+            verificationStatus: "not-yet-transcribed",
+            sourceRef: {
+              document: "Programa Curricular de Educaci\xF3n Inicial \u2014 MINEDU, 2017",
+              printedPage: 108
+            }
+          },
+          performancesByAge: [],
+          performanceExtractionStatus: "not-yet-transcribed",
+          examplesSeparatedFromPerformances: true,
+          sourceRef: {
+            document: "Programa Curricular de Educaci\xF3n Inicial \u2014 MINEDU, 2017",
+            printedPage: 108,
+            pdfPage: null
+          },
+          verificationStatus: "partial; competency/capacity labels structured, standard and age performances pending exact extraction"
+        },
+        {
+          id: "COMUNICACION_II_02",
+          name: "Lee diversos tipos de textos escritos en su lengua materna",
+          areaId: "COMUNICACION_II",
+          areaName: "Comunicaci\xF3n",
+          level: "Inicial",
+          cycle: "II",
+          ageBands: [
+            "3 a\xF1os",
+            "4 a\xF1os",
+            "5 a\xF1os"
+          ],
+          capacities: [
+            {
+              id: "COMUNICACION_II_02_CAP_01",
+              name: "Obtiene informaci\xF3n del texto escrito",
+              verificationStatus: "label-transcribed; page-level audit required"
+            },
+            {
+              id: "COMUNICACION_II_02_CAP_02",
+              name: "Infiere e interpreta informaci\xF3n del texto",
+              verificationStatus: "label-transcribed; page-level audit required"
+            },
+            {
+              id: "COMUNICACION_II_02_CAP_03",
+              name: "Reflexiona y eval\xFAa la forma, el contenido y contexto del texto",
+              verificationStatus: "label-transcribed; page-level audit required"
+            }
+          ],
+          standard: {
+            text: null,
+            verificationStatus: "not-yet-transcribed",
+            sourceRef: {
+              document: "Programa Curricular de Educaci\xF3n Inicial \u2014 MINEDU, 2017",
+              printedPage: 108
+            }
+          },
+          performancesByAge: [],
+          performanceExtractionStatus: "not-yet-transcribed",
+          examplesSeparatedFromPerformances: true,
+          sourceRef: {
+            document: "Programa Curricular de Educaci\xF3n Inicial \u2014 MINEDU, 2017",
+            printedPage: 108,
+            pdfPage: null
+          },
+          verificationStatus: "partial; competency/capacity labels structured, standard and age performances pending exact extraction"
+        },
+        {
+          id: "COMUNICACION_II_03",
+          name: "Escribe diversos tipos de textos en su lengua materna",
+          areaId: "COMUNICACION_II",
+          areaName: "Comunicaci\xF3n",
+          level: "Inicial",
+          cycle: "II",
+          ageBands: [
+            "3 a\xF1os",
+            "4 a\xF1os",
+            "5 a\xF1os"
+          ],
+          capacities: [
+            {
+              id: "COMUNICACION_II_03_CAP_01",
+              name: "Adec\xFAa el texto a la situaci\xF3n comunicativa",
+              verificationStatus: "label-transcribed; page-level audit required"
+            },
+            {
+              id: "COMUNICACION_II_03_CAP_02",
+              name: "Organiza y desarrolla las ideas de forma coherente y cohesionada",
+              verificationStatus: "label-transcribed; page-level audit required"
+            },
+            {
+              id: "COMUNICACION_II_03_CAP_03",
+              name: "Utiliza convenciones del lenguaje escrito de forma pertinente",
+              verificationStatus: "label-transcribed; page-level audit required"
+            },
+            {
+              id: "COMUNICACION_II_03_CAP_04",
+              name: "Reflexiona y eval\xFAa la forma, el contenido y contexto del texto escrito",
+              verificationStatus: "label-transcribed; page-level audit required"
+            }
+          ],
+          standard: {
+            text: null,
+            verificationStatus: "not-yet-transcribed",
+            sourceRef: {
+              document: "Programa Curricular de Educaci\xF3n Inicial \u2014 MINEDU, 2017",
+              printedPage: 108
+            }
+          },
+          performancesByAge: [],
+          performanceExtractionStatus: "not-yet-transcribed",
+          examplesSeparatedFromPerformances: true,
+          sourceRef: {
+            document: "Programa Curricular de Educaci\xF3n Inicial \u2014 MINEDU, 2017",
+            printedPage: 108,
+            pdfPage: null
+          },
+          verificationStatus: "partial; competency/capacity labels structured, standard and age performances pending exact extraction"
+        },
+        {
+          id: "COMUNICACION_II_04",
+          name: "Crea proyectos desde los lenguajes art\xEDsticos",
+          areaId: "COMUNICACION_II",
+          areaName: "Comunicaci\xF3n",
+          level: "Inicial",
+          cycle: "II",
+          ageBands: [
+            "3 a\xF1os",
+            "4 a\xF1os",
+            "5 a\xF1os"
+          ],
+          capacities: [
+            {
+              id: "COMUNICACION_II_04_CAP_01",
+              name: "Explora y experimenta los lenguajes del arte",
+              verificationStatus: "label-transcribed; page-level audit required"
+            },
+            {
+              id: "COMUNICACION_II_04_CAP_02",
+              name: "Aplica procesos creativos",
+              verificationStatus: "label-transcribed; page-level audit required"
+            },
+            {
+              id: "COMUNICACION_II_04_CAP_03",
+              name: "Socializa sus procesos y proyectos",
+              verificationStatus: "label-transcribed; page-level audit required"
+            }
+          ],
+          standard: {
+            text: null,
+            verificationStatus: "not-yet-transcribed",
+            sourceRef: {
+              document: "Programa Curricular de Educaci\xF3n Inicial \u2014 MINEDU, 2017",
+              printedPage: 108
+            }
+          },
+          performancesByAge: [],
+          performanceExtractionStatus: "not-yet-transcribed",
+          examplesSeparatedFromPerformances: true,
+          sourceRef: {
+            document: "Programa Curricular de Educaci\xF3n Inicial \u2014 MINEDU, 2017",
+            printedPage: 108,
+            pdfPage: null
+          },
+          verificationStatus: "partial; competency/capacity labels structured, standard and age performances pending exact extraction"
+        },
+        {
+          id: "CASTELLANO_SEGUNDA_LENGUA_II_01",
+          name: "Se comunica oralmente en castellano como segunda lengua",
+          areaId: "CASTELLANO_SEGUNDA_LENGUA_II",
+          areaName: "Castellano como Segunda Lengua",
+          level: "Inicial",
+          cycle: "II",
+          ageBands: [
+            "3 a\xF1os",
+            "4 a\xF1os",
+            "5 a\xF1os"
+          ],
+          capacities: [
+            {
+              id: "CASTELLANO_SEGUNDA_LENGUA_II_01_CAP_01",
+              name: "Obtiene informaci\xF3n del texto oral",
+              verificationStatus: "label-transcribed; page-level audit required"
+            },
+            {
+              id: "CASTELLANO_SEGUNDA_LENGUA_II_01_CAP_02",
+              name: "Infiere e interpreta informaci\xF3n del texto oral",
+              verificationStatus: "label-transcribed; page-level audit required"
+            },
+            {
+              id: "CASTELLANO_SEGUNDA_LENGUA_II_01_CAP_03",
+              name: "Adec\xFAa, organiza y desarrolla el texto de forma coherente y cohesionada",
+              verificationStatus: "label-transcribed; page-level audit required"
+            },
+            {
+              id: "CASTELLANO_SEGUNDA_LENGUA_II_01_CAP_04",
+              name: "Utiliza recursos no verbales y paraverbales de forma estrat\xE9gica",
+              verificationStatus: "label-transcribed; page-level audit required"
+            },
+            {
+              id: "CASTELLANO_SEGUNDA_LENGUA_II_01_CAP_05",
+              name: "Interact\xFAa estrat\xE9gicamente con distintos interlocutores",
+              verificationStatus: "label-transcribed; page-level audit required"
+            },
+            {
+              id: "CASTELLANO_SEGUNDA_LENGUA_II_01_CAP_06",
+              name: "Reflexiona y eval\xFAa la forma, el contenido y contexto del texto oral",
+              verificationStatus: "label-transcribed; page-level audit required"
+            }
+          ],
+          standard: {
+            text: null,
+            verificationStatus: "not-yet-transcribed",
+            sourceRef: {
+              document: "Programa Curricular de Educaci\xF3n Inicial \u2014 MINEDU, 2017",
+              printedPage: 139
+            }
+          },
+          performancesByAge: [],
+          performanceExtractionStatus: "not-yet-transcribed",
+          examplesSeparatedFromPerformances: true,
+          sourceRef: {
+            document: "Programa Curricular de Educaci\xF3n Inicial \u2014 MINEDU, 2017",
+            printedPage: 139,
+            pdfPage: null
+          },
+          verificationStatus: "partial; competency/capacity labels structured, standard and age performances pending exact extraction"
+        },
+        {
+          id: "MATEMATICA_II_01",
+          name: "Resuelve problemas de cantidad",
+          areaId: "MATEMATICA_II",
+          areaName: "Matem\xE1tica",
+          level: "Inicial",
+          cycle: "II",
+          ageBands: [
+            "3 a\xF1os",
+            "4 a\xF1os",
+            "5 a\xF1os"
+          ],
+          capacities: [
+            {
+              id: "MATEMATICA_II_01_CAP_01",
+              name: "Traduce cantidades a expresiones num\xE9ricas",
+              verificationStatus: "label-transcribed; page-level audit required"
+            },
+            {
+              id: "MATEMATICA_II_01_CAP_02",
+              name: "Comunica su comprensi\xF3n sobre los n\xFAmeros y las operaciones",
+              verificationStatus: "label-transcribed; page-level audit required"
+            },
+            {
+              id: "MATEMATICA_II_01_CAP_03",
+              name: "Usa estrategias y procedimientos de estimaci\xF3n y c\xE1lculo",
+              verificationStatus: "label-transcribed; page-level audit required"
+            }
+          ],
+          standard: {
+            text: null,
+            verificationStatus: "not-yet-transcribed",
+            sourceRef: {
+              document: "Programa Curricular de Educaci\xF3n Inicial \u2014 MINEDU, 2017",
+              printedPage: 167
+            }
+          },
+          performancesByAge: [],
+          performanceExtractionStatus: "not-yet-transcribed",
+          examplesSeparatedFromPerformances: true,
+          sourceRef: {
+            document: "Programa Curricular de Educaci\xF3n Inicial \u2014 MINEDU, 2017",
+            printedPage: 167,
+            pdfPage: null
+          },
+          verificationStatus: "partial; competency/capacity labels structured, standard and age performances pending exact extraction"
+        },
+        {
+          id: "MATEMATICA_II_02",
+          name: "Resuelve problemas de forma, movimiento y localizaci\xF3n",
+          areaId: "MATEMATICA_II",
+          areaName: "Matem\xE1tica",
+          level: "Inicial",
+          cycle: "II",
+          ageBands: [
+            "3 a\xF1os",
+            "4 a\xF1os",
+            "5 a\xF1os"
+          ],
+          capacities: [
+            {
+              id: "MATEMATICA_II_02_CAP_01",
+              name: "Modela objetos con formas geom\xE9tricas y sus transformaciones",
+              verificationStatus: "label-transcribed; page-level audit required"
+            },
+            {
+              id: "MATEMATICA_II_02_CAP_02",
+              name: "Comunica su comprensi\xF3n sobre las formas y relaciones geom\xE9tricas",
+              verificationStatus: "label-transcribed; page-level audit required"
+            },
+            {
+              id: "MATEMATICA_II_02_CAP_03",
+              name: "Usa estrategias y procedimientos para orientarse en el espacio",
+              verificationStatus: "label-transcribed; page-level audit required"
+            }
+          ],
+          standard: {
+            text: null,
+            verificationStatus: "not-yet-transcribed",
+            sourceRef: {
+              document: "Programa Curricular de Educaci\xF3n Inicial \u2014 MINEDU, 2017",
+              printedPage: 167
+            }
+          },
+          performancesByAge: [],
+          performanceExtractionStatus: "not-yet-transcribed",
+          examplesSeparatedFromPerformances: true,
+          sourceRef: {
+            document: "Programa Curricular de Educaci\xF3n Inicial \u2014 MINEDU, 2017",
+            printedPage: 167,
+            pdfPage: null
+          },
+          verificationStatus: "partial; competency/capacity labels structured, standard and age performances pending exact extraction"
+        },
+        {
+          id: "CIENCIA_TECNOLOGIA_II_01",
+          name: "Indaga mediante m\xE9todos cient\xEDficos para construir sus conocimientos",
+          areaId: "CIENCIA_TECNOLOGIA_II",
+          areaName: "Ciencia y Tecnolog\xEDa",
+          level: "Inicial",
+          cycle: "II",
+          ageBands: [
+            "3 a\xF1os",
+            "4 a\xF1os",
+            "5 a\xF1os"
+          ],
+          capacities: [
+            {
+              id: "CIENCIA_TECNOLOGIA_II_01_CAP_01",
+              name: "Problematiza situaciones para hacer indagaci\xF3n",
+              verificationStatus: "label-transcribed; page-level audit required"
+            },
+            {
+              id: "CIENCIA_TECNOLOGIA_II_01_CAP_02",
+              name: "Dise\xF1a estrategias para hacer indagaci\xF3n",
+              verificationStatus: "label-transcribed; page-level audit required"
+            },
+            {
+              id: "CIENCIA_TECNOLOGIA_II_01_CAP_03",
+              name: "Genera y registra datos o informaci\xF3n",
+              verificationStatus: "label-transcribed; page-level audit required"
+            },
+            {
+              id: "CIENCIA_TECNOLOGIA_II_01_CAP_04",
+              name: "Analiza datos e informaci\xF3n",
+              verificationStatus: "label-transcribed; page-level audit required"
+            },
+            {
+              id: "CIENCIA_TECNOLOGIA_II_01_CAP_05",
+              name: "Eval\xFAa y comunica el proceso y resultado de su indagaci\xF3n",
+              verificationStatus: "label-transcribed; page-level audit required"
+            }
+          ],
+          standard: {
+            text: null,
+            verificationStatus: "not-yet-transcribed",
+            sourceRef: {
+              document: "Programa Curricular de Educaci\xF3n Inicial \u2014 MINEDU, 2017",
+              printedPage: 183
+            }
+          },
+          performancesByAge: [],
+          performanceExtractionStatus: "not-yet-transcribed",
+          examplesSeparatedFromPerformances: true,
+          sourceRef: {
+            document: "Programa Curricular de Educaci\xF3n Inicial \u2014 MINEDU, 2017",
+            printedPage: 183,
+            pdfPage: null
+          },
+          verificationStatus: "partial; competency/capacity labels structured, standard and age performances pending exact extraction"
+        },
+        {
+          id: "TRANSVERSAL_TIC_II",
+          name: "Se desenvuelve en entornos virtuales generados por las TIC",
+          areaId: null,
+          areaName: null,
+          level: "Inicial",
+          cycle: "II",
+          isTransversal: true,
+          ageBands: [
+            "5 a\xF1os; revisar el alcance curricular exacto en la fuente"
+          ],
+          capacities: [
+            {
+              id: "TRANSVERSAL_TIC_II_CAP_1",
+              name: "Personaliza entornos virtuales",
+              verificationStatus: "label-transcribed; page-level audit required"
+            },
+            {
+              id: "TRANSVERSAL_TIC_II_CAP_2",
+              name: "Gestiona informaci\xF3n del entorno virtual",
+              verificationStatus: "label-transcribed; page-level audit required"
+            },
+            {
+              id: "TRANSVERSAL_TIC_II_CAP_3",
+              name: "Crea objetos virtuales en diversos formatos",
+              verificationStatus: "label-transcribed; page-level audit required"
+            }
+          ],
+          standard: {
+            text: null,
+            verificationStatus: "not-yet-transcribed",
+            sourceRef: {
+              document: "Programa Curricular de Educaci\xF3n Inicial \u2014 MINEDU, 2017",
+              printedPage: 196
+            }
+          },
+          performancesByAge: [],
+          performanceExtractionStatus: "not-yet-transcribed",
+          sourceRef: {
+            document: "Programa Curricular de Educaci\xF3n Inicial \u2014 MINEDU, 2017",
+            printedPage: 196,
+            pdfPage: null
+          },
+          verificationStatus: "partial; transversal record kept separate"
+        },
+        {
+          id: "TRANSVERSAL_AUTONOMOUS_II",
+          name: "Gestiona su aprendizaje de manera aut\xF3noma",
+          areaId: null,
+          areaName: null,
+          level: "Inicial",
+          cycle: "II",
+          isTransversal: true,
+          ageBands: [
+            "5 a\xF1os; revisar el alcance curricular exacto en la fuente"
+          ],
+          capacities: [
+            {
+              id: "TRANSVERSAL_AUTONOMOUS_II_CAP_1",
+              name: "Define metas de aprendizaje",
+              verificationStatus: "label-transcribed; page-level audit required"
+            },
+            {
+              id: "TRANSVERSAL_AUTONOMOUS_II_CAP_2",
+              name: "Organiza acciones estrat\xE9gicas para alcanzar sus metas de aprendizaje",
+              verificationStatus: "label-transcribed; page-level audit required"
+            },
+            {
+              id: "TRANSVERSAL_AUTONOMOUS_II_CAP_3",
+              name: "Monitorea y ajusta su desempe\xF1o durante el proceso de aprendizaje",
+              verificationStatus: "label-transcribed; page-level audit required"
+            }
+          ],
+          standard: {
+            text: null,
+            verificationStatus: "not-yet-transcribed",
+            sourceRef: {
+              document: "Programa Curricular de Educaci\xF3n Inicial \u2014 MINEDU, 2017",
+              printedPage: 203
+            }
+          },
+          performancesByAge: [],
+          performanceExtractionStatus: "not-yet-transcribed",
+          sourceRef: {
+            document: "Programa Curricular de Educaci\xF3n Inicial \u2014 MINEDU, 2017",
+            printedPage: 203,
+            pdfPage: null
+          },
+          verificationStatus: "partial; transversal record kept separate"
+        }
+      ],
+      transversalCompetencies: [
+        {
+          id: "TRANSVERSAL_TIC_II",
+          name: "Se desenvuelve en entornos virtuales generados por las TIC",
+          areaId: null,
+          areaName: null,
+          level: "Inicial",
+          cycle: "II",
+          isTransversal: true,
+          ageBands: [
+            "5 a\xF1os; revisar el alcance curricular exacto en la fuente"
+          ],
+          capacities: [
+            {
+              id: "TRANSVERSAL_TIC_II_CAP_1",
+              name: "Personaliza entornos virtuales",
+              verificationStatus: "label-transcribed; page-level audit required"
+            },
+            {
+              id: "TRANSVERSAL_TIC_II_CAP_2",
+              name: "Gestiona informaci\xF3n del entorno virtual",
+              verificationStatus: "label-transcribed; page-level audit required"
+            },
+            {
+              id: "TRANSVERSAL_TIC_II_CAP_3",
+              name: "Crea objetos virtuales en diversos formatos",
+              verificationStatus: "label-transcribed; page-level audit required"
+            }
+          ],
+          standard: {
+            text: null,
+            verificationStatus: "not-yet-transcribed",
+            sourceRef: {
+              document: "Programa Curricular de Educaci\xF3n Inicial \u2014 MINEDU, 2017",
+              printedPage: 196
+            }
+          },
+          performancesByAge: [],
+          performanceExtractionStatus: "not-yet-transcribed",
+          sourceRef: {
+            document: "Programa Curricular de Educaci\xF3n Inicial \u2014 MINEDU, 2017",
+            printedPage: 196,
+            pdfPage: null
+          },
+          verificationStatus: "partial; transversal record kept separate"
+        },
+        {
+          id: "TRANSVERSAL_AUTONOMOUS_II",
+          name: "Gestiona su aprendizaje de manera aut\xF3noma",
+          areaId: null,
+          areaName: null,
+          level: "Inicial",
+          cycle: "II",
+          isTransversal: true,
+          ageBands: [
+            "5 a\xF1os; revisar el alcance curricular exacto en la fuente"
+          ],
+          capacities: [
+            {
+              id: "TRANSVERSAL_AUTONOMOUS_II_CAP_1",
+              name: "Define metas de aprendizaje",
+              verificationStatus: "label-transcribed; page-level audit required"
+            },
+            {
+              id: "TRANSVERSAL_AUTONOMOUS_II_CAP_2",
+              name: "Organiza acciones estrat\xE9gicas para alcanzar sus metas de aprendizaje",
+              verificationStatus: "label-transcribed; page-level audit required"
+            },
+            {
+              id: "TRANSVERSAL_AUTONOMOUS_II_CAP_3",
+              name: "Monitorea y ajusta su desempe\xF1o durante el proceso de aprendizaje",
+              verificationStatus: "label-transcribed; page-level audit required"
+            }
+          ],
+          standard: {
+            text: null,
+            verificationStatus: "not-yet-transcribed",
+            sourceRef: {
+              document: "Programa Curricular de Educaci\xF3n Inicial \u2014 MINEDU, 2017",
+              printedPage: 203
+            }
+          },
+          performancesByAge: [],
+          performanceExtractionStatus: "not-yet-transcribed",
+          sourceRef: {
+            document: "Programa Curricular de Educaci\xF3n Inicial \u2014 MINEDU, 2017",
+            printedPage: 203,
+            pdfPage: null
+          },
+          verificationStatus: "partial; transversal record kept separate"
+        }
+      ],
+      scopeSummary: {
+        cycleI: {
+          areaCount: 4,
+          competencyCount: 7,
+          ageReference: [
+            "0\u20139 meses (orientaciones sin inventar desempe\xF1os)",
+            "9 meses",
+            "18 meses",
+            "24 meses",
+            "36 meses"
+          ]
+        },
+        cycleII: {
+          areaCount: 6,
+          competencyCount: 12,
+          ageReference: [
+            "3 a\xF1os",
+            "4 a\xF1os",
+            "5 a\xF1os"
+          ]
+        },
+        areaCompetencyRecords: 19,
+        transversalCompetencies: 2
+      },
+      contentPolicy: {
+        officialText: "Use concise labels and source locators; do not reproduce long copyrighted passages.",
+        examples: "Examples in the source are not performances and must be stored separately.",
+        missingData: "Do not infer missing standards, achievement levels, or age-specific performances.",
+        primariaIsolation: "Never fallback to CNEB-PRIMARIA or src/lib/cneb-catalog.json."
+      }
     };
   }
 });
 
 // src/lib/catalogs/inicial/catalog.adapter.ts
-function getInicialCicloICatalogStatus() {
-  const competencies = Array.isArray(metadata_default.competencies) ? metadata_default.competencies : [];
-  const status = metadata_default.status === "verified" ? "verified" : "pending-extraction";
+function getInicialCatalog(cycle) {
+  const cycleCompetencies = competencies.filter((item) => item.cycle === cycle && !item.isTransversal);
+  const cycleAreas = catalog_default.areas.filter((item) => item.cycle === cycle).map((item) => ({ ...item, competencyIds: [...item.competencyIds] }));
+  const complete = cycleCompetencies.length > 0 && cycleCompetencies.every(
+    (item) => item.capacities.length > 0 && Boolean(item.standard?.text) && Boolean(item.performancesByAge?.length)
+  );
   return {
     catalogId: "CNEB-INICIAL",
-    version: String(metadata_default.version || "0.1.0"),
+    version: String(metadata_default.version || "0.2.0-audit"),
     status,
     level: "Inicial",
-    cycle: "I",
-    service: "Cuna",
-    ageRangeMonths: {
-      min: Number(metadata_default.ageRangeMonths?.min ?? 0),
-      max: Number(metadata_default.ageRangeMonths?.max ?? 36)
-    },
-    sourceDocument: String(metadata_default.sourceDocument || ""),
-    notes: String(metadata_default.notes || ""),
-    competencies,
-    isReady: status === "verified" && competencies.length > 0
+    cycle,
+    service: cycle === "I" ? "Cuna" : "Jard\xEDn",
+    competencies: cycleCompetencies,
+    areas: cycleAreas,
+    isReady: status === "verified" && complete
   };
 }
+function getInicialCicloICatalogStatus() {
+  const snapshot = getInicialCatalog("I");
+  return {
+    catalogId: snapshot.catalogId,
+    version: snapshot.version,
+    status: snapshot.status,
+    level: snapshot.level,
+    cycle: "I",
+    service: "Cuna",
+    ageRangeMonths: { min: 0, max: 36 },
+    sourceDocument: String(metadata_default.sourceDocument || ""),
+    notes: String(metadata_default.notes || ""),
+    competencies: snapshot.competencies,
+    isReady: snapshot.isReady
+  };
+}
+var status, competencies, transversals;
 var init_catalog_adapter = __esm({
   "src/lib/catalogs/inicial/catalog.adapter.ts"() {
     init_metadata();
+    init_catalog();
+    status = metadata_default.status === "verified" ? "verified" : "pending-extraction";
+    competencies = catalog_default.competencies;
+    transversals = catalog_default.transversalCompetencies;
   }
 });
 
@@ -42628,6 +44127,14 @@ function buildContextPlanningPrompt(input) {
   return `Genera una Planificaci\xF3n de Contexto para Educaci\xF3n Inicial \u2014 Ciclo I (Cuna) en formato JSON estricto con schemaVersion "ContextPlanningInicialV1".
 
 ${catalogBlock}
+
+
+REGLAS DE ALINEACI\xD3N CURRICULAR:
+- Si el docente seleccion\xF3 referencias en "referenciasCatalogoSeleccionadas", cons\xE9rvalas como trazabilidad en los prop\xF3sitos pertinentes mediante catalogRef, competenciaReferencia y/o capacidadesReferencia.
+- Cada referencia mantiene exactamente catalogId, catalogVersion, status, itemId, itemType y label recibidos. No inventes identificadores ni cambies el estado.
+- Mientras status sea "pending-extraction", el nombre seleccionado sirve como referencia preliminar para orientar la observaci\xF3n, pero NO afirmes que el est\xE1ndar o desempe\xF1o est\xE1 validado ni completes textos oficiales ausentes.
+- No generes desempe\xF1os por edad cuando no est\xE9n disponibles y verificados en el cat\xE1logo. No deduzcas desempe\xF1os a partir de ejemplos.
+- Si una referencia no guarda relaci\xF3n con los intereses y necesidades observados, no la fuerces: explica la falta de correspondencia en notasDocente o deja el prop\xF3sito como observaci\xF3n contextual.
 
 DATOS DE ENTRADA DEL DOCENTE:
 - Instituci\xF3n / Servicio: ${input.institucionEducativa}
@@ -43034,38 +44541,38 @@ function obtenerEstadoCreditosOpenAI() {
 function esErrorSinCreditosOpenAI(error) {
   if (!error) return false;
   const errObj = error;
-  const status = String(errObj?.status ?? "");
+  const status2 = String(errObj?.status ?? "");
   const code = String(errObj?.code ?? errObj?.error?.code ?? "").toLowerCase();
   const type = String(errObj?.type ?? errObj?.error?.type ?? "").toLowerCase();
   const rawMessage = error instanceof Error ? error.message : typeof errObj?.message === "string" ? errObj.message : typeof errObj?.error?.message === "string" ? errObj.error.message : String(error);
-  const texto = `${status} ${code} ${type} ${rawMessage}`.toLowerCase();
-  return status === "402" || code === "insufficient_quota" || code === "billing_hard_limit_reached" || type === "insufficient_quota" || texto.includes("insufficient_quota") || texto.includes("insufficient credits") || texto.includes("saldo insuficiente") || texto.includes("l\xEDmite de gasto") || texto.includes("limite de gasto") || texto.includes("billing_hard_limit_reached") || texto.includes("spending limit") || texto.includes("exceeded your current quota") || texto.includes("check your plan and billing details");
+  const texto = `${status2} ${code} ${type} ${rawMessage}`.toLowerCase();
+  return status2 === "402" || code === "insufficient_quota" || code === "billing_hard_limit_reached" || type === "insufficient_quota" || texto.includes("insufficient_quota") || texto.includes("insufficient credits") || texto.includes("saldo insuficiente") || texto.includes("l\xEDmite de gasto") || texto.includes("limite de gasto") || texto.includes("billing_hard_limit_reached") || texto.includes("spending limit") || texto.includes("exceeded your current quota") || texto.includes("check your plan and billing details");
 }
 function registrarErrorProveedorConsola(proveedor, modelo, error) {
   const errObj = error;
-  const status = errObj?.status ?? errObj?.statusCode ?? errObj?.code ?? errObj?.error?.code ?? errObj?.error?.status ?? "SIN_STATUS";
+  const status2 = errObj?.status ?? errObj?.statusCode ?? errObj?.code ?? errObj?.error?.code ?? errObj?.error?.status ?? "SIN_STATUS";
   const rawMessage = error instanceof Error ? error.message : typeof errObj?.message === "string" ? errObj.message : typeof errObj?.error?.message === "string" ? errObj.error.message : String(error);
   const message = rawMessage.replace(/\s+/g, " ").trim();
-  const upper = `${status} ${message}`.toUpperCase();
+  const upper = `${status2} ${message}`.toUpperCase();
   let causa = "error de proveedor";
-  if (upper.includes("API_KEY_INVALID") || upper.includes("INVALID API KEY") || upper.includes("INVALID_API_KEY") || upper.includes("INCORRECT API KEY") || upper.includes("UNAUTHORIZED") || String(status) === "401" || String(status) === "400" && upper.includes("KEY")) {
+  if (upper.includes("API_KEY_INVALID") || upper.includes("INVALID API KEY") || upper.includes("INVALID_API_KEY") || upper.includes("INCORRECT API KEY") || upper.includes("UNAUTHORIZED") || String(status2) === "401" || String(status2) === "400" && upper.includes("KEY")) {
     causa = "invalid API key (clave inv\xE1lida o revocada)";
-  } else if (String(status) === "403" || upper.includes("FORBIDDEN") || upper.includes("PERMISSION_DENIED")) {
+  } else if (String(status2) === "403" || upper.includes("FORBIDDEN") || upper.includes("PERMISSION_DENIED")) {
     causa = "permission denied / clave sin permisos (403)";
-  } else if (String(status) === "402" || esErrorSinCreditosOpenAI(error) || upper.includes("INSUFFICIENT_QUOTA") || upper.includes("INSUFFICIENT") || upper.includes("CREDITS") || upper.includes("SALDO INSUFICIENTE") || upper.includes("LIMITE DE GASTO") || upper.includes("L\xCDMITE DE GASTO") || upper.includes("SPENDING LIMIT") || upper.includes("BILLING_HARD_LIMIT_REACHED")) {
+  } else if (String(status2) === "402" || esErrorSinCreditosOpenAI(error) || upper.includes("INSUFFICIENT_QUOTA") || upper.includes("INSUFFICIENT") || upper.includes("CREDITS") || upper.includes("SALDO INSUFICIENTE") || upper.includes("LIMITE DE GASTO") || upper.includes("L\xCDMITE DE GASTO") || upper.includes("SPENDING LIMIT") || upper.includes("BILLING_HARD_LIMIT_REACHED")) {
     causa = "insufficient_quota / saldo insuficiente o l\xEDmite de gasto";
-  } else if (String(status) === "429" || upper.includes("QUOTA") || upper.includes("RESOURCE_EXHAUSTED") || upper.includes("RATE LIMIT") || upper.includes("RATE_LIMIT")) {
+  } else if (String(status2) === "429" || upper.includes("QUOTA") || upper.includes("RESOURCE_EXHAUSTED") || upper.includes("RATE LIMIT") || upper.includes("RATE_LIMIT")) {
     causa = "quota exceeded / rate limit alcanzado (429)";
-  } else if (String(status) === "404" || upper.includes("NOT FOUND") || upper.includes("NO ENDPOINTS") || upper.includes("DOES NOT EXIST")) {
+  } else if (String(status2) === "404" || upper.includes("NOT FOUND") || upper.includes("NO ENDPOINTS") || upper.includes("DOES NOT EXIST")) {
     causa = "model not found / endpoint no disponible (404)";
-  } else if (String(status) === "503" || upper.includes("UNAVAILABLE") || upper.includes("OVERLOADED")) {
+  } else if (String(status2) === "503" || upper.includes("UNAVAILABLE") || upper.includes("OVERLOADED")) {
     causa = "service unavailable / servidor saturado (503)";
   }
   console.warn(
-    `[CNEB Aviso] Conmutando desde ${proveedor} (modelo: "${modelo}") -> status=${status} | causa=${causa}`
+    `[CNEB Aviso] Conmutando desde ${proveedor} (modelo: "${modelo}") -> status=${status2} | causa=${causa}`
   );
-  const resumen = `[${modelo}] status=${status} (${causa}): ${message.slice(0, 180)}`;
-  return { status, message, causa, resumen };
+  const resumen = `[${modelo}] status=${status2} (${causa}): ${message.slice(0, 180)}`;
+  return { status: status2, message, causa, resumen };
 }
 function formatearMensajeErrorAmigable(error) {
   if (!error) {

@@ -1,6 +1,6 @@
 {
   "catalogId": "CNEB-INICIAL",
-  "version": "0.3.0-audit",
+  "version": "0.2.0-audit",
   "status": "pending-extraction",
   "level": "Inicial",
   "sourceDocument": "Programa Curricular de Educación Inicial — MINEDU (2017), aprobado por RM N.° 281-2016-ED y modificado por RM N.° 159-2017-ED",
@@ -52,8 +52,7 @@
       ],
       "sourceRef": {
         "document": "Programa Curricular de Educación Inicial — MINEDU, 2017",
-        "printedPage": 70,
-        "pdfPage": 72
+        "printedPage": 70
       }
     },
     {
@@ -65,8 +64,7 @@
       ],
       "sourceRef": {
         "document": "Programa Curricular de Educación Inicial — MINEDU, 2017",
-        "printedPage": 96,
-        "pdfPage": 98
+        "printedPage": 96
       }
     },
     {
@@ -78,8 +76,7 @@
       ],
       "sourceRef": {
         "document": "Programa Curricular de Educación Inicial — MINEDU, 2017",
-        "printedPage": 108,
-        "pdfPage": 110
+        "printedPage": 108
       }
     },
     {
@@ -93,8 +90,7 @@
       ],
       "sourceRef": {
         "document": "Programa Curricular de Educación Inicial — MINEDU, 2017",
-        "printedPage": 147,
-        "pdfPage": 149
+        "printedPage": 147
       }
     },
     {
@@ -108,8 +104,7 @@
       ],
       "sourceRef": {
         "document": "Programa Curricular de Educación Inicial — MINEDU, 2017",
-        "printedPage": 70,
-        "pdfPage": 72
+        "printedPage": 70
       }
     },
     {
@@ -121,8 +116,7 @@
       ],
       "sourceRef": {
         "document": "Programa Curricular de Educación Inicial — MINEDU, 2017",
-        "printedPage": 96,
-        "pdfPage": 98
+        "printedPage": 96
       }
     },
     {
@@ -137,8 +131,7 @@
       ],
       "sourceRef": {
         "document": "Programa Curricular de Educación Inicial — MINEDU, 2017",
-        "printedPage": 108,
-        "pdfPage": 110
+        "printedPage": 108
       }
     },
     {
@@ -150,8 +143,7 @@
       ],
       "sourceRef": {
         "document": "Programa Curricular de Educación Inicial — MINEDU, 2017",
-        "printedPage": 139,
-        "pdfPage": 141
+        "printedPage": 139
       }
     },
     {
@@ -164,8 +156,7 @@
       ],
       "sourceRef": {
         "document": "Programa Curricular de Educación Inicial — MINEDU, 2017",
-        "printedPage": 167,
-        "pdfPage": 169
+        "printedPage": 167
       }
     },
     {
@@ -177,8 +168,7 @@
       ],
       "sourceRef": {
         "document": "Programa Curricular de Educación Inicial — MINEDU, 2017",
-        "printedPage": 183,
-        "pdfPage": 185
+        "printedPage": 183
       }
     }
   ],
@@ -206,5 +196,5 @@
     "TRANSVERSAL_AUTONOMOUS_II"
   ],
   "transversalApproaches": [],
-  "notes": "Se mantienen 19 competencias de área en competencies y 2 competencias transversales en transversalCompetencies, sin mezclarlas. La generación existente PLANIFICACION_CONTEXTO corresponde exclusivamente a Ciclo I (Cuna). Ciclo II (Jardín) tiene catálogo separado, pero no se declara como flujo de generación implementado."
+  "notes": "Catálogo estructurado en fase de auditoría. Se preserva el contrato ContextPlanningInicialV1 existente. Las etiquetas y capacidades están organizadas; estándares y desempeños por edad requieren transcripción y verificación exacta antes de marcar el catálogo como verified. No usar fallback a Primaria."
 }

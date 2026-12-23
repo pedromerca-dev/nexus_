@@ -1,6 +1,6 @@
 {
   "catalogId": "CNEB-INICIAL",
-  "version": "0.3.0-audit",
+  "version": "0.2.0-audit",
   "overallStatus": "incomplete-not-production-verified",
   "sourceDocumentVerified": true,
   "checks": [
@@ -40,26 +40,21 @@
       "evidence": "Los ejemplos deben extraerse a un campo independiente, nunca mezclarse con desempeños."
     },
     {
+      "id": "cross-cycle-isolation",
+      "status": "implemented-in-data-model",
+      "evidence": "Cada registro tiene ciclo y área; los transversales están fuera de áreas."
+    },
+    {
       "id": "primary-fallback",
       "status": "prohibited",
       "evidence": "No se consulta catálogo de Primaria."
-    },
-    {
-      "id": "cross-cycle-isolation",
-      "status": "implemented-and-tested",
-      "evidence": "19 competencias de área separadas de 2 transversales; adaptador entrega transversales en propiedad independiente."
-    },
-    {
-      "id": "pdf-pagination",
-      "status": "verified-for-supplied-edition",
-      "evidence": "Se contrastó la paginación visible del PDF proporcionado: página impresa 69 aparece en página física 71; páginas impresas 196 y 203 corresponden a físicas 198 y 205."
     }
   ],
   "releaseGate": [
-    "Transcribir y cotejar descripciones, estándares y capacidades de las 21 competencias con revisión de página renderizada.",
-    "Extraer desempeños por edad de Ciclo I (incluidas las columnas por edad que existan) y por 3, 4 y 5 años de Ciclo II.",
-    "Separar ejemplos del texto de desempeño y conservar su ubicación de origen.",
-    "Ejecutar pruebas unitarias, TypeScript, build y pruebas funcionales de generación/persistencia.",
-    "Implementar y probar los flujos PCA, Unidad y Sesión de Inicial antes de afirmar cobertura documental completa."
+    "Completar y cotejar estándares para 19 competencias de área y 2 transversales.",
+    "Extraer desempeños por edad de Ciclo I y por 3, 4 y 5 años de Ciclo II.",
+    "Separar ejemplos del texto de desempeño.",
+    "Completar página impresa y página física exactas por cada fragmento.",
+    "Ejecutar pruebas y cambiar status a verified solo cuando todos los controles estén aprobados."
   ]
 }

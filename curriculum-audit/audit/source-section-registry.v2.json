@@ -1,0 +1,258 @@
+{
+  "schemaVersion": "2.2.0",
+  "source": "Programa Curricular de Educación Inicial — MINEDU, 2017",
+  "sourceArchive": "NEXUS-INICIAL-bloque-2.1-extractos-competencias-2.1.0.zip",
+  "counts": {
+    "extractedSections": 17,
+    "expectedAreaCompetencies": 19,
+    "expectedTransversalCompetencies": 2,
+    "expectedTotalCompetencies": 21
+  },
+  "sections": [
+    {
+      "sectionId": "initial-source-01",
+      "sourceFile": "audit/extracted/01-construye-su-identidad-c-mo-se-visualiza-el-desarrollo-de-esta-compete.md",
+      "title": "Construye su identidad",
+      "sourceTextLineStart": 2017,
+      "sourceTextLineEnd": 2303,
+      "cycleMentions": [
+        "I",
+        "II"
+      ],
+      "extractionStatus": "extracted-needs-visual-table-review",
+      "curriculumVerification": "not-verified",
+      "note": "La mención textual de un ciclo no demuestra que todas las columnas de desempeño estén correctamente asociadas."
+    },
+    {
+      "sectionId": "initial-source-02",
+      "sourceFile": "audit/extracted/02-construye-su-identidad-cuando-el-ni-o-construye-su-identidad-y-se-en-c.md",
+      "title": "CONSTRUYE SU IDENTIDAD”                          Cuando el niño construye su identidad y se en- cuentra en proceso al nivel esperado del ciclo II, realiza desempeños como los siguientes:",
+      "sourceTextLineStart": 2304,
+      "sourceTextLineEnd": 2429,
+      "cycleMentions": [
+        "I",
+        "II"
+      ],
+      "extractionStatus": "extracted-needs-visual-table-review",
+      "curriculumVerification": "not-verified",
+      "note": "La mención textual de un ciclo no demuestra que todas las columnas de desempeño estén correctamente asociadas."
+    },
+    {
+      "sectionId": "initial-source-03",
+      "sourceFile": "audit/extracted/03-convive-y-participa-democr-ticamente-en-la-b-squeda-del-bien-com-n-c-m.md",
+      "title": "Convive y participa democráticamente en la búsqueda del bien común",
+      "sourceTextLineStart": 2430,
+      "sourceTextLineEnd": 2780,
+      "cycleMentions": [
+        "I",
+        "II"
+      ],
+      "extractionStatus": "extracted-needs-visual-table-review",
+      "curriculumVerification": "not-verified",
+      "note": "La mención textual de un ciclo no demuestra que todas las columnas de desempeño estén correctamente asociadas."
+    },
+    {
+      "sectionId": "initial-source-04",
+      "sourceFile": "audit/extracted/04-construye-su-identidad-como-persona-humana-amada-por-dios-digna-libre-.md",
+      "title": "Construye su identidad, como persona humana, amada por Dios, digna, libre y trascendente, comprendiendo la doctrina de su propia religión, abierto al diálogo con las que le son cercanas",
+      "sourceTextLineStart": 2781,
+      "sourceTextLineEnd": 3200,
+      "cycleMentions": [
+        "I",
+        "II"
+      ],
+      "extractionStatus": "extracted-needs-visual-table-review",
+      "curriculumVerification": "not-verified",
+      "note": "La mención textual de un ciclo no demuestra que todas las columnas de desempeño estén correctamente asociadas."
+    },
+    {
+      "sectionId": "initial-source-05",
+      "sourceFile": "audit/extracted/05-se-desenvuelve-de-manera-aut-noma-a-trav-s-de-su-motricidad-c-mo-se-vi.md",
+      "title": "Se desenvuelve de manera autónoma a través de su motricidad",
+      "sourceTextLineStart": 3201,
+      "sourceTextLineEnd": 3769,
+      "cycleMentions": [
+        "I",
+        "II"
+      ],
+      "extractionStatus": "extracted-needs-visual-table-review",
+      "curriculumVerification": "not-verified",
+      "note": "La mención textual de un ciclo no demuestra que todas las columnas de desempeño estén correctamente asociadas."
+    },
+    {
+      "sectionId": "initial-source-06",
+      "sourceFile": "audit/extracted/06-se-comunica-oralmente-en-su-lengua-materna-c-mo-se-visualiza-el-desarr.md",
+      "title": "Se comunica oralmente en su lengua materna",
+      "sourceTextLineStart": 3770,
+      "sourceTextLineEnd": 4499,
+      "cycleMentions": [
+        "I",
+        "II"
+      ],
+      "extractionStatus": "extracted-needs-visual-table-review",
+      "curriculumVerification": "not-verified",
+      "note": "La mención textual de un ciclo no demuestra que todas las columnas de desempeño estén correctamente asociadas."
+    },
+    {
+      "sectionId": "initial-source-07",
+      "sourceFile": "audit/extracted/07-escribe-diversos-tipos-de-textos-en-su-lengua-materna-c-mo-se-visualiz.md",
+      "title": "Escribe diversos tipos de textos en su lengua materna",
+      "sourceTextLineStart": 4500,
+      "sourceTextLineEnd": 4798,
+      "cycleMentions": [
+        "I",
+        "II"
+      ],
+      "extractionStatus": "extracted-needs-visual-table-review",
+      "curriculumVerification": "not-verified",
+      "note": "La mención textual de un ciclo no demuestra que todas las columnas de desempeño estén correctamente asociadas."
+    },
+    {
+      "sectionId": "initial-source-08",
+      "sourceFile": "audit/extracted/08-crea-proyectos-desde-los-lenguajes-art-sticos-c-mo-se-visualiza-el-des.md",
+      "title": "Crea proyectos desde los lenguajes artísticos",
+      "sourceTextLineStart": 4799,
+      "sourceTextLineEnd": 5240,
+      "cycleMentions": [
+        "I",
+        "II"
+      ],
+      "extractionStatus": "extracted-needs-visual-table-review",
+      "curriculumVerification": "not-verified",
+      "note": "La mención textual de un ciclo no demuestra que todas las columnas de desempeño estén correctamente asociadas."
+    },
+    {
+      "sectionId": "initial-source-09",
+      "sourceFile": "audit/extracted/09-se-comunica-oralmente-en-castellano-como-segunda-lengua-c-mo-se-visual.md",
+      "title": "Se comunica oralmente en castellano como segunda lengua",
+      "sourceTextLineStart": 5241,
+      "sourceTextLineEnd": 5567,
+      "cycleMentions": [
+        "I",
+        "II"
+      ],
+      "extractionStatus": "extracted-needs-visual-table-review",
+      "curriculumVerification": "not-verified",
+      "note": "La mención textual de un ciclo no demuestra que todas las columnas de desempeño estén correctamente asociadas."
+    },
+    {
+      "sectionId": "initial-source-10",
+      "sourceFile": "audit/extracted/10-indaga-mediante-m-todos-cient-ficos-para-construir-sus-conocimientos-c.md",
+      "title": "Indaga mediante métodos científicos para construir sus conocimientos",
+      "sourceTextLineStart": 5568,
+      "sourceTextLineEnd": 5829,
+      "cycleMentions": [
+        "I",
+        "II"
+      ],
+      "extractionStatus": "extracted-needs-visual-table-review",
+      "curriculumVerification": "not-verified",
+      "note": "La mención textual de un ciclo no demuestra que todas las columnas de desempeño estén correctamente asociadas."
+    },
+    {
+      "sectionId": "initial-source-11",
+      "sourceFile": "audit/extracted/11-resuelve-problemas-de-cantidad-c-mo-se-visualiza-el-desarrollo-de-esta.md",
+      "title": "Resuelve problemas de cantidad.",
+      "sourceTextLineStart": 5830,
+      "sourceTextLineEnd": 6091,
+      "cycleMentions": [
+        "I",
+        "II"
+      ],
+      "extractionStatus": "extracted-needs-visual-table-review",
+      "curriculumVerification": "not-verified",
+      "note": "La mención textual de un ciclo no demuestra que todas las columnas de desempeño estén correctamente asociadas."
+    },
+    {
+      "sectionId": "initial-source-12",
+      "sourceFile": "audit/extracted/12-resuelve-problemas-de-forma-movimiento-y-localizaci-n-c-mo-se-visualiz.md",
+      "title": "Resuelve problemas de forma, movimiento y localización",
+      "sourceTextLineStart": 6092,
+      "sourceTextLineEnd": 6470,
+      "cycleMentions": [
+        "I",
+        "II"
+      ],
+      "extractionStatus": "extracted-needs-visual-table-review",
+      "curriculumVerification": "not-verified",
+      "note": "La mención textual de un ciclo no demuestra que todas las columnas de desempeño estén correctamente asociadas."
+    },
+    {
+      "sectionId": "initial-source-13",
+      "sourceFile": "audit/extracted/13-resuelve-problemas-de-cantidad-c-mo-se-visualiza-el-desarrollo-de-esta.md",
+      "title": "Resuelve problemas de cantidad",
+      "sourceTextLineStart": 6471,
+      "sourceTextLineEnd": 6774,
+      "cycleMentions": [
+        "I",
+        "II"
+      ],
+      "extractionStatus": "extracted-needs-visual-table-review",
+      "curriculumVerification": "not-verified",
+      "note": "La mención textual de un ciclo no demuestra que todas las columnas de desempeño estén correctamente asociadas."
+    },
+    {
+      "sectionId": "initial-source-14",
+      "sourceFile": "audit/extracted/14-resuelve-problemas-de-forma-movimiento-y-localizaci-n-c-mo-se-visualiz.md",
+      "title": "Resuelve problemas de forma, movimiento y localización",
+      "sourceTextLineStart": 6775,
+      "sourceTextLineEnd": 7206,
+      "cycleMentions": [
+        "I",
+        "II"
+      ],
+      "extractionStatus": "extracted-needs-visual-table-review",
+      "curriculumVerification": "not-verified",
+      "note": "La mención textual de un ciclo no demuestra que todas las columnas de desempeño estén correctamente asociadas."
+    },
+    {
+      "sectionId": "initial-source-15",
+      "sourceFile": "audit/extracted/15-indaga-mediante-m-todos-cient-ficos-para-construir-sus-conocimientos-c.md",
+      "title": "Indaga mediante métodos científicos para construir sus conocimientos",
+      "sourceTextLineStart": 7207,
+      "sourceTextLineEnd": 7962,
+      "cycleMentions": [
+        "I",
+        "II"
+      ],
+      "extractionStatus": "extracted-needs-visual-table-review",
+      "curriculumVerification": "not-verified",
+      "note": "La mención textual de un ciclo no demuestra que todas las columnas de desempeño estén correctamente asociadas."
+    },
+    {
+      "sectionId": "initial-source-16",
+      "sourceFile": "audit/extracted/16-gestiona-su-aprendizaje-de-manera-aut-noma-c-mo-se-visualiza-esta-comp.md",
+      "title": "Gestiona su aprendizaje de manera autónoma.",
+      "sourceTextLineStart": 7963,
+      "sourceTextLineEnd": 9225,
+      "cycleMentions": [
+        "I",
+        "II"
+      ],
+      "extractionStatus": "extracted-needs-visual-table-review",
+      "curriculumVerification": "not-verified",
+      "note": "La mención textual de un ciclo no demuestra que todas las columnas de desempeño estén correctamente asociadas."
+    },
+    {
+      "sectionId": "initial-source-17",
+      "sourceFile": "audit/extracted/14-se-desenvuelve-entornos-virtuales-tic.md",
+      "title": "Se desenvuelve en entornos virtuales generados por las TIC",
+      "sourceTextLineStart": 7586,
+      "sourceTextLineEnd": 7962,
+      "cycleMentions": [
+        "I",
+        "II"
+      ],
+      "extractionStatus": "extracted-needs-visual-table-review",
+      "curriculumVerification": "not-verified",
+      "note": "La mención textual de un ciclo no demuestra que todas las columnas de desempeño estén correctamente asociadas."
+    }
+  ],
+  "knownLimitations": [
+    "Los 17 extractos son segmentos documentales, no 21 fichas curriculares completas.",
+    "El índice anterior reutilizaba source-section-14 para dos archivos distintos; esta versión asigna IDs únicos.",
+    "La extracción textual conserva posibles desórdenes de columnas en tablas.",
+    "No se certifican capacidades, estándares ni desempeños por edad con este registro.",
+    "Las competencias transversales requieren verificación de alcance de aplicación en Inicial."
+  ]
+}
