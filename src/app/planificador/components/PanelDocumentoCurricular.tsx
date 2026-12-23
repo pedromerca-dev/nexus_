@@ -90,6 +90,16 @@ const SECCIONES_CURRICULARES = [
   { id: 'sec-evaluacion', numero: 'VI', etiqueta: 'VI. Evaluación y Recursos', etiquetaCorta: 'Evaluación' },
 ];
 
+const SECCIONES_PLANIFICACION_CONTEXTO = [
+  { id: 'ctx-sec-cabecera', numero: '0', etiqueta: 'Datos generales', etiquetaCorta: 'Datos generales' },
+  { id: 'ctx-sec-caracterizacion', numero: 'I', etiqueta: 'I. Caracterización del grupo', etiquetaCorta: 'Caracterización' },
+  { id: 'ctx-sec-observacion', numero: 'II', etiqueta: 'II. Observación pedagógica', etiquetaCorta: 'Observación' },
+  { id: 'ctx-sec-propositos', numero: 'III', etiqueta: 'III. Propósitos y criterios', etiquetaCorta: 'Propósitos' },
+  { id: 'ctx-sec-espacios', numero: 'IV', etiqueta: 'IV. Espacios y materiales', etiquetaCorta: 'Espacios' },
+  { id: 'ctx-sec-cuidados', numero: 'V', etiqueta: 'V. Cuidados y acompañamiento', etiquetaCorta: 'Cuidados' },
+  { id: 'ctx-sec-evidencias', numero: 'VI', etiqueta: 'VI. Evidencias y revisión', etiquetaCorta: 'Evidencias' },
+];
+
 function clonarDocumento(doc: DocumentoCurricularCNEB): DocumentoCurricularCNEB {
   return JSON.parse(JSON.stringify(doc)) as DocumentoCurricularCNEB;
 }
@@ -206,7 +216,9 @@ export function PanelDocumentoCurricular({
     lastDocIdRef.current = doc.id;
 
     if (cambioDoc) {
-      setSeccionActivaId('sec-prep');
+      const primeraId =
+        doc.tipoDocumento === 'PLANIFICACION_CONTEXTO' ? 'ctx-sec-cabecera' : 'sec-prep';
+      setSeccionActivaId(primeraId);
       setErrorGuardado(null);
       setAvisoGuardado(null);
       setConfirmacionPendiente(null);
@@ -226,7 +238,7 @@ export function PanelDocumentoCurricular({
         setSnapshotConfirmado('');
       }
       const timer = window.setTimeout(() => {
-        const primeraSeccion = document.getElementById('sec-prep');
+        const primeraSeccion = document.getElementById(primeraId);
         if (primeraSeccion) {
           primeraSeccion.scrollIntoView({ behavior: 'auto', block: 'start' });
         }
@@ -892,121 +904,138 @@ export function PanelDocumentoCurricular({
         </div>
       )}
 
-      {/* Navegación rápida de secciones en modo no-modal */}
-      {!modoModal && docActivo.tipoDocumento !== 'PLANIFICACION_CONTEXTO' && (
-        <nav
-          aria-label="Navegación de secciones del documento"
-          className="px-3 sm:px-6 py-2 border-b border-[#E5EAF3] bg-white flex items-center justify-between gap-2 shrink-0 text-[11px]"
-        >
-          <div className="flex items-center gap-1.5 min-w-0">
-            <label
-              htmlFor="selector-seccion-doc"
-              className="text-[10px] font-bold text-[#64748B] uppercase tracking-wider shrink-0 flex items-center gap-1"
-            >
-              <Compass className="w-3.5 h-3.5 text-[#2457E8]" />
-              <span className="hidden sm:inline">Sección:</span>
-            </label>
-            <select
-              id="selector-seccion-doc"
-              value={seccionActivaId}
-              onChange={(e) => hacerScrollASeccion(e.target.value)}
-              className="px-2 py-1 rounded-lg bg-[#F6F8FC] hover:bg-[#E5EAF3]/70 border border-[#E5EAF3] text-[11px] font-semibold text-[#101D49] focus:outline-none focus:border-[#2457E8] cursor-pointer max-w-[170px] sm:max-w-[210px] truncate"
-            >
-              {SECCIONES_CURRICULARES.map((sec) => (
-                <option key={sec.id} value={sec.id}>
-                  {sec.etiqueta}
-                </option>
-              ))}
-            </select>
-          </div>
-          <div className="flex items-center gap-1 shrink-0 overflow-x-auto no-scrollbar">
-            {SECCIONES_CURRICULARES.map((sec) => {
-              const esActiva = seccionActivaId === sec.id;
-              return (
-                <button
-                  key={sec.id}
-                  type="button"
-                  onClick={() => hacerScrollASeccion(sec.id)}
-                  className={`px-2 py-1 rounded-lg text-[11px] font-semibold transition-all cursor-pointer flex items-center gap-1 shrink-0 ${
-                    esActiva
-                      ? 'bg-[#101D49] text-white shadow-2xs font-bold'
-                      : 'bg-white hover:bg-[#2457E8]/10 text-slate-700 hover:text-[#2457E8] border border-[#E5EAF3]'
-                  }`}
-                >
-                  <span className="font-mono text-[10px] font-bold">{sec.numero}</span>
-                  <span className="hidden 2xl:inline">{sec.etiquetaCorta}</span>
-                </button>
-              );
-            })}
-          </div>
-        </nav>
-      )}
+      {/* Navegación rápida de secciones en modo no-modal (incluye Planificación de Contexto) */}
+      {!modoModal && (() => {
+        const seccionesNav =
+          docActivo.tipoDocumento === 'PLANIFICACION_CONTEXTO'
+            ? SECCIONES_PLANIFICACION_CONTEXTO
+            : SECCIONES_CURRICULARES;
+        return (
+          <nav
+            aria-label="Navegación de secciones del documento"
+            className="px-3 sm:px-6 py-2 border-b border-[#E5EAF3] bg-white flex items-center justify-between gap-2 shrink-0 text-[11px]"
+          >
+            <div className="flex items-center gap-1.5 min-w-0">
+              <label
+                htmlFor="selector-seccion-doc"
+                className="text-[10px] font-bold text-[#64748B] uppercase tracking-wider shrink-0 flex items-center gap-1"
+              >
+                <Compass className="w-3.5 h-3.5 text-[#2457E8]" />
+                <span className="hidden sm:inline">Sección:</span>
+              </label>
+              <select
+                id="selector-seccion-doc"
+                value={seccionActivaId}
+                onChange={(e) => hacerScrollASeccion(e.target.value)}
+                className="px-2 py-1 rounded-lg bg-[#F6F8FC] hover:bg-[#E5EAF3]/70 border border-[#E5EAF3] text-[11px] font-semibold text-[#101D49] focus:outline-none focus:border-[#2457E8] cursor-pointer max-w-[180px] sm:max-w-[230px] truncate"
+              >
+                {seccionesNav.map((sec) => (
+                  <option key={sec.id} value={sec.id}>
+                    {sec.etiqueta}
+                  </option>
+                ))}
+              </select>
+            </div>
+            <div className="flex items-center gap-1 shrink-0 overflow-x-auto no-scrollbar">
+              {seccionesNav.map((sec) => {
+                const esActiva = seccionActivaId === sec.id;
+                return (
+                  <button
+                    key={sec.id}
+                    type="button"
+                    onClick={() => hacerScrollASeccion(sec.id)}
+                    className={`px-2 py-1 rounded-lg text-[11px] font-semibold transition-all cursor-pointer flex items-center gap-1 shrink-0 ${
+                      esActiva
+                        ? 'bg-[#101D49] text-white shadow-2xs font-bold'
+                        : 'bg-white hover:bg-[#2457E8]/10 text-slate-700 hover:text-[#2457E8] border border-[#E5EAF3]'
+                    }`}
+                  >
+                    <span className="font-mono text-[10px] font-bold">{sec.numero}</span>
+                    <span className="hidden 2xl:inline">{sec.etiquetaCorta}</span>
+                  </button>
+                );
+              })}
+            </div>
+          </nav>
+        );
+      })()}
 
       {/* Cuerpo principal con índice lateral persistente en Lectura y Edición */}
-      <div className={`flex-1 min-h-0 ${modoModal ? 'flex overflow-hidden' : 'overflow-y-auto'}`}>
-        {modoModal && docActivo.tipoDocumento !== 'PLANIFICACION_CONTEXTO' && (
-          <aside className="hidden sm:block w-52 lg:w-60 shrink-0 border-r border-[#E5EAF3] bg-[#F8FAFD] p-4 overflow-y-auto">
-            <p className="mb-3 text-[10px] font-bold uppercase tracking-wider text-[#64748B]">
-              Índice del documento
-            </p>
-            <nav aria-label="Índice de secciones" className="space-y-1">
-              {SECCIONES_CURRICULARES.map((sec) => (
-                <button
-                  key={sec.id}
-                  type="button"
-                  onClick={() => hacerScrollASeccion(sec.id)}
-                  className={`w-full rounded-lg px-2.5 py-2 text-left text-xs font-semibold transition cursor-pointer ${
-                    seccionActivaId === sec.id
-                      ? 'bg-[#2457E8] text-white shadow-sm'
-                      : 'text-[#475569] hover:bg-white hover:text-[#2457E8]'
-                  }`}
-                >
-                  <span className="mr-2 opacity-70">{sec.numero}.</span>
-                  {sec.etiquetaCorta}
-                </button>
-              ))}
-            </nav>
-            {modoEdicion && (
-              <div className="mt-5 rounded-xl border border-[#C9DCFF] bg-[#EEF4FF] p-3 text-[11px] text-[#101D49] space-y-1">
-                <p className="font-bold text-[#2457E8]">Edición inline activa</p>
-                <p className="text-[#475569] leading-relaxed">
-                  Navega entre apartados sin perder tus cambios. Pulsa{' '}
-                  <strong>Guardar cambios</strong> para actualizar tu cuenta.
+      {(() => {
+        const seccionesIndice =
+          docActivo.tipoDocumento === 'PLANIFICACION_CONTEXTO'
+            ? SECCIONES_PLANIFICACION_CONTEXTO
+            : SECCIONES_CURRICULARES;
+        return (
+          <div className={`flex-1 min-h-0 ${modoModal ? 'flex overflow-hidden' : 'flex flex-col sm:flex-row overflow-y-auto'}`}>
+            {(modoModal || docActivo.tipoDocumento === 'PLANIFICACION_CONTEXTO') && (
+              <aside
+                className={`hidden sm:block w-52 lg:w-60 shrink-0 border-r border-[#E5EAF3] bg-[#F8FAFD] p-4 ${
+                  modoModal ? 'overflow-y-auto' : 'sticky top-0 self-start max-h-full overflow-y-auto'
+                }`}
+              >
+                <p className="mb-3 text-[10px] font-bold uppercase tracking-wider text-[#64748B]">
+                  Índice del documento
                 </p>
-                {hayCambiosPendientes && (
-                  <p className="pt-1 font-semibold text-amber-700">• Cambios sin guardar</p>
+                <nav aria-label="Índice de secciones" className="space-y-1">
+                  {seccionesIndice.map((sec) => (
+                    <button
+                      key={sec.id}
+                      type="button"
+                      onClick={() => hacerScrollASeccion(sec.id)}
+                      className={`w-full rounded-lg px-2.5 py-2 text-left text-xs font-semibold transition cursor-pointer ${
+                        seccionActivaId === sec.id
+                          ? 'bg-[#2457E8] text-white shadow-sm'
+                          : 'text-[#475569] hover:bg-white hover:text-[#2457E8]'
+                      }`}
+                    >
+                      {sec.numero !== '0' && <span className="mr-2 opacity-70">{sec.numero}.</span>}
+                      {sec.etiquetaCorta}
+                    </button>
+                  ))}
+                </nav>
+                {modoEdicion && (
+                  <div className="mt-5 rounded-xl border border-[#C9DCFF] bg-[#EEF4FF] p-3 text-[11px] text-[#101D49] space-y-1">
+                    <p className="font-bold text-[#2457E8]">Edición inline activa</p>
+                    <p className="text-[#475569] leading-relaxed">
+                      Navega entre apartados sin perder tus cambios. Pulsa{' '}
+                      <strong>Guardar cambios</strong> para actualizar tu cuenta.
+                    </p>
+                    {hayCambiosPendientes && (
+                      <p className="pt-1 font-semibold text-amber-700">• Cambios sin guardar</p>
+                    )}
+                  </div>
                 )}
-              </div>
+              </aside>
             )}
-          </aside>
-        )}
 
-        <div
-          className={`min-w-0 ${
-            modoModal
-              ? 'flex-1 overflow-y-auto p-4 pb-10 sm:p-7 sm:pb-12 lg:p-10 lg:pb-14'
-              : 'w-full p-4 pb-8 sm:p-6 sm:pb-10 lg:p-8 overflow-visible'
-          } space-y-8 bg-white text-xs`}
-        >
-          {/* Índice compacto en móvil cuando modoModal */}
-          {modoModal && docActivo.tipoDocumento !== 'PLANIFICACION_CONTEXTO' && (
-            <div className="sm:hidden flex items-center gap-1.5 overflow-x-auto pb-1 -mx-1 px-1">
-              {SECCIONES_CURRICULARES.map((sec) => (
-                <button
-                  key={sec.id}
-                  type="button"
-                  onClick={() => hacerScrollASeccion(sec.id)}
-                  className={`shrink-0 rounded-lg px-2.5 py-1.5 text-[11px] font-semibold cursor-pointer ${
-                    seccionActivaId === sec.id
-                      ? 'bg-[#2457E8] text-white'
-                      : 'bg-[#F1F5F9] text-[#475569]'
-                  }`}
-                >
-                  {sec.numero}. {sec.etiquetaCorta}
-                </button>
-              ))}
-            </div>
-          )}
+            <div
+              className={`min-w-0 ${
+                modoModal
+                  ? 'flex-1 overflow-y-auto p-4 pb-10 sm:p-7 sm:pb-12 lg:p-10 lg:pb-14'
+                  : 'flex-1 w-full p-4 pb-8 sm:p-6 sm:pb-10 lg:p-8 overflow-visible'
+              } space-y-8 bg-white text-xs`}
+            >
+              {/* Índice desplegable responsive en pantallas pequeñas (modoModal) */}
+              {modoModal && (
+                <div className="sm:hidden sticky top-0 z-10 -mx-1 px-1 pb-2 bg-white/95 backdrop-blur-xs">
+                  <label htmlFor="selector-indice-movil" className="sr-only">
+                    Ir a sección del documento
+                  </label>
+                  <select
+                    id="selector-indice-movil"
+                    value={seccionActivaId}
+                    onChange={(e) => hacerScrollASeccion(e.target.value)}
+                    className="w-full rounded-lg border border-[#CBD5E1] bg-[#F8FAFD] px-3 py-2 text-xs font-semibold text-[#101D49] focus:border-[#2457E8] focus:outline-none focus:ring-2 focus:ring-[#2457E8]/15"
+                  >
+                    {seccionesIndice.map((sec) => (
+                      <option key={sec.id} value={sec.id}>
+                        {sec.etiqueta}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+              )}
 
           {docActivo.tipoDocumento === 'PLANIFICACION_CONTEXTO' && docActivo.planificacionContexto ? (
             <VistaPlanificacionContextoInicial
@@ -2196,6 +2225,8 @@ export function PanelDocumentoCurricular({
           )}
         </div>
       </div>
+        );
+      })()}
     </section>
   );
 }

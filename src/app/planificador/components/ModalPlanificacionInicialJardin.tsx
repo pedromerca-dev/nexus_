@@ -2,22 +2,20 @@
 
 import React, { useEffect, useMemo, useState } from 'react';
 import {
-  AlertCircle,
   ArrowLeft,
   ArrowRight,
   BookOpen,
   Building2,
   Calendar,
   Check,
-  Eraser,
   FileText,
   Info,
-  Lightbulb,
   Loader2,
   Sparkles,
   X,
 } from 'lucide-react';
 import { NexusLogo } from './NexusLogo';
+import { AccionesSeccionEjemplo } from './AccionesSeccionEjemplo';
 import {
   getInicialCatalog,
   getInicialPerformanceAbsences,
@@ -36,6 +34,8 @@ export interface ModalPlanificacionInicialJardinProps {
   tipoInicial?: TipoDocumentoJardin;
   isGenerating: boolean;
   onGenerar: (payload: JardinPlanningInputV1) => Promise<void> | void;
+  onCambiarNivel?: (destino: 'Primaria' | 'Secundaria', tipoActual: TipoDocumentoJardin) => void;
+  onCambiarTipoDocumento?: (nuevoTipo: TipoDocumentoJardin) => void;
 }
 
 const EDADES_CICLO_II: InicialAgeCycleII[] = ['3 años', '4 años', '5 años'];
@@ -61,6 +61,8 @@ export const ModalPlanificacionInicialJardin: React.FC<ModalPlanificacionInicial
   tipoInicial = 'PCA',
   isGenerating,
   onGenerar,
+  onCambiarNivel,
+  onCambiarTipoDocumento,
 }) => {
   const catalog = useMemo(() => getInicialCatalog('II'), []);
   const transversales = useMemo(() => getInicialTransversalCompetencies(), []);
@@ -92,13 +94,13 @@ export const ModalPlanificacionInicialJardin: React.FC<ModalPlanificacionInicial
     instrumento: '',
     recursos: '',
   });
-  const [errores, setErrores] = useState<string[]>([]);
+  const [erroresCampos, setErroresCampos] = useState<Record<string, string>>({});
 
   useEffect(() => {
     if (abierto) {
       setTipoDocumento(tipoInicial);
       setPaso(1);
-      setErrores([]);
+      setErroresCampos({});
     }
   }, [abierto, tipoInicial]);
 
@@ -117,11 +119,89 @@ export const ModalPlanificacionInicialJardin: React.FC<ModalPlanificacionInicial
     setCapsByComp({});
   }, [areaId, edad]);
 
+  const ejemplosJardin = useMemo(() => {
+    const areaNombre = areaActual?.name || 'Personal Social';
+    return {
+      periodo:
+        tipoDocumento === 'PCA'
+          ? 'Año Lectivo 2026 (Flexible por proyectos y juego libre)'
+          : 'Año Lectivo 2026',
+      institucion: 'I.E.I. N.° 042 Semillitas de Luz',
+      dre: 'DRE Lima Metropolitana',
+      ugel: 'UGEL 05 San Juan de Lurigancho',
+      docente: 'Prof. Ana Lucía Quispe Paredes',
+      director: 'Lic. Rosa Elena Vargas Soto',
+      contexto: `Aula de Jardín (${edad}) con niños y niñas alegres y curiosos, con acceso a patio con plantas, biblioteca infantil y sectores de juego simbólico, construcción y arte. Las familias participan activamente.`,
+      necesidades: `Fortalecer la expresión oral en asamblea, la autorregulación emocional en el juego compartido y la exploración autónoma de materiales vinculados a ${areaNombre} (${edad}).`,
+      titulo:
+        tipoDocumento === 'PCA'
+          ? `Planificación Anual — ${areaNombre} (${edad})`
+          : tipoDocumento === 'UNIDAD'
+            ? `Exploramos y cuidamos nuestro entorno (${edad})`
+            : `Jugamos a clasificar hojas y semillas del patio (${edad})`,
+      duracion: tipoDocumento === 'PCA' ? 'Año lectivo' : tipoDocumento === 'UNIDAD' ? '3 semanas' : '45 minutos',
+      recursos: 'Hojas secas, cestas de mimbre, lupas plásticas, bloques de madera, crayolas gruesas.',
+    };
+  }, [tipoDocumento, areaActual?.name, edad]);
+
   if (!abierto) return null;
+
+  const limpiarErrorCampo = (campo: string) => {
+    setErroresCampos((prev) => {
+      if (!(campo in prev)) return prev;
+      const next = { ...prev };
+      delete next[campo];
+      return next;
+    });
+  };
+
+  const limpiarErroresCampos = (campos: string[]) => {
+    setErroresCampos((prev) => {
+      let changed = false;
+      const next = { ...prev };
+      for (const campo of campos) {
+        if (campo in next) {
+          delete next[campo];
+          changed = true;
+        }
+      }
+      return changed ? next : prev;
+    });
+  };
+
+  const enfocarCampo = (elementId: string) => {
+    requestAnimationFrame(() => {
+      const el = document.getElementById(elementId);
+      if (!el) return;
+      el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      if (typeof (el as HTMLElement).focus === 'function') {
+        (el as HTMLElement).focus({ preventScroll: true });
+      }
+    });
+  };
+
+  const claseBordeCampo = (campo: string) =>
+    erroresCampos[campo]
+      ? `${INPUT_CLASS} border-red-500 ring-1 ring-red-500/30 focus:border-red-500 focus:ring-red-500/20`
+      : INPUT_CLASS;
+
+  const cambiarTipoDocumentoJardin = (nuevoTipo: TipoDocumentoJardin) => {
+    if (nuevoTipo === tipoDocumento) return;
+    setTipoDocumento(nuevoTipo);
+    onCambiarTipoDocumento?.(nuevoTipo);
+    setDetalles((prev) => ({
+      ...prev,
+      producto: nuevoTipo === 'UNIDAD' ? prev.producto : '',
+      evidencia: nuevoTipo === 'SESION' ? prev.evidencia : '',
+      instrumento: nuevoTipo === 'SESION' ? prev.instrumento : '',
+    }));
+    setErroresCampos({});
+  };
 
   const toggleCompetencia = (compId: string) => {
     const comp = competenciasDelArea.find((c) => c.id === compId);
     if (!comp) return;
+    limpiarErrorCampo('competencias');
     setSelectedCompIds((prev) => {
       if (prev.includes(compId)) {
         setCapsByComp((curr) => {
@@ -140,6 +220,7 @@ export const ModalPlanificacionInicialJardin: React.FC<ModalPlanificacionInicial
   };
 
   const toggleCapacidad = (compId: string, capName: string) => {
+    limpiarErrorCampo('competencias');
     setCapsByComp((curr) => {
       const actual = curr[compId] || [];
       return {
@@ -157,125 +238,140 @@ export const ModalPlanificacionInicialJardin: React.FC<ModalPlanificacionInicial
     );
   };
 
-  const cargarEjemplo = () => {
-    setPeriodo(
-      tipoDocumento === 'PCA'
-        ? 'Año Lectivo 2026 (Flexible por proyectos y juego libre)'
-        : 'Año Lectivo 2026'
+  const tieneContenidoPaso = (p: 1 | 2 | 3 | 4): boolean => {
+    if (p === 1) return Boolean(periodo.trim());
+    if (p === 2) return selectedCompIds.length > 0 || selectedTransIds.length > 0;
+    if (p === 3) return [institucion, dre, ugel, docente, director].some((v) => v.trim().length > 0);
+    return Boolean(
+      contexto.trim() ||
+        necesidades.trim() ||
+        detalles.titulo.trim() ||
+        detalles.duracion.trim() ||
+        detalles.recursos.trim()
     );
-    setInstitucion('I.E.I. N.° 042 Semillitas de Luz');
-    setDre('DRE Lima Metropolitana');
-    setUgel('UGEL 05 San Juan de Lurigancho');
-    setDocente('Prof. Ana Lucía Quispe Paredes');
-    setDirector('Lic. Rosa Elena Vargas Soto');
-    setContexto(
-      'Aula de Jardín con niños y niñas alegres y curiosos, con acceso a patio con plantas, biblioteca infantil y sectores de juego simbólico, construcción y arte. Las familias participan activamente.'
-    );
-    setNecesidades(
-      'Fortalecer la expresión oral en asamblea, la autorregulación emocional en el juego compartido y la exploración autónoma de materiales naturales y cotidianos.'
-    );
-    setDetalles({
-      titulo:
-        tipoDocumento === 'PCA'
-          ? `Planificación Anual — ${areaActual?.name || 'Inicial'} (${edad})`
-          : tipoDocumento === 'UNIDAD'
-            ? 'Exploramos y cuidamos el jardín de nuestra escuela'
-            : 'Jugamos a clasificar hojas y semillas del patio',
-      duracion: tipoDocumento === 'PCA' ? 'Año lectivo' : tipoDocumento === 'UNIDAD' ? '3 semanas' : '45 minutos',
-      situacionSignificativa:
-        'Durante el juego en el patio, los niños y niñas recogieron hojas secas y semillas preguntándose por qué tienen distintas formas y colores.',
-      proposito: `Acompañar la exploración activa y la expresión libre de los niños y niñas de ${edad} respetando sus ritmos individuales.`,
-      producto: tipoDocumento === 'UNIDAD' ? 'Mesa de exploración sensorial y galería de dibujos infantiles.' : '',
-      evidencia: tipoDocumento === 'SESION' ? 'Observación del juego y producciones libres.' : '',
-      instrumento: 'Cuaderno de campo y lista de cotejo',
-      recursos: 'Hojas secas, cestas de mimbre, lupas plásticas, bloques de madera, crayolas gruesas.',
-    });
-    if (selectedCompIds.length === 0 && competenciasDelArea[0]) {
-      const first = competenciasDelArea[0];
-      setSelectedCompIds([first.id]);
-      setCapsByComp({ [first.id]: first.capacities.map((c) => c.name) });
-    }
-    setErrores([]);
   };
 
-  const limpiarCampos = () => {
-    setPeriodo('');
-    setInstitucion('');
-    setDre('');
-    setUgel('');
-    setDocente('');
-    setDirector('');
-    setContexto('');
-    setNecesidades('');
-    setDetalles({
-      titulo: '',
-      duracion: '',
-      situacionSignificativa: '',
-      proposito: '',
-      producto: '',
-      evidencia: '',
-      instrumento: '',
-      recursos: '',
-    });
-    setSelectedCompIds([]);
-    setCapsByComp({});
-    setSelectedTransIds([]);
-    setErrores([]);
-  };
-
-  const validarPaso = (p: number): string[] => {
-    const errs: string[] = [];
+  const cargarEjemploPaso = (p: 1 | 2 | 3 | 4) => {
     if (p === 1) {
-      if (!areaActual) errs.push('Selecciona un área curricular de Ciclo II.');
-      if (!periodo.trim() || periodo.trim().length < 3) {
-        errs.push('Indica el periodo de planificación.');
+      setPeriodo(ejemplosJardin.periodo);
+      limpiarErrorCampo('periodo');
+    } else if (p === 2) {
+      const primera = competenciasDelArea[0];
+      if (primera) {
+        setSelectedCompIds([primera.id]);
+        setCapsByComp({ [primera.id]: primera.capacities.map((cap) => cap.name) });
+        limpiarErrorCampo('competencias');
       }
+    } else if (p === 3) {
+      setInstitucion(ejemplosJardin.institucion);
+      setDre(ejemplosJardin.dre);
+      setUgel(ejemplosJardin.ugel);
+      setDocente(ejemplosJardin.docente);
+      setDirector(ejemplosJardin.director);
+      limpiarErroresCampos(['institucion', 'docente']);
+    } else if (p === 4) {
+      setContexto(ejemplosJardin.contexto);
+      setNecesidades(ejemplosJardin.necesidades);
+      setDetalles((v) => ({
+        ...v,
+        titulo: ejemplosJardin.titulo,
+        duracion: ejemplosJardin.duracion,
+        recursos: ejemplosJardin.recursos,
+      }));
+      limpiarErroresCampos(['contexto', 'necesidades']);
     }
-    if (p === 2) {
+  };
+
+  const limpiarPaso = (p: 1 | 2 | 3 | 4) => {
+    if (p === 1) {
+      setPeriodo('');
+      limpiarErrorCampo('periodo');
+    } else if (p === 2) {
+      setSelectedCompIds([]);
+      setCapsByComp({});
+      setSelectedTransIds([]);
+      limpiarErrorCampo('competencias');
+    } else if (p === 3) {
+      setInstitucion('');
+      setDre('');
+      setUgel('');
+      setDocente('');
+      setDirector('');
+      limpiarErroresCampos(['institucion', 'docente']);
+    } else if (p === 4) {
+      setContexto('');
+      setNecesidades('');
+      setDetalles((v) => ({ ...v, titulo: '', duracion: '', recursos: '' }));
+      limpiarErroresCampos(['contexto', 'necesidades']);
+    }
+  };
+
+  const obtenerErroresPaso = (p: 1 | 2 | 3 | 4): Array<{ campo: string; id: string; mensaje: string }> => {
+    const lista: Array<{ campo: string; id: string; mensaje: string }> = [];
+    if (p === 1) {
+      if (!areaActual) lista.push({ campo: 'areaId', id: 'jardin-area', mensaje: 'Selecciona un área curricular de Ciclo II.' });
+      if (!periodo.trim() || periodo.trim().length < 3) {
+        lista.push({ campo: 'periodo', id: 'jardin-periodo', mensaje: 'Indica el periodo de planificación (mínimo 3 caracteres).' });
+      }
+    } else if (p === 2) {
       if (selectedCompIds.length === 0) {
-        errs.push('Selecciona al menos una competencia del área para Continuar.');
+        lista.push({ campo: 'competencias', id: 'jardin-competencias', mensaje: 'Selecciona al menos una competencia del área para continuar.' });
       } else {
         for (const id of selectedCompIds) {
           if ((capsByComp[id] || []).length === 0) {
             const c = competenciasDelArea.find((x) => x.id === id);
-            errs.push(`Selecciona al menos una capacidad para "${c?.name || id}".`);
+            lista.push({ campo: 'competencias', id: 'jardin-competencias', mensaje: `Selecciona al menos una capacidad para "${c?.name || id}".` });
+            break;
           }
         }
       }
-    }
-    if (p === 3) {
-      if (!institucion.trim()) errs.push('Indica el nombre de la I.E.I.');
-      if (!docente.trim()) errs.push('Indica el nombre de la docente responsable.');
-    }
-    if (p === 4) {
+    } else if (p === 3) {
+      if (!institucion.trim()) lista.push({ campo: 'institucion', id: 'jardin-institucion', mensaje: 'Indica el nombre de la I.E.I.' });
+      if (!docente.trim()) lista.push({ campo: 'docente', id: 'jardin-docente', mensaje: 'Indica el nombre de la docente responsable.' });
+    } else if (p === 4) {
       if (contexto.trim().length < 15) {
-        errs.push('Describe el contexto del aula (mínimo 15 caracteres).');
+        lista.push({ campo: 'contexto', id: 'jardin-contexto', mensaje: 'Describe el contexto del aula (mínimo 15 caracteres).' });
       }
       if (necesidades.trim().length < 15) {
-        errs.push('Describe las necesidades de aprendizaje (mínimo 15 caracteres).');
+        lista.push({ campo: 'necesidades', id: 'jardin-necesidades', mensaje: 'Describe las necesidades de aprendizaje (mínimo 15 caracteres).' });
       }
     }
-    return errs;
+    return lista;
+  };
+
+  const validarYMostrarPaso = (p: 1 | 2 | 3 | 4): boolean => {
+    const lista = obtenerErroresPaso(p);
+    if (lista.length === 0) {
+      setErroresCampos({});
+      return true;
+    }
+    const mapa: Record<string, string> = {};
+    for (const item of lista) mapa[item.campo] = item.mensaje;
+    setErroresCampos(mapa);
+    enfocarCampo(lista[0].id);
+    return false;
   };
 
   const handleNext = () => {
-    const errs = validarPaso(paso);
-    if (errs.length > 0) {
-      setErrores(errs);
-      return;
-    }
-    setErrores([]);
+    if (!validarYMostrarPaso(paso)) return;
     setPaso((prev) => Math.min(4, prev + 1) as 1 | 2 | 3 | 4);
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    const allErrs = [...validarPaso(1), ...validarPaso(2), ...validarPaso(3), ...validarPaso(4)];
-    if (allErrs.length > 0 || !areaActual) {
-      setErrores(allErrs);
-      return;
+    for (const p of [1, 2, 3, 4] as const) {
+      const lista = obtenerErroresPaso(p);
+      if (lista.length > 0) {
+        setPaso(p);
+        const mapa: Record<string, string> = {};
+        for (const item of lista) mapa[item.campo] = item.mensaje;
+        setErroresCampos(mapa);
+        enfocarCampo(lista[0].id);
+        return;
+      }
     }
-    setErrores([]);
+    if (!areaActual) return;
+    setErroresCampos({});
 
     const payload: JardinPlanningInputV1 = {
       tipoDocumento,
@@ -436,7 +532,7 @@ export const ModalPlanificacionInicialJardin: React.FC<ModalPlanificacionInicial
         </div>
 
         {/* Cuerpo */}
-        <form onSubmit={handleSubmit} className="flex-1 flex flex-col min-h-0 overflow-hidden">
+        <form noValidate onSubmit={handleSubmit} className="flex-1 flex flex-col min-h-0 overflow-hidden">
           <div className="flex-1 overflow-y-auto px-4 sm:px-6 py-5 space-y-4">
             {isGenerating ? (
               <div className="h-full flex flex-col items-center justify-center text-center py-12 space-y-4">
@@ -452,36 +548,58 @@ export const ModalPlanificacionInicialJardin: React.FC<ModalPlanificacionInicial
               </div>
             ) : (
               <>
-                {errores.length > 0 && (
-                  <div className="rounded-xl border border-amber-200 bg-amber-50 p-3 text-xs text-amber-900 space-y-1">
-                    {errores.map((err, i) => (
-                      <p key={i} className="flex items-start gap-1.5">
-                        <AlertCircle className="h-3.5 w-3.5 shrink-0 mt-0.5" />
-                        <span>{err}</span>
-                      </p>
-                    ))}
-                  </div>
-                )}
-
-                <div className="flex flex-wrap items-center justify-end gap-2">
-                  <button
-                    type="button"
-                    onClick={cargarEjemplo}
-                    className="inline-flex items-center gap-1.5 rounded-lg border border-[#2457E8]/25 bg-[#2457E8]/5 px-3 py-1.5 text-xs font-semibold text-[#2457E8] hover:bg-[#2457E8]/10 cursor-pointer"
-                  >
-                    <Lightbulb className="h-3.5 w-3.5" /> Cargar ejemplo
-                  </button>
-                  <button
-                    type="button"
-                    onClick={limpiarCampos}
-                    className="inline-flex items-center gap-1.5 rounded-lg border border-[#E5EAF3] bg-white px-3 py-1.5 text-xs font-semibold text-[#64748B] hover:bg-[#F6F8FC] cursor-pointer"
-                  >
-                    <Eraser className="h-3.5 w-3.5" /> Limpiar campos
-                  </button>
-                </div>
-
                 {paso === 1 && (
                   <div className="space-y-4">
+                    {/* Barra única de ejemplo y limpieza del paso completo */}
+                    <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#E5EAF3] bg-[#F8FAFD] px-3.5 py-2.5">
+                      <p className="text-xs text-[#64748B]">
+                        <strong className="font-semibold text-[#101D49]">Paso 1: Configuración</strong>
+                        {' · '}
+                        Completa o prueba con un ejemplo solo los campos de este paso.
+                      </p>
+                      <AccionesSeccionEjemplo
+                        key="acciones-jardin-paso-1"
+                        etiquetaSeccion="Paso 1: Configuración"
+                        disabled={isGenerating}
+                        tieneContenido={tieneContenidoPaso(1)}
+                        textoCargar="Cargar ejemplo del paso"
+                        textoLimpiar="Limpiar paso"
+                        textoConfirmar="¿Reemplazar el contenido de este paso?"
+                        onCargarEjemplo={() => cargarEjemploPaso(1)}
+                        onLimpiarSeccion={() => limpiarPaso(1)}
+                      />
+                    </div>
+
+                    {/* Selector estandarizado de Nivel (estrictamente 3 opciones) */}
+                    <div className="rounded-xl border border-[#E5EAF3] bg-[#F8FAFD] p-3.5">
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <span className="text-xs font-bold text-[#101D49]">Nivel educativo</span>
+                        <div className="inline-flex items-center rounded-lg border border-[#DCE5F5] bg-white p-0.5">
+                          <span className="rounded-md bg-[#2457E8] px-3 py-1 text-[11px] font-semibold text-white">
+                            Inicial
+                          </span>
+                          {onCambiarNivel && (
+                            <>
+                              <button
+                                type="button"
+                                onClick={() => onCambiarNivel('Primaria', tipoDocumento)}
+                                className="rounded-md px-3 py-1 text-[11px] font-semibold text-[#64748B] hover:text-[#101D49] cursor-pointer"
+                              >
+                                Primaria
+                              </button>
+                              <button
+                                type="button"
+                                onClick={() => onCambiarNivel('Secundaria', tipoDocumento)}
+                                className="rounded-md px-3 py-1 text-[11px] font-semibold text-[#64748B] hover:text-[#101D49] cursor-pointer"
+                              >
+                                Secundaria
+                              </button>
+                            </>
+                          )}
+                        </div>
+                      </div>
+                    </div>
+
                     <div>
                       <p className="text-xs font-bold text-[#101D49] mb-2">
                         Tipo de documento (creación independiente)
@@ -493,7 +611,7 @@ export const ModalPlanificacionInicialJardin: React.FC<ModalPlanificacionInicial
                             <button
                               key={t.valor}
                               type="button"
-                              onClick={() => setTipoDocumento(t.valor)}
+                              onClick={() => cambiarTipoDocumentoJardin(t.valor)}
                               className={`rounded-xl border p-3.5 text-left transition cursor-pointer ${
                                 activo
                                   ? 'border-[#2457E8] bg-[#2457E8]/5 ring-1 ring-[#2457E8]/20'
@@ -508,54 +626,68 @@ export const ModalPlanificacionInicialJardin: React.FC<ModalPlanificacionInicial
                       </div>
                     </div>
 
-                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
-                      <div>
-                        <label className="block text-xs font-bold text-[#101D49] mb-1.5">
-                          Edad del grupo (Ciclo II)
-                        </label>
-                        <select
-                          value={edad}
-                          onChange={(e) => setEdad(e.target.value as InicialAgeCycleII)}
-                          className={INPUT_CLASS}
-                        >
-                          {EDADES_CICLO_II.map((ed) => (
-                            <option key={ed} value={ed}>
-                              {ed}
-                            </option>
-                          ))}
-                        </select>
-                      </div>
+                    <div className="rounded-xl border border-[#E5EAF3] bg-white p-4 space-y-3">
+                      <span className="text-xs font-bold text-[#101D49] block">Edad, área y periodo</span>
+                      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+                        <div>
+                          <label htmlFor="jardin-edad" className="block text-xs font-bold text-[#101D49] mb-1.5">
+                            Edad del grupo (Ciclo II)
+                          </label>
+                          <select
+                            id="jardin-edad"
+                            value={edad}
+                            onChange={(e) => setEdad(e.target.value as InicialAgeCycleII)}
+                            className={INPUT_CLASS}
+                          >
+                            {EDADES_CICLO_II.map((ed) => (
+                              <option key={ed} value={ed}>
+                                {ed}
+                              </option>
+                            ))}
+                          </select>
+                        </div>
 
-                      <div>
-                        <label className="block text-xs font-bold text-[#101D49] mb-1.5 flex items-center gap-1.5">
-                          <BookOpen className="h-3.5 w-3.5 text-[#2457E8]" />
-                          <span>Área curricular CNEB-INICIAL</span>
-                        </label>
-                        <select
-                          value={areaId}
-                          onChange={(e) => setAreaId(e.target.value)}
-                          className={INPUT_CLASS}
-                        >
-                          {catalog.areas.map((a) => (
-                            <option key={a.id} value={a.id}>
-                              {a.name}
-                            </option>
-                          ))}
-                        </select>
-                      </div>
+                        <div>
+                          <label htmlFor="jardin-area" className="block text-xs font-bold text-[#101D49] mb-1.5 flex items-center gap-1.5">
+                            <BookOpen className="h-3.5 w-3.5 text-[#2457E8]" />
+                            <span>Área curricular CNEB-INICIAL *</span>
+                          </label>
+                          <select
+                            id="jardin-area"
+                            value={areaId}
+                            onChange={(e) => {
+                              setAreaId(e.target.value);
+                              limpiarErrorCampo('areaId');
+                            }}
+                            className={claseBordeCampo('areaId')}
+                          >
+                            {catalog.areas.map((a) => (
+                              <option key={a.id} value={a.id}>
+                                {a.name}
+                              </option>
+                            ))}
+                          </select>
+                          {erroresCampos.areaId && <p className="mt-1 text-[11px] font-medium text-red-600">{erroresCampos.areaId}</p>}
+                        </div>
 
-                      <div>
-                        <label className="block text-xs font-bold text-[#101D49] mb-1.5 flex items-center gap-1.5">
-                          <Calendar className="h-3.5 w-3.5 text-[#2457E8]" />
-                          <span>Periodo de planificación</span>
-                        </label>
-                        <input
-                          type="text"
-                          value={periodo}
-                          onChange={(e) => setPeriodo(e.target.value)}
-                          placeholder="Ej. Año Lectivo 2026 — II Bimestre"
-                          className={INPUT_CLASS}
-                        />
+                        <div>
+                          <label htmlFor="jardin-periodo" className="block text-xs font-bold text-[#101D49] mb-1.5 flex items-center gap-1.5">
+                            <Calendar className="h-3.5 w-3.5 text-[#2457E8]" />
+                            <span>Periodo de planificación *</span>
+                          </label>
+                          <input
+                            id="jardin-periodo"
+                            type="text"
+                            value={periodo}
+                            onChange={(e) => {
+                              setPeriodo(e.target.value);
+                              limpiarErrorCampo('periodo');
+                            }}
+                            placeholder="Ej. Año Lectivo 2026 — II Bimestre"
+                            className={claseBordeCampo('periodo')}
+                          />
+                          {erroresCampos.periodo && <p className="mt-1 text-[11px] font-medium text-red-600">{erroresCampos.periodo}</p>}
+                        </div>
                       </div>
                     </div>
                   </div>
@@ -563,11 +695,41 @@ export const ModalPlanificacionInicialJardin: React.FC<ModalPlanificacionInicial
 
                 {paso === 2 && (
                   <div className="space-y-4">
-                    <div className="grid grid-cols-1 lg:grid-cols-2 gap-3.5">
+                    {/* Barra única de ejemplo y limpieza del paso completo */}
+                    <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#E5EAF3] bg-[#F8FAFD] px-3.5 py-2.5">
+                      <p className="text-xs text-[#64748B]">
+                        <strong className="font-semibold text-[#101D49]">Paso 2: CNEB Inicial</strong>
+                        {' · '}
+                        El ejemplo selecciona la primera competencia real del área.
+                      </p>
+                      <AccionesSeccionEjemplo
+                        key="acciones-jardin-paso-2"
+                        etiquetaSeccion="Paso 2: CNEB Inicial"
+                        disabled={isGenerating || competenciasDelArea.length === 0}
+                        tieneContenido={tieneContenidoPaso(2)}
+                        textoCargar="Cargar ejemplo del paso"
+                        textoLimpiar="Limpiar paso"
+                        textoConfirmar="¿Reemplazar el contenido de este paso?"
+                        onCargarEjemplo={() => cargarEjemploPaso(2)}
+                        onLimpiarSeccion={() => limpiarPaso(2)}
+                      />
+                    </div>
+
+                    {erroresCampos.competencias && (
+                      <p className="rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-[11px] font-medium text-red-700">
+                        {erroresCampos.competencias}
+                      </p>
+                    )}
+
+                    <div
+                      id="jardin-competencias"
+                      tabIndex={-1}
+                      className={`grid grid-cols-1 lg:grid-cols-2 gap-3.5 rounded-xl outline-none ${erroresCampos.competencias ? 'ring-1 ring-red-400 p-1' : ''}`}
+                    >
                       <div className="rounded-xl border border-[#E5EAF3] bg-white p-3.5 space-y-2">
                         <div className="flex items-center justify-between">
                           <h3 className="text-[11px] font-bold uppercase tracking-wide text-[#64748B]">
-                            Competencias — {areaActual?.name} (Ciclo II)
+                            Competencias — {areaActual?.name} (Ciclo II) *
                           </h3>
                           <span className="text-[10px] font-semibold text-[#2457E8]">
                             {selectedCompIds.length} / {competenciasDelArea.length}
@@ -703,86 +865,152 @@ export const ModalPlanificacionInicialJardin: React.FC<ModalPlanificacionInicial
 
                 {paso === 3 && (
                   <div className="space-y-4">
+                    {/* Barra única de ejemplo y limpieza del paso completo */}
+                    <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#E5EAF3] bg-[#F8FAFD] px-3.5 py-2.5">
+                      <p className="text-xs text-[#64748B]">
+                        <strong className="font-semibold text-[#101D49]">Paso 3: Institución</strong>
+                        {' · '}
+                        Completa o prueba con un ejemplo solo los datos de este paso.
+                      </p>
+                      <AccionesSeccionEjemplo
+                        key="acciones-jardin-paso-3"
+                        etiquetaSeccion="Paso 3: Institución"
+                        disabled={isGenerating}
+                        tieneContenido={tieneContenidoPaso(3)}
+                        textoCargar="Cargar ejemplo del paso"
+                        textoLimpiar="Limpiar paso"
+                        textoConfirmar="¿Reemplazar el contenido de este paso?"
+                        onCargarEjemplo={() => cargarEjemploPaso(3)}
+                        onLimpiarSeccion={() => limpiarPaso(3)}
+                      />
+                    </div>
+
                     <div className="rounded-xl bg-[#F8FAFD] border border-[#E5EAF3] p-3.5 flex items-start gap-2.5 text-xs text-[#101D49]">
                       <Building2 className="h-4 w-4 text-[#00A9CF] shrink-0 mt-0.5" />
                       <p>Estos datos se incluyen en los encabezados y firmas de la planificación de Jardín.</p>
                     </div>
-                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
-                      <label className="text-xs font-bold text-[#101D49] space-y-1">
-                        <span>Institución / I.E.I. *</span>
-                        <input value={institucion} onChange={(e) => setInstitucion(e.target.value)} className={INPUT_CLASS} />
-                      </label>
-                      <label className="text-xs font-bold text-[#101D49] space-y-1">
-                        <span>DRE</span>
-                        <input value={dre} onChange={(e) => setDre(e.target.value)} className={INPUT_CLASS} />
-                      </label>
-                      <label className="text-xs font-bold text-[#101D49] space-y-1">
-                        <span>UGEL</span>
-                        <input value={ugel} onChange={(e) => setUgel(e.target.value)} className={INPUT_CLASS} />
-                      </label>
-                      <label className="text-xs font-bold text-[#101D49] space-y-1">
-                        <span>Docente responsable *</span>
-                        <input value={docente} onChange={(e) => setDocente(e.target.value)} className={INPUT_CLASS} />
-                      </label>
-                      <label className="text-xs font-bold text-[#101D49] space-y-1">
-                        <span>Dirección</span>
-                        <input value={director} onChange={(e) => setDirector(e.target.value)} className={INPUT_CLASS} />
-                      </label>
+                    <div className="rounded-xl border border-[#E5EAF3] bg-white p-4 space-y-3.5">
+                      <span className="text-xs font-bold text-[#101D49] block">Datos de la I.E.I.</span>
+                      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+                        <div>
+                          <label htmlFor="jardin-institucion" className="block text-xs font-bold text-[#101D49] mb-1">Institución / I.E.I. *</label>
+                          <input
+                            id="jardin-institucion"
+                            value={institucion}
+                            onChange={(e) => { setInstitucion(e.target.value); limpiarErrorCampo('institucion'); }}
+                            className={claseBordeCampo('institucion')}
+                          />
+                          {erroresCampos.institucion && <p className="mt-1 text-[11px] font-medium text-red-600">{erroresCampos.institucion}</p>}
+                        </div>
+                        <div>
+                          <label htmlFor="jardin-dre" className="block text-xs font-bold text-[#101D49] mb-1">DRE (opcional)</label>
+                          <input id="jardin-dre" value={dre} onChange={(e) => setDre(e.target.value)} className={INPUT_CLASS} />
+                        </div>
+                        <div>
+                          <label htmlFor="jardin-ugel" className="block text-xs font-bold text-[#101D49] mb-1">UGEL (opcional)</label>
+                          <input id="jardin-ugel" value={ugel} onChange={(e) => setUgel(e.target.value)} className={INPUT_CLASS} />
+                        </div>
+                        <div>
+                          <label htmlFor="jardin-docente" className="block text-xs font-bold text-[#101D49] mb-1">Docente responsable *</label>
+                          <input
+                            id="jardin-docente"
+                            value={docente}
+                            onChange={(e) => { setDocente(e.target.value); limpiarErrorCampo('docente'); }}
+                            className={claseBordeCampo('docente')}
+                          />
+                          {erroresCampos.docente && <p className="mt-1 text-[11px] font-medium text-red-600">{erroresCampos.docente}</p>}
+                        </div>
+                        <div>
+                          <label htmlFor="jardin-director" className="block text-xs font-bold text-[#101D49] mb-1">Dirección (opcional)</label>
+                          <input id="jardin-director" value={director} onChange={(e) => setDirector(e.target.value)} className={INPUT_CLASS} />
+                        </div>
+                      </div>
                     </div>
                   </div>
                 )}
 
                 {paso === 4 && (
                   <div className="space-y-4">
+                    {/* Barra única de ejemplo y limpieza del paso completo */}
+                    <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#E5EAF3] bg-[#F8FAFD] px-3.5 py-2.5">
+                      <p className="text-xs text-[#64748B]">
+                        <strong className="font-semibold text-[#101D49]">Paso 4: Contexto</strong>
+                        {' · '}
+                        Completa o prueba con un ejemplo solo los datos de este paso.
+                      </p>
+                      <AccionesSeccionEjemplo
+                        key="acciones-jardin-paso-4"
+                        etiquetaSeccion="Paso 4: Contexto"
+                        disabled={isGenerating}
+                        tieneContenido={tieneContenidoPaso(4)}
+                        textoCargar="Cargar ejemplo del paso"
+                        textoLimpiar="Limpiar paso"
+                        textoConfirmar="¿Reemplazar el contenido de este paso?"
+                        onCargarEjemplo={() => cargarEjemploPaso(4)}
+                        onLimpiarSeccion={() => limpiarPaso(4)}
+                      />
+                    </div>
+
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                      <label className="text-xs font-bold text-[#101D49] space-y-1">
-                        <span>Contexto del aula y comunidad *</span>
+                      <div className="rounded-xl border border-[#E5EAF3] bg-white p-3.5 space-y-2">
+                        <label htmlFor="jardin-contexto" className="text-xs font-bold text-[#101D49] block">Contexto del aula y comunidad *</label>
                         <textarea
+                          id="jardin-contexto"
                           rows={4}
                           value={contexto}
-                          onChange={(e) => setContexto(e.target.value)}
-                          placeholder="Describe los sectores, intereses, características del patio y vínculo con las familias."
-                          className={INPUT_CLASS}
+                          onChange={(e) => { setContexto(e.target.value); limpiarErrorCampo('contexto'); }}
+                          placeholder="Describe los sectores, intereses, características del patio y vínculo con las familias (mínimo 15 caracteres)."
+                          className={claseBordeCampo('contexto')}
                         />
-                      </label>
-                      <label className="text-xs font-bold text-[#101D49] space-y-1">
-                        <span>Necesidades de aprendizaje observadas *</span>
+                        {erroresCampos.contexto && <p className="text-[11px] font-medium text-red-600">{erroresCampos.contexto}</p>}
+                      </div>
+
+                      <div className="rounded-xl border border-[#E5EAF3] bg-white p-3.5 space-y-2">
+                        <label htmlFor="jardin-necesidades" className="text-xs font-bold text-[#101D49] block">Necesidades de aprendizaje observadas *</label>
                         <textarea
+                          id="jardin-necesidades"
                           rows={4}
                           value={necesidades}
-                          onChange={(e) => setNecesidades(e.target.value)}
-                          placeholder="¿Qué aspectos observas que requieren acompañamiento en el grupo?"
-                          className={INPUT_CLASS}
+                          onChange={(e) => { setNecesidades(e.target.value); limpiarErrorCampo('necesidades'); }}
+                          placeholder="¿Qué aspectos observas que requieren acompañamiento en el grupo? (mínimo 15 caracteres)."
+                          className={claseBordeCampo('necesidades')}
                         />
-                      </label>
+                        {erroresCampos.necesidades && <p className="text-[11px] font-medium text-red-600">{erroresCampos.necesidades}</p>}
+                      </div>
                     </div>
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                      <label className="text-xs font-semibold text-[#101D49] space-y-1">
-                        <span>Título (opcional)</span>
-                        <input
-                          value={detalles.titulo}
-                          onChange={(e) => setDetalles((v) => ({ ...v, titulo: e.target.value }))}
-                          className={INPUT_CLASS}
-                        />
-                      </label>
-                      <label className="text-xs font-semibold text-[#101D49] space-y-1">
-                        <span>Duración referencial (opcional)</span>
-                        <input
-                          value={detalles.duracion}
-                          onChange={(e) => setDetalles((v) => ({ ...v, duracion: e.target.value }))}
-                          placeholder={tipoDocumento === 'SESION' ? '45 minutos' : tipoDocumento === 'UNIDAD' ? '3 semanas' : 'Año lectivo'}
-                          className={INPUT_CLASS}
-                        />
-                      </label>
-                      <label className="text-xs font-semibold text-[#101D49] space-y-1 sm:col-span-2">
-                        <span>Recursos y materiales disponibles (opcional)</span>
-                        <input
-                          value={detalles.recursos}
-                          onChange={(e) => setDetalles((v) => ({ ...v, recursos: e.target.value }))}
-                          placeholder="Bloques de madera, cuentos, elementos naturales, sector del hogar..."
-                          className={INPUT_CLASS}
-                        />
-                      </label>
+
+                    <div className="rounded-xl border border-[#E5EAF3] bg-white p-3.5 space-y-2.5">
+                      <span className="text-xs font-bold text-[#101D49] block">Título y duración referencial (opcional)</span>
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <label className="text-xs font-semibold text-[#101D49] space-y-1">
+                          <span>Título</span>
+                          <input
+                            value={detalles.titulo}
+                            onChange={(e) => setDetalles((v) => ({ ...v, titulo: e.target.value }))}
+                            className={INPUT_CLASS}
+                          />
+                        </label>
+                        <label className="text-xs font-semibold text-[#101D49] space-y-1">
+                          <span>Duración referencial</span>
+                          <input
+                            value={detalles.duracion}
+                            onChange={(e) => setDetalles((v) => ({ ...v, duracion: e.target.value }))}
+                            placeholder={tipoDocumento === 'SESION' ? '45 minutos' : tipoDocumento === 'UNIDAD' ? '3 semanas' : 'Año lectivo'}
+                            className={INPUT_CLASS}
+                          />
+                        </label>
+                      </div>
+                    </div>
+
+                    <div className="rounded-xl border border-[#E5EAF3] bg-white p-3.5 space-y-2">
+                      <label htmlFor="jardin-recursos" className="text-xs font-bold text-[#101D49] block">Recursos y materiales disponibles (opcional)</label>
+                      <input
+                        id="jardin-recursos"
+                        value={detalles.recursos}
+                        onChange={(e) => setDetalles((v) => ({ ...v, recursos: e.target.value }))}
+                        placeholder="Bloques de madera, cuentos, elementos naturales, sector del hogar..."
+                        className={INPUT_CLASS}
+                      />
                     </div>
                   </div>
                 )}
@@ -799,7 +1027,7 @@ export const ModalPlanificacionInicialJardin: React.FC<ModalPlanificacionInicial
                   type="button"
                   disabled={isGenerating}
                   onClick={() => {
-                    setErrores([]);
+                    setErroresCampos({});
                     setPaso((prev) => Math.max(1, prev - 1) as 1 | 2 | 3 | 4);
                   }}
                   className="inline-flex items-center gap-1.5 rounded-xl border border-[#DCE5F5] bg-white px-4 py-2 text-xs font-semibold text-[#101D49] hover:bg-[#F6F8FC] cursor-pointer disabled:opacity-40"

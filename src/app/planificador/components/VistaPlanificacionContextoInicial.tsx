@@ -58,7 +58,7 @@ export function VistaPlanificacionContextoInicial({
   return (
     <div className="space-y-8 text-xs text-[#1E293B]">
       {/* Cabecera editorial alineada al visor PCA */}
-      <div className="border-b border-[#E5EAF3] pb-6 space-y-3">
+      <div id="ctx-sec-cabecera" className="scroll-mt-4 border-b border-[#E5EAF3] pb-6 space-y-3">
         <div className="flex flex-wrap items-center gap-2">
           <span className="text-[11px] font-bold text-[#2457E8] bg-[#2457E8]/10 px-2.5 py-0.5 rounded">
             Cunas · Ciclo I · 0 a 36 meses
@@ -224,7 +224,7 @@ export function VistaPlanificacionContextoInicial({
       </div>
 
       {/* I. Caracterización del grupo */}
-      <section className="space-y-3">
+      <section id="ctx-sec-caracterizacion" className="scroll-mt-4 space-y-3">
         <SectionHeading numero="I" titulo="Caracterización del Grupo" />
         <div className="rounded-xl border border-[#E5EAF3] bg-white p-4 sm:p-5 space-y-4">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -305,7 +305,7 @@ export function VistaPlanificacionContextoInicial({
       </section>
 
       {/* II. Observación pedagógica */}
-      <section className="space-y-3">
+      <section id="ctx-sec-observacion" className="scroll-mt-4 space-y-3">
         <SectionHeading numero="II" titulo="Observación Pedagógica" />
         <div className="rounded-xl border border-[#E5EAF3] bg-white p-4 sm:p-5 space-y-4">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -374,7 +374,7 @@ export function VistaPlanificacionContextoInicial({
       </section>
 
       {/* III. Propósitos contextuales y criterios de observación */}
-      <section className="space-y-3">
+      <section id="ctx-sec-propositos" className="scroll-mt-4 space-y-3">
         <SectionHeading numero="III" titulo="Propósitos Contextuales y Criterios de Observación" />
         <div className="overflow-x-auto rounded-xl border border-[#E5EAF3] bg-white">
           <table className="w-full border-collapse text-left text-xs">
@@ -429,7 +429,7 @@ export function VistaPlanificacionContextoInicial({
       </section>
 
       {/* IV. Espacios educativos y materiales */}
-      <section className="space-y-3">
+      <section id="ctx-sec-espacios" className="scroll-mt-4 space-y-3">
         <SectionHeading numero="IV" titulo="Espacios Educativos y Materiales" />
         <div className="space-y-3">
           {plan.espaciosEducativos.map((esp, idx) => (
@@ -490,7 +490,7 @@ export function VistaPlanificacionContextoInicial({
       </section>
 
       {/* V. Momentos de cuidado, actividad autónoma y acompañamiento */}
-      <section className="space-y-3">
+      <section id="ctx-sec-cuidados" className="scroll-mt-4 space-y-3">
         <SectionHeading
           numero="V"
           titulo="Momentos de Cuidado, Actividad Autónoma y Acompañamiento"
@@ -591,7 +591,7 @@ export function VistaPlanificacionContextoInicial({
       </section>
 
       {/* VI. Evidencias, instrumentos y revisión del contexto */}
-      <section className="space-y-3">
+      <section id="ctx-sec-evidencias" className="scroll-mt-4 space-y-3">
         <SectionHeading numero="VI" titulo="Evidencias, Instrumentos y Revisión del Contexto" />
         <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
           <div className="rounded-xl border border-[#E5EAF3] bg-white p-4 space-y-2.5">

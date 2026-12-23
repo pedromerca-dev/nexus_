@@ -47241,6 +47241,7 @@ __export(route_exports, {
   resetEstadoCreditosOpenAI: () => resetEstadoCreditosOpenAI,
   toDocumentoCurricularCompat: () => toDocumentoCurricularCompat,
   validarDocumentoCurricularCompleto: () => validarDocumentoCurricularCompleto,
+  validarDocumentoInicialJardin: () => validarDocumentoInicialJardin,
   validarDocumentoPlanificacionContexto: () => validarDocumentoPlanificacionContexto,
   validarPayloadCurricular: () => validarPayloadCurricular,
   validarPayloadInicialJardin: () => validarPayloadInicialJardin,
@@ -49198,6 +49199,40 @@ async function generarPlanificacionContextoInicialCore(input) {
 function validarPayloadInicialJardin(body) {
   return validateJardinPlanningPayload(body);
 }
+function validarDocumentoInicialJardin(doc) {
+  const errores = [];
+  if (!doc || typeof doc !== "object") {
+    return { valido: false, errores: ["El documento de Inicial Ciclo II no es un objeto v\xE1lido."] };
+  }
+  if (doc.nivelEducativo !== "Inicial") {
+    errores.push('nivelEducativo debe ser "Inicial".');
+  }
+  if (!["PCA", "UNIDAD", "SESION"].includes(String(doc.tipoDocumento))) {
+    errores.push("tipoDocumento inv\xE1lido para Jard\xEDn (Ciclo II).");
+  }
+  if (!doc.tituloDocumento || !doc.tituloDocumento.trim()) {
+    errores.push("El documento debe incluir tituloDocumento.");
+  }
+  if (!doc.datosInformativos || !doc.datosInformativos.gradoYSeccion) {
+    errores.push("Faltan datosInformativos del aula de Ciclo II.");
+  }
+  if (!Array.isArray(doc.propositosAprendizaje) || doc.propositosAprendizaje.length === 0) {
+    errores.push("propositosAprendizaje debe incluir al menos una competencia de Ciclo II.");
+  }
+  if (!Array.isArray(doc.secuenciaDidactica) || doc.secuenciaDidactica.length === 0) {
+    errores.push("secuenciaDidactica debe incluir al menos un bloque/unidad/momento.");
+  }
+  if (!doc.situacionSignificativa || !doc.situacionSignificativa.contextoReal) {
+    errores.push("Falta situacionSignificativa.contextoReal.");
+  }
+  if (!doc.seleccionCurricularInicial || doc.seleccionCurricularInicial.catalogId !== "CNEB-INICIAL") {
+    errores.push("Falta la trazabilidad seleccionCurricularInicial de CNEB-INICIAL.");
+  }
+  if (/R\.M\.?\s*(?:N\.?°?\s*)?649/i.test(JSON.stringify(doc))) {
+    errores.push("El documento contiene referencias prohibidas a Primaria (R.M. 649).");
+  }
+  return { valido: errores.length === 0, errores };
+}
 function esSolicitudInicialCicloII(body) {
   if (!body || typeof body !== "object") return false;
   const raw = body;
@@ -49278,7 +49313,7 @@ async function generarDocumentoInicialJardinCore(input) {
   const tieneOpenAI = tieneClaveOpenAI && !openaiSinCreditosDetectado && !openaiCreditosDeshabilitadosPorEnv;
   const validarOCaer = (parsed, label) => {
     const normalized = normalizarResultadoInicialJardin(parsed, input, baseContingencia);
-    const check = validarDocumentoCurricularCompleto(normalized);
+    const check = validarDocumentoInicialJardin(normalized);
     if (!check.valido) {
       console.warn(`[Inicial Ciclo II] Respuesta de ${label} incompleta:`, check.errores);
       return null;
@@ -53447,7 +53482,7 @@ async function startServer() {
         const { documento: documento2, advertencias } = await routeMod.generarDocumentoInicialJardinCore(
           validacionJardin.datos
         );
-        const verificacionJardin = routeMod.validarDocumentoCurricularCompleto(documento2);
+        const verificacionJardin = routeMod.validarDocumentoInicialJardin(documento2);
         if (!verificacionJardin.valido) {
           res.status(422).json({
             ok: false,
