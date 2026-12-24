@@ -646,39 +646,6 @@ export const ModalConfiguradorCurricular: React.FC<ModalConfiguradorCurricularPr
                 />
               </div>
 
-              {/* Selector secundario de tipo de documento */}
-              <div className="rounded-xl border border-[#E5EAF3] bg-white p-4 space-y-2.5">
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="text-xs font-bold text-[#101D49]">Tipo de documento</span>
-                  <span className="text-[11px] text-[#64748B]">Puedes cambiarlo sin perder el nivel educativo seleccionado</span>
-                </div>
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-                  {([
-                    { valor: 'pca', etiqueta: 'PCA', desc: 'Planificación Curricular Anual' },
-                    { valor: 'unidad', etiqueta: 'Unidad Didáctica', desc: 'Unidad independiente del nivel' },
-                    { valor: 'sesion', etiqueta: 'Sesión', desc: 'Sesión de aprendizaje independiente' },
-                  ] as const).map((opt) => {
-                    const activo = tipoActual === opt.valor;
-                    return (
-                      <button
-                        key={opt.valor}
-                        type="button"
-                        disabled={isGenerating}
-                        onClick={() => cambiarTipoDocumentoInterno(opt.valor)}
-                        className={`rounded-xl border p-3 text-left transition cursor-pointer disabled:opacity-50 ${
-                          activo
-                            ? 'border-[#2457E8] bg-[#2457E8]/5 ring-1 ring-[#2457E8]/20'
-                            : 'border-[#E5EAF3] bg-white hover:border-[#2457E8]/40'
-                        }`}
-                      >
-                        <p className="text-xs font-bold text-[#101D49]">{opt.etiqueta}</p>
-                        <p className="mt-0.5 text-[11px] text-[#64748B]">{opt.desc}</p>
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
-
               {/* Nota informativa de generación curricular progresiva */}
               <div className="p-3.5 rounded-xl bg-[#F8FAFF] border border-[#E8EEFA] flex items-start gap-2.5 text-xs text-[#101D49]">
                 <FileText className="w-4 h-4 text-[#2457E8] shrink-0 mt-0.5" />

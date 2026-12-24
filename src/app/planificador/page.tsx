@@ -110,7 +110,6 @@ import { ModalRetroalimentacionBeta } from './components/ModalRetroalimentacionB
 import { ModalRetroalimentacionObligatoria } from './components/ModalRetroalimentacionObligatoria';
 import { ModalConfiguradorCurricular } from './components/ModalConfiguradorCurricular';
 import { ModalPlanificacionContextoInicial } from './components/ModalPlanificacionContextoInicial';
-import { PanelCurricularInicialJardin } from './components/PanelCurricularInicialJardin';
 import { ModalPlanificacionInicialJardin } from './components/ModalPlanificacionInicialJardin';
 import type {
   JardinPlanningInputV1,
@@ -381,8 +380,6 @@ export default function PlanificadorCurricularPage() {
   const [modalSeleccionRama, setModalSeleccionRama] = useState<'unidad' | 'sesion' | null>(null);
   const [modalInicialJardinAbierto, setModalInicialJardinAbierto] = useState<boolean>(false);
   const [tipoInicialJardin, setTipoInicialJardin] = useState<TipoDocumentoJardin>('PCA');
-  const [panelExploradorJardinAbierto, setPanelExploradorJardinAbierto] = useState<boolean>(false);
-
   // 3. Estado Conversacional, Carga Interactiva (isGenerating) y Control de Multitarea
   const [promptChatInput, setPromptChatInput] = useState<string>('');
   const [isGenerating, setIsGenerating] = useState<boolean>(false);
@@ -1116,15 +1113,10 @@ export default function PlanificadorCurricularPage() {
       mostrarAvisoBloqueoMultitarea();
       return;
     }
-    if (nivel === 'Inicial' && cicloInicial === 'II') {
-      setTipoInicialJardin('PCA');
-      setModalInicialJardinAbierto(true);
-      return;
-    }
-    if (nivel === 'Inicial' && cicloInicial === 'I') {
-      setModalPlanificacionContextoAbierto(true);
-      return;
-    }
+    // Cada tarjeta abre un configurador nuevo con un nivel base válido.
+    setNivel('Primaria');
+    setGrado('1.º de Primaria');
+    setArea('Personal Social');
     setTareaEnfoqueModal('pca');
     setModalConfiguradorAbierto(true);
   };
@@ -1134,15 +1126,10 @@ export default function PlanificadorCurricularPage() {
       mostrarAvisoBloqueoMultitarea();
       return;
     }
-    if (nivel === 'Inicial' && cicloInicial === 'II') {
-      setTipoInicialJardin('UNIDAD');
-      setModalInicialJardinAbierto(true);
-      return;
-    }
-    if (nivel === 'Inicial' && cicloInicial === 'I') {
-      setModalPlanificacionContextoAbierto(true);
-      return;
-    }
+    // Cada tarjeta abre un configurador nuevo con un nivel base válido.
+    setNivel('Primaria');
+    setGrado('1.º de Primaria');
+    setArea('Personal Social');
     setTareaEnfoqueModal('unidad');
     setModalConfiguradorAbierto(true);
   };
@@ -1152,15 +1139,10 @@ export default function PlanificadorCurricularPage() {
       mostrarAvisoBloqueoMultitarea();
       return;
     }
-    if (nivel === 'Inicial' && cicloInicial === 'II') {
-      setTipoInicialJardin('SESION');
-      setModalInicialJardinAbierto(true);
-      return;
-    }
-    if (nivel === 'Inicial' && cicloInicial === 'I') {
-      setModalPlanificacionContextoAbierto(true);
-      return;
-    }
+    // Cada tarjeta abre un configurador nuevo con un nivel base válido.
+    setNivel('Primaria');
+    setGrado('1.º de Primaria');
+    setArea('Personal Social');
     setTareaEnfoqueModal('sesion');
     setModalConfiguradorAbierto(true);
   };
@@ -3450,80 +3432,23 @@ export default function PlanificadorCurricularPage() {
               </div>
 
             
-              {/* Selectores globales para las herramientas curriculares generales */}
-              <div className="flex flex-wrap items-center justify-center gap-2">
-                <div className="inline-flex items-center rounded-xl border border-[#DCE5F5] bg-white p-1 shadow-sm">
-                  {(['Inicial', 'Primaria', 'Secundaria'] as NivelEducativoCNEB[]).map((niv) => {
-                    const activo = nivel === niv;
-                    return (
-                      <button
-                        key={niv}
-                        type="button"
-                        onClick={() => setNivel(niv)}
-                        className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition cursor-pointer ${
-                          activo
-                            ? niv === 'Inicial'
-                              ? 'bg-[#2457E8] text-white'
-                              : niv === 'Secundaria'
-                              ? 'bg-[#7042B8] text-white'
-                              : 'bg-[#2457E8] text-white'
-                            : 'text-[#64748B] hover:text-[#101D49]'
-                        }`}
-                      >
-                        {niv}
-                      </button>
-                    );
-                  })}
-                </div>
-                {nivel === 'Inicial' && (
-                  <div className="inline-flex items-center rounded-xl border border-[#DCE5F5] bg-white p-1 shadow-sm">
-                    {(['I', 'II'] as const).map((cicloOpt) => {
-                      const activo = cicloInicial === cicloOpt;
-                      return (
-                        <button
-                          key={cicloOpt}
-                          type="button"
-                          onClick={() => setCicloInicial(cicloOpt)}
-                          className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition cursor-pointer ${
-                            activo
-                              ? 'bg-[#101D49] text-white'
-                              : 'text-[#64748B] hover:text-[#101D49]'
-                          }`}
-                        >
-                          {cicloOpt === 'I' ? 'Ciclo I (Cuna)' : 'Ciclo II (Jardín)'}
-                        </button>
-                      );
-                    })}
-                  </div>
-                )}
-                {nivel === 'Inicial' && cicloInicial === 'II' && (
-                  <button
-                    type="button"
-                    onClick={() => setPanelExploradorJardinAbierto(true)}
-                    className="rounded-xl border border-[#7654E8]/30 bg-[#7654E8]/8 px-3 py-1.5 text-xs font-semibold text-[#5935D8] hover:bg-[#7654E8]/15 transition cursor-pointer"
-                  >
-                    Ver catálogo Ciclo II
-                  </button>
-                )}
-              </div>
-
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 text-left">
                 <button type="button" onClick={handleAbrirConfiguradorPCA} disabled={isGenerating || bloqueoRetroalimentacionActivo} className="group flex flex-col min-h-[150px] sm:min-h-[178px] rounded-2xl border border-[#DCE5F5] bg-white p-5 sm:p-6 shadow-nexus-sm hover:-translate-y-1 hover:border-[#2457E8] hover:shadow-nexus-md transition-all disabled:opacity-50 disabled:hover:translate-y-0">
                   <span className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-[#2457E8]/10 text-[#2457E8]"><Calendar className="h-5 w-5" /></span>
                   <span className="block text-sm sm:text-base font-bold text-[#101D49]">Planificación anual</span>
-                  <span className="mt-1 block text-xs leading-relaxed text-[#64748B]">Organiza el trabajo curricular del año.</span>
+                  <span className="mt-1 block text-xs leading-relaxed text-[#64748B]">Crea tu planificación anual para Inicial, Primaria o Secundaria.</span>
                   <span className="mt-auto pt-3 inline-flex items-center gap-1 text-xs font-bold text-[#2457E8]">Crear PCA <ArrowRight className="h-3.5 w-3.5" /></span>
                 </button>
                 <button type="button" onClick={handleAbrirConfiguradorUnidad} disabled={isGenerating || bloqueoRetroalimentacionActivo} className="group flex flex-col min-h-[150px] sm:min-h-[178px] rounded-2xl border border-[#DCE5F5] bg-white p-5 sm:p-6 shadow-nexus-sm hover:-translate-y-1 hover:border-[#00A9CF] hover:shadow-nexus-md transition-all disabled:opacity-50 disabled:hover:translate-y-0">
                   <span className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-[#00A9CF]/10 text-[#0087A8]"><BookOpen className="h-5 w-5" /></span>
                   <span className="block text-sm sm:text-base font-bold text-[#101D49]">Unidad didáctica</span>
-                  <span className="mt-1 block text-xs leading-relaxed text-[#64748B]">Diseña una unidad desde cero.</span>
+                  <span className="mt-1 block text-xs leading-relaxed text-[#64748B]">Diseña unidades didácticas para Inicial, Primaria o Secundaria.</span>
                   <span className="mt-auto pt-3 inline-flex items-center gap-1 text-xs font-bold text-[#0087A8]">Crear unidad <ArrowRight className="h-3.5 w-3.5" /></span>
                 </button>
                 <button type="button" onClick={handleAbrirConfiguradorSesion} disabled={isGenerating || bloqueoRetroalimentacionActivo} className="group flex flex-col min-h-[150px] sm:min-h-[178px] rounded-2xl border border-[#DCE5F5] bg-white p-5 sm:p-6 shadow-nexus-sm hover:-translate-y-1 hover:border-[#7654E8] hover:shadow-nexus-md transition-all disabled:opacity-50 disabled:hover:translate-y-0">
                   <span className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-[#7654E8]/10 text-[#7654E8]"><FileText className="h-5 w-5" /></span>
                   <span className="block text-sm sm:text-base font-bold text-[#101D49]">Sesión de aprendizaje</span>
-                  <span className="mt-1 block text-xs leading-relaxed text-[#64748B]">Prepara una sesión independiente.</span>
+                  <span className="mt-1 block text-xs leading-relaxed text-[#64748B]">Prepara sesiones de aprendizaje para Inicial, Primaria o Secundaria.</span>
                   <span className="mt-auto pt-3 inline-flex items-center gap-1 text-xs font-bold text-[#7654E8]">Crear sesión <ArrowRight className="h-3.5 w-3.5" /></span>
                 </button>
                 <button
@@ -4113,6 +4038,28 @@ export default function PlanificadorCurricularPage() {
         abierto={modalConfiguradorAbierto}
         nivel={nivel}
         setNivel={setNivel}
+        onCambiarNivel={(nuevoNivel, tipoActual) => {
+          setNivel(nuevoNivel);
+          setGrado(PARAMETROS_INICIALES_POR_DEFECTO.grado);
+          setArea(PARAMETROS_INICIALES_POR_DEFECTO.area);
+          setDiagnostico('');
+          setContexto('');
+          setPeriodo('');
+          setInstitucion('');
+          setUgel('');
+          setDocente('');
+          setDre('');
+          setDirector('');
+          if (nuevoNivel === 'Inicial') {
+            setCicloInicial('II');
+            setTipoInicialJardin(tipoActual);
+            setModalConfiguradorAbierto(false);
+            setModalInicialJardinAbierto(true);
+            return;
+          }
+          if (nuevoNivel === 'Primaria') { setGrado('1.º de Primaria'); setArea('Personal Social'); }
+          else { setGrado('1.º de Secundaria'); setArea('Desarrollo Personal, Ciudadanía y Cívica'); }
+        }}
         onCerrar={() => setModalConfiguradorAbierto(false)}
         grado={grado}
         setGrado={setGrado}
@@ -4159,16 +4106,6 @@ export default function PlanificadorCurricularPage() {
         isGenerating={isGenerating}
         onCerrar={() => setModalInicialJardinAbierto(false)}
         onGenerar={handleGenerarDocumentoInicialJardin}
-      />
-
-      {/* EXPLORADOR CURRICULAR — EDUCACIÓN INICIAL, CICLO II (JARDÍN) */}
-      <PanelCurricularInicialJardin
-        open={panelExploradorJardinAbierto}
-        onClose={() => setPanelExploradorJardinAbierto(false)}
-        onPlanificar={() => {
-          setTipoInicialJardin('PCA');
-          setModalInicialJardinAbierto(true);
-        }}
       />
 
       {/* MODAL PARA SELECCIONAR PROYECTO O CREAR NUEVO PARA UNIDADES/SESIONES */}

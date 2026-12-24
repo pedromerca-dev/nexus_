@@ -38,12 +38,6 @@ export interface ModalPlanificacionInicialJardinProps {
 }
 
 const EDADES_CICLO_II: InicialAgeCycleII[] = ['3 años', '4 años', '5 años'];
-const TIPOS_DOC: Array<{ valor: TipoDocumentoJardin; etiqueta: string; descripcion: string }> = [
-  { valor: 'PCA', etiqueta: 'PCA', descripcion: 'Planificación Curricular Anual' },
-  { valor: 'UNIDAD', etiqueta: 'Unidad Didáctica', descripcion: 'Proyecto o unidad independiente' },
-  { valor: 'SESION', etiqueta: 'Sesión', descripcion: 'Actividad diaria independiente' },
-];
-
 const PASOS = [
   { num: 1 as const, label: 'Configuración', sub: 'Tipo, edad y área' },
   { num: 2 as const, label: 'CNEB Inicial', sub: 'Competencias y edad' },
@@ -509,32 +503,6 @@ export const ModalPlanificacionInicialJardin: React.FC<ModalPlanificacionInicial
 
                 {paso === 1 && (
                   <div className="space-y-4">
-                    <div>
-                      <p className="text-xs font-bold text-[#101D49] mb-2">
-                        Tipo de documento (creación independiente)
-                      </p>
-                      <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-                        {TIPOS_DOC.map((t) => {
-                          const activo = tipoDocumento === t.valor;
-                          return (
-                            <button
-                              key={t.valor}
-                              type="button"
-                              onClick={() => setTipoDocumento(t.valor)}
-                              className={`rounded-xl border p-3.5 text-left transition cursor-pointer ${
-                                activo
-                                  ? 'border-[#2457E8] bg-[#2457E8]/5 ring-1 ring-[#2457E8]/20'
-                                  : 'border-[#E5EAF3] bg-white hover:border-[#2457E8]/40'
-                              }`}
-                            >
-                              <p className="text-xs font-bold text-[#101D49]">{t.etiqueta}</p>
-                              <p className="mt-0.5 text-[11px] text-[#64748B]">{t.descripcion}</p>
-                            </button>
-                          );
-                        })}
-                      </div>
-                    </div>
-
                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
                       <div>
                         <label className="block text-xs font-bold text-[#101D49] mb-1.5">
