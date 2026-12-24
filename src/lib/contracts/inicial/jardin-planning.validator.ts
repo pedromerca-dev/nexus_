@@ -200,6 +200,15 @@ export function validateJardinPlanningPayload(body: unknown): JardinValidationRe
       transversalCompetencyIds: rawTransversals,
     },
     ...(str(raw.instruccionRegeneracion) ? { instruccionRegeneracion: str(raw.instruccionRegeneracion) } : {}),
+    ...(typeof raw.unidadNumero === 'number' && Number.isFinite(raw.unidadNumero) && raw.unidadNumero >= 1
+      ? { unidadNumero: Math.floor(raw.unidadNumero) }
+      : {}),
+    ...(typeof raw.sesionNumero === 'number' && Number.isFinite(raw.sesionNumero) && raw.sesionNumero >= 1
+      ? { sesionNumero: Math.floor(raw.sesionNumero) }
+      : {}),
+    ...(str(raw.parentDocumentoId) ? { parentDocumentoId: str(raw.parentDocumentoId) } : {}),
+    ...(str(raw.pcaOrigenId) ? { pcaOrigenId: str(raw.pcaOrigenId) } : {}),
+    ...(str(raw.contextoContinuidadRama) ? { contextoContinuidadRama: str(raw.contextoContinuidadRama) } : {}),
   };
 
   return { valido: true, errores: [], advertencias, datos };

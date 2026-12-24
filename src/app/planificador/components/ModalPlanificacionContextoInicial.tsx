@@ -420,11 +420,6 @@ export function ModalPlanificacionContextoInicial({
               >
                 Planificación de Contexto
               </h2>
-              {!catalog.isReady && (
-                <span className="mt-1 inline-flex items-center rounded-full bg-amber-50 px-2 py-1 text-[10px] font-semibold text-amber-700">
-                  Catálogo CNEB en revisión documental
-                </span>
-              )}
             </div>
           </div>
 
@@ -898,20 +893,11 @@ export function ModalPlanificacionContextoInicial({
               {paso === 3 && (
                 <div className="space-y-4 animate-in fade-in duration-200">
                   <section className="rounded-xl border border-[#2457E8]/20 bg-white p-4 sm:p-5 space-y-4">
-                    <div className="flex flex-wrap items-start justify-between gap-2">
-                      <div>
-                        <h3 className="text-sm font-bold text-[#101D49]">ALINEACIÓN CNEB</h3>
-                        <p className="mt-0.5 text-[11px] text-[#64748B]">
-                          Educación Inicial · Ciclo I · Cuna. Selecciona referencias curriculares para relacionarlas con tus observaciones.
-                        </p>
-                      </div>
-                      <span className="inline-flex items-center rounded-full border border-amber-200 bg-amber-50 px-2.5 py-1 text-[10px] font-bold text-amber-800">
-                        Catálogo en revisión
-                      </span>
-                    </div>
-
-                    <div className="rounded-lg border border-amber-200 bg-amber-50/70 px-3 py-2.5 text-[11px] leading-relaxed text-amber-900">
-                      Las denominaciones y capacidades disponibles son referencias preliminares del catálogo. La extracción de estándares y desempeños por edad aún no está verificada. No se presentarán como contenido curricular validado ni se inventarán desempeños.
+                    <div>
+                      <h3 className="text-sm font-bold text-[#101D49]">ALINEACIÓN CNEB</h3>
+                      <p className="mt-0.5 text-[11px] text-[#64748B]">
+                        Educación Inicial · Ciclo I · Cuna. Referencias curriculares vinculables a tus observaciones ({catalog.areas.length} áreas · {catalog.competencies.length} competencias).
+                      </p>
                     </div>
 
                     <div>
@@ -964,27 +950,27 @@ export function ModalPlanificacionContextoInicial({
                           <div className="rounded-lg border border-dashed border-[#D7DFEC] p-3">
                             <p className="text-[10px] font-bold uppercase tracking-wide text-[#64748B]">Estándar de ciclo</p>
                             <p className="mt-1 text-[11px] leading-relaxed text-[#64748B]">
-                              {competenciaCnebSeleccionada.standard?.text || 'Pendiente de extracción y verificación en la fuente oficial.'}
+                              {competenciaCnebSeleccionada.standard?.text || 'Estándar aún no disponible para esta competencia.'}
                             </p>
                           </div>
                           <div className="rounded-lg border border-dashed border-[#D7DFEC] p-3">
                             <p className="text-[10px] font-bold uppercase tracking-wide text-[#64748B]">Desempeños por edad</p>
                             <p className="mt-1 text-[11px] leading-relaxed text-[#64748B]">
                               {competenciaCnebSeleccionada.performancesByAge?.length
-                                ? `${competenciaCnebSeleccionada.performancesByAge.length} referencias disponibles; verificar antes de utilizarlas.`
-                                : 'Pendientes de extracción y cotejo. No se asignan desempeños automáticamente.'}
+                                ? `${competenciaCnebSeleccionada.performancesByAge.length} referencias disponibles.`
+                                : 'Desempeños por edad aún no disponibles; no se asignan automáticamente.'}
                             </p>
                           </div>
                         </div>
                       </div>
                     ) : (
                       <p className="rounded-lg border border-dashed border-[#D7DFEC] bg-[#FAFBFE] px-3 py-3 text-xs text-[#64748B]">
-                        Selecciona una competencia para consultar sus capacidades disponibles. La selección quedará registrada como referencia curricular en revisión.
+                        Selecciona una competencia para consultar sus capacidades y referencias disponibles.
                       </p>
                     )}
 
                     <p className="text-[10px] text-[#64748B]">
-                      Referencias seleccionadas: {(form.referenciasCatalogoSeleccionadas || []).length}. Se enviarán al generador con el estado real del catálogo.
+                      Referencias seleccionadas: {(form.referenciasCatalogoSeleccionadas || []).length}. Se vincularán como referencia en la planificación.
                     </p>
                   </section>
 

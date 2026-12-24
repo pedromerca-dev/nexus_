@@ -196,6 +196,7 @@ export function PanelDocumentoCurricular({
   // Menú secundario de opciones (JSON, IA)
   const [menuMasAbierto, setMenuMasAbierto] = useState<boolean>(false);
   const menuMasRef = useRef<HTMLDivElement | null>(null);
+  const contentScrollRef = useRef<HTMLDivElement | null>(null);
   const lastDocIdRef = useRef<string | null>(null);
 
   useEffect(() => {
@@ -257,6 +258,38 @@ export function PanelDocumentoCurricular({
       onEdicionIniciada?.();
     }
   }, [abierto, doc?.id, iniciarEnEdicion]);
+
+  useEffect(() => {
+    if (!abierto || !doc) return;
+    const secciones =
+      doc.tipoDocumento === 'PLANIFICACION_CONTEXTO'
+        ? SECCIONES_PLANIFICACION_CONTEXTO
+        : SECCIONES_CURRICULARES;
+    const elementos = secciones
+      .map((sec) => document.getElementById(sec.id))
+      .filter((el): el is HTMLElement => el !== null);
+    if (elementos.length === 0 || typeof IntersectionObserver === 'undefined') return;
+
+    const rootEl = modoModal ? contentScrollRef.current : null;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visibles = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+        if (visibles[0]?.target.id) {
+          setSeccionActivaId(visibles[0].target.id);
+        }
+      },
+      {
+        root: rootEl,
+        rootMargin: '-10% 0px -65% 0px',
+        threshold: [0, 0.25],
+      }
+    );
+
+    elementos.forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
+  }, [abierto, doc?.id, doc?.tipoDocumento, modoModal, modoEdicion]);
 
   const hayCambiosPendientes = useMemo(() => {
     if (!modoEdicion || !borrador || !snapshotConfirmado) return false;
@@ -1010,6 +1043,7 @@ export function PanelDocumentoCurricular({
             )}
 
             <div
+              ref={contentScrollRef}
               className={`min-w-0 ${
                 modoModal
                   ? 'flex-1 overflow-y-auto p-4 pb-10 sm:p-7 sm:pb-12 lg:p-10 lg:pb-14'

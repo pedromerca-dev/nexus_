@@ -48,7 +48,7 @@ export function buildInicialJardinPrompt(input: JardinPlanningInputV1): { prompt
   const prompt = `Elabora una ${tipoLabel} completa y coherente en formato JSON válido.
 
 DATOS DE LA PLANIFICACIÓN:
-- Tipo de documento: ${input.tipoDocumento} (generación independiente; no requiere otro documento previo).
+- Tipo de documento: ${input.tipoDocumento} (${input.parentDocumentoId ? `articulado con documento de origen ${input.parentDocumentoId}` : 'generación independiente; no requiere otro documento previo'}).
 - Nivel: Educación Inicial | Ciclo: II (Jardín) | Edad: ${input.edad}
 - Área curricular: ${input.area}
 - Periodo: ${input.periodo}
@@ -56,6 +56,8 @@ DATOS DE LA PLANIFICACIÓN:
 - Docente responsable: ${input.docente} | Dirección: ${input.director}
 - Contexto del aula y comunidad: ${input.contexto}
 - Necesidades de aprendizaje observadas: ${input.necesidadesAprendizaje}
+${input.unidadNumero ? `- Unidad Didáctica N.°: ${input.unidadNumero}` : ''}
+${input.sesionNumero ? `- Sesión / Actividad N.°: ${input.sesionNumero}` : ''}
 ${d.titulo ? `- Título sugerido: ${d.titulo}` : ''}
 ${d.duracion ? `- Duración estimada: ${d.duracion}` : ''}
 ${d.situacionSignificativa ? `- Situación significativa: ${d.situacionSignificativa}` : ''}
@@ -64,6 +66,7 @@ ${d.producto ? `- Producto / actuación integradora: ${d.producto}` : ''}
 ${d.evidencia ? `- Evidencia observable: ${d.evidencia}` : ''}
 ${d.instrumento ? `- Instrumento de observación/evaluación: ${d.instrumento}` : ''}
 ${d.recursos ? `- Recursos y materiales del aula: ${d.recursos}` : ''}
+${input.contextoContinuidadRama ? `\nCONTINUIDAD PEDAGÓGICA Y ARTICULACIÓN CON DOCUMENTOS PREVIOS:\n${input.contextoContinuidadRama}` : ''}
 ${input.instruccionRegeneracion ? `- Instrucción específica de mejora/regeneración (respetar ediciones manuales previas): ${input.instruccionRegeneracion}` : ''}
 
 ${contextText}
@@ -328,6 +331,10 @@ export function construirContingenciaInicialJardin(input: JardinPlanningInputV1)
     fechaGeneracion: new Date().toISOString(),
     tipoDocumento: input.tipoDocumento,
     nivelEducativo: 'Inicial',
+    ...(input.unidadNumero ? { unidadNumero: input.unidadNumero } : {}),
+    ...(input.sesionNumero ? { sesionNumero: input.sesionNumero } : {}),
+    ...(input.parentDocumentoId ? { parentDocumentoId: input.parentDocumentoId } : {}),
+    ...(input.pcaOrigenId ? { pcaOrigenId: input.pcaOrigenId } : {}),
     codigoNormativo: `CNEB-INICIAL v${meta.catalogVersion} · Ciclo II (R.M. N.° 281-2016-ED / R.M. N.° 159-2017-ED)`,
     tituloDocumento:
       d.titulo ||

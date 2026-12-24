@@ -14,15 +14,27 @@ import {
   Plus,
   RefreshCw,
   Search,
+  Trash2,
+  X,
 } from 'lucide-react';
 import {
   ConversacionPlanificacion,
   construirArbolDeRamas,
 } from './SidebarArbolProyectos';
 
+export interface ResultadoEliminacionDocumento {
+  ok: boolean;
+  error?: string;
+}
+
 interface MisPlanificacionesPageProps {
   historial: ConversacionPlanificacion[];
   onAbrirDocumento?: (proyectoId: string, documentoId: string) => void;
+  onEliminarDocumento?: (
+    proyectoId: string,
+    documentoId: string,
+    titulo: string
+  ) => Promise<ResultadoEliminacionDocumento | void>;
   onGenerarUnidad: (proyectoId: string, unidadNumero: number) => void;
   onGenerarSesion: (proyectoId: string, unidadNumero: number, sesionNumero: number) => void;
   onNuevaPlanificacion: () => void;
@@ -48,6 +60,7 @@ function formatearFecha(fecha?: string): string {
 export function MisPlanificacionesPage({
   historial,
   onAbrirDocumento,
+  onEliminarDocumento,
   onGenerarUnidad,
   onGenerarSesion,
   onNuevaPlanificacion,
@@ -60,6 +73,46 @@ export function MisPlanificacionesPage({
 }: MisPlanificacionesPageProps) {
   const [busqueda, setBusqueda] = useState('');
   const [filtroNivel, setFiltroNivel] = useState<'Todos' | 'Inicial' | 'Primaria' | 'Secundaria'>('Todos');
+  const [confirmacionEliminar, setConfirmacionEliminar] = useState<{
+    proyectoId: string;
+    documentoId: string;
+    titulo: string;
+    esPCAconHijos?: boolean;
+  } | null>(null);
+  const [eliminandoDocId, setEliminandoDocId] = useState<string | null>(null);
+  const [feedbackEliminacion, setFeedbackEliminacion] = useState<{
+    tipo: 'ok' | 'error';
+    mensaje: string;
+  } | null>(null);
+
+  const ejecutarEliminacionDocumento = async () => {
+    if (!confirmacionEliminar || !onEliminarDocumento || eliminandoDocId) return;
+    const { proyectoId, documentoId, titulo } = confirmacionEliminar;
+    setEliminandoDocId(documentoId);
+    setFeedbackEliminacion(null);
+    try {
+      const res = await onEliminarDocumento(proyectoId, documentoId, titulo);
+      if (res && res.ok === false) {
+        setFeedbackEliminacion({
+          tipo: 'error',
+          mensaje: res.error || 'No se pudo eliminar el documento.',
+        });
+        return;
+      }
+      setConfirmacionEliminar(null);
+      setFeedbackEliminacion({
+        tipo: 'ok',
+        mensaje: `Se eliminó "${titulo}".`,
+      });
+    } catch (err) {
+      setFeedbackEliminacion({
+        tipo: 'error',
+        mensaje: err instanceof Error ? err.message : 'No se pudo eliminar el documento.',
+      });
+    } finally {
+      setEliminandoDocId(null);
+    }
+  };
 
   const estilosNivel = {
     Inicial: 'bg-[#FFF1E8] text-[#C45B20] border border-[#F7D2BC]',
@@ -99,6 +152,7 @@ export function MisPlanificacionesPage({
       pca: documentos.filter((documento) => documento.tipoDocumento === 'PCA').length,
       unidades: documentos.filter((documento) => documento.tipoDocumento === 'UNIDAD').length,
       sesiones: documentos.filter((documento) => documento.tipoDocumento === 'SESION').length,
+      contexto: documentos.filter((documento) => documento.tipoDocumento === 'PLANIFICACION_CONTEXTO').length,
     };
   }, [historial]);
 
@@ -245,7 +299,35 @@ export function MisPlanificacionesPage({
           </div>
         </section>
 
-        <section className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-2 shrink-0">
+        {feedbackEliminacion && (
+          <div
+            role={feedbackEliminacion.tipo === 'error' ? 'alert' : 'status'}
+            className={`shrink-0 flex items-center justify-between gap-2 rounded-xl border px-3.5 py-2.5 text-xs font-medium ${
+              feedbackEliminacion.tipo === 'error'
+                ? 'border-red-200 bg-red-50 text-red-800'
+                : 'border-emerald-200 bg-emerald-50 text-emerald-800'
+            }`}
+          >
+            <span className="flex items-center gap-2 min-w-0">
+              {feedbackEliminacion.tipo === 'error' ? (
+                <AlertCircle className="w-4 h-4 shrink-0 text-red-600" />
+              ) : (
+                <CheckCircle2 className="w-4 h-4 shrink-0 text-emerald-600" />
+              )}
+              <span className="break-words">{feedbackEliminacion.mensaje}</span>
+            </span>
+            <button
+              type="button"
+              onClick={() => setFeedbackEliminacion(null)}
+              className="p-1 rounded hover:bg-black/5 cursor-pointer shrink-0"
+              aria-label="Cerrar aviso de eliminación"
+            >
+              <X className="w-3.5 h-3.5" />
+            </button>
+          </div>
+        )}
+
+        <section className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5 sm:gap-2 shrink-0">
           <div className="min-w-0 rounded-xl border border-[#E5EAF3] bg-white p-3 sm:px-3.5 sm:py-2.5 shadow-sm flex flex-col justify-between gap-1.5">
             <div className="flex items-start justify-between gap-2 text-[#64748B] text-[11px] font-medium leading-tight">
               <span className="min-w-0">Proyectos guardados</span>
@@ -273,6 +355,13 @@ export function MisPlanificacionesPage({
               <FileText className="w-4 h-4 shrink-0 text-[#2457E8]" />
             </div>
             <p className="text-xl font-bold tabular-nums text-[#101D49] leading-none">{totalesDocumentos.sesiones}</p>
+          </div>
+          <div className="min-w-0 rounded-xl border border-[#E5EAF3] bg-white p-3 sm:px-3.5 sm:py-2.5 shadow-sm flex flex-col justify-between gap-1.5 col-span-2 sm:col-span-1">
+            <div className="flex items-start justify-between gap-2 text-[#64748B] text-[11px] font-medium leading-tight">
+              <span className="min-w-0">Contexto (Cuna)</span>
+              <FileText className="w-4 h-4 shrink-0 text-[#C45B20]" />
+            </div>
+            <p className="text-xl font-bold tabular-nums text-[#101D49] leading-none">{totalesDocumentos.contexto}</p>
           </div>
         </section>
 
@@ -359,18 +448,109 @@ export function MisPlanificacionesPage({
                     <div className="flex items-center justify-between mb-2">
                       <span className="text-[10px] font-semibold uppercase tracking-wide text-[#64748B]">Documentos del proyecto</span>
                     </div>
-                    {item.arbol.pcaPrincipal ? (
+                    {item.arbol.pcaPrincipal || item.arbol.unidades.length > 0 ? (
                       <div className="space-y-2">
-                        <button type="button" onClick={() => onAbrirDocumento?.(item.proyecto.id, item.arbol.pcaPrincipal!.documento.id)} className="w-full min-h-[42px] flex items-center justify-between gap-3 rounded-lg border border-[#EEF1F6] px-3 py-2 text-left hover:border-[#2457E8]/40 hover:bg-[#F8FAFF] transition cursor-pointer">
-                          <span className="min-w-0 flex items-center gap-2"><FileText className="w-4 h-4 shrink-0 text-[#2457E8]"/><span className="min-w-0"><span className="block truncate text-xs font-semibold text-[#101D49]">Planificación Curricular Anual</span><span className="block truncate text-[10px] text-[#64748B]">{obtenerCicloInicialProyecto(item) === 'II' ? 'PCA · Inicial Ciclo II (Jardín)' : 'PCA · Matriz maestra'}</span></span></span>
-                          <span className="shrink-0 text-[11px] font-semibold text-[#2457E8]">Ver / Editar →</span>
-                        </button>
-                        {item.arbol.unidades.map((unidad) => (
+                        {item.arbol.pcaPrincipal && (() => {
+                          const pcaDoc = item.arbol.pcaPrincipal!.documento;
+                          const tituloPCA = pcaDoc.tituloDocumento || 'Planificación Curricular Anual';
+                          const confirmandoPCA =
+                            confirmacionEliminar?.proyectoId === item.proyecto.id &&
+                            confirmacionEliminar?.documentoId === pcaDoc.id;
+                          const tieneHijos = item.arbol.unidades.length > 0 || item.cantidadSesiones > 0;
+                          return (
+                            <div className="space-y-1.5">
+                              <div className="flex items-center gap-1.5 rounded-lg border border-[#EEF1F6] hover:border-[#2457E8]/40 hover:bg-[#F8FAFF] transition pr-1.5">
+                                <button type="button" onClick={() => onAbrirDocumento?.(item.proyecto.id, pcaDoc.id)} className="min-w-0 flex-1 min-h-[42px] flex items-center justify-between gap-3 px-3 py-2 text-left cursor-pointer">
+                                  <span className="min-w-0 flex items-center gap-2"><FileText className="w-4 h-4 shrink-0 text-[#2457E8]"/><span className="min-w-0"><span className="block truncate text-xs font-semibold text-[#101D49]">Planificación Curricular Anual</span><span className="block truncate text-[10px] text-[#64748B]">{obtenerCicloInicialProyecto(item) === 'II' ? 'PCA · Inicial Ciclo II (Jardín)' : 'PCA · Matriz maestra'}</span></span></span>
+                                  <span className="shrink-0 text-[11px] font-semibold text-[#2457E8]">Ver / Editar →</span>
+                                </button>
+                                {onEliminarDocumento && (
+                                  <button
+                                    type="button"
+                                    onClick={() => {
+                                      setFeedbackEliminacion(null);
+                                      setConfirmacionEliminar({
+                                        proyectoId: item.proyecto.id,
+                                        documentoId: pcaDoc.id,
+                                        titulo: tituloPCA,
+                                        esPCAconHijos: tieneHijos,
+                                      });
+                                    }}
+                                    disabled={Boolean(eliminandoDocId)}
+                                    title="Eliminar PCA"
+                                    aria-label={`Eliminar ${tituloPCA}`}
+                                    className="shrink-0 p-2 rounded-lg text-[#94A3B8] hover:text-red-600 hover:bg-red-50 transition cursor-pointer disabled:opacity-40"
+                                  >
+                                    <Trash2 className="w-4 h-4" />
+                                  </button>
+                                )}
+                              </div>
+                              {confirmandoPCA && (
+                                <div role="alertdialog" aria-label="Confirmar eliminación" className="rounded-lg border border-red-200 bg-red-50 px-3 py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-red-900">
+                                  <span className="leading-snug">
+                                    ¿Eliminar <strong>{tituloPCA}</strong>?
+                                    {tieneHijos && (
+                                      <span className="block text-[11px] text-red-700 mt-0.5">
+                                        Solo se eliminará esta PCA; las unidades y sesiones asociadas se conservarán.
+                                      </span>
+                                    )}
+                                  </span>
+                                  <span className="flex items-center gap-2 shrink-0">
+                                    <button type="button" disabled={Boolean(eliminandoDocId)} onClick={() => setConfirmacionEliminar(null)} className="px-2.5 py-1 rounded-md border border-red-200 bg-white text-[11px] font-semibold text-[#475569] hover:bg-slate-50 cursor-pointer disabled:opacity-50">Cancelar</button>
+                                    <button type="button" disabled={Boolean(eliminandoDocId)} onClick={() => void ejecutarEliminacionDocumento()} className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-red-600 text-[11px] font-semibold text-white hover:bg-red-700 cursor-pointer disabled:opacity-60">
+                                      {eliminandoDocId === pcaDoc.id && <Loader2 className="w-3 h-3 animate-spin" />}
+                                      Eliminar
+                                    </button>
+                                  </span>
+                                </div>
+                              )}
+                            </div>
+                          );
+                        })()}
+                        {item.arbol.unidades.map((unidad) => {
+                          const confirmandoUnidad =
+                            confirmacionEliminar?.proyectoId === item.proyecto.id &&
+                            confirmacionEliminar?.documentoId === unidad.documento.id;
+                          const tituloUnidad = unidad.documento.tituloDocumento || unidad.etiqueta;
+                          return (
                           <div key={unidad.documento.id} className="ml-2 sm:ml-3 border-l-2 border-[#DCE5F5] pl-2.5 sm:pl-3 space-y-1.5">
                             <div className="space-y-1">
-                              <button type="button" onClick={() => onAbrirDocumento?.(item.proyecto.id, unidad.documento.id)} className="w-full min-w-0 min-h-[38px] flex items-center justify-between gap-2 rounded-lg px-2.5 py-2 text-left hover:bg-[#F8FAFF] cursor-pointer">
-                                <span className="min-w-0 flex items-center gap-2"><BookOpen className="w-3.5 h-3.5 shrink-0 text-[#00A9CF]"/><span className="truncate text-[11px] font-semibold text-[#101D49]">{unidad.etiqueta}</span></span><span className="shrink-0 text-[10px] font-medium text-[#2457E8]">Ver</span>
-                              </button>
+                              <div className="flex items-center gap-1 rounded-lg hover:bg-[#F8FAFF] pr-1">
+                                <button type="button" onClick={() => onAbrirDocumento?.(item.proyecto.id, unidad.documento.id)} className="min-w-0 flex-1 min-h-[38px] flex items-center justify-between gap-2 px-2.5 py-2 text-left cursor-pointer">
+                                  <span className="min-w-0 flex items-center gap-2"><BookOpen className="w-3.5 h-3.5 shrink-0 text-[#00A9CF]"/><span className="truncate text-[11px] font-semibold text-[#101D49]">{item.arbol.pcaPrincipal ? unidad.etiqueta : tituloUnidad}</span>{!item.arbol.pcaPrincipal && <span className="hidden sm:inline shrink-0 rounded bg-[#F1F5F9] px-1.5 py-0.5 text-[9.5px] font-semibold text-[#64748B]">Independiente</span>}</span><span className="shrink-0 text-[10px] font-medium text-[#2457E8]">Ver</span>
+                                </button>
+                                {onEliminarDocumento && (
+                                  <button
+                                    type="button"
+                                    onClick={() => {
+                                      setFeedbackEliminacion(null);
+                                      setConfirmacionEliminar({
+                                        proyectoId: item.proyecto.id,
+                                        documentoId: unidad.documento.id,
+                                        titulo: tituloUnidad,
+                                      });
+                                    }}
+                                    disabled={Boolean(eliminandoDocId)}
+                                    title="Eliminar unidad"
+                                    aria-label={`Eliminar ${tituloUnidad}`}
+                                    className="shrink-0 p-1.5 rounded-md text-[#94A3B8] hover:text-red-600 hover:bg-red-50 transition cursor-pointer disabled:opacity-40"
+                                  >
+                                    <Trash2 className="w-3.5 h-3.5" />
+                                  </button>
+                                )}
+                              </div>
+                              {confirmandoUnidad && (
+                                <div role="alertdialog" aria-label="Confirmar eliminación" className="rounded-lg border border-red-200 bg-red-50 px-3 py-2 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-[11px] text-red-900">
+                                  <span>¿Eliminar <strong>{tituloUnidad}</strong>? Solo se borrará esta unidad.</span>
+                                  <span className="flex items-center gap-1.5 shrink-0">
+                                    <button type="button" disabled={Boolean(eliminandoDocId)} onClick={() => setConfirmacionEliminar(null)} className="px-2 py-1 rounded-md border border-red-200 bg-white font-semibold text-[#475569] hover:bg-slate-50 cursor-pointer disabled:opacity-50">Cancelar</button>
+                                    <button type="button" disabled={Boolean(eliminandoDocId)} onClick={() => void ejecutarEliminacionDocumento()} className="inline-flex items-center gap-1 px-2 py-1 rounded-md bg-red-600 font-semibold text-white hover:bg-red-700 cursor-pointer disabled:opacity-60">
+                                      {eliminandoDocId === unidad.documento.id && <Loader2 className="w-3 h-3 animate-spin" />}
+                                      Eliminar
+                                    </button>
+                                  </span>
+                                </div>
+                              )}
                               {(() => {
                                 const sesionesExistentes = new Set(unidad.sesionesHijas.map((sesion) => sesion.sesionNumero));
                                 const secuenciaPCA = item.arbol.pcaPrincipal?.documento.secuenciaDidactica;
@@ -394,15 +574,57 @@ export function MisPlanificacionesPage({
                                 ) : <span className="ml-6 sm:ml-7 block text-[10px] text-emerald-700">Sesiones previstas completadas</span>;
                               })()}
                             </div>
-                            {unidad.sesionesHijas.map((sesion) => (
-                              <button key={sesion.documento.id} type="button" onClick={() => onAbrirDocumento?.(item.proyecto.id, sesion.documento.id)} className="ml-4 sm:ml-5 min-h-[34px] w-[calc(100%-1rem)] sm:w-[calc(100%-1.25rem)] flex items-center justify-between gap-2 rounded-lg px-2.5 py-1.5 text-left hover:bg-[#F8FAFF] cursor-pointer">
-                                <span className="min-w-0 flex items-center gap-2"><FileText className="w-3 h-3 shrink-0 text-[#64748B]"/><span className="truncate text-[11px] text-[#64748B]">{sesion.etiqueta}</span></span><span className="shrink-0 text-[10px] font-medium text-[#2457E8]">Abrir</span>
-                              </button>
-                            ))}
+                            {unidad.sesionesHijas.map((sesion) => {
+                              const confirmandoSesion =
+                                confirmacionEliminar?.proyectoId === item.proyecto.id &&
+                                confirmacionEliminar?.documentoId === sesion.documento.id;
+                              const tituloSesion = sesion.documento.tituloDocumento || sesion.etiqueta;
+                              return (
+                                <div key={sesion.documento.id} className="ml-4 sm:ml-5 space-y-1">
+                                  <div className="flex items-center gap-1 rounded-lg hover:bg-[#F8FAFF] pr-1">
+                                    <button type="button" onClick={() => onAbrirDocumento?.(item.proyecto.id, sesion.documento.id)} className="min-w-0 flex-1 min-h-[34px] flex items-center justify-between gap-2 px-2.5 py-1.5 text-left cursor-pointer">
+                                      <span className="min-w-0 flex items-center gap-2"><FileText className="w-3 h-3 shrink-0 text-[#64748B]"/><span className="truncate text-[11px] text-[#64748B]">{sesion.etiqueta}</span></span><span className="shrink-0 text-[10px] font-medium text-[#2457E8]">Abrir</span>
+                                    </button>
+                                    {onEliminarDocumento && (
+                                      <button
+                                        type="button"
+                                        onClick={() => {
+                                          setFeedbackEliminacion(null);
+                                          setConfirmacionEliminar({
+                                            proyectoId: item.proyecto.id,
+                                            documentoId: sesion.documento.id,
+                                            titulo: tituloSesion,
+                                          });
+                                        }}
+                                        disabled={Boolean(eliminandoDocId)}
+                                        title="Eliminar sesión"
+                                        aria-label={`Eliminar ${tituloSesion}`}
+                                        className="shrink-0 p-1.5 rounded-md text-[#94A3B8] hover:text-red-600 hover:bg-red-50 transition cursor-pointer disabled:opacity-40"
+                                      >
+                                        <Trash2 className="w-3.5 h-3.5" />
+                                      </button>
+                                    )}
+                                  </div>
+                                  {confirmandoSesion && (
+                                    <div role="alertdialog" aria-label="Confirmar eliminación" className="rounded-lg border border-red-200 bg-red-50 px-3 py-2 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-[11px] text-red-900">
+                                      <span>¿Eliminar <strong>{tituloSesion}</strong>?</span>
+                                      <span className="flex items-center gap-1.5 shrink-0">
+                                        <button type="button" disabled={Boolean(eliminandoDocId)} onClick={() => setConfirmacionEliminar(null)} className="px-2 py-1 rounded-md border border-red-200 bg-white font-semibold text-[#475569] hover:bg-slate-50 cursor-pointer disabled:opacity-50">Cancelar</button>
+                                        <button type="button" disabled={Boolean(eliminandoDocId)} onClick={() => void ejecutarEliminacionDocumento()} className="inline-flex items-center gap-1 px-2 py-1 rounded-md bg-red-600 font-semibold text-white hover:bg-red-700 cursor-pointer disabled:opacity-60">
+                                          {eliminandoDocId === sesion.documento.id && <Loader2 className="w-3 h-3 animate-spin" />}
+                                          Eliminar
+                                        </button>
+                                      </span>
+                                    </div>
+                                  )}
+                                </div>
+                              );
+                            })}
                           </div>
-                        ))}
-                        <div className="mt-2 flex flex-wrap items-center gap-2">
-                          {item.siguienteUnidad !== null && (
+                          );
+                        })}
+                        {item.arbol.pcaPrincipal && item.siguienteUnidad !== null && (
+                          <div className="mt-2 flex flex-wrap items-center gap-2">
                             <button
                               type="button"
                               onClick={() => onGenerarUnidad(item.proyecto.id, item.siguienteUnidad!)}
@@ -410,8 +632,8 @@ export function MisPlanificacionesPage({
                             >
                               <Plus className="h-3.5 w-3.5 shrink-0" /> Generar Unidad {item.siguienteUnidad}
                             </button>
-                          )}
-                        </div>
+                          </div>
+                        )}
                       </div>
                     ) : item.documentos.length > 0 ? (
                       <div className="space-y-1.5">
@@ -424,31 +646,69 @@ export function MisPlanificacionesPage({
                               : documento.tipoDocumento === 'SESION'
                                 ? 'Sesión de Aprendizaje'
                                 : 'Planificación Curricular Anual';
+                          const tituloDoc = documento.tituloDocumento || tipo;
+                          const confirmandoDoc =
+                            confirmacionEliminar?.proyectoId === item.proyecto.id &&
+                            confirmacionEliminar?.documentoId === documento.id;
                           return (
-                            <button
-                              key={documento.id}
-                              type="button"
-                              onClick={() => onAbrirDocumento?.(item.proyecto.id, documento.id)}
-                              className="w-full min-h-[42px] flex items-center justify-between gap-3 rounded-lg border border-[#EEF1F6] px-3 py-2 text-left hover:border-[#2457E8]/40 hover:bg-[#F8FAFF] transition cursor-pointer"
-                            >
-                              <span className="min-w-0 flex items-center gap-2">
-                                {esContexto ? (
-                                  <FileText className="w-4 h-4 shrink-0 text-[#C45B20]" />
-                                ) : documento.tipoDocumento === 'UNIDAD' ? (
-                                  <BookOpen className="w-4 h-4 shrink-0 text-[#00A9CF]" />
-                                ) : (
-                                  <FileText className="w-4 h-4 shrink-0 text-[#2457E8]" />
-                                )}
-                                <span className="min-w-0">
-                                  <span className="block truncate text-xs font-semibold text-[#101D49]">{documento.tituloDocumento || tipo}</span>
-                                  <span className="mt-0.5 flex flex-wrap items-center gap-1.5 text-[10px] text-[#64748B]">
-                                    <span>{tipo}</span>
-                                    <span className={`rounded px-1.5 py-0.5 font-bold uppercase tracking-wide ${estilosNivel[obtenerNivel(documento.nivelEducativo || item.proyecto.parametrosBase.nivel)]}`}>{obtenerNivel(documento.nivelEducativo || item.proyecto.parametrosBase.nivel)}</span>
+                            <div key={documento.id} className="space-y-1.5">
+                              <div className="flex items-center gap-1.5 rounded-lg border border-[#EEF1F6] hover:border-[#2457E8]/40 hover:bg-[#F8FAFF] transition pr-1.5">
+                                <button
+                                  type="button"
+                                  onClick={() => onAbrirDocumento?.(item.proyecto.id, documento.id)}
+                                  className="min-w-0 flex-1 min-h-[42px] flex items-center justify-between gap-3 px-3 py-2 text-left cursor-pointer"
+                                >
+                                  <span className="min-w-0 flex items-center gap-2">
+                                    {esContexto ? (
+                                      <FileText className="w-4 h-4 shrink-0 text-[#C45B20]" />
+                                    ) : documento.tipoDocumento === 'UNIDAD' ? (
+                                      <BookOpen className="w-4 h-4 shrink-0 text-[#00A9CF]" />
+                                    ) : (
+                                      <FileText className="w-4 h-4 shrink-0 text-[#2457E8]" />
+                                    )}
+                                    <span className="min-w-0">
+                                      <span className="block truncate text-xs font-semibold text-[#101D49]">{tituloDoc}</span>
+                                      <span className="mt-0.5 flex flex-wrap items-center gap-1.5 text-[10px] text-[#64748B]">
+                                        <span>{tipo}</span>
+                                        <span className={`rounded px-1.5 py-0.5 font-bold uppercase tracking-wide ${estilosNivel[obtenerNivel(documento.nivelEducativo || item.proyecto.parametrosBase.nivel)]}`}>{obtenerNivel(documento.nivelEducativo || item.proyecto.parametrosBase.nivel)}</span>
+                                      </span>
+                                    </span>
                                   </span>
-                                </span>
-                              </span>
-                              <span className="shrink-0 text-[11px] font-semibold text-[#2457E8]">Ver / Editar →</span>
-                            </button>
+                                  <span className="shrink-0 text-[11px] font-semibold text-[#2457E8]">Ver / Editar →</span>
+                                </button>
+                                {onEliminarDocumento && (
+                                  <button
+                                    type="button"
+                                    onClick={() => {
+                                      setFeedbackEliminacion(null);
+                                      setConfirmacionEliminar({
+                                        proyectoId: item.proyecto.id,
+                                        documentoId: documento.id,
+                                        titulo: tituloDoc,
+                                      });
+                                    }}
+                                    disabled={Boolean(eliminandoDocId)}
+                                    title="Eliminar documento"
+                                    aria-label={`Eliminar ${tituloDoc}`}
+                                    className="shrink-0 p-2 rounded-lg text-[#94A3B8] hover:text-red-600 hover:bg-red-50 transition cursor-pointer disabled:opacity-40"
+                                  >
+                                    <Trash2 className="w-4 h-4" />
+                                  </button>
+                                )}
+                              </div>
+                              {confirmandoDoc && (
+                                <div role="alertdialog" aria-label="Confirmar eliminación" className="rounded-lg border border-red-200 bg-red-50 px-3 py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-red-900">
+                                  <span>¿Eliminar <strong>{tituloDoc}</strong>? Esta acción no se puede deshacer.</span>
+                                  <span className="flex items-center gap-2 shrink-0">
+                                    <button type="button" disabled={Boolean(eliminandoDocId)} onClick={() => setConfirmacionEliminar(null)} className="px-2.5 py-1 rounded-md border border-red-200 bg-white text-[11px] font-semibold text-[#475569] hover:bg-slate-50 cursor-pointer disabled:opacity-50">Cancelar</button>
+                                    <button type="button" disabled={Boolean(eliminandoDocId)} onClick={() => void ejecutarEliminacionDocumento()} className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-red-600 text-[11px] font-semibold text-white hover:bg-red-700 cursor-pointer disabled:opacity-60">
+                                      {eliminandoDocId === documento.id && <Loader2 className="w-3 h-3 animate-spin" />}
+                                      Eliminar
+                                    </button>
+                                  </span>
+                                </div>
+                              )}
+                            </div>
                           );
                         })}
                       </div>

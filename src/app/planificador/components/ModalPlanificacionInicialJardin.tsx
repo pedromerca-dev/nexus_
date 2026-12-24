@@ -391,9 +391,6 @@ export const ModalPlanificacionInicialJardin: React.FC<ModalPlanificacionInicial
               >
                 {tipoDocumento === 'PCA' ? 'Planificación anual' : tipoDocumento === 'UNIDAD' ? 'Unidad didáctica' : 'Sesión de aprendizaje'} · Jardín
               </h2>
-              <span className="mt-1 inline-flex items-center rounded-full bg-amber-50 px-2 py-1 text-[10px] font-semibold text-amber-700">
-                Catálogo CNEB en revisión documental
-              </span>
             </div>
           </div>
 
@@ -617,8 +614,8 @@ export const ModalPlanificacionInicialJardin: React.FC<ModalPlanificacionInicial
                                 <span className="text-[#334155]">
                                   {t.name}
                                   {!t.standard?.text && (
-                                    <span className="ml-1 text-[10px] text-[#64748B]">
-                                      (estándar/desempeños pendientes &gt; PDF p. 210)
+                                    <span className="ml-1 text-[10px] text-amber-700">
+                                      (estándar y desempeños aún no disponibles)
                                     </span>
                                   )}
                                 </span>

@@ -53,7 +53,7 @@ export function PanelCurricularInicialJardin({ open, onClose, onPlanificar }: Pr
               {transversal.map((item) => (
                 <div key={item.id} className="mb-2 text-xs text-slate-600">
                   <p className="font-medium">• {item.name}</p>
-                  {!item.standard?.text && <p className="pl-3 text-[10.5px] text-slate-400">Estándar/desempeños pendientes (&gt; PDF p. 210)</p>}
+                  {!item.standard?.text && <p className="pl-3 text-[10.5px] text-amber-700">Estándar y desempeños aún no disponibles.</p>}
                 </div>
               ))}
             </div>
@@ -113,7 +113,7 @@ export function PanelCurricularInicialJardin({ open, onClose, onPlanificar }: Pr
                 </div>
                 <p className="flex items-start gap-2 rounded-xl bg-slate-50 border border-slate-200 p-3 text-xs text-slate-600">
                   <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-slate-400" />
-                  <span>Estado {catalog.catalogId} v{catalog.version}: {catalog.status}. Los textos provienen del extracto oficial MINEDU (2017) y requieren cotejo visual final con el PDF original.</span>
+                  <span>Referencia curricular: {catalog.catalogId} · Educación Inicial (Ciclo II). Algunos estándares o desempeños específicos pueden mostrarse como aún no disponibles.</span>
                 </p>
               </>
             ) : (

@@ -52,38 +52,112 @@ export function limpiarTextoParaMotorPDF(texto: string): string {
   return texto.replace(/!/g, '→').replace(/→/g, ' -> ');
 }
 
+interface PerfilNivelPDF {
+  nivelClave: 'Inicial' | 'Primaria' | 'Secundaria';
+  esCicloI: boolean;
+  etiquetaNivel: string;
+  etiquetaNivelUpper: string;
+  etiquetaCiclo: string;
+  normativa: string;
+  etiquetaGradoCampo: string;
+  textoFirmaDireccion: string;
+}
+
+function obtenerPerfilNivelPDF(documento: DocumentoCurricularCNEB): PerfilNivelPDF {
+  const nivelDeclarado = `${documento.nivelEducativo || ''} ${documento.datosInformativos?.nivel || ''}`.toLowerCase();
+  const cicloDeclarado = `${documento.datosInformativos?.ciclo || ''}`.toLowerCase();
+  const gradoDeclarado = `${documento.datosInformativos?.gradoYSeccion || ''}`.toLowerCase();
+
+  const esCuna =
+    documento.tipoDocumento === 'PLANIFICACION_CONTEXTO' ||
+    /ciclo\s*i\b(?!i)|cuna/.test(`${cicloDeclarado} ${gradoDeclarado}`);
+
+  if (esCuna || nivelDeclarado.includes('inicial') || /\b[345]\s*a[nñ]os\b/.test(gradoDeclarado)) {
+    const etiquetaCiclo = esCuna ? 'Ciclo I (Cuna)' : 'Ciclo II (Jardín)';
+    return {
+      nivelClave: 'Inicial',
+      esCicloI: esCuna,
+      etiquetaNivel: 'Educación Inicial',
+      etiquetaNivelUpper: 'EDUCACIÓN INICIAL',
+      etiquetaCiclo,
+      normativa: 'R.M. N.° 281-2016-ED · R.M. N.° 159-2017-ED',
+      etiquetaGradoCampo: esCuna ? 'Grupo / Edades' : 'Edad / Aula',
+      textoFirmaDireccion: 'V.° B.° Dirección / Subdirección de Educación Inicial',
+    };
+  }
+
+  if (nivelDeclarado.includes('secundaria') || /ciclo\s*(vi|vii)\b/.test(cicloDeclarado) || /secundaria/.test(gradoDeclarado)) {
+    return {
+      nivelClave: 'Secundaria',
+      esCicloI: false,
+      etiquetaNivel: 'Educación Secundaria',
+      etiquetaNivelUpper: 'EDUCACIÓN SECUNDARIA',
+      etiquetaCiclo: documento.datosInformativos?.ciclo || 'Ciclo VI/VII',
+      normativa: 'CNEB-SECUNDARIA · R.M. N.° 281-2016-MINEDU',
+      etiquetaGradoCampo: 'Grado y Sección',
+      textoFirmaDireccion: 'V.° B.° Dirección / Subdirección de Educación Secundaria',
+    };
+  }
+
+  return {
+    nivelClave: 'Primaria',
+    esCicloI: false,
+    etiquetaNivel: 'Educación Primaria',
+    etiquetaNivelUpper: 'EDUCACIÓN PRIMARIA',
+    etiquetaCiclo: documento.datosInformativos?.ciclo || 'Ciclo III/IV/V',
+    normativa: 'R.M. N.° 649-2016-MINEDU · R.M. N.° 587-2023-MINEDU',
+    etiquetaGradoCampo: 'Grado y Sección',
+    textoFirmaDireccion: 'V.° B.° Dirección / Subdirección de Educación Primaria',
+  };
+}
+
 /**
- * Formatea el texto institucional izquierdo del pie de página:
- * "I.E. N.° [Nombre_IE] — UGEL [Numero_UGEL]"
+ * Formatea el texto institucional izquierdo del pie de página usando los datos reales
+ * del documento sin imponer valores predeterminados de Educación Primaria.
  */
-function formatearPieInstitucional(institucionRaw: string, ugelRaw: string): string {
+function formatearPieInstitucional(
+  institucionRaw: string,
+  ugelRaw: string,
+  perfil: PerfilNivelPDF
+): string {
   const ieTrim = (institucionRaw || '').trim();
   const ugelTrim = (ugelRaw || '').trim();
 
   const textoIE =
     !ieTrim
-      ? 'I.E. N.° 1145 República de Colombia'
-      : /^I\.?\s*E\.?/i.test(ieTrim)
+      ? perfil.nivelClave === 'Inicial'
+        ? 'Institución Educativa Inicial'
+        : 'Institución Educativa'
+      : /^I\.?\s*E\.?|^Cuna|^Jard[ií]n|^PRONOEI/i.test(ieTrim)
       ? ieTrim
-      : `I.E. N.° ${ieTrim}`;
+      : perfil.nivelClave === 'Inicial'
+      ? `I.E.I. ${ieTrim}`
+      : `I.E. ${ieTrim}`;
 
-  const textoUGEL =
-    !ugelTrim
-      ? 'UGEL 05'
-      : /^UGEL/i.test(ugelTrim)
-      ? ugelTrim
-      : `UGEL ${ugelTrim}`;
+  const textoUGEL = !ugelTrim
+    ? ''
+    : /^UGEL/i.test(ugelTrim)
+    ? ugelTrim
+    : `UGEL ${ugelTrim}`;
 
-  return `${limpiarTextoParaMotorPDF(textoIE)} — ${limpiarTextoParaMotorPDF(textoUGEL)}`;
+  const izquierda = limpiarTextoParaMotorPDF(textoIE);
+  return textoUGEL
+    ? `${izquierda} — ${limpiarTextoParaMotorPDF(textoUGEL)}`
+    : izquierda;
 }
 
 /**
- * Genera el nombre de archivo PDF sugerido por defecto siguiendo el estándar docente:
- * Ejemplo: "PCA_5to_Primaria_Comunicacion_2026.pdf"
+ * Genera el nombre de archivo PDF sugerido por defecto siguiendo el nivel real del documento:
+ * - Inicial Ciclo I (Cuna): "PlanificacionContexto_CicloI_Cuna_<grupo>_<anio>.pdf"
+ * - Inicial Ciclo II (Jardín): "PCA_Inicial_Jardin_4_anios.pdf", "Unidad_Inicial_Jardin_4_anios.pdf", "Sesion_Inicial_Jardin_4_anios.pdf"
+ * - Primaria: "PCA_5to_Primaria_Comunicacion_2026.pdf"
+ * - Secundaria: "PCA_3ro_Secundaria_Matematica_2026.pdf"
  */
 export function generarNombreArchivoPorDefectoPDF(
   documento: DocumentoCurricularCNEB
 ): string {
+  const perfil = obtenerPerfilNivelPDF(documento);
+
   if (documento.tipoDocumento === 'PLANIFICACION_CONTEXTO') {
     const plan = documento.planificacionContexto;
     const grupoSlug = (plan?.identificacion.nombreGrupoAula || documento.datosInformativos.gradoYSeccion || 'Cuna')
@@ -104,7 +178,40 @@ export function generarNombreArchivoPorDefectoPDF(
       ? 'Unidad'
       : 'Sesion';
 
-  const gradoRaw = documento.datosInformativos.gradoYSeccion || '5.° de Primaria';
+  const gradoRaw = documento.datosInformativos?.gradoYSeccion || '';
+
+  if (perfil.nivelClave === 'Inicial') {
+    const edadMatch = gradoRaw.match(/\b([345])\s*a[nñ]os\b/i) || gradoRaw.match(/\b([345])\b/);
+    const slugEdad = edadMatch ? `${edadMatch[1]}_anios` : 'Jardin';
+    const sufijoCiclo = perfil.esCicloI ? 'Cuna' : 'Jardin';
+    if (edadMatch && !perfil.esCicloI) {
+      return `${prefijoTipo}_Inicial_${sufijoCiclo}_${slugEdad}.pdf`;
+    }
+    return `${prefijoTipo}_Inicial_${sufijoCiclo}.pdf`;
+  }
+
+  const areaLimpia = (documento.datosInformativos?.areaCurricular || 'Area')
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^a-zA-Z0-9]+/g, '_')
+    .replace(/^_+|_+$/g, '') || 'Area';
+
+  const matchAnio = documento.datosInformativos?.periodoLectivo?.match(/20\d{2}/);
+  const anio = matchAnio ? matchAnio[0] : String(new Date().getFullYear());
+
+  if (perfil.nivelClave === 'Secundaria') {
+    const mapaSecundaria: Record<string, string> = {
+      '1': '1ro_Secundaria',
+      '2': '2do_Secundaria',
+      '3': '3ro_Secundaria',
+      '4': '4to_Secundaria',
+      '5': '5to_Secundaria',
+    };
+    const digitoSec = gradoRaw.match(/[1-5]/)?.[0] || '1';
+    const slugGradoSec = mapaSecundaria[digitoSec] || 'Secundaria';
+    return `${prefijoTipo}_${slugGradoSec}_${areaLimpia}_${anio}.pdf`;
+  }
+
   const mapaGrados: Record<string, string> = {
     '1': '1ro_Primaria',
     '2': '2do_Primaria',
@@ -115,15 +222,6 @@ export function generarNombreArchivoPorDefectoPDF(
   };
   const digitoGrado = gradoRaw.match(/[1-6]/)?.[0] || '5';
   const slugGrado = mapaGrados[digitoGrado] || '5to_Primaria';
-
-  const areaLimpia = (documento.datosInformativos.areaCurricular || 'Comunicacion')
-    .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '')
-    .replace(/[^a-zA-Z0-9]+/g, '_')
-    .replace(/^_+|_+$/g, '');
-
-  const matchAnio = documento.datosInformativos.periodoLectivo?.match(/20\d{2}/);
-  const anio = matchAnio ? matchAnio[0] : String(new Date().getFullYear());
 
   return `${prefijoTipo}_${slugGrado}_${areaLimpia}_${anio}.pdf`;
 }
@@ -191,6 +289,7 @@ export function construirMetadatosPropiedadesPDF(
     };
   }
 
+  const perfil = obtenerPerfilNivelPDF(documento);
   const etiquetaTipo =
     documento.tipoDocumento === 'PCA'
       ? 'Planificación Curricular Anual (PCA)'
@@ -200,29 +299,22 @@ export function construirMetadatosPropiedadesPDF(
 
   const defaultTitle = `[${documento.tipoDocumento}] ${info.areaCurricular} — ${info.gradoYSeccion} (${info.institucionEducativa})`;
   const defaultAuthor = `${info.docenteResponsable} · ${info.institucionEducativa} (${info.dre} / ${info.ugel})`;
-  const nivelEtiqueta =
-    documento.nivelEducativo === 'Inicial'
-      ? 'Educación Inicial'
-      : documento.nivelEducativo === 'Secundaria'
-      ? 'Educación Secundaria'
-      : 'Educación Primaria';
-  const defaultSubject = `${etiquetaTipo} de ${nivelEtiqueta} (${info.ciclo}) · Área: ${info.areaCurricular} · Periodo: ${info.periodoLectivo} · ${documento.codigoNormativo}`;
+  const defaultSubject = `${etiquetaTipo} de ${perfil.etiquetaNivel} (${info.ciclo || perfil.etiquetaCiclo}) · Área: ${info.areaCurricular} · Periodo: ${info.periodoLectivo} · ${documento.codigoNormativo}`;
   const defaultKeywords = [
     'Minedu Perú',
     'CNEB',
-    'Educación Primaria',
-    'R.M. 649-2016-MINEDU',
+    perfil.etiquetaNivel,
+    perfil.normativa,
     documento.tipoDocumento,
     info.areaCurricular,
     info.gradoYSeccion,
-    info.ciclo,
+    info.ciclo || perfil.etiquetaCiclo,
     info.ugel,
     info.dre,
     'Evaluación Formativa R.V.M. 094-2020-MINEDU',
-  ].join(', ');
+  ].filter(Boolean).join(', ');
 
-  const defaultCreator =
-    'CNEB Planificador Educación Primaria Perú — Sistema Técnico-Pedagógico Minedu';
+  const defaultCreator = `NEXUS — Planificador Curricular ${perfil.etiquetaNivel} Perú (CNEB)`;
 
   return {
     title: overrides?.title?.trim() || defaultTitle,
@@ -235,7 +327,7 @@ export function construirMetadatosPropiedadesPDF(
     normativaReferencia:
       overrides?.normativaReferencia?.trim() ||
       documento.codigoNormativo ||
-      'R.M. N.° 649-2016-MINEDU · R.M. N.° 587-2023-MINEDU',
+      perfil.normativa,
   };
 }
 
@@ -281,6 +373,7 @@ export function construirInstanciaPDFCurricular(
     return construirInstanciaPDFPlanificacionContexto(documento, metadataOverrides);
   }
 
+  const perfil = obtenerPerfilNivelPDF(documento);
   const isLandscape = documento.tipoDocumento === 'PCA';
   const doc = new jsPDF({
     orientation: isLandscape ? 'landscape' : 'portrait',
@@ -363,7 +456,7 @@ export function construirInstanciaPDFCurricular(
       [
         'Área Curricular',
         limpiarTextoParaMotorPDF(info.areaCurricular),
-        'Grado y Sección',
+        perfil.etiquetaGradoCampo,
         limpiarTextoParaMotorPDF(info.gradoYSeccion),
       ],
       [
@@ -844,7 +937,7 @@ export function construirInstanciaPDFCurricular(
     }
   );
   doc.text(
-    'V.° B.° Dirección / Subdirección de Educación Primaria',
+    limpiarTextoParaMotorPDF(perfil.textoFirmaDireccion),
     colCenter2,
     lineaFirmaY + 9,
     {
@@ -853,7 +946,7 @@ export function construirInstanciaPDFCurricular(
   );
 
   // 11. Encabezado unificado en páginas secundarias y Pie de página limpio sin código aleatorio
-  const textoPieIzquierda = formatearPieInstitucional(info.institucionEducativa, info.ugel);
+  const textoPieIzquierda = formatearPieInstitucional(info.institucionEducativa, info.ugel, perfil);
   const totalPages = doc.getNumberOfPages();
   for (let i = 1; i <= totalPages; i++) {
     doc.setPage(i);
@@ -914,16 +1007,19 @@ function drawInstitutionalTopBar(
   const textLeftX = escudoX + escudoWidth + 2.4;
   const textBaselineY = barY + 5.1;
 
+  const perfil = obtenerPerfilNivelPDF(documento);
   doc.setFont('helvetica', 'bold');
   doc.setFontSize(7.6);
   doc.setTextColor(255, 255, 255);
   doc.text(
-    'PERÚ | MINEDU — PROGRAMA CURRICULAR DE EDUCACIÓN PRIMARIA',
+    limpiarTextoParaMotorPDF(
+      `PERÚ | MINEDU — PROGRAMA CURRICULAR DE ${perfil.etiquetaNivelUpper}`
+    ),
     textLeftX,
     textBaselineY
   );
 
-  // Área y Grado alineados a la derecha de la franja borgoña
+  // Área y Edad/Grado alineados a la derecha de la franja institucional
   const areaYGradoDerecha = limpiarTextoParaMotorPDF(
     `${documento.datosInformativos.areaCurricular} · ${documento.datosInformativos.gradoYSeccion}`
   );
@@ -936,7 +1032,7 @@ function drawInstitutionalTopBar(
 
 /**
  * Dibuja el encabezado de la portada (Página 1) reutilizando la franja superior unificada
- * con el Escudo del Perú y añadiendo debajo el tipo y título del documento curricular.
+ * con el Escudo del Perú y añadiendo debajo el tipo, nivel y título real del documento curricular.
  */
 function drawInstitutionalHeader(
   doc: jsPDF,
@@ -945,17 +1041,22 @@ function drawInstitutionalHeader(
   marginX: number
 ): number {
   const contentWidth = pageWidth - marginX * 2;
+  const perfil = obtenerPerfilNivelPDF(documento);
 
-  // 1. Franja borgoña unificada con Escudo del Perú + "PERÚ | MINEDU — PROGRAMA CURRICULAR DE EDUCACIÓN PRIMARIA" + Área/Grado
+  // 1. Franja institucional unificada con Escudo del Perú + Nivel real + Área/Grado o Edad
   drawInstitutionalTopBar(doc, documento, pageWidth, marginX);
 
   // 2. Subtítulo del Tipo de Documento Curricular
+  const sufijoNivel =
+    perfil.nivelClave === 'Inicial'
+      ? `${perfil.etiquetaNivelUpper} (${perfil.etiquetaCiclo.toUpperCase()})`
+      : perfil.etiquetaNivelUpper;
   const etiquetaTipo =
     documento.tipoDocumento === 'PCA'
-      ? 'PLANIFICACIÓN CURRICULAR ANUAL (PCA) — NIVEL EDUCACIÓN PRIMARIA'
+      ? `PLANIFICACIÓN CURRICULAR ANUAL (PCA) — ${sufijoNivel}`
       : documento.tipoDocumento === 'UNIDAD'
-      ? 'UNIDAD DIDÁCTICA DE EDUCACIÓN PRIMARIA'
-      : 'SESIÓN DE APRENDIZAJE DE EDUCACIÓN PRIMARIA';
+      ? `UNIDAD DIDÁCTICA — ${sufijoNivel}`
+      : `SESIÓN DE APRENDIZAJE — ${sufijoNivel}`;
 
   doc.setFont('helvetica', 'bold');
   doc.setFontSize(8.5);
@@ -1138,6 +1239,29 @@ function construirInstanciaPDFPlanificacionContexto(
       ['Notas de reajuste', limpiarTextoParaMotorPDF(plan.revisionYReajusteContexto.notasReajuste || 'Por completar tras el periodo de observación.')],
     ],
   });
+
+  // Pie de página institucional real en todas las páginas de Ciclo I (Cuna)
+  const pageHeight = doc.internal.pageSize.getHeight();
+  const perfilCtx = obtenerPerfilNivelPDF(documento);
+  const textoPieCtx = formatearPieInstitucional(
+    plan.identificacion.institucionEducativa,
+    documento.datosInformativos?.ugel || '',
+    perfilCtx
+  );
+  const totalPagesCtx = doc.getNumberOfPages();
+  for (let i = 1; i <= totalPagesCtx; i++) {
+    doc.setPage(i);
+    doc.setDrawColor(...COLOR_BORDER);
+    doc.setLineWidth(0.25);
+    doc.line(marginX, pageHeight - 12, pageWidth - marginX, pageHeight - 12);
+    doc.setFont('helvetica', 'normal');
+    doc.setFontSize(7.5);
+    doc.setTextColor(...COLOR_SLATE_MUTED);
+    doc.text(`${textoPieCtx} · Ciclo I (Cuna)`, marginX, pageHeight - 7.5);
+    doc.text(`Página ${i} de ${totalPagesCtx}`, pageWidth - marginX, pageHeight - 7.5, {
+      align: 'right',
+    });
+  }
 
   return doc;
 }

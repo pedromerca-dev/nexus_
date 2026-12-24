@@ -3240,7 +3240,22 @@
           ]
         }
       ],
-      "performanceAbsences": [],
+      "performanceAbsences": [
+        {
+          "age": "3 años",
+          "status": "no-performances-in-source",
+          "note": "En la página impresa 204 (física 206) la sección de desempeños de Ciclo II solo presenta la tabla correspondiente a 5 años.",
+          "printedPage": 204,
+          "pdfPage": 206
+        },
+        {
+          "age": "4 años",
+          "status": "no-performances-in-source",
+          "note": "En la página impresa 204 (física 206) la sección de desempeños de Ciclo II solo presenta la tabla correspondiente a 5 años.",
+          "printedPage": 204,
+          "pdfPage": 206
+        }
+      ],
       "performanceExtractionStatus": "extracted-from-source-text-pending-visual-audit",
       "examplesSeparatedFromPerformances": true,
       "sourceRef": {
@@ -3274,17 +3289,23 @@
         {
           "id": "TRANSVERSAL_AUTONOMOUS_II_CAP_1",
           "name": "Define metas de aprendizaje",
-          "verificationStatus": "label-transcribed; page-level audit required"
+          "printedPage": 207,
+          "pdfPage": 209,
+          "verificationStatus": "extracted-from-source-text-pending-visual-audit"
         },
         {
           "id": "TRANSVERSAL_AUTONOMOUS_II_CAP_2",
           "name": "Organiza acciones estratégicas para alcanzar sus metas de aprendizaje",
-          "verificationStatus": "label-transcribed; page-level audit required"
+          "printedPage": 207,
+          "pdfPage": 209,
+          "verificationStatus": "extracted-from-source-text-pending-visual-audit"
         },
         {
           "id": "TRANSVERSAL_AUTONOMOUS_II_CAP_3",
           "name": "Monitorea y ajusta su desempeño durante el proceso de aprendizaje",
-          "verificationStatus": "label-transcribed; page-level audit required"
+          "printedPage": 207,
+          "pdfPage": 209,
+          "verificationStatus": "extracted-from-source-text-pending-visual-audit"
         }
       ],
       "standard": {

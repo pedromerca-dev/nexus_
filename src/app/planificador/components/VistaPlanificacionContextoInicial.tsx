@@ -55,34 +55,10 @@ export function VistaPlanificacionContextoInicial({
     onChangePlan({ ...plan, ...patch });
   };
 
-  const secciones = [
-    ['contexto-cunas-I', 'I', 'Caracterización del grupo'],
-    ['contexto-cunas-II', 'II', 'Observación pedagógica'],
-    ['contexto-cunas-III', 'III', 'Propósitos contextuales'],
-    ['contexto-cunas-IV', 'IV', 'Espacios y materiales'],
-    ['contexto-cunas-V', 'V', 'Momentos de cuidado'],
-    ['contexto-cunas-VI', 'VI', 'Evidencias y revisión'],
-  ];
-
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-[210px_minmax(0,1fr)] gap-5 text-xs text-[#1E293B]">
-      <aside className="lg:sticky lg:top-4 lg:self-start rounded-xl border border-[#E5EAF3] bg-white p-3">
-        <p className="mb-2 px-2 text-[10px] font-bold uppercase tracking-wide text-[#64748B]">Índice del documento</p>
-        <nav className="flex gap-1 overflow-x-auto lg:flex-col lg:overflow-visible" aria-label="Secciones de Planificación de Contexto">
-          {secciones.map(([id, numero, titulo]) => (
-            <a
-              key={id}
-              href={`#${id}`}
-              className="shrink-0 rounded-lg px-2.5 py-2 text-[11px] font-medium text-[#475569] hover:bg-[#2457E8]/8 hover:text-[#2457E8] transition-colors"
-            >
-              <span className="mr-2 font-bold text-[#2457E8]">{numero}</span>{titulo}
-            </a>
-          ))}
-        </nav>
-      </aside>
-      <div className="min-w-0 space-y-8">
+    <div className="min-w-0 space-y-8 text-xs text-[#1E293B]">
       {/* Cabecera editorial alineada al visor PCA */}
-      <div className="border-b border-[#E5EAF3] pb-6 space-y-3">
+      <div id="ctx-sec-cabecera" className="border-b border-[#E5EAF3] pb-6 space-y-3 scroll-mt-4">
         <div className="flex flex-wrap items-center gap-2">
           <span className="text-[11px] font-bold text-[#2457E8] bg-[#2457E8]/10 px-2.5 py-0.5 rounded">
             Cunas · Ciclo I · 0 a 36 meses
@@ -248,7 +224,7 @@ export function VistaPlanificacionContextoInicial({
       </div>
 
       {/* I. Caracterización del grupo */}
-      <section id="contexto-cunas-I" className="space-y-3">
+      <section id="ctx-sec-caracterizacion" className="space-y-3 scroll-mt-4">
         <SectionHeading numero="I" titulo="Caracterización del Grupo" />
         <div className="rounded-xl border border-[#E5EAF3] bg-white p-4 sm:p-5 space-y-4">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -329,7 +305,7 @@ export function VistaPlanificacionContextoInicial({
       </section>
 
       {/* II. Observación pedagógica */}
-      <section id="contexto-cunas-II" className="space-y-3">
+      <section id="ctx-sec-observacion" className="space-y-3 scroll-mt-4">
         <SectionHeading numero="II" titulo="Observación Pedagógica" />
         <div className="rounded-xl border border-[#E5EAF3] bg-white p-4 sm:p-5 space-y-4">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -398,7 +374,7 @@ export function VistaPlanificacionContextoInicial({
       </section>
 
       {/* III. Propósitos contextuales y criterios de observación */}
-      <section id="contexto-cunas-III" className="space-y-3">
+      <section id="ctx-sec-propositos" className="space-y-3 scroll-mt-4">
         <SectionHeading numero="III" titulo="Propósitos Contextuales y Criterios de Observación" />
         <div className="overflow-x-auto rounded-xl border border-[#E5EAF3] bg-white">
           <table className="w-full border-collapse text-left text-xs">
@@ -453,7 +429,7 @@ export function VistaPlanificacionContextoInicial({
       </section>
 
       {/* IV. Espacios educativos y materiales */}
-      <section id="contexto-cunas-IV" className="space-y-3">
+      <section id="ctx-sec-espacios" className="space-y-3 scroll-mt-4">
         <SectionHeading numero="IV" titulo="Espacios Educativos y Materiales" />
         <div className="space-y-3">
           {plan.espaciosEducativos.map((esp, idx) => (
@@ -514,7 +490,7 @@ export function VistaPlanificacionContextoInicial({
       </section>
 
       {/* V. Momentos de cuidado, actividad autónoma y acompañamiento */}
-      <section id="contexto-cunas-V" className="space-y-3">
+      <section id="ctx-sec-cuidados" className="space-y-3 scroll-mt-4">
         <SectionHeading
           numero="V"
           titulo="Momentos de Cuidado, Actividad Autónoma y Acompañamiento"
@@ -615,7 +591,7 @@ export function VistaPlanificacionContextoInicial({
       </section>
 
       {/* VI. Evidencias, instrumentos y revisión del contexto */}
-      <section id="contexto-cunas-VI" className="space-y-3">
+      <section id="ctx-sec-evidencias" className="space-y-3 scroll-mt-4">
         <SectionHeading numero="VI" titulo="Evidencias, Instrumentos y Revisión del Contexto" />
         <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
           <div className="rounded-xl border border-[#E5EAF3] bg-white p-4 space-y-2.5">
@@ -679,16 +655,11 @@ export function VistaPlanificacionContextoInicial({
             <Info className="h-3.5 w-3.5 shrink-0 mt-0.5 text-[#94A3B8]" />
             <p className="leading-relaxed">
               <strong className="font-semibold text-[#475569]">Referencias curriculares:</strong>{' '}
-              Documento de planificación contextual para Cunas (Ciclo I). Catálogo{' '}
-              <span className="font-medium">{plan.catalogMeta.catalogId}</span> v
-              {plan.catalogMeta.catalogVersion} ({plan.catalogMeta.status}): la vinculación con
-              competencias oficiales se incorporará cuando concluya su validación; los propósitos
-              mostrados corresponden a intencionalidad pedagógica contextual.
+              Documento de planificación contextual para Cunas (Ciclo I). Los propósitos mostrados corresponden a intencionalidad pedagógica contextual y referencias seleccionadas.
             </p>
           </div>
         </footer>
       )}
-      </div>
     </div>
   );
 }

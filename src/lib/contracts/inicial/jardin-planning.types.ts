@@ -63,4 +63,9 @@ export interface JardinPlanningInputV1 {
   };
   seleccionCurricularInicial: SeleccionCurricularInicialCicloII;
   instruccionRegeneracion?: string;
+  unidadNumero?: number;
+  sesionNumero?: number;
+  parentDocumentoId?: string;
+  pcaOrigenId?: string;
+  contextoContinuidadRama?: string;
 }

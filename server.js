@@ -46024,7 +46024,22 @@ var init_catalog = __esm({
               ]
             }
           ],
-          performanceAbsences: [],
+          performanceAbsences: [
+            {
+              age: "3 a\xF1os",
+              status: "no-performances-in-source",
+              note: "En la p\xE1gina impresa 204 (f\xEDsica 206) la secci\xF3n de desempe\xF1os de Ciclo II solo presenta la tabla correspondiente a 5 a\xF1os.",
+              printedPage: 204,
+              pdfPage: 206
+            },
+            {
+              age: "4 a\xF1os",
+              status: "no-performances-in-source",
+              note: "En la p\xE1gina impresa 204 (f\xEDsica 206) la secci\xF3n de desempe\xF1os de Ciclo II solo presenta la tabla correspondiente a 5 a\xF1os.",
+              printedPage: 204,
+              pdfPage: 206
+            }
+          ],
           performanceExtractionStatus: "extracted-from-source-text-pending-visual-audit",
           examplesSeparatedFromPerformances: true,
           sourceRef: {
@@ -46058,17 +46073,23 @@ var init_catalog = __esm({
             {
               id: "TRANSVERSAL_AUTONOMOUS_II_CAP_1",
               name: "Define metas de aprendizaje",
-              verificationStatus: "label-transcribed; page-level audit required"
+              printedPage: 207,
+              pdfPage: 209,
+              verificationStatus: "extracted-from-source-text-pending-visual-audit"
             },
             {
               id: "TRANSVERSAL_AUTONOMOUS_II_CAP_2",
               name: "Organiza acciones estrat\xE9gicas para alcanzar sus metas de aprendizaje",
-              verificationStatus: "label-transcribed; page-level audit required"
+              printedPage: 207,
+              pdfPage: 209,
+              verificationStatus: "extracted-from-source-text-pending-visual-audit"
             },
             {
               id: "TRANSVERSAL_AUTONOMOUS_II_CAP_3",
               name: "Monitorea y ajusta su desempe\xF1o durante el proceso de aprendizaje",
-              verificationStatus: "label-transcribed; page-level audit required"
+              printedPage: 207,
+              pdfPage: 209,
+              verificationStatus: "extracted-from-source-text-pending-visual-audit"
             }
           ],
           standard: {
@@ -46838,7 +46859,12 @@ function validateJardinPlanningPayload(body) {
       competencies: normalizedCompetencies,
       transversalCompetencyIds: rawTransversals
     },
-    ...str(raw.instruccionRegeneracion) ? { instruccionRegeneracion: str(raw.instruccionRegeneracion) } : {}
+    ...str(raw.instruccionRegeneracion) ? { instruccionRegeneracion: str(raw.instruccionRegeneracion) } : {},
+    ...typeof raw.unidadNumero === "number" && Number.isFinite(raw.unidadNumero) && raw.unidadNumero >= 1 ? { unidadNumero: Math.floor(raw.unidadNumero) } : {},
+    ...typeof raw.sesionNumero === "number" && Number.isFinite(raw.sesionNumero) && raw.sesionNumero >= 1 ? { sesionNumero: Math.floor(raw.sesionNumero) } : {},
+    ...str(raw.parentDocumentoId) ? { parentDocumentoId: str(raw.parentDocumentoId) } : {},
+    ...str(raw.pcaOrigenId) ? { pcaOrigenId: str(raw.pcaOrigenId) } : {},
+    ...str(raw.contextoContinuidadRama) ? { contextoContinuidadRama: str(raw.contextoContinuidadRama) } : {}
   };
   return { valido: true, errores: [], advertencias, datos };
 }
@@ -46869,7 +46895,7 @@ function buildInicialJardinPrompt(input) {
   const prompt = `Elabora una ${tipoLabel} completa y coherente en formato JSON v\xE1lido.
 
 DATOS DE LA PLANIFICACI\xD3N:
-- Tipo de documento: ${input.tipoDocumento} (generaci\xF3n independiente; no requiere otro documento previo).
+- Tipo de documento: ${input.tipoDocumento} (${input.parentDocumentoId ? `articulado con documento de origen ${input.parentDocumentoId}` : "generaci\xF3n independiente; no requiere otro documento previo"}).
 - Nivel: Educaci\xF3n Inicial | Ciclo: II (Jard\xEDn) | Edad: ${input.edad}
 - \xC1rea curricular: ${input.area}
 - Periodo: ${input.periodo}
@@ -46877,6 +46903,8 @@ DATOS DE LA PLANIFICACI\xD3N:
 - Docente responsable: ${input.docente} | Direcci\xF3n: ${input.director}
 - Contexto del aula y comunidad: ${input.contexto}
 - Necesidades de aprendizaje observadas: ${input.necesidadesAprendizaje}
+${input.unidadNumero ? `- Unidad Did\xE1ctica N.\xB0: ${input.unidadNumero}` : ""}
+${input.sesionNumero ? `- Sesi\xF3n / Actividad N.\xB0: ${input.sesionNumero}` : ""}
 ${d.titulo ? `- T\xEDtulo sugerido: ${d.titulo}` : ""}
 ${d.duracion ? `- Duraci\xF3n estimada: ${d.duracion}` : ""}
 ${d.situacionSignificativa ? `- Situaci\xF3n significativa: ${d.situacionSignificativa}` : ""}
@@ -46885,6 +46913,9 @@ ${d.producto ? `- Producto / actuaci\xF3n integradora: ${d.producto}` : ""}
 ${d.evidencia ? `- Evidencia observable: ${d.evidencia}` : ""}
 ${d.instrumento ? `- Instrumento de observaci\xF3n/evaluaci\xF3n: ${d.instrumento}` : ""}
 ${d.recursos ? `- Recursos y materiales del aula: ${d.recursos}` : ""}
+${input.contextoContinuidadRama ? `
+CONTINUIDAD PEDAG\xD3GICA Y ARTICULACI\xD3N CON DOCUMENTOS PREVIOS:
+${input.contextoContinuidadRama}` : ""}
 ${input.instruccionRegeneracion ? `- Instrucci\xF3n espec\xEDfica de mejora/regeneraci\xF3n (respetar ediciones manuales previas): ${input.instruccionRegeneracion}` : ""}
 
 ${contextText}
@@ -47122,6 +47153,10 @@ function construirContingenciaInicialJardin(input) {
     fechaGeneracion: (/* @__PURE__ */ new Date()).toISOString(),
     tipoDocumento: input.tipoDocumento,
     nivelEducativo: "Inicial",
+    ...input.unidadNumero ? { unidadNumero: input.unidadNumero } : {},
+    ...input.sesionNumero ? { sesionNumero: input.sesionNumero } : {},
+    ...input.parentDocumentoId ? { parentDocumentoId: input.parentDocumentoId } : {},
+    ...input.pcaOrigenId ? { pcaOrigenId: input.pcaOrigenId } : {},
     codigoNormativo: `CNEB-INICIAL v${meta.catalogVersion} \xB7 Ciclo II (R.M. N.\xB0 281-2016-ED / R.M. N.\xB0 159-2017-ED)`,
     tituloDocumento: d.titulo || `${input.tipoDocumento === "PCA" ? "Planificaci\xF3n Curricular Anual" : input.tipoDocumento === "UNIDAD" ? "Unidad Did\xE1ctica" : "Sesi\xF3n de Aprendizaje"} \u2014 ${input.area} (${input.edad})`,
     datosInformativos: {
@@ -47197,6 +47232,496 @@ REGLAS OBLIGATORIAS:
 5. Utiliza EXCLUSIVAMENTE el cat\xE1logo CNEB-INICIAL Ciclo II proporcionado en el prompt. NUNCA uses competencias, est\xE1ndares, materiales (ej. Material Base Diez, Regletas de Cuisenaire) ni normas de Educaci\xF3n Primaria (R.M. N.\xB0 649).
 6. Si un est\xE1ndar o desempe\xF1o oficial no est\xE1 disponible en la fuente para la edad solicitada, NO lo inventes ni lo atribuyas al MINEDU; declara expl\xEDcitamente esa ausencia o se\xF1ala la propuesta docente como orientaci\xF3n contextual.
 7. Responde \xDANICAMENTE con un objeto JSON v\xE1lido que cumpla la estructura DocumentoCurricularCNEB solicitada.`;
+  }
+});
+
+// src/lib/ai/provider-router.ts
+function resetEstadoCreditosOpenAIRouter(sinCreditos = false) {
+  openaiSinCreditosGlobal = sinCreditos;
+}
+function obtenerEstadoCreditosOpenAIRouter() {
+  return openaiSinCreditosGlobal;
+}
+function esClaveValida(key, placeholder) {
+  if (!key) return false;
+  const trimmed = key.trim().replace(/^["']|["']$/g, "");
+  if (!trimmed) return false;
+  const upper = trimmed.toUpperCase();
+  if (upper === placeholder.toUpperCase() || upper === "YOUR_API_KEY" || upper === "TODO" || upper.startsWith("REPLACE_") || upper.startsWith("TU_")) {
+    return false;
+  }
+  return trimmed.length >= 10;
+}
+function leerConfiguracionProveedoresEnv() {
+  const clean = (v) => (v || "").trim().replace(/^["']|["']$/g, "");
+  const geminiApiKey = clean(process.env.GEMINI_API_KEY);
+  const groqApiKey = clean(process.env.GROQ_API_KEY);
+  const openRouterApiKey = clean(process.env.OPENROUTER_API_KEY);
+  const openaiApiKey = clean(process.env.OPENAI_API_KEY);
+  const tieneGemini = esClaveValida(geminiApiKey, "MY_GEMINI_API_KEY");
+  const tieneGroq = esClaveValida(groqApiKey, "MY_GROQ_API_KEY");
+  const tieneOpenRouter = esClaveValida(openRouterApiKey, "MY_OPENROUTER_API_KEY");
+  const tieneClaveOpenAI = esClaveValida(openaiApiKey, "MY_OPENAI_API_KEY");
+  const openaiDeshabilitadoPorEnv = clean(process.env.OPENAI_HAS_CREDITS).toLowerCase() === "false" || clean(process.env.OPENAI_DISABLED).toLowerCase() === "true";
+  return {
+    geminiApiKey,
+    groqApiKey,
+    openRouterApiKey,
+    openaiApiKey,
+    tieneGemini,
+    tieneGroq,
+    tieneOpenRouter,
+    tieneClaveOpenAI,
+    openaiDeshabilitadoPorEnv,
+    tieneOpenAI: tieneClaveOpenAI && !openaiSinCreditosGlobal && !openaiDeshabilitadoPorEnv
+  };
+}
+function redactarSecretos(texto) {
+  return texto.replace(/AIza[0-9A-Za-z\-_]{12,}/g, "[REDACTED_GEMINI_KEY]").replace(/gsk_[0-9A-Za-z\-_]{12,}/g, "[REDACTED_GROQ_KEY]").replace(/sk-or-[0-9A-Za-z\-_]{12,}/g, "[REDACTED_OPENROUTER_KEY]").replace(/sk-[0-9A-Za-z\-_]{12,}/g, "[REDACTED_OPENAI_KEY]").replace(/(Bearer\s+)[0-9A-Za-z\-._~+/]+=*/gi, "$1[REDACTED]").replace(/([?&](?:key|api_key|token)=)[^&\s]+/gi, "$1[REDACTED]");
+}
+function esErrorSinCreditosProveedor(error) {
+  if (!error) return false;
+  const errObj = error;
+  const status2 = String(errObj?.status ?? "");
+  const code = String(errObj?.code ?? errObj?.error?.code ?? "").toLowerCase();
+  const type = String(errObj?.type ?? errObj?.error?.type ?? "").toLowerCase();
+  const rawMessage = error instanceof Error ? error.message : typeof errObj?.message === "string" ? errObj.message : typeof errObj?.error?.message === "string" ? errObj.error.message : String(error);
+  const texto = `${status2} ${code} ${type} ${rawMessage}`.toLowerCase();
+  return status2 === "402" || code === "insufficient_quota" || code === "billing_hard_limit_reached" || type === "insufficient_quota" || texto.includes("insufficient_quota") || texto.includes("insufficient credits") || texto.includes("saldo insuficiente") || texto.includes("l\xEDmite de gasto") || texto.includes("limite de gasto") || texto.includes("billing_hard_limit_reached") || texto.includes("spending limit") || texto.includes("exceeded your current quota") || texto.includes("check your plan and billing details");
+}
+function clasificarErrorProveedor(error, modelo) {
+  const errObj = error;
+  const rawStatus2 = errObj?.status ?? errObj?.statusCode ?? errObj?.error?.code ?? errObj?.error?.status ?? errObj?.code ?? "SIN_STATUS";
+  const statusStr = String(rawStatus2);
+  const rawMessage = error instanceof Error ? error.message : typeof errObj?.message === "string" ? errObj.message : typeof errObj?.error?.message === "string" ? errObj.error.message : String(error);
+  const causeMsg = errObj?.cause?.message ? ` (${errObj.cause.message})` : "";
+  const detalle = redactarSecretos(`${rawMessage}${causeMsg}`.replace(/\s+/g, " ").trim()).slice(0, 220);
+  const upper = `${errObj?.name || ""} ${statusStr} ${errObj?.cause?.code || ""} ${detalle}`.toUpperCase();
+  let causa = "provider_error";
+  let httpStatus = rawStatus2;
+  let debeAbrirCircuitBreaker = false;
+  let debeAbortarProveedor = false;
+  let sinCreditos = false;
+  if (errObj?.esRespuestaVacia || upper.includes("RESPUESTA VAC\xCDA") || upper.includes("RESPUESTA VACIA")) {
+    causa = "empty_response";
+  } else if (errObj?.esJsonInvalido || upper.includes("JSON V\xC1LIDO") || upper.includes("UNEXPECTED TOKEN")) {
+    causa = "invalid_json";
+  } else if (errObj?.esValidacion || upper.includes("VALIDACI\xD3N CURRICULAR") || upper.includes("NO HEREDADA")) {
+    causa = "validation_error";
+  } else if (errObj?.name === "AbortError" || upper.includes("TIMEOUT") || upper.includes("TIMED OUT") || upper.includes("ABORTED") || upper.includes("ETIMEDOUT") || upper.includes("UND_ERR_CONNECT_TIMEOUT") || upper.includes("UND_ERR_HEADERS_TIMEOUT")) {
+    causa = "timeout";
+    if (httpStatus === "SIN_STATUS") httpStatus = "TIMEOUT";
+    debeAbrirCircuitBreaker = true;
+    debeAbortarProveedor = true;
+  } else if (esErrorSinCreditosProveedor(error)) {
+    causa = "insufficient_quota";
+    if (httpStatus === "SIN_STATUS") httpStatus = 402;
+    sinCreditos = true;
+    debeAbrirCircuitBreaker = true;
+    debeAbortarProveedor = true;
+  } else if (statusStr === "401" || upper.includes("API_KEY_INVALID") || upper.includes("INVALID API KEY") || upper.includes("INVALID_API_KEY") || upper.includes("INCORRECT API KEY") || upper.includes("UNAUTHORIZED") || statusStr === "400" && upper.includes("KEY")) {
+    causa = "http_401";
+    if (httpStatus === "SIN_STATUS") httpStatus = 401;
+    debeAbortarProveedor = true;
+  } else if (statusStr === "403" || upper.includes("FORBIDDEN") || upper.includes("PERMISSION_DENIED")) {
+    causa = "http_403";
+    if (httpStatus === "SIN_STATUS") httpStatus = 403;
+    debeAbortarProveedor = true;
+  } else if (statusStr === "429" || upper.includes("RATE LIMIT") || upper.includes("RATE_LIMIT") || upper.includes("RESOURCE_EXHAUSTED") || upper.includes("TOO MANY REQUESTS")) {
+    causa = "http_429";
+    if (httpStatus === "SIN_STATUS") httpStatus = 429;
+    debeAbrirCircuitBreaker = true;
+    debeAbortarProveedor = true;
+  } else if (statusStr === "503" || upper.includes("UNAVAILABLE") || upper.includes("OVERLOADED")) {
+    causa = "http_503";
+    if (httpStatus === "SIN_STATUS") httpStatus = 503;
+    debeAbrirCircuitBreaker = true;
+    debeAbortarProveedor = true;
+  } else if (statusStr === "504" || upper.includes("GATEWAY TIMEOUT")) {
+    causa = "http_504";
+    if (httpStatus === "SIN_STATUS") httpStatus = 504;
+    debeAbrirCircuitBreaker = true;
+    debeAbortarProveedor = true;
+  } else if (statusStr === "502" || upper.includes("BAD GATEWAY")) {
+    causa = "http_502";
+    if (httpStatus === "SIN_STATUS") httpStatus = 502;
+    debeAbrirCircuitBreaker = true;
+    debeAbortarProveedor = true;
+  } else if (statusStr === "500" || upper.includes("INTERNAL SERVER ERROR")) {
+    causa = "http_500";
+    if (httpStatus === "SIN_STATUS") httpStatus = 500;
+    debeAbrirCircuitBreaker = true;
+    debeAbortarProveedor = true;
+  } else if (statusStr === "404" || upper.includes("NOT FOUND") || upper.includes("NO ENDPOINTS") || upper.includes("DOES NOT EXIST")) {
+    causa = "http_404";
+    if (httpStatus === "SIN_STATUS") httpStatus = 404;
+  } else if (upper.includes("FETCH FAILED") || upper.includes("ECONNREFUSED") || upper.includes("ECONNRESET") || upper.includes("ENOTFOUND") || upper.includes("EAI_AGAIN") || upper.includes("SOCKET HANG UP") || upper.includes("NETWORK ERROR")) {
+    causa = "network_error";
+    if (httpStatus === "SIN_STATUS") httpStatus = "NETWORK";
+    debeAbrirCircuitBreaker = true;
+    debeAbortarProveedor = true;
+  }
+  return {
+    httpStatus,
+    causa,
+    detalle,
+    debeAbrirCircuitBreaker,
+    debeAbortarProveedor,
+    sinCreditos,
+    resumen: `[${modelo}] status=${httpStatus} (${causa}): ${detalle}`
+  };
+}
+function ejecutarConTimeoutEstricto(promesa, timeoutMs, etiquetaProveedor, abortController) {
+  const limiteMs = Math.max(10, timeoutMs);
+  let timeoutId;
+  const promesaTimeout = new Promise((_, reject) => {
+    timeoutId = setTimeout(() => {
+      if (abortController && !abortController.signal.aborted) {
+        abortController.abort();
+      }
+      const err = new Error(
+        `Timeout de ${limiteMs}ms excedido en ${etiquetaProveedor}`
+      );
+      err.name = "AbortError";
+      err.status = 504;
+      reject(err);
+    }, limiteMs);
+  });
+  promesa.catch(() => {
+  });
+  return Promise.race([promesa, promesaTimeout]).finally(() => {
+    if (timeoutId !== void 0) {
+      clearTimeout(timeoutId);
+    }
+  });
+}
+function registrarFalloCircuitBreaker(proveedor, causa, status2, cooldownMs, ahora) {
+  const previo = circuitBreakerState.get(proveedor);
+  const fallosConsecutivos = (previo?.fallosConsecutivos ?? 0) + 1;
+  circuitBreakerState.set(proveedor, {
+    abiertoHasta: ahora + cooldownMs,
+    ultimaCausa: causa,
+    ultimoStatus: status2,
+    fallosConsecutivos
+  });
+}
+function limpiarCircuitBreaker(proveedor) {
+  circuitBreakerState.delete(proveedor);
+}
+function emitirTraza(traza, trazas, onTraza) {
+  trazas.push(traza);
+  if (onTraza) {
+    onTraza(traza);
+  }
+  const line = `[IA Router] ${JSON.stringify(traza)}`;
+  if (traza.resultadoFinal === "exito") {
+    console.log(line);
+  } else {
+    console.warn(line);
+  }
+}
+async function ejecutarConRespaldoMultiProveedor(opciones) {
+  const now = opciones.now ?? Date.now;
+  const cooldownMs = opciones.cooldownMs ?? COOLDOWN_CIRCUIT_BREAKER_DEFAULT_MS;
+  const inicioGlobal = now();
+  const requestId = opciones.requestId ?? `req-${inicioGlobal}-${Math.random().toString(36).slice(2, 8)}`;
+  const envBase = leerConfiguracionProveedoresEnv();
+  const cfg = {
+    ...envBase,
+    ...opciones.claves
+  };
+  if (opciones.claves?.tieneClaveOpenAI !== void 0 && opciones.claves?.tieneOpenAI === void 0) {
+    cfg.tieneOpenAI = cfg.tieneClaveOpenAI && !openaiSinCreditosGlobal && !cfg.openaiDeshabilitadoPorEnv;
+  }
+  const trazas = [];
+  const diagnostico = {
+    GEMINI: "Pendiente",
+    GROQ: "Pendiente",
+    OPENROUTER: "Pendiente",
+    OPENAI: "Pendiente"
+  };
+  const configuracionLista = [
+    {
+      id: "GEMINI",
+      habilitado: cfg.tieneGemini,
+      motivoOmitido: "Clave GEMINI_API_KEY no configurada o vac\xEDa",
+      apiKey: cfg.geminiApiKey,
+      modelos: opciones.modelosGemini,
+      timeoutPorModeloMs: opciones.timeoutGeminiMs
+    },
+    {
+      id: "GROQ",
+      habilitado: cfg.tieneGroq,
+      motivoOmitido: "Clave GROQ_API_KEY no configurada o vac\xEDa",
+      apiKey: cfg.groqApiKey,
+      modelos: opciones.modelosGroq,
+      timeoutPorModeloMs: opciones.timeoutGroqPorModeloMs
+    },
+    {
+      id: "OPENROUTER",
+      habilitado: cfg.tieneOpenRouter,
+      motivoOmitido: "Clave OPENROUTER_API_KEY no configurada o vac\xEDa",
+      apiKey: cfg.openRouterApiKey,
+      modelos: opciones.modelosOpenRouter,
+      timeoutPorModeloMs: opciones.timeoutOpenRouterMs,
+      presupuestoTotalProveedorMs: opciones.timeoutOpenRouterMs
+    },
+    {
+      id: "OPENAI",
+      habilitado: cfg.tieneOpenAI && !openaiSinCreditosGlobal,
+      motivoOmitido: !cfg.tieneClaveOpenAI ? "Clave OPENAI_API_KEY no configurada o vac\xEDa" : "Omitido: OpenAI sin cr\xE9ditos disponibles (insufficient_quota)",
+      apiKey: cfg.openaiApiKey,
+      modelos: opciones.modelosOpenAI,
+      timeoutPorModeloMs: opciones.timeoutOpenAIMs
+    }
+  ];
+  const siguienteProveedorDesde = (indiceActual) => {
+    const siguiente = configuracionLista[indiceActual + 1];
+    return siguiente ? siguiente.id : "CONTINGENCIA_LOCAL";
+  };
+  let intentoGlobal = 0;
+  for (let i = 0; i < configuracionLista.length; i++) {
+    const prov = configuracionLista[i];
+    const siguienteProv = siguienteProveedorDesde(i);
+    const ahora = now();
+    if (!prov.habilitado) {
+      diagnostico[prov.id] = prov.motivoOmitido;
+      emitirTraza(
+        {
+          requestId,
+          flujo: opciones.flujo,
+          proveedor: prov.id,
+          modelo: prov.modelos[0] || "N/A",
+          intento: intentoGlobal,
+          duracionMs: 0,
+          httpStatus: "OMITIDO",
+          causa: "not_configured",
+          failover: true,
+          siguienteProveedor: siguienteProv,
+          resultadoFinal: "omitido"
+        },
+        trazas,
+        opciones.onTraza
+      );
+      continue;
+    }
+    const cb = circuitBreakerState.get(prov.id);
+    if (cb && cb.abiertoHasta > ahora) {
+      const restanteSeg = Math.max(1, Math.ceil((cb.abiertoHasta - ahora) / 1e3));
+      diagnostico[prov.id] = `Omitido por circuit breaker (${cb.ultimaCausa}, reintento en ~${restanteSeg}s)`;
+      emitirTraza(
+        {
+          requestId,
+          flujo: opciones.flujo,
+          proveedor: prov.id,
+          modelo: prov.modelos[0] || "N/A",
+          intento: intentoGlobal,
+          duracionMs: 0,
+          httpStatus: cb.ultimoStatus,
+          causa: "circuit_open",
+          failover: true,
+          siguienteProveedor: siguienteProv,
+          resultadoFinal: "omitido"
+        },
+        trazas,
+        opciones.onTraza
+      );
+      continue;
+    }
+    const inicioProveedor = now();
+    const erroresModelos = [];
+    for (let m = 0; m < prov.modelos.length; m++) {
+      const modelo = prov.modelos[m];
+      const ahoraIntento = now();
+      const presupuestoGlobalRestante = opciones.timeoutGlobalMs - (ahoraIntento - inicioGlobal);
+      const minimoGlobal = opciones.timeoutGlobalMs > TIMEOUT_MINIMO_RESTANTE_MS * 2 ? TIMEOUT_MINIMO_RESTANTE_MS : 10;
+      if (presupuestoGlobalRestante <= minimoGlobal) {
+        erroresModelos.push(`[${modelo}] presupuesto global agotado`);
+        emitirTraza(
+          {
+            requestId,
+            flujo: opciones.flujo,
+            proveedor: prov.id,
+            modelo,
+            intento: intentoGlobal,
+            duracionMs: 0,
+            httpStatus: "TIMEOUT",
+            causa: "budget_exhausted",
+            failover: true,
+            siguienteProveedor: "CONTINGENCIA_LOCAL",
+            resultadoFinal: "omitido"
+          },
+          trazas,
+          opciones.onTraza
+        );
+        diagnostico[prov.id] = erroresModelos.join(" ; ");
+        const contingencia2 = opciones.construirContingenciaLocal();
+        emitirTraza(
+          {
+            requestId,
+            flujo: opciones.flujo,
+            proveedor: "CONTINGENCIA_LOCAL",
+            modelo: "determinista-local",
+            intento: intentoGlobal,
+            duracionMs: now() - inicioGlobal,
+            httpStatus: "LOCAL",
+            causa: "budget_exhausted",
+            failover: false,
+            siguienteProveedor: null,
+            resultadoFinal: "contingencia_local"
+          },
+          trazas,
+          opciones.onTraza
+        );
+        return {
+          resultado: contingencia2,
+          proveedorFinal: "CONTINGENCIA_LOCAL",
+          modeloFinal: "determinista-local",
+          usoContingencia: true,
+          requestId,
+          trazas,
+          diagnostico
+        };
+      }
+      const presupuestoProveedorRestante = prov.presupuestoTotalProveedorMs !== void 0 ? prov.presupuestoTotalProveedorMs - (ahoraIntento - inicioProveedor) : prov.timeoutPorModeloMs;
+      const minimoProveedor = m > 0 && (prov.presupuestoTotalProveedorMs ?? prov.timeoutPorModeloMs) > TIMEOUT_MINIMO_RESTANTE_MS * 2 ? TIMEOUT_MINIMO_RESTANTE_MS : 10;
+      if (presupuestoProveedorRestante <= minimoProveedor) {
+        erroresModelos.push(`[${modelo}] presupuesto de proveedor agotado`);
+        break;
+      }
+      const timeoutEfectivoMs = Math.min(
+        prov.timeoutPorModeloMs,
+        presupuestoProveedorRestante,
+        presupuestoGlobalRestante
+      );
+      intentoGlobal += 1;
+      const inicioModelo = now();
+      const abortController = new AbortController();
+      try {
+        const rawText = await ejecutarConTimeoutEstricto(
+          opciones.invocarProveedor({
+            proveedor: prov.id,
+            modelo,
+            timeoutMs: timeoutEfectivoMs,
+            signal: abortController.signal,
+            apiKey: prov.apiKey
+          }),
+          timeoutEfectivoMs,
+          `${prov.id} (${modelo})`,
+          abortController
+        );
+        if (!rawText || typeof rawText !== "string" || rawText.trim().length === 0) {
+          const emptyErr = new Error(`${prov.id} (${modelo}) devolvi\xF3 una respuesta vac\xEDa.`);
+          emptyErr.esRespuestaVacia = true;
+          throw emptyErr;
+        }
+        const resultadoValidado = opciones.parsearYValidar(rawText, {
+          proveedor: prov.id,
+          modelo
+        });
+        const duracionMs = now() - inicioModelo;
+        limpiarCircuitBreaker(prov.id);
+        diagnostico[prov.id] = `OK (${modelo}) en ${duracionMs}ms`;
+        emitirTraza(
+          {
+            requestId,
+            flujo: opciones.flujo,
+            proveedor: prov.id,
+            modelo,
+            intento: intentoGlobal,
+            duracionMs,
+            httpStatus: 200,
+            causa: "ok",
+            failover: false,
+            siguienteProveedor: null,
+            resultadoFinal: "exito"
+          },
+          trazas,
+          opciones.onTraza
+        );
+        return {
+          resultado: resultadoValidado,
+          proveedorFinal: prov.id,
+          modeloFinal: modelo,
+          usoContingencia: false,
+          requestId,
+          trazas,
+          diagnostico
+        };
+      } catch (err) {
+        if (!abortController.signal.aborted) {
+          abortController.abort();
+        }
+        const duracionMs = now() - inicioModelo;
+        const info = clasificarErrorProveedor(err, modelo);
+        erroresModelos.push(info.resumen);
+        diagnostico[prov.id] = erroresModelos.join(" ; ");
+        if (prov.id === "OPENAI" && info.sinCreditos) {
+          openaiSinCreditosGlobal = true;
+        }
+        if (info.debeAbrirCircuitBreaker) {
+          registrarFalloCircuitBreaker(prov.id, info.causa, info.httpStatus, cooldownMs, now());
+        }
+        const hayOtroModelo = m < prov.modelos.length - 1 && !info.debeAbortarProveedor;
+        const proximoDestino = hayOtroModelo ? prov.id : siguienteProv;
+        emitirTraza(
+          {
+            requestId,
+            flujo: opciones.flujo,
+            proveedor: prov.id,
+            modelo,
+            intento: intentoGlobal,
+            duracionMs,
+            httpStatus: info.httpStatus,
+            causa: info.causa,
+            failover: true,
+            siguienteProveedor: proximoDestino,
+            resultadoFinal: "fallo"
+          },
+          trazas,
+          opciones.onTraza
+        );
+        if (info.debeAbortarProveedor) {
+          break;
+        }
+      }
+    }
+  }
+  const contingencia = opciones.construirContingenciaLocal();
+  emitirTraza(
+    {
+      requestId,
+      flujo: opciones.flujo,
+      proveedor: "CONTINGENCIA_LOCAL",
+      modelo: "determinista-local",
+      intento: intentoGlobal,
+      duracionMs: now() - inicioGlobal,
+      httpStatus: "LOCAL",
+      causa: "all_providers_unavailable",
+      failover: false,
+      siguienteProveedor: null,
+      resultadoFinal: "contingencia_local"
+    },
+    trazas,
+    opciones.onTraza
+  );
+  return {
+    resultado: contingencia,
+    proveedorFinal: "CONTINGENCIA_LOCAL",
+    modeloFinal: "determinista-local",
+    usoContingencia: true,
+    requestId,
+    trazas,
+    diagnostico
+  };
+}
+var COOLDOWN_CIRCUIT_BREAKER_DEFAULT_MS, TIMEOUT_MINIMO_RESTANTE_MS, circuitBreakerState, openaiSinCreditosGlobal;
+var init_provider_router = __esm({
+  "src/lib/ai/provider-router.ts"() {
+    COOLDOWN_CIRCUIT_BREAKER_DEFAULT_MS = 6e4;
+    TIMEOUT_MINIMO_RESTANTE_MS = 1e3;
+    circuitBreakerState = /* @__PURE__ */ new Map();
+    openaiSinCreditosGlobal = false;
   }
 });
 
@@ -47279,20 +47804,13 @@ function resolverAreaMetodologica(areaSolicitada) {
   };
 }
 function resetEstadoCreditosOpenAI(sinCreditos = false) {
-  openaiSinCreditosDetectado = sinCreditos;
+  resetEstadoCreditosOpenAIRouter(sinCreditos);
 }
 function obtenerEstadoCreditosOpenAI() {
-  return openaiSinCreditosDetectado;
+  return obtenerEstadoCreditosOpenAIRouter();
 }
 function esErrorSinCreditosOpenAI(error) {
-  if (!error) return false;
-  const errObj = error;
-  const status2 = String(errObj?.status ?? "");
-  const code = String(errObj?.code ?? errObj?.error?.code ?? "").toLowerCase();
-  const type = String(errObj?.type ?? errObj?.error?.type ?? "").toLowerCase();
-  const rawMessage = error instanceof Error ? error.message : typeof errObj?.message === "string" ? errObj.message : typeof errObj?.error?.message === "string" ? errObj.error.message : String(error);
-  const texto = `${status2} ${code} ${type} ${rawMessage}`.toLowerCase();
-  return status2 === "402" || code === "insufficient_quota" || code === "billing_hard_limit_reached" || type === "insufficient_quota" || texto.includes("insufficient_quota") || texto.includes("insufficient credits") || texto.includes("saldo insuficiente") || texto.includes("l\xEDmite de gasto") || texto.includes("limite de gasto") || texto.includes("billing_hard_limit_reached") || texto.includes("spending limit") || texto.includes("exceeded your current quota") || texto.includes("check your plan and billing details");
+  return esErrorSinCreditosProveedor(error);
 }
 function registrarErrorProveedorConsola(proveedor, modelo, error) {
   const errObj = error;
@@ -48045,11 +48563,6 @@ function construirRespaldoContingenciaCNEB(params) {
     }
   };
 }
-function esApiKeyValida(key, placeholder) {
-  if (!key) return false;
-  const limpia = key.trim();
-  return limpia.length > 5 && limpia !== placeholder;
-}
 function extraerJsonDeRespuestaIA(rawText) {
   const sinThinking = rawText.replace(/<think>[\s\S]*?<\/think>/gi, "").trim();
   const sinBloquesCodigo = sinThinking.replace(/^```(?:json)?\s*/i, "").replace(/\s*```$/i, "").trim();
@@ -48075,6 +48588,29 @@ function extraerJsonDeRespuestaIA(rawText) {
     throw new Error(
       "La respuesta JSON del proveedor IA est\xE1 incompleta o no contiene campos de DocumentoCurricularCNEB."
     );
+  }
+  return obj;
+}
+function extraerJsonObjetoContextoInicial(rawText) {
+  const sinThinking = rawText.replace(/<think>[\s\S]*?<\/think>/gi, "").trim();
+  const sinBloquesCodigo = sinThinking.replace(/^```(?:json)?\s*/i, "").replace(/\s*```$/i, "").trim();
+  const primerLlave = sinBloquesCodigo.indexOf("{");
+  const ultimaLlave = sinBloquesCodigo.lastIndexOf("}");
+  const jsonCandidato = primerLlave !== -1 && ultimaLlave !== -1 && ultimaLlave > primerLlave ? sinBloquesCodigo.slice(primerLlave, ultimaLlave + 1) : sinBloquesCodigo;
+  let parsedRaw;
+  try {
+    parsedRaw = JSON.parse(jsonCandidato);
+  } catch {
+    const jsonReparado = jsonCandidato.replace(/,\s*([}\]])/g, "$1");
+    parsedRaw = JSON.parse(jsonReparado);
+  }
+  if (!parsedRaw || typeof parsedRaw !== "object" || Array.isArray(parsedRaw)) {
+    throw new Error("La respuesta de IA no es un objeto JSON v\xE1lido para Planificaci\xF3n de Contexto.");
+  }
+  const obj = parsedRaw;
+  const tieneCampoContexto = typeof obj.titulo === "string" && obj.titulo.trim().length > 0 || Boolean(obj.caracterizacionGrupo && typeof obj.caracterizacionGrupo === "object") || Boolean(obj.observacionPedagogica && typeof obj.observacionPedagogica === "object") || Array.isArray(obj.espaciosEducativos) && obj.espaciosEducativos.length > 0 || Array.isArray(obj.momentosCuidado) && obj.momentosCuidado.length > 0 || Array.isArray(obj.propositosAprendizaje) && obj.propositosAprendizaje.length > 0;
+  if (!tieneCampoContexto) {
+    throw new Error("La respuesta JSON del proveedor IA no contiene campos de ContextPlanningInicialV1.");
   }
   return obj;
 }
@@ -48255,7 +48791,101 @@ function validarDocumentoCurricularCompleto(doc) {
   }
   return { valido: errores.length === 0, errores };
 }
-async function generarDocumentoCurricularCore(params) {
+function crearInvocadorProveedorIA(config) {
+  return async (ctx) => {
+    if (ctx.proveedor === "GEMINI") {
+      const genAI = new GoogleGenAI({
+        apiKey: ctx.apiKey,
+        httpOptions: {
+          headers: { "User-Agent": "aistudio-build" },
+          timeout: ctx.timeoutMs,
+          retryOptions: { attempts: 1 }
+        }
+      });
+      const response = await genAI.models.generateContent({
+        model: ctx.modelo,
+        contents: config.userPrompt,
+        config: {
+          systemInstruction: config.systemPromptGemini,
+          thinkingConfig: { thinkingLevel: ThinkingLevel.LOW },
+          responseMimeType: "application/json",
+          ...config.geminiResponseSchema ? { responseSchema: config.geminiResponseSchema } : {},
+          abortSignal: ctx.signal
+        }
+      });
+      return response.text;
+    }
+    if (ctx.proveedor === "GROQ") {
+      const groqClient = new OpenAI({
+        apiKey: ctx.apiKey,
+        baseURL: GROQ_BASE_URL,
+        timeout: ctx.timeoutMs,
+        maxRetries: 0,
+        fetch: (...args) => globalThis.fetch(...args)
+      });
+      const completion2 = await groqClient.chat.completions.create(
+        {
+          model: ctx.modelo,
+          messages: [
+            { role: "system", content: config.systemPromptOpenAI },
+            { role: "user", content: config.userPrompt }
+          ],
+          temperature: 0.4,
+          max_tokens: config.groqMaxTokens,
+          response_format: { type: "json_object" }
+        },
+        { signal: ctx.signal }
+      );
+      return completion2.choices?.[0]?.message?.content;
+    }
+    if (ctx.proveedor === "OPENROUTER") {
+      const openRouterHeaders = {
+        "HTTP-Referer": process.env.APP_URL || "http://localhost:3000",
+        "X-Title": config.openRouterTitle
+      };
+      const openRouterClient = new OpenAI({
+        apiKey: ctx.apiKey,
+        baseURL: OPENROUTER_BASE_URL,
+        timeout: ctx.timeoutMs,
+        maxRetries: 0,
+        defaultHeaders: openRouterHeaders,
+        fetch: (...args) => globalThis.fetch(...args)
+      });
+      const completion2 = await openRouterClient.chat.completions.create(
+        {
+          model: ctx.modelo,
+          messages: [
+            { role: "system", content: config.systemPromptOpenAI },
+            { role: "user", content: config.userPrompt }
+          ],
+          temperature: 0.4,
+          max_tokens: config.openRouterMaxTokens ?? 4096
+        },
+        { signal: ctx.signal, headers: openRouterHeaders }
+      );
+      return completion2.choices?.[0]?.message?.content;
+    }
+    const openaiClient = new OpenAI({
+      apiKey: ctx.apiKey,
+      timeout: ctx.timeoutMs,
+      maxRetries: 0,
+      fetch: (...args) => globalThis.fetch(...args)
+    });
+    const completion = await openaiClient.chat.completions.create(
+      {
+        model: ctx.modelo,
+        messages: [
+          { role: "system", content: config.systemPromptOpenAI },
+          { role: "user", content: config.userPrompt }
+        ],
+        response_format: { type: "json_object" }
+      },
+      { signal: ctx.signal }
+    );
+    return completion.choices?.[0]?.message?.content;
+  };
+}
+async function generarDocumentoCurricularCore(params, opcionesRouter) {
   const gradoInfo = resolverGradoSegunNivel(params);
   const areaInfo = resolverAreaMetodologica(params.area);
   if (areaInfo.competencias.length === 0) {
@@ -48478,30 +49108,6 @@ async function generarDocumentoCurricularCore(params) {
     };
     return sanitizarDocumentoCurricular(docConDatos);
   };
-  const geminiApiKey = (process.env.GEMINI_API_KEY || "").trim().replace(/^["']|["']$/g, "");
-  const groqApiKey = (process.env.GROQ_API_KEY || "").trim().replace(/^["']|["']$/g, "");
-  const openRouterApiKey = (process.env.OPENROUTER_API_KEY || "").trim().replace(/^["']|["']$/g, "");
-  const openaiApiKey = (process.env.OPENAI_API_KEY || "").trim().replace(/^["']|["']$/g, "");
-  const tieneGemini = esApiKeyValida(geminiApiKey, "MY_GEMINI_API_KEY");
-  const tieneGroq = esApiKeyValida(groqApiKey, "MY_GROQ_API_KEY");
-  const tieneOpenRouter = esApiKeyValida(openRouterApiKey, "MY_OPENROUTER_API_KEY");
-  const tieneClaveOpenAI = esApiKeyValida(openaiApiKey, "MY_OPENAI_API_KEY");
-  const openaiCreditosDeshabilitadosPorEnv = (process.env.OPENAI_HAS_CREDITS || "").trim().toLowerCase() === "false" || (process.env.OPENAI_DISABLED || "").trim().toLowerCase() === "true";
-  const tieneOpenAI = tieneClaveOpenAI && !openaiSinCreditosDetectado && !openaiCreditosDeshabilitadosPorEnv;
-  const diagnosticoClaves = {
-    GEMINI: tieneGemini ? "Pendiente de ejecuci\xF3n" : "Clave GEMINI_API_KEY no configurada o vac\xEDa en variables de entorno",
-    GROQ: tieneGroq ? "Pendiente de ejecuci\xF3n" : "Clave GROQ_API_KEY no configurada o vac\xEDa en variables de entorno",
-    OPENROUTER: tieneOpenRouter ? "Pendiente de ejecuci\xF3n" : "Clave OPENROUTER_API_KEY no configurada o vac\xEDa en variables de entorno",
-    OPENAI: !tieneClaveOpenAI ? "Clave OPENAI_API_KEY no configurada o vac\xEDa en variables de entorno" : openaiSinCreditosDetectado || openaiCreditosDeshabilitadosPorEnv ? "Omitido: API de OpenAI sin cr\xE9ditos disponibles (insufficient_quota / saldo insuficiente)" : "Pendiente de ejecuci\xF3n"
-  };
-  const construirDebugErrorGlobal = () => `GEMINI: ${diagnosticoClaves.GEMINI} | GROQ: ${diagnosticoClaves.GROQ} | OPENROUTER: ${diagnosticoClaves.OPENROUTER} | OPENAI: ${diagnosticoClaves.OPENAI}`;
-  if (!tieneGemini && !tieneGroq && !tieneOpenRouter && !tieneOpenAI) {
-    const debugMsg = construirDebugErrorGlobal();
-    console.warn(
-      `[CNEB Aviso] Ninguna clave de IA configurada (${debugMsg}). Utilizando Prioridad 5 (Contingencia Local CNEB).`
-    );
-    return formatearDocumentoFinal(baseContingencia);
-  }
   const promptMaestro = buildMasterPedagogicalPrompt(params);
   const systemPromptJsonOpenAI = `${SYSTEM_INSTRUCTION_PRIMARIA}
 IMPORTANTE: Debes responder \xDANICAMENTE con un objeto JSON v\xE1lido (sin texto adicional ni bloques markdown) que cumpla exactamente con estas propiedades ra\xEDz:
@@ -48516,285 +49122,55 @@ IMPORTANTE: Debes responder \xDANICAMENTE con un objeto JSON v\xE1lido (sin text
 - secuenciaDidactica (array de objetos con { numero, titulo, duracion, faseOMomento, proposito, actividadesEstrategicas, recursosEducativos, productoOEvidencia, sesionesSugeridas })
 - orientacionesEvaluacion (array de objetos con { tipoEvaluacion, orientacionPedagogica, tecnicasEInstrumentos })
 - materialesYBibliografia ({ paraElDocente, paraElEstudiante })`;
-  if (tieneGemini) {
-    const geminiAbortController = new AbortController();
-    try {
-      console.log(
-        `[CNEB] Prioridad 1: Intentando con Google Gemini (modelo: "${MODELO_PRINCIPAL_GEMINI}", timeout: ${TIMEOUT_GEMINI_NIVEL_1_MS}ms)...`
-      );
-      const genAI = new GoogleGenAI({
-        apiKey: geminiApiKey,
-        httpOptions: {
-          headers: {
-            "User-Agent": "aistudio-build"
-          }
-        }
-      });
-      const response = await ejecutarConTimeout(
-        genAI.models.generateContent({
-          model: MODELO_PRINCIPAL_GEMINI,
-          contents: promptMaestro,
-          config: {
-            systemInstruction: SYSTEM_INSTRUCTION_PRIMARIA,
-            thinkingConfig: { thinkingLevel: ThinkingLevel.LOW },
-            responseMimeType: "application/json",
-            responseSchema: CNEB_PRIMARIA_RESPONSE_SCHEMA,
-            abortSignal: geminiAbortController.signal
-          }
-        }),
-        TIMEOUT_GEMINI_NIVEL_1_MS,
-        `Gemini (${MODELO_PRINCIPAL_GEMINI})`,
-        geminiAbortController
-      );
-      const rawText = response.text;
-      if (!rawText) {
-        throw new Error(
-          `El modelo Gemini (${MODELO_PRINCIPAL_GEMINI}) devolvi\xF3 una respuesta vac\xEDa.`
+  const invocarReal = crearInvocadorProveedorIA({
+    systemPromptGemini: SYSTEM_INSTRUCTION_PRIMARIA,
+    systemPromptOpenAI: systemPromptJsonOpenAI,
+    userPrompt: promptMaestro,
+    geminiResponseSchema: CNEB_PRIMARIA_RESPONSE_SCHEMA,
+    openRouterTitle: "CNEB Planificador",
+    groqMaxTokens: 8192,
+    openRouterMaxTokens: 4096
+  });
+  const ejecucion = await ejecutarConRespaldoMultiProveedor({
+    flujo: `CURRICULAR_${params.nivel || "Primaria"}_${params.tipoDocumento || "PCA"}`,
+    requestId: opcionesRouter?.requestId,
+    modelosGemini: MODELOS_GEMINI_NIVEL_1,
+    modelosGroq: MODELOS_GROQ_NIVEL_2,
+    modelosOpenRouter: MODELOS_OPENROUTER_NIVEL_3,
+    modelosOpenAI: MODELOS_OPENAI_NIVEL_4,
+    timeoutGeminiMs: opcionesRouter?.timeoutGeminiMs ?? TIMEOUT_GEMINI_NIVEL_1_MS,
+    timeoutGroqPorModeloMs: opcionesRouter?.timeoutGroqPorModeloMs ?? TIMEOUT_GROQ_POR_MODELO_MS,
+    timeoutOpenRouterMs: opcionesRouter?.timeoutOpenRouterMs ?? TIMEOUT_OPENROUTER_MS,
+    timeoutOpenAIMs: opcionesRouter?.timeoutOpenAIMs ?? TIMEOUT_OPENAI_MS,
+    timeoutGlobalMs: opcionesRouter?.timeoutGlobalMs ?? TIMEOUT_GLOBAL_GENERACION_MS,
+    cooldownMs: opcionesRouter?.cooldownMs,
+    claves: opcionesRouter?.claves,
+    now: opcionesRouter?.now,
+    onTraza: opcionesRouter?.onTraza,
+    invocarProveedor: opcionesRouter?.invocarProveedor ?? invocarReal,
+    parsearYValidar: (rawText) => {
+      let parsed;
+      try {
+        parsed = extraerJsonDeRespuestaIA(rawText);
+      } catch (err) {
+        const jsonErr = new Error(err instanceof Error ? err.message : "JSON inv\xE1lido");
+        jsonErr.esJsonInvalido = true;
+        throw jsonErr;
+      }
+      const docFormateado = formatearDocumentoFinal(parsed);
+      const validacion = validarDocumentoCurricularCompleto(docFormateado);
+      if (!validacion.valido) {
+        const valErr = new Error(
+          `Validaci\xF3n curricular fallida: ${validacion.errores.join(" | ")}`
         );
+        valErr.esValidacion = true;
+        throw valErr;
       }
-      const parsed = extraerJsonDeRespuestaIA(rawText);
-      console.log(`[CNEB] Prioridad 1 (Gemini "${MODELO_PRINCIPAL_GEMINI}") respondi\xF3 con \xE9xito.`);
-      return formatearDocumentoFinal(parsed);
-    } catch (errorNivel1) {
-      if (!geminiAbortController.signal.aborted) {
-        geminiAbortController.abort();
-      }
-      const infoError = registrarErrorProveedorConsola(
-        "GEMINI",
-        MODELO_PRINCIPAL_GEMINI,
-        errorNivel1
-      );
-      diagnosticoClaves.GEMINI = infoError.resumen;
-      console.log(
-        "[CNEB] Gemini fall\xF3 o expir\xF3 por tiempo (503/429/timeout). Conmutando a Prioridad 2 (Groq)..."
-      );
-    }
-  } else {
-    console.log(
-      "[CNEB] Prioridad 1 (Gemini) no configurada. Conmutando a Prioridad 2 (Groq)..."
-    );
-  }
-  if (tieneGroq) {
-    try {
-      const groqClient = new OpenAI({
-        apiKey: groqApiKey,
-        baseURL: GROQ_BASE_URL,
-        timeout: TIMEOUT_GROQ_POR_MODELO_MS,
-        maxRetries: 0,
-        fetch: (...args) => globalThis.fetch(...args)
-      });
-      const erroresGroq = [];
-      for (const modeloGroq of MODELOS_GROQ_NIVEL_2) {
-        const groqAbortController = new AbortController();
-        try {
-          console.log(
-            `[CNEB] Intentando Prioridad 2 con Groq API (modelo: "${modeloGroq}", timeout: ${TIMEOUT_GROQ_POR_MODELO_MS}ms)...`
-          );
-          const completion = await ejecutarConTimeout(
-            groqClient.chat.completions.create(
-              {
-                model: modeloGroq,
-                messages: [
-                  { role: "system", content: systemPromptJsonOpenAI },
-                  { role: "user", content: promptMaestro }
-                ],
-                temperature: 0.4,
-                max_tokens: 8192,
-                response_format: { type: "json_object" }
-              },
-              { signal: groqAbortController.signal }
-            ),
-            TIMEOUT_GROQ_POR_MODELO_MS,
-            `Groq (${modeloGroq})`,
-            groqAbortController
-          );
-          const rawText = completion.choices?.[0]?.message?.content;
-          if (!rawText) {
-            throw new Error(`Groq (${modeloGroq}) devolvi\xF3 una respuesta vac\xEDa.`);
-          }
-          const parsed = extraerJsonDeRespuestaIA(rawText);
-          console.log(`[CNEB] Prioridad 2 (Groq "${modeloGroq}") respondi\xF3 con \xE9xito.`);
-          return formatearDocumentoFinal(parsed);
-        } catch (errorGroq) {
-          if (!groqAbortController.signal.aborted) {
-            groqAbortController.abort();
-          }
-          const infoError = registrarErrorProveedorConsola("GROQ", modeloGroq, errorGroq);
-          erroresGroq.push(infoError.resumen);
-          diagnosticoClaves.GROQ = erroresGroq.join(" ; ");
-        }
-      }
-      console.log("[CNEB] Prioridad 2 (Groq) no disponible. Conmutando a Prioridad 3 (OpenRouter)...");
-    } catch (errorNivel2Global) {
-      const infoError = registrarErrorProveedorConsola(
-        "GROQ",
-        MODELO_GROQ_LLAMA,
-        errorNivel2Global
-      );
-      diagnosticoClaves.GROQ = infoError.resumen;
-      console.log("[CNEB] Prioridad 2 (Groq) fall\xF3. Conmutando a Prioridad 3 (OpenRouter)...");
-    }
-  } else {
-    console.log(`[CNEB] Prioridad 2 (Groq) omitida. Conmutando a Prioridad 3 (OpenRouter)...`);
-  }
-  if (tieneOpenRouter) {
-    try {
-      const openRouterHeaders = {
-        "HTTP-Referer": process.env.APP_URL || "http://localhost:3000",
-        "X-Title": "CNEB Planificador"
-      };
-      const openRouterClient = new OpenAI({
-        apiKey: openRouterApiKey,
-        baseURL: OPENROUTER_BASE_URL,
-        timeout: TIMEOUT_OPENROUTER_MS,
-        maxRetries: 0,
-        defaultHeaders: openRouterHeaders,
-        fetch: (...args) => globalThis.fetch(...args)
-      });
-      const erroresOpenRouter = [];
-      const inicioOpenRouter = Date.now();
-      for (const modelo of MODELOS_OPENROUTER_NIVEL_3) {
-        const transcurridoOpenRouter = Date.now() - inicioOpenRouter;
-        const tiempoRestanteOpenRouter = TIMEOUT_OPENROUTER_MS - transcurridoOpenRouter;
-        if (tiempoRestanteOpenRouter <= 1e3) {
-          console.warn(
-            `[CNEB Aviso] Tiempo m\xE1ximo de OpenRouter (${TIMEOUT_OPENROUTER_MS}ms) alcanzado. Abortando OpenRouter...`
-          );
-          break;
-        }
-        const openRouterAbortController = new AbortController();
-        try {
-          console.log(
-            `[CNEB] Intentando Prioridad 3 con OpenRouter API (modelo: "${modelo}", timeout: ${tiempoRestanteOpenRouter}ms)...`
-          );
-          const completion = await ejecutarConTimeout(
-            openRouterClient.chat.completions.create(
-              {
-                model: modelo,
-                messages: [
-                  { role: "system", content: systemPromptJsonOpenAI },
-                  { role: "user", content: promptMaestro }
-                ],
-                temperature: 0.4,
-                max_tokens: 4096
-              },
-              {
-                signal: openRouterAbortController.signal,
-                headers: openRouterHeaders
-              }
-            ),
-            tiempoRestanteOpenRouter,
-            `OpenRouter (${modelo})`,
-            openRouterAbortController
-          );
-          const rawText = completion.choices?.[0]?.message?.content;
-          if (!rawText) {
-            throw new Error(`OpenRouter (${modelo}) devolvi\xF3 una respuesta vac\xEDa.`);
-          }
-          const parsed = extraerJsonDeRespuestaIA(rawText);
-          console.log(`[CNEB] Prioridad 3 (OpenRouter "${modelo}") respondi\xF3 con \xE9xito.`);
-          return formatearDocumentoFinal(parsed);
-        } catch (errorOpenRouter) {
-          if (!openRouterAbortController.signal.aborted) {
-            openRouterAbortController.abort();
-          }
-          const infoError = registrarErrorProveedorConsola(
-            "OPENROUTER",
-            modelo,
-            errorOpenRouter
-          );
-          erroresOpenRouter.push(infoError.resumen);
-          diagnosticoClaves.OPENROUTER = erroresOpenRouter.join(" ; ");
-          if (infoError.causa.includes("invalid API key") || infoError.causa.includes("permission denied") || infoError.causa.includes("insufficient credits") || String(infoError.message).toLowerCase().includes("timeout")) {
-            break;
-          }
-        }
-      }
-      console.log("[CNEB] Prioridad 3 (OpenRouter) no disponible. Conmutando a Prioridad 4 (OpenAI gpt-5.4-mini)...");
-    } catch (errorOpenRouterGlobal) {
-      const infoError = registrarErrorProveedorConsola(
-        "OPENROUTER",
-        MODELO_OPENROUTER_PRINCIPAL,
-        errorOpenRouterGlobal
-      );
-      diagnosticoClaves.OPENROUTER = infoError.resumen;
-    }
-  } else {
-    console.log(`[CNEB] Prioridad 3 (OpenRouter) omitida. Conmutando a Prioridad 4 (OpenAI gpt-5.4-mini)...`);
-  }
-  if (tieneOpenAI) {
-    const openaiAbortController = new AbortController();
-    try {
-      const openaiClient = new OpenAI({
-        apiKey: openaiApiKey,
-        timeout: TIMEOUT_OPENAI_MS,
-        maxRetries: 0,
-        fetch: (...args) => globalThis.fetch(...args)
-      });
-      console.log(
-        `[CNEB] Intentando Prioridad 4 (\xDAltimo recurso IA) con OpenAI (modelo: "${OPENAI_MODEL}", timeout: ${TIMEOUT_OPENAI_MS}ms)...`
-      );
-      const completion = await ejecutarConTimeout(
-        openaiClient.chat.completions.create(
-          {
-            model: OPENAI_MODEL,
-            messages: [
-              { role: "system", content: systemPromptJsonOpenAI },
-              { role: "user", content: promptMaestro }
-            ],
-            response_format: { type: "json_object" }
-          },
-          { signal: openaiAbortController.signal }
-        ),
-        TIMEOUT_OPENAI_MS,
-        `OpenAI (${OPENAI_MODEL})`,
-        openaiAbortController
-      );
-      const rawText = completion.choices?.[0]?.message?.content;
-      if (!rawText) {
-        throw new Error(`OpenAI (${OPENAI_MODEL}) devolvi\xF3 una respuesta vac\xEDa.`);
-      }
-      const parsed = extraerJsonDeRespuestaIA(rawText);
-      console.log(`[CNEB] Prioridad 4 (OpenAI "${OPENAI_MODEL}") respondi\xF3 con \xE9xito.`);
-      return formatearDocumentoFinal(parsed);
-    } catch (errorOpenAI) {
-      if (!openaiAbortController.signal.aborted) {
-        openaiAbortController.abort();
-      }
-      const sinCreditos = esErrorSinCreditosOpenAI(errorOpenAI);
-      if (sinCreditos) {
-        openaiSinCreditosDetectado = true;
-      }
-      const infoError = registrarErrorProveedorConsola(
-        "OPENAI",
-        OPENAI_MODEL,
-        errorOpenAI
-      );
-      diagnosticoClaves.OPENAI = infoError.resumen;
-      if (sinCreditos) {
-        console.log(
-          `[CNEB] Prioridad 4 (OpenAI "${OPENAI_MODEL}") report\xF3 insufficient_quota / saldo insuficiente o l\xEDmite de gasto. Sin reintentar, pasando a Prioridad 5 (Contingencia Local)...`
-        );
-      } else {
-        console.log(
-          "[CNEB] Prioridad 4 (OpenAI gpt-5.4-mini) fall\xF3 o expir\xF3 por tiempo. Conmutando a Prioridad 5 (Contingencia Local)..."
-        );
-      }
-    }
-  } else if (!tieneClaveOpenAI) {
-    console.log(
-      "[CNEB] Prioridad 4 (OpenAI) omitida (OPENAI_API_KEY no configurada). Conmutando a Prioridad 5 (Contingencia Local)..."
-    );
-  } else {
-    console.log(
-      "[CNEB] Prioridad 4 (OpenAI) omitida (API sin cr\xE9ditos disponibles / insufficient_quota). Conmutando a Prioridad 5 (Contingencia Local)..."
-    );
-  }
-  const debugFinal = construirDebugErrorGlobal();
-  console.warn(
-    `[CNEB Aviso] Proveedores externos no disponibles (${debugFinal}). Activando Prioridad 5: Contingencia Local CNEB.`
-  );
-  return formatearDocumentoFinal(baseContingencia);
+      return docFormateado;
+    },
+    construirContingenciaLocal: () => formatearDocumentoFinal(baseContingencia)
+  });
+  return ejecucion.resultado;
 }
 function validarPayloadPlanificacionContexto(body) {
   const resultado = validateContextPlanningPayload(body);
@@ -49016,185 +49392,57 @@ function toDocumentoCurricularCompat(plan) {
     planificacionContexto: plan
   };
 }
-async function generarPlanificacionContextoInicialCore(input) {
+async function generarPlanificacionContextoInicialCore(input, opcionesRouter) {
   const baseContingencia = construirContingenciaPlanificacionContexto(input);
   const prompt = buildContextPlanningPrompt(input);
-  const geminiApiKey = (process.env.GEMINI_API_KEY || "").trim().replace(/^["']|["']$/g, "");
-  const groqApiKey = (process.env.GROQ_API_KEY || "").trim().replace(/^["']|["']$/g, "");
-  const openRouterApiKey = (process.env.OPENROUTER_API_KEY || "").trim().replace(/^["']|["']$/g, "");
-  const openaiApiKey = (process.env.OPENAI_API_KEY || "").trim().replace(/^["']|["']$/g, "");
-  const tieneGemini = esApiKeyValida(geminiApiKey, "MY_GEMINI_API_KEY");
-  const tieneGroq = esApiKeyValida(groqApiKey, "MY_GROQ_API_KEY");
-  const tieneOpenRouter = esApiKeyValida(openRouterApiKey, "MY_OPENROUTER_API_KEY");
-  const tieneClaveOpenAI = esApiKeyValida(openaiApiKey, "MY_OPENAI_API_KEY");
-  const openaiCreditosDeshabilitadosPorEnv = (process.env.OPENAI_HAS_CREDITS || "").trim().toLowerCase() === "false" || (process.env.OPENAI_DISABLED || "").trim().toLowerCase() === "true";
-  const tieneOpenAI = tieneClaveOpenAI && !openaiSinCreditosDetectado && !openaiCreditosDeshabilitadosPorEnv;
-  const validarOCaer = (parsed, providerLabel) => {
-    const normalized = normalizarContextPlanningResultado(parsed, input, baseContingencia);
-    const check = validateContextPlanningInicialV1(normalized);
-    if (!check.valido) {
-      console.warn(`[Inicial Ciclo I] Respuesta de ${providerLabel} inv\xE1lida:`, check.errores);
-      return null;
-    }
-    return normalized;
-  };
-  if (tieneGemini) {
-    const ac = new AbortController();
-    try {
-      const genAI = new GoogleGenAI({
-        apiKey: geminiApiKey,
-        httpOptions: { headers: { "User-Agent": "aistudio-build" } }
-      });
-      const response = await ejecutarConTimeout(
-        genAI.models.generateContent({
-          model: MODELO_PRINCIPAL_GEMINI,
-          contents: prompt,
-          config: {
-            systemInstruction: SYSTEM_INSTRUCTION_INICIAL_CICLO_I,
-            thinkingConfig: { thinkingLevel: ThinkingLevel.LOW },
-            responseMimeType: "application/json",
-            abortSignal: ac.signal
-          }
-        }),
-        TIMEOUT_GEMINI_NIVEL_1_MS,
-        `Gemini (${MODELO_PRINCIPAL_GEMINI})`,
-        ac
-      );
-      if (response.text) {
-        const parsed = extraerJsonDeRespuestaIA(response.text);
-        const ok = validarOCaer(parsed, "Gemini");
-        if (ok) return ok;
-      }
-    } catch (err) {
-      if (!ac.signal.aborted) ac.abort();
-      registrarErrorProveedorConsola("GEMINI", MODELO_PRINCIPAL_GEMINI, err);
-    }
-  }
-  if (tieneGroq) {
-    const groqClient = new OpenAI({
-      apiKey: groqApiKey,
-      baseURL: GROQ_BASE_URL,
-      timeout: TIMEOUT_GROQ_POR_MODELO_MS,
-      maxRetries: 0,
-      fetch: (...args) => globalThis.fetch(...args)
-    });
-    for (const modeloGroq of MODELOS_GROQ_NIVEL_2) {
-      const ac = new AbortController();
+  const invocarReal = crearInvocadorProveedorIA({
+    systemPromptGemini: SYSTEM_INSTRUCTION_INICIAL_CICLO_I,
+    systemPromptOpenAI: SYSTEM_INSTRUCTION_INICIAL_CICLO_I,
+    userPrompt: prompt,
+    openRouterTitle: "NEXUS Planificador Inicial Ciclo I",
+    groqMaxTokens: 6144,
+    openRouterMaxTokens: 4096
+  });
+  const ejecucion = await ejecutarConRespaldoMultiProveedor({
+    flujo: "INICIAL_CICLO_I_PLANIFICACION_CONTEXTO",
+    requestId: opcionesRouter?.requestId,
+    modelosGemini: MODELOS_GEMINI_NIVEL_1,
+    modelosGroq: MODELOS_GROQ_NIVEL_2,
+    modelosOpenRouter: MODELOS_OPENROUTER_NIVEL_3,
+    modelosOpenAI: MODELOS_OPENAI_NIVEL_4,
+    timeoutGeminiMs: opcionesRouter?.timeoutGeminiMs ?? TIMEOUT_GEMINI_NIVEL_1_MS,
+    timeoutGroqPorModeloMs: opcionesRouter?.timeoutGroqPorModeloMs ?? TIMEOUT_GROQ_POR_MODELO_MS,
+    timeoutOpenRouterMs: opcionesRouter?.timeoutOpenRouterMs ?? TIMEOUT_OPENROUTER_MS,
+    timeoutOpenAIMs: opcionesRouter?.timeoutOpenAIMs ?? TIMEOUT_OPENAI_MS,
+    timeoutGlobalMs: opcionesRouter?.timeoutGlobalMs ?? TIMEOUT_GLOBAL_GENERACION_MS,
+    cooldownMs: opcionesRouter?.cooldownMs,
+    claves: opcionesRouter?.claves,
+    now: opcionesRouter?.now,
+    onTraza: opcionesRouter?.onTraza,
+    invocarProveedor: opcionesRouter?.invocarProveedor ?? invocarReal,
+    parsearYValidar: (rawText) => {
+      let parsed;
       try {
-        const completion = await ejecutarConTimeout(
-          groqClient.chat.completions.create(
-            {
-              model: modeloGroq,
-              messages: [
-                { role: "system", content: SYSTEM_INSTRUCTION_INICIAL_CICLO_I },
-                { role: "user", content: prompt }
-              ],
-              temperature: 0.4,
-              max_tokens: 6144,
-              response_format: { type: "json_object" }
-            },
-            { signal: ac.signal }
-          ),
-          TIMEOUT_GROQ_POR_MODELO_MS,
-          `Groq (${modeloGroq})`,
-          ac
-        );
-        const rawText = completion.choices?.[0]?.message?.content;
-        if (rawText) {
-          const parsed = extraerJsonDeRespuestaIA(rawText);
-          const ok = validarOCaer(parsed, `Groq (${modeloGroq})`);
-          if (ok) return ok;
-        }
+        parsed = extraerJsonObjetoContextoInicial(rawText);
       } catch (err) {
-        if (!ac.signal.aborted) ac.abort();
-        registrarErrorProveedorConsola("GROQ", modeloGroq, err);
+        const jsonErr = new Error(err instanceof Error ? err.message : "JSON inv\xE1lido");
+        jsonErr.esJsonInvalido = true;
+        throw jsonErr;
       }
-    }
-  }
-  if (tieneOpenRouter) {
-    const openRouterHeaders = {
-      "HTTP-Referer": process.env.APP_URL || "http://localhost:3000",
-      "X-Title": "NEXUS Planificador Inicial Ciclo I"
-    };
-    const openRouterClient = new OpenAI({
-      apiKey: openRouterApiKey,
-      baseURL: OPENROUTER_BASE_URL,
-      timeout: TIMEOUT_OPENROUTER_MS,
-      maxRetries: 0,
-      defaultHeaders: openRouterHeaders,
-      fetch: (...args) => globalThis.fetch(...args)
-    });
-    for (const modelo of MODELOS_OPENROUTER_NIVEL_3) {
-      const ac = new AbortController();
-      try {
-        const completion = await ejecutarConTimeout(
-          openRouterClient.chat.completions.create(
-            {
-              model: modelo,
-              messages: [
-                { role: "system", content: SYSTEM_INSTRUCTION_INICIAL_CICLO_I },
-                { role: "user", content: prompt }
-              ],
-              temperature: 0.4,
-              max_tokens: 4096
-            },
-            { signal: ac.signal, headers: openRouterHeaders }
-          ),
-          TIMEOUT_OPENROUTER_MS,
-          `OpenRouter (${modelo})`,
-          ac
+      const normalized = normalizarContextPlanningResultado(parsed, input, baseContingencia);
+      const check = validateContextPlanningInicialV1(normalized);
+      if (!check.valido) {
+        const valErr = new Error(
+          `Validaci\xF3n curricular Ciclo I fallida: ${check.errores.join(" | ")}`
         );
-        const rawText = completion.choices?.[0]?.message?.content;
-        if (rawText) {
-          const parsed = extraerJsonDeRespuestaIA(rawText);
-          const ok = validarOCaer(parsed, `OpenRouter (${modelo})`);
-          if (ok) return ok;
-        }
-      } catch (err) {
-        if (!ac.signal.aborted) ac.abort();
-        registrarErrorProveedorConsola("OPENROUTER", modelo, err);
+        valErr.esValidacion = true;
+        throw valErr;
       }
-    }
-  }
-  if (tieneOpenAI) {
-    const ac = new AbortController();
-    try {
-      const openaiClient = new OpenAI({
-        apiKey: openaiApiKey,
-        timeout: TIMEOUT_OPENAI_MS,
-        maxRetries: 0,
-        fetch: (...args) => globalThis.fetch(...args)
-      });
-      const completion = await ejecutarConTimeout(
-        openaiClient.chat.completions.create(
-          {
-            model: OPENAI_MODEL,
-            messages: [
-              { role: "system", content: SYSTEM_INSTRUCTION_INICIAL_CICLO_I },
-              { role: "user", content: prompt }
-            ],
-            response_format: { type: "json_object" }
-          },
-          { signal: ac.signal }
-        ),
-        TIMEOUT_OPENAI_MS,
-        `OpenAI (${OPENAI_MODEL})`,
-        ac
-      );
-      const rawText = completion.choices?.[0]?.message?.content;
-      if (rawText) {
-        const parsed = extraerJsonDeRespuestaIA(rawText);
-        const ok = validarOCaer(parsed, `OpenAI (${OPENAI_MODEL})`);
-        if (ok) return ok;
-      }
-    } catch (err) {
-      if (!ac.signal.aborted) ac.abort();
-      if (esErrorSinCreditosOpenAI(err)) openaiSinCreditosDetectado = true;
-      registrarErrorProveedorConsola("OPENAI", OPENAI_MODEL, err);
-    }
-  }
-  console.warn("[Inicial Ciclo I] Utilizando contingencia local determinista de Planificaci\xF3n de Contexto.");
-  return baseContingencia;
+      return normalized;
+    },
+    construirContingenciaLocal: () => baseContingencia
+  });
+  return ejecucion.resultado;
 }
 function validarPayloadInicialJardin(body) {
   return validateJardinPlanningPayload(body);
@@ -49292,193 +49540,76 @@ function normalizarResultadoInicialJardin(parsed, input, base) {
       paraElDocente: safeArr(matRaw.paraElDocente, base.materialesYBibliografia.paraElDocente),
       paraElEstudiante: safeArr(matRaw.paraElEstudiante, base.materialesYBibliografia.paraElEstudiante)
     },
-    seleccionCurricularInicial: input.seleccionCurricularInicial
+    seleccionCurricularInicial: input.seleccionCurricularInicial,
+    ...input.unidadNumero ? { unidadNumero: input.unidadNumero } : {},
+    ...input.sesionNumero ? { sesionNumero: input.sesionNumero } : {},
+    ...input.parentDocumentoId ? { parentDocumentoId: input.parentDocumentoId } : {},
+    ...input.pcaOrigenId ? { pcaOrigenId: input.pcaOrigenId } : {}
   };
 }
-async function generarDocumentoInicialJardinCore(input) {
+async function generarDocumentoInicialJardinCore(input, opcionesRouter) {
   const baseContingencia = {
     ...construirContingenciaInicialJardin(input),
     seleccionCurricularInicial: input.seleccionCurricularInicial
   };
   const { prompt, advertencias } = buildInicialJardinPrompt(input);
-  const geminiApiKey = (process.env.GEMINI_API_KEY || "").trim().replace(/^["']|["']$/g, "");
-  const groqApiKey = (process.env.GROQ_API_KEY || "").trim().replace(/^["']|["']$/g, "");
-  const openRouterApiKey = (process.env.OPENROUTER_API_KEY || "").trim().replace(/^["']|["']$/g, "");
-  const openaiApiKey = (process.env.OPENAI_API_KEY || "").trim().replace(/^["']|["']$/g, "");
-  const tieneGemini = esApiKeyValida(geminiApiKey, "MY_GEMINI_API_KEY");
-  const tieneGroq = esApiKeyValida(groqApiKey, "MY_GROQ_API_KEY");
-  const tieneOpenRouter = esApiKeyValida(openRouterApiKey, "MY_OPENROUTER_API_KEY");
-  const tieneClaveOpenAI = esApiKeyValida(openaiApiKey, "MY_OPENAI_API_KEY");
-  const openaiCreditosDeshabilitadosPorEnv = (process.env.OPENAI_HAS_CREDITS || "").trim().toLowerCase() === "false" || (process.env.OPENAI_DISABLED || "").trim().toLowerCase() === "true";
-  const tieneOpenAI = tieneClaveOpenAI && !openaiSinCreditosDetectado && !openaiCreditosDeshabilitadosPorEnv;
-  const validarOCaer = (parsed, label) => {
-    const normalized = normalizarResultadoInicialJardin(parsed, input, baseContingencia);
-    const check = validarDocumentoInicialJardin(normalized);
-    if (!check.valido) {
-      console.warn(`[Inicial Ciclo II] Respuesta de ${label} incompleta:`, check.errores);
-      return null;
-    }
-    return normalized;
-  };
-  if (tieneGemini) {
-    const ac = new AbortController();
-    try {
-      const genAI = new GoogleGenAI({
-        apiKey: geminiApiKey,
-        httpOptions: { headers: { "User-Agent": "aistudio-build" } }
-      });
-      const response = await ejecutarConTimeout(
-        genAI.models.generateContent({
-          model: MODELO_PRINCIPAL_GEMINI,
-          contents: prompt,
-          config: {
-            systemInstruction: SYSTEM_INSTRUCTION_INICIAL_CICLO_II,
-            thinkingConfig: { thinkingLevel: ThinkingLevel.LOW },
-            responseMimeType: "application/json",
-            abortSignal: ac.signal
-          }
-        }),
-        TIMEOUT_GEMINI_NIVEL_1_MS,
-        `Gemini (${MODELO_PRINCIPAL_GEMINI})`,
-        ac
-      );
-      if (response.text) {
-        const ok = validarOCaer(extraerJsonDeRespuestaIA(response.text), "Gemini");
-        if (ok) return { documento: ok, advertencias };
-      }
-    } catch (err) {
-      if (!ac.signal.aborted) ac.abort();
-      registrarErrorProveedorConsola("GEMINI", MODELO_PRINCIPAL_GEMINI, err);
-    }
-  }
-  if (tieneGroq) {
-    const groqClient = new OpenAI({
-      apiKey: groqApiKey,
-      baseURL: GROQ_BASE_URL,
-      timeout: TIMEOUT_GROQ_POR_MODELO_MS,
-      maxRetries: 0,
-      fetch: (...args) => globalThis.fetch(...args)
-    });
-    for (const modeloGroq of MODELOS_GROQ_NIVEL_2) {
-      const ac = new AbortController();
+  const invocarReal = crearInvocadorProveedorIA({
+    systemPromptGemini: SYSTEM_INSTRUCTION_INICIAL_CICLO_II,
+    systemPromptOpenAI: SYSTEM_INSTRUCTION_INICIAL_CICLO_II,
+    userPrompt: prompt,
+    openRouterTitle: "NEXUS Planificador Inicial Ciclo II",
+    groqMaxTokens: 6144,
+    openRouterMaxTokens: 4096
+  });
+  const ejecucion = await ejecutarConRespaldoMultiProveedor({
+    flujo: `INICIAL_CICLO_II_${input.tipoDocumento}`,
+    requestId: opcionesRouter?.requestId,
+    modelosGemini: MODELOS_GEMINI_NIVEL_1,
+    modelosGroq: MODELOS_GROQ_NIVEL_2,
+    modelosOpenRouter: MODELOS_OPENROUTER_NIVEL_3,
+    modelosOpenAI: MODELOS_OPENAI_NIVEL_4,
+    timeoutGeminiMs: opcionesRouter?.timeoutGeminiMs ?? TIMEOUT_GEMINI_NIVEL_1_MS,
+    timeoutGroqPorModeloMs: opcionesRouter?.timeoutGroqPorModeloMs ?? TIMEOUT_GROQ_POR_MODELO_MS,
+    timeoutOpenRouterMs: opcionesRouter?.timeoutOpenRouterMs ?? TIMEOUT_OPENROUTER_MS,
+    timeoutOpenAIMs: opcionesRouter?.timeoutOpenAIMs ?? TIMEOUT_OPENAI_MS,
+    timeoutGlobalMs: opcionesRouter?.timeoutGlobalMs ?? TIMEOUT_GLOBAL_GENERACION_MS,
+    cooldownMs: opcionesRouter?.cooldownMs,
+    claves: opcionesRouter?.claves,
+    now: opcionesRouter?.now,
+    onTraza: opcionesRouter?.onTraza,
+    invocarProveedor: opcionesRouter?.invocarProveedor ?? invocarReal,
+    parsearYValidar: (rawText) => {
+      let parsed;
       try {
-        const completion = await ejecutarConTimeout(
-          groqClient.chat.completions.create(
-            {
-              model: modeloGroq,
-              messages: [
-                { role: "system", content: SYSTEM_INSTRUCTION_INICIAL_CICLO_II },
-                { role: "user", content: prompt }
-              ],
-              temperature: 0.4,
-              max_tokens: 6144,
-              response_format: { type: "json_object" }
-            },
-            { signal: ac.signal }
-          ),
-          TIMEOUT_GROQ_POR_MODELO_MS,
-          `Groq (${modeloGroq})`,
-          ac
-        );
-        const rawText = completion.choices?.[0]?.message?.content;
-        if (rawText) {
-          const ok = validarOCaer(extraerJsonDeRespuestaIA(rawText), `Groq (${modeloGroq})`);
-          if (ok) return { documento: ok, advertencias };
-        }
+        parsed = extraerJsonDeRespuestaIA(rawText);
       } catch (err) {
-        if (!ac.signal.aborted) ac.abort();
-        registrarErrorProveedorConsola("GROQ", modeloGroq, err);
+        const jsonErr = new Error(err instanceof Error ? err.message : "JSON inv\xE1lido");
+        jsonErr.esJsonInvalido = true;
+        throw jsonErr;
       }
-    }
-  }
-  if (tieneOpenRouter) {
-    const openRouterHeaders = {
-      "HTTP-Referer": process.env.APP_URL || "http://localhost:3000",
-      "X-Title": "NEXUS Planificador Inicial Ciclo II"
+      const normalized = normalizarResultadoInicialJardin(parsed, input, baseContingencia);
+      const check = validarDocumentoInicialJardin(normalized);
+      if (!check.valido) {
+        const valErr = new Error(
+          `Validaci\xF3n curricular Ciclo II fallida: ${check.errores.join(" | ")}`
+        );
+        valErr.esValidacion = true;
+        throw valErr;
+      }
+      return normalized;
+    },
+    construirContingenciaLocal: () => baseContingencia
+  });
+  if (ejecucion.usoContingencia) {
+    return {
+      documento: ejecucion.resultado,
+      advertencias: [
+        ...advertencias,
+        "Se emple\xF3 la contingencia pedag\xF3gica local de Educaci\xF3n Inicial (Ciclo II) porque no hubo respuesta v\xE1lida de los proveedores externos de IA."
+      ]
     };
-    const openRouterClient = new OpenAI({
-      apiKey: openRouterApiKey,
-      baseURL: OPENROUTER_BASE_URL,
-      timeout: TIMEOUT_OPENROUTER_MS,
-      maxRetries: 0,
-      defaultHeaders: openRouterHeaders,
-      fetch: (...args) => globalThis.fetch(...args)
-    });
-    for (const modelo of MODELOS_OPENROUTER_NIVEL_3) {
-      const ac = new AbortController();
-      try {
-        const completion = await ejecutarConTimeout(
-          openRouterClient.chat.completions.create(
-            {
-              model: modelo,
-              messages: [
-                { role: "system", content: SYSTEM_INSTRUCTION_INICIAL_CICLO_II },
-                { role: "user", content: prompt }
-              ],
-              temperature: 0.4,
-              max_tokens: 4096
-            },
-            { signal: ac.signal, headers: openRouterHeaders }
-          ),
-          TIMEOUT_OPENROUTER_MS,
-          `OpenRouter (${modelo})`,
-          ac
-        );
-        const rawText = completion.choices?.[0]?.message?.content;
-        if (rawText) {
-          const ok = validarOCaer(extraerJsonDeRespuestaIA(rawText), `OpenRouter (${modelo})`);
-          if (ok) return { documento: ok, advertencias };
-        }
-      } catch (err) {
-        if (!ac.signal.aborted) ac.abort();
-        registrarErrorProveedorConsola("OPENROUTER", modelo, err);
-      }
-    }
   }
-  if (tieneOpenAI) {
-    const ac = new AbortController();
-    try {
-      const openaiClient = new OpenAI({
-        apiKey: openaiApiKey,
-        timeout: TIMEOUT_OPENAI_MS,
-        maxRetries: 0,
-        fetch: (...args) => globalThis.fetch(...args)
-      });
-      const completion = await ejecutarConTimeout(
-        openaiClient.chat.completions.create(
-          {
-            model: OPENAI_MODEL,
-            messages: [
-              { role: "system", content: SYSTEM_INSTRUCTION_INICIAL_CICLO_II },
-              { role: "user", content: prompt }
-            ],
-            response_format: { type: "json_object" }
-          },
-          { signal: ac.signal }
-        ),
-        TIMEOUT_OPENAI_MS,
-        `OpenAI (${OPENAI_MODEL})`,
-        ac
-      );
-      const rawText = completion.choices?.[0]?.message?.content;
-      if (rawText) {
-        const ok = validarOCaer(extraerJsonDeRespuestaIA(rawText), `OpenAI (${OPENAI_MODEL})`);
-        if (ok) return { documento: ok, advertencias };
-      }
-    } catch (err) {
-      if (!ac.signal.aborted) ac.abort();
-      if (esErrorSinCreditosOpenAI(err)) openaiSinCreditosDetectado = true;
-      registrarErrorProveedorConsola("OPENAI", OPENAI_MODEL, err);
-    }
-  }
-  console.warn("[Inicial Ciclo II] Utilizando contingencia local determinista exclusiva de Educaci\xF3n Inicial.");
-  return {
-    documento: baseContingencia,
-    advertencias: [
-      ...advertencias,
-      "Se emple\xF3 la contingencia pedag\xF3gica local de Educaci\xF3n Inicial (Ciclo II) porque no hubo respuesta v\xE1lida de los proveedores externos de IA."
-    ]
-  };
+  return { documento: ejecucion.resultado, advertencias };
 }
 async function POST(request) {
   try {
@@ -49587,23 +49718,25 @@ async function POST(request) {
       { status: 200 }
     );
   } catch (error) {
-    const debugError = error instanceof ErrorAltaDemandaIA && error.debugError ? error.debugError : error instanceof Error ? error.message : "Revisar configuraci\xF3n de claves GEMINI_API_KEY, GROQ_API_KEY y OPENROUTER_API_KEY.";
+    const debugError = error instanceof ErrorAltaDemandaIA && error.debugError ? redactarSecretos(error.debugError) : error instanceof Error ? redactarSecretos(error.message) : "Error interno en generaci\xF3n curricular.";
     const diagnosticoClaves = error instanceof ErrorAltaDemandaIA ? error.diagnosticoClaves : void 0;
+    console.error("[API POST generar-documento] Fallo controlado", {
+      debugError,
+      providerDiagnostics: diagnosticoClaves
+    });
     return Response.json(
       {
         ok: false,
         success: false,
         status: 503,
         error: MENSAJE_ALTA_DEMANDA_IA_503,
-        message: MENSAJE_ALTA_DEMANDA_IA_503,
-        debugError,
-        diagnosticoClaves
+        message: MENSAJE_ALTA_DEMANDA_IA_503
       },
       { status: 503 }
     );
   }
 }
-var MODELO_PRINCIPAL_GEMINI, MODELOS_GEMINI_NIVEL_1, GROQ_BASE_URL, MODELO_GROQ_PRINCIPAL, MODELO_GROQ_SECUNDARIO, MODELO_GROQ_LLAMA, MODELO_GROQ_RESPALDO, MODELOS_GROQ_NIVEL_2, OPENROUTER_BASE_URL, MODELO_OPENROUTER_PRINCIPAL, MODELOS_OPENROUTER_NIVEL_3, OPENAI_MODEL, MODELO_OPENAI_PRINCIPAL, MODELOS_OPENAI_NIVEL_4, TIMEOUT_GEMINI_NIVEL_1_MS, TIMEOUT_GROQ_POR_MODELO_MS, TIMEOUT_PROVEEDOR_SECUNDARIO_MS, TIMEOUT_OPENROUTER_MS, TIMEOUT_OPENAI_MS, OPENAI_TIMEOUT_MS, TIMEOUT_GLOBAL_GENERACION_MS, openaiSinCreditosDetectado, MENSAJE_ALTA_DEMANDA_IA_503, ErrorAltaDemandaIA, CNEB_PRIMARIA_RESPONSE_SCHEMA, SYSTEM_INSTRUCTION_PRIMARIA;
+var MODELO_PRINCIPAL_GEMINI, MODELOS_GEMINI_NIVEL_1, GROQ_BASE_URL, MODELO_GROQ_PRINCIPAL, MODELO_GROQ_SECUNDARIO, MODELO_GROQ_LLAMA, MODELO_GROQ_RESPALDO, MODELOS_GROQ_NIVEL_2, OPENROUTER_BASE_URL, MODELO_OPENROUTER_PRINCIPAL, MODELOS_OPENROUTER_NIVEL_3, OPENAI_MODEL, MODELO_OPENAI_PRINCIPAL, MODELOS_OPENAI_NIVEL_4, TIMEOUT_GEMINI_NIVEL_1_MS, TIMEOUT_GROQ_POR_MODELO_MS, TIMEOUT_PROVEEDOR_SECUNDARIO_MS, TIMEOUT_OPENROUTER_MS, TIMEOUT_OPENAI_MS, OPENAI_TIMEOUT_MS, TIMEOUT_GLOBAL_GENERACION_MS, MENSAJE_ALTA_DEMANDA_IA_503, ErrorAltaDemandaIA, CNEB_PRIMARIA_RESPONSE_SCHEMA, SYSTEM_INSTRUCTION_PRIMARIA;
 var init_route = __esm({
   "src/app/api/generar-documento/route.ts"() {
     init_prompts();
@@ -49613,6 +49746,7 @@ var init_route = __esm({
     init_catalog_adapter();
     init_jardin_planning_validator();
     init_inicial_jardin_prompt();
+    init_provider_router();
     MODELO_PRINCIPAL_GEMINI = "gemini-3.8-flash";
     MODELOS_GEMINI_NIVEL_1 = ["gemini-3.8-flash"];
     GROQ_BASE_URL = "https://api.groq.com/openai/v1";
@@ -49639,7 +49773,6 @@ var init_route = __esm({
     TIMEOUT_OPENAI_MS = 25e3;
     OPENAI_TIMEOUT_MS = 25e3;
     TIMEOUT_GLOBAL_GENERACION_MS = 105e3;
-    openaiSinCreditosDetectado = false;
     MENSAJE_ALTA_DEMANDA_IA_503 = "Todos los proveedores de IA se encuentran saturados. Por favor, reintenta en unos segundos.";
     ErrorAltaDemandaIA = class extends Error {
       constructor(message = MENSAJE_ALTA_DEMANDA_IA_503, debugError = "", diagnosticoClaves) {

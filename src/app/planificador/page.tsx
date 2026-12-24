@@ -49,8 +49,16 @@ import {
   GRADOS_CNEB,
   ParametrosPlanificacionCNEB,
   NivelEducativoCNEB,
+  SeleccionCurricularInicialCicloII,
+  SeleccionCurricularPrimaria,
   SesionSugeridaItem,
 } from '../../lib/prompts';
+import {
+  type ContextoHeredadoConfigurador,
+  extraerAlineacionHeredadaInicial,
+  extraerAlineacionHeredadaPrimaria,
+  filtrarAdvertenciasParaDocente,
+} from '../../lib/curriculum/herencia-curricular';
 import {
   descargarDocumentoCurricularPDF,
   normalizarNombreArchivoPDF,
@@ -73,9 +81,11 @@ import {
   importarProyectoDesdeJson,
 } from '../../lib/workspace-storage';
 import {
+  PersistenceApiError,
   type RemoteDocument,
   type SyncDocumentResult,
   buildWorkspaceRemoteState,
+  deleteDocumentRemote,
   deleteProjectDocumentsRemote,
   extractProjectDocuments,
   fetchUserWorkspaceAndDocuments,
@@ -110,11 +120,15 @@ import { ModalRetroalimentacionBeta } from './components/ModalRetroalimentacionB
 import { ModalRetroalimentacionObligatoria } from './components/ModalRetroalimentacionObligatoria';
 import { ModalConfiguradorCurricular } from './components/ModalConfiguradorCurricular';
 import { ModalPlanificacionContextoInicial } from './components/ModalPlanificacionContextoInicial';
-import { ModalPlanificacionInicialJardin } from './components/ModalPlanificacionInicialJardin';
-import type {
-  JardinPlanningInputV1,
-  TipoDocumentoJardin,
-} from '../../lib/contracts/inicial/jardin-planning.types';
+import type { JardinPlanningInputV1 } from '../../lib/contracts/inicial/jardin-planning.types';
+import {
+  getInicialAreaByIdOrName,
+  getInicialCatalog,
+  getInicialCatalogRefMeta,
+  getInicialPerformanceAbsences,
+  getInicialPerformancesByAge,
+  normalizeInicialCycleIIAge,
+} from '../../lib/catalogs/inicial/catalog.adapter';
 import { ModalSeleccionProyectoRama } from './components/ModalSeleccionProyectoRama';
 import type { ContextPlanningInputInicialV1 } from '../../lib/contracts/inicial/context-planning.types';
 import { NexusLogo } from './components/NexusLogo';
@@ -302,6 +316,7 @@ export default function PlanificadorCurricularPage() {
     | { tipo: 'sesion'; proyectoId: string; unidadNumero: number; sesionNumero: number }
     | null
   >(null);
+  const generacionRamaEnCursoRef = useRef<Set<string>>(new Set());
   const [sobreNexusAbierto, setSobreNexusAbierto] = useState(false);
   const [menuGeneralAbierto, setMenuGeneralAbierto] = useState(false);
   const [modalFeedbackAbierto, setModalFeedbackAbierto] = useState<boolean>(false);
@@ -330,7 +345,6 @@ export default function PlanificadorCurricularPage() {
   const [nivel, setNivel] = useState<NivelEducativoCNEB>(
     () => normalizeLevel(PARAMETROS_INICIALES_POR_DEFECTO.nivel)
   );
-  const [cicloInicial, setCicloInicial] = useState<'I' | 'II'>('II');
   const [modalPlanificacionContextoAbierto, setModalPlanificacionContextoAbierto] =
     useState<boolean>(false);
   const [grado, setGrado] = useState<string>(
@@ -376,10 +390,9 @@ export default function PlanificadorCurricularPage() {
 
   // 2.1. Estado del Asistente Progresivo de Configuración Curricular y Selección de Proyecto
   const [modalConfiguradorAbierto, setModalConfiguradorAbierto] = useState<boolean>(false);
+  const [contextoHeredadoModal, setContextoHeredadoModal] = useState<ContextoHeredadoConfigurador | null>(null);
   const [tareaEnfoqueModal, setTareaEnfoqueModal] = useState<'pca' | 'unidad' | 'sesion' | null>('pca');
   const [modalSeleccionRama, setModalSeleccionRama] = useState<'unidad' | 'sesion' | null>(null);
-  const [modalInicialJardinAbierto, setModalInicialJardinAbierto] = useState<boolean>(false);
-  const [tipoInicialJardin, setTipoInicialJardin] = useState<TipoDocumentoJardin>('PCA');
   // 3. Estado Conversacional, Carga Interactiva (isGenerating) y Control de Multitarea
   const [promptChatInput, setPromptChatInput] = useState<string>('');
   const [isGenerating, setIsGenerating] = useState<boolean>(false);
@@ -512,6 +525,7 @@ export default function PlanificadorCurricularPage() {
     if (!targetUserId) return;
     // Nunca restaurar modales ni visores temporales al iniciar sesión.
     setModalConfiguradorAbierto(false);
+    setContextoHeredadoModal(null);
     setModalSeleccionRama(null);
     setPanelDocumentoAbierto(false);
     setPanelDocumentoExpandido(false);
@@ -1113,9 +1127,10 @@ export default function PlanificadorCurricularPage() {
       mostrarAvisoBloqueoMultitarea();
       return;
     }
-    // Cada tarjeta abre un configurador nuevo con un nivel base válido.
+    // Cada tarjeta abre un configurador nuevo independiente con un nivel base válido.
+    setContextoHeredadoModal(null);
     setNivel('Primaria');
-    setGrado('1.º de Primaria');
+    setGrado('1.° de Primaria');
     setArea('Personal Social');
     setTareaEnfoqueModal('pca');
     setModalConfiguradorAbierto(true);
@@ -1126,9 +1141,10 @@ export default function PlanificadorCurricularPage() {
       mostrarAvisoBloqueoMultitarea();
       return;
     }
-    // Cada tarjeta abre un configurador nuevo con un nivel base válido.
+    // Cada tarjeta abre un configurador nuevo independiente con un nivel base válido.
+    setContextoHeredadoModal(null);
     setNivel('Primaria');
-    setGrado('1.º de Primaria');
+    setGrado('1.° de Primaria');
     setArea('Personal Social');
     setTareaEnfoqueModal('unidad');
     setModalConfiguradorAbierto(true);
@@ -1139,9 +1155,10 @@ export default function PlanificadorCurricularPage() {
       mostrarAvisoBloqueoMultitarea();
       return;
     }
-    // Cada tarjeta abre un configurador nuevo con un nivel base válido.
+    // Cada tarjeta abre un configurador nuevo independiente con un nivel base válido.
+    setContextoHeredadoModal(null);
     setNivel('Primaria');
-    setGrado('1.º de Primaria');
+    setGrado('1.° de Primaria');
     setArea('Personal Social');
     setTareaEnfoqueModal('sesion');
     setModalConfiguradorAbierto(true);
@@ -1198,6 +1215,111 @@ export default function PlanificadorCurricularPage() {
       setSyncStatus('error');
       setSyncError(msg);
       setErrorNotificacion(msg);
+    }
+  };
+
+  const handleEliminarDocumento = async (
+    proyectoId: string,
+    documentoId: string,
+    titulo: string
+  ): Promise<{ ok: boolean; error?: string }> => {
+    if (isGenerating) {
+      mostrarAvisoBloqueoMultitarea();
+      return { ok: false, error: MENSAJE_BLOQUEO_MULTITAREA };
+    }
+    const proyectoActual = historialRef.current.find((c) => c.id === proyectoId);
+    if (!proyectoActual) {
+      return { ok: false, error: 'No se encontró el proyecto seleccionado.' };
+    }
+    const existeDoc = proyectoActual.mensajes.some((m) => m.documento?.id === documentoId);
+    if (!existeDoc) {
+      return { ok: false, error: 'No se encontró el documento seleccionado.' };
+    }
+
+    setSyncStatus('saving');
+    setSyncError(null);
+    try {
+      try {
+        await deleteDocumentRemote(documentoId);
+      } catch (remoteErr) {
+        // Si el documento ya no existe en el servidor (ej. nunca se sincronizó), permitir limpiar la referencia local;
+        // ante cualquier otro error (permisos, red, 5xx), conservar el documento intacto y reportar el error.
+        if (!(remoteErr instanceof PersistenceApiError && remoteErr.status === 404)) {
+          throw remoteErr;
+        }
+      }
+
+      // Eliminar exclusivamente el mensaje del documento seleccionado sin tocar documentos hermanos o hijos.
+      const mensajesRestantes = proyectoActual.mensajes.filter(
+        (m) => m.documento?.id !== documentoId
+      );
+      const docsRestantes = mensajesRestantes
+        .filter((m) => m.rol === 'assistant' && m.documento)
+        .map((m) => m.documento!);
+
+      const nextHistorial =
+        docsRestantes.length > 0
+          ? historialRef.current.map((c) =>
+              c.id !== proyectoId
+                ? c
+                : {
+                    ...c,
+                    fechaActualizacion: new Date().toISOString(),
+                    mensajes: mensajesRestantes,
+                    ultimoDocumento: docsRestantes[docsRestantes.length - 1],
+                  }
+            )
+          : historialRef.current.filter((c) => c.id !== proyectoId);
+
+      let nextActiva = conversacionActivaId;
+      let nextDocId = documentoEnfocadoId;
+      if (docsRestantes.length === 0 && conversacionActivaId === proyectoId) {
+        nextActiva = nextHistorial[0]?.id || null;
+        nextDocId = nextHistorial[0]?.ultimoDocumento?.id || null;
+      } else if (documentoEnfocadoId === documentoId) {
+        nextDocId = docsRestantes[docsRestantes.length - 1]?.id || null;
+      }
+
+      const wsState = buildWorkspaceRemoteState({
+        conversacionActivaId: nextActiva,
+        documentoEnfocadoId: nextDocId,
+        proyectosExpandidos,
+        parametrosFormulario: construirParametrosFormularioActual(),
+        historial: nextHistorial,
+      });
+      const wsRes = await saveWorkspaceStateRemote(workspaceId || defaultWorkspaceId, wsState, {
+        forceOverwrite: true,
+      });
+      workspaceUpdatedAtRef.current = wsRes.workspace.updatedAt || null;
+
+      delete docUpdatedAtMapRef.current[documentoId];
+      setHistorial(nextHistorial);
+      historialRef.current = nextHistorial;
+      if (conversacionActivaId !== nextActiva) {
+        setConversacionActivaId(nextActiva);
+      }
+      if (documentoEnfocadoId !== nextDocId) {
+        setDocumentoEnfocadoId(nextDocId);
+      }
+      if (documentoEnfocadoId === documentoId) {
+        setPanelDocumentoAbierto(false);
+        setPanelDocumentoExpandido(false);
+        setAbrirViewerEnEdicion(false);
+      }
+
+      setSyncStatus('synced');
+      setAvisoExito(`Documento "${titulo}" eliminado correctamente.`);
+      setTimeout(() => setAvisoExito(null), 3500);
+      return { ok: true };
+    } catch (error) {
+      const msg =
+        error instanceof Error
+          ? error.message
+          : 'No se pudo eliminar el documento en tu cuenta.';
+      setSyncStatus('error');
+      setSyncError(msg);
+      setErrorNotificacion(msg);
+      return { ok: false, error: msg };
     }
   };
 
@@ -1691,19 +1813,6 @@ export default function PlanificadorCurricularPage() {
       return;
     }
     if (nivel === 'Inicial') {
-      setModalConfiguradorAbierto(false);
-      if (cicloInicial === 'I') {
-        setModalPlanificacionContextoAbierto(true);
-      } else {
-        setTipoInicialJardin(
-          tareaEnfoqueModal === 'unidad'
-            ? 'UNIDAD'
-            : tareaEnfoqueModal === 'sesion'
-              ? 'SESION'
-              : 'PCA'
-        );
-        setModalInicialJardinAbierto(true);
-      }
       return;
     }
 
@@ -1725,10 +1834,12 @@ export default function PlanificadorCurricularPage() {
       contexto:
         contexto.trim() ||
         'Contexto escolar urbano-comunitario con participación activa de las familias y saberes locales.',
-      institucion: institucion.trim() || 'I.E. N.° 1145 República de Colombia',
+      institucion:
+        institucion.trim() ||
+        (nivel === 'Primaria' ? 'I.E. N.° 1145 República de Colombia' : 'Institución Educativa'),
       dre: dre.trim() || 'DRE Lima Metropolitana',
-      ugel: ugel.trim() || 'UGEL 05',
-      docente: docente.trim() || 'Docente de Aula de Educación Primaria',
+      ugel: ugel.trim() || 'UGEL correspondiente',
+      docente: docente.trim() || `Docente de Educación ${nivel}`,
       director: director.trim() || 'Director(a) de la I.E.',
       ...(seleccionCurricular ? { seleccionCurricular } : {}),
       ...(tipoGeneracion !== 'PCA' ? { tituloPersonalizado: detallesDocumento.titulo, detallesDocumento } : {}),
@@ -1737,6 +1848,15 @@ export default function PlanificadorCurricularPage() {
     try {
       const docPCA = await invocarMotorCurricularAPI(payloadBase);
       docPCA.nivelEducativo = nivel;
+      if (nivel === 'Primaria' && seleccionCurricular) {
+        docPCA.seleccionCurricular = seleccionCurricular;
+      }
+      if (tipoGeneracion === 'UNIDAD' && !docPCA.unidadNumero) {
+        docPCA.unidadNumero = 1;
+      }
+      if (tipoGeneracion === 'SESION' && !docPCA.sesionNumero) {
+        docPCA.sesionNumero = 1;
+      }
       const nuevoProyectoId = `proj-${tipoGeneracion.toLowerCase()}-${Date.now()}`;
       const horaActual = new Date().toLocaleTimeString('es-PE', {
         hour: '2-digit',
@@ -1929,6 +2049,12 @@ export default function PlanificadorCurricularPage() {
       const docJardin = json.documento as DocumentoCurricularCNEB;
       docJardin.nivelEducativo = 'Inicial';
       docJardin.tipoDocumento = payload.tipoDocumento;
+      if (payload.tipoDocumento === 'UNIDAD' && !docJardin.unidadNumero) {
+        docJardin.unidadNumero = 1;
+      }
+      if (payload.tipoDocumento === 'SESION' && !docJardin.sesionNumero) {
+        docJardin.sesionNumero = 1;
+      }
 
       const nuevoProyectoId = `proj-jardin-${payload.tipoDocumento.toLowerCase()}-${Date.now()}`;
       const horaActual = new Date().toLocaleTimeString('es-PE', {
@@ -1961,12 +2087,13 @@ export default function PlanificadorCurricularPage() {
         contenidoTexto: `Generar ${payload.tipoDocumento} para ${payload.area} (${payload.edad} — Inicial · Ciclo II).`,
         fecha: `Hoy, ${horaActual}`,
       };
+      const advertenciasDocente = filtrarAdvertenciasParaDocente(json.advertencias);
       const msgAsistente: MensajeChatCNEB = {
         id: `msg-a-jar-${Date.now() + 1}`,
         rol: 'assistant',
         contenidoTexto: `Aquí tienes tu ${payload.tipoDocumento} de ${payload.area} para ${payload.edad} (Inicial · Ciclo II - Jardín).${
-          Array.isArray(json.advertencias) && json.advertencias.length > 0
-            ? `\n\nAvisos curriculares:\n- ${json.advertencias.join('\n- ')}`
+          advertenciasDocente.length > 0
+            ? `\n\nAvisos curriculares:\n- ${advertenciasDocente.join('\n- ')}`
             : ''
         }`,
         fecha: `Hoy, ${horaActual}`,
@@ -1989,7 +2116,7 @@ export default function PlanificadorCurricularPage() {
       setConversacionActivaId(nuevoProyectoId);
       setProyectosExpandidos(nextExpandidos);
       setDocumentoEnfocadoId(docJardin.id);
-      setModalInicialJardinAbierto(false);
+      setModalConfiguradorAbierto(false);
       setPanelDocumentoAbierto(true);
       setPanelDocumentoExpandido(true);
       setAsistenteAbierto(false);
@@ -2015,40 +2142,273 @@ export default function PlanificadorCurricularPage() {
     }
   };
 
+  const construirPayloadInicialJardinDerivado = (params: {
+    tipoDocumento: 'UNIDAD' | 'SESION';
+    conv: ConversacionPlanificacion;
+    docOrigen?: DocumentoCurricularCNEB;
+    pcaDoc?: DocumentoCurricularCNEB;
+    unidadNumero: number;
+    sesionNumero?: number;
+    periodoDerivado: string;
+    contextoContinuidadRama: string;
+    detallesDocumento?: JardinPlanningInputV1['detallesDocumento'];
+    instruccionRegeneracion?: string;
+    parentDocumentoId?: string;
+    pcaOrigenId?: string;
+    seleccionOverride?: SeleccionCurricularInicialCicloII | null;
+  }): JardinPlanningInputV1 | null => {
+    const {
+      tipoDocumento,
+      conv,
+      docOrigen,
+      pcaDoc,
+      unidadNumero,
+      sesionNumero,
+      periodoDerivado,
+      contextoContinuidadRama,
+      detallesDocumento,
+      instruccionRegeneracion,
+      parentDocumentoId,
+      pcaOrigenId,
+      seleccionOverride,
+    } = params;
+
+    const infoOrigen = docOrigen?.datosInformativos || pcaDoc?.datosInformativos;
+    const baseParams = conv.parametrosBase;
+    const areaCandidate =
+      seleccionOverride?.areaId ||
+      seleccionOverride?.areaName ||
+      docOrigen?.seleccionCurricularInicial?.areaId ||
+      pcaDoc?.seleccionCurricularInicial?.areaId ||
+      infoOrigen?.areaCurricular ||
+      baseParams.area ||
+      '';
+    const gradoCandidate =
+      seleccionOverride?.age ||
+      docOrigen?.seleccionCurricularInicial?.age ||
+      pcaDoc?.seleccionCurricularInicial?.age ||
+      infoOrigen?.gradoYSeccion ||
+      baseParams.grado ||
+      '4 años';
+
+    const selExistente =
+      seleccionOverride ||
+      extraerAlineacionHeredadaInicial({
+        nivelObjetivo: 'Inicial',
+        areaObjetivo: areaCandidate,
+        gradoObjetivo: gradoCandidate,
+        docOrigen,
+        pcaDoc,
+      });
+
+    const edadNorm =
+      selExistente?.age ||
+      normalizeInicialCycleIIAge(gradoCandidate) ||
+      '4 años';
+
+    const areaObj = getInicialAreaByIdOrName('II', areaCandidate);
+    if (!areaObj) return null;
+
+    const meta = getInicialCatalogRefMeta();
+    let seleccionCurricularInicial = selExistente;
+    if (!seleccionCurricularInicial || seleccionCurricularInicial.competencies.length === 0) {
+      const catII = getInicialCatalog('II');
+      const compsArea = catII.competencies.filter((c) => c.areaId === areaObj.id);
+      if (compsArea.length === 0) return null;
+      seleccionCurricularInicial = {
+        catalogId: 'CNEB-INICIAL',
+        catalogVersion: meta.catalogVersion,
+        catalogStatus: meta.status,
+        cycle: 'II',
+        service: 'Jardín',
+        age: edadNorm,
+        areaId: areaObj.id,
+        areaName: areaObj.name,
+        competencies: compsArea.slice(0, 2).map((comp) => {
+          const perfs = getInicialPerformancesByAge(comp.id, edadNorm);
+          const abs = getInicialPerformanceAbsences(comp.id, edadNorm);
+          return {
+            catalogId: 'CNEB-INICIAL',
+            catalogVersion: meta.catalogVersion,
+            cycle: 'II',
+            areaId: areaObj.id,
+            competencyId: comp.id,
+            competencyName: comp.name,
+            age: edadNorm,
+            capacities: comp.capacities.map((c) => c.name),
+            standardText: comp.standard?.text ?? null,
+            performances: perfs.map((p) => ({
+              text: p.text,
+              ...(p.example ? { example: p.example } : {}),
+              ...(p.printedPage ? { printedPage: p.printedPage } : {}),
+              ...(p.pdfPage !== undefined ? { pdfPage: p.pdfPage } : {}),
+            })),
+            ...(perfs.length === 0 && abs[0]?.note ? { sourceAbsenceNote: abs[0].note } : {}),
+          };
+        }),
+        transversalCompetencyIds: [],
+      };
+    }
+
+    const contextoRaw =
+      baseParams.contexto?.trim() ||
+      docOrigen?.situacionSignificativa?.contextoReal?.trim() ||
+      pcaDoc?.situacionSignificativa?.contextoReal?.trim() ||
+      'Contexto del aula de Educación Inicial Ciclo II (Jardín) con sectores de juego y participación familiar.';
+    const necesidadesRaw =
+      baseParams.diagnostico?.trim() ||
+      docOrigen?.descripcionGeneralYCaracterizacion?.trim() ||
+      pcaDoc?.descripcionGeneralYCaracterizacion?.trim() ||
+      'Necesidades de aprendizaje observadas en el grupo de Jardín respetando ritmos individuales.';
+
+    return {
+      tipoDocumento,
+      nivel: 'Inicial',
+      ciclo: 'II',
+      servicio: 'Jardín',
+      edad: seleccionCurricularInicial.age,
+      areaId: seleccionCurricularInicial.areaId,
+      area: seleccionCurricularInicial.areaName,
+      periodo: periodoDerivado.trim().length >= 3 ? periodoDerivado.trim() : baseParams.periodo || 'Año lectivo en curso',
+      contexto: contextoRaw.length >= 15 ? contextoRaw : `${contextoRaw} (aula de Jardín)`,
+      necesidadesAprendizaje: necesidadesRaw.length >= 15 ? necesidadesRaw : `${necesidadesRaw} (grupo Ciclo II)`,
+      institucion: infoOrigen?.institucionEducativa || baseParams.institucion || 'I.E.I. de Educación Inicial',
+      dre: infoOrigen?.dre || baseParams.dre || 'DRE correspondiente',
+      ugel: infoOrigen?.ugel || baseParams.ugel || 'UGEL correspondiente',
+      docente: infoOrigen?.docenteResponsable || baseParams.docente || 'Docente de aula',
+      director: infoOrigen?.directorIE || baseParams.director || 'Dirección de la I.E.I.',
+      seleccionCurricularInicial,
+      ...(detallesDocumento ? { detallesDocumento } : {}),
+      ...(instruccionRegeneracion ? { instruccionRegeneracion } : {}),
+      unidadNumero,
+      ...(sesionNumero ? { sesionNumero } : {}),
+      ...(parentDocumentoId ? { parentDocumentoId } : {}),
+      ...(pcaOrigenId ? { pcaOrigenId } : {}),
+      contextoContinuidadRama,
+    };
+  };
+
+  const abrirModalHerenciaCurricular = (params: {
+    modo: 'UNIDAD_DESDE_PCA' | 'SESION_DESDE_UNIDAD';
+    conv: ConversacionPlanificacion;
+    unidadNumero: number;
+    sesionNumero?: number;
+  }) => {
+    const { modo, conv, unidadNumero, sesionNumero } = params;
+    const { pcaDoc, unidadExistente } = construirContextoContinuidadDeRama(
+      conv,
+      unidadNumero,
+      sesionNumero
+    );
+    const docOrigen = modo === 'SESION_DESDE_UNIDAD' ? unidadExistente || pcaDoc : pcaDoc;
+    const nivelOrigen = normalizeLevel(
+      docOrigen?.nivelEducativo || conv.parametrosBase.nivel || 'Primaria'
+    );
+    const gradoOrigen =
+      docOrigen?.datosInformativos?.gradoYSeccion ||
+      conv.parametrosBase.grado ||
+      (nivelOrigen === 'Inicial' ? '4 años de Inicial' : nivelOrigen === 'Secundaria' ? '1.° de Secundaria' : '1.° de Primaria');
+    const areaOrigen =
+      docOrigen?.datosInformativos?.areaCurricular ||
+      conv.parametrosBase.area ||
+      'Personal Social';
+    const gradoModal =
+      nivelOrigen === 'Inicial'
+        ? `${normalizeInicialCycleIIAge(gradoOrigen) || '4 años'} de Inicial`
+        : gradoOrigen;
+
+    const seleccionPrimaria =
+      nivelOrigen === 'Primaria'
+        ? extraerAlineacionHeredadaPrimaria({
+            nivelObjetivo: 'Primaria',
+            areaObjetivo: areaOrigen,
+            gradoObjetivo: gradoOrigen,
+            docOrigen,
+            pcaDoc,
+            seleccionBase: conv.parametrosBase.seleccionCurricular,
+          })
+        : null;
+    const seleccionInicial =
+      nivelOrigen === 'Inicial'
+        ? extraerAlineacionHeredadaInicial({
+            nivelObjetivo: 'Inicial',
+            areaObjetivo: areaOrigen,
+            gradoObjetivo: gradoOrigen,
+            docOrigen,
+            pcaDoc,
+          })
+        : null;
+
+    const ctx: ContextoHeredadoConfigurador = {
+      modo,
+      proyectoId: conv.id,
+      unidadNumero,
+      ...(sesionNumero ? { sesionNumero } : {}),
+      tituloOrigen:
+        docOrigen?.tituloDocumento ||
+        conv.tituloSidebar ||
+        (modo === 'SESION_DESDE_UNIDAD' ? `Unidad Didáctica ${unidadNumero}` : 'Planificación Curricular Anual'),
+      nivel: nivelOrigen,
+      grado: gradoModal,
+      area: seleccionPrimaria?.areaName || seleccionInicial?.areaName || areaOrigen,
+      periodo: docOrigen?.datosInformativos?.periodoLectivo || conv.parametrosBase.periodo || '',
+      institucion: docOrigen?.datosInformativos?.institucionEducativa || conv.parametrosBase.institucion || '',
+      ugel: docOrigen?.datosInformativos?.ugel || conv.parametrosBase.ugel || '',
+      docente: docOrigen?.datosInformativos?.docenteResponsable || conv.parametrosBase.docente || '',
+      dre: docOrigen?.datosInformativos?.dre || conv.parametrosBase.dre || '',
+      director: docOrigen?.datosInformativos?.directorIE || conv.parametrosBase.director || '',
+      diagnostico: conv.parametrosBase.diagnostico || '',
+      contexto: conv.parametrosBase.contexto || '',
+      parentDocumentoId: modo === 'SESION_DESDE_UNIDAD' ? unidadExistente?.id || pcaDoc?.id : pcaDoc?.id,
+      pcaOrigenId: pcaDoc?.id || unidadExistente?.pcaOrigenId,
+      seleccionPrimaria,
+      seleccionInicial,
+    };
+
+    setNivel(nivelOrigen);
+    setGrado(gradoModal);
+    setArea(ctx.area);
+    setTareaEnfoqueModal(modo === 'UNIDAD_DESDE_PCA' ? 'unidad' : 'sesion');
+    setContextoHeredadoModal(ctx);
+    setModalConfiguradorAbierto(true);
+  };
+
   /**
    * Generar o Regenerar in-place una Unidad Didáctica específica (1 a 8)
-   * usando la Matriz Maestra PCA y el contexto de unidades previas.
+   * a partir de la Matriz Maestra PCA, permitiendo ajustar competencias compatibles.
    */
   const handleGenerarORegenerarUnidad = async (
     unidadNumero: number,
     instruccionOpcional?: string,
-    preservacion?: ContextoPreservacionDocumento
+    preservacion?: ContextoPreservacionDocumento,
+    proyectoOverride?: ConversacionPlanificacion,
+    seleccionOverride?: {
+      seleccionPrimaria?: SeleccionCurricularPrimaria | null;
+      seleccionInicial?: SeleccionCurricularInicialCicloII | null;
+    }
   ): Promise<boolean> => {
-    if (!conversacionActiva) return false;
+    const convObjetivo = proyectoOverride || conversacionActiva;
+    if (!convObjetivo) return false;
     if (bloqueoRetroalimentacionActivo) {
       mostrarAvisoBloqueoRetroalimentacion();
       return false;
     }
-    if (isGenerating) {
+    const lockKey = `${convObjetivo.id}:U${unidadNumero}`;
+    if (isGenerating || generacionRamaEnCursoRef.current.has(lockKey)) {
       mostrarAvisoBloqueoMultitarea();
       return false;
     }
-    if (conversacionActiva.parametrosBase.nivel === 'Inicial') {
+
+    const esCuna =
+      convObjetivo.parametrosBase.tipoDocumento === 'PLANIFICACION_CONTEXTO' ||
+      /ciclo\s*i\b|cuna/i.test(String(convObjetivo.parametrosBase.grado || ''));
+    if (esCuna) {
       setNivel('Inicial');
-      const esCuna =
-        conversacionActiva.parametrosBase.tipoDocumento === 'PLANIFICACION_CONTEXTO' ||
-        /ciclo\s*i\b|cuna/i.test(String(conversacionActiva.parametrosBase.grado || ''));
-      if (esCuna) {
-        setCicloInicial('I');
-        setModalPlanificacionContextoAbierto(true);
-      } else {
-        setCicloInicial('II');
-        setTipoInicialJardin('UNIDAD');
-        setModalInicialJardinAbierto(true);
-      }
+      setModalPlanificacionContextoAbierto(true);
       return false;
     }
 
+    generacionRamaEnCursoRef.current.add(lockKey);
     setModalGeneracionRama(true);
     setIsGenerating(true);
     setErrorNotificacion(null);
@@ -2057,9 +2417,19 @@ export default function PlanificadorCurricularPage() {
     );
 
     const { pcaDoc, unidadExistente, itemUnidadEnPCA, contextoContinuidadRama } =
-      construirContextoContinuidadDeRama(conversacionActiva, unidadNumero);
+      construirContextoContinuidadDeRama(convObjetivo, unidadNumero);
 
     const esRegeneracion = Boolean(unidadExistente);
+    if (!esRegeneracion && !instruccionOpcional && !preservacion && !seleccionOverride && pcaDoc) {
+      abrirModalHerenciaCurricular({
+        modo: 'UNIDAD_DESDE_PCA',
+        conv: convObjetivo,
+        unidadNumero,
+      });
+      return true;
+    }
+    const esInicialCicloII =
+      (pcaDoc?.nivelEducativo || unidadExistente?.nivelEducativo || convObjetivo.parametrosBase.nivel) === 'Inicial';
     const horaActual = new Date().toLocaleTimeString('es-PE', {
       hour: '2-digit',
       minute: '2-digit',
@@ -2081,47 +2451,118 @@ export default function PlanificadorCurricularPage() {
 
     setHistorial((prev) =>
       prev.map((c) =>
-        c.id === conversacionActiva.id
+        c.id === convObjetivo.id
           ? { ...c, mensajes: [...c.mensajes, msgUsuario] }
           : c
       )
     );
 
     try {
-      const payloadDerivado: ParametrosPlanificacionCNEB = {
-        ...conversacionActiva.parametrosBase,
-        tipoDocumento: 'UNIDAD',
-        unidadNumero,
-        periodo: itemUnidadEnPCA
-          ? `${itemUnidadEnPCA.faseOMomento} — Unidad Didáctica ${unidadNumero} (${itemUnidadEnPCA.duracion})`
-          : `Unidad Didáctica ${unidadNumero} (4 a 5 semanas)`,
-        sesionesSugeridasContexto: itemUnidadEnPCA?.sesionesSugeridas,
-        contextoContinuidadRama,
-        instruccionRegeneracion: esRegeneracion
-          ? instruccionOpcional ||
-            `Actualizar y profundizar la Unidad Didáctica ${unidadNumero} manteniendo coherencia con la PCA.`
-          : undefined,
-        tituloPersonalizado: itemUnidadEnPCA
-          ? `Unidad Didáctica N.° ${unidadNumero}: ${itemUnidadEnPCA.titulo}. Propósito: ${
-              itemUnidadEnPCA.proposito || itemUnidadEnPCA.actividadesEstrategicas.join(' ')
-            }. Producto integrador: ${itemUnidadEnPCA.productoOEvidencia}. ${
-              instruccionOpcional || ''
-            }`
-          : `Unidad Didáctica N.° ${unidadNumero}. ${instruccionOpcional || ''}`,
-      };
+      const parentId = pcaDoc?.id || unidadExistente?.parentDocumentoId;
+      const pcaOrigenId = pcaDoc?.id || unidadExistente?.pcaOrigenId;
+      const periodoUnidad = itemUnidadEnPCA
+        ? `${itemUnidadEnPCA.faseOMomento} — Unidad Didáctica ${unidadNumero} (${itemUnidadEnPCA.duracion})`
+        : `Unidad Didáctica ${unidadNumero}`;
 
-      const nuevoDoc = await invocarMotorCurricularAPI(payloadDerivado);
+      let nuevoDoc: DocumentoCurricularCNEB;
+
+      if (esInicialCicloII) {
+        const payloadInicial = construirPayloadInicialJardinDerivado({
+          tipoDocumento: 'UNIDAD',
+          conv: convObjetivo,
+          docOrigen: unidadExistente || pcaDoc,
+          pcaDoc,
+          unidadNumero,
+          periodoDerivado: periodoUnidad,
+          contextoContinuidadRama,
+          parentDocumentoId: parentId,
+          pcaOrigenId,
+          seleccionOverride: seleccionOverride?.seleccionInicial ?? null,
+          instruccionRegeneracion: esRegeneracion
+            ? instruccionOpcional || `Actualizar la Unidad Didáctica ${unidadNumero} manteniendo coherencia con la PCA.`
+            : instruccionOpcional,
+          detallesDocumento: {
+            titulo: itemUnidadEnPCA?.titulo || `Unidad Didáctica ${unidadNumero}`,
+            duracion: itemUnidadEnPCA?.duracion || '3 a 4 semanas',
+            proposito: itemUnidadEnPCA?.proposito || itemUnidadEnPCA?.actividadesEstrategicas.join(' '),
+            producto: itemUnidadEnPCA?.productoOEvidencia,
+            situacionSignificativa: pcaDoc?.situacionSignificativa?.contextoReal,
+          },
+        });
+        if (!payloadInicial) {
+          throw new Error('No se encontró la estructura curricular CNEB-INICIAL Ciclo II para generar la Unidad.');
+        }
+        const response = await fetch('/api/generar-documento', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          credentials: 'include',
+          body: JSON.stringify(payloadInicial),
+        });
+        const json = await response.json().catch(() => ({}));
+        if (!response.ok || !json?.ok || !json?.documento) {
+          throw new Error(
+            json?.detalles?.join(' · ') ||
+              json?.error ||
+              'No se pudo generar la Unidad Didáctica de Inicial Ciclo II.'
+          );
+        }
+        nuevoDoc = json.documento as DocumentoCurricularCNEB;
+        nuevoDoc.nivelEducativo = 'Inicial';
+        nuevoDoc.tipoDocumento = 'UNIDAD';
+      } else {
+        const seleccionPrimUnidad =
+          seleccionOverride?.seleccionPrimaria !== undefined
+            ? seleccionOverride.seleccionPrimaria
+            : extraerAlineacionHeredadaPrimaria({
+                nivelObjetivo: normalizeLevel(convObjetivo.parametrosBase.nivel || 'Primaria'),
+                areaObjetivo: convObjetivo.parametrosBase.area || '',
+                gradoObjetivo: convObjetivo.parametrosBase.grado || '',
+                docOrigen: unidadExistente || pcaDoc,
+                pcaDoc,
+                seleccionBase: convObjetivo.parametrosBase.seleccionCurricular,
+              });
+        const payloadDerivado: ParametrosPlanificacionCNEB = {
+          ...convObjetivo.parametrosBase,
+          tipoDocumento: 'UNIDAD',
+          unidadNumero,
+          periodo: periodoUnidad,
+          sesionesSugeridasContexto: itemUnidadEnPCA?.sesionesSugeridas,
+          contextoContinuidadRama,
+          ...(seleccionPrimUnidad ? { seleccionCurricular: seleccionPrimUnidad } : {}),
+          instruccionRegeneracion: esRegeneracion
+            ? instruccionOpcional ||
+              `Actualizar y profundizar la Unidad Didáctica ${unidadNumero} manteniendo coherencia con la PCA.`
+            : undefined,
+          tituloPersonalizado: itemUnidadEnPCA
+            ? `Unidad Didáctica N.° ${unidadNumero}: ${itemUnidadEnPCA.titulo}. Propósito: ${
+                itemUnidadEnPCA.proposito || itemUnidadEnPCA.actividadesEstrategicas.join(' ')
+              }. Producto integrador: ${itemUnidadEnPCA.productoOEvidencia}. ${
+                instruccionOpcional || ''
+              }`
+            : `Unidad Didáctica N.° ${unidadNumero}. ${instruccionOpcional || ''}`,
+        };
+
+        nuevoDoc = await invocarMotorCurricularAPI(payloadDerivado);
+        if (seleccionPrimUnidad) {
+          nuevoDoc.seleccionCurricular = seleccionPrimUnidad;
+        }
+      }
+
       const { documento: docPreservado } = preservarEdicionesManuales(nuevoDoc, preservacion);
       const docFinal: DocumentoCurricularCNEB = {
         ...docPreservado,
         id: unidadExistente ? unidadExistente.id : nuevoDoc.id,
+        nivelEducativo:
+          docPreservado.nivelEducativo || convObjetivo.parametrosBase.nivel || 'Primaria',
         unidadNumero,
+        ...(parentId ? { parentDocumentoId: parentId } : {}),
+        ...(pcaOrigenId ? { pcaOrigenId } : {}),
       };
 
       const fechaISO = new Date().toISOString();
       let proyectoUnidadActualizado: ConversacionPlanificacion | null = null;
       const nextHistorial = historialRef.current.map((c) => {
-        if (c.id !== conversacionActiva.id) return c;
+        if (c.id !== convObjetivo.id) return c;
 
         if (esRegeneracion && unidadExistente) {
           const mensajesActualizados = c.mensajes.map((m) =>
@@ -2131,6 +2572,7 @@ export default function PlanificadorCurricularPage() {
                   contenidoTexto: `Aquí tienes la Unidad Didáctica ${unidadNumero} actualizada con los ajustes solicitados.`,
                   fecha: `Hoy, ${horaActual}`,
                   documento: docFinal,
+                  ...(parentId ? { parentDocumentoId: parentId } : {}),
                 }
               : m
           );
@@ -2148,7 +2590,7 @@ export default function PlanificadorCurricularPage() {
             contenidoTexto: `Aquí tienes la Unidad Didáctica ${unidadNumero} articulada con tu Proyecto PCA. Cuando gustes, puedes continuar generando la Sesión 1 de esta unidad.`,
             fecha: `Hoy, ${horaActual}`,
             documento: docFinal,
-            parentDocumentoId: pcaDoc?.id,
+            parentDocumentoId: parentId,
             etiquetaRama: `Unidad Didáctica ${unidadNumero}`,
             unidadNumero,
           };
@@ -2164,6 +2606,7 @@ export default function PlanificadorCurricularPage() {
 
       setHistorial(nextHistorial);
       historialRef.current = nextHistorial;
+      setConversacionActivaId(convObjetivo.id);
       setDocumentoEnfocadoId(docFinal.id);
       setPanelDocumentoAbierto(true);
       setPanelDocumentoExpandido(true);
@@ -2176,7 +2619,7 @@ export default function PlanificadorCurricularPage() {
           doc: docFinal,
           proyecto: proyectoUnidadActualizado,
           nextHistorial,
-          nextConversacionActivaId: conversacionActiva.id,
+          nextConversacionActivaId: convObjetivo.id,
           nextDocumentoEnfocadoId: docFinal.id,
           forceOverwrite: esRegeneracion,
         });
@@ -2187,7 +2630,7 @@ export default function PlanificadorCurricularPage() {
       setProgresoGeneracionTexto(null);
       setHistorial((prev) =>
         prev.map((c) =>
-          c.id === conversacionActiva.id
+          c.id === convObjetivo.id
             ? { ...c, mensajes: c.mensajes.filter((m) => m.id !== msgUsuarioId) }
             : c
         )
@@ -2197,6 +2640,7 @@ export default function PlanificadorCurricularPage() {
       setErrorNotificacion(msgError);
       return false;
     } finally {
+      generacionRamaEnCursoRef.current.delete(lockKey);
       setIsGenerating(false);
       setProgresoGeneracionTexto(null);
       setModalGeneracionRama(false);
@@ -2204,40 +2648,42 @@ export default function PlanificadorCurricularPage() {
   };
 
   /**
-   * Generar o Regenerar in-place una Sesión de Aprendizaje X perteneciente a la Unidad N,
-   * inyectando el contexto de la Unidad padre y las Sesiones previas (1..X-1).
+   * Generar o Regenerar in-place una Sesión de Aprendizaje X perteneciente a la Unidad N
+   * (sea Unidad derivada de PCA o Unidad independiente), sin reabrir el configurador.
    */
   const handleGenerarORegenerarSesion = async (
     unidadNumero: number,
     sesionNumero: number,
     instruccionOpcional?: string,
-    preservacion?: ContextoPreservacionDocumento
+    preservacion?: ContextoPreservacionDocumento,
+    proyectoOverride?: ConversacionPlanificacion,
+    seleccionOverride?: {
+      seleccionPrimaria?: SeleccionCurricularPrimaria | null;
+      seleccionInicial?: SeleccionCurricularInicialCicloII | null;
+    }
   ): Promise<boolean> => {
-    if (!conversacionActiva) return false;
+    const convObjetivo = proyectoOverride || conversacionActiva;
+    if (!convObjetivo) return false;
     if (bloqueoRetroalimentacionActivo) {
       mostrarAvisoBloqueoRetroalimentacion();
       return false;
     }
-    if (isGenerating) {
+    const lockKey = `${convObjetivo.id}:U${unidadNumero}:S${sesionNumero}`;
+    if (isGenerating || generacionRamaEnCursoRef.current.has(lockKey)) {
       mostrarAvisoBloqueoMultitarea();
       return false;
     }
-    if (conversacionActiva.parametrosBase.nivel === 'Inicial') {
+
+    const esCuna =
+      convObjetivo.parametrosBase.tipoDocumento === 'PLANIFICACION_CONTEXTO' ||
+      /ciclo\s*i\b|cuna/i.test(String(convObjetivo.parametrosBase.grado || ''));
+    if (esCuna) {
       setNivel('Inicial');
-      const esCuna =
-        conversacionActiva.parametrosBase.tipoDocumento === 'PLANIFICACION_CONTEXTO' ||
-        /ciclo\s*i\b|cuna/i.test(String(conversacionActiva.parametrosBase.grado || ''));
-      if (esCuna) {
-        setCicloInicial('I');
-        setModalPlanificacionContextoAbierto(true);
-      } else {
-        setCicloInicial('II');
-        setTipoInicialJardin('SESION');
-        setModalInicialJardinAbierto(true);
-      }
+      setModalPlanificacionContextoAbierto(true);
       return false;
     }
 
+    generacionRamaEnCursoRef.current.add(lockKey);
     setModalGeneracionRama(true);
     setIsGenerating(true);
     setErrorNotificacion(null);
@@ -2245,7 +2691,7 @@ export default function PlanificadorCurricularPage() {
       `Diseñando la Sesión de Aprendizaje ${sesionNumero} (Unidad ${unidadNumero}) con momentos de Inicio, Desarrollo y Cierre...`
     );
 
-    const arbol = construirArbolDeRamas(conversacionActiva);
+    const arbol = construirArbolDeRamas(convObjetivo);
     const nodoUnidad = arbol.unidades.find((u) => u.unidadNumero === unidadNumero);
     const sesionExistente = nodoUnidad?.sesionesHijas.find(
       (s) => s.sesionNumero === sesionNumero
@@ -2258,9 +2704,20 @@ export default function PlanificadorCurricularPage() {
       sesionSugeridaActual,
       contextoContinuidadRama,
       matrizCurricularUnidadPadre,
-    } = construirContextoContinuidadDeRama(conversacionActiva, unidadNumero, sesionNumero);
+    } = construirContextoContinuidadDeRama(convObjetivo, unidadNumero, sesionNumero);
 
     const esRegeneracion = Boolean(sesionExistente);
+    if (!esRegeneracion && !instruccionOpcional && !preservacion && !seleccionOverride && (unidadExistente || pcaDoc)) {
+      abrirModalHerenciaCurricular({
+        modo: 'SESION_DESDE_UNIDAD',
+        conv: convObjetivo,
+        unidadNumero,
+        sesionNumero,
+      });
+      return true;
+    }
+    const esInicialCicloII =
+      (unidadExistente?.nivelEducativo || pcaDoc?.nivelEducativo || convObjetivo.parametrosBase.nivel) === 'Inicial';
     const horaActual = new Date().toLocaleTimeString('es-PE', {
       hour: '2-digit',
       minute: '2-digit',
@@ -2282,50 +2739,122 @@ export default function PlanificadorCurricularPage() {
 
     setHistorial((prev) =>
       prev.map((c) =>
-        c.id === conversacionActiva.id
+        c.id === convObjetivo.id
           ? { ...c, mensajes: [...c.mensajes, msgUsuario] }
           : c
       )
     );
 
     try {
-      const payloadDerivado: ParametrosPlanificacionCNEB = {
-        ...conversacionActiva.parametrosBase,
-        tipoDocumento: 'SESION',
-        unidadNumero,
-        sesionNumero,
-        periodo: `Unidad ${unidadNumero} — Sesión ${sesionNumero} (${
-          sesionSugeridaActual?.duracion || '90 minutos'
-        })`,
-        contextoContinuidadRama,
-        matrizCurricularUnidadPadre,
-        instruccionRegeneracion: esRegeneracion
-          ? instruccionOpcional ||
-            `Reajustar la Sesión ${sesionNumero} de la Unidad ${unidadNumero} fortaleciendo los procesos didácticos.`
-          : undefined,
-        tituloPersonalizado: `Sesión de Aprendizaje N.° ${sesionNumero} de la Unidad Didáctica ${unidadNumero} ("${
-          unidadExistente?.tituloDocumento || itemUnidadEnPCA?.titulo || `Unidad ${unidadNumero}`
-        }"). ${
-          sesionSugeridaActual
-            ? `Título sugerido en catálogo: "${sesionSugeridaActual.titulo}". Propósito específico de la sesión: "${sesionSugeridaActual.proposito}". Duración: ${sesionSugeridaActual.duracion}.`
-            : ''
-        } ${instruccionOpcional || ''}`,
-      };
-
-      const nuevoDoc = await invocarMotorCurricularAPI(payloadDerivado);
-      const { documento: docPreservado } = preservarEdicionesManuales(nuevoDoc, preservacion);
       const parentId = unidadExistente?.id || pcaDoc?.id;
+      const pcaOrigenId = pcaDoc?.id || unidadExistente?.pcaOrigenId;
+      const periodoSesion = `Unidad ${unidadNumero} — Sesión ${sesionNumero} (${
+        sesionSugeridaActual?.duracion || (esInicialCicloII ? '45 minutos' : '90 minutos')
+      })`;
+
+      let nuevoDoc: DocumentoCurricularCNEB;
+
+      if (esInicialCicloII) {
+        const payloadInicial = construirPayloadInicialJardinDerivado({
+          tipoDocumento: 'SESION',
+          conv: convObjetivo,
+          docOrigen: unidadExistente || pcaDoc,
+          pcaDoc,
+          unidadNumero,
+          sesionNumero,
+          periodoDerivado: periodoSesion,
+          contextoContinuidadRama,
+          parentDocumentoId: parentId,
+          pcaOrigenId,
+          seleccionOverride: seleccionOverride?.seleccionInicial ?? null,
+          instruccionRegeneracion: esRegeneracion
+            ? instruccionOpcional || `Reajustar la Sesión ${sesionNumero} de la Unidad ${unidadNumero}.`
+            : instruccionOpcional,
+          detallesDocumento: {
+            titulo: sesionSugeridaActual?.titulo || `Sesión de Aprendizaje ${sesionNumero} (Unidad ${unidadNumero})`,
+            duracion: sesionSugeridaActual?.duracion || '45 minutos',
+            proposito: sesionSugeridaActual?.proposito || unidadExistente?.situacionSignificativa?.retoPedagogico,
+            situacionSignificativa: unidadExistente?.situacionSignificativa?.contextoReal,
+            evidencia: unidadExistente?.propositosAprendizaje?.[0]?.evidenciaAprendizaje,
+            instrumento: unidadExistente?.propositosAprendizaje?.[0]?.instrumentoEvaluacion,
+          },
+        });
+        if (!payloadInicial) {
+          throw new Error('No se encontró la estructura curricular CNEB-INICIAL Ciclo II para generar la Sesión.');
+        }
+        const response = await fetch('/api/generar-documento', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          credentials: 'include',
+          body: JSON.stringify(payloadInicial),
+        });
+        const json = await response.json().catch(() => ({}));
+        if (!response.ok || !json?.ok || !json?.documento) {
+          throw new Error(
+            json?.detalles?.join(' · ') ||
+              json?.error ||
+              'No se pudo generar la Sesión de Aprendizaje de Inicial Ciclo II.'
+          );
+        }
+        nuevoDoc = json.documento as DocumentoCurricularCNEB;
+        nuevoDoc.nivelEducativo = 'Inicial';
+        nuevoDoc.tipoDocumento = 'SESION';
+      } else {
+        const seleccionPrimSesion =
+          seleccionOverride?.seleccionPrimaria !== undefined
+            ? seleccionOverride.seleccionPrimaria
+            : extraerAlineacionHeredadaPrimaria({
+                nivelObjetivo: normalizeLevel(convObjetivo.parametrosBase.nivel || 'Primaria'),
+                areaObjetivo: unidadExistente?.datosInformativos?.areaCurricular || convObjetivo.parametrosBase.area || '',
+                gradoObjetivo: unidadExistente?.datosInformativos?.gradoYSeccion || convObjetivo.parametrosBase.grado || '',
+                docOrigen: unidadExistente || pcaDoc,
+                pcaDoc,
+                seleccionBase: convObjetivo.parametrosBase.seleccionCurricular,
+              });
+        const payloadDerivado: ParametrosPlanificacionCNEB = {
+          ...convObjetivo.parametrosBase,
+          tipoDocumento: 'SESION',
+          unidadNumero,
+          sesionNumero,
+          periodo: periodoSesion,
+          contextoContinuidadRama,
+          matrizCurricularUnidadPadre,
+          ...(seleccionPrimSesion ? { seleccionCurricular: seleccionPrimSesion } : {}),
+          instruccionRegeneracion: esRegeneracion
+            ? instruccionOpcional ||
+              `Reajustar la Sesión ${sesionNumero} de la Unidad ${unidadNumero} fortaleciendo los procesos didácticos.`
+            : undefined,
+          tituloPersonalizado: `Sesión de Aprendizaje N.° ${sesionNumero} de la Unidad Didáctica ${unidadNumero} ("${
+            unidadExistente?.tituloDocumento || itemUnidadEnPCA?.titulo || `Unidad ${unidadNumero}`
+          }"). ${
+            sesionSugeridaActual
+              ? `Título sugerido en catálogo: "${sesionSugeridaActual.titulo}". Propósito específico de la sesión: "${sesionSugeridaActual.proposito}". Duración: ${sesionSugeridaActual.duracion}.`
+              : ''
+          } ${instruccionOpcional || ''}`,
+        };
+
+        nuevoDoc = await invocarMotorCurricularAPI(payloadDerivado);
+        if (seleccionPrimSesion) {
+          nuevoDoc.seleccionCurricular = seleccionPrimSesion;
+        }
+      }
+
+      const { documento: docPreservado } = preservarEdicionesManuales(nuevoDoc, preservacion);
       const docFinal: DocumentoCurricularCNEB = {
         ...docPreservado,
         id: sesionExistente ? sesionExistente.id : nuevoDoc.id,
+        nivelEducativo:
+          docPreservado.nivelEducativo || convObjetivo.parametrosBase.nivel || 'Primaria',
         unidadNumero,
         sesionNumero,
+        ...(parentId ? { parentDocumentoId: parentId } : {}),
+        ...(pcaOrigenId ? { pcaOrigenId } : {}),
       };
 
       const fechaISO = new Date().toISOString();
       let proyectoSesionActualizado: ConversacionPlanificacion | null = null;
       const nextHistorial = historialRef.current.map((c) => {
-        if (c.id !== conversacionActiva.id) return c;
+        if (c.id !== convObjetivo.id) return c;
 
         if (esRegeneracion && sesionExistente) {
           const mensajesActualizados = c.mensajes.map((m) =>
@@ -2335,6 +2864,7 @@ export default function PlanificadorCurricularPage() {
                   contenidoTexto: `Aquí tienes la Sesión ${sesionNumero} de la Unidad Didáctica ${unidadNumero} actualizada según tus indicaciones.`,
                   fecha: `Hoy, ${horaActual}`,
                   documento: docFinal,
+                  ...(parentId ? { parentDocumentoId: parentId } : {}),
                 }
               : m
           );
@@ -2369,6 +2899,7 @@ export default function PlanificadorCurricularPage() {
 
       setHistorial(nextHistorial);
       historialRef.current = nextHistorial;
+      setConversacionActivaId(convObjetivo.id);
       setDocumentoEnfocadoId(docFinal.id);
       setPanelDocumentoAbierto(true);
       setPanelDocumentoExpandido(true);
@@ -2381,7 +2912,7 @@ export default function PlanificadorCurricularPage() {
           doc: docFinal,
           proyecto: proyectoSesionActualizado,
           nextHistorial,
-          nextConversacionActivaId: conversacionActiva.id,
+          nextConversacionActivaId: convObjetivo.id,
           nextDocumentoEnfocadoId: docFinal.id,
           forceOverwrite: esRegeneracion,
         });
@@ -2392,7 +2923,7 @@ export default function PlanificadorCurricularPage() {
       setProgresoGeneracionTexto(null);
       setHistorial((prev) =>
         prev.map((c) =>
-          c.id === conversacionActiva.id
+          c.id === convObjetivo.id
             ? { ...c, mensajes: c.mensajes.filter((m) => m.id !== msgUsuarioId) }
             : c
         )
@@ -2402,6 +2933,7 @@ export default function PlanificadorCurricularPage() {
       setErrorNotificacion(msgError);
       return false;
     } finally {
+      generacionRamaEnCursoRef.current.delete(lockKey);
       setIsGenerating(false);
       setProgresoGeneracionTexto(null);
       setModalGeneracionRama(false);
@@ -2538,21 +3070,21 @@ export default function PlanificadorCurricularPage() {
     // para que nunca caiga al motor PCA de Primaria.
     if (docActual.tipoDocumento === 'PLANIFICACION_CONTEXTO') {
       setNivel('Inicial');
-      setCicloInicial('I');
       setModalPlanificacionContextoAbierto(true);
       return false;
     }
     if (docActual.nivelEducativo === 'Inicial') {
       setNivel('Inicial');
-      setCicloInicial('II');
-      setTipoInicialJardin(
+      setGrado(docActual.datosInformativos?.gradoYSeccion || '4 años de Inicial');
+      setArea(docActual.datosInformativos?.areaCurricular || 'Personal Social');
+      setTareaEnfoqueModal(
         docActual.tipoDocumento === 'UNIDAD'
-          ? 'UNIDAD'
+          ? 'unidad'
           : docActual.tipoDocumento === 'SESION'
-            ? 'SESION'
-            : 'PCA'
+            ? 'sesion'
+            : 'pca'
       );
-      setModalInicialJardinAbierto(true);
+      setModalConfiguradorAbierto(true);
       return false;
     }
 
@@ -3356,6 +3888,7 @@ export default function PlanificadorCurricularPage() {
                 setPanelDocumentoExpandido(true);
                 setAsistenteAbierto(false);
               }}
+              onEliminarDocumento={handleEliminarDocumento}
               onGenerarUnidad={(proyectoId, unidadNumero) => {
                 if (isGenerating || bloqueoRetroalimentacionActivo) {
                   if (isGenerating) mostrarAvisoBloqueoMultitarea();
@@ -3363,24 +3896,17 @@ export default function PlanificadorCurricularPage() {
                   return;
                 }
                 const proyecto = historialRef.current.find((item) => item.id === proyectoId);
-                if (proyecto?.parametrosBase.nivel === 'Inicial') {
+                if (!proyecto) return;
+                const esCuna =
+                  proyecto.parametrosBase.tipoDocumento === 'PLANIFICACION_CONTEXTO' ||
+                  /ciclo\s*i\b|cuna/i.test(String(proyecto.parametrosBase.grado || ''));
+                if (esCuna) {
                   setNivel('Inicial');
-                  const esCuna =
-                    proyecto.parametrosBase.tipoDocumento === 'PLANIFICACION_CONTEXTO' ||
-                    /ciclo\s*i\b|cuna/i.test(String(proyecto.parametrosBase.grado || ''));
-                  if (esCuna) {
-                    setCicloInicial('I');
-                    setModalPlanificacionContextoAbierto(true);
-                  } else {
-                    setCicloInicial('II');
-                    setTipoInicialJardin('UNIDAD');
-                    setModalInicialJardinAbierto(true);
-                  }
+                  setModalPlanificacionContextoAbierto(true);
                   return;
                 }
-                setModalGeneracionRama(true);
-                setAccionPendienteDesdePlanificaciones({ tipo: 'unidad', proyectoId, unidadNumero });
                 handleSeleccionarProyecto(proyectoId);
+                void handleGenerarORegenerarUnidad(unidadNumero, undefined, undefined, proyecto);
               }}
               onGenerarSesion={(proyectoId, unidadNumero, sesionNumero) => {
                 if (isGenerating || bloqueoRetroalimentacionActivo) {
@@ -3389,24 +3915,17 @@ export default function PlanificadorCurricularPage() {
                   return;
                 }
                 const proyecto = historialRef.current.find((item) => item.id === proyectoId);
-                if (proyecto?.parametrosBase.nivel === 'Inicial') {
+                if (!proyecto) return;
+                const esCuna =
+                  proyecto.parametrosBase.tipoDocumento === 'PLANIFICACION_CONTEXTO' ||
+                  /ciclo\s*i\b|cuna/i.test(String(proyecto.parametrosBase.grado || ''));
+                if (esCuna) {
                   setNivel('Inicial');
-                  const esCuna =
-                    proyecto.parametrosBase.tipoDocumento === 'PLANIFICACION_CONTEXTO' ||
-                    /ciclo\s*i\b|cuna/i.test(String(proyecto.parametrosBase.grado || ''));
-                  if (esCuna) {
-                    setCicloInicial('I');
-                    setModalPlanificacionContextoAbierto(true);
-                  } else {
-                    setCicloInicial('II');
-                    setTipoInicialJardin('SESION');
-                    setModalInicialJardinAbierto(true);
-                  }
+                  setModalPlanificacionContextoAbierto(true);
                   return;
                 }
-                setModalGeneracionRama(true);
-                setAccionPendienteDesdePlanificaciones({ tipo: 'sesion', proyectoId, unidadNumero, sesionNumero });
                 handleSeleccionarProyecto(proyectoId);
+                void handleGenerarORegenerarSesion(unidadNumero, sesionNumero, undefined, undefined, proyecto);
               }}
               onNuevaPlanificacion={handleNuevaPlanificacion}
               onEnviarRetroalimentacion={() => setModalFeedbackAbierto(true)}
@@ -3744,7 +4263,7 @@ export default function PlanificadorCurricularPage() {
                                 + Generar Sesión {sesionActivaBarra + 1}
                               </span>
                             </button>
-                            {unidadActivaBarra < 8 && (
+                            {arbolProyectoActivo.pcaPrincipal && unidadActivaBarra < 8 && (
                               <button
                                 type="button"
                                 aria-disabled={isGenerating || bloqueoRetroalimentacionActivo}
@@ -3787,7 +4306,7 @@ export default function PlanificadorCurricularPage() {
                                 + Generar Sesión 1 de la Unidad {unidadActivaBarra}
                               </span>
                             </button>
-                            {unidadActivaBarra < 8 && (
+                            {arbolProyectoActivo.pcaPrincipal && unidadActivaBarra < 8 && (
                               <button
                                 type="button"
                                 aria-disabled={isGenerating || bloqueoRetroalimentacionActivo}
@@ -4038,29 +4557,25 @@ export default function PlanificadorCurricularPage() {
         abierto={modalConfiguradorAbierto}
         nivel={nivel}
         setNivel={setNivel}
-        onCambiarNivel={(nuevoNivel, tipoActual) => {
+        onCambiarNivel={(nuevoNivel) => {
+          // Mantener el mismo modal, el mismo tipo de documento y todos los datos generales;
+          // actualizar únicamente nivel y opciones curriculares por defecto incompatibles.
           setNivel(nuevoNivel);
-          setGrado(PARAMETROS_INICIALES_POR_DEFECTO.grado);
-          setArea(PARAMETROS_INICIALES_POR_DEFECTO.area);
-          setDiagnostico('');
-          setContexto('');
-          setPeriodo('');
-          setInstitucion('');
-          setUgel('');
-          setDocente('');
-          setDre('');
-          setDirector('');
           if (nuevoNivel === 'Inicial') {
-            setCicloInicial('II');
-            setTipoInicialJardin(tipoActual);
-            setModalConfiguradorAbierto(false);
-            setModalInicialJardinAbierto(true);
-            return;
+            setGrado('4 años de Inicial');
+            setArea('Personal Social');
+          } else if (nuevoNivel === 'Primaria') {
+            setGrado('1.° de Primaria');
+            setArea('Personal Social');
+          } else {
+            setGrado('1.° de Secundaria');
+            setArea('Desarrollo Personal, Ciudadanía y Cívica');
           }
-          if (nuevoNivel === 'Primaria') { setGrado('1.º de Primaria'); setArea('Personal Social'); }
-          else { setGrado('1.º de Secundaria'); setArea('Desarrollo Personal, Ciudadanía y Cívica'); }
         }}
-        onCerrar={() => setModalConfiguradorAbierto(false)}
+        onCerrar={() => {
+          setModalConfiguradorAbierto(false);
+          setContextoHeredadoModal(null);
+        }}
         grado={grado}
         setGrado={setGrado}
         area={area}
@@ -4082,6 +4597,32 @@ export default function PlanificadorCurricularPage() {
         contexto={contexto}
         setContexto={setContexto}
         onSubmit={handleCrearNuevoProyectoPCA}
+        onGenerarInicialJardin={handleGenerarDocumentoInicialJardin}
+        contextoHeredado={contextoHeredadoModal}
+        onConfirmarGeneracionHeredada={async ({ contexto: ctx, seleccionPrimaria, seleccionInicial }) => {
+          const proyecto = historialRef.current.find((item) => item.id === ctx.proyectoId);
+          setModalConfiguradorAbierto(false);
+          setContextoHeredadoModal(null);
+          if (!proyecto) return;
+          if (ctx.modo === 'UNIDAD_DESDE_PCA') {
+            await handleGenerarORegenerarUnidad(
+              ctx.unidadNumero,
+              undefined,
+              undefined,
+              proyecto,
+              { seleccionPrimaria, seleccionInicial }
+            );
+          } else {
+            await handleGenerarORegenerarSesion(
+              ctx.unidadNumero,
+              ctx.sesionNumero ?? 1,
+              undefined,
+              undefined,
+              proyecto,
+              { seleccionPrimaria, seleccionInicial }
+            );
+          }
+        }}
         isGenerating={isGenerating}
         bloqueoRetroalimentacionActivo={bloqueoRetroalimentacionActivo}
         progresoGeneracionTexto={progresoGeneracionTexto}
@@ -4099,15 +4640,6 @@ export default function PlanificadorCurricularPage() {
         onSubmit={handleGenerarPlanificacionContexto}
       />
 
-      {/* MODAL INDEPENDIENTE: JARDÍN — EDUCACIÓN INICIAL, CICLO II (PCA / UNIDAD / SESIÓN) */}
-      <ModalPlanificacionInicialJardin
-        abierto={modalInicialJardinAbierto}
-        tipoInicial={tipoInicialJardin}
-        isGenerating={isGenerating}
-        onCerrar={() => setModalInicialJardinAbierto(false)}
-        onGenerar={handleGenerarDocumentoInicialJardin}
-      />
-
       {/* MODAL PARA SELECCIONAR PROYECTO O CREAR NUEVO PARA UNIDADES/SESIONES */}
       <ModalSeleccionProyectoRama
         abierto={Boolean(modalSeleccionRama)}
@@ -4121,6 +4653,7 @@ export default function PlanificadorCurricularPage() {
         onCrearNuevoProyecto={() => {
           const tipo = modalSeleccionRama;
           setModalSeleccionRama(null);
+          setContextoHeredadoModal(null);
           setTareaEnfoqueModal(tipo);
           setModalConfiguradorAbierto(true);
         }}
