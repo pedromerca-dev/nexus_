@@ -342,9 +342,23 @@ export function validateInicialSelection(params: {
       errors.push(`La competencia transversal "${tId}" no pertenece a CNEB-INICIAL.`);
       continue;
     }
-    if (!t.standard?.text || (t.performancesByAge?.length ?? 0) === 0) {
+    if (!t.standard?.text) {
       warnings.push(
-        `La competencia transversal "${t.name}" aún tiene estándar/desempeños pendientes fuera del rango de páginas físicas 70–210; no se inventarán.`
+        `La competencia transversal "${t.name}" no tiene estándar disponible en el catálogo local; no se inventará texto oficial.`
+      );
+    }
+    if (params.age) {
+      const perfs = getInicialPerformancesByAge(t.id, params.age);
+      const absences = getInicialPerformanceAbsences(t.id, params.age);
+      if (perfs.length === 0) {
+        const note =
+          absences[0]?.note ||
+          `No hay desempeño registrado en la fuente oficial para ${params.age} en la competencia transversal "${t.name}".`;
+        warnings.push(note);
+      }
+    } else if ((t.performancesByAge?.length ?? 0) === 0) {
+      warnings.push(
+        `La competencia transversal "${t.name}" no tiene desempeños disponibles en el catálogo local; no se inventarán.`
       );
     }
   }
@@ -411,16 +425,24 @@ export function buildInicialContextoCurricular(params: {
   for (const tId of params.transversalCompetencyIds || []) {
     const t = getInicialCompetencyById(tId)!;
     const perfs = getInicialPerformancesByAge(t.id, params.age);
+    const absences = getInicialPerformanceAbsences(t.id, params.age);
     blocks.push(
       [
-        `COMPETENCIA TRANSVERSAL [${t.id}]: ${t.name}`,
+        `COMPETENCIA TRANSVERSAL [${t.id}]: ${t.name} (p. impresa ${t.sourceRef.printedPage} / PDF p. ${t.sourceRef.pdfPage ?? 's/d'})`,
         `CAPACIDADES: ${t.capacities.map((c) => c.name).join('; ')}`,
         t.standard?.text
-          ? `ESTÁNDAR: ${t.standard.text}`
-          : `ESTÁNDAR: Pendiente de extracción (páginas físicas > 210 no presentes en el extracto local). NO inventar.`,
+          ? `ESTÁNDAR (p. impresa ${t.standard.sourceRef?.printedPage ?? 's/d'} / PDF p. ${t.standard.sourceRef?.pdfPage ?? 's/d'}): ${t.standard.text}`
+          : `ESTÁNDAR: No disponible en el catálogo local. NO inventar.`,
         perfs.length > 0
-          ? `DESEMPEÑOS (${params.age}):\n${perfs.map((p) => `- ${p.text}`).join('\n')}`
-          : `DESEMPEÑOS (${params.age}): Sin registro para esta edad en el extracto local.`,
+          ? `DESEMPEÑOS (${params.age}):\n${perfs
+              .map(
+                (p) =>
+                  `- ${p.text} [p. ${p.printedPage ?? 's/d'} / PDF ${p.pdfPage ?? 's/d'}]${
+                    p.example ? `\n  (Ejemplo referencial de la fuente — separado del desempeño): ${p.example}` : ''
+                  }`
+              )
+              .join('\n')}`
+          : `DESEMPEÑOS (${params.age}): ${absences[0]?.note || 'Sin desempeño individualizado en la fuente oficial para esta edad.'} NO inventar desempeño oficial.`,
       ].join('\n')
     );
   }

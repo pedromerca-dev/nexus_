@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import {
   AlertCircle,
   ArrowLeft,
@@ -86,6 +86,23 @@ export const ModalPlanificacionInicialJardin: React.FC<ModalPlanificacionInicial
     recursos: '',
   });
   const [errores, setErrores] = useState<string[]>([]);
+  const [camposError, setCamposError] = useState<string[]>([]);
+  const contentScrollRef = useRef<HTMLDivElement | null>(null);
+
+  const resetScrollPaso = useCallback(() => {
+    contentScrollRef.current?.scrollTo({ top: 0, behavior: 'instant' });
+  }, []);
+
+  const enfocarCampo = useCallback((elementId?: string) => {
+    resetScrollPaso();
+    if (!elementId) return;
+    requestAnimationFrame(() => {
+      resetScrollPaso();
+      const el = document.getElementById(elementId);
+      if (!el || (contentScrollRef.current && !contentScrollRef.current.contains(el))) return;
+      el.focus({ preventScroll: true });
+    });
+  }, [resetScrollPaso]);
 
   useEffect(() => {
     if (!abierto) return;
@@ -116,7 +133,13 @@ export const ModalPlanificacionInicialJardin: React.FC<ModalPlanificacionInicial
       recursos: '',
     });
     setErrores([]);
+    setCamposError([]);
   }, [abierto, tipoInicial, catalog.areas]);
+
+  useLayoutEffect(() => {
+    if (!abierto) return;
+    resetScrollPaso();
+  }, [abierto, paso, isGenerating, resetScrollPaso]);
 
   const areaActual = useMemo(
     () => catalog.areas.find((a) => a.id === areaId) || catalog.areas[0],
@@ -216,6 +239,7 @@ export const ModalPlanificacionInicialJardin: React.FC<ModalPlanificacionInicial
       }));
     }
     setErrores([]);
+    setCamposError([]);
   };
 
   const limpiarCampos = () => {
@@ -248,61 +272,98 @@ export const ModalPlanificacionInicialJardin: React.FC<ModalPlanificacionInicial
       });
     }
     setErrores([]);
+    setCamposError([]);
   };
 
-  const validarPaso = (p: number): string[] => {
-    const errs: string[] = [];
+  const limpiarErrorCampo = (campo: string) => {
+    setCamposError((prev) => (prev.includes(campo) ? prev.filter((c) => c !== campo) : prev));
+    setErrores((prev) => (prev.length > 0 ? [] : prev));
+  };
+
+  const inputErrorCls = (campo: string) =>
+    camposError.includes(campo)
+      ? `${INPUT_CLASS} border-red-500 ring-1 ring-red-500/30 focus:border-red-500 focus:ring-red-500/20`
+      : INPUT_CLASS;
+
+  const validarPaso = (p: 1 | 2 | 3 | 4): { mensajes: string[]; campos: string[]; primerCampoId?: string } => {
+    const items: Array<{ campo: string; id: string; mensaje: string }> = [];
     if (p === 1) {
-      if (!areaActual) errs.push('Selecciona un área curricular de Ciclo II.');
+      if (!areaActual) {
+        items.push({ campo: 'area', id: 'jar-area', mensaje: 'Selecciona un área curricular de Ciclo II.' });
+      }
       if (!periodo.trim() || periodo.trim().length < 3) {
-        errs.push('Indica el periodo de planificación.');
+        items.push({ campo: 'periodo', id: 'jar-periodo', mensaje: 'Indica el periodo de planificación.' });
       }
     }
     if (p === 2) {
       if (selectedCompIds.length === 0) {
-        errs.push('Selecciona al menos una competencia del área para Continuar.');
+        items.push({ campo: 'competencias', id: 'jar-competencias', mensaje: 'Selecciona al menos una competencia del área para Continuar.' });
       } else {
         for (const id of selectedCompIds) {
           if ((capsByComp[id] || []).length === 0) {
             const c = competenciasDelArea.find((x) => x.id === id);
-            errs.push(`Selecciona al menos una capacidad para "${c?.name || id}".`);
+            items.push({ campo: 'competencias', id: 'jar-competencias', mensaje: `Selecciona al menos una capacidad para "${c?.name || id}".` });
           }
         }
       }
     }
     if (p === 3) {
-      if (!institucion.trim()) errs.push('Indica el nombre de la I.E.I.');
-      if (!docente.trim()) errs.push('Indica el nombre de la docente responsable.');
+      if (!institucion.trim()) {
+        items.push({ campo: 'institucion', id: 'jar-institucion', mensaje: 'Indica el nombre de la I.E.I.' });
+      }
+      if (!docente.trim()) {
+        items.push({ campo: 'docente', id: 'jar-docente', mensaje: 'Indica el nombre de la docente responsable.' });
+      }
     }
     if (p === 4) {
       if (contexto.trim().length < 15) {
-        errs.push('Describe el contexto del aula (mínimo 15 caracteres).');
+        items.push({ campo: 'contexto', id: 'jar-contexto', mensaje: 'Describe el contexto del aula (mínimo 15 caracteres).' });
       }
       if (necesidades.trim().length < 15) {
-        errs.push('Describe las necesidades de aprendizaje (mínimo 15 caracteres).');
+        items.push({ campo: 'necesidades', id: 'jar-necesidades', mensaje: 'Describe las necesidades de aprendizaje (mínimo 15 caracteres).' });
       }
     }
-    return errs;
+    return {
+      mensajes: items.map((i) => i.mensaje),
+      campos: items.map((i) => i.campo),
+      primerCampoId: items[0]?.id,
+    };
   };
 
   const handleNext = () => {
-    const errs = validarPaso(paso);
-    if (errs.length > 0) {
-      setErrores(errs);
+    const res = validarPaso(paso);
+    if (res.mensajes.length > 0) {
+      setErrores(res.mensajes);
+      setCamposError(res.campos);
+      enfocarCampo(res.primerCampoId);
       return;
     }
     setErrores([]);
+    setCamposError([]);
     setPaso((prev) => Math.min(4, prev + 1) as 1 | 2 | 3 | 4);
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    const allErrs = [...validarPaso(1), ...validarPaso(2), ...validarPaso(3), ...validarPaso(4)];
-    if (allErrs.length > 0 || !areaActual) {
-      setErrores(allErrs);
+    for (const p of [1, 2, 3, 4] as const) {
+      const res = validarPaso(p);
+      if (res.mensajes.length > 0) {
+        if (paso !== p) setPaso(p);
+        setErrores(res.mensajes);
+        setCamposError(res.campos);
+        enfocarCampo(res.primerCampoId);
+        return;
+      }
+    }
+    if (!areaActual) {
+      setPaso(1);
+      setErrores(['Selecciona un área curricular de Ciclo II.']);
+      setCamposError(['area']);
+      enfocarCampo('jar-area');
       return;
     }
     setErrores([]);
+    setCamposError([]);
 
     const payload: JardinPlanningInputV1 = {
       tipoDocumento,
@@ -417,7 +478,12 @@ export const ModalPlanificacionInicialJardin: React.FC<ModalPlanificacionInicial
                   key={item.num}
                   type="button"
                   disabled={!puedeIr}
-                  onClick={() => puedeIr && setPaso(item.num)}
+                  onClick={() => {
+                    if (!puedeIr) return;
+                    setErrores([]);
+                    setCamposError([]);
+                    setPaso(item.num);
+                  }}
                   className={`flex items-center gap-2 rounded-xl px-2.5 py-2 text-left transition-colors ${
                     activo
                       ? 'bg-[#2457E8]/8 text-[#101D49]'
@@ -455,7 +521,7 @@ export const ModalPlanificacionInicialJardin: React.FC<ModalPlanificacionInicial
 
         {/* Cuerpo */}
         <form onSubmit={handleSubmit} className="flex-1 flex flex-col min-h-0 overflow-hidden">
-          <div className="flex-1 overflow-y-auto px-4 sm:px-6 py-5 space-y-4">
+          <div ref={contentScrollRef} className="flex-1 min-h-0 overflow-y-auto px-4 sm:px-6 py-5 space-y-4">
             {isGenerating ? (
               <div className="h-full flex flex-col items-center justify-center text-center py-12 space-y-4">
                 <Loader2 className="h-10 w-10 animate-spin text-[#2457E8]" />
@@ -524,9 +590,14 @@ export const ModalPlanificacionInicialJardin: React.FC<ModalPlanificacionInicial
                           <span>Área curricular CNEB-INICIAL</span>
                         </label>
                         <select
+                          id="jar-area"
                           value={areaId}
-                          onChange={(e) => setAreaId(e.target.value)}
-                          className={INPUT_CLASS}
+                          onChange={(e) => {
+                            setAreaId(e.target.value);
+                            limpiarErrorCampo('area');
+                          }}
+                          aria-invalid={camposError.includes('area') || undefined}
+                          className={inputErrorCls('area')}
                         >
                           {catalog.areas.map((a) => (
                             <option key={a.id} value={a.id}>
@@ -542,11 +613,16 @@ export const ModalPlanificacionInicialJardin: React.FC<ModalPlanificacionInicial
                           <span>Periodo de planificación</span>
                         </label>
                         <input
+                          id="jar-periodo"
                           type="text"
                           value={periodo}
-                          onChange={(e) => setPeriodo(e.target.value)}
+                          onChange={(e) => {
+                            setPeriodo(e.target.value);
+                            limpiarErrorCampo('periodo');
+                          }}
+                          aria-invalid={camposError.includes('periodo') || undefined}
                           placeholder="Ej. Año Lectivo 2026 — II Bimestre"
-                          className={INPUT_CLASS}
+                          className={inputErrorCls('periodo')}
                         />
                       </div>
                     </div>
@@ -556,7 +632,15 @@ export const ModalPlanificacionInicialJardin: React.FC<ModalPlanificacionInicial
                 {paso === 2 && (
                   <div className="space-y-4">
                     <div className="grid grid-cols-1 lg:grid-cols-2 gap-3.5">
-                      <div className="rounded-xl border border-[#E5EAF3] bg-white p-3.5 space-y-2">
+                      <div
+                        id="jar-competencias"
+                        tabIndex={-1}
+                        className={`rounded-xl border bg-white p-3.5 space-y-2 focus:outline-none ${
+                          camposError.includes('competencias')
+                            ? 'border-red-500 ring-1 ring-red-500/30'
+                            : 'border-[#E5EAF3]'
+                        }`}
+                      >
                         <div className="flex items-center justify-between">
                           <h3 className="text-[11px] font-bold uppercase tracking-wide text-[#64748B]">
                             Competencias — {areaActual?.name} (Ciclo II)
@@ -578,7 +662,10 @@ export const ModalPlanificacionInicialJardin: React.FC<ModalPlanificacionInicial
                                 <input
                                   type="checkbox"
                                   checked={checked}
-                                  onChange={() => toggleCompetencia(comp.id)}
+                                  onChange={() => {
+                                    toggleCompetencia(comp.id);
+                                    limpiarErrorCampo('competencias');
+                                  }}
                                   className="mt-0.5 h-4 w-4 accent-[#2457E8]"
                                 />
                                 <span className="min-w-0">
@@ -648,7 +735,10 @@ export const ModalPlanificacionInicialJardin: React.FC<ModalPlanificacionInicial
                                       <input
                                         type="checkbox"
                                         checked={selectedCaps.includes(cap.name)}
-                                        onChange={() => toggleCapacidad(comp.id, cap.name)}
+                                        onChange={() => {
+                                          toggleCapacidad(comp.id, cap.name);
+                                          limpiarErrorCampo('competencias');
+                                        }}
                                         className="mt-0.5 h-3.5 w-3.5 accent-[#2457E8]"
                                       />
                                       <span>{cap.name}</span>
@@ -702,7 +792,16 @@ export const ModalPlanificacionInicialJardin: React.FC<ModalPlanificacionInicial
                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
                       <label className="text-xs font-bold text-[#101D49] space-y-1">
                         <span>Institución / I.E.I. *</span>
-                        <input value={institucion} onChange={(e) => setInstitucion(e.target.value)} className={INPUT_CLASS} />
+                        <input
+                          id="jar-institucion"
+                          value={institucion}
+                          onChange={(e) => {
+                            setInstitucion(e.target.value);
+                            limpiarErrorCampo('institucion');
+                          }}
+                          aria-invalid={camposError.includes('institucion') || undefined}
+                          className={inputErrorCls('institucion')}
+                        />
                       </label>
                       <label className="text-xs font-bold text-[#101D49] space-y-1">
                         <span>DRE</span>
@@ -714,7 +813,16 @@ export const ModalPlanificacionInicialJardin: React.FC<ModalPlanificacionInicial
                       </label>
                       <label className="text-xs font-bold text-[#101D49] space-y-1">
                         <span>Docente responsable *</span>
-                        <input value={docente} onChange={(e) => setDocente(e.target.value)} className={INPUT_CLASS} />
+                        <input
+                          id="jar-docente"
+                          value={docente}
+                          onChange={(e) => {
+                            setDocente(e.target.value);
+                            limpiarErrorCampo('docente');
+                          }}
+                          aria-invalid={camposError.includes('docente') || undefined}
+                          className={inputErrorCls('docente')}
+                        />
                       </label>
                       <label className="text-xs font-bold text-[#101D49] space-y-1">
                         <span>Dirección</span>
@@ -730,21 +838,31 @@ export const ModalPlanificacionInicialJardin: React.FC<ModalPlanificacionInicial
                       <label className="text-xs font-bold text-[#101D49] space-y-1">
                         <span>Contexto del aula y comunidad *</span>
                         <textarea
+                          id="jar-contexto"
                           rows={4}
                           value={contexto}
-                          onChange={(e) => setContexto(e.target.value)}
+                          onChange={(e) => {
+                            setContexto(e.target.value);
+                            limpiarErrorCampo('contexto');
+                          }}
+                          aria-invalid={camposError.includes('contexto') || undefined}
                           placeholder="Describe los sectores, intereses, características del patio y vínculo con las familias."
-                          className={INPUT_CLASS}
+                          className={inputErrorCls('contexto')}
                         />
                       </label>
                       <label className="text-xs font-bold text-[#101D49] space-y-1">
                         <span>Necesidades de aprendizaje observadas *</span>
                         <textarea
+                          id="jar-necesidades"
                           rows={4}
                           value={necesidades}
-                          onChange={(e) => setNecesidades(e.target.value)}
+                          onChange={(e) => {
+                            setNecesidades(e.target.value);
+                            limpiarErrorCampo('necesidades');
+                          }}
+                          aria-invalid={camposError.includes('necesidades') || undefined}
                           placeholder="¿Qué aspectos observas que requieren acompañamiento en el grupo?"
-                          className={INPUT_CLASS}
+                          className={inputErrorCls('necesidades')}
                         />
                       </label>
                     </div>
@@ -832,6 +950,7 @@ export const ModalPlanificacionInicialJardin: React.FC<ModalPlanificacionInicial
                   disabled={isGenerating}
                   onClick={() => {
                     setErrores([]);
+                    setCamposError([]);
                     setPaso((prev) => Math.max(1, prev - 1) as 1 | 2 | 3 | 4);
                   }}
                   className="inline-flex items-center gap-1.5 rounded-xl border border-[#DCE5F5] bg-white px-4 py-2 text-xs font-semibold text-[#101D49] hover:bg-[#F6F8FC] cursor-pointer disabled:opacity-40"

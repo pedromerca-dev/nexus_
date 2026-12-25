@@ -42613,8 +42613,8 @@ var init_metadata = __esm({
         },
         areaCompetencyRecords: 19,
         transversalCompetencies: 2,
-        totalPerformancesExtracted: 182,
-        totalExamplesSeparated: 122
+        totalPerformancesExtracted: 185,
+        totalExamplesSeparated: 125
       },
       areas: [
         {
@@ -42769,7 +42769,7 @@ var init_metadata = __esm({
         "CIENCIA_TECNOLOGIA_II_01"
       ],
       transversalApproaches: [],
-      notes: "19 competencias de \xE1rea y TRANSVERSAL_TIC_II extra\xEDdas con capacidades, est\xE1ndares, desempe\xF1os por edad y ejemplos separados desde inicial-pages-70-210.json (pdfPage = printedPage + 2). TRANSVERSAL_AUTONOMOUS_II requiere p\xE1ginas f\xEDsicas > 210 para completar est\xE1ndar y desempe\xF1os. Se mantiene estado pending-visual-audit hasta cotejo visual final con el PDF original.",
+      notes: "19 competencias de \xE1rea y TRANSVERSAL_TIC_II extra\xEDdas desde inicial-pages-70-210.json (pdfPage = printedPage + 2), pendientes de cotejo visual global. TRANSVERSAL_AUTONOMOUS_II completada y cotejada visualmente en el extracto oficial CNEB-Inicial-paginas-fisicas-211-213_6e7a855c.pdf (pp. f\xEDsicas 211\u2013213 / impresas 209\u2013211): est\xE1ndar de Ciclo II, 3 desempe\xF1os de 5 a\xF1os con ejemplos separados y ausencia oficial documentada para 3 y 4 a\xF1os, conservando sus 3 capacidades previas de la p. impresa 207 (f\xEDsica 209). Se mantiene el estado global pending-visual-audit hasta completar el cotejo visual de las 21 competencias.",
       transversalCompetencies: [
         "TRANSVERSAL_TIC_II",
         "TRANSVERSAL_AUTONOMOUS_II"
@@ -46065,8 +46065,6 @@ var init_catalog = __esm({
           cycle: "II",
           isTransversal: true,
           ageBands: [
-            "3 a\xF1os",
-            "4 a\xF1os",
             "5 a\xF1os"
           ],
           capacities: [
@@ -46093,30 +46091,85 @@ var init_catalog = __esm({
             }
           ],
           standard: {
-            text: null,
-            verificationStatus: "pending-pdf-pages-after-210",
+            text: "Gestiona su aprendizaje al darse cuenta lo que debe aprender al nombrar qu\xE9 puede lograr respecto a una tarea, reforzado por la escucha a la facilitaci\xF3n adulta, e incorpora lo que ha aprendido en otras actividades. Sigue su propia estrategia al realizar acciones que va ajustando y adaptando a la \u201Ctarea\u201D planteada. Comprende que debe actuar al incluir y seguir una estrategia que le es modelada o facilitada. Monitorea lo realizado para lograr la tarea al evaluar con facilitaci\xF3n externa los resultados obtenidos siendo ayudado para considerar el ajuste requerido y disponerse al cambio.",
+            verificationStatus: "visually-verified-from-source-pdf-211-213",
             sourceRef: {
               document: "Programa Curricular de Educaci\xF3n Inicial \u2014 MINEDU, 2017",
-              printedPage: 209,
-              pdfPage: 211,
-              note: "El extracto local inicial-pages-70-210.json concluye en la p\xE1gina f\xEDsica 210 (impresa 208). No se inventa el texto oficial."
+              printedPage: 210,
+              pdfPage: 212,
+              note: "Tambi\xE9n publicado textualmente como Nivel 2 en la p\xE1gina impresa 209 (f\xEDsica 211) del extracto oficial CNEB-Inicial-paginas-fisicas-211-213_6e7a855c.pdf."
             }
           },
-          performancesByAge: [],
-          performanceExtractionStatus: "pending-pdf-pages-after-210",
+          performancesByAge: [
+            {
+              age: "5 a\xF1os",
+              text: "Reflexiona, con ayuda del docente, sobre aquello que necesita hacer para realizar una \u201Ctarea\u201D de inter\xE9s \u2013a nivel individual o grupal\u2013 tomando en cuenta sus experiencias y saberes previos al respecto.",
+              printedPage: 210,
+              pdfPage: 212,
+              verificationStatus: "visually-verified-from-source-pdf-211-213",
+              example: "Una ni\xF1a se propone construir un avi\xF3n de papel; sabe que para darle forma tiene que doblar el papel (porque lo ha visto antes) y se da cuenta que no se trata de doblar el papel de cualquier manera, sino que para hacer el avi\xF3n necesita saber c\xF3mo se debe doblar el papel. En esa situaci\xF3n, busca ayuda para lograr su prop\xF3sito.",
+              examples: [
+                "Una ni\xF1a se propone construir un avi\xF3n de papel; sabe que para darle forma tiene que doblar el papel (porque lo ha visto antes) y se da cuenta que no se trata de doblar el papel de cualquier manera, sino que para hacer el avi\xF3n necesita saber c\xF3mo se debe doblar el papel. En esa situaci\xF3n, busca ayuda para lograr su prop\xF3sito."
+              ]
+            },
+            {
+              age: "5 a\xF1os",
+              text: "Plantea, con ayuda del docente, una estrategia o acciones a realizar para poder alcanzar la \u201Ctarea\u201D propuesta.",
+              printedPage: 210,
+              pdfPage: 212,
+              verificationStatus: "visually-verified-from-source-pdf-211-213",
+              example: "Al solicitar ayuda del docente para saber c\xF3mo hacer un avi\xF3n de papel, el docente, le pregunta: \u201C\xBFQu\xE9 podr\xEDas hacer para averiguarlo?, \xBFen d\xF3nde crees que podr\xEDas encontrar informaci\xF3n?\u201D. La ni\xF1a, al pensar lo que podr\xEDa hacer, recuerda que en la biblioteca del aula hay un libro (de origami) en donde puede encontrar la informaci\xF3n que necesita. La ni\xF1a propone a la docente buscar informaci\xF3n en el libro para saber qu\xE9 necesita y c\xF3mo tiene que doblar el papel para construir el avi\xF3n.",
+              examples: [
+                "Al solicitar ayuda del docente para saber c\xF3mo hacer un avi\xF3n de papel, el docente, le pregunta: \u201C\xBFQu\xE9 podr\xEDas hacer para averiguarlo?, \xBFen d\xF3nde crees que podr\xEDas encontrar informaci\xF3n?\u201D. La ni\xF1a, al pensar lo que podr\xEDa hacer, recuerda que en la biblioteca del aula hay un libro (de origami) en donde puede encontrar la informaci\xF3n que necesita. La ni\xF1a propone a la docente buscar informaci\xF3n en el libro para saber qu\xE9 necesita y c\xF3mo tiene que doblar el papel para construir el avi\xF3n."
+              ]
+            },
+            {
+              age: "5 a\xF1os",
+              text: "Revisa su actuar con relaci\xF3n a las estrategias que aplica para realizar la \u201Ctarea\u201D y explica, con ayuda del adulto, las acciones que realiz\xF3 para lograrla y las dificultades que tuvo (si las hubo), o los cambios en su estrategia. Comunica lo que aprendi\xF3 y muestra inter\xE9s por aplicar lo aprendido.",
+              printedPage: 210,
+              pdfPage: 212,
+              verificationStatus: "visually-verified-from-source-pdf-211-213",
+              example: "Al construir su avi\xF3n, se da cuenta de que la forma del papel dificulta realizar lo que quiere, y prueba con otro papel hasta darle la forma que desea. Luego reflexiona con ayuda del docente sobre las acciones y cambios que hizo, y sobre lo que aprendi\xF3.",
+              examples: [
+                "Al construir su avi\xF3n, se da cuenta de que la forma del papel dificulta realizar lo que quiere, y prueba con otro papel hasta darle la forma que desea. Luego reflexiona con ayuda del docente sobre las acciones y cambios que hizo, y sobre lo que aprendi\xF3."
+              ]
+            }
+          ],
+          performanceExtractionStatus: "visually-verified-from-source-pdf-211-213",
           sourceRef: {
             document: "Programa Curricular de Educaci\xF3n Inicial \u2014 MINEDU, 2017",
             printedPage: 205,
-            pdfPage: 207
+            pdfPage: 207,
+            printedPages: [
+              205,
+              207,
+              209,
+              210,
+              211
+            ],
+            pdfPages: [
+              207,
+              209,
+              211,
+              212,
+              213
+            ]
           },
-          verificationStatus: "partial; source pages after pdf 210 required for standard and age performances",
+          verificationStatus: "excerpt-visually-verified-pending-global-audit",
           performanceAbsences: [
             {
-              age: "Ciclo II",
-              status: "pending-pdf-pages-after-210",
-              note: "Las p\xE1ginas f\xEDsicas 211\u2013213 (tabla de desempe\xF1os) est\xE1n fuera del extracto JSON local.",
-              printedPage: 209,
-              pdfPage: 211
+              age: "3 a\xF1os",
+              status: "no-performances-in-source",
+              note: "En la p\xE1gina impresa 210 (f\xEDsica 212) la secci\xF3n de desempe\xF1os de Ciclo II solo presenta la tabla correspondiente a 5 a\xF1os; la p\xE1gina impresa 211 (f\xEDsica 213) es de cierre gr\xE1fico sin desempe\xF1os adicionales.",
+              printedPage: 210,
+              pdfPage: 212
+            },
+            {
+              age: "4 a\xF1os",
+              status: "no-performances-in-source",
+              note: "En la p\xE1gina impresa 210 (f\xEDsica 212) la secci\xF3n de desempe\xF1os de Ciclo II solo presenta la tabla correspondiente a 5 a\xF1os; la p\xE1gina impresa 211 (f\xEDsica 213) es de cierre gr\xE1fico sin desempe\xF1os adicionales.",
+              printedPage: 210,
+              pdfPage: 212
             }
           ],
           examplesSeparatedFromPerformances: true
@@ -46145,14 +46198,14 @@ var init_catalog = __esm({
         areaCompetencyRecords: 19,
         transversalCompetencies: 2,
         totalCompetencies: 21,
-        totalPerformancesExtracted: 182,
-        totalExamplesSeparated: 122
+        totalPerformancesExtracted: 185,
+        totalExamplesSeparated: 125
       },
       contentPolicy: {
         noPrimaryFallback: true,
         noInventedPerformances: true,
         examplesSeparatedFromPerformances: true,
-        honestVerificationStatus: "Textos extra\xEDdos fielmente de curriculum-audit/audit/inicial-pages-70-210.json (programa-curricular-educacion-inicial(1).pdf). Se mantiene estado pending-visual-audit hasta cotejo visual de las p\xE1ginas PDF originales y extracci\xF3n de p\xE1ginas f\xEDsicas > 210 para TRANSVERSAL_AUTONOMOUS_II."
+        honestVerificationStatus: "19 competencias de \xE1rea y TRANSVERSAL_TIC_II extra\xEDdas fielmente de curriculum-audit/audit/inicial-pages-70-210.json (pendientes de cotejo visual global). TRANSVERSAL_AUTONOMOUS_II completa con est\xE1ndar de Ciclo II, 3 desempe\xF1os de 5 a\xF1os, ejemplos separados y ausencia oficial documentada para 3 y 4 a\xF1os verificados visualmente en el extracto oficial CNEB-Inicial-paginas-fisicas-211-213_6e7a855c.pdf (pp. f\xEDsicas 211\u2013213 / impresas 209\u2013211), conservando sus 3 capacidades de la p. impresa 207 (f\xEDsica 209). El cat\xE1logo conserva estado global pending-visual-audit hasta completar el cotejo visual de las 21 competencias."
       }
     };
   }
@@ -46298,9 +46351,21 @@ function validateInicialSelection(params) {
       errors.push(`La competencia transversal "${tId}" no pertenece a CNEB-INICIAL.`);
       continue;
     }
-    if (!t.standard?.text || (t.performancesByAge?.length ?? 0) === 0) {
+    if (!t.standard?.text) {
       warnings.push(
-        `La competencia transversal "${t.name}" a\xFAn tiene est\xE1ndar/desempe\xF1os pendientes fuera del rango de p\xE1ginas f\xEDsicas 70\u2013210; no se inventar\xE1n.`
+        `La competencia transversal "${t.name}" no tiene est\xE1ndar disponible en el cat\xE1logo local; no se inventar\xE1 texto oficial.`
+      );
+    }
+    if (params.age) {
+      const perfs = getInicialPerformancesByAge(t.id, params.age);
+      const absences = getInicialPerformanceAbsences(t.id, params.age);
+      if (perfs.length === 0) {
+        const note = absences[0]?.note || `No hay desempe\xF1o registrado en la fuente oficial para ${params.age} en la competencia transversal "${t.name}".`;
+        warnings.push(note);
+      }
+    } else if ((t.performancesByAge?.length ?? 0) === 0) {
+      warnings.push(
+        `La competencia transversal "${t.name}" no tiene desempe\xF1os disponibles en el cat\xE1logo local; no se inventar\xE1n.`
       );
     }
   }
@@ -46341,13 +46406,17 @@ ${perfs.map(
   for (const tId of params.transversalCompetencyIds || []) {
     const t = getInicialCompetencyById(tId);
     const perfs = getInicialPerformancesByAge(t.id, params.age);
+    const absences = getInicialPerformanceAbsences(t.id, params.age);
     blocks.push(
       [
-        `COMPETENCIA TRANSVERSAL [${t.id}]: ${t.name}`,
+        `COMPETENCIA TRANSVERSAL [${t.id}]: ${t.name} (p. impresa ${t.sourceRef.printedPage} / PDF p. ${t.sourceRef.pdfPage ?? "s/d"})`,
         `CAPACIDADES: ${t.capacities.map((c) => c.name).join("; ")}`,
-        t.standard?.text ? `EST\xC1NDAR: ${t.standard.text}` : `EST\xC1NDAR: Pendiente de extracci\xF3n (p\xE1ginas f\xEDsicas > 210 no presentes en el extracto local). NO inventar.`,
+        t.standard?.text ? `EST\xC1NDAR (p. impresa ${t.standard.sourceRef?.printedPage ?? "s/d"} / PDF p. ${t.standard.sourceRef?.pdfPage ?? "s/d"}): ${t.standard.text}` : `EST\xC1NDAR: No disponible en el cat\xE1logo local. NO inventar.`,
         perfs.length > 0 ? `DESEMPE\xD1OS (${params.age}):
-${perfs.map((p) => `- ${p.text}`).join("\n")}` : `DESEMPE\xD1OS (${params.age}): Sin registro para esta edad en el extracto local.`
+${perfs.map(
+          (p) => `- ${p.text} [p. ${p.printedPage ?? "s/d"} / PDF ${p.pdfPage ?? "s/d"}]${p.example ? `
+  (Ejemplo referencial de la fuente \u2014 separado del desempe\xF1o): ${p.example}` : ""}`
+        ).join("\n")}` : `DESEMPE\xD1OS (${params.age}): ${absences[0]?.note || "Sin desempe\xF1o individualizado en la fuente oficial para esta edad."} NO inventar desempe\xF1o oficial.`
       ].join("\n")
     );
   }

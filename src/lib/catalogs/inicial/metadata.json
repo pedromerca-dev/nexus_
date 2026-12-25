@@ -39,8 +39,8 @@
     },
     "areaCompetencyRecords": 19,
     "transversalCompetencies": 2,
-    "totalPerformancesExtracted": 182,
-    "totalExamplesSeparated": 122
+    "totalPerformancesExtracted": 185,
+    "totalExamplesSeparated": 125
   },
   "areas": [
     {
@@ -195,7 +195,7 @@
     "CIENCIA_TECNOLOGIA_II_01"
   ],
   "transversalApproaches": [],
-  "notes": "19 competencias de área y TRANSVERSAL_TIC_II extraídas con capacidades, estándares, desempeños por edad y ejemplos separados desde inicial-pages-70-210.json (pdfPage = printedPage + 2). TRANSVERSAL_AUTONOMOUS_II requiere páginas físicas > 210 para completar estándar y desempeños. Se mantiene estado pending-visual-audit hasta cotejo visual final con el PDF original.",
+  "notes": "19 competencias de área y TRANSVERSAL_TIC_II extraídas desde inicial-pages-70-210.json (pdfPage = printedPage + 2), pendientes de cotejo visual global. TRANSVERSAL_AUTONOMOUS_II completada y cotejada visualmente en el extracto oficial CNEB-Inicial-paginas-fisicas-211-213_6e7a855c.pdf (pp. físicas 211–213 / impresas 209–211): estándar de Ciclo II, 3 desempeños de 5 años con ejemplos separados y ausencia oficial documentada para 3 y 4 años, conservando sus 3 capacidades previas de la p. impresa 207 (física 209). Se mantiene el estado global pending-visual-audit hasta completar el cotejo visual de las 21 competencias.",
   "transversalCompetencies": [
     "TRANSVERSAL_TIC_II",
     "TRANSVERSAL_AUTONOMOUS_II"

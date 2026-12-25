@@ -3281,8 +3281,6 @@
       "cycle": "II",
       "isTransversal": true,
       "ageBands": [
-        "3 años",
-        "4 años",
         "5 años"
       ],
       "capacities": [
@@ -3309,30 +3307,85 @@
         }
       ],
       "standard": {
-        "text": null,
-        "verificationStatus": "pending-pdf-pages-after-210",
+        "text": "Gestiona su aprendizaje al darse cuenta lo que debe aprender al nombrar qué puede lograr respecto a una tarea, reforzado por la escucha a la facilitación adulta, e incorpora lo que ha aprendido en otras actividades. Sigue su propia estrategia al realizar acciones que va ajustando y adaptando a la “tarea” planteada. Comprende que debe actuar al incluir y seguir una estrategia que le es modelada o facilitada. Monitorea lo realizado para lograr la tarea al evaluar con facilitación externa los resultados obtenidos siendo ayudado para considerar el ajuste requerido y disponerse al cambio.",
+        "verificationStatus": "visually-verified-from-source-pdf-211-213",
         "sourceRef": {
           "document": "Programa Curricular de Educación Inicial — MINEDU, 2017",
-          "printedPage": 209,
-          "pdfPage": 211,
-          "note": "El extracto local inicial-pages-70-210.json concluye en la página física 210 (impresa 208). No se inventa el texto oficial."
+          "printedPage": 210,
+          "pdfPage": 212,
+          "note": "También publicado textualmente como Nivel 2 en la página impresa 209 (física 211) del extracto oficial CNEB-Inicial-paginas-fisicas-211-213_6e7a855c.pdf."
         }
       },
-      "performancesByAge": [],
-      "performanceExtractionStatus": "pending-pdf-pages-after-210",
+      "performancesByAge": [
+        {
+          "age": "5 años",
+          "text": "Reflexiona, con ayuda del docente, sobre aquello que necesita hacer para realizar una “tarea” de interés –a nivel individual o grupal– tomando en cuenta sus experiencias y saberes previos al respecto.",
+          "printedPage": 210,
+          "pdfPage": 212,
+          "verificationStatus": "visually-verified-from-source-pdf-211-213",
+          "example": "Una niña se propone construir un avión de papel; sabe que para darle forma tiene que doblar el papel (porque lo ha visto antes) y se da cuenta que no se trata de doblar el papel de cualquier manera, sino que para hacer el avión necesita saber cómo se debe doblar el papel. En esa situación, busca ayuda para lograr su propósito.",
+          "examples": [
+            "Una niña se propone construir un avión de papel; sabe que para darle forma tiene que doblar el papel (porque lo ha visto antes) y se da cuenta que no se trata de doblar el papel de cualquier manera, sino que para hacer el avión necesita saber cómo se debe doblar el papel. En esa situación, busca ayuda para lograr su propósito."
+          ]
+        },
+        {
+          "age": "5 años",
+          "text": "Plantea, con ayuda del docente, una estrategia o acciones a realizar para poder alcanzar la “tarea” propuesta.",
+          "printedPage": 210,
+          "pdfPage": 212,
+          "verificationStatus": "visually-verified-from-source-pdf-211-213",
+          "example": "Al solicitar ayuda del docente para saber cómo hacer un avión de papel, el docente, le pregunta: “¿Qué podrías hacer para averiguarlo?, ¿en dónde crees que podrías encontrar información?”. La niña, al pensar lo que podría hacer, recuerda que en la biblioteca del aula hay un libro (de origami) en donde puede encontrar la información que necesita. La niña propone a la docente buscar información en el libro para saber qué necesita y cómo tiene que doblar el papel para construir el avión.",
+          "examples": [
+            "Al solicitar ayuda del docente para saber cómo hacer un avión de papel, el docente, le pregunta: “¿Qué podrías hacer para averiguarlo?, ¿en dónde crees que podrías encontrar información?”. La niña, al pensar lo que podría hacer, recuerda que en la biblioteca del aula hay un libro (de origami) en donde puede encontrar la información que necesita. La niña propone a la docente buscar información en el libro para saber qué necesita y cómo tiene que doblar el papel para construir el avión."
+          ]
+        },
+        {
+          "age": "5 años",
+          "text": "Revisa su actuar con relación a las estrategias que aplica para realizar la “tarea” y explica, con ayuda del adulto, las acciones que realizó para lograrla y las dificultades que tuvo (si las hubo), o los cambios en su estrategia. Comunica lo que aprendió y muestra interés por aplicar lo aprendido.",
+          "printedPage": 210,
+          "pdfPage": 212,
+          "verificationStatus": "visually-verified-from-source-pdf-211-213",
+          "example": "Al construir su avión, se da cuenta de que la forma del papel dificulta realizar lo que quiere, y prueba con otro papel hasta darle la forma que desea. Luego reflexiona con ayuda del docente sobre las acciones y cambios que hizo, y sobre lo que aprendió.",
+          "examples": [
+            "Al construir su avión, se da cuenta de que la forma del papel dificulta realizar lo que quiere, y prueba con otro papel hasta darle la forma que desea. Luego reflexiona con ayuda del docente sobre las acciones y cambios que hizo, y sobre lo que aprendió."
+          ]
+        }
+      ],
+      "performanceExtractionStatus": "visually-verified-from-source-pdf-211-213",
       "sourceRef": {
         "document": "Programa Curricular de Educación Inicial — MINEDU, 2017",
         "printedPage": 205,
-        "pdfPage": 207
+        "pdfPage": 207,
+        "printedPages": [
+          205,
+          207,
+          209,
+          210,
+          211
+        ],
+        "pdfPages": [
+          207,
+          209,
+          211,
+          212,
+          213
+        ]
       },
-      "verificationStatus": "partial; source pages after pdf 210 required for standard and age performances",
+      "verificationStatus": "excerpt-visually-verified-pending-global-audit",
       "performanceAbsences": [
         {
-          "age": "Ciclo II",
-          "status": "pending-pdf-pages-after-210",
-          "note": "Las páginas físicas 211–213 (tabla de desempeños) están fuera del extracto JSON local.",
-          "printedPage": 209,
-          "pdfPage": 211
+          "age": "3 años",
+          "status": "no-performances-in-source",
+          "note": "En la página impresa 210 (física 212) la sección de desempeños de Ciclo II solo presenta la tabla correspondiente a 5 años; la página impresa 211 (física 213) es de cierre gráfico sin desempeños adicionales.",
+          "printedPage": 210,
+          "pdfPage": 212
+        },
+        {
+          "age": "4 años",
+          "status": "no-performances-in-source",
+          "note": "En la página impresa 210 (física 212) la sección de desempeños de Ciclo II solo presenta la tabla correspondiente a 5 años; la página impresa 211 (física 213) es de cierre gráfico sin desempeños adicionales.",
+          "printedPage": 210,
+          "pdfPage": 212
         }
       ],
       "examplesSeparatedFromPerformances": true
@@ -3361,13 +3414,13 @@
     "areaCompetencyRecords": 19,
     "transversalCompetencies": 2,
     "totalCompetencies": 21,
-    "totalPerformancesExtracted": 182,
-    "totalExamplesSeparated": 122
+    "totalPerformancesExtracted": 185,
+    "totalExamplesSeparated": 125
   },
   "contentPolicy": {
     "noPrimaryFallback": true,
     "noInventedPerformances": true,
     "examplesSeparatedFromPerformances": true,
-    "honestVerificationStatus": "Textos extraídos fielmente de curriculum-audit/audit/inicial-pages-70-210.json (programa-curricular-educacion-inicial(1).pdf). Se mantiene estado pending-visual-audit hasta cotejo visual de las páginas PDF originales y extracción de páginas físicas > 210 para TRANSVERSAL_AUTONOMOUS_II."
+    "honestVerificationStatus": "19 competencias de área y TRANSVERSAL_TIC_II extraídas fielmente de curriculum-audit/audit/inicial-pages-70-210.json (pendientes de cotejo visual global). TRANSVERSAL_AUTONOMOUS_II completa con estándar de Ciclo II, 3 desempeños de 5 años, ejemplos separados y ausencia oficial documentada para 3 y 4 años verificados visualmente en el extracto oficial CNEB-Inicial-paginas-fisicas-211-213_6e7a855c.pdf (pp. físicas 211–213 / impresas 209–211), conservando sus 3 capacidades de la p. impresa 207 (física 209). El catálogo conserva estado global pending-visual-audit hasta completar el cotejo visual de las 21 competencias."
   }
 }

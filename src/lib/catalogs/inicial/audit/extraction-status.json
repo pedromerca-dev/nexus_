@@ -22,22 +22,27 @@
     {
       "id": "capacities",
       "status": "extracted-pending-visual-audit",
-      "evidence": "Capacidades extraídas de inicial-pages-70-210.json para las 20 competencias presentes en páginas 70–210."
+      "evidence": "Capacidades extraídas para las 21 competencias (20 desde inicial-pages-70-210.json y 3 capacidades de TRANSVERSAL_AUTONOMOUS_II conservadas desde la p. impresa 207 / física 209, también presentes en la p. impresa 210 / física 212)."
     },
     {
       "id": "standards",
-      "status": "extracted-20-of-21-pending-visual-audit",
-      "evidence": "19 competencias de área + TRANSVERSAL_TIC_II con estándar extraído. TRANSVERSAL_AUTONOMOUS_II pendiente de páginas físicas > 210."
+      "status": "extracted-21-of-21-pending-global-visual-audit",
+      "evidence": "19 competencias de área + TRANSVERSAL_TIC_II con estándar extraído (pendientes de cotejo visual global). TRANSVERSAL_AUTONOMOUS_II con estándar de Ciclo II cotejado visualmente en el extracto oficial pp. físicas 211–212 (impresas 209–210)."
     },
     {
       "id": "age-performances",
-      "status": "extracted-20-of-21-pending-visual-audit",
-      "evidence": "182 desempeños extraídos y separados por edad; ausencias oficiales preservadas explícitamente."
+      "status": "extracted-21-of-21-pending-global-visual-audit",
+      "evidence": "185 desempeños extraídos y separados por edad (182 de inicial-pages-70-210.json + 3 de 5 años de TRANSVERSAL_AUTONOMOUS_II cotejados visualmente en p. impresa 210 / física 212); ausencias oficiales preservadas explícitamente (incluidas 3 y 4 años en ambas transversales)."
     },
     {
       "id": "examples",
-      "status": "separated-pending-visual-audit",
-      "evidence": "122 ejemplos separados en campo independiente example/examples."
+      "status": "separated-pending-global-visual-audit",
+      "evidence": "125 ejemplos separados en campo independiente example/examples (122 previos + 3 cotejados visualmente para TRANSVERSAL_AUTONOMOUS_II en p. impresa 210 / física 212)."
+    },
+    {
+      "id": "transversal-autonomous-ii-excerpt",
+      "status": "visually-verified-excerpt-only",
+      "evidence": "Evidencia puntual verificada en CNEB-Inicial-paginas-fisicas-211-213_6e7a855c.pdf (pp. físicas 211–213 / impresas 209–211): estándar Ciclo II, 3 desempeños de 5 años, 3 ejemplos separados y cierre gráfico en p. impresa 211 (física 213) sin desempeños para 3 ni 4 años. NO sustituye el cotejo visual global de las 21 competencias."
     },
     {
       "id": "cross-cycle-isolation",
@@ -51,10 +56,9 @@
     }
   ],
   "releaseGate": [
-    "Completar y cotejar estándares para 19 competencias de área y 2 transversales.",
-    "Extraer desempeños por edad de Ciclo I y por 3, 4 y 5 años de Ciclo II.",
-    "Separar ejemplos del texto de desempeño.",
-    "Completar página impresa y página física exactas por cada fragmento.",
-    "Ejecutar pruebas y cambiar status a verified solo cuando todos los controles estén aprobados."
+    "Completar el cotejo visual global del PDF oficial para las 20 competencias restantes (estándares, capacidades y desempeños).",
+    "Mantener separados los ejemplos del texto de desempeño en las 21 competencias.",
+    "Completar página impresa y página física exactas por cada fragmento restante.",
+    "Ejecutar pruebas y cambiar status a verified solo cuando el cotejo visual global esté aprobado."
   ]
 }

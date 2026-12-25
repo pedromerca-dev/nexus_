@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import {
   ArrowLeft,
   ArrowRight,
@@ -268,6 +268,17 @@ export const ModalConfiguradorCurricular: React.FC<ModalConfiguradorCurricularPr
     setDirector('');
   }, [abierto, contextoHeredado]);
 
+  const formScrollRef = useRef<HTMLFormElement | null>(null);
+
+  const resetScrollPaso = useCallback(() => {
+    formScrollRef.current?.scrollTo({ top: 0, behavior: 'instant' });
+  }, []);
+
+  useLayoutEffect(() => {
+    if (!abierto) return;
+    resetScrollPaso();
+  }, [abierto, pasoActivo, isGenerating, cambiandoNivel, resetScrollPaso]);
+
   useEffect(() => {
     return () => {
       if (transitionTimerRef.current) {
@@ -439,10 +450,11 @@ export const ModalConfiguradorCurricular: React.FC<ModalConfiguradorCurricularPr
   };
 
   const enfocarCampo = (elementId: string) => {
+    resetScrollPaso();
     requestAnimationFrame(() => {
+      resetScrollPaso();
       const el = document.getElementById(elementId);
-      if (!el) return;
-      el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      if (!el || (formScrollRef.current && !formScrollRef.current.contains(el))) return;
       if (typeof (el as HTMLElement).focus === 'function') {
         (el as HTMLElement).focus({ preventScroll: true });
       }
@@ -1232,7 +1244,7 @@ export const ModalConfiguradorCurricular: React.FC<ModalConfiguradorCurricularPr
         </div>
 
         {/* Contenido del Formulario Organizado en Secciones Progresivas */}
-        <form noValidate onSubmit={handleSubmit} className="flex-1 min-h-0 overflow-y-auto p-3 sm:p-5 lg:p-6 space-y-4">
+        <form ref={formScrollRef} noValidate onSubmit={handleSubmit} className="flex-1 min-h-0 overflow-y-auto p-3 sm:p-5 lg:p-6 space-y-4">
           {isGenerating ? (
             <section className="h-full min-h-[360px] grid grid-cols-1 lg:grid-cols-2 gap-6 items-center max-w-5xl mx-auto py-5" aria-live="polite">
               <div className="space-y-5">
