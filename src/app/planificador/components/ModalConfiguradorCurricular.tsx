@@ -45,8 +45,20 @@ import {
   type InicialAgeCycleII,
 } from '../../../lib/catalogs/inicial/catalog.adapter';
 import type { JardinPlanningInputV1 } from '../../../lib/contracts/inicial/jardin-planning.types';
-import secundariaCatalogData from '../../../lib/catalogs/secundaria/catalog.json';
-import secundariaMetadata from '../../../lib/catalogs/secundaria/metadata.json';
+import {
+  getSecundariaAreas,
+  getSecundariaCatalogRefMeta,
+  getSecundariaCompetenciesByArea,
+  getSecundariaCycleForGrade,
+  getSecundariaPerformancesByGrade,
+  getSecundariaTransversalCompetencies,
+  normalizeSecundariaGradeLabel,
+  normalizeSecundariaGradeNumber,
+} from '../../../lib/catalogs/secundaria/catalog.adapter';
+import type {
+  SecundariaPlanningInputV1,
+  SeleccionCurricularSecundaria,
+} from '../../../lib/contracts/secundaria/secundaria-planning.types';
 
 export interface ModalConfiguradorCurricularProps {
   abierto: boolean;
@@ -79,6 +91,7 @@ export interface ModalConfiguradorCurricularProps {
   // Ejecución de la generación
   onSubmit: (e: React.FormEvent, seleccionCurricular: SeleccionCurricularPrimaria | null, detallesDocumento: NonNullable<import('../../../lib/prompts').ParametrosPlanificacionCNEB['detallesDocumento']>) => void;
   onGenerarInicialJardin?: (payload: JardinPlanningInputV1) => Promise<void> | void;
+  onGenerarSecundaria?: (payload: SecundariaPlanningInputV1) => Promise<void> | void;
   isGenerating: boolean;
   bloqueoRetroalimentacionActivo: boolean;
   progresoGeneracionTexto: string | null;
@@ -125,6 +138,7 @@ export const ModalConfiguradorCurricular: React.FC<ModalConfiguradorCurricularPr
   setContexto,
   onSubmit,
   onGenerarInicialJardin,
+  onGenerarSecundaria,
   isGenerating,
   bloqueoRetroalimentacionActivo,
   progresoGeneracionTexto,
@@ -148,6 +162,9 @@ export const ModalConfiguradorCurricular: React.FC<ModalConfiguradorCurricularPr
   const [selectedInicialCompIds, setSelectedInicialCompIds] = useState<string[]>([]);
   const [capsInicialByComp, setCapsInicialByComp] = useState<Record<string, string[]>>({});
   const [selectedInicialTransIds, setSelectedInicialTransIds] = useState<string[]>([]);
+  const [selectedSecundariaCompIds, setSelectedSecundariaCompIds] = useState<string[]>([]);
+  const [capsSecundariaByComp, setCapsSecundariaByComp] = useState<Record<string, string[]>>({});
+  const [selectedSecundariaTransIds, setSelectedSecundariaTransIds] = useState<string[]>([]);
   const [editandoAlineacionHeredada, setEditandoAlineacionHeredada] = useState(false);
   const [cambiandoNivel, setCambiandoNivel] = useState(false);
   const [ejemplosCargadosNivel, setEjemplosCargadosNivel] = useState<{
@@ -188,17 +205,36 @@ export const ModalConfiguradorCurricular: React.FC<ModalConfiguradorCurricularPr
         : [],
     [inicialCatalog.competencies, areaInicialActual]
   );
+  const secundariaAreas = useMemo(() => getSecundariaAreas(), []);
+  const secundariaMeta = useMemo(() => getSecundariaCatalogRefMeta(), []);
+  const secundariaTransversals = useMemo(() => getSecundariaTransversalCompetencies(), []);
+  const gradoSecundariaNum = useMemo(
+    () => (nivel === 'Secundaria' ? normalizeSecundariaGradeNumber(grado) || 1 : 1),
+    [nivel, grado]
+  );
+  const gradoSecundariaLabel = useMemo(
+    () => normalizeSecundariaGradeLabel(gradoSecundariaNum) || '1.° de Secundaria',
+    [gradoSecundariaNum]
+  );
+  const cicloSecundaria = useMemo(
+    () => getSecundariaCycleForGrade(gradoSecundariaNum) || 'VI',
+    [gradoSecundariaNum]
+  );
   const areaSecundariaActual = useMemo(() => {
     if (nivel !== 'Secundaria') return null;
     const norm = area.trim().toLocaleLowerCase('es');
     return (
-      secundariaCatalogData.areas.find(
+      secundariaAreas.find(
         (item) =>
           item.id === area ||
           item.name.toLocaleLowerCase('es') === norm
       ) || null
     );
-  }, [nivel, area]);
+  }, [nivel, area, secundariaAreas]);
+  const competenciasSecundariaArea = useMemo(
+    () => (areaSecundariaActual ? getSecundariaCompetenciesByArea(areaSecundariaActual.id) : []),
+    [areaSecundariaActual]
+  );
   const areaCatalogo = useMemo(
     () => (nivel === 'Primaria' ? obtenerAreaCurricular(area) : null),
     [area, nivel]
@@ -374,6 +410,9 @@ export const ModalConfiguradorCurricular: React.FC<ModalConfiguradorCurricularPr
     setSelectedInicialCompIds([]);
     setCapsInicialByComp({});
     setSelectedInicialTransIds([]);
+    setSelectedSecundariaCompIds([]);
+    setCapsSecundariaByComp({});
+    setSelectedSecundariaTransIds([]);
     setErroresCampos({});
 
     // Limpiar ejemplos cargados previamente para evitar fuga entre niveles;
@@ -413,7 +452,7 @@ export const ModalConfiguradorCurricular: React.FC<ModalConfiguradorCurricularPr
         setArea(OPCIONES_AREAS_PRIMARIA[0].nombre);
       } else {
         setGrado(CONFIGURACION_NIVELES.Secundaria.grados[0]);
-        setArea(secundariaCatalogData.areas[0]?.name || CONFIGURACION_NIVELES.Secundaria.areas[0]);
+        setArea(secundariaAreas[0]?.name || CONFIGURACION_NIVELES.Secundaria.areas[0]);
       }
     }
 
@@ -578,14 +617,27 @@ export const ModalConfiguradorCurricular: React.FC<ModalConfiguradorCurricularPr
     } else if (paso === 2) {
       const check = validarSeleccionCompetenciasArea({
         nivel,
-        areaValida: nivel === 'Primaria' ? Boolean(areaCatalogo) : nivel === 'Inicial' ? Boolean(areaInicialActual) : true,
-        competenciasAreaCount: nivel === 'Primaria' ? competenciasSeleccionadas.length : nivel === 'Inicial' ? selectedInicialCompIds.length : 1,
+        areaValida:
+          nivel === 'Primaria'
+            ? Boolean(areaCatalogo)
+            : nivel === 'Inicial'
+              ? Boolean(areaInicialActual)
+              : Boolean(areaSecundariaActual),
+        competenciasAreaCount:
+          nivel === 'Primaria'
+            ? competenciasSeleccionadas.length
+            : nivel === 'Inicial'
+              ? selectedInicialCompIds.length
+              : selectedSecundariaCompIds.length,
         todasConCapacidad:
           nivel === 'Primaria'
             ? competenciasSeleccionadas.every((c) => c.capacities.length > 0)
             : nivel === 'Inicial'
               ? selectedInicialCompIds.every((id) => (capsInicialByComp[id] || []).length > 0)
-              : true,
+              : selectedSecundariaCompIds.every((id) => {
+                  const comp = competenciasSecundariaArea.find((c) => c.id === id);
+                  return !comp || comp.capacities.length === 0 || (capsSecundariaByComp[id] || []).length > 0;
+                }),
       });
       if (!check.valida && check.mensaje) {
         lista.push({ campo: 'competencias', id: 'cfg-competencias', mensaje: check.mensaje });
@@ -662,8 +714,10 @@ export const ModalConfiguradorCurricular: React.FC<ModalConfiguradorCurricularPr
       if (!CONFIGURACION_NIVELES.Secundaria.grados.includes(grado)) {
         setGrado(CONFIGURACION_NIVELES.Secundaria.grados[0]);
       }
-      if (!areaSecundariaActual && secundariaCatalogData.areas[0]) {
-        setArea(secundariaCatalogData.areas[0].name);
+      if (!areaSecundariaActual && secundariaAreas[0]) {
+        setSelectedSecundariaCompIds([]);
+        setCapsSecundariaByComp({});
+        setArea(secundariaAreas[0].name);
       } else if (areaSecundariaActual && area !== areaSecundariaActual.name) {
         setArea(areaSecundariaActual.name);
       }
@@ -737,13 +791,21 @@ export const ModalConfiguradorCurricular: React.FC<ModalConfiguradorCurricularPr
     selectedInicialCompIds.length > 0 &&
     selectedInicialCompIds.every((id) => (capsInicialByComp[id] || []).length > 0);
 
+  const seleccionSecundariaValida =
+    Boolean(areaSecundariaActual) &&
+    selectedSecundariaCompIds.length > 0 &&
+    selectedSecundariaCompIds.every((id) => {
+      const comp = competenciasSecundariaArea.find((c) => c.id === id);
+      return !comp || comp.capacities.length === 0 || (capsSecundariaByComp[id] || []).length > 0;
+    });
+
   const seleccionValida =
     nivel === 'Primaria'
       ? competenciasSeleccionadas.length > 0 &&
         competenciasSeleccionadas.every((competencia) => competencia.capacities.length > 0)
       : nivel === 'Inicial'
         ? seleccionInicialValida
-        : true;
+        : seleccionSecundariaValida;
 
   const tieneAlineacionHeredadaDefinida =
     nivel === 'Primaria'
@@ -818,6 +880,99 @@ export const ModalConfiguradorCurricular: React.FC<ModalConfiguradorCurricularPr
         .filter((item): item is NonNullable<typeof item> => Boolean(item)),
       transversalCompetencyIds: selectedInicialTransIds,
     };
+  };
+
+  const construirSeleccionSecundariaActual = (): SeleccionCurricularSecundaria | null => {
+    if (nivel !== 'Secundaria' || !areaSecundariaActual) return null;
+    return {
+      catalogId: 'CNEB-SECUNDARIA',
+      catalogVersion: secundariaMeta.catalogVersion,
+      catalogStatus: secundariaMeta.status,
+      operationalStatus: secundariaMeta.operationalStatus,
+      documentaryAuditStatus: secundariaMeta.documentaryAuditStatus,
+      cycle: cicloSecundaria,
+      grade: gradoSecundariaLabel,
+      gradeNumber: gradoSecundariaNum,
+      areaId: areaSecundariaActual.id,
+      areaName: areaSecundariaActual.name,
+      competencies: selectedSecundariaCompIds
+        .map((compId) => {
+          const comp = competenciasSecundariaArea.find((c) => c.id === compId);
+          if (!comp) return null;
+          const perfs = getSecundariaPerformancesByGrade(comp.id, gradoSecundariaNum);
+          const std = comp.standardsByCycle[cicloSecundaria];
+          return {
+            catalogId: 'CNEB-SECUNDARIA' as const,
+            catalogVersion: secundariaMeta.catalogVersion,
+            cycle: cicloSecundaria,
+            areaId: areaSecundariaActual.id,
+            competencyId: comp.id,
+            competencyName: comp.name,
+            grade: gradoSecundariaLabel,
+            gradeNumber: gradoSecundariaNum,
+            capacities:
+              comp.capacities.length > 0
+                ? capsSecundariaByComp[compId] || comp.capacities.map((c) => c.name)
+                : [],
+            standardText: std?.description ?? null,
+            performances: perfs.map((p) => ({
+              text: p.text,
+              ...(p.example ? { example: p.example } : {}),
+              ...(p.examples ? { examples: p.examples } : {}),
+              ...(p.note ? { note: p.note } : {}),
+              ...(typeof p.printedPage === 'number' ? { printedPage: p.printedPage } : {}),
+              ...(typeof p.pdfPage === 'number' ? { pdfPage: p.pdfPage } : {}),
+            })),
+            ...(!std || perfs.length === 0
+              ? {
+                  sourceAbsenceNote: `Detalle curricular oficial pendiente de incorporación para ${gradoSecundariaLabel} (Ciclo ${cicloSecundaria}).`,
+                }
+              : {}),
+          };
+        })
+        .filter((item): item is NonNullable<typeof item> => Boolean(item)),
+      transversalCompetencyIds: selectedSecundariaTransIds,
+    };
+  };
+
+  const toggleSecundariaCompetencia = (compId: string) => {
+    limpiarErrorCampo('competencias');
+    const comp = competenciasSecundariaArea.find((c) => c.id === compId);
+    if (!comp) return;
+    setSelectedSecundariaCompIds((prev) => {
+      if (prev.includes(compId)) {
+        setCapsSecundariaByComp((curr) => {
+          const next = { ...curr };
+          delete next[compId];
+          return next;
+        });
+        return prev.filter((id) => id !== compId);
+      }
+      if (comp.capacities.length > 0) {
+        setCapsSecundariaByComp((curr) => ({
+          ...curr,
+          [compId]: comp.capacities.map((cap) => cap.name),
+        }));
+      }
+      return [...prev, compId];
+    });
+  };
+
+  const toggleSecundariaCapacidad = (compId: string, capName: string) => {
+    limpiarErrorCampo('competencias');
+    setCapsSecundariaByComp((prev) => {
+      const current = prev[compId] || [];
+      const next = current.includes(capName)
+        ? current.filter((c) => c !== capName)
+        : [...current, capName];
+      return { ...prev, [compId]: next };
+    });
+  };
+
+  const toggleSecundariaTransversal = (transId: string) => {
+    setSelectedSecundariaTransIds((prev) =>
+      prev.includes(transId) ? prev.filter((id) => id !== transId) : [...prev, transId]
+    );
   };
 
   const toggleInicialCompetencia = (compId: string) => {
@@ -928,6 +1083,7 @@ export const ModalConfiguradorCurricular: React.FC<ModalConfiguradorCurricularPr
     if (paso === 2) {
       if (nivel === 'Primaria') return competenciasSeleccionadas.length > 0;
       if (nivel === 'Inicial') return selectedInicialCompIds.length > 0 || selectedInicialTransIds.length > 0;
+      if (nivel === 'Secundaria') return selectedSecundariaCompIds.length > 0 || selectedSecundariaTransIds.length > 0;
       return false;
     }
     if (paso === 3) return [institucion, ugel, docente, dre, director].some((v) => v.trim().length > 0);
@@ -982,6 +1138,13 @@ export const ModalConfiguradorCurricular: React.FC<ModalConfiguradorCurricularPr
         setSelectedInicialCompIds([first.id]);
         setCapsInicialByComp({ [first.id]: first.capacities.map((c) => c.name) });
         limpiarErrorCampo('competencias');
+      } else if (nivel === 'Secundaria' && competenciasSecundariaArea[0]) {
+        const first = competenciasSecundariaArea[0];
+        setSelectedSecundariaCompIds([first.id]);
+        if (first.capacities.length > 0) {
+          setCapsSecundariaByComp({ [first.id]: first.capacities.map((c) => c.name) });
+        }
+        limpiarErrorCampo('competencias');
       }
     } else if (paso === 3) {
       setInstitucion(ejemplosSeccion.institucion);
@@ -1011,6 +1174,9 @@ export const ModalConfiguradorCurricular: React.FC<ModalConfiguradorCurricularPr
       setSelectedInicialCompIds([]);
       setCapsInicialByComp({});
       setSelectedInicialTransIds([]);
+      setSelectedSecundariaCompIds([]);
+      setCapsSecundariaByComp({});
+      setSelectedSecundariaTransIds([]);
       limpiarErrorCampo('competencias');
     } else if (paso === 3) {
       setInstitucion('');
@@ -1111,6 +1277,38 @@ export const ModalConfiguradorCurricular: React.FC<ModalConfiguradorCurricularPr
         seleccionCurricularInicial: seleccionInicialFinal,
       };
       void onGenerarInicialJardin(payloadJardin);
+      return;
+    }
+
+    if (nivel === 'Secundaria') {
+      const seleccionSecFinal = construirSeleccionSecundariaActual();
+      if (!areaSecundariaActual || !seleccionSecundariaValida || !seleccionSecFinal || !onGenerarSecundaria) {
+        setPasoActivo(2);
+        setErroresCampos({ competencias: 'Selecciona al menos una competencia del área curricular.' });
+        enfocarCampo('cfg-competencias');
+        return;
+      }
+      const tipoEnum = tipoActual === 'unidad' ? 'UNIDAD' : tipoActual === 'sesion' ? 'SESION' : 'PCA';
+      const payloadSec: SecundariaPlanningInputV1 = {
+        tipoDocumento: tipoEnum,
+        nivel: 'Secundaria',
+        ciclo: cicloSecundaria,
+        grado: gradoSecundariaLabel,
+        gradoNumero: gradoSecundariaNum,
+        areaId: areaSecundariaActual.id,
+        area: areaSecundariaActual.name,
+        periodo: periodo.trim(),
+        contexto: contexto.trim(),
+        necesidadesAprendizaje: diagnostico.trim(),
+        institucion: institucion.trim(),
+        dre: dre.trim() || 'DRE correspondiente',
+        ugel: ugel.trim() || 'UGEL correspondiente',
+        docente: docente.trim(),
+        director: director.trim() || 'Dirección de la I.E.',
+        detallesDocumento,
+        seleccionCurricularSecundaria: seleccionSecFinal,
+      };
+      void onGenerarSecundaria(payloadSec);
       return;
     }
 
@@ -1362,7 +1560,15 @@ export const ModalConfiguradorCurricular: React.FC<ModalConfiguradorCurricularPr
                       id="cfg-area"
                       value={areaActivaValida}
                       disabled={isGenerating || cambiandoNivel}
-                      onChange={(e) => { setArea(e.target.value); limpiarErrorCampo('area'); }}
+                      onChange={(e) => {
+                        const nuevaArea = e.target.value;
+                        if (nivel === 'Secundaria') {
+                          setSelectedSecundariaCompIds([]);
+                          setCapsSecundariaByComp({});
+                        }
+                        setArea(nuevaArea);
+                        limpiarErrorCampo('area');
+                      }}
                       className={claseBordeCampo('area', 'w-full px-3.5 py-2.5 bg-white border rounded-lg text-xs sm:text-sm text-[#101D49] focus:outline-none focus:ring-2 disabled:opacity-60 transition-all shadow-2xs')}
                     >
                       {nivel === 'Primaria' ? (
@@ -1383,7 +1589,7 @@ export const ModalConfiguradorCurricular: React.FC<ModalConfiguradorCurricularPr
                           </option>
                         ))
                       ) : (
-                        secundariaCatalogData.areas.map((opcion) => (
+                        secundariaAreas.map((opcion) => (
                           <option key={opcion.id} value={opcion.name}>
                             {opcion.name}
                           </option>
@@ -1423,7 +1629,7 @@ export const ModalConfiguradorCurricular: React.FC<ModalConfiguradorCurricularPr
                         ? `CNEB-INICIAL · Ciclo II (Jardín)`
                         : nivel === 'Primaria'
                           ? `CNEB-PRIMARIA v${metadataCatalogo.version}`
-                          : `${secundariaMetadata.catalogId} v${secundariaMetadata.version}`}
+                          : `${secundariaMeta.catalogId} v${secundariaMeta.catalogVersion}`}
                     </strong>
                   </span>
                 </div>
@@ -1619,17 +1825,160 @@ export const ModalConfiguradorCurricular: React.FC<ModalConfiguradorCurricularPr
                     </div>
                   )}
                   {nivel === 'Secundaria' ? (
-                <div className="space-y-3">
-                  <section className="rounded-xl border border-[#E5EAF3] bg-white p-4 space-y-2">
-                    <h3 className="text-sm font-bold text-[#101D49]">Educación Secundaria · {areaActivaValida || '—'}</h3>
-                    <p className="text-xs leading-relaxed text-[#475569]">
-                      Área seleccionada: <strong className="text-[#101D49]">{areaActivaValida || '—'}</strong> · {gradoActivoValido || '—'} ({cicloActivoTexto}).
+                <>
+                  <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#E5EAF3] bg-[#F8FAFD] px-3.5 py-2.5">
+                    <p className="text-xs text-[#64748B]">
+                      <strong className="font-semibold text-[#101D49]">Alineación curricular · Secundaria Ciclo {cicloSecundaria}</strong>
+                      {' · '}
+                      Selecciona las competencias de {areaSecundariaActual?.name || '—'} para {gradoSecundariaLabel}.
                     </p>
-                    <p className="text-[11px] leading-relaxed text-[#64748B]">
-                      Las competencias de Educación Secundaria aún no están disponibles para selección guiada. Puedes continuar para generar tu documento con el grado, área y contexto que definas.
-                    </p>
+                    {!modoHeredado && (
+                      <AccionesSeccionEjemplo
+                        key={`acciones-cfg-paso-2-secundaria-${tipoActual}`}
+                        etiquetaSeccion="Paso 2: Secundaria"
+                        disabled={isGenerating || cambiandoNivel || !competenciasSecundariaArea.length}
+                        tieneContenido={tieneContenidoPaso(2)}
+                        textoCargar="Cargar ejemplo del paso"
+                        textoLimpiar="Limpiar paso"
+                        textoConfirmar="¿Reemplazar el contenido de este paso?"
+                        onCargarEjemplo={() => cargarEjemploPaso(2)}
+                        onLimpiarSeccion={() => limpiarPaso(2)}
+                      />
+                    )}
+                  </div>
+
+                  <section
+                    id="cfg-competencias"
+                    tabIndex={-1}
+                    className={`space-y-3 rounded-xl border p-4 outline-none ${erroresCampos.competencias ? 'border-red-500 ring-1 ring-red-500/30 bg-red-50/20' : 'border-[#E5EAF3] bg-white'}`}
+                  >
+                    <div className="flex flex-wrap items-end justify-between gap-2">
+                      <div>
+                        <h3 className="text-sm font-extrabold text-[#101D49]">Competencias de {areaSecundariaActual?.name || area} *</h3>
+                        <p className="text-[11px] text-[#64748B] mt-0.5">
+                          Educación Secundaria · Ciclo {cicloSecundaria} · {gradoSecundariaLabel}.
+                        </p>
+                      </div>
+                      <span className="text-[10px] font-semibold text-[#2457E8] bg-[#2457E8]/10 rounded-full px-2.5 py-1">
+                        {selectedSecundariaCompIds.length} de {competenciasSecundariaArea.length} competencias
+                      </span>
+                    </div>
+                    {erroresCampos.competencias && <p className="text-[11px] font-medium text-red-600">{erroresCampos.competencias}</p>}
+
+                    <div className="grid grid-cols-1 lg:grid-cols-2 gap-3">
+                      <div className="rounded-xl border border-[#E5EAF3] bg-white p-3 space-y-2">
+                        <div className="flex items-center justify-between">
+                          <h4 className="text-[11px] font-bold uppercase tracking-wide text-[#64748B]">Competencias del área</h4>
+                          <span className="text-[10px] text-[#94A3B8]">{competenciasSecundariaArea.length} disponibles</span>
+                        </div>
+                        <div className="max-h-60 overflow-y-auto space-y-1 pr-1">
+                          {competenciasSecundariaArea.map((comp) => {
+                            const checked = selectedSecundariaCompIds.includes(comp.id);
+                            return (
+                              <label key={comp.id} className={`flex items-start gap-2.5 rounded-lg p-2.5 cursor-pointer transition-colors ${checked ? 'bg-[#2457E8]/[0.06]' : 'hover:bg-[#F8FAFC]'}`}>
+                                <input
+                                  type="checkbox"
+                                  checked={checked}
+                                  disabled={isGenerating}
+                                  onChange={() => toggleSecundariaCompetencia(comp.id)}
+                                  className="mt-0.5 h-4 w-4 accent-[#2457E8]"
+                                />
+                                <span className="text-xs leading-relaxed text-[#263653]">{comp.name}</span>
+                              </label>
+                            );
+                          })}
+                        </div>
+                      </div>
+
+                      <div className="rounded-xl border border-[#E5EAF3] bg-white p-3 space-y-3">
+                        <h4 className="text-[11px] font-bold uppercase tracking-wide text-[#64748B]">Detalle y capacidades</h4>
+                        {selectedSecundariaCompIds.length === 0 ? (
+                          <p className="text-xs text-[#64748B] leading-relaxed py-3">
+                            Selecciona una o más competencias del área para revisar sus capacidades, estándar del Ciclo {cicloSecundaria} y desempeños de {gradoSecundariaLabel}.
+                          </p>
+                        ) : (
+                          <div className="max-h-60 overflow-y-auto space-y-3 pr-1">
+                            {selectedSecundariaCompIds.map((compId) => {
+                              const comp = competenciasSecundariaArea.find((c) => c.id === compId);
+                              if (!comp) return null;
+                              const std = comp.standardsByCycle[cicloSecundaria];
+                              const perfs = getSecundariaPerformancesByGrade(comp.id, gradoSecundariaNum);
+                              const selectedCaps = capsSecundariaByComp[compId] || [];
+                              return (
+                                <div key={comp.id} className="rounded-lg border border-[#E5EAF3] bg-[#FCFDFF] p-3 space-y-2">
+                                  <p className="text-xs font-bold text-[#101D49]">{comp.name}</p>
+                                  {comp.capacities.length > 0 ? (
+                                    <div className="space-y-1">
+                                      <p className="text-[10px] font-bold uppercase tracking-wide text-[#64748B]">Capacidades</p>
+                                      {comp.capacities.map((cap) => {
+                                        const capChecked = selectedCaps.includes(cap.name);
+                                        return (
+                                          <label key={cap.id} className="flex items-start gap-2 text-[11px] text-[#334155] cursor-pointer">
+                                            <input
+                                              type="checkbox"
+                                              checked={capChecked}
+                                              disabled={isGenerating}
+                                              onChange={() => toggleSecundariaCapacidad(comp.id, cap.name)}
+                                              className="mt-0.5 h-3.5 w-3.5 accent-[#2457E8]"
+                                            />
+                                            <span>{cap.name}</span>
+                                          </label>
+                                        );
+                                      })}
+                                    </div>
+                                  ) : (
+                                    <p className="text-[11px] text-amber-800 bg-amber-50 border border-amber-200 rounded-md px-2.5 py-1.5">
+                                      Capacidades detalladas aún no disponibles en la guía interactiva; puedes continuar y ajustarlas en el documento generado.
+                                    </p>
+                                  )}
+                                  {std && (
+                                    <details className="text-[11px] text-[#475569]">
+                                      <summary className="cursor-pointer font-semibold text-[#2457E8]">Ver estándar del Ciclo {cicloSecundaria}</summary>
+                                      <p className="mt-1.5 leading-relaxed">{std.description}</p>
+                                    </details>
+                                  )}
+                                  {perfs.length > 0 ? (
+                                    <p className="text-[10px] text-[#64748B]">
+                                      Desempeños disponibles para {gradoSecundariaLabel}: <strong className="text-[#101D49]">{perfs.length}</strong>
+                                    </p>
+                                  ) : (
+                                    <p className="text-[10px] text-[#64748B]">
+                                      Desempeños de {gradoSecundariaLabel} se complementarán como propuesta pedagógica contextual.
+                                    </p>
+                                  )}
+                                </div>
+                              );
+                            })}
+                          </div>
+                        )}
+                      </div>
+                    </div>
+
+                    <div className="rounded-xl border border-[#E5EAF3] bg-[#F8FAFC] p-3 space-y-2">
+                      <div className="flex items-center justify-between">
+                        <h4 className="text-[11px] font-bold uppercase tracking-wide text-[#64748B]">Competencias transversales (opcional)</h4>
+                        <span className="text-[10px] text-[#94A3B8]">{selectedSecundariaTransIds.length} de {secundariaTransversals.length}</span>
+                      </div>
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                        {secundariaTransversals.map((t) => {
+                          const checked = selectedSecundariaTransIds.includes(t.id);
+                          return (
+                            <label key={t.id} className={`flex items-start gap-2 rounded-lg border p-2.5 cursor-pointer text-xs transition-colors ${checked ? 'border-[#2457E8]/40 bg-[#2457E8]/[0.05]' : 'border-[#E5EAF3] bg-white hover:bg-[#F1F5F9]'}`}>
+                              <input
+                                type="checkbox"
+                                checked={checked}
+                                disabled={isGenerating}
+                                onChange={() => toggleSecundariaTransversal(t.id)}
+                                className="mt-0.5 h-4 w-4 accent-[#2457E8]"
+                              />
+                              <span className="text-[#263653] leading-snug">{t.name}</span>
+                            </label>
+                          );
+                        })}
+                      </div>
+                    </div>
                   </section>
-                </div>
+                </>
               ) : nivel === 'Inicial' ? (
                 <>
                   {/* Barra de ejemplo y limpieza del paso para Inicial Ciclo II */}

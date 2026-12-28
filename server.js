@@ -47322,6 +47322,2921 @@ REGLAS OBLIGATORIAS:
   }
 });
 
+// src/lib/catalogs/secundaria/metadata.json
+var metadata_default2;
+var init_metadata2 = __esm({
+  "src/lib/catalogs/secundaria/metadata.json"() {
+    metadata_default2 = {
+      catalogId: "CNEB-SECUNDARIA",
+      version: "0.3.0-operational-integration",
+      status: "pending-extraction",
+      operationalStatus: "ready",
+      documentaryAuditStatus: "pending-visual-audit",
+      generationEnabled: true,
+      source: {
+        title: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU, 2016 (R.M. N.\xB0 649-2016-MINEDU)",
+        pdfFile: "programa-curricular-educacion-secundaria_3f4443dd.pdf",
+        totalPages: 259,
+        cycles: {
+          VI: [1, 2],
+          VII: [3, 4, 5]
+        }
+      },
+      structure: {
+        grades: [1, 2, 3, 4, 5],
+        cycles: [
+          { id: "VI", grades: [1, 2] },
+          { id: "VII", grades: [3, 4, 5] }
+        ]
+      },
+      auditPolicy: {
+        neverInferGradePerformanceFromCycleStandard: true,
+        preserveVerbatimOfficialText: true,
+        requireSourcePageForEveryCurricularRecord: true,
+        ocrRequiresVisualVerification: true,
+        neverFallbackToPrimary: true
+      },
+      counts: {
+        areas: 11,
+        areaCompetencies: 29,
+        transversalCompetencies: 2,
+        totalCompetencies: 31,
+        competenciesWithCapacities: 2,
+        competenciesWithCycleStandards: 2,
+        competenciesWithGradePerformances: 0
+      },
+      notes: [
+        "Estado operativo habilitado para selecci\xF3n guiada por grado (1.\xBA\u20135.\xBA), \xE1rea (11 \xE1reas), competencias (29 de \xE1rea + 2 transversales) y generaci\xF3n aislada CNEB-SECUNDARIA sin fallback a Primaria.",
+        "Estado documental mantenido honestamente en pending-visual-audit / isReady: false hasta importar los textos literales completos de capacidades, est\xE1ndares VI/VII y desempe\xF1os 1.\xBA\u20135.\xBA desde la fuente oficial.",
+        "DPCC cuenta con 9 capacidades verificadas y est\xE1ndares VI/VII transcritos; desempe\xF1os por grado de DPCC y textos literales de las otras 10 \xE1reas + 2 transversales siguen pendientes de carga documental.",
+        "La transcripci\xF3n masiva literal del PDF escaneado en la salida del modelo fue bloqueada por filtros de similitud con material protegido; no se inventan ni parafrasean textos normativos MINEDU.",
+        "Erratas editoriales conocidas en la fuente impresa para documentar durante la carga final: p. 186 dice 'Primaria' en lugar de 'Secundaria' (2.\xBA grado CyT); p. 218 dice 'ciclo VI' en 3.\xBA/4.\xBA TIC (corresponde a ciclo VII); p. 155 y p. 208 omiten vi\xF1etas tipogr\xE1ficas."
+      ]
+    };
+  }
+});
+
+// src/lib/catalogs/secundaria/catalog.json
+var catalog_default2;
+var init_catalog2 = __esm({
+  "src/lib/catalogs/secundaria/catalog.json"() {
+    catalog_default2 = {
+      catalogId: "CNEB-SECUNDARIA",
+      version: "0.3.0-operational-integration",
+      level: "Secundaria",
+      grades: [
+        {
+          grade: 1,
+          label: "1\xB0 de Secundaria",
+          cycle: "VI"
+        },
+        {
+          grade: 2,
+          label: "2\xB0 de Secundaria",
+          cycle: "VI"
+        },
+        {
+          grade: 3,
+          label: "3\xB0 de Secundaria",
+          cycle: "VII"
+        },
+        {
+          grade: 4,
+          label: "4\xB0 de Secundaria",
+          cycle: "VII"
+        },
+        {
+          grade: 5,
+          label: "5\xB0 de Secundaria",
+          cycle: "VII"
+        }
+      ],
+      areas: [
+        {
+          id: "desarrollo-personal-ciudadania-y-civica",
+          name: "Desarrollo Personal, Ciudadan\xEDa y C\xEDvica",
+          sourceSection: "6.1",
+          status: "partial-extraction-capacities-verified-standards-transcribed",
+          sourceRef: {
+            document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU, 2016 (R.M. N.\xB0 649-2016-MINEDU)",
+            pdfPages: [
+              31,
+              42
+            ]
+          },
+          competencyIds: [
+            "CONSTRUYE_SU_IDENTIDAD",
+            "CONVIVE_PARTICIPA_DEMOCRATICAMENTE"
+          ]
+        },
+        {
+          id: "ciencias-sociales",
+          name: "Ciencias Sociales",
+          sourceSection: "6.2",
+          status: "labels-extracted-pending-visual-audit",
+          sourceRef: {
+            document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU, 2016 (R.M. N.\xB0 649-2016-MINEDU)",
+            pdfPages: [
+              43,
+              60
+            ]
+          },
+          competencyIds: [
+            "CONSTRUYE_INTERPRETACIONES_HISTORICAS",
+            "GESTIONA_ESPACIO_AMBIENTE",
+            "GESTIONA_RECURSOS_ECONOMICOS"
+          ]
+        },
+        {
+          id: "educacion-fisica",
+          name: "Educaci\xF3n F\xEDsica",
+          sourceSection: "6.3",
+          status: "labels-extracted-pending-visual-audit",
+          sourceRef: {
+            document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU, 2016 (R.M. N.\xB0 649-2016-MINEDU)",
+            pdfPages: [
+              61,
+              77
+            ]
+          },
+          competencyIds: [
+            "SE_DESENVUELVE_MOTRICIDAD",
+            "ASUME_VIDA_SALUDABLE",
+            "INTERACTUA_HABILIDADES_SOCIOMOTRICES"
+          ]
+        },
+        {
+          id: "arte-y-cultura",
+          name: "Arte y Cultura",
+          sourceSection: "6.4",
+          status: "labels-extracted-pending-visual-audit",
+          sourceRef: {
+            document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU, 2016 (R.M. N.\xB0 649-2016-MINEDU)",
+            pdfPages: [
+              78,
+              89
+            ]
+          },
+          competencyIds: [
+            "APRECIA_MANIFESTACIONES_ARTISTICO_CULTURALES",
+            "CREA_PROYECTOS_LENGUAJES_ARTISTICOS"
+          ]
+        },
+        {
+          id: "comunicacion",
+          name: "Comunicaci\xF3n",
+          sourceSection: "6.5",
+          status: "labels-extracted-pending-visual-audit",
+          sourceRef: {
+            document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU, 2016 (R.M. N.\xB0 649-2016-MINEDU)",
+            pdfPages: [
+              90,
+              108
+            ]
+          },
+          competencyIds: [
+            "SE_COMUNICA_ORALMENTE",
+            "LEE_DIVERSOS_TEXTOS",
+            "ESCRIBE_DIVERSOS_TEXTOS"
+          ]
+        },
+        {
+          id: "castellano-como-segunda-lengua",
+          name: "Castellano como Segunda Lengua",
+          sourceSection: "6.6",
+          status: "labels-extracted-pending-visual-audit",
+          sourceRef: {
+            document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU, 2016 (R.M. N.\xB0 649-2016-MINEDU)",
+            pdfPages: [
+              109,
+              127
+            ]
+          },
+          competencyIds: [
+            "SE_COMUNICA_ORALMENTE_C2L",
+            "LEE_DIVERSOS_TEXTOS_C2L",
+            "ESCRIBE_DIVERSOS_TEXTOS_C2L"
+          ]
+        },
+        {
+          id: "ingles-como-lengua-extranjera",
+          name: "Ingl\xE9s como Lengua Extranjera",
+          sourceSection: "6.7",
+          status: "labels-extracted-pending-visual-audit",
+          sourceRef: {
+            document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU, 2016 (R.M. N.\xB0 649-2016-MINEDU)",
+            pdfPages: [
+              128,
+              146
+            ]
+          },
+          competencyIds: [
+            "SE_COMUNICA_ORALMENTE_INGLES",
+            "LEE_DIVERSOS_TEXTOS_INGLES",
+            "ESCRIBE_DIVERSOS_TEXTOS_INGLES"
+          ]
+        },
+        {
+          id: "matematica",
+          name: "Matem\xE1tica",
+          sourceSection: "6.8",
+          status: "labels-extracted-pending-visual-audit",
+          sourceRef: {
+            document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU, 2016 (R.M. N.\xB0 649-2016-MINEDU)",
+            pdfPages: [
+              147,
+              176
+            ]
+          },
+          competencyIds: [
+            "RESUELVE_PROBLEMAS_CANTIDAD",
+            "RESUELVE_PROBLEMAS_REGULARIDAD",
+            "RESUELVE_PROBLEMAS_FORMA",
+            "RESUELVE_PROBLEMAS_DATOS"
+          ]
+        },
+        {
+          id: "ciencia-y-tecnologia",
+          name: "Ciencia y Tecnolog\xEDa",
+          sourceSection: "6.9",
+          status: "labels-extracted-pending-visual-audit",
+          sourceRef: {
+            document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU, 2016 (R.M. N.\xB0 649-2016-MINEDU)",
+            pdfPages: [
+              177,
+              194
+            ]
+          },
+          competencyIds: [
+            "INDAGA_METODOS_CIENTIFICOS",
+            "EXPLICA_MUNDO_FISICO",
+            "DISE\xD1A_SOLUCIONES_TECNOLOGICAS"
+          ]
+        },
+        {
+          id: "educacion-para-el-trabajo",
+          name: "Educaci\xF3n para el Trabajo",
+          sourceSection: "6.10",
+          status: "labels-extracted-pending-visual-audit",
+          sourceRef: {
+            document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU, 2016 (R.M. N.\xB0 649-2016-MINEDU)",
+            pdfPages: [
+              195,
+              201
+            ]
+          },
+          competencyIds: [
+            "GESTIONA_PROYECTOS_EMPRENDIMIENTO"
+          ]
+        },
+        {
+          id: "educacion-religiosa",
+          name: "Educaci\xF3n Religiosa",
+          sourceSection: "6.11",
+          status: "labels-extracted-pending-visual-audit",
+          sourceRef: {
+            document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU, 2016 (R.M. N.\xB0 649-2016-MINEDU)",
+            pdfPages: [
+              202,
+              213
+            ]
+          },
+          competencyIds: [
+            "CONSTRUYE_IDENTIDAD_PERSONA_HUMANA",
+            "ASUME_EXPERIENCIA_ENCUENTRO_DIOS"
+          ]
+        }
+      ],
+      competencies: [
+        {
+          id: "CONSTRUYE_SU_IDENTIDAD",
+          areaId: "desarrollo-personal-ciudadania-y-civica",
+          areaName: "Desarrollo Personal, Ciudadan\xEDa y C\xEDvica",
+          name: "Construye su identidad",
+          cycle: null,
+          grades: [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          capacities: [
+            {
+              id: "CONSTRUYE_SU_IDENTIDAD_CAP_01",
+              name: "Se valora a s\xED mismo",
+              description: "El estudiante reconoce sus caracter\xEDsticas, cualidades, limitaciones y potencialidades que lo hacen ser quien es, que le permiten aceptarse, sentirse bien consigo mismo y ser capaz de asumir retos y alcanzar sus metas. Adem\xE1s, se reconoce como integrante de una colectividad sociocultural espec\xEDfica y tiene sentido de pertenencia a su familia, escuela, comunidad, pa\xEDs y mundo.",
+              sourceRef: {
+                document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU, 2016",
+                pdfPages: [
+                  33
+                ],
+                printedPages: [
+                  33
+                ]
+              }
+            },
+            {
+              id: "CONSTRUYE_SU_IDENTIDAD_CAP_02",
+              name: "Autorregula sus emociones",
+              description: "Significa que el estudiante reconoce y toma conciencia de sus emociones, a fin de poder expresarlas de manera adecuada seg\xFAn el contexto, los patrones culturales diversos y las consecuencias que estas tienen para s\xED mismo y para los dem\xE1s. Ello le permite regular su comportamiento, en favor de su bienestar y el de los dem\xE1s.",
+              sourceRef: {
+                document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU, 2016",
+                pdfPages: [
+                  33
+                ],
+                printedPages: [
+                  33
+                ]
+              }
+            },
+            {
+              id: "CONSTRUYE_SU_IDENTIDAD_CAP_03",
+              name: "Reflexiona y argumenta \xE9ticamente",
+              description: "Significa que el estudiante analice situaciones cotidianas para identificar los valores que est\xE1n presentes en ellas y asumir una posici\xF3n sustentada en argumentos razonados y en principios \xE9ticos. Implica tambi\xE9n tomar conciencia de las propias decisiones y acciones, a partir de reflexionar sobre si estas responden a los principios \xE9ticos asumidos, y c\xF3mo los resultados y consecuencias influyen en s\xED mismos y en los dem\xE1s.",
+              sourceRef: {
+                document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU, 2016",
+                pdfPages: [
+                  33
+                ],
+                printedPages: [
+                  33
+                ]
+              }
+            },
+            {
+              id: "CONSTRUYE_SU_IDENTIDAD_CAP_04",
+              name: "Vive su sexualidad de manera plena y responsable",
+              description: "Es tomar conciencia de s\xED mismo como hombre o mujer, a partir del desarrollo de su imagen corporal, de su identidad sexual y de g\xE9nero, y mediante la exploraci\xF3n y valoraci\xF3n de su cuerpo. Supone establecer relaciones de igualdad entre mujeres y hombres, as\xED como relaciones afectivas armoniosas y libres de violencia. Tambi\xE9n implica identificar y poner en pr\xE1ctica conductas de autocuidado frente a situaciones que ponen en riesgo su bienestar o que vulneran sus derechos sexuales y reproductivos.",
+              sourceRef: {
+                document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU, 2016",
+                pdfPages: [
+                  33
+                ],
+                printedPages: [
+                  33
+                ]
+              }
+            }
+          ],
+          standardsByCycle: {
+            VI: {
+              description: "Construye su identidad al tomar conciencia de los aspectos que lo hacen \xFAnico, cuando se reconoce a s\xED mismo a partir de sus caracter\xEDsticas personales, culturales y sociales, y de sus logros, valorando el aporte de las familias en su formaci\xF3n personal. Se desenvuelve con agrado y confianza en diversos grupos. Selecciona y utiliza las estrategias m\xE1s adecuadas para regular sus emociones y comportamiento, y comprende las razones de los comportamientos propios y de los otros. Argumenta su posici\xF3n frente a situaciones de conflicto moral, considerando las intenciones de las personas involucradas, los principios \xE9ticos y las normas establecidas. Analiza las consecuencias de sus decisiones y se propone comportamientos en los que est\xE9n presentes criterios \xE9ticos. Se relaciona con igualdad o equidad y analiza cr\xEDticamente situaciones de desigualdad de g\xE9nero en diferentes contextos. Demuestra respeto y cuidado por el otro en sus relaciones afectivas, y propone pautas para prevenir y protegerse de situaciones que afecten su integridad en relaci\xF3n a la salud sexual y reproductiva.",
+              sourceRef: {
+                document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU, 2016 (R.M. N.\xB0 649-2016-MINEDU)",
+                pdfPages: [
+                  34
+                ],
+                printedPages: [
+                  34
+                ]
+              },
+              verificationStatus: "visually-checked-against-page-image"
+            },
+            VII: {
+              description: "Construye su identidad al tomar conciencia de los aspectos que lo hacen \xFAnico, cuando se reconoce a s\xED mismo y valora sus identidades*, sus logros y los cambios que se dan en su desarrollo. Se reconoce como parte de un mundo globalizado. Manifiesta sus emociones, sentimientos, logros e ideas distinguiendo el contexto y las personas, y comprendiendo sus causas y consecuencias. Asume una postura \xE9tica frente a una situaci\xF3n de conflicto moral, integrando en su argumentaci\xF3n principios \xE9ticos, los derechos fundamentales, la dignidad de todas las personas. Reflexiona sobre las consecuencias de sus decisiones. Se plantea comportamientos que incluyen elementos \xE9ticos de respeto a los derechos de los dem\xE1s y de b\xFAsqueda de justicia teniendo en cuenta la responsabilidad de cada quien por sus acciones. Se relaciona con los dem\xE1s bajo un marco de derechos, sin discriminar por g\xE9nero u orientaci\xF3n sexual y sin violencia. Desarrolla relaciones afectivas, de amistad o de pareja, basadas en la reciprocidad y el respeto. Identifica situaciones que vulneran los derechos sexuales y reproductivos y propone pautas para prevenirlas y protegerse frente a ellas.",
+              sourceRef: {
+                document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU, 2016 (R.M. N.\xB0 649-2016-MINEDU)",
+                pdfPages: [
+                  34
+                ],
+                printedPages: [
+                  34
+                ]
+              },
+              verificationStatus: "visually-checked-against-page-image"
+            }
+          },
+          performancesByGrade: {
+            "1": null,
+            "2": null,
+            "3": null,
+            "4": null,
+            "5": null
+          },
+          sourceRef: {
+            document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU, 2016 (R.M. N.\xB0 649-2016-MINEDU)",
+            pdfPages: [
+              31,
+              32,
+              33,
+              34,
+              35,
+              36,
+              37,
+              38,
+              39,
+              40,
+              41,
+              42
+            ]
+          },
+          verificationStatus: "capacities-visually-verified; cycle-standards-transcribed; grade-performances-pending",
+          extractionNotes: "Capacidades y est\xE1ndares VI/VII cotejados visualmente contra p\xE1ginas impresas 33, 34 y 38, 39. Desempe\xF1os por grado a\xFAn pendientes."
+        },
+        {
+          id: "CONVIVE_PARTICIPA_DEMOCRATICAMENTE",
+          areaId: "desarrollo-personal-ciudadania-y-civica",
+          areaName: "Desarrollo Personal, Ciudadan\xEDa y C\xEDvica",
+          name: "Convive y participa democr\xE1ticamente en la b\xFAsqueda del bien com\xFAn",
+          cycle: null,
+          grades: [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          capacities: [
+            {
+              id: "CONVIVE_PARTICIPA_DEMOCRATICAMENTE_CAP_01",
+              name: "Interact\xFAa con todas las personas",
+              description: "Reconoce a todos como personas valiosas y con derechos, muestra preocupaci\xF3n por el otro, respeta las diferencias y se enriquece de ellas. Act\xFAa frente a las distintas formas de discriminaci\xF3n (por g\xE9nero, fenotipo, origen \xE9tnico, lengua, discapacidad, orientaci\xF3n sexual, edad, nivel socioecon\xF3mico, entre otras) y reflexiona sobre las diversas situaciones que vulneran la convivencia democr\xE1tica.",
+              sourceRef: {
+                document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU, 2016",
+                pdfPages: [
+                  38
+                ],
+                printedPages: [
+                  38
+                ]
+              }
+            },
+            {
+              id: "CONVIVE_PARTICIPA_DEMOCRATICAMENTE_CAP_02",
+              name: "Construye normas y asume acuerdos y leyes",
+              description: "El estudiante participa en la construcci\xF3n de normas, las respeta y eval\xFAa en relaci\xF3n a los principios que las sustentan, as\xED como cumple los acuerdos y las leyes, reconociendo la importancia de estas para la convivencia; para lo cual, maneja informaci\xF3n y conceptos relacionados con la convivencia (como la equidad, el respeto y la libertad) y hace suyos los principios democr\xE1ticos (la autofundaci\xF3n, la secularidad, la incertidumbre, la \xE9tica, la complejidad y lo p\xFAblico).",
+              sourceRef: {
+                document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU, 2016",
+                pdfPages: [
+                  38
+                ],
+                printedPages: [
+                  38
+                ]
+              }
+            },
+            {
+              id: "CONVIVE_PARTICIPA_DEMOCRATICAMENTE_CAP_03",
+              name: "Maneja conflictos de manera constructiva",
+              description: "Es que el estudiante act\xFAe con empat\xEDa y asertividad frente a ellos y ponga en pr\xE1ctica pautas y estrategias para resolverlos de manera pac\xEDfica y creativa, contribuyendo a construir comunidades democr\xE1ticas; para lo cual parte de comprender el conflicto como inherente a las relaciones humanas, as\xED como desarrollar criterios para evaluar situaciones en las que estos ocurren.",
+              sourceRef: {
+                document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU, 2016",
+                pdfPages: [
+                  38
+                ],
+                printedPages: [
+                  38
+                ]
+              }
+            },
+            {
+              id: "CONVIVE_PARTICIPA_DEMOCRATICAMENTE_CAP_04",
+              name: "Delibera sobre asuntos p\xFAblicos",
+              description: "Es que participe en un proceso de reflexi\xF3n y di\xE1logo sobre asuntos que involucran a todos, donde se plantean diversos puntos de vista y se busca llegar a consensos orientados al bien com\xFAn. Supone construir una posici\xF3n propia sobre dichos asuntos bas\xE1ndose en argumentos razonados, la institucionalidad, el Estado de derecho y los principios democr\xE1ticos, as\xED como valorar y contraponer las diversas posiciones.",
+              sourceRef: {
+                document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU, 2016",
+                pdfPages: [
+                  38
+                ],
+                printedPages: [
+                  38
+                ]
+              }
+            },
+            {
+              id: "CONVIVE_PARTICIPA_DEMOCRATICAMENTE_CAP_05",
+              name: "Participa en acciones que promueven el bienestar com\xFAn",
+              description: "Es que proponga y gestione iniciativas vinculadas con el inter\xE9s com\xFAn y con la promoci\xF3n y defensa de los derechos humanos, tanto en la escuela como en la comunidad. Para ello, se apropia y utiliza canales y mecanismos de participaci\xF3n democr\xE1tica.",
+              sourceRef: {
+                document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU, 2016",
+                pdfPages: [
+                  38
+                ],
+                printedPages: [
+                  38
+                ]
+              }
+            }
+          ],
+          standardsByCycle: {
+            VI: {
+              description: "Convive y participa democr\xE1ticamente cuando se relaciona con los dem\xE1s, respetando las diferencias y los derechos de cada uno, cumpliendo sus deberes y buscando que otros tambi\xE9n las cumplan. Se relaciona con personas de culturas distintas, respetando sus costumbres. Construye y eval\xFAa de manera colectiva las normas de convivencia en el aula y en la escuela con base en principios democr\xE1ticos. Ejerce el rol de mediador en su grupo haciendo uso de la negociaci\xF3n y el di\xE1logo para el manejo de conflictos. Propone, planifica y ejecuta acciones de manera cooperativa, dirigidas a promover el bien com\xFAn, la defensa de sus derechos y el cumplimiento de sus deberes como miembro de una comunidad. Delibera sobre asuntos p\xFAblicos formulando preguntas sobre sus causas y consecuencias, analizando argumentos contrarios a los propios y argumentando su postura bas\xE1ndose en fuentes y en otras opiniones.",
+              sourceRef: {
+                document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU, 2016 (R.M. N.\xB0 649-2016-MINEDU)",
+                pdfPages: [
+                  39
+                ],
+                printedPages: [
+                  39
+                ]
+              },
+              verificationStatus: "transcribed-from-source-OCR-pending-final-visual-proofread"
+            },
+            VII: {
+              description: "Convive y participa democr\xE1ticamente, relacion\xE1ndose con los dem\xE1s, respetando las diferencias y promoviendo los derechos de todos, as\xED como cumpliendo sus deberes y evaluando sus consecuencias. Se relaciona con personas de diferentes culturas respetando sus costumbres y creencias. Eval\xFAa y propone normas para la convivencia social basadas en los principios democr\xE1ticos y en la legislaci\xF3n vigente. Utiliza estrategias de negociaci\xF3n y di\xE1logo para el manejo de conflictos. Asume deberes en la organizaci\xF3n y ejecuci\xF3n de acciones colectivas para promover sus derechos y deberes frente a situaciones que involucran a su comunidad. Delibera sobre asuntos p\xFAblicos con argumentos basados en fuentes confiables, los principios democr\xE1ticos y la institucionalidad, y aporta a la construcci\xF3n de consensos. Rechaza posiciones que legitiman la violencia o la vulneraci\xF3n de derechos.",
+              sourceRef: {
+                document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU, 2016 (R.M. N.\xB0 649-2016-MINEDU)",
+                pdfPages: [
+                  39
+                ],
+                printedPages: [
+                  39
+                ]
+              },
+              verificationStatus: "transcribed-from-source-OCR-pending-final-visual-proofread"
+            }
+          },
+          performancesByGrade: {
+            "1": null,
+            "2": null,
+            "3": null,
+            "4": null,
+            "5": null
+          },
+          sourceRef: {
+            document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU, 2016 (R.M. N.\xB0 649-2016-MINEDU)",
+            pdfPages: [
+              31,
+              32,
+              33,
+              34,
+              35,
+              36,
+              37,
+              38,
+              39,
+              40,
+              41,
+              42
+            ]
+          },
+          verificationStatus: "capacities-visually-verified; cycle-standards-transcribed; grade-performances-pending",
+          extractionNotes: "Capacidades cotejadas visualmente. Est\xE1ndares VI/VII transcritos desde OCR de las p\xE1ginas fuente; requieren una \xFAltima correcci\xF3n tipogr\xE1fica visual. Desempe\xF1os por grado a\xFAn pendientes."
+        },
+        {
+          id: "CONSTRUYE_INTERPRETACIONES_HISTORICAS",
+          areaId: "ciencias-sociales",
+          areaName: "Ciencias Sociales",
+          name: "Construye interpretaciones hist\xF3ricas",
+          cycle: null,
+          grades: [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          capacities: [],
+          standardsByCycle: {
+            VI: null,
+            VII: null
+          },
+          performancesByGrade: {
+            "1": null,
+            "2": null,
+            "3": null,
+            "4": null,
+            "5": null
+          },
+          sourceRef: {
+            document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU, 2016 (R.M. N.\xB0 649-2016-MINEDU)",
+            pdfPages: [
+              43,
+              44,
+              45,
+              46,
+              47,
+              48,
+              49,
+              50,
+              51,
+              52,
+              53,
+              54,
+              55,
+              56,
+              57,
+              58,
+              59,
+              60
+            ]
+          },
+          verificationStatus: "label-extracted-pending-visual-audit",
+          extractionNotes: "Nombre normalizado en primera pasada OCR; capacidades, est\xE1ndares y desempe\xF1os pendientes de transcripci\xF3n y cotejo visual."
+        },
+        {
+          id: "GESTIONA_ESPACIO_AMBIENTE",
+          areaId: "ciencias-sociales",
+          areaName: "Ciencias Sociales",
+          name: "Gestiona responsablemente el espacio y el ambiente",
+          cycle: null,
+          grades: [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          capacities: [],
+          standardsByCycle: {
+            VI: null,
+            VII: null
+          },
+          performancesByGrade: {
+            "1": null,
+            "2": null,
+            "3": null,
+            "4": null,
+            "5": null
+          },
+          sourceRef: {
+            document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU, 2016 (R.M. N.\xB0 649-2016-MINEDU)",
+            pdfPages: [
+              43,
+              44,
+              45,
+              46,
+              47,
+              48,
+              49,
+              50,
+              51,
+              52,
+              53,
+              54,
+              55,
+              56,
+              57,
+              58,
+              59,
+              60
+            ]
+          },
+          verificationStatus: "label-extracted-pending-visual-audit",
+          extractionNotes: "Nombre normalizado en primera pasada OCR; capacidades, est\xE1ndares y desempe\xF1os pendientes de transcripci\xF3n y cotejo visual."
+        },
+        {
+          id: "GESTIONA_RECURSOS_ECONOMICOS",
+          areaId: "ciencias-sociales",
+          areaName: "Ciencias Sociales",
+          name: "Gestiona responsablemente los recursos econ\xF3micos",
+          cycle: null,
+          grades: [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          capacities: [],
+          standardsByCycle: {
+            VI: null,
+            VII: null
+          },
+          performancesByGrade: {
+            "1": null,
+            "2": null,
+            "3": null,
+            "4": null,
+            "5": null
+          },
+          sourceRef: {
+            document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU, 2016 (R.M. N.\xB0 649-2016-MINEDU)",
+            pdfPages: [
+              43,
+              44,
+              45,
+              46,
+              47,
+              48,
+              49,
+              50,
+              51,
+              52,
+              53,
+              54,
+              55,
+              56,
+              57,
+              58,
+              59,
+              60
+            ]
+          },
+          verificationStatus: "label-extracted-pending-visual-audit",
+          extractionNotes: "Nombre normalizado en primera pasada OCR; capacidades, est\xE1ndares y desempe\xF1os pendientes de transcripci\xF3n y cotejo visual."
+        },
+        {
+          id: "SE_DESENVUELVE_MOTRICIDAD",
+          areaId: "educacion-fisica",
+          areaName: "Educaci\xF3n F\xEDsica",
+          name: "Se desenvuelve de manera aut\xF3noma a trav\xE9s de su motricidad",
+          cycle: null,
+          grades: [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          capacities: [],
+          standardsByCycle: {
+            VI: null,
+            VII: null
+          },
+          performancesByGrade: {
+            "1": null,
+            "2": null,
+            "3": null,
+            "4": null,
+            "5": null
+          },
+          sourceRef: {
+            document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU, 2016 (R.M. N.\xB0 649-2016-MINEDU)",
+            pdfPages: [
+              61,
+              62,
+              63,
+              64,
+              65,
+              66,
+              67,
+              68,
+              69,
+              70,
+              71,
+              72,
+              73,
+              74,
+              75,
+              76,
+              77
+            ]
+          },
+          verificationStatus: "label-extracted-pending-visual-audit",
+          extractionNotes: "Nombre normalizado en primera pasada OCR; capacidades, est\xE1ndares y desempe\xF1os pendientes de transcripci\xF3n y cotejo visual."
+        },
+        {
+          id: "ASUME_VIDA_SALUDABLE",
+          areaId: "educacion-fisica",
+          areaName: "Educaci\xF3n F\xEDsica",
+          name: "Asume una vida saludable",
+          cycle: null,
+          grades: [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          capacities: [],
+          standardsByCycle: {
+            VI: null,
+            VII: null
+          },
+          performancesByGrade: {
+            "1": null,
+            "2": null,
+            "3": null,
+            "4": null,
+            "5": null
+          },
+          sourceRef: {
+            document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU, 2016 (R.M. N.\xB0 649-2016-MINEDU)",
+            pdfPages: [
+              61,
+              62,
+              63,
+              64,
+              65,
+              66,
+              67,
+              68,
+              69,
+              70,
+              71,
+              72,
+              73,
+              74,
+              75,
+              76,
+              77
+            ]
+          },
+          verificationStatus: "label-extracted-pending-visual-audit",
+          extractionNotes: "Nombre normalizado en primera pasada OCR; capacidades, est\xE1ndares y desempe\xF1os pendientes de transcripci\xF3n y cotejo visual."
+        },
+        {
+          id: "INTERACTUA_HABILIDADES_SOCIOMOTRICES",
+          areaId: "educacion-fisica",
+          areaName: "Educaci\xF3n F\xEDsica",
+          name: "Interact\xFAa a trav\xE9s de sus habilidades sociomotrices",
+          cycle: null,
+          grades: [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          capacities: [],
+          standardsByCycle: {
+            VI: null,
+            VII: null
+          },
+          performancesByGrade: {
+            "1": null,
+            "2": null,
+            "3": null,
+            "4": null,
+            "5": null
+          },
+          sourceRef: {
+            document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU, 2016 (R.M. N.\xB0 649-2016-MINEDU)",
+            pdfPages: [
+              61,
+              62,
+              63,
+              64,
+              65,
+              66,
+              67,
+              68,
+              69,
+              70,
+              71,
+              72,
+              73,
+              74,
+              75,
+              76,
+              77
+            ]
+          },
+          verificationStatus: "label-extracted-pending-visual-audit",
+          extractionNotes: "Nombre normalizado en primera pasada OCR; capacidades, est\xE1ndares y desempe\xF1os pendientes de transcripci\xF3n y cotejo visual."
+        },
+        {
+          id: "APRECIA_MANIFESTACIONES_ARTISTICO_CULTURALES",
+          areaId: "arte-y-cultura",
+          areaName: "Arte y Cultura",
+          name: "Aprecia de manera cr\xEDtica manifestaciones art\xEDstico-culturales",
+          cycle: null,
+          grades: [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          capacities: [],
+          standardsByCycle: {
+            VI: null,
+            VII: null
+          },
+          performancesByGrade: {
+            "1": null,
+            "2": null,
+            "3": null,
+            "4": null,
+            "5": null
+          },
+          sourceRef: {
+            document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU, 2016 (R.M. N.\xB0 649-2016-MINEDU)",
+            pdfPages: [
+              78,
+              79,
+              80,
+              81,
+              82,
+              83,
+              84,
+              85,
+              86,
+              87,
+              88,
+              89
+            ]
+          },
+          verificationStatus: "label-extracted-pending-visual-audit",
+          extractionNotes: "Nombre normalizado en primera pasada OCR; capacidades, est\xE1ndares y desempe\xF1os pendientes de transcripci\xF3n y cotejo visual."
+        },
+        {
+          id: "CREA_PROYECTOS_LENGUAJES_ARTISTICOS",
+          areaId: "arte-y-cultura",
+          areaName: "Arte y Cultura",
+          name: "Crea proyectos desde los lenguajes art\xEDsticos",
+          cycle: null,
+          grades: [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          capacities: [],
+          standardsByCycle: {
+            VI: null,
+            VII: null
+          },
+          performancesByGrade: {
+            "1": null,
+            "2": null,
+            "3": null,
+            "4": null,
+            "5": null
+          },
+          sourceRef: {
+            document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU, 2016 (R.M. N.\xB0 649-2016-MINEDU)",
+            pdfPages: [
+              78,
+              79,
+              80,
+              81,
+              82,
+              83,
+              84,
+              85,
+              86,
+              87,
+              88,
+              89
+            ]
+          },
+          verificationStatus: "label-extracted-pending-visual-audit",
+          extractionNotes: "Nombre normalizado en primera pasada OCR; capacidades, est\xE1ndares y desempe\xF1os pendientes de transcripci\xF3n y cotejo visual."
+        },
+        {
+          id: "SE_COMUNICA_ORALMENTE",
+          areaId: "comunicacion",
+          areaName: "Comunicaci\xF3n",
+          name: "Se comunica oralmente",
+          cycle: null,
+          grades: [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          capacities: [],
+          standardsByCycle: {
+            VI: null,
+            VII: null
+          },
+          performancesByGrade: {
+            "1": null,
+            "2": null,
+            "3": null,
+            "4": null,
+            "5": null
+          },
+          sourceRef: {
+            document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU, 2016 (R.M. N.\xB0 649-2016-MINEDU)",
+            pdfPages: [
+              90,
+              91,
+              92,
+              93,
+              94,
+              95,
+              96,
+              97,
+              98,
+              99,
+              100,
+              101,
+              102,
+              103,
+              104,
+              105,
+              106,
+              107,
+              108
+            ]
+          },
+          verificationStatus: "label-extracted-pending-visual-audit",
+          extractionNotes: "Nombre normalizado en primera pasada OCR; capacidades, est\xE1ndares y desempe\xF1os pendientes de transcripci\xF3n y cotejo visual."
+        },
+        {
+          id: "LEE_DIVERSOS_TEXTOS",
+          areaId: "comunicacion",
+          areaName: "Comunicaci\xF3n",
+          name: "Lee diversos tipos de textos escritos",
+          cycle: null,
+          grades: [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          capacities: [],
+          standardsByCycle: {
+            VI: null,
+            VII: null
+          },
+          performancesByGrade: {
+            "1": null,
+            "2": null,
+            "3": null,
+            "4": null,
+            "5": null
+          },
+          sourceRef: {
+            document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU, 2016 (R.M. N.\xB0 649-2016-MINEDU)",
+            pdfPages: [
+              90,
+              91,
+              92,
+              93,
+              94,
+              95,
+              96,
+              97,
+              98,
+              99,
+              100,
+              101,
+              102,
+              103,
+              104,
+              105,
+              106,
+              107,
+              108
+            ]
+          },
+          verificationStatus: "label-extracted-pending-visual-audit",
+          extractionNotes: "Nombre normalizado en primera pasada OCR; capacidades, est\xE1ndares y desempe\xF1os pendientes de transcripci\xF3n y cotejo visual."
+        },
+        {
+          id: "ESCRIBE_DIVERSOS_TEXTOS",
+          areaId: "comunicacion",
+          areaName: "Comunicaci\xF3n",
+          name: "Escribe diversos tipos de textos",
+          cycle: null,
+          grades: [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          capacities: [],
+          standardsByCycle: {
+            VI: null,
+            VII: null
+          },
+          performancesByGrade: {
+            "1": null,
+            "2": null,
+            "3": null,
+            "4": null,
+            "5": null
+          },
+          sourceRef: {
+            document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU, 2016 (R.M. N.\xB0 649-2016-MINEDU)",
+            pdfPages: [
+              90,
+              91,
+              92,
+              93,
+              94,
+              95,
+              96,
+              97,
+              98,
+              99,
+              100,
+              101,
+              102,
+              103,
+              104,
+              105,
+              106,
+              107,
+              108
+            ]
+          },
+          verificationStatus: "label-extracted-pending-visual-audit",
+          extractionNotes: "Nombre normalizado en primera pasada OCR; capacidades, est\xE1ndares y desempe\xF1os pendientes de transcripci\xF3n y cotejo visual."
+        },
+        {
+          id: "SE_COMUNICA_ORALMENTE_C2L",
+          areaId: "castellano-como-segunda-lengua",
+          areaName: "Castellano como Segunda Lengua",
+          name: "Se comunica oralmente en castellano como segunda lengua",
+          cycle: null,
+          grades: [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          capacities: [],
+          standardsByCycle: {
+            VI: null,
+            VII: null
+          },
+          performancesByGrade: {
+            "1": null,
+            "2": null,
+            "3": null,
+            "4": null,
+            "5": null
+          },
+          sourceRef: {
+            document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU, 2016 (R.M. N.\xB0 649-2016-MINEDU)",
+            pdfPages: [
+              109,
+              110,
+              111,
+              112,
+              113,
+              114,
+              115,
+              116,
+              117,
+              118,
+              119,
+              120,
+              121,
+              122,
+              123,
+              124,
+              125,
+              126,
+              127
+            ]
+          },
+          verificationStatus: "label-extracted-pending-visual-audit",
+          extractionNotes: "Nombre normalizado en primera pasada OCR; capacidades, est\xE1ndares y desempe\xF1os pendientes de transcripci\xF3n y cotejo visual."
+        },
+        {
+          id: "LEE_DIVERSOS_TEXTOS_C2L",
+          areaId: "castellano-como-segunda-lengua",
+          areaName: "Castellano como Segunda Lengua",
+          name: "Lee diversos tipos de textos escritos en castellano como segunda lengua",
+          cycle: null,
+          grades: [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          capacities: [],
+          standardsByCycle: {
+            VI: null,
+            VII: null
+          },
+          performancesByGrade: {
+            "1": null,
+            "2": null,
+            "3": null,
+            "4": null,
+            "5": null
+          },
+          sourceRef: {
+            document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU, 2016 (R.M. N.\xB0 649-2016-MINEDU)",
+            pdfPages: [
+              109,
+              110,
+              111,
+              112,
+              113,
+              114,
+              115,
+              116,
+              117,
+              118,
+              119,
+              120,
+              121,
+              122,
+              123,
+              124,
+              125,
+              126,
+              127
+            ]
+          },
+          verificationStatus: "label-extracted-pending-visual-audit",
+          extractionNotes: "Nombre normalizado en primera pasada OCR; capacidades, est\xE1ndares y desempe\xF1os pendientes de transcripci\xF3n y cotejo visual."
+        },
+        {
+          id: "ESCRIBE_DIVERSOS_TEXTOS_C2L",
+          areaId: "castellano-como-segunda-lengua",
+          areaName: "Castellano como Segunda Lengua",
+          name: "Escribe diversos tipos de textos en castellano como segunda lengua",
+          cycle: null,
+          grades: [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          capacities: [],
+          standardsByCycle: {
+            VI: null,
+            VII: null
+          },
+          performancesByGrade: {
+            "1": null,
+            "2": null,
+            "3": null,
+            "4": null,
+            "5": null
+          },
+          sourceRef: {
+            document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU, 2016 (R.M. N.\xB0 649-2016-MINEDU)",
+            pdfPages: [
+              109,
+              110,
+              111,
+              112,
+              113,
+              114,
+              115,
+              116,
+              117,
+              118,
+              119,
+              120,
+              121,
+              122,
+              123,
+              124,
+              125,
+              126,
+              127
+            ]
+          },
+          verificationStatus: "label-extracted-pending-visual-audit",
+          extractionNotes: "Nombre normalizado en primera pasada OCR; capacidades, est\xE1ndares y desempe\xF1os pendientes de transcripci\xF3n y cotejo visual."
+        },
+        {
+          id: "SE_COMUNICA_ORALMENTE_INGLES",
+          areaId: "ingles-como-lengua-extranjera",
+          areaName: "Ingl\xE9s como Lengua Extranjera",
+          name: "Se comunica oralmente en ingl\xE9s como lengua extranjera",
+          cycle: null,
+          grades: [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          capacities: [],
+          standardsByCycle: {
+            VI: null,
+            VII: null
+          },
+          performancesByGrade: {
+            "1": null,
+            "2": null,
+            "3": null,
+            "4": null,
+            "5": null
+          },
+          sourceRef: {
+            document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU, 2016 (R.M. N.\xB0 649-2016-MINEDU)",
+            pdfPages: [
+              128,
+              129,
+              130,
+              131,
+              132,
+              133,
+              134,
+              135,
+              136,
+              137,
+              138,
+              139,
+              140,
+              141,
+              142,
+              143,
+              144,
+              145,
+              146
+            ]
+          },
+          verificationStatus: "label-extracted-pending-visual-audit",
+          extractionNotes: "Nombre normalizado en primera pasada OCR; capacidades, est\xE1ndares y desempe\xF1os pendientes de transcripci\xF3n y cotejo visual."
+        },
+        {
+          id: "LEE_DIVERSOS_TEXTOS_INGLES",
+          areaId: "ingles-como-lengua-extranjera",
+          areaName: "Ingl\xE9s como Lengua Extranjera",
+          name: "Lee diversos tipos de textos escritos en ingl\xE9s como lengua extranjera",
+          cycle: null,
+          grades: [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          capacities: [],
+          standardsByCycle: {
+            VI: null,
+            VII: null
+          },
+          performancesByGrade: {
+            "1": null,
+            "2": null,
+            "3": null,
+            "4": null,
+            "5": null
+          },
+          sourceRef: {
+            document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU, 2016 (R.M. N.\xB0 649-2016-MINEDU)",
+            pdfPages: [
+              128,
+              129,
+              130,
+              131,
+              132,
+              133,
+              134,
+              135,
+              136,
+              137,
+              138,
+              139,
+              140,
+              141,
+              142,
+              143,
+              144,
+              145,
+              146
+            ]
+          },
+          verificationStatus: "label-extracted-pending-visual-audit",
+          extractionNotes: "Nombre normalizado en primera pasada OCR; capacidades, est\xE1ndares y desempe\xF1os pendientes de transcripci\xF3n y cotejo visual."
+        },
+        {
+          id: "ESCRIBE_DIVERSOS_TEXTOS_INGLES",
+          areaId: "ingles-como-lengua-extranjera",
+          areaName: "Ingl\xE9s como Lengua Extranjera",
+          name: "Escribe diversos tipos de textos en ingl\xE9s como lengua extranjera",
+          cycle: null,
+          grades: [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          capacities: [],
+          standardsByCycle: {
+            VI: null,
+            VII: null
+          },
+          performancesByGrade: {
+            "1": null,
+            "2": null,
+            "3": null,
+            "4": null,
+            "5": null
+          },
+          sourceRef: {
+            document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU, 2016 (R.M. N.\xB0 649-2016-MINEDU)",
+            pdfPages: [
+              128,
+              129,
+              130,
+              131,
+              132,
+              133,
+              134,
+              135,
+              136,
+              137,
+              138,
+              139,
+              140,
+              141,
+              142,
+              143,
+              144,
+              145,
+              146
+            ]
+          },
+          verificationStatus: "label-extracted-pending-visual-audit",
+          extractionNotes: "Nombre normalizado en primera pasada OCR; capacidades, est\xE1ndares y desempe\xF1os pendientes de transcripci\xF3n y cotejo visual."
+        },
+        {
+          id: "RESUELVE_PROBLEMAS_CANTIDAD",
+          areaId: "matematica",
+          areaName: "Matem\xE1tica",
+          name: "Resuelve problemas de cantidad",
+          cycle: null,
+          grades: [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          capacities: [],
+          standardsByCycle: {
+            VI: null,
+            VII: null
+          },
+          performancesByGrade: {
+            "1": null,
+            "2": null,
+            "3": null,
+            "4": null,
+            "5": null
+          },
+          sourceRef: {
+            document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU, 2016 (R.M. N.\xB0 649-2016-MINEDU)",
+            pdfPages: [
+              147,
+              148,
+              149,
+              150,
+              151,
+              152,
+              153,
+              154,
+              155,
+              156,
+              157,
+              158,
+              159,
+              160,
+              161,
+              162,
+              163,
+              164,
+              165,
+              166,
+              167,
+              168,
+              169,
+              170,
+              171,
+              172,
+              173,
+              174,
+              175,
+              176
+            ]
+          },
+          verificationStatus: "label-extracted-pending-visual-audit",
+          extractionNotes: "Nombre normalizado en primera pasada OCR; capacidades, est\xE1ndares y desempe\xF1os pendientes de transcripci\xF3n y cotejo visual."
+        },
+        {
+          id: "RESUELVE_PROBLEMAS_REGULARIDAD",
+          areaId: "matematica",
+          areaName: "Matem\xE1tica",
+          name: "Resuelve problemas de regularidad, equivalencia y cambio",
+          cycle: null,
+          grades: [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          capacities: [],
+          standardsByCycle: {
+            VI: null,
+            VII: null
+          },
+          performancesByGrade: {
+            "1": null,
+            "2": null,
+            "3": null,
+            "4": null,
+            "5": null
+          },
+          sourceRef: {
+            document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU, 2016 (R.M. N.\xB0 649-2016-MINEDU)",
+            pdfPages: [
+              147,
+              148,
+              149,
+              150,
+              151,
+              152,
+              153,
+              154,
+              155,
+              156,
+              157,
+              158,
+              159,
+              160,
+              161,
+              162,
+              163,
+              164,
+              165,
+              166,
+              167,
+              168,
+              169,
+              170,
+              171,
+              172,
+              173,
+              174,
+              175,
+              176
+            ]
+          },
+          verificationStatus: "label-extracted-pending-visual-audit",
+          extractionNotes: "Nombre normalizado en primera pasada OCR; capacidades, est\xE1ndares y desempe\xF1os pendientes de transcripci\xF3n y cotejo visual."
+        },
+        {
+          id: "RESUELVE_PROBLEMAS_FORMA",
+          areaId: "matematica",
+          areaName: "Matem\xE1tica",
+          name: "Resuelve problemas de forma, movimiento y localizaci\xF3n",
+          cycle: null,
+          grades: [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          capacities: [],
+          standardsByCycle: {
+            VI: null,
+            VII: null
+          },
+          performancesByGrade: {
+            "1": null,
+            "2": null,
+            "3": null,
+            "4": null,
+            "5": null
+          },
+          sourceRef: {
+            document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU, 2016 (R.M. N.\xB0 649-2016-MINEDU)",
+            pdfPages: [
+              147,
+              148,
+              149,
+              150,
+              151,
+              152,
+              153,
+              154,
+              155,
+              156,
+              157,
+              158,
+              159,
+              160,
+              161,
+              162,
+              163,
+              164,
+              165,
+              166,
+              167,
+              168,
+              169,
+              170,
+              171,
+              172,
+              173,
+              174,
+              175,
+              176
+            ]
+          },
+          verificationStatus: "label-extracted-pending-visual-audit",
+          extractionNotes: "Nombre normalizado en primera pasada OCR; capacidades, est\xE1ndares y desempe\xF1os pendientes de transcripci\xF3n y cotejo visual."
+        },
+        {
+          id: "RESUELVE_PROBLEMAS_DATOS",
+          areaId: "matematica",
+          areaName: "Matem\xE1tica",
+          name: "Resuelve problemas de gesti\xF3n de datos e incertidumbre",
+          cycle: null,
+          grades: [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          capacities: [],
+          standardsByCycle: {
+            VI: null,
+            VII: null
+          },
+          performancesByGrade: {
+            "1": null,
+            "2": null,
+            "3": null,
+            "4": null,
+            "5": null
+          },
+          sourceRef: {
+            document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU, 2016 (R.M. N.\xB0 649-2016-MINEDU)",
+            pdfPages: [
+              147,
+              148,
+              149,
+              150,
+              151,
+              152,
+              153,
+              154,
+              155,
+              156,
+              157,
+              158,
+              159,
+              160,
+              161,
+              162,
+              163,
+              164,
+              165,
+              166,
+              167,
+              168,
+              169,
+              170,
+              171,
+              172,
+              173,
+              174,
+              175,
+              176
+            ]
+          },
+          verificationStatus: "label-extracted-pending-visual-audit",
+          extractionNotes: "Nombre normalizado en primera pasada OCR; capacidades, est\xE1ndares y desempe\xF1os pendientes de transcripci\xF3n y cotejo visual."
+        },
+        {
+          id: "INDAGA_METODOS_CIENTIFICOS",
+          areaId: "ciencia-y-tecnologia",
+          areaName: "Ciencia y Tecnolog\xEDa",
+          name: "Indaga mediante m\xE9todos cient\xEDficos para construir conocimientos",
+          cycle: null,
+          grades: [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          capacities: [],
+          standardsByCycle: {
+            VI: null,
+            VII: null
+          },
+          performancesByGrade: {
+            "1": null,
+            "2": null,
+            "3": null,
+            "4": null,
+            "5": null
+          },
+          sourceRef: {
+            document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU, 2016 (R.M. N.\xB0 649-2016-MINEDU)",
+            pdfPages: [
+              177,
+              178,
+              179,
+              180,
+              181,
+              182,
+              183,
+              184,
+              185,
+              186,
+              187,
+              188,
+              189,
+              190,
+              191,
+              192,
+              193,
+              194
+            ]
+          },
+          verificationStatus: "label-extracted-pending-visual-audit",
+          extractionNotes: "Nombre normalizado en primera pasada OCR; capacidades, est\xE1ndares y desempe\xF1os pendientes de transcripci\xF3n y cotejo visual."
+        },
+        {
+          id: "EXPLICA_MUNDO_FISICO",
+          areaId: "ciencia-y-tecnologia",
+          areaName: "Ciencia y Tecnolog\xEDa",
+          name: "Explica el mundo f\xEDsico bas\xE1ndose en conocimientos sobre los seres vivos, materia y energ\xEDa, biodiversidad, Tierra y universo",
+          cycle: null,
+          grades: [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          capacities: [],
+          standardsByCycle: {
+            VI: null,
+            VII: null
+          },
+          performancesByGrade: {
+            "1": null,
+            "2": null,
+            "3": null,
+            "4": null,
+            "5": null
+          },
+          sourceRef: {
+            document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU, 2016 (R.M. N.\xB0 649-2016-MINEDU)",
+            pdfPages: [
+              177,
+              178,
+              179,
+              180,
+              181,
+              182,
+              183,
+              184,
+              185,
+              186,
+              187,
+              188,
+              189,
+              190,
+              191,
+              192,
+              193,
+              194
+            ]
+          },
+          verificationStatus: "label-extracted-pending-visual-audit",
+          extractionNotes: "Nombre normalizado en primera pasada OCR; capacidades, est\xE1ndares y desempe\xF1os pendientes de transcripci\xF3n y cotejo visual."
+        },
+        {
+          id: "DISE\xD1A_SOLUCIONES_TECNOLOGICAS",
+          areaId: "ciencia-y-tecnologia",
+          areaName: "Ciencia y Tecnolog\xEDa",
+          name: "Dise\xF1a y construye soluciones tecnol\xF3gicas para resolver problemas de su entorno",
+          cycle: null,
+          grades: [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          capacities: [],
+          standardsByCycle: {
+            VI: null,
+            VII: null
+          },
+          performancesByGrade: {
+            "1": null,
+            "2": null,
+            "3": null,
+            "4": null,
+            "5": null
+          },
+          sourceRef: {
+            document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU, 2016 (R.M. N.\xB0 649-2016-MINEDU)",
+            pdfPages: [
+              177,
+              178,
+              179,
+              180,
+              181,
+              182,
+              183,
+              184,
+              185,
+              186,
+              187,
+              188,
+              189,
+              190,
+              191,
+              192,
+              193,
+              194
+            ]
+          },
+          verificationStatus: "label-extracted-pending-visual-audit",
+          extractionNotes: "Nombre normalizado en primera pasada OCR; capacidades, est\xE1ndares y desempe\xF1os pendientes de transcripci\xF3n y cotejo visual."
+        },
+        {
+          id: "GESTIONA_PROYECTOS_EMPRENDIMIENTO",
+          areaId: "educacion-para-el-trabajo",
+          areaName: "Educaci\xF3n para el Trabajo",
+          name: "Gestiona proyectos de emprendimiento econ\xF3mico o social",
+          cycle: null,
+          grades: [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          capacities: [],
+          standardsByCycle: {
+            VI: null,
+            VII: null
+          },
+          performancesByGrade: {
+            "1": null,
+            "2": null,
+            "3": null,
+            "4": null,
+            "5": null
+          },
+          sourceRef: {
+            document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU, 2016 (R.M. N.\xB0 649-2016-MINEDU)",
+            pdfPages: [
+              195,
+              196,
+              197,
+              198,
+              199,
+              200,
+              201
+            ]
+          },
+          verificationStatus: "label-extracted-pending-visual-audit",
+          extractionNotes: "Nombre normalizado en primera pasada OCR; capacidades, est\xE1ndares y desempe\xF1os pendientes de transcripci\xF3n y cotejo visual."
+        },
+        {
+          id: "CONSTRUYE_IDENTIDAD_PERSONA_HUMANA",
+          areaId: "educacion-religiosa",
+          areaName: "Educaci\xF3n Religiosa",
+          name: "Construye su identidad como persona humana, amada por Dios, digna, libre y trascendente, comprendiendo la doctrina de su propia religi\xF3n, abierto al di\xE1logo con las que le son cercanas",
+          cycle: null,
+          grades: [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          capacities: [],
+          standardsByCycle: {
+            VI: null,
+            VII: null
+          },
+          performancesByGrade: {
+            "1": null,
+            "2": null,
+            "3": null,
+            "4": null,
+            "5": null
+          },
+          sourceRef: {
+            document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU, 2016 (R.M. N.\xB0 649-2016-MINEDU)",
+            pdfPages: [
+              202,
+              203,
+              204,
+              205,
+              206,
+              207,
+              208,
+              209,
+              210,
+              211,
+              212,
+              213
+            ]
+          },
+          verificationStatus: "label-extracted-pending-visual-audit",
+          extractionNotes: "Nombre normalizado en primera pasada OCR; capacidades, est\xE1ndares y desempe\xF1os pendientes de transcripci\xF3n y cotejo visual."
+        },
+        {
+          id: "ASUME_EXPERIENCIA_ENCUENTRO_DIOS",
+          areaId: "educacion-religiosa",
+          areaName: "Educaci\xF3n Religiosa",
+          name: "Asume la experiencia del encuentro personal y comunitario con Dios en su proyecto de vida en coherencia con su creencia religiosa",
+          cycle: null,
+          grades: [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          capacities: [],
+          standardsByCycle: {
+            VI: null,
+            VII: null
+          },
+          performancesByGrade: {
+            "1": null,
+            "2": null,
+            "3": null,
+            "4": null,
+            "5": null
+          },
+          sourceRef: {
+            document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU, 2016 (R.M. N.\xB0 649-2016-MINEDU)",
+            pdfPages: [
+              202,
+              203,
+              204,
+              205,
+              206,
+              207,
+              208,
+              209,
+              210,
+              211,
+              212,
+              213
+            ]
+          },
+          verificationStatus: "label-extracted-pending-visual-audit",
+          extractionNotes: "Nombre normalizado en primera pasada OCR; capacidades, est\xE1ndares y desempe\xF1os pendientes de transcripci\xF3n y cotejo visual."
+        }
+      ],
+      transversalCompetencies: [
+        {
+          id: "SE_DESENVUELVE_ENTORNOS_VIRTUALES_TIC",
+          areaId: null,
+          areaName: null,
+          name: "Se desenvuelve en entornos virtuales generados por las TIC",
+          cycle: null,
+          grades: [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          capacities: [],
+          standardsByCycle: {
+            VI: null,
+            VII: null
+          },
+          performancesByGrade: {
+            "1": null,
+            "2": null,
+            "3": null,
+            "4": null,
+            "5": null
+          },
+          sourceRef: {
+            document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU, 2016 (R.M. N.\xB0 649-2016-MINEDU)",
+            pdfPages: [
+              214,
+              215,
+              216,
+              217,
+              218,
+              219
+            ]
+          },
+          verificationStatus: "label-extracted-pending-visual-audit",
+          isTransversal: true
+        },
+        {
+          id: "GESTIONA_APRENDIZAJE_AUTONOMA",
+          areaId: null,
+          areaName: null,
+          name: "Gestiona su aprendizaje de manera aut\xF3noma",
+          cycle: null,
+          grades: [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          capacities: [],
+          standardsByCycle: {
+            VI: null,
+            VII: null
+          },
+          performancesByGrade: {
+            "1": null,
+            "2": null,
+            "3": null,
+            "4": null,
+            "5": null
+          },
+          sourceRef: {
+            document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU, 2016 (R.M. N.\xB0 649-2016-MINEDU)",
+            pdfPages: [
+              220,
+              221,
+              222,
+              223,
+              224,
+              225,
+              226
+            ]
+          },
+          verificationStatus: "label-extracted-pending-visual-audit",
+          isTransversal: true
+        }
+      ],
+      source: {
+        title: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU, 2016 (R.M. N.\xB0 649-2016-MINEDU)",
+        pdfFile: "programa-curricular-educacion-secundaria(1).pdf",
+        totalPages: 259,
+        cycles: {
+          VI: [
+            1,
+            2
+          ],
+          VII: [
+            3,
+            4,
+            5
+          ]
+        }
+      },
+      status: "pending-extraction",
+      isReady: false,
+      operationalStatus: "ready",
+      documentaryAuditStatus: "pending-visual-audit",
+      generationEnabled: true
+    };
+  }
+});
+
+// src/lib/catalogs/secundaria/catalog.adapter.ts
+function normalizeTextKey(value) {
+  return value.trim().normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/\s+/g, " ");
+}
+function normalizeCapacity(compId, cap, index) {
+  if (typeof cap === "string") {
+    return {
+      id: `${compId}_CAP_${String(index + 1).padStart(2, "0")}`,
+      name: cap.trim()
+    };
+  }
+  return {
+    id: cap.id,
+    name: cap.name,
+    ...cap.description ? { description: cap.description } : {},
+    ...cap.sourceRef ? { sourceRef: cap.sourceRef } : {}
+  };
+}
+function normalizeStandard(value) {
+  if (!value) return null;
+  if (typeof value === "string") {
+    const trimmed = value.trim();
+    return trimmed ? { description: trimmed } : null;
+  }
+  const description = typeof value.description === "string" ? value.description.trim() : "";
+  if (!description) return null;
+  return {
+    description,
+    ...value.sourceRef ? { sourceRef: value.sourceRef } : {},
+    ...value.verificationStatus ? { verificationStatus: value.verificationStatus } : {}
+  };
+}
+function normalizePerformances(value) {
+  if (!value) return [];
+  if (typeof value === "string") {
+    const trimmed = value.trim();
+    return trimmed ? [{ text: trimmed }] : [];
+  }
+  if (!Array.isArray(value)) return [];
+  return value.map((item) => {
+    if (typeof item === "string") {
+      const text3 = item.trim();
+      return text3 ? { text: text3 } : null;
+    }
+    if (!item || typeof item !== "object") return null;
+    const text2 = typeof item.text === "string" ? item.text.trim() : "";
+    if (!text2) return null;
+    return {
+      ...item.id ? { id: item.id } : {},
+      text: text2,
+      ...item.example ? { example: item.example } : {},
+      ...Array.isArray(item.examples) && item.examples.length > 0 ? { examples: item.examples } : {},
+      ...item.note ? { note: item.note } : {},
+      ...item.sourceRef ? { sourceRef: item.sourceRef } : {},
+      ...typeof item.printedPage === "number" ? { printedPage: item.printedPage } : {},
+      ...typeof item.pdfPage === "number" ? { pdfPage: item.pdfPage } : {}
+    };
+  }).filter((item) => item !== null);
+}
+function normalizeCompetency(raw, isTransversalFallback) {
+  const perfMap = {};
+  for (const g of ["1", "2", "3", "4", "5"]) {
+    perfMap[g] = normalizePerformances(raw.performancesByGrade?.[g]);
+  }
+  return {
+    id: raw.id,
+    areaId: raw.areaId ?? null,
+    areaName: raw.areaName ?? null,
+    name: raw.name,
+    cycle: raw.cycle ?? null,
+    grades: Array.isArray(raw.grades) ? raw.grades.filter((g) => [1, 2, 3, 4, 5].includes(g)) : [1, 2, 3, 4, 5],
+    capacities: Array.isArray(raw.capacities) ? raw.capacities.map((cap, idx) => normalizeCapacity(raw.id, cap, idx)) : [],
+    standardsByCycle: {
+      VI: normalizeStandard(raw.standardsByCycle?.VI),
+      VII: normalizeStandard(raw.standardsByCycle?.VII)
+    },
+    performancesByGrade: perfMap,
+    sourceRef: raw.sourceRef,
+    verificationStatus: raw.verificationStatus,
+    ...raw.extractionNotes ? { extractionNotes: raw.extractionNotes } : {},
+    isTransversal: Boolean(raw.isTransversal ?? isTransversalFallback)
+  };
+}
+function normalizeSecundariaGradeNumber(input) {
+  if (typeof input === "number" && [1, 2, 3, 4, 5].includes(input)) {
+    return input;
+  }
+  const str3 = String(input ?? "").trim();
+  if (!str3) return null;
+  if (/primaria|inicial|cuna|jard[ií]n|6\.?[°º]?/i.test(str3)) return null;
+  const match = str3.match(/\b([1-5])(?:er|do|ro|to|vo|\.?[°º])?\b/i) || str3.match(/^([1-5])/);
+  if (!match) return null;
+  const num = Number(match[1]);
+  return [1, 2, 3, 4, 5].includes(num) ? num : null;
+}
+function normalizeSecundariaGradeLabel(input) {
+  const num = normalizeSecundariaGradeNumber(input);
+  return num ? GRADE_LABEL_BY_NUM[num] : null;
+}
+function getSecundariaCycleForGrade(grade) {
+  const num = normalizeSecundariaGradeNumber(grade);
+  if (!num) return null;
+  return num <= 2 ? "VI" : "VII";
+}
+function getSecundariaCatalogRefMeta() {
+  const metaRecord = metadata_default2;
+  return {
+    catalogId: "CNEB-SECUNDARIA",
+    catalogVersion: String(metaRecord.version || "0.3.0-operational-integration"),
+    status: String(metaRecord.status || "pending-extraction"),
+    operationalStatus: metaRecord.operationalStatus === "ready" ? "ready" : "disabled",
+    documentaryAuditStatus: String(metaRecord.documentaryAuditStatus || "pending-visual-audit"),
+    generationEnabled: Boolean(metaRecord.generationEnabled),
+    documentaryIsReady: metaRecord.status === "verified",
+    normativa: "R.M. N.\xB0 649-2016-MINEDU"
+  };
+}
+function getSecundariaAreaByIdOrName(areaIdOrName) {
+  const raw = String(areaIdOrName || "").trim();
+  if (!raw) return null;
+  const direct = AREA_BY_ID.get(raw);
+  if (direct) return direct;
+  const key = normalizeTextKey(raw);
+  return ALL_AREAS.find((a) => normalizeTextKey(a.id) === key || normalizeTextKey(a.name) === key) || null;
+}
+function getSecundariaCompetencyById(id) {
+  return COMP_BY_ID.get(String(id || "").trim()) || null;
+}
+function getSecundariaPerformancesByGrade(competencyId, grade) {
+  const comp = getSecundariaCompetencyById(competencyId);
+  const gradeNum = normalizeSecundariaGradeNumber(grade);
+  if (!comp || !gradeNum) return [];
+  return comp.performancesByGrade[String(gradeNum)] ?? [];
+}
+function validateSecundariaSelection(input) {
+  const errors = [];
+  const warnings = [];
+  if (input.cycle !== "VI" && input.cycle !== "VII") {
+    errors.push("El ciclo de Educaci\xF3n Secundaria debe ser VI (1.\xB0 y 2.\xB0) o VII (3.\xB0, 4.\xB0 y 5.\xB0).");
+    return { valid: false, errors, warnings };
+  }
+  const gradeNum = normalizeSecundariaGradeNumber(input.grade);
+  if (!gradeNum) {
+    errors.push("Selecciona un grado v\xE1lido de Educaci\xF3n Secundaria (1.\xB0 a 5.\xB0).");
+  } else {
+    const expectedCycle = getSecundariaCycleForGrade(gradeNum);
+    if (expectedCycle !== input.cycle) {
+      errors.push(
+        `El grado ${gradeNum}.\xB0 de Secundaria pertenece al Ciclo ${expectedCycle}, no al Ciclo ${input.cycle}.`
+      );
+    }
+  }
+  const area = getSecundariaAreaByIdOrName(input.areaIdOrName);
+  if (!area) {
+    errors.push(`El \xE1rea "${input.areaIdOrName || "(vac\xEDa)"}" no pertenece al cat\xE1logo CNEB-SECUNDARIA.`);
+  }
+  if (!Array.isArray(input.competencies) || input.competencies.length === 0) {
+    errors.push("Selecciona al menos una competencia del \xE1rea curricular.");
+  } else if (area) {
+    const seen = /* @__PURE__ */ new Set();
+    for (const sel of input.competencies) {
+      const compId = String(sel?.competencyId || "").trim();
+      if (!compId) {
+        errors.push("Hay una competencia seleccionada sin identificador.");
+        continue;
+      }
+      if (seen.has(compId)) {
+        errors.push(`La competencia "${compId}" est\xE1 duplicada en la selecci\xF3n.`);
+        continue;
+      }
+      seen.add(compId);
+      const comp = getSecundariaCompetencyById(compId);
+      if (!comp) {
+        errors.push(`La competencia "${compId}" no existe en el cat\xE1logo CNEB-SECUNDARIA.`);
+        continue;
+      }
+      if (comp.isTransversal) {
+        errors.push(`La competencia "${comp.name}" es transversal; incl\xFAyela en transversalCompetencyIds.`);
+        continue;
+      }
+      if (comp.areaId !== area.id) {
+        errors.push(`La competencia "${comp.name}" no pertenece al \xE1rea ${area.name}.`);
+        continue;
+      }
+      const requestedCaps = Array.isArray(sel.capacities) ? sel.capacities.map((x) => x.trim()).filter(Boolean) : [];
+      if (comp.capacities.length > 0 && requestedCaps.length > 0) {
+        for (const capReq of requestedCaps) {
+          const match = comp.capacities.find(
+            (cap) => cap.id === capReq || normalizeTextKey(cap.name) === normalizeTextKey(capReq)
+          );
+          if (!match) {
+            errors.push(`La capacidad "${capReq}" no pertenece a la competencia "${comp.name}".`);
+          }
+        }
+      } else if (comp.capacities.length === 0) {
+        warnings.push(`Las capacidades oficiales de "${comp.name}" est\xE1n pendientes de carga documental.`);
+      }
+      if (!comp.standardsByCycle[input.cycle]) {
+        warnings.push(`El est\xE1ndar del Ciclo ${input.cycle} para "${comp.name}" est\xE1 pendiente de carga documental.`);
+      }
+      if (gradeNum && (comp.performancesByGrade[String(gradeNum)]?.length ?? 0) === 0) {
+        warnings.push(`Los desempe\xF1os oficiales de ${gradeNum}.\xB0 de Secundaria para "${comp.name}" est\xE1n pendientes de carga documental.`);
+      }
+    }
+  }
+  for (const tId of input.transversalCompetencyIds || []) {
+    const comp = getSecundariaCompetencyById(tId);
+    if (!comp || !comp.isTransversal) {
+      errors.push(`La competencia transversal "${tId}" no existe en CNEB-SECUNDARIA.`);
+    }
+  }
+  return { valid: errors.length === 0, errors, warnings };
+}
+function buildSecundariaContextoCurricular(input) {
+  const validation = validateSecundariaSelection(input);
+  const warnings = [...validation.warnings];
+  const area = getSecundariaAreaByIdOrName(input.areaIdOrName);
+  const gradeNum = normalizeSecundariaGradeNumber(input.grade);
+  const gradeLabel = gradeNum ? GRADE_LABEL_BY_NUM[gradeNum] : String(input.grade);
+  const meta = getSecundariaCatalogRefMeta();
+  const lines = [
+    `CAT\xC1LOGO NORMATIVO EXCLUSIVO: CNEB-SECUNDARIA v${meta.catalogVersion} (${meta.normativa})`,
+    `Nivel: Educaci\xF3n Secundaria | Ciclo: Ciclo ${input.cycle} | Grado: ${gradeLabel}`,
+    `\xC1rea curricular: ${area?.name || input.areaIdOrName}`,
+    "",
+    "COMPETENCIAS DE \xC1REA SELECCIONADAS:"
+  ];
+  for (const sel of input.competencies) {
+    const comp = getSecundariaCompetencyById(sel.competencyId);
+    if (!comp) continue;
+    lines.push(`- ${comp.name} [${comp.id}]`);
+    const requestedCaps = (sel.capacities || []).map((x) => x.trim()).filter(Boolean);
+    const chosenCaps = comp.capacities.length > 0 ? requestedCaps.length > 0 ? comp.capacities.filter(
+      (c) => requestedCaps.includes(c.id) || requestedCaps.some((r) => normalizeTextKey(r) === normalizeTextKey(c.name))
+    ) : comp.capacities : [];
+    if (chosenCaps.length > 0) {
+      lines.push(`  Capacidades: ${chosenCaps.map((c) => c.name).join(" | ")}`);
+    } else {
+      lines.push("  Capacidades: [Pendientes de carga documental \u2014 NO inventar texto oficial MINEDU]");
+    }
+    const std = comp.standardsByCycle[input.cycle];
+    if (std) {
+      lines.push(`  Est\xE1ndar Ciclo ${input.cycle}: ${std.description}`);
+    } else {
+      lines.push(`  Est\xE1ndar Ciclo ${input.cycle}: [Pendiente de carga documental \u2014 NO inventar ni copiar de Primaria]`);
+    }
+    const perfs = gradeNum ? comp.performancesByGrade[String(gradeNum)] || [] : [];
+    if (perfs.length > 0) {
+      lines.push(`  Desempe\xF1os ${gradeLabel}:`);
+      for (const p of perfs) {
+        lines.push(`    * ${p.text}`);
+        if (p.example) lines.push(`      (Ejemplo fuente: ${p.example})`);
+      }
+    } else {
+      lines.push(`  Desempe\xF1os ${gradeLabel}: [Pendientes de carga documental \u2014 marcar cualquier criterio sugerido como propuesta pedag\xF3gica docente]`);
+    }
+  }
+  const transversals2 = (input.transversalCompetencyIds || []).map((id) => getSecundariaCompetencyById(id)).filter((c) => Boolean(c && c.isTransversal));
+  if (transversals2.length > 0) {
+    lines.push("", "COMPETENCIAS TRANSVERSALES SELECCIONADAS:");
+    for (const t of transversals2) {
+      lines.push(`- ${t.name} [${t.id}]`);
+      const std = t.standardsByCycle[input.cycle];
+      if (std) lines.push(`  Est\xE1ndar Ciclo ${input.cycle}: ${std.description}`);
+    }
+  }
+  return { contextText: lines.join("\n"), warnings };
+}
+var GRADE_LABEL_BY_NUM, ALL_AREAS, ALL_AREA_COMPETENCIES, ALL_TRANSVERSAL_COMPETENCIES, ALL_COMPETENCIES, AREA_BY_ID, COMP_BY_ID;
+var init_catalog_adapter2 = __esm({
+  "src/lib/catalogs/secundaria/catalog.adapter.ts"() {
+    init_metadata2();
+    init_catalog2();
+    GRADE_LABEL_BY_NUM = {
+      1: "1.\xB0 de Secundaria",
+      2: "2.\xB0 de Secundaria",
+      3: "3.\xB0 de Secundaria",
+      4: "4.\xB0 de Secundaria",
+      5: "5.\xB0 de Secundaria"
+    };
+    ALL_AREAS = catalog_default2.areas || [];
+    ALL_AREA_COMPETENCIES = (catalog_default2.competencies || []).map((c) => normalizeCompetency(c, false));
+    ALL_TRANSVERSAL_COMPETENCIES = (catalog_default2.transversalCompetencies || []).map((c) => normalizeCompetency(c, true));
+    ALL_COMPETENCIES = [
+      ...ALL_AREA_COMPETENCIES,
+      ...ALL_TRANSVERSAL_COMPETENCIES
+    ];
+    AREA_BY_ID = new Map(ALL_AREAS.map((a) => [a.id, a]));
+    COMP_BY_ID = new Map(ALL_COMPETENCIES.map((c) => [c.id, c]));
+  }
+});
+
+// src/lib/contracts/secundaria/secundaria-planning.validator.ts
+function str2(value) {
+  return typeof value === "string" ? value.trim() : "";
+}
+function normalizeCycleInput(rawCiclo, gradeNum) {
+  const cleaned = rawCiclo.toUpperCase().replace(/^CICLO\s*/i, "").trim();
+  if (cleaned === "VI" || cleaned === "VII") return cleaned;
+  if (cleaned) return null;
+  return gradeNum ? getSecundariaCycleForGrade(String(gradeNum)) : null;
+}
+function validateSecundariaPlanningPayload(body) {
+  const errores = [];
+  const advertencias = [];
+  if (!body || typeof body !== "object") {
+    return {
+      valido: false,
+      errores: ["El payload de Educaci\xF3n Secundaria debe ser un objeto JSON v\xE1lido."],
+      advertencias
+    };
+  }
+  const raw = body;
+  const rawType = str2(raw.tipoDocumento).toUpperCase();
+  if (!VALID_DOC_TYPES3.has(rawType)) {
+    errores.push("Tipo de documento inv\xE1lido para Educaci\xF3n Secundaria. Usa PCA, UNIDAD o SESION.");
+  }
+  const gradeRaw = raw.gradoNumero ?? raw.grado;
+  const gradeNum = normalizeSecundariaGradeNumber(gradeRaw);
+  const gradeLabel = normalizeSecundariaGradeLabel(gradeRaw);
+  if (!gradeNum || !gradeLabel) {
+    errores.push("Selecciona un grado v\xE1lido para Educaci\xF3n Secundaria (1.\xB0 a 5.\xB0 de Secundaria).");
+  }
+  const ciclo = normalizeCycleInput(str2(raw.ciclo), gradeNum);
+  if (!ciclo) {
+    errores.push("El ciclo de Educaci\xF3n Secundaria debe ser Ciclo VI (1.\xB0 y 2.\xB0) o Ciclo VII (3.\xB0, 4.\xB0 y 5.\xB0).");
+  } else if (gradeNum && getSecundariaCycleForGrade(gradeNum) !== ciclo) {
+    errores.push(
+      `Inconsistencia de ciclo: ${gradeLabel} corresponde al Ciclo ${getSecundariaCycleForGrade(gradeNum)}, no al Ciclo ${ciclo}.`
+    );
+  }
+  const areaInput = str2(raw.areaId || raw.area);
+  const area = areaInput ? getSecundariaAreaByIdOrName(areaInput) : null;
+  if (!area) {
+    errores.push(`El \xE1rea "${areaInput || "(vac\xEDa)"}" no pertenece al cat\xE1logo CNEB-SECUNDARIA.`);
+  }
+  const periodo = str2(raw.periodo);
+  if (periodo.length < 3) {
+    errores.push("El periodo de planificaci\xF3n es obligatorio.");
+  }
+  const necesidades = str2(raw.necesidadesAprendizaje || raw.diagnostico);
+  if (necesidades.length < 15) {
+    errores.push("Describe las necesidades de aprendizaje de los estudiantes (m\xEDnimo 15 caracteres).");
+  }
+  const contexto = str2(raw.contexto);
+  if (contexto.length < 15) {
+    errores.push("Describe el contexto escolar/comunitario (m\xEDnimo 15 caracteres).");
+  }
+  if (FORBIDDEN_OTHER_LEVEL_REGEX.test(JSON.stringify(raw))) {
+    errores.push("No se permiten referencias a cat\xE1logos de Primaria o Inicial en Educaci\xF3n Secundaria.");
+  }
+  const selRaw = raw.seleccionCurricularSecundaria && typeof raw.seleccionCurricularSecundaria === "object" ? raw.seleccionCurricularSecundaria : null;
+  if (selRaw?.catalogId && selRaw.catalogId !== "CNEB-SECUNDARIA") {
+    errores.push("La selecci\xF3n curricular de Secundaria debe provenir exclusivamente de CNEB-SECUNDARIA.");
+  }
+  const rawCompetencies = Array.isArray(selRaw?.competencies) ? selRaw.competencies : [];
+  const rawTransversals = Array.isArray(selRaw?.transversalCompetencyIds) ? selRaw.transversalCompetencyIds.map((x) => str2(x)).filter(Boolean) : [];
+  if (area && gradeNum && ciclo) {
+    const selValidation = validateSecundariaSelection({
+      cycle: ciclo,
+      areaIdOrName: area.id,
+      grade: gradeNum,
+      competencies: rawCompetencies.map((c) => {
+        const obj = c || {};
+        return {
+          competencyId: str2(obj.competencyId),
+          capacities: Array.isArray(obj.capacities) ? obj.capacities.map((x) => str2(x)).filter(Boolean) : []
+        };
+      }),
+      transversalCompetencyIds: rawTransversals
+    });
+    errores.push(...selValidation.errors);
+    advertencias.push(...selValidation.warnings);
+  }
+  if (errores.length > 0 || !area || !gradeNum || !gradeLabel || !ciclo) {
+    return { valido: false, errores, advertencias };
+  }
+  const meta = getSecundariaCatalogRefMeta();
+  const normalizedCompetencies = rawCompetencies.map((c) => {
+    const obj = c;
+    const compId = str2(obj.competencyId);
+    const comp = getSecundariaCompetencyById(compId);
+    const requestedCaps = Array.isArray(obj.capacities) ? obj.capacities.map((x) => str2(x)).filter(Boolean) : [];
+    const caps = comp.capacities.length > 0 ? requestedCaps.length > 0 ? comp.capacities.filter((cap) => requestedCaps.includes(cap.id) || requestedCaps.includes(cap.name)).map((cap) => cap.name) : comp.capacities.map((cap) => cap.name) : requestedCaps;
+    const perfs = getSecundariaPerformancesByGrade(comp.id, gradeNum).map((p) => ({
+      text: p.text,
+      ...p.example ? { example: p.example } : {},
+      ...p.examples ? { examples: p.examples } : {},
+      ...p.note ? { note: p.note } : {},
+      ...typeof p.printedPage === "number" ? { printedPage: p.printedPage } : {},
+      ...typeof p.pdfPage === "number" ? { pdfPage: p.pdfPage } : {}
+    }));
+    const std = comp.standardsByCycle[ciclo];
+    const sourceAbsenceNote = !std || perfs.length === 0 ? `Registros literales pendientes de carga documental verificada para ${comp.name} (${gradeLabel}, Ciclo ${ciclo}).` : void 0;
+    return {
+      catalogId: "CNEB-SECUNDARIA",
+      catalogVersion: meta.catalogVersion,
+      cycle: ciclo,
+      areaId: area.id,
+      competencyId: comp.id,
+      competencyName: comp.name,
+      grade: gradeLabel,
+      gradeNumber: gradeNum,
+      capacities: caps,
+      standardText: std?.description ?? null,
+      performances: perfs,
+      ...sourceAbsenceNote ? { sourceAbsenceNote } : {}
+    };
+  });
+  const detRaw = raw.detallesDocumento && typeof raw.detallesDocumento === "object" ? raw.detallesDocumento : void 0;
+  const datos = {
+    tipoDocumento: rawType,
+    nivel: "Secundaria",
+    ciclo,
+    grado: gradeLabel,
+    gradoNumero: gradeNum,
+    areaId: area.id,
+    area: area.name,
+    periodo,
+    contexto,
+    necesidadesAprendizaje: necesidades,
+    institucion: str2(raw.institucion) || "I.E. de Educaci\xF3n Secundaria",
+    dre: str2(raw.dre) || "DRE correspondiente",
+    ugel: str2(raw.ugel) || "UGEL correspondiente",
+    docente: str2(raw.docente) || "Docente del \xE1rea",
+    director: str2(raw.director) || "Direcci\xF3n de la I.E.",
+    ...detRaw ? {
+      detallesDocumento: {
+        ...str2(detRaw.titulo) ? { titulo: str2(detRaw.titulo) } : {},
+        ...str2(detRaw.situacionSignificativa) ? { situacionSignificativa: str2(detRaw.situacionSignificativa) } : {},
+        ...str2(detRaw.proposito) ? { proposito: str2(detRaw.proposito) } : {},
+        ...str2(detRaw.duracion) ? { duracion: str2(detRaw.duracion) } : {},
+        ...str2(detRaw.producto) ? { producto: str2(detRaw.producto) } : {},
+        ...str2(detRaw.criteriosEvaluacion) ? { criteriosEvaluacion: str2(detRaw.criteriosEvaluacion) } : {},
+        ...str2(detRaw.evidencia) ? { evidencia: str2(detRaw.evidencia) } : {},
+        ...str2(detRaw.instrumento) ? { instrumento: str2(detRaw.instrumento) } : {},
+        ...str2(detRaw.recursos) ? { recursos: str2(detRaw.recursos) } : {}
+      }
+    } : {},
+    seleccionCurricularSecundaria: {
+      catalogId: "CNEB-SECUNDARIA",
+      catalogVersion: meta.catalogVersion,
+      catalogStatus: meta.status,
+      operationalStatus: meta.operationalStatus,
+      documentaryAuditStatus: meta.documentaryAuditStatus,
+      cycle: ciclo,
+      grade: gradeLabel,
+      gradeNumber: gradeNum,
+      areaId: area.id,
+      areaName: area.name,
+      competencies: normalizedCompetencies,
+      transversalCompetencyIds: rawTransversals
+    },
+    ...str2(raw.instruccionRegeneracion) ? { instruccionRegeneracion: str2(raw.instruccionRegeneracion) } : {},
+    ...typeof raw.unidadNumero === "number" && Number.isFinite(raw.unidadNumero) && raw.unidadNumero >= 1 ? { unidadNumero: Math.floor(raw.unidadNumero) } : {},
+    ...typeof raw.sesionNumero === "number" && Number.isFinite(raw.sesionNumero) && raw.sesionNumero >= 1 ? { sesionNumero: Math.floor(raw.sesionNumero) } : {},
+    ...str2(raw.parentDocumentoId) ? { parentDocumentoId: str2(raw.parentDocumentoId) } : {},
+    ...str2(raw.pcaOrigenId) ? { pcaOrigenId: str2(raw.pcaOrigenId) } : {},
+    ...str2(raw.contextoContinuidadRama) ? { contextoContinuidadRama: str2(raw.contextoContinuidadRama) } : {}
+  };
+  return { valido: true, errores: [], advertencias, datos };
+}
+var VALID_DOC_TYPES3, FORBIDDEN_OTHER_LEVEL_REGEX;
+var init_secundaria_planning_validator = __esm({
+  "src/lib/contracts/secundaria/secundaria-planning.validator.ts"() {
+    init_catalog_adapter2();
+    VALID_DOC_TYPES3 = /* @__PURE__ */ new Set(["PCA", "UNIDAD", "SESION"]);
+    FORBIDDEN_OTHER_LEVEL_REGEX = /cneb-primaria|cneb-inicial|educaci[oó]n\s+inicial\s*—\s*ciclo\s*i\b/i;
+  }
+});
+
+// src/lib/prompts/secundaria.prompt.ts
+function buildSecundariaPrompt(input) {
+  const { contextText, warnings } = buildSecundariaContextoCurricular({
+    cycle: input.ciclo,
+    areaIdOrName: input.areaId,
+    grade: input.gradoNumero,
+    competencies: input.seleccionCurricularSecundaria.competencies.map((c) => ({
+      competencyId: c.competencyId,
+      capacities: c.capacities
+    })),
+    transversalCompetencyIds: input.seleccionCurricularSecundaria.transversalCompetencyIds
+  });
+  const tipoLabel = input.tipoDocumento === "PCA" ? `PLANIFICACI\xD3N CURRICULAR ANUAL (PCA) DE EDUCACI\xD3N SECUNDARIA \u2014 CICLO ${input.ciclo}` : input.tipoDocumento === "UNIDAD" ? `UNIDAD DID\xC1CTICA DE EDUCACI\xD3N SECUNDARIA \u2014 CICLO ${input.ciclo}` : `SESI\xD3N DE APRENDIZAJE DE EDUCACI\xD3N SECUNDARIA \u2014 CICLO ${input.ciclo}`;
+  const d = input.detallesDocumento || {};
+  const secuenciaInstruccion = input.tipoDocumento === "PCA" ? "Organiza en secuenciaDidactica 6 a 8 unidades did\xE1cticas anuales coherentes con el \xE1rea y grado. Cada unidad debe incluir sesionesSugeridas con t\xEDtulos breves, prop\xF3sitos y duraci\xF3n (90 minutos)." : input.tipoDocumento === "UNIDAD" ? "Organiza en secuenciaDidactica una secuencia articulada de 4 a 8 sesiones de aprendizaje orientadas al reto y producto integrador de la unidad." : "Organiza en secuenciaDidactica los momentos pedag\xF3gicos propios de Secundaria: 1) Inicio (motivaci\xF3n, saberes previos, conflicto cognitivo y prop\xF3sito), 2) Desarrollo (gesti\xF3n y acompa\xF1amiento, an\xE1lisis, pr\xE1ctica y construcci\xF3n), 3) Cierre (socializaci\xF3n, evaluaci\xF3n formativa y metacognici\xF3n).";
+  const prompt = `Elabora una ${tipoLabel} completa y coherente en formato JSON v\xE1lido.
+
+DATOS DE LA PLANIFICACI\xD3N:
+- Tipo de documento: ${input.tipoDocumento} (${input.parentDocumentoId ? `articulado con documento de origen ${input.parentDocumentoId}` : "creaci\xF3n independiente; no requiere documento previo"}).
+- Nivel: Educaci\xF3n Secundaria | Ciclo: Ciclo ${input.ciclo} | Grado: ${input.grado}
+- \xC1rea curricular: ${input.area}
+- Periodo: ${input.periodo}
+- Instituci\xF3n Educativa: ${input.institucion} | DRE: ${input.dre} | UGEL: ${input.ugel}
+- Docente responsable: ${input.docente} | Direcci\xF3n: ${input.director}
+- Contexto escolar y comunitario: ${input.contexto}
+- Necesidades de aprendizaje identificadas: ${input.necesidadesAprendizaje}
+${input.unidadNumero ? `- Unidad Did\xE1ctica N.\xB0: ${input.unidadNumero}` : ""}
+${input.sesionNumero ? `- Sesi\xF3n de Aprendizaje N.\xB0: ${input.sesionNumero}` : ""}
+${d.titulo ? `- T\xEDtulo sugerido: ${d.titulo}` : ""}
+${d.duracion ? `- Duraci\xF3n estimada: ${d.duracion}` : ""}
+${d.situacionSignificativa ? `- Situaci\xF3n significativa: ${d.situacionSignificativa}` : ""}
+${d.proposito ? `- Prop\xF3sito: ${d.proposito}` : ""}
+${d.producto ? `- Producto / actuaci\xF3n integradora: ${d.producto}` : ""}
+${d.evidencia ? `- Evidencia de aprendizaje: ${d.evidencia}` : ""}
+${d.instrumento ? `- Instrumento de evaluaci\xF3n: ${d.instrumento}` : ""}
+${d.recursos ? `- Recursos y materiales: ${d.recursos}` : ""}
+${input.contextoContinuidadRama ? `
+CONTINUIDAD PEDAG\xD3GICA Y ARTICULACI\xD3N:
+${input.contextoContinuidadRama}` : ""}
+${input.instruccionRegeneracion ? `- Instrucci\xF3n espec\xEDfica de mejora/regeneraci\xF3n (respetar ediciones previas): ${input.instruccionRegeneracion}` : ""}
+
+${contextText}
+
+${secuenciaInstruccion}
+
+FORMATO JSON EXACTO (devuelve \xFAnicamente JSON sin bloques markdown):
+{
+  "tituloDocumento": "string",
+  "codigoNormativo": "CNEB-SECUNDARIA \xB7 Ciclo ${input.ciclo} (R.M. N.\xB0 649-2016-MINEDU)",
+  "datosInformativos": {
+    "dre": "${input.dre}",
+    "ugel": "${input.ugel}",
+    "institucionEducativa": "${input.institucion}",
+    "nivel": "Educaci\xF3n Secundaria",
+    "ciclo": "Ciclo ${input.ciclo}",
+    "gradoYSeccion": "${input.grado}",
+    "areaCurricular": "${input.area}",
+    "periodoLectivo": "${input.periodo}",
+    "duracionEstimada": "string",
+    "docenteResponsable": "${input.docente}",
+    "directorIE": "${input.director}"
+  },
+  "descripcionGeneralYCaracterizacion": "string (caracter\xEDsticas adolescentes, contexto e intereses de ${input.grado})",
+  "situacionSignificativa": {
+    "contextoReal": "string",
+    "retoPedagogico": "string (desaf\xEDo cognitivo y \xE9tico relevante para adolescentes de ${input.grado})",
+    "productoIntegrador": "string"
+  },
+  "propositosAprendizaje": [
+    {
+      "competencia": "string (nombre exacto de CNEB-SECUNDARIA)",
+      "capacidades": ["string (exactamente las capacidades seleccionadas o marcadas como pendientes)"],
+      "estandarCiclo": "string (est\xE1ndar del Ciclo ${input.ciclo} si est\xE1 cargado; si no, declarar expl\xEDcitamente que est\xE1 pendiente de carga documental)",
+      "desempenosPrecisados": ["string (desempe\xF1os oficiales si est\xE1n cargados; si no, identificarlos como criterio pedag\xF3gico contextual)"],
+      "criteriosEvaluacion": ["string"],
+      "evidenciaAprendizaje": "string",
+      "instrumentoEvaluacion": "string (ej. R\xFAbrica anal\xEDtica / Lista de cotejo / Escala de valoraci\xF3n)"
+    }
+  ],
+  "competenciasTransversales": [
+    {
+      "competencia": "string",
+      "capacidad": "string",
+      "desempenoContextualizado": "string"
+    }
+  ],
+  "enfoquesTransversales": [
+    { "enfoque": "string", "valor": "string", "actitudesObservables": "string" }
+  ],
+  "secuenciaDidactica": [
+    {
+      "numero": "string",
+      "titulo": "string",
+      "duracion": "string",
+      "faseOMomento": "string",
+      "proposito": "string",
+      "actividadesEstrategicas": ["string"],
+      "recursosEducativos": ["string"],
+      "productoOEvidencia": "string",
+      "sesionesSugeridas": [{ "numero": "Sesi\xF3n 1", "titulo": "string", "proposito": "string", "duracion": "90 minutos" }]
+    }
+  ],
+  "orientacionesEvaluacion": [
+    {
+      "tipoEvaluacion": "Diagn\xF3stica | Formativa | Sumativa",
+      "orientacionPedagogica": "string",
+      "tecnicasEInstrumentos": "string"
+    }
+  ],
+  "materialesYBibliografia": {
+    "paraElDocente": ["Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (2016), R.M. N.\xB0 649-2016-MINEDU", "string"],
+    "paraElEstudiante": ["string"]
+  }
+}`;
+  return { prompt, advertencias: warnings };
+}
+function construirContingenciaSecundaria(input) {
+  const meta = getSecundariaCatalogRefMeta();
+  const d = input.detallesDocumento || {};
+  const propositosAprendizaje = input.seleccionCurricularSecundaria.competencies.map((comp) => ({
+    competencia: comp.competencyName,
+    capacidades: comp.capacities.length > 0 ? comp.capacities : [`[Propuesta pedag\xF3gica contextual \u2014 capacidades oficiales pendientes de carga documental para ${comp.competencyName}]`],
+    estandarCiclo: comp.standardText || `Est\xE1ndar del Ciclo ${input.ciclo} pendiente de carga documental en CNEB-SECUNDARIA. No se inventa ni copia texto normativo de otro nivel.`,
+    desempenosPrecisados: comp.performances.length > 0 ? comp.performances.map((p) => p.text) : [
+      `[Propuesta pedag\xF3gica contextual \u2014 desempe\xF1o oficial pendiente de carga para ${input.grado}] Evidencia an\xE1lisis, argumentaci\xF3n o actuaci\xF3n acorde a ${comp.competencyName} en situaciones propias del entorno.`
+    ],
+    criteriosEvaluacion: [
+      `Sustenta ideas, procedimientos o actuaciones vinculadas con ${comp.competencyName} usando evidencias pertinentes al ${input.grado}.`,
+      `Reflexiona sobre sus avances y dificultades en relaci\xF3n con el prop\xF3sito de aprendizaje de ${input.area}.`
+    ],
+    evidenciaAprendizaje: d.evidencia || `Producci\xF3n escrita, exposici\xF3n argumentada o resoluci\xF3n pr\xE1ctica propia de ${input.area} (${input.grado}).`,
+    instrumentoEvaluacion: d.instrumento || "R\xFAbrica anal\xEDtica y lista de cotejo"
+  }));
+  const competenciasTransversales = input.seleccionCurricularSecundaria.transversalCompetencyIds.map((id) => getSecundariaCompetencyById(id)).filter((item) => Boolean(item)).map((t) => ({
+    competencia: t.name,
+    capacidad: t.capacities[0]?.name || "Capacidad transversal contextualizada (texto oficial pendiente de carga)",
+    desempenoContextualizado: t.performancesByGrade[String(input.gradoNumero)]?.[0]?.text || `Orientaci\xF3n contextual para ${input.grado}: gestiona recursos o metas de aprendizaje con autonom\xEDa progresiva.`
+  }));
+  const secuenciaDidactica = input.tipoDocumento === "PCA" ? [
+    {
+      numero: "Unidad 1",
+      titulo: `Diagn\xF3stico y desaf\xEDos iniciales en ${input.area}`,
+      duracion: "4 semanas",
+      faseOMomento: "I Bimestre",
+      proposito: `Identificar saberes previos y necesidades de aprendizaje de ${input.grado} frente a situaciones del entorno escolar y comunitario.`,
+      actividadesEstrategicas: [
+        "Evaluaci\xF3n diagn\xF3stica contextualizada y socializaci\xF3n de prop\xF3sitos del periodo.",
+        "An\xE1lisis de casos reales y construcci\xF3n de acuerdos de trabajo colaborativo."
+      ],
+      recursosEducativos: ["Fuentes de consulta seleccionadas", "Gu\xEDas de trabajo del \xE1rea", "Cuaderno de trabajo"],
+      productoOEvidencia: "Organizador diagn\xF3stico y compromiso de metas de aprendizaje.",
+      sesionesSugeridas: [
+        { numero: "Sesi\xF3n 1", titulo: "Analizamos el punto de partida del grupo", proposito: "Reconocer saberes previos y expectativas.", duracion: "90 minutos" },
+        { numero: "Sesi\xF3n 2", titulo: "Planteamos el reto de la unidad", proposito: "Comprender la situaci\xF3n significativa y criterios de evaluaci\xF3n.", duracion: "90 minutos" }
+      ]
+    },
+    {
+      numero: "Unidad 2",
+      titulo: `Investigaci\xF3n y an\xE1lisis cr\xEDtico en ${input.area}`,
+      duracion: "5 semanas",
+      faseOMomento: "II Bimestre",
+      proposito: "Profundizar en el an\xE1lisis de informaci\xF3n, argumentaci\xF3n y resoluci\xF3n de problemas propios del \xE1rea.",
+      actividadesEstrategicas: [
+        "Indagaci\xF3n en fuentes confiables y contrastaci\xF3n de perspectivas.",
+        "Trabajo cooperativo con retroalimentaci\xF3n formativa entre pares."
+      ],
+      recursosEducativos: ["Lecturas y datos contextualizados", "Fichas de an\xE1lisis", "Material de laboratorio o consulta seg\xFAn \xE1rea"],
+      productoOEvidencia: "Informe breve, ensayo o prototipo fundamentado.",
+      sesionesSugeridas: [
+        { numero: "Sesi\xF3n 1", titulo: "Contrastamos fuentes y evidencias", proposito: "Evaluar la pertinencia de la informaci\xF3n.", duracion: "90 minutos" },
+        { numero: "Sesi\xF3n 2", titulo: "Elaboramos argumentos sustentados", proposito: "Estructurar una postura o soluci\xF3n fundamentada.", duracion: "90 minutos" }
+      ]
+    },
+    {
+      numero: "Unidad 3",
+      titulo: `Propuestas de mejora y acci\xF3n en comunidad`,
+      duracion: "5 semanas",
+      faseOMomento: "III Bimestre",
+      proposito: "Aplicar los aprendizajes del \xE1rea para dise\xF1ar alternativas pertinentes a problem\xE1ticas locales o globales.",
+      actividadesEstrategicas: [
+        "Dise\xF1o colaborativo de propuestas con criterios claros de viabilidad.",
+        "Revisi\xF3n y ajuste iterativo a partir de la evaluaci\xF3n formativa."
+      ],
+      recursosEducativos: ["R\xFAbricas de coevaluaci\xF3n", "Recursos digitales o impresos del aula"],
+      productoOEvidencia: "Propuesta de soluci\xF3n o presentaci\xF3n p\xFAblica fundamentada.",
+      sesionesSugeridas: [
+        { numero: "Sesi\xF3n 1", titulo: "Dise\xF1amos nuestra alternativa de soluci\xF3n", proposito: "Integrar criterios t\xE9cnicos y \xE9ticos.", duracion: "90 minutos" },
+        { numero: "Sesi\xF3n 2", titulo: "Mejoramos nuestra propuesta con retroalimentaci\xF3n", proposito: "Aplicar mejoras basadas en criterios.", duracion: "90 minutos" }
+      ]
+    },
+    {
+      numero: "Unidad 4",
+      titulo: `S\xEDntesis, socializaci\xF3n y evaluaci\xF3n anual`,
+      duracion: "4 semanas",
+      faseOMomento: "IV Bimestre",
+      proposito: "Consolidar los aprendizajes del ciclo y reflexionar sobre el progreso alcanzado durante el periodo.",
+      actividadesEstrategicas: [
+        "Exposici\xF3n de productos integradores y di\xE1logo reflexivo.",
+        "Autoevaluaci\xF3n de metas y proyecci\xF3n hacia el siguiente grado."
+      ],
+      recursosEducativos: ["Portafolio de evidencias", "Instrumentos de autoevaluaci\xF3n y r\xFAbrica final"],
+      productoOEvidencia: "Portafolio integrador y balance metacognitivo anual.",
+      sesionesSugeridas: [
+        { numero: "Sesi\xF3n 1", titulo: "Presentamos nuestras evidencias del a\xF1o", proposito: "Comunicar resultados con claridad y rigor.", duracion: "90 minutos" },
+        { numero: "Sesi\xF3n 2", titulo: "Reflexionamos sobre nuestro progreso", proposito: "Establecer metas de mejora personal.", duracion: "90 minutos" }
+      ]
+    }
+  ] : input.tipoDocumento === "UNIDAD" ? [
+    {
+      numero: "Sesi\xF3n 1",
+      titulo: "Exploraci\xF3n del reto y saberes previos",
+      duracion: "90 minutos",
+      faseOMomento: "Inicio de la unidad",
+      proposito: "Comprender la situaci\xF3n significativa, el reto y los criterios de evaluaci\xF3n.",
+      actividadesEstrategicas: [
+        "Presentar un caso, fuente o problem\xE1tica contextualizada del entorno estudiantil.",
+        "Formular preguntas gu\xEDa y recoger hip\xF3tesis o posturas iniciales."
+      ],
+      recursosEducativos: ["Caso o lectura disparadora", "Pizarra y papelotes", "Lista de cotejo diagn\xF3stica"],
+      productoOEvidencia: "Mapa de preguntas e ideas iniciales del equipo."
+    },
+    {
+      numero: "Sesi\xF3n 2",
+      titulo: "An\xE1lisis de fuentes, conceptos y procedimientos",
+      duracion: "90 minutos",
+      faseOMomento: "Desarrollo",
+      proposito: `Profundizar en los aprendizajes clave de ${input.area} requeridos para responder al reto.`,
+      actividadesEstrategicas: [
+        "Trabajo en equipos para analizar informaci\xF3n, resolver situaciones o experimentar seg\xFAn el \xE1rea.",
+        "Monitoreo docente y retroalimentaci\xF3n oportuna frente a errores recurrentes."
+      ],
+      recursosEducativos: ["Fichas de trabajo", "Fuentes documentales o datos locales"],
+      productoOEvidencia: "Evidencia parcial revisada con criterios formativos."
+    },
+    {
+      numero: "Sesi\xF3n 3",
+      titulo: "Construcci\xF3n del producto integrador",
+      duracion: "90 minutos",
+      faseOMomento: "Desarrollo y aplicaci\xF3n",
+      proposito: "Integrar los hallazgos en una producci\xF3n fundamentada y pertinente al contexto.",
+      actividadesEstrategicas: [
+        "Elaboraci\xF3n del producto o actuaci\xF3n con apoyo de la r\xFAbrica de evaluaci\xF3n.",
+        "Coevaluaci\xF3n estructurada para incorporar mejoras antes de la presentaci\xF3n."
+      ],
+      recursosEducativos: ["R\xFAbrica anal\xEDtica", "Materiales espec\xEDficos del producto"],
+      productoOEvidencia: "Versi\xF3n ajustada del producto integrador."
+    },
+    {
+      numero: "Sesi\xF3n 4",
+      titulo: "Socializaci\xF3n y metacognici\xF3n",
+      duracion: "90 minutos",
+      faseOMomento: "Cierre de la unidad",
+      proposito: "Comunicar resultados y evaluar el proceso de aprendizaje.",
+      actividadesEstrategicas: [
+        "Presentaci\xF3n oral, panel o galer\xEDa de productos integradores.",
+        "Reflexi\xF3n metacognitiva sobre estrategias eficaces y aspectos por fortalecer."
+      ],
+      recursosEducativos: ["Instrumento de autoevaluaci\xF3n", "Portafolio estudiantil"],
+      productoOEvidencia: "Producto final sustentado y ficha de reflexi\xF3n."
+    }
+  ] : [
+    {
+      numero: "Momento 1",
+      titulo: "Inicio \u2014 Motivaci\xF3n, saberes previos y prop\xF3sito",
+      duracion: "15 minutos",
+      faseOMomento: "Inicio",
+      proposito: "Activar el inter\xE9s, recoger saberes previos y plantear el prop\xF3sito y criterios de la sesi\xF3n.",
+      actividadesEstrategicas: [
+        "Presentaci\xF3n de una situaci\xF3n retadora vinculada al contexto adolescente.",
+        "Preguntas de conflicto cognitivo y socializaci\xF3n clara del prop\xF3sito y evidencia esperada."
+      ],
+      recursosEducativos: ["Recurso visual, caso breve o pregunta detonante", "Pizarra"],
+      productoOEvidencia: "Intervenciones orales o anotaciones iniciales."
+    },
+    {
+      numero: "Momento 2",
+      titulo: "Desarrollo \u2014 Gesti\xF3n y acompa\xF1amiento del aprendizaje",
+      duracion: "60 minutos",
+      faseOMomento: "Desarrollo",
+      proposito: d.proposito || `Promover la construcci\xF3n cr\xEDtica y aut\xF3noma de aprendizajes de ${input.area} en ${input.grado}.`,
+      actividadesEstrategicas: [
+        "An\xE1lisis guiado de fuentes, situaciones o problemas propios del \xE1rea.",
+        "Trabajo colaborativo e individual con monitoreo cercano y retroalimentaci\xF3n reflexiva.",
+        "Consolidaci\xF3n de hallazgos en la evidencia de aprendizaje definida."
+      ],
+      recursosEducativos: d.recursos ? [d.recursos] : ["Fichas de trabajo", "Fuentes de consulta del \xE1rea"],
+      productoOEvidencia: d.evidencia || "Evidencia elaborada y revisada seg\xFAn criterios de evaluaci\xF3n."
+    },
+    {
+      numero: "Momento 3",
+      titulo: "Cierre \u2014 Evaluaci\xF3n formativa y metacognici\xF3n",
+      duracion: "15 minutos",
+      faseOMomento: "Cierre",
+      proposito: "Sintetizar lo aprendido y reflexionar sobre las estrategias empleadas.",
+      actividadesEstrategicas: [
+        "Socializaci\xF3n breve de conclusiones o productos parciales.",
+        "Preguntas de metacognici\xF3n: \xBFqu\xE9 aprend\xED?, \xBFc\xF3mo lo sustent\xE9?, \xBFqu\xE9 debo mejorar?"
+      ],
+      recursosEducativos: ["Lista de cotejo o r\xFAbrica", "Cuaderno de trabajo"],
+      productoOEvidencia: "S\xEDntesis final y autoevaluaci\xF3n breve."
+    }
+  ];
+  return {
+    id: `doc-sec-${input.ciclo.toLowerCase()}-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+    fechaGeneracion: (/* @__PURE__ */ new Date()).toISOString(),
+    tipoDocumento: input.tipoDocumento,
+    nivelEducativo: "Secundaria",
+    ...input.unidadNumero ? { unidadNumero: input.unidadNumero } : {},
+    ...input.sesionNumero ? { sesionNumero: input.sesionNumero } : {},
+    ...input.parentDocumentoId ? { parentDocumentoId: input.parentDocumentoId } : {},
+    ...input.pcaOrigenId ? { pcaOrigenId: input.pcaOrigenId } : {},
+    codigoNormativo: `CNEB-SECUNDARIA v${meta.catalogVersion} \xB7 Ciclo ${input.ciclo} (${meta.normativa})`,
+    tituloDocumento: d.titulo || `${input.tipoDocumento === "PCA" ? "Planificaci\xF3n Curricular Anual" : input.tipoDocumento === "UNIDAD" ? "Unidad Did\xE1ctica" : "Sesi\xF3n de Aprendizaje"} \u2014 ${input.area} (${input.grado})`,
+    datosInformativos: {
+      dre: input.dre,
+      ugel: input.ugel,
+      institucionEducativa: input.institucion,
+      nivel: "Educaci\xF3n Secundaria",
+      ciclo: `Ciclo ${input.ciclo}`,
+      gradoYSeccion: input.grado,
+      areaCurricular: input.area,
+      periodoLectivo: input.periodo,
+      duracionEstimada: d.duracion || (input.tipoDocumento === "PCA" ? "A\xF1o lectivo" : input.tipoDocumento === "UNIDAD" ? "4 a 5 semanas" : "90 minutos"),
+      docenteResponsable: input.docente,
+      directorIE: input.director
+    },
+    descripcionGeneralYCaracterizacion: `Planificaci\xF3n elaborada para ${input.grado} (Educaci\xF3n Secundaria \u2014 Ciclo ${input.ciclo}), \xE1rea de ${input.area}. Contexto: ${input.contexto}. Necesidades de aprendizaje: ${input.necesidadesAprendizaje}. Se promueve el pensamiento cr\xEDtico, el trabajo colaborativo, la argumentaci\xF3n con evidencias y la evaluaci\xF3n formativa.`,
+    situacionSignificativa: {
+      contextoReal: d.situacionSignificativa || input.contexto,
+      retoPedagogico: `\xBFDe qu\xE9 manera los aprendizajes de ${input.area} nos permiten analizar y responder de forma fundamentada a los desaf\xEDos de nuestro entorno en ${input.grado}?`,
+      productoIntegrador: d.producto || `Producci\xF3n o actuaci\xF3n integradora propia del \xE1rea de ${input.area} evaluada con criterios observables.`
+    },
+    propositosAprendizaje,
+    competenciasTransversales,
+    enfoquesTransversales: [
+      {
+        enfoque: "Enfoque de Derechos",
+        valor: "Di\xE1logo y concertaci\xF3n",
+        actitudesObservables: "Los estudiantes deliberan y argumentan sus posturas respetando la dignidad y derechos de sus pares."
+      },
+      {
+        enfoque: "Enfoque B\xFAsqueda de la Excelencia",
+        valor: "Superaci\xF3n personal",
+        actitudesObservables: "Asumen metas retadoras, eval\xFAan sus avances con autonom\xEDa y mejoran sus producciones."
+      }
+    ],
+    secuenciaDidactica,
+    orientacionesEvaluacion: [
+      {
+        tipoEvaluacion: "Diagn\xF3stica",
+        orientacionPedagogica: "Identificaci\xF3n de saberes previos y necesidades frente al prop\xF3sito de aprendizaje.",
+        tecnicasEInstrumentos: "An\xE1lisis de casos, preguntas abiertas y lista de cotejo diagn\xF3stica."
+      },
+      {
+        tipoEvaluacion: "Formativa",
+        orientacionPedagogica: "Acompa\xF1amiento continuo con criterios expl\xEDcitos y retroalimentaci\xF3n reflexiva para la mejora.",
+        tecnicasEInstrumentos: d.instrumento || "R\xFAbrica anal\xEDtica, escala de valoraci\xF3n y coevaluaci\xF3n."
+      }
+    ],
+    materialesYBibliografia: {
+      paraElDocente: [
+        "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (2016), R.M. N.\xB0 649-2016-MINEDU.",
+        "Curr\xEDculo Nacional de la Educaci\xF3n B\xE1sica \u2014 MINEDU (2016), R.M. N.\xB0 281-2016-MINEDU."
+      ],
+      paraElEstudiante: [
+        "Textos y cuadernos de trabajo del \xE1rea de Educaci\xF3n Secundaria.",
+        ...d.recursos ? [d.recursos] : []
+      ]
+    },
+    seleccionCurricularSecundaria: input.seleccionCurricularSecundaria
+  };
+}
+var SYSTEM_INSTRUCTION_SECUNDARIA;
+var init_secundaria_prompt = __esm({
+  "src/lib/prompts/secundaria.prompt.ts"() {
+    init_catalog_adapter2();
+    SYSTEM_INSTRUCTION_SECUNDARIA = `Eres un especialista pedag\xF3gico en Educaci\xF3n Secundaria del Per\xFA (Ciclo VI: 1.\xB0 y 2.\xB0 grado; Ciclo VII: 3.\xB0, 4.\xB0 y 5.\xB0 grado), alineado al Programa Curricular de Educaci\xF3n Secundaria (R.M. N.\xB0 649-2016-MINEDU).
+
+REGLAS OBLIGATORIAS:
+1. Lenguaje t\xE9cnico-pedag\xF3gico riguroso, claro y acorde al desarrollo cognitivo, socioemocional y \xE9tico de adolescentes de Educaci\xF3n Secundaria.
+2. Enfoque por competencias, pensamiento cr\xEDtico, indagaci\xF3n, resoluci\xF3n de problemas complejos, argumentaci\xF3n basada en evidencias y autonom\xEDa progresiva.
+3. Evaluaci\xF3n formativa mediante criterios observables, evidencias complejas, listas de cotejo, r\xFAbricas y retroalimentaci\xF3n reflexiva.
+4. Respeta estrictamente la separaci\xF3n entre Ciclo VI (1.\xB0 y 2.\xB0 de Secundaria) y Ciclo VII (3.\xB0, 4.\xB0 y 5.\xB0 de Secundaria).
+5. Utiliza EXCLUSIVAMENTE el cat\xE1logo CNEB-SECUNDARIA proporcionado en el prompt. NUNCA uses competencias, est\xE1ndares, ciclos ni referencias de Educaci\xF3n Primaria (Ciclos III, IV, V) ni Educaci\xF3n Inicial (Ciclos I, II).
+6. Si una capacidad, est\xE1ndar o desempe\xF1o oficial no se encuentra cargado en la fuente proporcionada, NO lo inventes ni lo atribuyas textualmente al MINEDU; identif\xEDcalo expl\xEDcitamente como propuesta pedag\xF3gica contextual del docente.
+7. Responde \xDANICAMENTE con un objeto JSON v\xE1lido que cumpla la estructura DocumentoCurricularCNEB.`;
+  }
+});
+
 // src/lib/ai/provider-router.ts
 function resetEstadoCreditosOpenAIRouter(sinCreditos = false) {
   openaiSinCreditosGlobal = sinCreditos;
@@ -47847,6 +50762,7 @@ __export(route_exports, {
   formatearMensajeErrorAmigable: () => formatearMensajeErrorAmigable,
   generarDocumentoCurricularCore: () => generarDocumentoCurricularCore,
   generarDocumentoInicialJardinCore: () => generarDocumentoInicialJardinCore,
+  generarDocumentoSecundariaCore: () => generarDocumentoSecundariaCore,
   generarPlanificacionContextoInicialCore: () => generarPlanificacionContextoInicialCore,
   obtenerEstadoCreditosOpenAI: () => obtenerEstadoCreditosOpenAI,
   registrarErrorProveedorConsola: () => registrarErrorProveedorConsola,
@@ -47855,9 +50771,11 @@ __export(route_exports, {
   validarDocumentoCurricularCompleto: () => validarDocumentoCurricularCompleto,
   validarDocumentoInicialJardin: () => validarDocumentoInicialJardin,
   validarDocumentoPlanificacionContexto: () => validarDocumentoPlanificacionContexto,
+  validarDocumentoSecundaria: () => validarDocumentoSecundaria,
   validarPayloadCurricular: () => validarPayloadCurricular,
   validarPayloadInicialJardin: () => validarPayloadInicialJardin,
-  validarPayloadPlanificacionContexto: () => validarPayloadPlanificacionContexto
+  validarPayloadPlanificacionContexto: () => validarPayloadPlanificacionContexto,
+  validarPayloadSecundaria: () => validarPayloadSecundaria
 });
 import { GoogleGenAI, ThinkingLevel, Type } from "@google/genai";
 import OpenAI from "openai";
@@ -48387,9 +51305,10 @@ function resolverGradoSegunNivel(params) {
     descripcionCiclo = "Desarrollo infantil, juego, exploraci\xF3n, autonom\xEDa e interacci\xF3n con el entorno.";
   } else if (nivel === "Secundaria") {
     const n = Number(grado.match(/[1-5]/)?.[0] ?? 1);
-    ciclo = n <= 2 ? "Ciclo IV" : "Ciclo V";
+    const cicloSecundaria = n <= 2 ? "Ciclo VI" : "Ciclo VII";
     edadesReferencia = `${n + 11} a ${n + 12} a\xF1os (referencial)`;
     descripcionCiclo = "Desarrollo adolescente, pensamiento cr\xEDtico, autonom\xEDa y participaci\xF3n en situaciones del entorno.";
+    return { valor: grado, etiqueta: grado, nivel, ciclo: cicloSecundaria, edadesReferencia, descripcionCiclo };
   }
   return { valor: grado, etiqueta: grado, nivel, ciclo, edadesReferencia, descripcionCiclo };
 }
@@ -49283,7 +52202,7 @@ function normalizarContextPlanningResultado(parsedRaw, input, base) {
   const raw = parsedRaw && typeof parsedRaw === "object" ? parsedRaw : {};
   const catalog = getInicialCicloICatalogStatus();
   const ageGroupLabel = formatAgesMonthsLabel(input.edadesMeses);
-  const str2 = (v, fb) => typeof v === "string" && v.trim().length > 0 ? v.trim() : fb;
+  const str3 = (v, fb) => typeof v === "string" && v.trim().length > 0 ? v.trim() : fb;
   const arrStr = (v, fb) => {
     if (!Array.isArray(v)) return fb;
     const cleaned = v.map((item) => typeof item === "string" ? item.trim() : "").filter(Boolean);
@@ -49297,13 +52216,13 @@ function normalizarContextPlanningResultado(parsedRaw, input, base) {
   const propositosRaw = Array.isArray(raw.propositosAprendizaje) ? raw.propositosAprendizaje : [];
   const propositos = propositosRaw.length > 0 ? propositosRaw.map((item, idx) => {
     const p = item && typeof item === "object" ? item : {};
-    const descripcion = str2(p.descripcion, "");
+    const descripcion = str3(p.descripcion, "");
     if (!descripcion) return null;
     return {
-      id: str2(p.id, `prop-ctx-${idx + 1}`),
+      id: str3(p.id, `prop-ctx-${idx + 1}`),
       descripcion,
       origenCatalogo: catalog.status !== "verified" ? "pendiente-extraccion" : p.origenCatalogo === "catalogo-verificado" ? "catalogo-verificado" : "observacion-docente",
-      criterioObservacion: str2(
+      criterioObservacion: str3(
         p.criterioObservacion,
         base.propositosAprendizaje[0]?.criterioObservacion || "Observar iniciativa y bienestar del ni\xF1o."
       ),
@@ -49318,24 +52237,24 @@ function normalizarContextPlanningResultado(parsedRaw, input, base) {
   }).filter((x) => Boolean(x)) : base.propositosAprendizaje;
   const espacios = Array.isArray(raw.espaciosEducativos) && raw.espaciosEducativos.length > 0 ? raw.espaciosEducativos.map((item) => {
     const e = item && typeof item === "object" ? item : {};
-    const nombre = str2(e.nombre, input.espacioEducativo);
+    const nombre = str3(e.nombre, input.espacioEducativo);
     return {
       nombre,
-      descripcionDisposicion: str2(e.descripcionDisposicion, base.espaciosEducativos[0].descripcionDisposicion),
-      propositoDesarrollo: str2(e.propositoDesarrollo, base.espaciosEducativos[0].propositoDesarrollo),
-      seguridadYAccesibilidad: str2(e.seguridadYAccesibilidad, base.espaciosEducativos[0].seguridadYAccesibilidad)
+      descripcionDisposicion: str3(e.descripcionDisposicion, base.espaciosEducativos[0].descripcionDisposicion),
+      propositoDesarrollo: str3(e.propositoDesarrollo, base.espaciosEducativos[0].propositoDesarrollo),
+      seguridadYAccesibilidad: str3(e.seguridadYAccesibilidad, base.espaciosEducativos[0].seguridadYAccesibilidad)
     };
   }) : base.espaciosEducativos;
   const tiposMat = /* @__PURE__ */ new Set(["natural", "no-estructurado", "cotidiano", "sensorial", "motriz", "lectura", "otro"]);
   const materiales = Array.isArray(raw.materialesYRecursos) && raw.materialesYRecursos.length > 0 ? raw.materialesYRecursos.map((item) => {
     const m = item && typeof item === "object" ? item : {};
-    const rawTipo = str2(m.tipo, "no-estructurado");
+    const rawTipo = str3(m.tipo, "no-estructurado");
     return {
-      nombre: str2(m.nombre, "Material de exploraci\xF3n seguro"),
+      nombre: str3(m.nombre, "Material de exploraci\xF3n seguro"),
       tipo: tiposMat.has(rawTipo) ? rawTipo : "no-estructurado",
-      disposicion: str2(m.disposicion, "Al alcance directo de los ni\xF1os en cestos o repisas bajas."),
-      posibilidadesExploracion: str2(m.posibilidadesExploracion, "Exploraci\xF3n sensorial, manipulaci\xF3n y juego espont\xE1neo."),
-      criterioSeguridad: str2(m.criterioSeguridad, "Tama\xF1o seguro, limpio y sin bordes cortantes.")
+      disposicion: str3(m.disposicion, "Al alcance directo de los ni\xF1os en cestos o repisas bajas."),
+      posibilidadesExploracion: str3(m.posibilidadesExploracion, "Exploraci\xF3n sensorial, manipulaci\xF3n y juego espont\xE1neo."),
+      criterioSeguridad: str3(m.criterioSeguridad, "Tama\xF1o seguro, limpio y sin bordes cortantes.")
     };
   }) : base.materialesYRecursos;
   const momentosValidos = /* @__PURE__ */ new Set([
@@ -49348,29 +52267,29 @@ function normalizarContextPlanningResultado(parsedRaw, input, base) {
   ]);
   const momentos = Array.isArray(raw.momentosCuidado) && raw.momentosCuidado.length > 0 ? raw.momentosCuidado.map((item) => {
     const mc = item && typeof item === "object" ? item : {};
-    const mom = str2(mc.momento, "Otro momento de cuidado");
+    const mom = str3(mc.momento, "Otro momento de cuidado");
     return {
       momento: momentosValidos.has(mom) ? mom : "Otro momento de cuidado",
-      intencionPedagogica: str2(mc.intencionPedagogica, base.momentosCuidado[0].intencionPedagogica),
-      anticipacionYParticipacion: str2(mc.anticipacionYParticipacion, base.momentosCuidado[0].anticipacionYParticipacion),
-      acompanamientoAdulto: str2(mc.acompanamientoAdulto, base.momentosCuidado[0].acompanamientoAdulto)
+      intencionPedagogica: str3(mc.intencionPedagogica, base.momentosCuidado[0].intencionPedagogica),
+      anticipacionYParticipacion: str3(mc.anticipacionYParticipacion, base.momentosCuidado[0].anticipacionYParticipacion),
+      acompanamientoAdulto: str3(mc.acompanamientoAdulto, base.momentosCuidado[0].acompanamientoAdulto)
     };
   }) : base.momentosCuidado;
   const evidencias = Array.isArray(raw.evidenciasAprendizaje) && raw.evidenciasAprendizaje.length > 0 ? raw.evidenciasAprendizaje.map((item) => {
     const ev = item && typeof item === "object" ? item : {};
     return {
-      tipoEvidencia: str2(ev.tipoEvidencia, "Observaci\xF3n de juego libre"),
-      queObservar: str2(ev.queObservar, "Iniciativa, desplazamientos e interacciones espont\xE1neas."),
-      instrumento: str2(ev.instrumento, "Registro anecd\xF3tico"),
-      frecuenciaRegistro: str2(ev.frecuenciaRegistro, "Semanal")
+      tipoEvidencia: str3(ev.tipoEvidencia, "Observaci\xF3n de juego libre"),
+      queObservar: str3(ev.queObservar, "Iniciativa, desplazamientos e interacciones espont\xE1neas."),
+      instrumento: str3(ev.instrumento, "Registro anecd\xF3tico"),
+      frecuenciaRegistro: str3(ev.frecuenciaRegistro, "Semanal")
     };
   }) : base.evidenciasAprendizaje;
   return {
     schemaVersion: "ContextPlanningInicialV1",
     tipoDocumento: "PLANIFICACION_CONTEXTO",
-    titulo: str2(raw.titulo, base.titulo),
-    subtitulo: str2(raw.subtitulo, base.subtitulo || `Educaci\xF3n Inicial \xB7 Ciclo I (Cuna) \xB7 ${ageGroupLabel}`),
-    fechaGeneracion: str2(raw.fechaGeneracion, base.fechaGeneracion),
+    titulo: str3(raw.titulo, base.titulo),
+    subtitulo: str3(raw.subtitulo, base.subtitulo || `Educaci\xF3n Inicial \xB7 Ciclo I (Cuna) \xB7 ${ageGroupLabel}`),
+    fechaGeneracion: str3(raw.fechaGeneracion, base.fechaGeneracion),
     identificacion: {
       institucionEducativa: input.institucionEducativa,
       nombreGrupoAula: input.nombreGrupoAula,
@@ -49393,10 +52312,10 @@ function normalizarContextPlanningResultado(parsedRaw, input, base) {
       avisoCatalogo: base.catalogMeta.avisoCatalogo
     },
     caracterizacionGrupo: {
-      descripcionGeneral: str2(carRaw.descripcionGeneral, base.caracterizacionGrupo.descripcionGeneral),
-      diversidadEdadesYEtapas: str2(carRaw.diversidadEdadesYEtapas, base.caracterizacionGrupo.diversidadEdadesYEtapas),
-      necesidadesParticulares: str2(carRaw.necesidadesParticulares, base.caracterizacionGrupo.necesidadesParticulares),
-      caracterizacionPorObservacion: str2(carRaw.caracterizacionPorObservacion, base.caracterizacionGrupo.caracterizacionPorObservacion)
+      descripcionGeneral: str3(carRaw.descripcionGeneral, base.caracterizacionGrupo.descripcionGeneral),
+      diversidadEdadesYEtapas: str3(carRaw.diversidadEdadesYEtapas, base.caracterizacionGrupo.diversidadEdadesYEtapas),
+      necesidadesParticulares: str3(carRaw.necesidadesParticulares, base.caracterizacionGrupo.necesidadesParticulares),
+      caracterizacionPorObservacion: str3(carRaw.caracterizacionPorObservacion, base.caracterizacionGrupo.caracterizacionPorObservacion)
     },
     observacionPedagogica: {
       interesesObservados: arrStr(obsRaw.interesesObservados, base.observacionPedagogica.interesesObservados),
@@ -49407,7 +52326,7 @@ function normalizarContextPlanningResultado(parsedRaw, input, base) {
       ),
       interaccionesObservadas: arrStr(obsRaw.interaccionesObservadas, base.observacionPedagogica.interaccionesObservadas),
       situacionesEnCuidados: arrStr(obsRaw.situacionesEnCuidados, base.observacionPedagogica.situacionesEnCuidados),
-      sintesisInterpretativa: str2(obsRaw.sintesisInterpretativa, base.observacionPedagogica.sintesisInterpretativa)
+      sintesisInterpretativa: str3(obsRaw.sintesisInterpretativa, base.observacionPedagogica.sintesisInterpretativa)
     },
     propositosAprendizaje: propositos.length > 0 ? propositos : base.propositosAprendizaje,
     criteriosObservacion: arrStr(raw.criteriosObservacion, base.criteriosObservacion),
@@ -49415,18 +52334,18 @@ function normalizarContextPlanningResultado(parsedRaw, input, base) {
     materialesYRecursos: materiales,
     momentosCuidado: momentos,
     actividadAutonomaYJuegoLibre: {
-      descripcionGeneral: str2(juegoRaw.descripcionGeneral, base.actividadAutonomaYJuegoLibre.descripcionGeneral),
-      rolDelNino: str2(juegoRaw.rolDelNino, base.actividadAutonomaYJuegoLibre.rolDelNino),
-      organizacionTiempoYEspacio: str2(juegoRaw.organizacionTiempoYEspacio, base.actividadAutonomaYJuegoLibre.organizacionTiempoYEspacio),
-      respetoRitmoEIniciativa: str2(juegoRaw.respetoRitmoEIniciativa, base.actividadAutonomaYJuegoLibre.respetoRitmoEIniciativa),
-      alertasNoDirectividad: str2(juegoRaw.alertasNoDirectividad, base.actividadAutonomaYJuegoLibre.alertasNoDirectividad)
+      descripcionGeneral: str3(juegoRaw.descripcionGeneral, base.actividadAutonomaYJuegoLibre.descripcionGeneral),
+      rolDelNino: str3(juegoRaw.rolDelNino, base.actividadAutonomaYJuegoLibre.rolDelNino),
+      organizacionTiempoYEspacio: str3(juegoRaw.organizacionTiempoYEspacio, base.actividadAutonomaYJuegoLibre.organizacionTiempoYEspacio),
+      respetoRitmoEIniciativa: str3(juegoRaw.respetoRitmoEIniciativa, base.actividadAutonomaYJuegoLibre.respetoRitmoEIniciativa),
+      alertasNoDirectividad: str3(juegoRaw.alertasNoDirectividad, base.actividadAutonomaYJuegoLibre.alertasNoDirectividad)
     },
     acompanamientoEInteraccionesAdulto: {
-      presenciaYDisponibilidad: str2(acompRaw.presenciaYDisponibilidad, base.acompanamientoEInteraccionesAdulto.presenciaYDisponibilidad),
-      interaccionesSensibles: str2(acompRaw.interaccionesSensibles, base.acompanamientoEInteraccionesAdulto.interaccionesSensibles),
-      comunicacionYLenguaje: str2(acompRaw.comunicacionYLenguaje, base.acompanamientoEInteraccionesAdulto.comunicacionYLenguaje),
-      contencionEmocional: str2(acompRaw.contencionEmocional, base.acompanamientoEInteraccionesAdulto.contencionEmocional),
-      intervencionesRespetuosas: str2(acompRaw.intervencionesRespetuosas, base.acompanamientoEInteraccionesAdulto.intervencionesRespetuosas)
+      presenciaYDisponibilidad: str3(acompRaw.presenciaYDisponibilidad, base.acompanamientoEInteraccionesAdulto.presenciaYDisponibilidad),
+      interaccionesSensibles: str3(acompRaw.interaccionesSensibles, base.acompanamientoEInteraccionesAdulto.interaccionesSensibles),
+      comunicacionYLenguaje: str3(acompRaw.comunicacionYLenguaje, base.acompanamientoEInteraccionesAdulto.comunicacionYLenguaje),
+      contencionEmocional: str3(acompRaw.contencionEmocional, base.acompanamientoEInteraccionesAdulto.contencionEmocional),
+      intervencionesRespetuosas: str3(acompRaw.intervencionesRespetuosas, base.acompanamientoEInteraccionesAdulto.intervencionesRespetuosas)
     },
     evidenciasAprendizaje: evidencias,
     instrumentosObservacion: arrStr(raw.instrumentosObservacion, base.instrumentosObservacion),
@@ -49434,7 +52353,7 @@ function normalizarContextPlanningResultado(parsedRaw, input, base) {
       aspectosARevisar: arrStr(revRaw.aspectosARevisar, base.revisionYReajusteContexto.aspectosARevisar),
       preguntasReflexionDocente: arrStr(revRaw.preguntasReflexionDocente, base.revisionYReajusteContexto.preguntasReflexionDocente),
       posiblesReajustesContexto: arrStr(revRaw.posiblesReajustesContexto, base.revisionYReajusteContexto.posiblesReajustesContexto),
-      notasReajuste: str2(revRaw.notasReajuste, base.revisionYReajusteContexto.notasReajuste || "")
+      notasReajuste: str3(revRaw.notasReajuste, base.revisionYReajusteContexto.notasReajuste || "")
     }
   };
 }
@@ -49698,6 +52617,159 @@ async function generarDocumentoInicialJardinCore(input, opcionesRouter) {
   }
   return { documento: ejecucion.resultado, advertencias };
 }
+function validarPayloadSecundaria(body) {
+  return validateSecundariaPlanningPayload(body);
+}
+function validarDocumentoSecundaria(doc) {
+  const errores = [];
+  if (doc.nivelEducativo !== "Secundaria") {
+    errores.push("El documento no corresponde a Educaci\xF3n Secundaria.");
+  }
+  const ciclo = String(doc.datosInformativos?.ciclo || "").trim();
+  if (ciclo !== "Ciclo VI" && ciclo !== "Ciclo VII") {
+    errores.push(`Ciclo inv\xE1lido para Educaci\xF3n Secundaria: "${ciclo}". Solo se permite Ciclo VI o Ciclo VII.`);
+  }
+  if (!doc.seleccionCurricularSecundaria || doc.seleccionCurricularSecundaria.catalogId !== "CNEB-SECUNDARIA") {
+    errores.push("Falta la trazabilidad seleccionCurricularSecundaria de CNEB-SECUNDARIA.");
+  }
+  if (!Array.isArray(doc.propositosAprendizaje) || doc.propositosAprendizaje.length === 0) {
+    errores.push("El documento de Secundaria debe incluir al menos un prop\xF3sito de aprendizaje.");
+  }
+  if (!Array.isArray(doc.secuenciaDidactica) || doc.secuenciaDidactica.length === 0) {
+    errores.push("El documento de Secundaria debe incluir secuencia did\xE1ctica.");
+  }
+  return { valido: errores.length === 0, errores };
+}
+function esSolicitudSecundaria(body) {
+  if (!body || typeof body !== "object") return false;
+  const raw = body;
+  const nivel = String(raw.nivel || raw.nivelEducativo || "").trim().toLowerCase();
+  const tipo = String(raw.tipoDocumento || "").trim().toUpperCase();
+  if (tipo === "PLANIFICACION_CONTEXTO") return false;
+  return nivel === "secundaria" || Boolean(raw.seleccionCurricularSecundaria);
+}
+function normalizarResultadoSecundaria(parsed, input, base) {
+  if (!parsed || typeof parsed !== "object") return base;
+  const p = parsed;
+  const safeStr = (val, fallback) => typeof val === "string" && val.trim().length > 0 ? val.trim() : fallback;
+  const safeArr = (val, fallback) => Array.isArray(val) && val.length > 0 ? val : fallback;
+  const infoRaw = p.datosInformativos && typeof p.datosInformativos === "object" ? p.datosInformativos : {};
+  const sitRaw = p.situacionSignificativa && typeof p.situacionSignificativa === "object" ? p.situacionSignificativa : {};
+  const matRaw = p.materialesYBibliografia && typeof p.materialesYBibliografia === "object" ? p.materialesYBibliografia : {};
+  const rawJson = JSON.stringify(parsed);
+  if (/cneb-primaria|cneb-inicial|educaci[oó]n\s+primaria|educaci[oó]n\s+inicial|ciclo\s+(?:i|ii|iii|iv|v)\b/i.test(rawJson)) {
+    console.warn("[Secundaria] Se detect\xF3 referencia a otro nivel educativo; usando contingencia oficial de CNEB-SECUNDARIA.");
+    return base;
+  }
+  return {
+    ...base,
+    tituloDocumento: safeStr(p.tituloDocumento, base.tituloDocumento),
+    codigoNormativo: base.codigoNormativo,
+    tipoDocumento: input.tipoDocumento,
+    nivelEducativo: "Secundaria",
+    datosInformativos: {
+      dre: safeStr(infoRaw.dre, base.datosInformativos.dre),
+      ugel: safeStr(infoRaw.ugel, base.datosInformativos.ugel),
+      institucionEducativa: safeStr(infoRaw.institucionEducativa, base.datosInformativos.institucionEducativa),
+      nivel: "Educaci\xF3n Secundaria",
+      ciclo: `Ciclo ${input.ciclo}`,
+      gradoYSeccion: input.grado,
+      areaCurricular: input.area,
+      periodoLectivo: input.periodo,
+      duracionEstimada: safeStr(infoRaw.duracionEstimada, base.datosInformativos.duracionEstimada),
+      docenteResponsable: safeStr(infoRaw.docenteResponsable, base.datosInformativos.docenteResponsable),
+      directorIE: safeStr(infoRaw.directorIE, base.datosInformativos.directorIE)
+    },
+    descripcionGeneralYCaracterizacion: safeStr(
+      p.descripcionGeneralYCaracterizacion,
+      base.descripcionGeneralYCaracterizacion
+    ),
+    situacionSignificativa: {
+      contextoReal: safeStr(sitRaw.contextoReal, base.situacionSignificativa.contextoReal),
+      retoPedagogico: safeStr(sitRaw.retoPedagogico, base.situacionSignificativa.retoPedagogico),
+      productoIntegrador: safeStr(sitRaw.productoIntegrador, base.situacionSignificativa.productoIntegrador)
+    },
+    propositosAprendizaje: safeArr(p.propositosAprendizaje, base.propositosAprendizaje),
+    competenciasTransversales: safeArr(p.competenciasTransversales, base.competenciasTransversales),
+    enfoquesTransversales: safeArr(p.enfoquesTransversales, base.enfoquesTransversales),
+    secuenciaDidactica: safeArr(p.secuenciaDidactica, base.secuenciaDidactica),
+    orientacionesEvaluacion: safeArr(p.orientacionesEvaluacion, base.orientacionesEvaluacion),
+    materialesYBibliografia: {
+      paraElDocente: safeArr(matRaw.paraElDocente, base.materialesYBibliografia.paraElDocente),
+      paraElEstudiante: safeArr(matRaw.paraElEstudiante, base.materialesYBibliografia.paraElEstudiante)
+    },
+    seleccionCurricularSecundaria: input.seleccionCurricularSecundaria,
+    ...input.unidadNumero ? { unidadNumero: input.unidadNumero } : {},
+    ...input.sesionNumero ? { sesionNumero: input.sesionNumero } : {},
+    ...input.parentDocumentoId ? { parentDocumentoId: input.parentDocumentoId } : {},
+    ...input.pcaOrigenId ? { pcaOrigenId: input.pcaOrigenId } : {}
+  };
+}
+async function generarDocumentoSecundariaCore(input, opcionesRouter) {
+  const baseContingencia = {
+    ...construirContingenciaSecundaria(input),
+    seleccionCurricularSecundaria: input.seleccionCurricularSecundaria
+  };
+  const { prompt, advertencias } = buildSecundariaPrompt(input);
+  const invocarReal = crearInvocadorProveedorIA({
+    systemPromptGemini: SYSTEM_INSTRUCTION_SECUNDARIA,
+    systemPromptOpenAI: SYSTEM_INSTRUCTION_SECUNDARIA,
+    userPrompt: prompt,
+    openRouterTitle: "NEXUS Planificador Educaci\xF3n Secundaria",
+    groqMaxTokens: 6144,
+    openRouterMaxTokens: 4096
+  });
+  const ejecucion = await ejecutarConRespaldoMultiProveedor({
+    flujo: `SECUNDARIA_${input.ciclo}_${input.tipoDocumento}`,
+    requestId: opcionesRouter?.requestId,
+    modelosGemini: MODELOS_GEMINI_NIVEL_1,
+    modelosGroq: MODELOS_GROQ_NIVEL_2,
+    modelosOpenRouter: MODELOS_OPENROUTER_NIVEL_3,
+    modelosOpenAI: MODELOS_OPENAI_NIVEL_4,
+    timeoutGeminiMs: opcionesRouter?.timeoutGeminiMs ?? TIMEOUT_GEMINI_NIVEL_1_MS,
+    timeoutGroqPorModeloMs: opcionesRouter?.timeoutGroqPorModeloMs ?? TIMEOUT_GROQ_POR_MODELO_MS,
+    timeoutOpenRouterMs: opcionesRouter?.timeoutOpenRouterMs ?? TIMEOUT_OPENROUTER_MS,
+    timeoutOpenAIMs: opcionesRouter?.timeoutOpenAIMs ?? TIMEOUT_OPENAI_MS,
+    timeoutGlobalMs: opcionesRouter?.timeoutGlobalMs ?? TIMEOUT_GLOBAL_GENERACION_MS,
+    cooldownMs: opcionesRouter?.cooldownMs,
+    claves: opcionesRouter?.claves,
+    now: opcionesRouter?.now,
+    onTraza: opcionesRouter?.onTraza,
+    invocarProveedor: opcionesRouter?.invocarProveedor ?? invocarReal,
+    parsearYValidar: (rawText) => {
+      let parsed;
+      try {
+        parsed = extraerJsonDeRespuestaIA(rawText);
+      } catch (err) {
+        const jsonErr = new Error(err instanceof Error ? err.message : "JSON inv\xE1lido");
+        jsonErr.esJsonInvalido = true;
+        throw jsonErr;
+      }
+      const normalized = normalizarResultadoSecundaria(parsed, input, baseContingencia);
+      const check = validarDocumentoSecundaria(normalized);
+      if (!check.valido) {
+        const valErr = new Error(
+          `Validaci\xF3n curricular Secundaria fallida: ${check.errores.join(" | ")}`
+        );
+        valErr.esValidacion = true;
+        throw valErr;
+      }
+      return normalized;
+    },
+    construirContingenciaLocal: () => baseContingencia
+  });
+  if (ejecucion.usoContingencia) {
+    return {
+      documento: ejecucion.resultado,
+      advertencias: [
+        ...advertencias,
+        "Se emple\xF3 la contingencia pedag\xF3gica local de Educaci\xF3n Secundaria (CNEB-SECUNDARIA) porque no hubo respuesta v\xE1lida de los proveedores externos de IA."
+      ],
+      usoContingencia: true
+    };
+  }
+  return { documento: ejecucion.resultado, advertencias, usoContingencia: false };
+}
 async function POST(request) {
   try {
     const body = await request.json();
@@ -49768,6 +52840,31 @@ async function POST(request) {
         { status: 200 }
       );
     }
+    if (esSolicitudSecundaria(body)) {
+      const validacionSecundaria = validarPayloadSecundaria(body);
+      if (!validacionSecundaria.valido || !validacionSecundaria.datos) {
+        return Response.json(
+          {
+            ok: false,
+            success: false,
+            error: "Datos de planificaci\xF3n de Educaci\xF3n Secundaria incompletos o inv\xE1lidos.",
+            detalles: validacionSecundaria.errores
+          },
+          { status: 400 }
+        );
+      }
+      const { documento: documento2, advertencias } = await generarDocumentoSecundariaCore(validacionSecundaria.datos);
+      return Response.json(
+        {
+          ok: true,
+          success: true,
+          documento: documento2,
+          data: documento2,
+          advertencias: Array.from(/* @__PURE__ */ new Set([...validacionSecundaria.advertencias, ...advertencias]))
+        },
+        { status: 200 }
+      );
+    }
     const validacion = validarPayloadCurricular(body);
     if (!validacion.valido || !validacion.datos) {
       return Response.json(
@@ -49833,6 +52930,8 @@ var init_route = __esm({
     init_catalog_adapter();
     init_jardin_planning_validator();
     init_inicial_jardin_prompt();
+    init_secundaria_planning_validator();
+    init_secundaria_prompt();
     init_provider_router();
     MODELO_PRINCIPAL_GEMINI = "gemini-3.8-flash";
     MODELOS_GEMINI_NIVEL_1 = ["gemini-3.8-flash"];
@@ -49860,7 +52959,7 @@ var init_route = __esm({
     TIMEOUT_OPENAI_MS = 25e3;
     OPENAI_TIMEOUT_MS = 25e3;
     TIMEOUT_GLOBAL_GENERACION_MS = 105e3;
-    MENSAJE_ALTA_DEMANDA_IA_503 = "Todos los proveedores de IA se encuentran saturados. Por favor, reintenta en unos segundos.";
+    MENSAJE_ALTA_DEMANDA_IA_503 = "No se pudo completar la generaci\xF3n. Int\xE9ntalo nuevamente en unos momentos.";
     ErrorAltaDemandaIA = class extends Error {
       constructor(message = MENSAJE_ALTA_DEMANDA_IA_503, debugError = "", diagnosticoClaves) {
         super(message);
@@ -50224,7 +53323,7 @@ function sourceTextContains(sourceText, candidate) {
   return Boolean(text2) && source.includes(text2);
 }
 var CNEB_CATALOG_ID;
-var init_catalog_adapter2 = __esm({
+var init_catalog_adapter3 = __esm({
   "src/lib/curriculum/catalog/catalog.adapter.ts"() {
     init_cneb_catalog2();
     CNEB_CATALOG_ID = "CNEB-PRIMARIA";
@@ -50361,7 +53460,7 @@ function validatePcaCurricular(input) {
 }
 var init_pca_curricular_validator = __esm({
   "src/lib/curriculum/validators/pca-curricular.validator.ts"() {
-    init_catalog_adapter2();
+    init_catalog_adapter3();
   }
 });
 
@@ -50552,7 +53651,7 @@ function adaptPcaV1ToV2(input) {
 var text, arr, listText, slug, gradeFrom, parseWeeks, parseMinutes, ref;
 var init_pca_v1_to_v2_adapter = __esm({
   "src/lib/migration/v1-to-v2/pca-v1-to-v2.adapter.ts"() {
-    init_catalog_adapter2();
+    init_catalog_adapter3();
     init_pca_v2_validation_service();
     text = (v) => typeof v === "string" || typeof v === "number" ? String(v).trim() : "";
     arr = (v) => Array.isArray(v) ? v : [];

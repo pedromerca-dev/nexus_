@@ -121,6 +121,7 @@ import { ModalRetroalimentacionObligatoria } from './components/ModalRetroalimen
 import { ModalConfiguradorCurricular } from './components/ModalConfiguradorCurricular';
 import { ModalPlanificacionContextoInicial } from './components/ModalPlanificacionContextoInicial';
 import type { JardinPlanningInputV1 } from '../../lib/contracts/inicial/jardin-planning.types';
+import type { SecundariaPlanningInputV1 } from '../../lib/contracts/secundaria/secundaria-planning.types';
 import {
   getInicialAreaByIdOrName,
   getInicialCatalog,
@@ -129,6 +130,15 @@ import {
   getInicialPerformancesByAge,
   normalizeInicialCycleIIAge,
 } from '../../lib/catalogs/inicial/catalog.adapter';
+import {
+  getSecundariaAreaByIdOrName,
+  getSecundariaCatalogRefMeta,
+  getSecundariaCompetenciesByArea,
+  getSecundariaCycleForGrade,
+  getSecundariaPerformancesByGrade,
+  normalizeSecundariaGradeLabel,
+  normalizeSecundariaGradeNumber,
+} from '../../lib/catalogs/secundaria/catalog.adapter';
 import { ModalSeleccionProyectoRama } from './components/ModalSeleccionProyectoRama';
 import type { ContextPlanningInputInicialV1 } from '../../lib/contracts/inicial/context-planning.types';
 import { NexusLogo } from './components/NexusLogo';
@@ -2166,6 +2176,241 @@ export default function PlanificadorCurricularPage() {
     }
   };
 
+  const handleGenerarDocumentoSecundaria = async (payload: SecundariaPlanningInputV1) => {
+    if (isGenerating || bloqueoRetroalimentacionActivo) return;
+    setErrorNotificacion(null);
+    setIsGenerating(true);
+    setProgresoGeneracionTexto(
+      `Generando ${payload.tipoDocumento} — Educación Secundaria (Ciclo ${payload.ciclo} · ${payload.grado})…`
+    );
+    try {
+      const response = await fetchGeneracionDocumento(payload);
+      const json = await response.json().catch(() => ({}));
+      if (!response.ok || !json?.ok || !json?.documento) {
+        throw new Error(
+          json?.detalles?.join(' · ') ||
+            json?.error ||
+            'No se pudo generar la planificación de Educación Secundaria.'
+        );
+      }
+
+      const docSec = json.documento as DocumentoCurricularCNEB;
+      docSec.nivelEducativo = 'Secundaria';
+      docSec.tipoDocumento = payload.tipoDocumento;
+      if (payload.tipoDocumento === 'UNIDAD' && !docSec.unidadNumero) {
+        docSec.unidadNumero = 1;
+      }
+      if (payload.tipoDocumento === 'SESION' && !docSec.sesionNumero) {
+        docSec.sesionNumero = 1;
+      }
+
+      const nuevoProyectoId = `proj-sec-${payload.tipoDocumento.toLowerCase()}-${Date.now()}`;
+      const horaActual = new Date().toLocaleTimeString('es-PE', {
+        hour: '2-digit',
+        minute: '2-digit',
+      });
+      const parametrosSec: ParametrosPlanificacionCNEB = {
+        tipoDocumento: payload.tipoDocumento,
+        nivel: 'Secundaria',
+        grado: payload.grado,
+        area: payload.area,
+        periodo: payload.periodo,
+        diagnostico: payload.necesidadesAprendizaje,
+        contexto: payload.contexto,
+        institucion: payload.institucion,
+        dre: payload.dre,
+        ugel: payload.ugel,
+        docente: payload.docente,
+        director: payload.director,
+      };
+      const etiqueta =
+        payload.tipoDocumento === 'PCA'
+          ? `PCA · Secundaria (Ciclo ${payload.ciclo})`
+          : payload.tipoDocumento === 'UNIDAD'
+            ? `Unidad · Secundaria (Ciclo ${payload.ciclo})`
+            : `Sesión · Secundaria (Ciclo ${payload.ciclo})`;
+      const msgUsuario: MensajeChatCNEB = {
+        id: `msg-u-sec-${Date.now()}`,
+        rol: 'user',
+        contenidoTexto: `Generar ${payload.tipoDocumento} para ${payload.area} (${payload.grado} — Ciclo ${payload.ciclo}).`,
+        fecha: `Hoy, ${horaActual}`,
+      };
+      const advertenciasDocente = filtrarAdvertenciasParaDocente(json.advertencias);
+      const msgAsistente: MensajeChatCNEB = {
+        id: `msg-a-sec-${Date.now() + 1}`,
+        rol: 'assistant',
+        contenidoTexto: `Aquí tienes tu ${payload.tipoDocumento} de ${payload.area} para ${payload.grado} (Educación Secundaria · Ciclo ${payload.ciclo}).${
+          advertenciasDocente.length > 0
+            ? `\n\nAvisos curriculares:\n- ${advertenciasDocente.join('\n- ')}`
+            : ''
+        }`,
+        fecha: `Hoy, ${horaActual}`,
+        documento: docSec,
+        etiquetaRama: etiqueta,
+      };
+      const nuevaConvSec: ConversacionPlanificacion = {
+        id: nuevoProyectoId,
+        tituloSidebar: `${payload.tipoDocumento} Secundaria — ${payload.area} (${payload.grado})`,
+        fechaActualizacion: new Date().toISOString(),
+        parametrosBase: parametrosSec,
+        mensajes: [msgUsuario, msgAsistente],
+        ultimoDocumento: docSec,
+      };
+
+      const nextHistorial = [nuevaConvSec, ...historialRef.current];
+      const nextExpandidos = { ...proyectosExpandidos, [nuevoProyectoId]: true };
+      setHistorial(nextHistorial);
+      historialRef.current = nextHistorial;
+      setConversacionActivaId(nuevoProyectoId);
+      setProyectosExpandidos(nextExpandidos);
+      setDocumentoEnfocadoId(docSec.id);
+      setModalConfiguradorAbierto(false);
+      setPanelDocumentoAbierto(true);
+      setPanelDocumentoExpandido(true);
+      setAsistenteAbierto(false);
+
+      registrarDocumentoNuevoConControlFeedback(docSec);
+      void sincronizarDocumentoYWorkspace({
+        doc: docSec,
+        proyecto: nuevaConvSec,
+        nextHistorial,
+        nextConversacionActivaId: nuevoProyectoId,
+        nextDocumentoEnfocadoId: docSec.id,
+        nextProyectosExpandidos: nextExpandidos,
+      });
+    } catch (err) {
+      setErrorNotificacion(
+        err instanceof Error
+          ? err.message
+          : 'No se pudo generar la planificación de Educación Secundaria.'
+      );
+    } finally {
+      setIsGenerating(false);
+      setProgresoGeneracionTexto(null);
+    }
+  };
+
+  const construirPayloadSecundariaDerivado = (params: {
+    tipoDocumento: 'UNIDAD' | 'SESION';
+    conv: ConversacionPlanificacion;
+    docOrigen?: DocumentoCurricularCNEB;
+    pcaDoc?: DocumentoCurricularCNEB;
+    unidadNumero?: number;
+    sesionNumero?: number;
+    periodoDerivado: string;
+    contextoContinuidadRama?: string;
+    parentDocumentoId?: string;
+    pcaOrigenId?: string;
+    instruccionRegeneracion?: string;
+    detallesDocumento?: SecundariaPlanningInputV1['detallesDocumento'];
+  }): SecundariaPlanningInputV1 | null => {
+    const base = params.conv.parametrosBase;
+    const docOrigen = params.docOrigen;
+    const pcaDoc = params.pcaDoc;
+    const selExistente =
+      docOrigen?.seleccionCurricularSecundaria ||
+      pcaDoc?.seleccionCurricularSecundaria ||
+      null;
+    const areaRef =
+      selExistente?.areaId ||
+      docOrigen?.datosInformativos?.areaCurricular ||
+      pcaDoc?.datosInformativos?.areaCurricular ||
+      base.area;
+    const areaObj = getSecundariaAreaByIdOrName(areaRef);
+    const gradeNum =
+      selExistente?.gradeNumber ||
+      normalizeSecundariaGradeNumber(docOrigen?.datosInformativos?.gradoYSeccion) ||
+      normalizeSecundariaGradeNumber(pcaDoc?.datosInformativos?.gradoYSeccion) ||
+      normalizeSecundariaGradeNumber(base.grado);
+    const gradeLabel = gradeNum ? normalizeSecundariaGradeLabel(gradeNum) : null;
+    const ciclo = gradeNum ? getSecundariaCycleForGrade(gradeNum) : null;
+    if (!areaObj || !gradeNum || !gradeLabel || !ciclo) return null;
+
+    const meta = getSecundariaCatalogRefMeta();
+    const seleccionCurricularSecundaria =
+      selExistente && selExistente.catalogId === 'CNEB-SECUNDARIA'
+        ? {
+            ...selExistente,
+            cycle: ciclo,
+            grade: gradeLabel,
+            gradeNumber: gradeNum,
+            areaId: areaObj.id,
+            areaName: areaObj.name,
+          }
+        : {
+            catalogId: 'CNEB-SECUNDARIA' as const,
+            catalogVersion: meta.catalogVersion,
+            catalogStatus: meta.status,
+            operationalStatus: meta.operationalStatus,
+            documentaryAuditStatus: meta.documentaryAuditStatus,
+            cycle: ciclo,
+            grade: gradeLabel,
+            gradeNumber: gradeNum,
+            areaId: areaObj.id,
+            areaName: areaObj.name,
+            competencies: getSecundariaCompetenciesByArea(areaObj.id).slice(0, 1).map((comp) => ({
+              catalogId: 'CNEB-SECUNDARIA' as const,
+              catalogVersion: meta.catalogVersion,
+              cycle: ciclo,
+              areaId: areaObj.id,
+              competencyId: comp.id,
+              competencyName: comp.name,
+              grade: gradeLabel,
+              gradeNumber: gradeNum,
+              capacities: comp.capacities.map((c) => c.name),
+              standardText: comp.standardsByCycle[ciclo]?.description ?? null,
+              performances: getSecundariaPerformancesByGrade(comp.id, gradeNum).map((p) => ({
+                text: p.text,
+                ...(p.example ? { example: p.example } : {}),
+                ...(p.examples ? { examples: p.examples } : {}),
+                ...(p.note ? { note: p.note } : {}),
+                ...(typeof p.printedPage === 'number' ? { printedPage: p.printedPage } : {}),
+                ...(typeof p.pdfPage === 'number' ? { pdfPage: p.pdfPage } : {}),
+              })),
+            })),
+            transversalCompetencyIds: [],
+          };
+
+    const contextoTexto = (
+      base.contexto ||
+      docOrigen?.situacionSignificativa?.contextoReal ||
+      pcaDoc?.situacionSignificativa?.contextoReal ||
+      'Contexto escolar de Educación Secundaria.'
+    ).padEnd(15, ' ');
+    const necesidadesTexto = (
+      base.diagnostico ||
+      docOrigen?.descripcionGeneralYCaracterizacion ||
+      pcaDoc?.descripcionGeneralYCaracterizacion ||
+      'Necesidades de aprendizaje identificadas en el grupo.'
+    ).padEnd(15, ' ');
+
+    return {
+      tipoDocumento: params.tipoDocumento,
+      nivel: 'Secundaria',
+      ciclo,
+      grado: gradeLabel,
+      gradoNumero: gradeNum,
+      areaId: areaObj.id,
+      area: areaObj.name,
+      periodo: params.periodoDerivado || base.periodo || 'Año lectivo vigente',
+      contexto: contextoTexto,
+      necesidadesAprendizaje: necesidadesTexto,
+      institucion: base.institucion || docOrigen?.datosInformativos?.institucionEducativa || 'I.E. de Educación Secundaria',
+      dre: base.dre || docOrigen?.datosInformativos?.dre || 'DRE correspondiente',
+      ugel: base.ugel || docOrigen?.datosInformativos?.ugel || 'UGEL correspondiente',
+      docente: base.docente || docOrigen?.datosInformativos?.docenteResponsable || 'Docente del área',
+      director: base.director || docOrigen?.datosInformativos?.directorIE || 'Dirección de la I.E.',
+      ...(params.detallesDocumento ? { detallesDocumento: params.detallesDocumento } : {}),
+      seleccionCurricularSecundaria,
+      ...(params.unidadNumero ? { unidadNumero: params.unidadNumero } : {}),
+      ...(params.sesionNumero ? { sesionNumero: params.sesionNumero } : {}),
+      ...(params.parentDocumentoId ? { parentDocumentoId: params.parentDocumentoId } : {}),
+      ...(params.pcaOrigenId ? { pcaOrigenId: params.pcaOrigenId } : {}),
+      ...(params.contextoContinuidadRama ? { contextoContinuidadRama: params.contextoContinuidadRama } : {}),
+      ...(params.instruccionRegeneracion ? { instruccionRegeneracion: params.instruccionRegeneracion } : {}),
+    };
+  };
+
   const construirPayloadInicialJardinDerivado = (params: {
     tipoDocumento: 'UNIDAD' | 'SESION';
     conv: ConversacionPlanificacion;
@@ -2448,6 +2693,9 @@ export default function PlanificadorCurricularPage() {
     // propósitos, competencias y alineación curricular. No se abre un modal intermedio.
     const esInicialCicloII =
       (pcaDoc?.nivelEducativo || unidadExistente?.nivelEducativo || convObjetivo.parametrosBase.nivel) === 'Inicial';
+    const esSecundaria =
+      !esInicialCicloII &&
+      (pcaDoc?.nivelEducativo || unidadExistente?.nivelEducativo || convObjetivo.parametrosBase.nivel) === 'Secundaria';
     const horaActual = new Date().toLocaleTimeString('es-PE', {
       hour: '2-digit',
       minute: '2-digit',
@@ -2521,6 +2769,43 @@ export default function PlanificadorCurricularPage() {
         }
         nuevoDoc = json.documento as DocumentoCurricularCNEB;
         nuevoDoc.nivelEducativo = 'Inicial';
+        nuevoDoc.tipoDocumento = 'UNIDAD';
+      } else if (esSecundaria) {
+        const payloadSec = construirPayloadSecundariaDerivado({
+          tipoDocumento: 'UNIDAD',
+          conv: convObjetivo,
+          docOrigen: unidadExistente || pcaDoc,
+          pcaDoc,
+          unidadNumero,
+          periodoDerivado: periodoUnidad,
+          contextoContinuidadRama,
+          parentDocumentoId: parentId,
+          pcaOrigenId,
+          instruccionRegeneracion: esRegeneracion
+            ? instruccionOpcional || `Actualizar la Unidad Didáctica ${unidadNumero} manteniendo coherencia con la PCA.`
+            : instruccionOpcional,
+          detallesDocumento: {
+            titulo: itemUnidadEnPCA?.titulo || `Unidad Didáctica ${unidadNumero}`,
+            duracion: itemUnidadEnPCA?.duracion || '4 a 5 semanas',
+            proposito: itemUnidadEnPCA?.proposito || itemUnidadEnPCA?.actividadesEstrategicas.join(' '),
+            producto: itemUnidadEnPCA?.productoOEvidencia,
+            situacionSignificativa: pcaDoc?.situacionSignificativa?.contextoReal,
+          },
+        });
+        if (!payloadSec) {
+          throw new Error('No se encontró la estructura curricular CNEB-SECUNDARIA para generar la Unidad.');
+        }
+        const response = await fetchGeneracionDocumento(payloadSec);
+        const json = await response.json().catch(() => ({}));
+        if (!response.ok || !json?.ok || !json?.documento) {
+          throw new Error(
+            json?.detalles?.join(' · ') ||
+              json?.error ||
+              'No se pudo generar la Unidad Didáctica de Educación Secundaria.'
+          );
+        }
+        nuevoDoc = json.documento as DocumentoCurricularCNEB;
+        nuevoDoc.nivelEducativo = 'Secundaria';
         nuevoDoc.tipoDocumento = 'UNIDAD';
       } else {
         const seleccionPrimUnidad =
@@ -2724,6 +3009,9 @@ export default function PlanificadorCurricularPage() {
     // (y de la PCA de origen). El docente pasa directamente al modal de generación.
     const esInicialCicloII =
       (unidadExistente?.nivelEducativo || pcaDoc?.nivelEducativo || convObjetivo.parametrosBase.nivel) === 'Inicial';
+    const esSecundaria =
+      !esInicialCicloII &&
+      (unidadExistente?.nivelEducativo || pcaDoc?.nivelEducativo || convObjetivo.parametrosBase.nivel) === 'Secundaria';
     const horaActual = new Date().toLocaleTimeString('es-PE', {
       hour: '2-digit',
       minute: '2-digit',
@@ -2799,6 +3087,45 @@ export default function PlanificadorCurricularPage() {
         }
         nuevoDoc = json.documento as DocumentoCurricularCNEB;
         nuevoDoc.nivelEducativo = 'Inicial';
+        nuevoDoc.tipoDocumento = 'SESION';
+      } else if (esSecundaria) {
+        const payloadSec = construirPayloadSecundariaDerivado({
+          tipoDocumento: 'SESION',
+          conv: convObjetivo,
+          docOrigen: unidadExistente || pcaDoc,
+          pcaDoc,
+          unidadNumero,
+          sesionNumero,
+          periodoDerivado: periodoSesion,
+          contextoContinuidadRama,
+          parentDocumentoId: parentId,
+          pcaOrigenId,
+          instruccionRegeneracion: esRegeneracion
+            ? instruccionOpcional || `Reajustar la Sesión ${sesionNumero} de la Unidad ${unidadNumero}.`
+            : instruccionOpcional,
+          detallesDocumento: {
+            titulo: sesionSugeridaActual?.titulo || `Sesión de Aprendizaje ${sesionNumero} (Unidad ${unidadNumero})`,
+            duracion: sesionSugeridaActual?.duracion || '90 minutos',
+            proposito: sesionSugeridaActual?.proposito || unidadExistente?.situacionSignificativa?.retoPedagogico,
+            situacionSignificativa: unidadExistente?.situacionSignificativa?.contextoReal,
+            evidencia: unidadExistente?.propositosAprendizaje?.[0]?.evidenciaAprendizaje,
+            instrumento: unidadExistente?.propositosAprendizaje?.[0]?.instrumentoEvaluacion,
+          },
+        });
+        if (!payloadSec) {
+          throw new Error('No se encontró la estructura curricular CNEB-SECUNDARIA para generar la Sesión.');
+        }
+        const response = await fetchGeneracionDocumento(payloadSec);
+        const json = await response.json().catch(() => ({}));
+        if (!response.ok || !json?.ok || !json?.documento) {
+          throw new Error(
+            json?.detalles?.join(' · ') ||
+              json?.error ||
+              'No se pudo generar la Sesión de Aprendizaje de Educación Secundaria.'
+          );
+        }
+        nuevoDoc = json.documento as DocumentoCurricularCNEB;
+        nuevoDoc.nivelEducativo = 'Secundaria';
         nuevoDoc.tipoDocumento = 'SESION';
       } else {
         const seleccionPrimSesion =
@@ -4594,6 +4921,7 @@ export default function PlanificadorCurricularPage() {
         setContexto={setContexto}
         onSubmit={handleCrearNuevoProyectoPCA}
         onGenerarInicialJardin={handleGenerarDocumentoInicialJardin}
+        onGenerarSecundaria={handleGenerarDocumentoSecundaria}
         contextoHeredado={contextoHeredadoModal}
         onConfirmarGeneracionHeredada={async ({ contexto: ctx, seleccionPrimaria, seleccionInicial }) => {
           const proyecto = historialRef.current.find((item) => item.id === ctx.proyectoId);

@@ -93,7 +93,7 @@ function obtenerPerfilNivelPDF(documento: DocumentoCurricularCNEB): PerfilNivelP
       etiquetaNivel: 'Educación Secundaria',
       etiquetaNivelUpper: 'EDUCACIÓN SECUNDARIA',
       etiquetaCiclo: documento.datosInformativos?.ciclo || 'Ciclo VI/VII',
-      normativa: 'CNEB-SECUNDARIA · R.M. N.° 281-2016-MINEDU',
+      normativa: 'CNEB-SECUNDARIA · R.M. N.° 649-2016-MINEDU',
       etiquetaGradoCampo: 'Grado y Sección',
       textoFirmaDireccion: 'V.° B.° Dirección / Subdirección de Educación Secundaria',
     };

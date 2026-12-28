@@ -57,6 +57,13 @@ import {
   construirContingenciaInicialJardin,
   SYSTEM_INSTRUCTION_INICIAL_CICLO_II,
 } from '../../../lib/prompts/inicial-jardin.prompt.ts';
+import type { SecundariaPlanningInputV1 } from '../../../lib/contracts/secundaria/secundaria-planning.types.ts';
+import { validateSecundariaPlanningPayload } from '../../../lib/contracts/secundaria/secundaria-planning.validator.ts';
+import {
+  buildSecundariaPrompt,
+  construirContingenciaSecundaria,
+  SYSTEM_INSTRUCTION_SECUNDARIA,
+} from '../../../lib/prompts/secundaria.prompt.ts';
 import {
   ejecutarConRespaldoMultiProveedor,
   esErrorSinCreditosProveedor,
@@ -1091,9 +1098,10 @@ function resolverGradoSegunNivel(params: ParametrosPlanificacionCNEB): (typeof G
     descripcionCiclo = 'Desarrollo infantil, juego, exploración, autonomía e interacción con el entorno.';
   } else if (nivel === 'Secundaria') {
     const n = Number(grado.match(/[1-5]/)?.[0] ?? 1);
-    ciclo = n <= 2 ? 'Ciclo IV' : 'Ciclo V';
+    const cicloSecundaria = n <= 2 ? 'Ciclo VI' : 'Ciclo VII';
     edadesReferencia = `${n + 11} a ${n + 12} años (referencial)`;
     descripcionCiclo = 'Desarrollo adolescente, pensamiento crítico, autonomía y participación en situaciones del entorno.';
+    return { valor: grado, etiqueta: grado, nivel, ciclo: cicloSecundaria, edadesReferencia, descripcionCiclo } as unknown as (typeof GRADOS_CNEB)[number];
   }
   return { valor: grado, etiqueta: grado, nivel, ciclo, edadesReferencia, descripcionCiclo } as (typeof GRADOS_CNEB)[number];
 }
@@ -2821,6 +2829,199 @@ export async function generarDocumentoInicialJardinCore(
   return { documento: ejecucion.resultado, advertencias };
 }
 
+export function validarPayloadSecundaria(body: unknown) {
+  return validateSecundariaPlanningPayload(body);
+}
+
+export function validarDocumentoSecundaria(doc: DocumentoCurricularCNEB): {
+  valido: boolean;
+  errores: string[];
+} {
+  const errores: string[] = [];
+  if (doc.nivelEducativo !== 'Secundaria') {
+    errores.push('El documento no corresponde a Educación Secundaria.');
+  }
+  const ciclo = String(doc.datosInformativos?.ciclo || '').trim();
+  if (ciclo !== 'Ciclo VI' && ciclo !== 'Ciclo VII') {
+    errores.push(`Ciclo inválido para Educación Secundaria: "${ciclo}". Solo se permite Ciclo VI o Ciclo VII.`);
+  }
+  if (!doc.seleccionCurricularSecundaria || doc.seleccionCurricularSecundaria.catalogId !== 'CNEB-SECUNDARIA') {
+    errores.push('Falta la trazabilidad seleccionCurricularSecundaria de CNEB-SECUNDARIA.');
+  }
+  if (!Array.isArray(doc.propositosAprendizaje) || doc.propositosAprendizaje.length === 0) {
+    errores.push('El documento de Secundaria debe incluir al menos un propósito de aprendizaje.');
+  }
+  if (!Array.isArray(doc.secuenciaDidactica) || doc.secuenciaDidactica.length === 0) {
+    errores.push('El documento de Secundaria debe incluir secuencia didáctica.');
+  }
+  return { valido: errores.length === 0, errores };
+}
+
+function esSolicitudSecundaria(body: unknown): boolean {
+  if (!body || typeof body !== 'object') return false;
+  const raw = body as Record<string, unknown>;
+  const nivel = String(raw.nivel || raw.nivelEducativo || '').trim().toLowerCase();
+  const tipo = String(raw.tipoDocumento || '').trim().toUpperCase();
+  if (tipo === 'PLANIFICACION_CONTEXTO') return false;
+  return nivel === 'secundaria' || Boolean(raw.seleccionCurricularSecundaria);
+}
+
+function normalizarResultadoSecundaria(
+  parsed: unknown,
+  input: SecundariaPlanningInputV1,
+  base: DocumentoCurricularCNEB
+): DocumentoCurricularCNEB {
+  if (!parsed || typeof parsed !== 'object') return base;
+  const p = parsed as Record<string, unknown>;
+  const safeStr = (val: unknown, fallback: string) =>
+    typeof val === 'string' && val.trim().length > 0 ? val.trim() : fallback;
+  const safeArr = <T,>(val: unknown, fallback: T[]) =>
+    Array.isArray(val) && val.length > 0 ? (val as T[]) : fallback;
+
+  const infoRaw =
+    p.datosInformativos && typeof p.datosInformativos === 'object'
+      ? (p.datosInformativos as Record<string, unknown>)
+      : {};
+  const sitRaw =
+    p.situacionSignificativa && typeof p.situacionSignificativa === 'object'
+      ? (p.situacionSignificativa as Record<string, unknown>)
+      : {};
+  const matRaw =
+    p.materialesYBibliografia && typeof p.materialesYBibliografia === 'object'
+      ? (p.materialesYBibliografia as Record<string, unknown>)
+      : {};
+
+  // Proteger contra contaminación de Primaria o Inicial
+  const rawJson = JSON.stringify(parsed);
+  if (/cneb-primaria|cneb-inicial|educaci[oó]n\s+primaria|educaci[oó]n\s+inicial|ciclo\s+(?:i|ii|iii|iv|v)\b/i.test(rawJson)) {
+    console.warn('[Secundaria] Se detectó referencia a otro nivel educativo; usando contingencia oficial de CNEB-SECUNDARIA.');
+    return base;
+  }
+
+  return {
+    ...base,
+    tituloDocumento: safeStr(p.tituloDocumento, base.tituloDocumento),
+    codigoNormativo: base.codigoNormativo,
+    tipoDocumento: input.tipoDocumento,
+    nivelEducativo: 'Secundaria',
+    datosInformativos: {
+      dre: safeStr(infoRaw.dre, base.datosInformativos.dre),
+      ugel: safeStr(infoRaw.ugel, base.datosInformativos.ugel),
+      institucionEducativa: safeStr(infoRaw.institucionEducativa, base.datosInformativos.institucionEducativa),
+      nivel: 'Educación Secundaria',
+      ciclo: `Ciclo ${input.ciclo}`,
+      gradoYSeccion: input.grado,
+      areaCurricular: input.area,
+      periodoLectivo: input.periodo,
+      duracionEstimada: safeStr(infoRaw.duracionEstimada, base.datosInformativos.duracionEstimada),
+      docenteResponsable: safeStr(infoRaw.docenteResponsable, base.datosInformativos.docenteResponsable),
+      directorIE: safeStr(infoRaw.directorIE, base.datosInformativos.directorIE),
+    },
+    descripcionGeneralYCaracterizacion: safeStr(
+      p.descripcionGeneralYCaracterizacion,
+      base.descripcionGeneralYCaracterizacion
+    ),
+    situacionSignificativa: {
+      contextoReal: safeStr(sitRaw.contextoReal, base.situacionSignificativa.contextoReal),
+      retoPedagogico: safeStr(sitRaw.retoPedagogico, base.situacionSignificativa.retoPedagogico),
+      productoIntegrador: safeStr(sitRaw.productoIntegrador, base.situacionSignificativa.productoIntegrador),
+    },
+    propositosAprendizaje: safeArr(p.propositosAprendizaje, base.propositosAprendizaje),
+    competenciasTransversales: safeArr(p.competenciasTransversales, base.competenciasTransversales),
+    enfoquesTransversales: safeArr(p.enfoquesTransversales, base.enfoquesTransversales),
+    secuenciaDidactica: safeArr(p.secuenciaDidactica, base.secuenciaDidactica),
+    orientacionesEvaluacion: safeArr(p.orientacionesEvaluacion, base.orientacionesEvaluacion),
+    materialesYBibliografia: {
+      paraElDocente: safeArr(matRaw.paraElDocente, base.materialesYBibliografia.paraElDocente),
+      paraElEstudiante: safeArr(matRaw.paraElEstudiante, base.materialesYBibliografia.paraElEstudiante),
+    },
+    seleccionCurricularSecundaria: input.seleccionCurricularSecundaria,
+    ...(input.unidadNumero ? { unidadNumero: input.unidadNumero } : {}),
+    ...(input.sesionNumero ? { sesionNumero: input.sesionNumero } : {}),
+    ...(input.parentDocumentoId ? { parentDocumentoId: input.parentDocumentoId } : {}),
+    ...(input.pcaOrigenId ? { pcaOrigenId: input.pcaOrigenId } : {}),
+  };
+}
+
+/**
+ * Genera PCA, UNIDAD o SESION para Educación Secundaria (Ciclos VI y VII)
+ * reutilizando la cadena multiproveedor de NEXUS con contingencia exclusiva CNEB-SECUNDARIA.
+ */
+export async function generarDocumentoSecundariaCore(
+  input: SecundariaPlanningInputV1,
+  opcionesRouter?: OpcionesOverrideRouterIA
+): Promise<{ documento: DocumentoCurricularCNEB; advertencias: string[]; usoContingencia: boolean }> {
+  const baseContingencia: DocumentoCurricularCNEB = {
+    ...construirContingenciaSecundaria(input),
+    seleccionCurricularSecundaria: input.seleccionCurricularSecundaria,
+  };
+  const { prompt, advertencias } = buildSecundariaPrompt(input);
+
+  const invocarReal = crearInvocadorProveedorIA({
+    systemPromptGemini: SYSTEM_INSTRUCTION_SECUNDARIA,
+    systemPromptOpenAI: SYSTEM_INSTRUCTION_SECUNDARIA,
+    userPrompt: prompt,
+    openRouterTitle: 'NEXUS Planificador Educación Secundaria',
+    groqMaxTokens: 6144,
+    openRouterMaxTokens: 4096,
+  });
+
+  const ejecucion = await ejecutarConRespaldoMultiProveedor<DocumentoCurricularCNEB>({
+    flujo: `SECUNDARIA_${input.ciclo}_${input.tipoDocumento}`,
+    requestId: opcionesRouter?.requestId,
+    modelosGemini: MODELOS_GEMINI_NIVEL_1,
+    modelosGroq: MODELOS_GROQ_NIVEL_2,
+    modelosOpenRouter: MODELOS_OPENROUTER_NIVEL_3,
+    modelosOpenAI: MODELOS_OPENAI_NIVEL_4,
+    timeoutGeminiMs: opcionesRouter?.timeoutGeminiMs ?? TIMEOUT_GEMINI_NIVEL_1_MS,
+    timeoutGroqPorModeloMs: opcionesRouter?.timeoutGroqPorModeloMs ?? TIMEOUT_GROQ_POR_MODELO_MS,
+    timeoutOpenRouterMs: opcionesRouter?.timeoutOpenRouterMs ?? TIMEOUT_OPENROUTER_MS,
+    timeoutOpenAIMs: opcionesRouter?.timeoutOpenAIMs ?? TIMEOUT_OPENAI_MS,
+    timeoutGlobalMs: opcionesRouter?.timeoutGlobalMs ?? TIMEOUT_GLOBAL_GENERACION_MS,
+    cooldownMs: opcionesRouter?.cooldownMs,
+    claves: opcionesRouter?.claves,
+    now: opcionesRouter?.now,
+    onTraza: opcionesRouter?.onTraza,
+    invocarProveedor: opcionesRouter?.invocarProveedor ?? invocarReal,
+    parsearYValidar: (rawText) => {
+      let parsed: unknown;
+      try {
+        parsed = extraerJsonDeRespuestaIA(rawText);
+      } catch (err) {
+        const jsonErr = new Error(err instanceof Error ? err.message : 'JSON inválido') as Error & {
+          esJsonInvalido: boolean;
+        };
+        jsonErr.esJsonInvalido = true;
+        throw jsonErr;
+      }
+      const normalized = normalizarResultadoSecundaria(parsed, input, baseContingencia);
+      const check = validarDocumentoSecundaria(normalized);
+      if (!check.valido) {
+        const valErr = new Error(
+          `Validación curricular Secundaria fallida: ${check.errores.join(' | ')}`
+        ) as Error & { esValidacion: boolean };
+        valErr.esValidacion = true;
+        throw valErr;
+      }
+      return normalized;
+    },
+    construirContingenciaLocal: () => baseContingencia,
+  });
+
+  if (ejecucion.usoContingencia) {
+    return {
+      documento: ejecucion.resultado,
+      advertencias: [
+        ...advertencias,
+        'Se empleó la contingencia pedagógica local de Educación Secundaria (CNEB-SECUNDARIA) porque no hubo respuesta válida de los proveedores externos de IA.',
+      ],
+      usoContingencia: true,
+    };
+  }
+
+  return { documento: ejecucion.resultado, advertencias, usoContingencia: false };
+}
+
 /**
  * Handler estándar Next.js 14+ App Router: POST /api/generar-documento
  */
@@ -2897,6 +3098,33 @@ export async function POST(request: Request): Promise<Response> {
           documento,
           data: documento,
           advertencias: Array.from(new Set([...validacionJardin.advertencias, ...advertencias])),
+        },
+        { status: 200 }
+      );
+    }
+
+    // Rama independiente exclusiva: Educación Secundaria (Ciclos VI y VII: PCA, UNIDAD, SESION)
+    if (esSolicitudSecundaria(body)) {
+      const validacionSecundaria = validarPayloadSecundaria(body);
+      if (!validacionSecundaria.valido || !validacionSecundaria.datos) {
+        return Response.json(
+          {
+            ok: false,
+            success: false,
+            error: 'Datos de planificación de Educación Secundaria incompletos o inválidos.',
+            detalles: validacionSecundaria.errores,
+          },
+          { status: 400 }
+        );
+      }
+      const { documento, advertencias } = await generarDocumentoSecundariaCore(validacionSecundaria.datos);
+      return Response.json(
+        {
+          ok: true,
+          success: true,
+          documento,
+          data: documento,
+          advertencias: Array.from(new Set([...validacionSecundaria.advertencias, ...advertencias])),
         },
         { status: 200 }
       );

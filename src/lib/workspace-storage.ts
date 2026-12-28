@@ -199,6 +199,11 @@ function normalizarDocumentoParaRestauracion(
     rawDoc.nivelEducativo === 'Inicial' ||
     params.nivel === 'Inicial' ||
     esObjetoPlano(rawDoc.seleccionCurricularInicial);
+  const esSecundariaDoc =
+    !esInicialDoc &&
+    (rawDoc.nivelEducativo === 'Secundaria' ||
+      params.nivel === 'Secundaria' ||
+      esObjetoPlano(rawDoc.seleccionCurricularSecundaria));
   const docBase: DocumentoCurricularCNEB = {
     id:
       typeof rawDoc.id === 'string' && rawDoc.id.trim().length > 0
@@ -211,6 +216,8 @@ function normalizarDocumentoParaRestauracion(
         ? rawDoc.nivelEducativo
         : esInicialDoc
         ? 'Inicial'
+        : esSecundariaDoc
+        ? 'Secundaria'
         : params.nivel || 'Primaria',
     tipoDocumento:
       rawDoc.tipoDocumento === 'PCA' ||
@@ -226,6 +233,8 @@ function normalizarDocumentoParaRestauracion(
         ? 'CNEB-INICIAL · Ciclo I (Cuna)'
         : esInicialDoc
         ? 'CNEB-INICIAL · Ciclo II (Jardín)'
+        : esSecundariaDoc
+        ? 'CNEB-SECUNDARIA · R.M. N.° 649-2016-MINEDU'
         : 'R.M. N.° 649-2016-MINEDU / R.M. N.° 587-2023-MINEDU',
     tituloDocumento: rawDoc.tituloDocumento,
     fechaGeneracion:
@@ -268,6 +277,8 @@ function normalizarDocumentoParaRestauracion(
           ? datosInfoRaw.ciclo
           : esPlanificacionContexto
           ? 'Ciclo I'
+          : esSecundariaDoc
+          ? (Number(String(params.grado || '').match(/[1-5]/)?.[0] || 1) <= 2 ? 'Ciclo VI' : 'Ciclo VII')
           : 'Ciclo V',
       gradoYSeccion:
         typeof datosInfoRaw.gradoYSeccion === 'string'
@@ -330,6 +341,8 @@ function normalizarDocumentoParaRestauracion(
         ? (matRaw.paraElDocente as string[])
         : esInicialDoc
         ? []
+        : esSecundariaDoc
+        ? ['Programa Curricular de Educación Secundaria (R.M. N.° 649-2016-MINEDU)']
         : ['Programa Curricular de Educación Primaria (R.M. N.° 649-2016-MINEDU)'],
       paraElEstudiante: Array.isArray(matRaw.paraElEstudiante)
         ? (matRaw.paraElEstudiante as string[])
@@ -347,6 +360,12 @@ function normalizarDocumentoParaRestauracion(
       ? {
           seleccionCurricularInicial:
             rawDoc.seleccionCurricularInicial as unknown as DocumentoCurricularCNEB['seleccionCurricularInicial'],
+        }
+      : {}),
+    ...(esObjetoPlano(rawDoc.seleccionCurricularSecundaria)
+      ? {
+          seleccionCurricularSecundaria:
+            rawDoc.seleccionCurricularSecundaria as unknown as DocumentoCurricularCNEB['seleccionCurricularSecundaria'],
         }
       : {}),
     ...(typeof rawDoc.parentDocumentoId === 'string' && rawDoc.parentDocumentoId.trim().length > 0

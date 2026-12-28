@@ -18,7 +18,8 @@ import {
 
 import type { ContextPlanningInicialV1 } from './contracts/inicial/context-planning.types.ts';
 import type { SeleccionCurricularInicialCicloII } from './contracts/inicial/jardin-planning.types.ts';
-export type { SeleccionCurricularInicialCicloII };
+import type { SeleccionCurricularSecundaria } from './contracts/secundaria/secundaria-planning.types.ts';
+export type { SeleccionCurricularInicialCicloII, SeleccionCurricularSecundaria };
 
 export type TipoDocumentoCurricular = 'PCA' | 'UNIDAD' | 'SESION' | 'PLANIFICACION_CONTEXTO';
 
@@ -176,6 +177,8 @@ export interface DocumentoCurricularCNEB {
   seleccionCurricularInicial?: SeleccionCurricularInicialCicloII;
   /** Referencia curricular trazable exclusiva de Educación Primaria (CNEB-PRIMARIA). */
   seleccionCurricular?: SeleccionCurricularPrimaria;
+  /** Referencia curricular trazable exclusiva de Educación Secundaria (CNEB-SECUNDARIA). */
+  seleccionCurricularSecundaria?: SeleccionCurricularSecundaria;
   /** Identificador del documento padre inmediato (PCA -> Unidad, o Unidad -> Sesión). */
   parentDocumentoId?: string;
   /** Identificador de la PCA de origen cuando la Unidad o Sesión deriva de una PCA. */
