@@ -168,7 +168,7 @@ export function esErrorSinCreditosOpenAI(error: unknown): boolean {
 }
 
 export const MENSAJE_ALTA_DEMANDA_IA_503 =
-  'Todos los proveedores de IA se encuentran saturados. Por favor, reintenta en unos segundos.';
+  'No se pudo completar la generación. Inténtalo nuevamente en unos momentos.';
 
 export interface DiagnosticoClavesProveedores {
   GEMINI: string;

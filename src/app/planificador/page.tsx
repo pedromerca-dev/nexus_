@@ -143,7 +143,48 @@ const MENSAJE_BLOQUEO_RETROALIMENTACION =
   'Has generado 3 documentos curriculares. Por favor envía tu retroalimentación y pulsa «Ya envié mi retroalimentación» para continuar generando.';
 
 const MENSAJE_ALTA_DEMANDA_503 =
-  'Todos los proveedores de IA se encuentran saturados. Por favor, reintenta en unos segundos.';
+  'No se pudo completar la generación. Inténtalo nuevamente en unos momentos.';
+
+const TIMEOUT_GENERACION_CLIENTE_MS = 120_000;
+
+/**
+ * Único punto de entrada del navegador para generar documentos.
+ * El timeout cliente supera el presupuesto del router del servidor (105 s),
+ * pero evita que cualquier flujo quede cargando indefinidamente.
+ * Nunca expone proveedor/modelo ni errores internos al docente.
+ */
+async function fetchGeneracionDocumento(payload: unknown): Promise<Response> {
+  const controller = new AbortController();
+  const timeoutId = window.setTimeout(
+    () => controller.abort(),
+    TIMEOUT_GENERACION_CLIENTE_MS
+  );
+
+  try {
+    return await fetch('/api/generar-documento', {
+      method: 'POST',
+      credentials: 'include',
+      headers: {
+        'Content-Type': 'application/json',
+        'X-Requested-With': 'XMLHttpRequest',
+      },
+      cache: 'no-store',
+      body: JSON.stringify(payload),
+      signal: controller.signal,
+    });
+  } catch (error) {
+    if (controller.signal.aborted || (error instanceof Error && error.name === 'AbortError')) {
+      throw new Error(
+        'La generación está tardando más de lo esperado. Inténtalo nuevamente.'
+      );
+    }
+    throw new Error(
+      'No pudimos conectar con el servicio de generación. Inténtalo nuevamente.'
+    );
+  } finally {
+    window.clearTimeout(timeoutId);
+  }
+}
 
 /**
  * Recomendaciones pedagógicas dinámicas que rotan cada 5 segundos durante la carga (loading)
@@ -1604,22 +1645,8 @@ export default function PlanificadorCurricularPage() {
   const invocarMotorCurricularAPI = async (
     payload: ParametrosPlanificacionCNEB
   ): Promise<DocumentoCurricularCNEB> => {
-    const clientAbortController = new AbortController();
-    const clientTimeoutId = setTimeout(() => {
-      clientAbortController.abort();
-    }, 160_000);
-
     try {
-      const response = await fetch('/api/generar-documento', {
-        method: 'POST',
-        credentials: 'include',
-        headers: {
-          'Content-Type': 'application/json',
-          'X-Requested-With': 'XMLHttpRequest',
-        },
-        body: JSON.stringify(payload),
-        signal: clientAbortController.signal,
-      });
+      const response = await fetchGeneracionDocumento(payload);
 
       let result: {
         ok?: boolean;
@@ -1679,8 +1706,6 @@ export default function PlanificadorCurricularPage() {
         throw new Error(MENSAJE_ALTA_DEMANDA_503);
       }
       throw error instanceof Error ? error : new Error(MENSAJE_ALTA_DEMANDA_503);
-    } finally {
-      clearTimeout(clientTimeoutId);
     }
   };
 
@@ -1928,16 +1953,11 @@ export default function PlanificadorCurricularPage() {
     setIsGenerating(true);
     setProgresoGeneracionTexto('Generando Planificación de Contexto (Inicial · Ciclo I)…');
     try {
-      const response = await fetch('/api/generar-documento', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        credentials: 'include',
-        body: JSON.stringify({
-          tipoDocumento: 'PLANIFICACION_CONTEXTO',
-          nivelEducativo: 'Inicial',
-          ciclo: 'I',
-          ...payloadCtx,
-        }),
+      const response = await fetchGeneracionDocumento({
+        tipoDocumento: 'PLANIFICACION_CONTEXTO',
+        nivelEducativo: 'Inicial',
+        ciclo: 'I',
+        ...payloadCtx,
       });
       const json = await response.json().catch(() => ({}));
       if (!response.ok || !json?.ok || !json?.documento) {
@@ -2031,12 +2051,7 @@ export default function PlanificadorCurricularPage() {
       `Generando ${payload.tipoDocumento} — Jardín (Inicial · Ciclo II · ${payload.edad})…`
     );
     try {
-      const response = await fetch('/api/generar-documento', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        credentials: 'include',
-        body: JSON.stringify(payload),
-      });
+      const response = await fetchGeneracionDocumento(payload);
       const json = await response.json().catch(() => ({}));
       if (!response.ok || !json?.ok || !json?.documento) {
         throw new Error(
@@ -2492,12 +2507,7 @@ export default function PlanificadorCurricularPage() {
         if (!payloadInicial) {
           throw new Error('No se encontró la estructura curricular CNEB-INICIAL Ciclo II para generar la Unidad.');
         }
-        const response = await fetch('/api/generar-documento', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          credentials: 'include',
-          body: JSON.stringify(payloadInicial),
-        });
+        const response = await fetchGeneracionDocumento(payloadInicial);
         const json = await response.json().catch(() => ({}));
         if (!response.ok || !json?.ok || !json?.documento) {
           throw new Error(
@@ -2782,12 +2792,7 @@ export default function PlanificadorCurricularPage() {
         if (!payloadInicial) {
           throw new Error('No se encontró la estructura curricular CNEB-INICIAL Ciclo II para generar la Sesión.');
         }
-        const response = await fetch('/api/generar-documento', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          credentials: 'include',
-          body: JSON.stringify(payloadInicial),
-        });
+        const response = await fetchGeneracionDocumento(payloadInicial);
         const json = await response.json().catch(() => ({}));
         if (!response.ok || !json?.ok || !json?.documento) {
           throw new Error(
@@ -3000,12 +3005,7 @@ export default function PlanificadorCurricularPage() {
       setProgresoGeneracionTexto(`Actualizando ${docActual.tipoDocumento} — Jardín (Inicial · Ciclo II)...`);
       const horaActual = new Date().toLocaleTimeString('es-PE', { hour: '2-digit', minute: '2-digit' });
       try {
-        const response = await fetch('/api/generar-documento', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          credentials: 'include',
-          body: JSON.stringify(payloadRegen),
-        });
+        const response = await fetchGeneracionDocumento(payloadRegen);
         const json = await response.json().catch(() => ({}));
         if (!response.ok || !json?.ok || !json?.documento) {
           throw new Error(
