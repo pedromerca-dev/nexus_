@@ -379,6 +379,8 @@ export default function PlanificadorCurricularPage() {
   const workspaceUpdatedAtRef = useRef<string | null>(null);
   const remoteLoadedForUserRef = useRef<string | null>(null);
   const lastFailedSyncActionRef = useRef<(() => Promise<void>) | null>(null);
+  // Serializa escrituras remotas para evitar que una sincronización antigua sobrescriba una nueva.
+  const sincronizacionEnColaRef = useRef<Promise<void>>(Promise.resolve());
   const paramSyncTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const toastPDFTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
@@ -721,7 +723,14 @@ export default function PlanificadorCurricularPage() {
     };
 
     try {
-      await run();
+      // Las escrituras se ejecutan en orden, pero los flujos de generación pueden
+      // continuar sin esperar a la latencia de Neon/workspace.
+      const sincronizacionEncolada = sincronizacionEnColaRef.current.then(run, run);
+      sincronizacionEnColaRef.current = sincronizacionEncolada.then(
+        () => undefined,
+        () => undefined
+      );
+      await sincronizacionEncolada;
       return true;
     } catch (error) {
       const msg =
@@ -1927,7 +1936,7 @@ export default function PlanificadorCurricularPage() {
       setAsistenteAbierto(false);
 
       registrarDocumentoNuevoConControlFeedback(docPCA);
-      await sincronizarDocumentoYWorkspace({
+      void sincronizarDocumentoYWorkspace({
         doc: docPCA,
         proyecto: nuevaConvInicial,
         nextHistorial,
@@ -2023,7 +2032,7 @@ export default function PlanificadorCurricularPage() {
       setAsistenteAbierto(false);
 
       registrarDocumentoNuevoConControlFeedback(docCtx);
-      await sincronizarDocumentoYWorkspace({
+      void sincronizarDocumentoYWorkspace({
         doc: docCtx,
         proyecto: nuevaConvCtx,
         nextHistorial,
@@ -2137,7 +2146,7 @@ export default function PlanificadorCurricularPage() {
       setAsistenteAbierto(false);
 
       registrarDocumentoNuevoConControlFeedback(docJardin);
-      await sincronizarDocumentoYWorkspace({
+      void sincronizarDocumentoYWorkspace({
         doc: docJardin,
         proyecto: nuevaConvJardin,
         nextHistorial,
@@ -2436,6 +2445,12 @@ export default function PlanificadorCurricularPage() {
 
     const esRegeneracion = Boolean(unidadExistente);
     if (!esRegeneracion && !instruccionOpcional && !preservacion && !seleccionOverride && pcaDoc) {
+      // No se está generando todavía: se abre el paso de alineación curricular.
+      // Liberar el bloqueo evita dejar la aplicación en «Generando documento».
+      generacionRamaEnCursoRef.current.delete(lockKey);
+      setModalGeneracionRama(false);
+      setIsGenerating(false);
+      setProgresoGeneracionTexto(null);
       abrirModalHerenciaCurricular({
         modo: 'UNIDAD_DESDE_PCA',
         conv: convObjetivo,
@@ -2625,7 +2640,7 @@ export default function PlanificadorCurricularPage() {
         registrarDocumentoNuevoConControlFeedback(docFinal);
       }
       if (proyectoUnidadActualizado) {
-        await sincronizarDocumentoYWorkspace({
+        void sincronizarDocumentoYWorkspace({
           doc: docFinal,
           proyecto: proyectoUnidadActualizado,
           nextHistorial,
@@ -2718,6 +2733,11 @@ export default function PlanificadorCurricularPage() {
 
     const esRegeneracion = Boolean(sesionExistente);
     if (!esRegeneracion && !instruccionOpcional && !preservacion && !seleccionOverride && (unidadExistente || pcaDoc)) {
+      // La alineación curricular es un paso previo; no debe retener el bloqueo de generación.
+      generacionRamaEnCursoRef.current.delete(lockKey);
+      setModalGeneracionRama(false);
+      setIsGenerating(false);
+      setProgresoGeneracionTexto(null);
       abrirModalHerenciaCurricular({
         modo: 'SESION_DESDE_UNIDAD',
         conv: convObjetivo,
@@ -2913,7 +2933,7 @@ export default function PlanificadorCurricularPage() {
         registrarDocumentoNuevoConControlFeedback(docFinal);
       }
       if (proyectoSesionActualizado) {
-        await sincronizarDocumentoYWorkspace({
+        void sincronizarDocumentoYWorkspace({
           doc: docFinal,
           proyecto: proyectoSesionActualizado,
           nextHistorial,
@@ -3046,7 +3066,7 @@ export default function PlanificadorCurricularPage() {
         setHistorial(nextHistorial);
         historialRef.current = nextHistorial;
         if (proyectoActualizado) {
-          await sincronizarDocumentoYWorkspace({
+          void sincronizarDocumentoYWorkspace({
             doc: docFinal,
             proyecto: proyectoActualizado,
             nextHistorial,
@@ -3152,7 +3172,7 @@ export default function PlanificadorCurricularPage() {
       setHistorial(nextHistorial);
       historialRef.current = nextHistorial;
       if (proyectoPcaActualizado) {
-        await sincronizarDocumentoYWorkspace({
+        void sincronizarDocumentoYWorkspace({
           doc: docFinal,
           proyecto: proyectoPcaActualizado,
           nextHistorial,
