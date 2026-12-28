@@ -3,7 +3,7 @@
   "areaId": "matematica",
   "areaName": "Matemática",
   "sourceSection": "6.8",
-  "status": "labels-extracted-pending-visual-audit",
+  "status": "partial-extraction-not-production-ready",
   "sourceRef": {
     "document": "Programa Curricular de Educación Secundaria — MINEDU, 2016 (R.M. N.° 649-2016-MINEDU)",
     "pdfPages": [
@@ -72,7 +72,7 @@
           176
         ]
       },
-      "verificationStatus": "label-extracted-pending-visual-audit",
+      "verificationStatus": "label-extracted-pending-curricular-extraction",
       "extractionNotes": "Nombre normalizado en primera pasada OCR; capacidades, estándares y desempeños pendientes de transcripción y cotejo visual."
     },
     {
@@ -135,7 +135,7 @@
           176
         ]
       },
-      "verificationStatus": "label-extracted-pending-visual-audit",
+      "verificationStatus": "label-extracted-pending-curricular-extraction",
       "extractionNotes": "Nombre normalizado en primera pasada OCR; capacidades, estándares y desempeños pendientes de transcripción y cotejo visual."
     },
     {
@@ -198,7 +198,7 @@
           176
         ]
       },
-      "verificationStatus": "label-extracted-pending-visual-audit",
+      "verificationStatus": "label-extracted-pending-curricular-extraction",
       "extractionNotes": "Nombre normalizado en primera pasada OCR; capacidades, estándares y desempeños pendientes de transcripción y cotejo visual."
     },
     {
@@ -261,12 +261,14 @@
           176
         ]
       },
-      "verificationStatus": "label-extracted-pending-visual-audit",
+      "verificationStatus": "label-extracted-pending-curricular-extraction",
       "extractionNotes": "Nombre normalizado en primera pasada OCR; capacidades, estándares y desempeños pendientes de transcripción y cotejo visual."
     }
   ],
   "auditNotes": [
     "Primera pasada OCR.",
-    "Capacidades, estándares y desempeños pendientes de extracción y cotejo visual."
+    "Capacidades, estándares y desempeños pendientes de extracción y cotejo visual.",
+    "Este archivo conserva las competencias identificadas, pero capacidades, estándares y desempeños permanecen pendientes.",
+    "No usar como catálogo completo ni habilitar generación documental curricular con estos registros hasta completar la extracción y auditoría visual."
   ]
 }

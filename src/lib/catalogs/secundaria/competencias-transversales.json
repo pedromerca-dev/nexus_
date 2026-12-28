@@ -1,7 +1,7 @@
 {
   "catalogId": "CNEB-SECUNDARIA",
   "sourceSection": "VII",
-  "status": "labels-extracted-pending-visual-audit",
+  "status": "partial-extraction-not-production-ready",
   "competencies": [
     {
       "id": "SE_DESENVUELVE_ENTORNOS_VIRTUALES_TIC",
@@ -39,7 +39,7 @@
           219
         ]
       },
-      "verificationStatus": "label-extracted-pending-visual-audit",
+      "verificationStatus": "label-extracted-pending-curricular-extraction",
       "isTransversal": true
     },
     {
@@ -77,9 +77,13 @@
           224
         ]
       },
-      "verificationStatus": "label-extracted-pending-visual-audit",
+      "verificationStatus": "label-extracted-pending-curricular-extraction",
       "isTransversal": true
     }
   ],
-  "warning": "Capacidades, estándares y desempeños pendientes."
+  "warning": "Capacidades, estándares y desempeños pendientes.",
+  "auditNotes": [
+    "Este archivo conserva las competencias identificadas, pero capacidades, estándares y desempeños permanecen pendientes.",
+    "No usar como catálogo completo ni habilitar generación documental curricular con estos registros hasta completar la extracción y auditoría visual."
+  ]
 }
