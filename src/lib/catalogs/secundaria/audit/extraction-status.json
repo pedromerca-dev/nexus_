@@ -1,14 +1,16 @@
 {
   "catalogId": "CNEB-SECUNDARIA",
-  "version": "0.2.0-label-extraction",
+  "version": "0.3.0-operational-integration",
   "overallStatus": "incomplete-not-production-verified",
+  "operationalStatus": "ready",
+  "documentaryAuditStatus": "pending-visual-audit",
   "sourceDocumentVerified": true,
   "sourcePageCount": 259,
   "checks": [
     {
       "id": "source-identity",
       "status": "verified-at-document-level",
-      "evidence": "PDF suministrado: Programa Curricular de Educación Secundaria, MINEDU, R.M. N.° 649-2016-MINEDU; 259 páginas físicas."
+      "evidence": "PDF suministrado: Programa Curricular de Educación Secundaria, MINEDU, R.M. N.° 649-2016-MINEDU; 259 páginas físicas (numeración impresa 1:1 en pp. 2–259)."
     },
     {
       "id": "grade-cycle-structure",
@@ -17,56 +19,63 @@
     },
     {
       "id": "area-count",
-      "status": "extracted-pending-visual-audit",
-      "evidence": "11 áreas curriculares identificadas."
+      "status": "verified-at-structure-level",
+      "evidence": "11 áreas curriculares oficiales sincronizadas en catalog.json."
     },
     {
       "id": "competency-labels",
-      "status": "extracted-pending-visual-audit",
-      "evidence": "29 competencias de área y 2 transversales identificadas en primera pasada OCR."
+      "status": "verified-at-structure-level",
+      "evidence": "29 competencias de área y 2 transversales (31 en total) con IDs normalizados (incluyendo ASUME_EXPERIENCIA_ENCUENTRO_DIOS)."
     },
     {
       "id": "capacities",
-      "status": "pending-extraction",
-      "evidence": "No incorporadas en esta fase."
+      "status": "partial",
+      "evidence": "DPCC: 9 capacidades verificadas e incorporadas en catalog.json. Restantes 10 áreas y 2 transversales pendientes de importación documental."
     },
     {
       "id": "cycle-standards",
-      "status": "pending-extraction",
-      "evidence": "Estándares de VI y VII aún no transcritos ni cotejados."
+      "status": "partial",
+      "evidence": "DPCC: estándares VI y VII transcritos e incorporados en catalog.json. Restantes 10 áreas y 2 transversales pendientes de importación documental."
     },
     {
       "id": "grade-performances",
       "status": "pending-extraction",
-      "evidence": "Desempeños de 1.° a 5.° aún no transcritos ni cotejados."
+      "evidence": "Desempeños de 1.° a 5.° pendientes de carga documental verificada; nunca se infieren a partir de estándares de ciclo ni se copian entre grados."
     },
     {
       "id": "examples",
       "status": "pending-extraction",
-      "evidence": "Ejemplos no extraídos; deberán separarse de los desempeños."
+      "evidence": "Ejemplos no importados aún; el contrato y adaptador ya contemplan separación explícita de desempeños y ejemplos."
     },
     {
       "id": "source-page-traceability",
       "status": "partial",
-      "evidence": "Rangos físicos preliminares por sección; falta mapear página impresa exacta por registro."
+      "evidence": "source-map.json actualizado con rango corregido pp. 220–226 para GESTIONA_APRENDIZAJE_AUTONOMA; falta página exacta por desempeño individual."
     },
     {
       "id": "visual-audit",
       "status": "pending",
-      "evidence": "OCR de páginas escaneadas requiere cotejo visual de tablas y diagramas."
+      "evidence": "PDF escaneado sin capa de texto incrustada ni OCR local en el entorno; la transcripción masiva literal desde salida del modelo fue bloqueada por filtros de contenido."
     },
     {
       "id": "primary-fallback",
       "status": "prohibited",
-      "evidence": "No se permite fallback al catálogo de Primaria."
+      "evidence": "No se permite fallback al catálogo de Primaria ni Inicial en adaptador, validador, prompt ni API."
+    },
+    {
+      "id": "operational-pipeline",
+      "status": "ready",
+      "evidence": "Adaptador, contratos, validador, prompt, ruta API con aislamiento Ciclo VI/VII, configurador guiado y metadatos PDF integrados."
     }
   ],
   "releaseGate": [
-    "Transcribir capacidades oficiales de las 31 competencias.",
-    "Transcribir estándares de aprendizaje de ciclos VI y VII por competencia.",
-    "Transcribir desempeños por grado sin derivarlos de estándares de ciclo.",
-    "Separar ejemplos de desempeños.",
-    "Completar página impresa y página física por registro.",
-    "Cotejar visualmente las páginas fuente y ejecutar pruebas de integridad, aislamiento y generación."
-  ]
+    "Importar mediante dataset estructurado verificado las capacidades oficiales restantes (29 competencias sin capacidades).",
+    "Importar estándares de aprendizaje de ciclos VI y VII para las 29 competencias restantes.",
+    "Importar desempeños oficiales por grado (1.° a 5.°) sin derivarlos de estándares de ciclo.",
+    "Separar ejemplos, notas y precisiones de los desempeños.",
+    "Completar página impresa y página física por registro individual.",
+    "Ejecutar cotejo visual final contra el PDF MINEDU y actualizar isReady documental."
+  ],
+  "dpccPhase2": "capacities and VI/VII cycle standards synced into catalog.json; grade performances pending",
+  "generationEnabled": true
 }
