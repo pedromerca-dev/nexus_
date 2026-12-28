@@ -349,6 +349,12 @@ function normalizarDocumentoParaRestauracion(
             rawDoc.seleccionCurricularInicial as unknown as DocumentoCurricularCNEB['seleccionCurricularInicial'],
         }
       : {}),
+    ...(typeof rawDoc.parentDocumentoId === 'string' && rawDoc.parentDocumentoId.trim().length > 0
+      ? { parentDocumentoId: rawDoc.parentDocumentoId.trim() }
+      : {}),
+    ...(typeof rawDoc.pcaOrigenId === 'string' && rawDoc.pcaOrigenId.trim().length > 0
+      ? { pcaOrigenId: rawDoc.pcaOrigenId.trim() }
+      : {}),
     ...(esObjetoPlano(rawDoc.__nexusManualEdits)
       ? { __nexusManualEdits: rawDoc.__nexusManualEdits }
       : {}),

@@ -1038,7 +1038,7 @@ export function ModalPlanificacionContextoInicial({
                           <div className="rounded-lg border border-dashed border-[#D7DFEC] p-3">
                             <p className="text-[10px] font-bold uppercase tracking-wide text-[#64748B]">Estándar de ciclo</p>
                             <p className="mt-1 text-[11px] leading-relaxed text-[#64748B]">
-                              {competenciaCnebSeleccionada.standard?.text || 'Estándar aún no disponible para esta competencia.'}
+                              {competenciaCnebSeleccionada.standard?.text || 'Sin estándar asignado para esta competencia.'}
                             </p>
                           </div>
                           <div className="rounded-lg border border-dashed border-[#D7DFEC] p-3">
@@ -1046,7 +1046,7 @@ export function ModalPlanificacionContextoInicial({
                             <p className="mt-1 text-[11px] leading-relaxed text-[#64748B]">
                               {competenciaCnebSeleccionada.performancesByAge?.length
                                 ? `${competenciaCnebSeleccionada.performancesByAge.length} referencias disponibles.`
-                                : 'Desempeños por edad aún no disponibles; no se asignan automáticamente.'}
+                                : 'Sin desempeños específicos por edad asignados automáticamente.'}
                             </p>
                           </div>
                         </div>

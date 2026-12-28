@@ -2,6 +2,8 @@ import metadata from './metadata.json' with { type: 'json' };
 import catalog from './catalog.json' with { type: 'json' };
 
 export type InicialCatalogStatus = 'pending-extraction' | 'pending-visual-audit' | 'verified';
+export type InicialOperationalStatus = 'ready' | 'unavailable';
+export type InicialDocumentaryAuditStatus = InicialCatalogStatus;
 export type InicialCycle = 'I' | 'II';
 export type InicialAgeCycleI = '9 meses' | '18 meses' | '24 meses' | '36 meses';
 export type InicialAgeCycleII = '3 años' | '4 años' | '5 años';
@@ -80,6 +82,9 @@ export interface InicialCatalogSnapshot {
   catalogId: 'CNEB-INICIAL';
   version: string;
   status: InicialCatalogStatus;
+  operationalStatus: InicialOperationalStatus;
+  documentaryAuditStatus: InicialDocumentaryAuditStatus;
+  generationEnabled: boolean;
   level: 'Inicial';
   cycle: InicialCycle;
   service: 'Cuna' | 'Jardín';
@@ -101,6 +106,19 @@ const status: InicialCatalogStatus =
     : rawStatus === 'pending-visual-audit'
       ? 'pending-visual-audit'
       : 'pending-extraction';
+const rawOperationalStatus = String(
+  (metadata as { operationalStatus?: string }).operationalStatus || 'unavailable'
+);
+const operationalStatus: InicialOperationalStatus =
+  rawOperationalStatus === 'ready' ? 'ready' : 'unavailable';
+const documentaryAuditStatus: InicialDocumentaryAuditStatus = status;
+const generationEnabled =
+  Boolean((metadata as { generationEnabled?: boolean }).generationEnabled) &&
+  operationalStatus === 'ready';
+
+export function isInicialGenerationEnabled(): boolean {
+  return generationEnabled;
+}
 
 const areaCompetencies = (catalog.competencies as InicialCatalogCompetency[]).filter(
   (item) => !item.isTransversal
@@ -143,6 +161,9 @@ export function getInicialCatalog(cycle: InicialCycle): InicialCatalogSnapshot {
     catalogId: 'CNEB-INICIAL',
     version: String(metadata.version || '1.8.0-extracted-audit'),
     status,
+    operationalStatus,
+    documentaryAuditStatus,
+    generationEnabled,
     level: 'Inicial',
     cycle,
     service: cycle === 'I' ? 'Cuna' : 'Jardín',
@@ -159,6 +180,9 @@ export function getInicialCicloICatalogStatus() {
     catalogId: snapshot.catalogId,
     version: snapshot.version,
     status: snapshot.status,
+    operationalStatus: snapshot.operationalStatus,
+    documentaryAuditStatus: snapshot.documentaryAuditStatus,
+    generationEnabled: snapshot.generationEnabled,
     level: snapshot.level,
     cycle: 'I' as const,
     service: 'Cuna' as const,
@@ -178,6 +202,9 @@ export function getInicialCicloIICatalogStatus() {
     catalogId: snapshot.catalogId,
     version: snapshot.version,
     status: snapshot.status,
+    operationalStatus: snapshot.operationalStatus,
+    documentaryAuditStatus: snapshot.documentaryAuditStatus,
+    generationEnabled: snapshot.generationEnabled,
     level: snapshot.level,
     cycle: 'II' as const,
     service: 'Jardín' as const,
@@ -458,5 +485,8 @@ export function getInicialCatalogRefMeta() {
     catalogId: 'CNEB-INICIAL' as const,
     catalogVersion: String(metadata.version || '1.8.0-extracted-audit'),
     status,
+    operationalStatus,
+    documentaryAuditStatus,
+    generationEnabled,
   };
 }

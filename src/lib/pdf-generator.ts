@@ -285,7 +285,7 @@ export function construirMetadatosPropiedadesPDF(
         overrides?.creationDate instanceof Date ? overrides.creationDate : creationDateValida,
       normativaReferencia:
         overrides?.normativaReferencia?.trim() ||
-        `CNEB-INICIAL · Ciclo I (Cuna) · ${plan?.catalogMeta.status || 'pending-extraction'}`,
+        'CNEB-INICIAL · Ciclo I (Cuna) · R.M. N.° 281-2016-ED / R.M. N.° 159-2017-ED',
     };
   }
 

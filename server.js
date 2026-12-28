@@ -42576,6 +42576,9 @@ var init_metadata = __esm({
       catalogId: "CNEB-INICIAL",
       version: "1.8.0-extracted-audit",
       status: "pending-visual-audit",
+      operationalStatus: "ready",
+      documentaryAuditStatus: "pending-visual-audit",
+      generationEnabled: true,
       level: "Inicial",
       sourceDocument: "Programa Curricular de Educaci\xF3n Inicial \u2014 MINEDU (2017), aprobado por RM N.\xB0 281-2016-ED y modificado por RM N.\xB0 159-2017-ED",
       sourceFile: "programa-curricular-educacion-inicial(1).pdf",
@@ -46230,6 +46233,9 @@ function getInicialCatalog(cycle) {
     catalogId: "CNEB-INICIAL",
     version: String(metadata_default.version || "1.8.0-extracted-audit"),
     status,
+    operationalStatus,
+    documentaryAuditStatus,
+    generationEnabled,
     level: "Inicial",
     cycle,
     service: cycle === "I" ? "Cuna" : "Jard\xEDn",
@@ -46245,6 +46251,9 @@ function getInicialCicloICatalogStatus() {
     catalogId: snapshot.catalogId,
     version: snapshot.version,
     status: snapshot.status,
+    operationalStatus: snapshot.operationalStatus,
+    documentaryAuditStatus: snapshot.documentaryAuditStatus,
+    generationEnabled: snapshot.generationEnabled,
     level: snapshot.level,
     cycle: "I",
     service: "Cuna",
@@ -46429,16 +46438,25 @@ function getInicialCatalogRefMeta() {
   return {
     catalogId: "CNEB-INICIAL",
     catalogVersion: String(metadata_default.version || "1.8.0-extracted-audit"),
-    status
+    status,
+    operationalStatus,
+    documentaryAuditStatus,
+    generationEnabled
   };
 }
-var rawStatus, status, areaCompetencies, transversals, allAreas;
+var rawStatus, status, rawOperationalStatus, operationalStatus, documentaryAuditStatus, generationEnabled, areaCompetencies, transversals, allAreas;
 var init_catalog_adapter = __esm({
   "src/lib/catalogs/inicial/catalog.adapter.ts"() {
     init_metadata();
     init_catalog();
     rawStatus = String(metadata_default.status || "pending-visual-audit");
     status = rawStatus === "verified" ? "verified" : rawStatus === "pending-visual-audit" ? "pending-visual-audit" : "pending-extraction";
+    rawOperationalStatus = String(
+      metadata_default.operationalStatus || "unavailable"
+    );
+    operationalStatus = rawOperationalStatus === "ready" ? "ready" : "unavailable";
+    documentaryAuditStatus = status;
+    generationEnabled = Boolean(metadata_default.generationEnabled) && operationalStatus === "ready";
     areaCompetencies = catalog_default.competencies.filter(
       (item) => !item.isTransversal
     );
@@ -49427,7 +49445,7 @@ function toDocumentoCurricularCompat(plan) {
     fechaGeneracion: plan.fechaGeneracion,
     tipoDocumento: "PLANIFICACION_CONTEXTO",
     nivelEducativo: "Inicial",
-    codigoNormativo: `CNEB-INICIAL \xB7 Ciclo I (Cuna) \xB7 v${plan.catalogMeta.catalogVersion} (${plan.catalogMeta.status})`,
+    codigoNormativo: "CNEB-INICIAL \xB7 Ciclo I (Cuna) \xB7 R.M. N.\xB0 281-2016-ED / R.M. N.\xB0 159-2017-ED",
     tituloDocumento: plan.titulo,
     datosInformativos: {
       dre: "",

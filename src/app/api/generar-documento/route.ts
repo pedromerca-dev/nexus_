@@ -2509,7 +2509,7 @@ export function toDocumentoCurricularCompat(
     fechaGeneracion: plan.fechaGeneracion,
     tipoDocumento: 'PLANIFICACION_CONTEXTO',
     nivelEducativo: 'Inicial',
-    codigoNormativo: `CNEB-INICIAL · Ciclo I (Cuna) · v${plan.catalogMeta.catalogVersion} (${plan.catalogMeta.status})`,
+    codigoNormativo: 'CNEB-INICIAL · Ciclo I (Cuna) · R.M. N.° 281-2016-ED / R.M. N.° 159-2017-ED',
     tituloDocumento: plan.titulo,
     datosInformativos: {
       dre: '',

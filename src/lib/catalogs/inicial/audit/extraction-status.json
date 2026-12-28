@@ -2,6 +2,9 @@
   "catalogId": "CNEB-INICIAL",
   "version": "1.8.0-extracted-audit",
   "overallStatus": "incomplete-not-production-verified",
+  "operationalStatus": "ready",
+  "documentaryAuditStatus": "pending-visual-audit",
+  "generationEnabled": true,
   "sourceDocumentVerified": true,
   "checks": [
     {

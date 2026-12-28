@@ -1770,7 +1770,8 @@ export const ModalConfiguradorCurricular: React.FC<ModalConfiguradorCurricularPr
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                           {inicialTransversales.map((tr) => {
                             const checked = selectedInicialTransIds.includes(tr.id);
-                            const faltaContenido = !tr.standard?.text || (tr.performancesByAge?.length ?? 0) === 0;
+                            const perfsEdad = getInicialPerformancesByAge(tr.id, edadInicial);
+                            const sinDesempenoEdad = checked && perfsEdad.length === 0;
                             return (
                               <label key={tr.id} className={`flex items-start gap-2 rounded-lg border px-3 py-2 text-[11px] cursor-pointer transition-colors ${checked ? 'border-[#2457E8]/40 bg-[#2457E8]/[0.05] text-[#101D49]' : 'border-[#E5EAF3] bg-white text-[#475569]'}`}>
                                 <input
@@ -1782,14 +1783,9 @@ export const ModalConfiguradorCurricular: React.FC<ModalConfiguradorCurricularPr
                                 />
                                 <span className="min-w-0">
                                   <span className="block">{tr.name}</span>
-                                  {faltaContenido && !checked && (
-                                    <span className="block text-[10px] text-[#64748B] mt-0.5">
-                                      Disponibilidad parcial
-                                    </span>
-                                  )}
-                                  {faltaContenido && checked && (
-                                    <span className="block text-[10px] text-amber-700 mt-0.5 leading-relaxed">
-                                      Su estándar y desempeños todavía no están disponibles; no se inventará contenido oficial.
+                                  {sinDesempenoEdad && (
+                                    <span className="block text-[10px] text-[#64748B] mt-0.5 leading-relaxed">
+                                      Sin desempeño oficial publicado para {edadInicial}; se emplea solo el estándar del Ciclo II.
                                     </span>
                                   )}
                                 </span>
