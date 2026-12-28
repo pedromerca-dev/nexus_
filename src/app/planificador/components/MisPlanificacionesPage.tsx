@@ -10,7 +10,6 @@ import {
   FileText,
   FolderOpen,
   Loader2,
-  MessageSquarePlus,
   Plus,
   RefreshCw,
   Search,
@@ -204,8 +203,8 @@ export function MisPlanificacionesPage({
   }, [historial, busqueda, filtroNivel]);
 
   return (
-    <main className="flex-1 min-h-0 overflow-y-auto overflow-x-hidden lg:overflow-hidden bg-[#F6F8FC]">
-      <div className="max-w-6xl mx-auto w-full min-h-full lg:h-full lg:min-h-0 px-3 sm:px-5 lg:px-6 pt-3 pb-[max(1rem,env(safe-area-inset-bottom))] sm:py-4 flex flex-col gap-3 lg:overflow-hidden">
+    <main className="flex-1 min-h-0 overflow-y-auto overflow-x-hidden bg-[#F6F8FC]">
+      <div className="max-w-6xl mx-auto w-full min-h-full px-3 sm:px-5 lg:px-6 pt-3 pb-[max(1rem,env(safe-area-inset-bottom))] sm:py-4 flex flex-col gap-3">
         <section className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-2 shrink-0">
           <div className="space-y-1 min-w-0">
             <div className="flex flex-wrap items-center gap-2">
@@ -327,45 +326,20 @@ export function MisPlanificacionesPage({
           </div>
         )}
 
-        <section className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5 sm:gap-2 shrink-0">
-          <div className="min-w-0 rounded-xl border border-[#E5EAF3] bg-white p-3 sm:px-3.5 sm:py-2.5 shadow-sm flex flex-col justify-between gap-1.5">
-            <div className="flex items-start justify-between gap-2 text-[#64748B] text-[11px] font-medium leading-tight">
-              <span className="min-w-0">Proyectos guardados</span>
-              <FolderOpen className="w-4 h-4 shrink-0 text-[#2457E8]" />
-            </div>
-            <p className="text-xl font-bold tabular-nums text-[#101D49] leading-none">{historial.length}</p>
-          </div>
-          <div className="min-w-0 rounded-xl border border-[#E5EAF3] bg-white p-3 sm:px-3.5 sm:py-2.5 shadow-sm flex flex-col justify-between gap-1.5">
-            <div className="flex items-start justify-between gap-2 text-[#64748B] text-[11px] font-medium leading-tight">
-              <span className="min-w-0">PCA creadas</span>
-              <CalendarDays className="w-4 h-4 shrink-0 text-[#2457E8]" />
-            </div>
-            <p className="text-xl font-bold tabular-nums text-[#101D49] leading-none">{totalesDocumentos.pca}</p>
-          </div>
-          <div className="min-w-0 rounded-xl border border-[#E5EAF3] bg-white p-3 sm:px-3.5 sm:py-2.5 shadow-sm flex flex-col justify-between gap-1.5">
-            <div className="flex items-start justify-between gap-2 text-[#64748B] text-[11px] font-medium leading-tight">
-              <span className="min-w-0">Unidades creadas</span>
-              <BookOpen className="w-4 h-4 shrink-0 text-[#2457E8]" />
-            </div>
-            <p className="text-xl font-bold tabular-nums text-[#101D49] leading-none">{totalesDocumentos.unidades}</p>
-          </div>
-          <div className="min-w-0 rounded-xl border border-[#E5EAF3] bg-white p-3 sm:px-3.5 sm:py-2.5 shadow-sm flex flex-col justify-between gap-1.5">
-            <div className="flex items-start justify-between gap-2 text-[#64748B] text-[11px] font-medium leading-tight">
-              <span className="min-w-0">Sesiones creadas</span>
-              <FileText className="w-4 h-4 shrink-0 text-[#2457E8]" />
-            </div>
-            <p className="text-xl font-bold tabular-nums text-[#101D49] leading-none">{totalesDocumentos.sesiones}</p>
-          </div>
-          <div className="min-w-0 rounded-xl border border-[#E5EAF3] bg-white p-3 sm:px-3.5 sm:py-2.5 shadow-sm flex flex-col justify-between gap-1.5 col-span-2 sm:col-span-1">
-            <div className="flex items-start justify-between gap-2 text-[#64748B] text-[11px] font-medium leading-tight">
-              <span className="min-w-0">Contexto (Cuna)</span>
-              <FileText className="w-4 h-4 shrink-0 text-[#C45B20]" />
-            </div>
-            <p className="text-xl font-bold tabular-nums text-[#101D49] leading-none">{totalesDocumentos.contexto}</p>
-          </div>
+        <section
+          aria-label="Resumen de documentos"
+          className="flex flex-wrap items-center gap-x-4 gap-y-2 rounded-xl border border-[#E5EAF3] bg-white px-3.5 py-3 text-xs text-[#475569] shadow-sm shrink-0"
+        >
+          <span className="font-semibold text-[#101D49]">{historial.length} proyectos</span>
+          <span><strong className="font-bold text-[#101D49] tabular-nums">{totalesDocumentos.pca}</strong> PCA</span>
+          <span><strong className="font-bold text-[#101D49] tabular-nums">{totalesDocumentos.unidades}</strong> unidades</span>
+          <span><strong className="font-bold text-[#101D49] tabular-nums">{totalesDocumentos.sesiones}</strong> sesiones</span>
+          {totalesDocumentos.contexto > 0 && (
+            <span><strong className="font-bold text-[#9A4317] tabular-nums">{totalesDocumentos.contexto}</strong> contextos de Cunas</span>
+          )}
         </section>
 
-        <section className="flex-1 min-w-0 rounded-xl border border-[#E5EAF3] bg-white p-3 shadow-sm flex flex-col gap-3 lg:min-h-0 lg:overflow-hidden">
+        <section className="flex-1 min-w-0 rounded-xl border border-[#E5EAF3] bg-white p-3 shadow-sm flex flex-col gap-3">
           <div className="flex flex-col sm:flex-row gap-2 sm:items-center justify-between shrink-0">
             <div className="relative w-full lg:max-w-lg">
               <Search className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#94A3B8]" />
@@ -403,7 +377,7 @@ export function MisPlanificacionesPage({
               )}
             </div>
           ) : (
-            <div className="grid grid-cols-1 gap-3 lg:overflow-y-auto lg:min-h-0 lg:pr-1 content-start">
+            <div className="grid grid-cols-1 gap-3 content-start">
               {proyectos.map((item) => (
                 <article
                   key={item.proyecto.id}
@@ -731,16 +705,8 @@ export function MisPlanificacionesPage({
             Sobre NEXUS
           </button>
           <span className="max-w-[300px] sm:max-w-none">
-            ¿Tienes una sugerencia o encontraste un problema?
+            Tus documentos se guardan en tu cuenta para que puedas retomarlos cuando quieras.
           </span>
-          <button
-            type="button"
-            onClick={onEnviarRetroalimentacion}
-            className="inline-flex min-h-[36px] sm:min-h-0 items-center gap-1.5 font-semibold text-[#2457E8] hover:text-[#5935D8] cursor-pointer"
-          >
-            <MessageSquarePlus className="w-4 h-4 shrink-0" />
-            <span>Enviar retroalimentación</span>
-          </button>
         </footer>
       </div>
     </main>
