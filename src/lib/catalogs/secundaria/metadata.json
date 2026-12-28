@@ -1,18 +1,22 @@
 {
   "catalogId": "CNEB-SECUNDARIA",
-  "version": "0.1.0",
-  "status": "skeleton-in-progress",
+  "version": "0.2.0-label-extraction",
+  "status": "pending-extraction",
   "source": {
-    "title": "Programa Curricular de Educación Secundaria",
-    "institution": "Ministerio de Educación del Perú",
-    "year": 2016,
-    "file": "programa-curricular-educacion-secundaria.pdf",
+    "title": "Programa Curricular de Educación Secundaria — MINEDU, 2016 (R.M. N.° 649-2016-MINEDU)",
+    "pdfFile": "programa-curricular-educacion-secundaria(1).pdf",
     "totalPages": 259,
-    "contentsPages": [
-      2,
-      3
-    ],
-    "secondaryLevelDescriptionPage": 6
+    "cycles": {
+      "VI": [
+        1,
+        2
+      ],
+      "VII": [
+        3,
+        4,
+        5
+      ]
+    }
   },
   "structure": {
     "grades": [
@@ -44,10 +48,19 @@
     "neverInferGradePerformanceFromCycleStandard": true,
     "preserveVerbatimOfficialText": true,
     "requireSourcePageForEveryCurricularRecord": true,
-    "ocrRequiresVisualVerification": true
+    "ocrRequiresVisualVerification": true,
+    "neverFallbackToPrimary": true
+  },
+  "counts": {
+    "areas": 11,
+    "areaCompetencies": 29,
+    "transversalCompetencies": 2,
+    "totalCompetencies": 31
   },
   "notes": [
-    "Estructura inicial basada en el índice del documento oficial (páginas impresas 6.1–6.11 y 7.1–7.2; PDF páginas 3).",
-    "Este paquete NO contiene todavía competencias, capacidades, estándares ni desempeños extraídos y auditados. No conectar a generación hasta completar SEC-01."
+    "Primera pasada de OCR sobre PDF escaneado de 259 páginas.",
+    "Los nombres de competencias están identificados; no se han declarado verificadas las transcripciones.",
+    "Capacidades, estándares por ciclo y desempeños por grado permanecen pendientes de extracción y cotejo visual.",
+    "No habilitar generación hasta completar el gate documental y pruebas."
   ]
 }

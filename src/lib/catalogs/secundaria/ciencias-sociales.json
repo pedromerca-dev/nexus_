@@ -3,7 +3,171 @@
   "areaId": "ciencias-sociales",
   "areaName": "Ciencias Sociales",
   "sourceSection": "6.2",
-  "status": "pending-extraction",
-  "competencies": [],
-  "auditNotes": "Pendiente extracción y verificación visual contra el PDF oficial."
+  "status": "labels-extracted-pending-visual-audit",
+  "sourceRef": {
+    "document": "Programa Curricular de Educación Secundaria — MINEDU, 2016 (R.M. N.° 649-2016-MINEDU)",
+    "pdfPages": [
+      43,
+      60
+    ]
+  },
+  "competencies": [
+    {
+      "id": "CONSTRUYE_INTERPRETACIONES_HISTORICAS",
+      "areaId": "ciencias-sociales",
+      "areaName": "Ciencias Sociales",
+      "name": "Construye interpretaciones históricas",
+      "cycle": null,
+      "grades": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "capacities": [],
+      "standardsByCycle": {
+        "VI": null,
+        "VII": null
+      },
+      "performancesByGrade": {
+        "1": null,
+        "2": null,
+        "3": null,
+        "4": null,
+        "5": null
+      },
+      "sourceRef": {
+        "document": "Programa Curricular de Educación Secundaria — MINEDU, 2016 (R.M. N.° 649-2016-MINEDU)",
+        "pdfPages": [
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50,
+          51,
+          52,
+          53,
+          54,
+          55,
+          56,
+          57,
+          58,
+          59,
+          60
+        ]
+      },
+      "verificationStatus": "label-extracted-pending-visual-audit",
+      "extractionNotes": "Nombre normalizado en primera pasada OCR; capacidades, estándares y desempeños pendientes de transcripción y cotejo visual."
+    },
+    {
+      "id": "GESTIONA_ESPACIO_AMBIENTE",
+      "areaId": "ciencias-sociales",
+      "areaName": "Ciencias Sociales",
+      "name": "Gestiona responsablemente el espacio y el ambiente",
+      "cycle": null,
+      "grades": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "capacities": [],
+      "standardsByCycle": {
+        "VI": null,
+        "VII": null
+      },
+      "performancesByGrade": {
+        "1": null,
+        "2": null,
+        "3": null,
+        "4": null,
+        "5": null
+      },
+      "sourceRef": {
+        "document": "Programa Curricular de Educación Secundaria — MINEDU, 2016 (R.M. N.° 649-2016-MINEDU)",
+        "pdfPages": [
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50,
+          51,
+          52,
+          53,
+          54,
+          55,
+          56,
+          57,
+          58,
+          59,
+          60
+        ]
+      },
+      "verificationStatus": "label-extracted-pending-visual-audit",
+      "extractionNotes": "Nombre normalizado en primera pasada OCR; capacidades, estándares y desempeños pendientes de transcripción y cotejo visual."
+    },
+    {
+      "id": "GESTIONA_RECURSOS_ECONOMICOS",
+      "areaId": "ciencias-sociales",
+      "areaName": "Ciencias Sociales",
+      "name": "Gestiona responsablemente los recursos económicos",
+      "cycle": null,
+      "grades": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "capacities": [],
+      "standardsByCycle": {
+        "VI": null,
+        "VII": null
+      },
+      "performancesByGrade": {
+        "1": null,
+        "2": null,
+        "3": null,
+        "4": null,
+        "5": null
+      },
+      "sourceRef": {
+        "document": "Programa Curricular de Educación Secundaria — MINEDU, 2016 (R.M. N.° 649-2016-MINEDU)",
+        "pdfPages": [
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50,
+          51,
+          52,
+          53,
+          54,
+          55,
+          56,
+          57,
+          58,
+          59,
+          60
+        ]
+      },
+      "verificationStatus": "label-extracted-pending-visual-audit",
+      "extractionNotes": "Nombre normalizado en primera pasada OCR; capacidades, estándares y desempeños pendientes de transcripción y cotejo visual."
+    }
+  ],
+  "auditNotes": [
+    "Primera pasada OCR.",
+    "Capacidades, estándares y desempeños pendientes de extracción y cotejo visual."
+  ]
 }

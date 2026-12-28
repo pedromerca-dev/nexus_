@@ -3,7 +3,108 @@
   "areaId": "educacion-religiosa",
   "areaName": "Educación Religiosa",
   "sourceSection": "6.11",
-  "status": "pending-extraction",
-  "competencies": [],
-  "auditNotes": "Pendiente extracción y verificación visual contra el PDF oficial."
+  "status": "labels-extracted-pending-visual-audit",
+  "sourceRef": {
+    "document": "Programa Curricular de Educación Secundaria — MINEDU, 2016 (R.M. N.° 649-2016-MINEDU)",
+    "pdfPages": [
+      202,
+      213
+    ]
+  },
+  "competencies": [
+    {
+      "id": "CONSTRUYE_IDENTIDAD_PERSONA_HUMANA",
+      "areaId": "educacion-religiosa",
+      "areaName": "Educación Religiosa",
+      "name": "Construye su identidad como persona humana, amada por Dios, digna, libre y trascendente, comprendiendo la doctrina de su propia religión, abierto al diálogo con las que le son cercanas",
+      "cycle": null,
+      "grades": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "capacities": [],
+      "standardsByCycle": {
+        "VI": null,
+        "VII": null
+      },
+      "performancesByGrade": {
+        "1": null,
+        "2": null,
+        "3": null,
+        "4": null,
+        "5": null
+      },
+      "sourceRef": {
+        "document": "Programa Curricular de Educación Secundaria — MINEDU, 2016 (R.M. N.° 649-2016-MINEDU)",
+        "pdfPages": [
+          202,
+          203,
+          204,
+          205,
+          206,
+          207,
+          208,
+          209,
+          210,
+          211,
+          212,
+          213
+        ]
+      },
+      "verificationStatus": "label-extracted-pending-visual-audit",
+      "extractionNotes": "Nombre normalizado en primera pasada OCR; capacidades, estándares y desempeños pendientes de transcripción y cotejo visual."
+    },
+    {
+      "id": "ASUME_EXPERIENCIA_ENCUENTRO_DIos",
+      "areaId": "educacion-religiosa",
+      "areaName": "Educación Religiosa",
+      "name": "Asume la experiencia del encuentro personal y comunitario con Dios en su proyecto de vida en coherencia con su creencia religiosa",
+      "cycle": null,
+      "grades": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "capacities": [],
+      "standardsByCycle": {
+        "VI": null,
+        "VII": null
+      },
+      "performancesByGrade": {
+        "1": null,
+        "2": null,
+        "3": null,
+        "4": null,
+        "5": null
+      },
+      "sourceRef": {
+        "document": "Programa Curricular de Educación Secundaria — MINEDU, 2016 (R.M. N.° 649-2016-MINEDU)",
+        "pdfPages": [
+          202,
+          203,
+          204,
+          205,
+          206,
+          207,
+          208,
+          209,
+          210,
+          211,
+          212,
+          213
+        ]
+      },
+      "verificationStatus": "label-extracted-pending-visual-audit",
+      "extractionNotes": "Nombre normalizado en primera pasada OCR; capacidades, estándares y desempeños pendientes de transcripción y cotejo visual."
+    }
+  ],
+  "auditNotes": [
+    "Primera pasada OCR.",
+    "Capacidades, estándares y desempeños pendientes de extracción y cotejo visual."
+  ]
 }

@@ -3,7 +3,174 @@
   "areaId": "ingles-como-lengua-extranjera",
   "areaName": "Inglés como Lengua Extranjera",
   "sourceSection": "6.7",
-  "status": "pending-extraction",
-  "competencies": [],
-  "auditNotes": "Pendiente extracción y verificación visual contra el PDF oficial."
+  "status": "labels-extracted-pending-visual-audit",
+  "sourceRef": {
+    "document": "Programa Curricular de Educación Secundaria — MINEDU, 2016 (R.M. N.° 649-2016-MINEDU)",
+    "pdfPages": [
+      128,
+      146
+    ]
+  },
+  "competencies": [
+    {
+      "id": "SE_COMUNICA_ORALMENTE_INGLES",
+      "areaId": "ingles-como-lengua-extranjera",
+      "areaName": "Inglés como Lengua Extranjera",
+      "name": "Se comunica oralmente en inglés como lengua extranjera",
+      "cycle": null,
+      "grades": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "capacities": [],
+      "standardsByCycle": {
+        "VI": null,
+        "VII": null
+      },
+      "performancesByGrade": {
+        "1": null,
+        "2": null,
+        "3": null,
+        "4": null,
+        "5": null
+      },
+      "sourceRef": {
+        "document": "Programa Curricular de Educación Secundaria — MINEDU, 2016 (R.M. N.° 649-2016-MINEDU)",
+        "pdfPages": [
+          128,
+          129,
+          130,
+          131,
+          132,
+          133,
+          134,
+          135,
+          136,
+          137,
+          138,
+          139,
+          140,
+          141,
+          142,
+          143,
+          144,
+          145,
+          146
+        ]
+      },
+      "verificationStatus": "label-extracted-pending-visual-audit",
+      "extractionNotes": "Nombre normalizado en primera pasada OCR; capacidades, estándares y desempeños pendientes de transcripción y cotejo visual."
+    },
+    {
+      "id": "LEE_DIVERSOS_TEXTOS_INGLES",
+      "areaId": "ingles-como-lengua-extranjera",
+      "areaName": "Inglés como Lengua Extranjera",
+      "name": "Lee diversos tipos de textos escritos en inglés como lengua extranjera",
+      "cycle": null,
+      "grades": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "capacities": [],
+      "standardsByCycle": {
+        "VI": null,
+        "VII": null
+      },
+      "performancesByGrade": {
+        "1": null,
+        "2": null,
+        "3": null,
+        "4": null,
+        "5": null
+      },
+      "sourceRef": {
+        "document": "Programa Curricular de Educación Secundaria — MINEDU, 2016 (R.M. N.° 649-2016-MINEDU)",
+        "pdfPages": [
+          128,
+          129,
+          130,
+          131,
+          132,
+          133,
+          134,
+          135,
+          136,
+          137,
+          138,
+          139,
+          140,
+          141,
+          142,
+          143,
+          144,
+          145,
+          146
+        ]
+      },
+      "verificationStatus": "label-extracted-pending-visual-audit",
+      "extractionNotes": "Nombre normalizado en primera pasada OCR; capacidades, estándares y desempeños pendientes de transcripción y cotejo visual."
+    },
+    {
+      "id": "ESCRIBE_DIVERSOS_TEXTOS_INGLES",
+      "areaId": "ingles-como-lengua-extranjera",
+      "areaName": "Inglés como Lengua Extranjera",
+      "name": "Escribe diversos tipos de textos en inglés como lengua extranjera",
+      "cycle": null,
+      "grades": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "capacities": [],
+      "standardsByCycle": {
+        "VI": null,
+        "VII": null
+      },
+      "performancesByGrade": {
+        "1": null,
+        "2": null,
+        "3": null,
+        "4": null,
+        "5": null
+      },
+      "sourceRef": {
+        "document": "Programa Curricular de Educación Secundaria — MINEDU, 2016 (R.M. N.° 649-2016-MINEDU)",
+        "pdfPages": [
+          128,
+          129,
+          130,
+          131,
+          132,
+          133,
+          134,
+          135,
+          136,
+          137,
+          138,
+          139,
+          140,
+          141,
+          142,
+          143,
+          144,
+          145,
+          146
+        ]
+      },
+      "verificationStatus": "label-extracted-pending-visual-audit",
+      "extractionNotes": "Nombre normalizado en primera pasada OCR; capacidades, estándares y desempeños pendientes de transcripción y cotejo visual."
+    }
+  ],
+  "auditNotes": [
+    "Primera pasada OCR.",
+    "Capacidades, estándares y desempeños pendientes de extracción y cotejo visual."
+  ]
 }

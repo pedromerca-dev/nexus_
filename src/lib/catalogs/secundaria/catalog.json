@@ -1,5 +1,6 @@
 {
   "catalogId": "CNEB-SECUNDARIA",
+  "version": "0.2.0-label-extraction",
   "level": "Secundaria",
   "grades": [
     {
@@ -33,79 +34,1941 @@
       "id": "desarrollo-personal-ciudadania-y-civica",
       "name": "Desarrollo Personal, Ciudadanía y Cívica",
       "section": "6.1",
-      "status": "pending-extraction",
-      "competencies": []
+      "competencyIds": [
+        "CONSTRUYE_SU_IDENTIDAD",
+        "CONVIVE_PARTICIPA_DEMOCRATICAMENTE"
+      ],
+      "sourceRef": {
+        "document": "Programa Curricular de Educación Secundaria — MINEDU, 2016 (R.M. N.° 649-2016-MINEDU)",
+        "pdfPages": [
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42
+        ]
+      },
+      "status": "labels-extracted-pending-visual-audit"
     },
     {
       "id": "ciencias-sociales",
       "name": "Ciencias Sociales",
       "section": "6.2",
-      "status": "pending-extraction",
-      "competencies": []
+      "competencyIds": [
+        "CONSTRUYE_INTERPRETACIONES_HISTORICAS",
+        "GESTIONA_ESPACIO_AMBIENTE",
+        "GESTIONA_RECURSOS_ECONOMICOS"
+      ],
+      "sourceRef": {
+        "document": "Programa Curricular de Educación Secundaria — MINEDU, 2016 (R.M. N.° 649-2016-MINEDU)",
+        "pdfPages": [
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50,
+          51,
+          52,
+          53,
+          54,
+          55,
+          56,
+          57,
+          58,
+          59,
+          60
+        ]
+      },
+      "status": "labels-extracted-pending-visual-audit"
     },
     {
       "id": "educacion-fisica",
       "name": "Educación Física",
       "section": "6.3",
-      "status": "pending-extraction",
-      "competencies": []
+      "competencyIds": [
+        "SE_DESENVUELVE_MOTRICIDAD",
+        "ASUME_VIDA_SALUDABLE",
+        "INTERACTUA_HABILIDADES_SOCIOMOTRICES"
+      ],
+      "sourceRef": {
+        "document": "Programa Curricular de Educación Secundaria — MINEDU, 2016 (R.M. N.° 649-2016-MINEDU)",
+        "pdfPages": [
+          61,
+          62,
+          63,
+          64,
+          65,
+          66,
+          67,
+          68,
+          69,
+          70,
+          71,
+          72,
+          73,
+          74,
+          75,
+          76,
+          77
+        ]
+      },
+      "status": "labels-extracted-pending-visual-audit"
     },
     {
       "id": "arte-y-cultura",
       "name": "Arte y Cultura",
       "section": "6.4",
-      "status": "pending-extraction",
-      "competencies": []
+      "competencyIds": [
+        "APRECIA_MANIFESTACIONES_ARTISTICO_CULTURALES",
+        "CREA_PROYECTOS_LENGUAJES_ARTISTICOS"
+      ],
+      "sourceRef": {
+        "document": "Programa Curricular de Educación Secundaria — MINEDU, 2016 (R.M. N.° 649-2016-MINEDU)",
+        "pdfPages": [
+          78,
+          79,
+          80,
+          81,
+          82,
+          83,
+          84,
+          85,
+          86,
+          87,
+          88,
+          89
+        ]
+      },
+      "status": "labels-extracted-pending-visual-audit"
     },
     {
       "id": "comunicacion",
       "name": "Comunicación",
       "section": "6.5",
-      "status": "pending-extraction",
-      "competencies": []
+      "competencyIds": [
+        "SE_COMUNICA_ORALMENTE",
+        "LEE_DIVERSOS_TEXTOS",
+        "ESCRIBE_DIVERSOS_TEXTOS"
+      ],
+      "sourceRef": {
+        "document": "Programa Curricular de Educación Secundaria — MINEDU, 2016 (R.M. N.° 649-2016-MINEDU)",
+        "pdfPages": [
+          90,
+          91,
+          92,
+          93,
+          94,
+          95,
+          96,
+          97,
+          98,
+          99,
+          100,
+          101,
+          102,
+          103,
+          104,
+          105,
+          106,
+          107,
+          108
+        ]
+      },
+      "status": "labels-extracted-pending-visual-audit"
     },
     {
       "id": "castellano-como-segunda-lengua",
       "name": "Castellano como Segunda Lengua",
       "section": "6.6",
-      "status": "pending-extraction",
-      "competencies": []
+      "competencyIds": [
+        "SE_COMUNICA_ORALMENTE_C2L",
+        "LEE_DIVERSOS_TEXTOS_C2L",
+        "ESCRIBE_DIVERSOS_TEXTOS_C2L"
+      ],
+      "sourceRef": {
+        "document": "Programa Curricular de Educación Secundaria — MINEDU, 2016 (R.M. N.° 649-2016-MINEDU)",
+        "pdfPages": [
+          109,
+          110,
+          111,
+          112,
+          113,
+          114,
+          115,
+          116,
+          117,
+          118,
+          119,
+          120,
+          121,
+          122,
+          123,
+          124,
+          125,
+          126,
+          127
+        ]
+      },
+      "status": "labels-extracted-pending-visual-audit"
     },
     {
       "id": "ingles-como-lengua-extranjera",
       "name": "Inglés como Lengua Extranjera",
       "section": "6.7",
-      "status": "pending-extraction",
-      "competencies": []
+      "competencyIds": [
+        "SE_COMUNICA_ORALMENTE_INGLES",
+        "LEE_DIVERSOS_TEXTOS_INGLES",
+        "ESCRIBE_DIVERSOS_TEXTOS_INGLES"
+      ],
+      "sourceRef": {
+        "document": "Programa Curricular de Educación Secundaria — MINEDU, 2016 (R.M. N.° 649-2016-MINEDU)",
+        "pdfPages": [
+          128,
+          129,
+          130,
+          131,
+          132,
+          133,
+          134,
+          135,
+          136,
+          137,
+          138,
+          139,
+          140,
+          141,
+          142,
+          143,
+          144,
+          145,
+          146
+        ]
+      },
+      "status": "labels-extracted-pending-visual-audit"
     },
     {
       "id": "matematica",
       "name": "Matemática",
       "section": "6.8",
-      "status": "pending-extraction",
-      "competencies": []
+      "competencyIds": [
+        "RESUELVE_PROBLEMAS_CANTIDAD",
+        "RESUELVE_PROBLEMAS_REGULARIDAD",
+        "RESUELVE_PROBLEMAS_FORMA",
+        "RESUELVE_PROBLEMAS_DATOS"
+      ],
+      "sourceRef": {
+        "document": "Programa Curricular de Educación Secundaria — MINEDU, 2016 (R.M. N.° 649-2016-MINEDU)",
+        "pdfPages": [
+          147,
+          148,
+          149,
+          150,
+          151,
+          152,
+          153,
+          154,
+          155,
+          156,
+          157,
+          158,
+          159,
+          160,
+          161,
+          162,
+          163,
+          164,
+          165,
+          166,
+          167,
+          168,
+          169,
+          170,
+          171,
+          172,
+          173,
+          174,
+          175,
+          176
+        ]
+      },
+      "status": "labels-extracted-pending-visual-audit"
     },
     {
       "id": "ciencia-y-tecnologia",
       "name": "Ciencia y Tecnología",
       "section": "6.9",
-      "status": "pending-extraction",
-      "competencies": []
+      "competencyIds": [
+        "INDAGA_METODOS_CIENTIFICOS",
+        "EXPLICA_MUNDO_FISICO",
+        "DISEÑA_SOLUCIONES_TECNOLOGICAS"
+      ],
+      "sourceRef": {
+        "document": "Programa Curricular de Educación Secundaria — MINEDU, 2016 (R.M. N.° 649-2016-MINEDU)",
+        "pdfPages": [
+          177,
+          178,
+          179,
+          180,
+          181,
+          182,
+          183,
+          184,
+          185,
+          186,
+          187,
+          188,
+          189,
+          190,
+          191,
+          192,
+          193,
+          194
+        ]
+      },
+      "status": "labels-extracted-pending-visual-audit"
     },
     {
       "id": "educacion-para-el-trabajo",
       "name": "Educación para el Trabajo",
       "section": "6.10",
-      "status": "pending-extraction",
-      "competencies": []
+      "competencyIds": [
+        "GESTIONA_PROYECTOS_EMPRENDIMIENTO"
+      ],
+      "sourceRef": {
+        "document": "Programa Curricular de Educación Secundaria — MINEDU, 2016 (R.M. N.° 649-2016-MINEDU)",
+        "pdfPages": [
+          195,
+          196,
+          197,
+          198,
+          199,
+          200,
+          201
+        ]
+      },
+      "status": "labels-extracted-pending-visual-audit"
     },
     {
       "id": "educacion-religiosa",
       "name": "Educación Religiosa",
       "section": "6.11",
-      "status": "pending-extraction",
-      "competencies": []
+      "competencyIds": [
+        "CONSTRUYE_IDENTIDAD_PERSONA_HUMANA",
+        "ASUME_EXPERIENCIA_ENCUENTRO_DIos"
+      ],
+      "sourceRef": {
+        "document": "Programa Curricular de Educación Secundaria — MINEDU, 2016 (R.M. N.° 649-2016-MINEDU)",
+        "pdfPages": [
+          202,
+          203,
+          204,
+          205,
+          206,
+          207,
+          208,
+          209,
+          210,
+          211,
+          212,
+          213
+        ]
+      },
+      "status": "labels-extracted-pending-visual-audit"
     }
   ],
-  "transversalCompetenciesFile": "competencias-transversales.json"
+  "competencies": [
+    {
+      "id": "CONSTRUYE_SU_IDENTIDAD",
+      "areaId": "desarrollo-personal-ciudadania-y-civica",
+      "areaName": "Desarrollo Personal, Ciudadanía y Cívica",
+      "name": "Construye su identidad",
+      "cycle": null,
+      "grades": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "capacities": [],
+      "standardsByCycle": {
+        "VI": null,
+        "VII": null
+      },
+      "performancesByGrade": {
+        "1": null,
+        "2": null,
+        "3": null,
+        "4": null,
+        "5": null
+      },
+      "sourceRef": {
+        "document": "Programa Curricular de Educación Secundaria — MINEDU, 2016 (R.M. N.° 649-2016-MINEDU)",
+        "pdfPages": [
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42
+        ]
+      },
+      "verificationStatus": "label-extracted-pending-visual-audit",
+      "extractionNotes": "Nombre normalizado en primera pasada OCR; capacidades, estándares y desempeños pendientes de transcripción y cotejo visual."
+    },
+    {
+      "id": "CONVIVE_PARTICIPA_DEMOCRATICAMENTE",
+      "areaId": "desarrollo-personal-ciudadania-y-civica",
+      "areaName": "Desarrollo Personal, Ciudadanía y Cívica",
+      "name": "Convive y participa democráticamente en la búsqueda del bien común",
+      "cycle": null,
+      "grades": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "capacities": [],
+      "standardsByCycle": {
+        "VI": null,
+        "VII": null
+      },
+      "performancesByGrade": {
+        "1": null,
+        "2": null,
+        "3": null,
+        "4": null,
+        "5": null
+      },
+      "sourceRef": {
+        "document": "Programa Curricular de Educación Secundaria — MINEDU, 2016 (R.M. N.° 649-2016-MINEDU)",
+        "pdfPages": [
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42
+        ]
+      },
+      "verificationStatus": "label-extracted-pending-visual-audit",
+      "extractionNotes": "Nombre normalizado en primera pasada OCR; capacidades, estándares y desempeños pendientes de transcripción y cotejo visual."
+    },
+    {
+      "id": "CONSTRUYE_INTERPRETACIONES_HISTORICAS",
+      "areaId": "ciencias-sociales",
+      "areaName": "Ciencias Sociales",
+      "name": "Construye interpretaciones históricas",
+      "cycle": null,
+      "grades": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "capacities": [],
+      "standardsByCycle": {
+        "VI": null,
+        "VII": null
+      },
+      "performancesByGrade": {
+        "1": null,
+        "2": null,
+        "3": null,
+        "4": null,
+        "5": null
+      },
+      "sourceRef": {
+        "document": "Programa Curricular de Educación Secundaria — MINEDU, 2016 (R.M. N.° 649-2016-MINEDU)",
+        "pdfPages": [
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50,
+          51,
+          52,
+          53,
+          54,
+          55,
+          56,
+          57,
+          58,
+          59,
+          60
+        ]
+      },
+      "verificationStatus": "label-extracted-pending-visual-audit",
+      "extractionNotes": "Nombre normalizado en primera pasada OCR; capacidades, estándares y desempeños pendientes de transcripción y cotejo visual."
+    },
+    {
+      "id": "GESTIONA_ESPACIO_AMBIENTE",
+      "areaId": "ciencias-sociales",
+      "areaName": "Ciencias Sociales",
+      "name": "Gestiona responsablemente el espacio y el ambiente",
+      "cycle": null,
+      "grades": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "capacities": [],
+      "standardsByCycle": {
+        "VI": null,
+        "VII": null
+      },
+      "performancesByGrade": {
+        "1": null,
+        "2": null,
+        "3": null,
+        "4": null,
+        "5": null
+      },
+      "sourceRef": {
+        "document": "Programa Curricular de Educación Secundaria — MINEDU, 2016 (R.M. N.° 649-2016-MINEDU)",
+        "pdfPages": [
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50,
+          51,
+          52,
+          53,
+          54,
+          55,
+          56,
+          57,
+          58,
+          59,
+          60
+        ]
+      },
+      "verificationStatus": "label-extracted-pending-visual-audit",
+      "extractionNotes": "Nombre normalizado en primera pasada OCR; capacidades, estándares y desempeños pendientes de transcripción y cotejo visual."
+    },
+    {
+      "id": "GESTIONA_RECURSOS_ECONOMICOS",
+      "areaId": "ciencias-sociales",
+      "areaName": "Ciencias Sociales",
+      "name": "Gestiona responsablemente los recursos económicos",
+      "cycle": null,
+      "grades": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "capacities": [],
+      "standardsByCycle": {
+        "VI": null,
+        "VII": null
+      },
+      "performancesByGrade": {
+        "1": null,
+        "2": null,
+        "3": null,
+        "4": null,
+        "5": null
+      },
+      "sourceRef": {
+        "document": "Programa Curricular de Educación Secundaria — MINEDU, 2016 (R.M. N.° 649-2016-MINEDU)",
+        "pdfPages": [
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50,
+          51,
+          52,
+          53,
+          54,
+          55,
+          56,
+          57,
+          58,
+          59,
+          60
+        ]
+      },
+      "verificationStatus": "label-extracted-pending-visual-audit",
+      "extractionNotes": "Nombre normalizado en primera pasada OCR; capacidades, estándares y desempeños pendientes de transcripción y cotejo visual."
+    },
+    {
+      "id": "SE_DESENVUELVE_MOTRICIDAD",
+      "areaId": "educacion-fisica",
+      "areaName": "Educación Física",
+      "name": "Se desenvuelve de manera autónoma a través de su motricidad",
+      "cycle": null,
+      "grades": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "capacities": [],
+      "standardsByCycle": {
+        "VI": null,
+        "VII": null
+      },
+      "performancesByGrade": {
+        "1": null,
+        "2": null,
+        "3": null,
+        "4": null,
+        "5": null
+      },
+      "sourceRef": {
+        "document": "Programa Curricular de Educación Secundaria — MINEDU, 2016 (R.M. N.° 649-2016-MINEDU)",
+        "pdfPages": [
+          61,
+          62,
+          63,
+          64,
+          65,
+          66,
+          67,
+          68,
+          69,
+          70,
+          71,
+          72,
+          73,
+          74,
+          75,
+          76,
+          77
+        ]
+      },
+      "verificationStatus": "label-extracted-pending-visual-audit",
+      "extractionNotes": "Nombre normalizado en primera pasada OCR; capacidades, estándares y desempeños pendientes de transcripción y cotejo visual."
+    },
+    {
+      "id": "ASUME_VIDA_SALUDABLE",
+      "areaId": "educacion-fisica",
+      "areaName": "Educación Física",
+      "name": "Asume una vida saludable",
+      "cycle": null,
+      "grades": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "capacities": [],
+      "standardsByCycle": {
+        "VI": null,
+        "VII": null
+      },
+      "performancesByGrade": {
+        "1": null,
+        "2": null,
+        "3": null,
+        "4": null,
+        "5": null
+      },
+      "sourceRef": {
+        "document": "Programa Curricular de Educación Secundaria — MINEDU, 2016 (R.M. N.° 649-2016-MINEDU)",
+        "pdfPages": [
+          61,
+          62,
+          63,
+          64,
+          65,
+          66,
+          67,
+          68,
+          69,
+          70,
+          71,
+          72,
+          73,
+          74,
+          75,
+          76,
+          77
+        ]
+      },
+      "verificationStatus": "label-extracted-pending-visual-audit",
+      "extractionNotes": "Nombre normalizado en primera pasada OCR; capacidades, estándares y desempeños pendientes de transcripción y cotejo visual."
+    },
+    {
+      "id": "INTERACTUA_HABILIDADES_SOCIOMOTRICES",
+      "areaId": "educacion-fisica",
+      "areaName": "Educación Física",
+      "name": "Interactúa a través de sus habilidades sociomotrices",
+      "cycle": null,
+      "grades": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "capacities": [],
+      "standardsByCycle": {
+        "VI": null,
+        "VII": null
+      },
+      "performancesByGrade": {
+        "1": null,
+        "2": null,
+        "3": null,
+        "4": null,
+        "5": null
+      },
+      "sourceRef": {
+        "document": "Programa Curricular de Educación Secundaria — MINEDU, 2016 (R.M. N.° 649-2016-MINEDU)",
+        "pdfPages": [
+          61,
+          62,
+          63,
+          64,
+          65,
+          66,
+          67,
+          68,
+          69,
+          70,
+          71,
+          72,
+          73,
+          74,
+          75,
+          76,
+          77
+        ]
+      },
+      "verificationStatus": "label-extracted-pending-visual-audit",
+      "extractionNotes": "Nombre normalizado en primera pasada OCR; capacidades, estándares y desempeños pendientes de transcripción y cotejo visual."
+    },
+    {
+      "id": "APRECIA_MANIFESTACIONES_ARTISTICO_CULTURALES",
+      "areaId": "arte-y-cultura",
+      "areaName": "Arte y Cultura",
+      "name": "Aprecia de manera crítica manifestaciones artístico-culturales",
+      "cycle": null,
+      "grades": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "capacities": [],
+      "standardsByCycle": {
+        "VI": null,
+        "VII": null
+      },
+      "performancesByGrade": {
+        "1": null,
+        "2": null,
+        "3": null,
+        "4": null,
+        "5": null
+      },
+      "sourceRef": {
+        "document": "Programa Curricular de Educación Secundaria — MINEDU, 2016 (R.M. N.° 649-2016-MINEDU)",
+        "pdfPages": [
+          78,
+          79,
+          80,
+          81,
+          82,
+          83,
+          84,
+          85,
+          86,
+          87,
+          88,
+          89
+        ]
+      },
+      "verificationStatus": "label-extracted-pending-visual-audit",
+      "extractionNotes": "Nombre normalizado en primera pasada OCR; capacidades, estándares y desempeños pendientes de transcripción y cotejo visual."
+    },
+    {
+      "id": "CREA_PROYECTOS_LENGUAJES_ARTISTICOS",
+      "areaId": "arte-y-cultura",
+      "areaName": "Arte y Cultura",
+      "name": "Crea proyectos desde los lenguajes artísticos",
+      "cycle": null,
+      "grades": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "capacities": [],
+      "standardsByCycle": {
+        "VI": null,
+        "VII": null
+      },
+      "performancesByGrade": {
+        "1": null,
+        "2": null,
+        "3": null,
+        "4": null,
+        "5": null
+      },
+      "sourceRef": {
+        "document": "Programa Curricular de Educación Secundaria — MINEDU, 2016 (R.M. N.° 649-2016-MINEDU)",
+        "pdfPages": [
+          78,
+          79,
+          80,
+          81,
+          82,
+          83,
+          84,
+          85,
+          86,
+          87,
+          88,
+          89
+        ]
+      },
+      "verificationStatus": "label-extracted-pending-visual-audit",
+      "extractionNotes": "Nombre normalizado en primera pasada OCR; capacidades, estándares y desempeños pendientes de transcripción y cotejo visual."
+    },
+    {
+      "id": "SE_COMUNICA_ORALMENTE",
+      "areaId": "comunicacion",
+      "areaName": "Comunicación",
+      "name": "Se comunica oralmente",
+      "cycle": null,
+      "grades": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "capacities": [],
+      "standardsByCycle": {
+        "VI": null,
+        "VII": null
+      },
+      "performancesByGrade": {
+        "1": null,
+        "2": null,
+        "3": null,
+        "4": null,
+        "5": null
+      },
+      "sourceRef": {
+        "document": "Programa Curricular de Educación Secundaria — MINEDU, 2016 (R.M. N.° 649-2016-MINEDU)",
+        "pdfPages": [
+          90,
+          91,
+          92,
+          93,
+          94,
+          95,
+          96,
+          97,
+          98,
+          99,
+          100,
+          101,
+          102,
+          103,
+          104,
+          105,
+          106,
+          107,
+          108
+        ]
+      },
+      "verificationStatus": "label-extracted-pending-visual-audit",
+      "extractionNotes": "Nombre normalizado en primera pasada OCR; capacidades, estándares y desempeños pendientes de transcripción y cotejo visual."
+    },
+    {
+      "id": "LEE_DIVERSOS_TEXTOS",
+      "areaId": "comunicacion",
+      "areaName": "Comunicación",
+      "name": "Lee diversos tipos de textos escritos",
+      "cycle": null,
+      "grades": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "capacities": [],
+      "standardsByCycle": {
+        "VI": null,
+        "VII": null
+      },
+      "performancesByGrade": {
+        "1": null,
+        "2": null,
+        "3": null,
+        "4": null,
+        "5": null
+      },
+      "sourceRef": {
+        "document": "Programa Curricular de Educación Secundaria — MINEDU, 2016 (R.M. N.° 649-2016-MINEDU)",
+        "pdfPages": [
+          90,
+          91,
+          92,
+          93,
+          94,
+          95,
+          96,
+          97,
+          98,
+          99,
+          100,
+          101,
+          102,
+          103,
+          104,
+          105,
+          106,
+          107,
+          108
+        ]
+      },
+      "verificationStatus": "label-extracted-pending-visual-audit",
+      "extractionNotes": "Nombre normalizado en primera pasada OCR; capacidades, estándares y desempeños pendientes de transcripción y cotejo visual."
+    },
+    {
+      "id": "ESCRIBE_DIVERSOS_TEXTOS",
+      "areaId": "comunicacion",
+      "areaName": "Comunicación",
+      "name": "Escribe diversos tipos de textos",
+      "cycle": null,
+      "grades": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "capacities": [],
+      "standardsByCycle": {
+        "VI": null,
+        "VII": null
+      },
+      "performancesByGrade": {
+        "1": null,
+        "2": null,
+        "3": null,
+        "4": null,
+        "5": null
+      },
+      "sourceRef": {
+        "document": "Programa Curricular de Educación Secundaria — MINEDU, 2016 (R.M. N.° 649-2016-MINEDU)",
+        "pdfPages": [
+          90,
+          91,
+          92,
+          93,
+          94,
+          95,
+          96,
+          97,
+          98,
+          99,
+          100,
+          101,
+          102,
+          103,
+          104,
+          105,
+          106,
+          107,
+          108
+        ]
+      },
+      "verificationStatus": "label-extracted-pending-visual-audit",
+      "extractionNotes": "Nombre normalizado en primera pasada OCR; capacidades, estándares y desempeños pendientes de transcripción y cotejo visual."
+    },
+    {
+      "id": "SE_COMUNICA_ORALMENTE_C2L",
+      "areaId": "castellano-como-segunda-lengua",
+      "areaName": "Castellano como Segunda Lengua",
+      "name": "Se comunica oralmente en castellano como segunda lengua",
+      "cycle": null,
+      "grades": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "capacities": [],
+      "standardsByCycle": {
+        "VI": null,
+        "VII": null
+      },
+      "performancesByGrade": {
+        "1": null,
+        "2": null,
+        "3": null,
+        "4": null,
+        "5": null
+      },
+      "sourceRef": {
+        "document": "Programa Curricular de Educación Secundaria — MINEDU, 2016 (R.M. N.° 649-2016-MINEDU)",
+        "pdfPages": [
+          109,
+          110,
+          111,
+          112,
+          113,
+          114,
+          115,
+          116,
+          117,
+          118,
+          119,
+          120,
+          121,
+          122,
+          123,
+          124,
+          125,
+          126,
+          127
+        ]
+      },
+      "verificationStatus": "label-extracted-pending-visual-audit",
+      "extractionNotes": "Nombre normalizado en primera pasada OCR; capacidades, estándares y desempeños pendientes de transcripción y cotejo visual."
+    },
+    {
+      "id": "LEE_DIVERSOS_TEXTOS_C2L",
+      "areaId": "castellano-como-segunda-lengua",
+      "areaName": "Castellano como Segunda Lengua",
+      "name": "Lee diversos tipos de textos escritos en castellano como segunda lengua",
+      "cycle": null,
+      "grades": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "capacities": [],
+      "standardsByCycle": {
+        "VI": null,
+        "VII": null
+      },
+      "performancesByGrade": {
+        "1": null,
+        "2": null,
+        "3": null,
+        "4": null,
+        "5": null
+      },
+      "sourceRef": {
+        "document": "Programa Curricular de Educación Secundaria — MINEDU, 2016 (R.M. N.° 649-2016-MINEDU)",
+        "pdfPages": [
+          109,
+          110,
+          111,
+          112,
+          113,
+          114,
+          115,
+          116,
+          117,
+          118,
+          119,
+          120,
+          121,
+          122,
+          123,
+          124,
+          125,
+          126,
+          127
+        ]
+      },
+      "verificationStatus": "label-extracted-pending-visual-audit",
+      "extractionNotes": "Nombre normalizado en primera pasada OCR; capacidades, estándares y desempeños pendientes de transcripción y cotejo visual."
+    },
+    {
+      "id": "ESCRIBE_DIVERSOS_TEXTOS_C2L",
+      "areaId": "castellano-como-segunda-lengua",
+      "areaName": "Castellano como Segunda Lengua",
+      "name": "Escribe diversos tipos de textos en castellano como segunda lengua",
+      "cycle": null,
+      "grades": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "capacities": [],
+      "standardsByCycle": {
+        "VI": null,
+        "VII": null
+      },
+      "performancesByGrade": {
+        "1": null,
+        "2": null,
+        "3": null,
+        "4": null,
+        "5": null
+      },
+      "sourceRef": {
+        "document": "Programa Curricular de Educación Secundaria — MINEDU, 2016 (R.M. N.° 649-2016-MINEDU)",
+        "pdfPages": [
+          109,
+          110,
+          111,
+          112,
+          113,
+          114,
+          115,
+          116,
+          117,
+          118,
+          119,
+          120,
+          121,
+          122,
+          123,
+          124,
+          125,
+          126,
+          127
+        ]
+      },
+      "verificationStatus": "label-extracted-pending-visual-audit",
+      "extractionNotes": "Nombre normalizado en primera pasada OCR; capacidades, estándares y desempeños pendientes de transcripción y cotejo visual."
+    },
+    {
+      "id": "SE_COMUNICA_ORALMENTE_INGLES",
+      "areaId": "ingles-como-lengua-extranjera",
+      "areaName": "Inglés como Lengua Extranjera",
+      "name": "Se comunica oralmente en inglés como lengua extranjera",
+      "cycle": null,
+      "grades": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "capacities": [],
+      "standardsByCycle": {
+        "VI": null,
+        "VII": null
+      },
+      "performancesByGrade": {
+        "1": null,
+        "2": null,
+        "3": null,
+        "4": null,
+        "5": null
+      },
+      "sourceRef": {
+        "document": "Programa Curricular de Educación Secundaria — MINEDU, 2016 (R.M. N.° 649-2016-MINEDU)",
+        "pdfPages": [
+          128,
+          129,
+          130,
+          131,
+          132,
+          133,
+          134,
+          135,
+          136,
+          137,
+          138,
+          139,
+          140,
+          141,
+          142,
+          143,
+          144,
+          145,
+          146
+        ]
+      },
+      "verificationStatus": "label-extracted-pending-visual-audit",
+      "extractionNotes": "Nombre normalizado en primera pasada OCR; capacidades, estándares y desempeños pendientes de transcripción y cotejo visual."
+    },
+    {
+      "id": "LEE_DIVERSOS_TEXTOS_INGLES",
+      "areaId": "ingles-como-lengua-extranjera",
+      "areaName": "Inglés como Lengua Extranjera",
+      "name": "Lee diversos tipos de textos escritos en inglés como lengua extranjera",
+      "cycle": null,
+      "grades": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "capacities": [],
+      "standardsByCycle": {
+        "VI": null,
+        "VII": null
+      },
+      "performancesByGrade": {
+        "1": null,
+        "2": null,
+        "3": null,
+        "4": null,
+        "5": null
+      },
+      "sourceRef": {
+        "document": "Programa Curricular de Educación Secundaria — MINEDU, 2016 (R.M. N.° 649-2016-MINEDU)",
+        "pdfPages": [
+          128,
+          129,
+          130,
+          131,
+          132,
+          133,
+          134,
+          135,
+          136,
+          137,
+          138,
+          139,
+          140,
+          141,
+          142,
+          143,
+          144,
+          145,
+          146
+        ]
+      },
+      "verificationStatus": "label-extracted-pending-visual-audit",
+      "extractionNotes": "Nombre normalizado en primera pasada OCR; capacidades, estándares y desempeños pendientes de transcripción y cotejo visual."
+    },
+    {
+      "id": "ESCRIBE_DIVERSOS_TEXTOS_INGLES",
+      "areaId": "ingles-como-lengua-extranjera",
+      "areaName": "Inglés como Lengua Extranjera",
+      "name": "Escribe diversos tipos de textos en inglés como lengua extranjera",
+      "cycle": null,
+      "grades": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "capacities": [],
+      "standardsByCycle": {
+        "VI": null,
+        "VII": null
+      },
+      "performancesByGrade": {
+        "1": null,
+        "2": null,
+        "3": null,
+        "4": null,
+        "5": null
+      },
+      "sourceRef": {
+        "document": "Programa Curricular de Educación Secundaria — MINEDU, 2016 (R.M. N.° 649-2016-MINEDU)",
+        "pdfPages": [
+          128,
+          129,
+          130,
+          131,
+          132,
+          133,
+          134,
+          135,
+          136,
+          137,
+          138,
+          139,
+          140,
+          141,
+          142,
+          143,
+          144,
+          145,
+          146
+        ]
+      },
+      "verificationStatus": "label-extracted-pending-visual-audit",
+      "extractionNotes": "Nombre normalizado en primera pasada OCR; capacidades, estándares y desempeños pendientes de transcripción y cotejo visual."
+    },
+    {
+      "id": "RESUELVE_PROBLEMAS_CANTIDAD",
+      "areaId": "matematica",
+      "areaName": "Matemática",
+      "name": "Resuelve problemas de cantidad",
+      "cycle": null,
+      "grades": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "capacities": [],
+      "standardsByCycle": {
+        "VI": null,
+        "VII": null
+      },
+      "performancesByGrade": {
+        "1": null,
+        "2": null,
+        "3": null,
+        "4": null,
+        "5": null
+      },
+      "sourceRef": {
+        "document": "Programa Curricular de Educación Secundaria — MINEDU, 2016 (R.M. N.° 649-2016-MINEDU)",
+        "pdfPages": [
+          147,
+          148,
+          149,
+          150,
+          151,
+          152,
+          153,
+          154,
+          155,
+          156,
+          157,
+          158,
+          159,
+          160,
+          161,
+          162,
+          163,
+          164,
+          165,
+          166,
+          167,
+          168,
+          169,
+          170,
+          171,
+          172,
+          173,
+          174,
+          175,
+          176
+        ]
+      },
+      "verificationStatus": "label-extracted-pending-visual-audit",
+      "extractionNotes": "Nombre normalizado en primera pasada OCR; capacidades, estándares y desempeños pendientes de transcripción y cotejo visual."
+    },
+    {
+      "id": "RESUELVE_PROBLEMAS_REGULARIDAD",
+      "areaId": "matematica",
+      "areaName": "Matemática",
+      "name": "Resuelve problemas de regularidad, equivalencia y cambio",
+      "cycle": null,
+      "grades": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "capacities": [],
+      "standardsByCycle": {
+        "VI": null,
+        "VII": null
+      },
+      "performancesByGrade": {
+        "1": null,
+        "2": null,
+        "3": null,
+        "4": null,
+        "5": null
+      },
+      "sourceRef": {
+        "document": "Programa Curricular de Educación Secundaria — MINEDU, 2016 (R.M. N.° 649-2016-MINEDU)",
+        "pdfPages": [
+          147,
+          148,
+          149,
+          150,
+          151,
+          152,
+          153,
+          154,
+          155,
+          156,
+          157,
+          158,
+          159,
+          160,
+          161,
+          162,
+          163,
+          164,
+          165,
+          166,
+          167,
+          168,
+          169,
+          170,
+          171,
+          172,
+          173,
+          174,
+          175,
+          176
+        ]
+      },
+      "verificationStatus": "label-extracted-pending-visual-audit",
+      "extractionNotes": "Nombre normalizado en primera pasada OCR; capacidades, estándares y desempeños pendientes de transcripción y cotejo visual."
+    },
+    {
+      "id": "RESUELVE_PROBLEMAS_FORMA",
+      "areaId": "matematica",
+      "areaName": "Matemática",
+      "name": "Resuelve problemas de forma, movimiento y localización",
+      "cycle": null,
+      "grades": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "capacities": [],
+      "standardsByCycle": {
+        "VI": null,
+        "VII": null
+      },
+      "performancesByGrade": {
+        "1": null,
+        "2": null,
+        "3": null,
+        "4": null,
+        "5": null
+      },
+      "sourceRef": {
+        "document": "Programa Curricular de Educación Secundaria — MINEDU, 2016 (R.M. N.° 649-2016-MINEDU)",
+        "pdfPages": [
+          147,
+          148,
+          149,
+          150,
+          151,
+          152,
+          153,
+          154,
+          155,
+          156,
+          157,
+          158,
+          159,
+          160,
+          161,
+          162,
+          163,
+          164,
+          165,
+          166,
+          167,
+          168,
+          169,
+          170,
+          171,
+          172,
+          173,
+          174,
+          175,
+          176
+        ]
+      },
+      "verificationStatus": "label-extracted-pending-visual-audit",
+      "extractionNotes": "Nombre normalizado en primera pasada OCR; capacidades, estándares y desempeños pendientes de transcripción y cotejo visual."
+    },
+    {
+      "id": "RESUELVE_PROBLEMAS_DATOS",
+      "areaId": "matematica",
+      "areaName": "Matemática",
+      "name": "Resuelve problemas de gestión de datos e incertidumbre",
+      "cycle": null,
+      "grades": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "capacities": [],
+      "standardsByCycle": {
+        "VI": null,
+        "VII": null
+      },
+      "performancesByGrade": {
+        "1": null,
+        "2": null,
+        "3": null,
+        "4": null,
+        "5": null
+      },
+      "sourceRef": {
+        "document": "Programa Curricular de Educación Secundaria — MINEDU, 2016 (R.M. N.° 649-2016-MINEDU)",
+        "pdfPages": [
+          147,
+          148,
+          149,
+          150,
+          151,
+          152,
+          153,
+          154,
+          155,
+          156,
+          157,
+          158,
+          159,
+          160,
+          161,
+          162,
+          163,
+          164,
+          165,
+          166,
+          167,
+          168,
+          169,
+          170,
+          171,
+          172,
+          173,
+          174,
+          175,
+          176
+        ]
+      },
+      "verificationStatus": "label-extracted-pending-visual-audit",
+      "extractionNotes": "Nombre normalizado en primera pasada OCR; capacidades, estándares y desempeños pendientes de transcripción y cotejo visual."
+    },
+    {
+      "id": "INDAGA_METODOS_CIENTIFICOS",
+      "areaId": "ciencia-y-tecnologia",
+      "areaName": "Ciencia y Tecnología",
+      "name": "Indaga mediante métodos científicos para construir conocimientos",
+      "cycle": null,
+      "grades": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "capacities": [],
+      "standardsByCycle": {
+        "VI": null,
+        "VII": null
+      },
+      "performancesByGrade": {
+        "1": null,
+        "2": null,
+        "3": null,
+        "4": null,
+        "5": null
+      },
+      "sourceRef": {
+        "document": "Programa Curricular de Educación Secundaria — MINEDU, 2016 (R.M. N.° 649-2016-MINEDU)",
+        "pdfPages": [
+          177,
+          178,
+          179,
+          180,
+          181,
+          182,
+          183,
+          184,
+          185,
+          186,
+          187,
+          188,
+          189,
+          190,
+          191,
+          192,
+          193,
+          194
+        ]
+      },
+      "verificationStatus": "label-extracted-pending-visual-audit",
+      "extractionNotes": "Nombre normalizado en primera pasada OCR; capacidades, estándares y desempeños pendientes de transcripción y cotejo visual."
+    },
+    {
+      "id": "EXPLICA_MUNDO_FISICO",
+      "areaId": "ciencia-y-tecnologia",
+      "areaName": "Ciencia y Tecnología",
+      "name": "Explica el mundo físico basándose en conocimientos sobre los seres vivos, materia y energía, biodiversidad, Tierra y universo",
+      "cycle": null,
+      "grades": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "capacities": [],
+      "standardsByCycle": {
+        "VI": null,
+        "VII": null
+      },
+      "performancesByGrade": {
+        "1": null,
+        "2": null,
+        "3": null,
+        "4": null,
+        "5": null
+      },
+      "sourceRef": {
+        "document": "Programa Curricular de Educación Secundaria — MINEDU, 2016 (R.M. N.° 649-2016-MINEDU)",
+        "pdfPages": [
+          177,
+          178,
+          179,
+          180,
+          181,
+          182,
+          183,
+          184,
+          185,
+          186,
+          187,
+          188,
+          189,
+          190,
+          191,
+          192,
+          193,
+          194
+        ]
+      },
+      "verificationStatus": "label-extracted-pending-visual-audit",
+      "extractionNotes": "Nombre normalizado en primera pasada OCR; capacidades, estándares y desempeños pendientes de transcripción y cotejo visual."
+    },
+    {
+      "id": "DISEÑA_SOLUCIONES_TECNOLOGICAS",
+      "areaId": "ciencia-y-tecnologia",
+      "areaName": "Ciencia y Tecnología",
+      "name": "Diseña y construye soluciones tecnológicas para resolver problemas de su entorno",
+      "cycle": null,
+      "grades": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "capacities": [],
+      "standardsByCycle": {
+        "VI": null,
+        "VII": null
+      },
+      "performancesByGrade": {
+        "1": null,
+        "2": null,
+        "3": null,
+        "4": null,
+        "5": null
+      },
+      "sourceRef": {
+        "document": "Programa Curricular de Educación Secundaria — MINEDU, 2016 (R.M. N.° 649-2016-MINEDU)",
+        "pdfPages": [
+          177,
+          178,
+          179,
+          180,
+          181,
+          182,
+          183,
+          184,
+          185,
+          186,
+          187,
+          188,
+          189,
+          190,
+          191,
+          192,
+          193,
+          194
+        ]
+      },
+      "verificationStatus": "label-extracted-pending-visual-audit",
+      "extractionNotes": "Nombre normalizado en primera pasada OCR; capacidades, estándares y desempeños pendientes de transcripción y cotejo visual."
+    },
+    {
+      "id": "GESTIONA_PROYECTOS_EMPRENDIMIENTO",
+      "areaId": "educacion-para-el-trabajo",
+      "areaName": "Educación para el Trabajo",
+      "name": "Gestiona proyectos de emprendimiento económico o social",
+      "cycle": null,
+      "grades": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "capacities": [],
+      "standardsByCycle": {
+        "VI": null,
+        "VII": null
+      },
+      "performancesByGrade": {
+        "1": null,
+        "2": null,
+        "3": null,
+        "4": null,
+        "5": null
+      },
+      "sourceRef": {
+        "document": "Programa Curricular de Educación Secundaria — MINEDU, 2016 (R.M. N.° 649-2016-MINEDU)",
+        "pdfPages": [
+          195,
+          196,
+          197,
+          198,
+          199,
+          200,
+          201
+        ]
+      },
+      "verificationStatus": "label-extracted-pending-visual-audit",
+      "extractionNotes": "Nombre normalizado en primera pasada OCR; capacidades, estándares y desempeños pendientes de transcripción y cotejo visual."
+    },
+    {
+      "id": "CONSTRUYE_IDENTIDAD_PERSONA_HUMANA",
+      "areaId": "educacion-religiosa",
+      "areaName": "Educación Religiosa",
+      "name": "Construye su identidad como persona humana, amada por Dios, digna, libre y trascendente, comprendiendo la doctrina de su propia religión, abierto al diálogo con las que le son cercanas",
+      "cycle": null,
+      "grades": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "capacities": [],
+      "standardsByCycle": {
+        "VI": null,
+        "VII": null
+      },
+      "performancesByGrade": {
+        "1": null,
+        "2": null,
+        "3": null,
+        "4": null,
+        "5": null
+      },
+      "sourceRef": {
+        "document": "Programa Curricular de Educación Secundaria — MINEDU, 2016 (R.M. N.° 649-2016-MINEDU)",
+        "pdfPages": [
+          202,
+          203,
+          204,
+          205,
+          206,
+          207,
+          208,
+          209,
+          210,
+          211,
+          212,
+          213
+        ]
+      },
+      "verificationStatus": "label-extracted-pending-visual-audit",
+      "extractionNotes": "Nombre normalizado en primera pasada OCR; capacidades, estándares y desempeños pendientes de transcripción y cotejo visual."
+    },
+    {
+      "id": "ASUME_EXPERIENCIA_ENCUENTRO_DIos",
+      "areaId": "educacion-religiosa",
+      "areaName": "Educación Religiosa",
+      "name": "Asume la experiencia del encuentro personal y comunitario con Dios en su proyecto de vida en coherencia con su creencia religiosa",
+      "cycle": null,
+      "grades": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "capacities": [],
+      "standardsByCycle": {
+        "VI": null,
+        "VII": null
+      },
+      "performancesByGrade": {
+        "1": null,
+        "2": null,
+        "3": null,
+        "4": null,
+        "5": null
+      },
+      "sourceRef": {
+        "document": "Programa Curricular de Educación Secundaria — MINEDU, 2016 (R.M. N.° 649-2016-MINEDU)",
+        "pdfPages": [
+          202,
+          203,
+          204,
+          205,
+          206,
+          207,
+          208,
+          209,
+          210,
+          211,
+          212,
+          213
+        ]
+      },
+      "verificationStatus": "label-extracted-pending-visual-audit",
+      "extractionNotes": "Nombre normalizado en primera pasada OCR; capacidades, estándares y desempeños pendientes de transcripción y cotejo visual."
+    }
+  ],
+  "transversalCompetencies": [
+    {
+      "id": "SE_DESENVUELVE_ENTORNOS_VIRTUALES_TIC",
+      "areaId": null,
+      "areaName": null,
+      "name": "Se desenvuelve en entornos virtuales generados por las TIC",
+      "cycle": null,
+      "grades": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "capacities": [],
+      "standardsByCycle": {
+        "VI": null,
+        "VII": null
+      },
+      "performancesByGrade": {
+        "1": null,
+        "2": null,
+        "3": null,
+        "4": null,
+        "5": null
+      },
+      "sourceRef": {
+        "document": "Programa Curricular de Educación Secundaria — MINEDU, 2016 (R.M. N.° 649-2016-MINEDU)",
+        "pdfPages": [
+          214,
+          215,
+          216,
+          217,
+          218,
+          219
+        ]
+      },
+      "verificationStatus": "label-extracted-pending-visual-audit",
+      "isTransversal": true
+    },
+    {
+      "id": "GESTIONA_APRENDIZAJE_AUTONOMA",
+      "areaId": null,
+      "areaName": null,
+      "name": "Gestiona su aprendizaje de manera autónoma",
+      "cycle": null,
+      "grades": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "capacities": [],
+      "standardsByCycle": {
+        "VI": null,
+        "VII": null
+      },
+      "performancesByGrade": {
+        "1": null,
+        "2": null,
+        "3": null,
+        "4": null,
+        "5": null
+      },
+      "sourceRef": {
+        "document": "Programa Curricular de Educación Secundaria — MINEDU, 2016 (R.M. N.° 649-2016-MINEDU)",
+        "pdfPages": [
+          220,
+          221,
+          222,
+          223,
+          224
+        ]
+      },
+      "verificationStatus": "label-extracted-pending-visual-audit",
+      "isTransversal": true
+    }
+  ],
+  "source": {
+    "title": "Programa Curricular de Educación Secundaria — MINEDU, 2016 (R.M. N.° 649-2016-MINEDU)",
+    "pdfFile": "programa-curricular-educacion-secundaria(1).pdf",
+    "totalPages": 259,
+    "cycles": {
+      "VI": [
+        1,
+        2
+      ],
+      "VII": [
+        3,
+        4,
+        5
+      ]
+    }
+  },
+  "status": "incomplete-not-production-verified",
+  "isReady": false
 }

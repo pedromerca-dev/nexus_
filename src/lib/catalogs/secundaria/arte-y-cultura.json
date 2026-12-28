@@ -3,7 +3,108 @@
   "areaId": "arte-y-cultura",
   "areaName": "Arte y Cultura",
   "sourceSection": "6.4",
-  "status": "pending-extraction",
-  "competencies": [],
-  "auditNotes": "Pendiente extracción y verificación visual contra el PDF oficial."
+  "status": "labels-extracted-pending-visual-audit",
+  "sourceRef": {
+    "document": "Programa Curricular de Educación Secundaria — MINEDU, 2016 (R.M. N.° 649-2016-MINEDU)",
+    "pdfPages": [
+      78,
+      89
+    ]
+  },
+  "competencies": [
+    {
+      "id": "APRECIA_MANIFESTACIONES_ARTISTICO_CULTURALES",
+      "areaId": "arte-y-cultura",
+      "areaName": "Arte y Cultura",
+      "name": "Aprecia de manera crítica manifestaciones artístico-culturales",
+      "cycle": null,
+      "grades": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "capacities": [],
+      "standardsByCycle": {
+        "VI": null,
+        "VII": null
+      },
+      "performancesByGrade": {
+        "1": null,
+        "2": null,
+        "3": null,
+        "4": null,
+        "5": null
+      },
+      "sourceRef": {
+        "document": "Programa Curricular de Educación Secundaria — MINEDU, 2016 (R.M. N.° 649-2016-MINEDU)",
+        "pdfPages": [
+          78,
+          79,
+          80,
+          81,
+          82,
+          83,
+          84,
+          85,
+          86,
+          87,
+          88,
+          89
+        ]
+      },
+      "verificationStatus": "label-extracted-pending-visual-audit",
+      "extractionNotes": "Nombre normalizado en primera pasada OCR; capacidades, estándares y desempeños pendientes de transcripción y cotejo visual."
+    },
+    {
+      "id": "CREA_PROYECTOS_LENGUAJES_ARTISTICOS",
+      "areaId": "arte-y-cultura",
+      "areaName": "Arte y Cultura",
+      "name": "Crea proyectos desde los lenguajes artísticos",
+      "cycle": null,
+      "grades": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "capacities": [],
+      "standardsByCycle": {
+        "VI": null,
+        "VII": null
+      },
+      "performancesByGrade": {
+        "1": null,
+        "2": null,
+        "3": null,
+        "4": null,
+        "5": null
+      },
+      "sourceRef": {
+        "document": "Programa Curricular de Educación Secundaria — MINEDU, 2016 (R.M. N.° 649-2016-MINEDU)",
+        "pdfPages": [
+          78,
+          79,
+          80,
+          81,
+          82,
+          83,
+          84,
+          85,
+          86,
+          87,
+          88,
+          89
+        ]
+      },
+      "verificationStatus": "label-extracted-pending-visual-audit",
+      "extractionNotes": "Nombre normalizado en primera pasada OCR; capacidades, estándares y desempeños pendientes de transcripción y cotejo visual."
+    }
+  ],
+  "auditNotes": [
+    "Primera pasada OCR.",
+    "Capacidades, estándares y desempeños pendientes de extracción y cotejo visual."
+  ]
 }

@@ -3,7 +3,286 @@
   "areaId": "desarrollo-personal-ciudadania-y-civica",
   "areaName": "Desarrollo Personal, Ciudadanía y Cívica",
   "sourceSection": "6.1",
-  "status": "pending-extraction",
-  "competencies": [],
-  "auditNotes": "Pendiente extracción y verificación visual contra el PDF oficial."
+  "status": "partial-extraction-capacities-verified-standards-transcribed",
+  "sourceRef": {
+    "document": "Programa Curricular de Educación Secundaria — MINEDU, 2016 (R.M. N.° 649-2016-MINEDU)",
+    "pdfPages": [
+      31,
+      42
+    ]
+  },
+  "competencies": [
+    {
+      "id": "CONSTRUYE_SU_IDENTIDAD",
+      "areaId": "desarrollo-personal-ciudadania-y-civica",
+      "areaName": "Desarrollo Personal, Ciudadanía y Cívica",
+      "name": "Construye su identidad",
+      "cycle": null,
+      "grades": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "capacities": [
+        {
+          "id": "CONSTRUYE_SU_IDENTIDAD_CAP_01",
+          "name": "Se valora a sí mismo",
+          "description": "El estudiante reconoce sus características, cualidades, limitaciones y potencialidades que lo hacen ser quien es, que le permiten aceptarse, sentirse bien consigo mismo y ser capaz de asumir retos y alcanzar sus metas. Además, se reconoce como integrante de una colectividad sociocultural específica y tiene sentido de pertenencia a su familia, escuela, comunidad, país y mundo.",
+          "sourceRef": {
+            "document": "Programa Curricular de Educación Secundaria — MINEDU, 2016",
+            "pdfPages": [
+              33
+            ],
+            "printedPages": [
+              33
+            ]
+          }
+        },
+        {
+          "id": "CONSTRUYE_SU_IDENTIDAD_CAP_02",
+          "name": "Autorregula sus emociones",
+          "description": "Significa que el estudiante reconoce y toma conciencia de sus emociones, a fin de poder expresarlas de manera adecuada según el contexto, los patrones culturales diversos y las consecuencias que estas tienen para sí mismo y para los demás. Ello le permite regular su comportamiento, en favor de su bienestar y el de los demás.",
+          "sourceRef": {
+            "document": "Programa Curricular de Educación Secundaria — MINEDU, 2016",
+            "pdfPages": [
+              33
+            ],
+            "printedPages": [
+              33
+            ]
+          }
+        },
+        {
+          "id": "CONSTRUYE_SU_IDENTIDAD_CAP_03",
+          "name": "Reflexiona y argumenta éticamente",
+          "description": "Significa que el estudiante analice situaciones cotidianas para identificar los valores que están presentes en ellas y asumir una posición sustentada en argumentos razonados y en principios éticos. Implica también tomar conciencia de las propias decisiones y acciones, a partir de reflexionar sobre si estas responden a los principios éticos asumidos, y cómo los resultados y consecuencias influyen en sí mismos y en los demás.",
+          "sourceRef": {
+            "document": "Programa Curricular de Educación Secundaria — MINEDU, 2016",
+            "pdfPages": [
+              33
+            ],
+            "printedPages": [
+              33
+            ]
+          }
+        },
+        {
+          "id": "CONSTRUYE_SU_IDENTIDAD_CAP_04",
+          "name": "Vive su sexualidad de manera plena y responsable",
+          "description": "Es tomar conciencia de sí mismo como hombre o mujer, a partir del desarrollo de su imagen corporal, de su identidad sexual y de género, y mediante la exploración y valoración de su cuerpo. Supone establecer relaciones de igualdad entre mujeres y hombres, así como relaciones afectivas armoniosas y libres de violencia. También implica identificar y poner en práctica conductas de autocuidado frente a situaciones que ponen en riesgo su bienestar o que vulneran sus derechos sexuales y reproductivos.",
+          "sourceRef": {
+            "document": "Programa Curricular de Educación Secundaria — MINEDU, 2016",
+            "pdfPages": [
+              33
+            ],
+            "printedPages": [
+              33
+            ]
+          }
+        }
+      ],
+      "standardsByCycle": {
+        "VI": {
+          "description": "Construye su identidad al tomar conciencia de los aspectos que lo hacen único, cuando se reconoce a sí mismo a partir de sus características personales, culturales y sociales, y de sus logros, valorando el aporte de las familias en su formación personal. Se desenvuelve con agrado y confianza en diversos grupos. Selecciona y utiliza las estrategias más adecuadas para regular sus emociones y comportamiento, y comprende las razones de los comportamientos propios y de los otros. Argumenta su posición frente a situaciones de conflicto moral, considerando las intenciones de las personas involucradas, los principios éticos y las normas establecidas. Analiza las consecuencias de sus decisiones y se propone comportamientos en los que estén presentes criterios éticos. Se relaciona con igualdad o equidad y analiza críticamente situaciones de desigualdad de género en diferentes contextos. Demuestra respeto y cuidado por el otro en sus relaciones afectivas, y propone pautas para prevenir y protegerse de situaciones que afecten su integridad en relación a la salud sexual y reproductiva.",
+          "sourceRef": {
+            "document": "Programa Curricular de Educación Secundaria — MINEDU, 2016 (R.M. N.° 649-2016-MINEDU)",
+            "pdfPages": [
+              34
+            ],
+            "printedPages": [
+              34
+            ]
+          },
+          "verificationStatus": "visually-checked-against-page-image"
+        },
+        "VII": {
+          "description": "Construye su identidad al tomar conciencia de los aspectos que lo hacen único, cuando se reconoce a sí mismo y valora sus identidades*, sus logros y los cambios que se dan en su desarrollo. Se reconoce como parte de un mundo globalizado. Manifiesta sus emociones, sentimientos, logros e ideas distinguiendo el contexto y las personas, y comprendiendo sus causas y consecuencias. Asume una postura ética frente a una situación de conflicto moral, integrando en su argumentación principios éticos, los derechos fundamentales, la dignidad de todas las personas. Reflexiona sobre las consecuencias de sus decisiones. Se plantea comportamientos que incluyen elementos éticos de respeto a los derechos de los demás y de búsqueda de justicia teniendo en cuenta la responsabilidad de cada quien por sus acciones. Se relaciona con los demás bajo un marco de derechos, sin discriminar por género u orientación sexual y sin violencia. Desarrolla relaciones afectivas, de amistad o de pareja, basadas en la reciprocidad y el respeto. Identifica situaciones que vulneran los derechos sexuales y reproductivos y propone pautas para prevenirlas y protegerse frente a ellas.",
+          "sourceRef": {
+            "document": "Programa Curricular de Educación Secundaria — MINEDU, 2016 (R.M. N.° 649-2016-MINEDU)",
+            "pdfPages": [
+              34
+            ],
+            "printedPages": [
+              34
+            ]
+          },
+          "verificationStatus": "visually-checked-against-page-image"
+        }
+      },
+      "performancesByGrade": {
+        "1": null,
+        "2": null,
+        "3": null,
+        "4": null,
+        "5": null
+      },
+      "sourceRef": {
+        "document": "Programa Curricular de Educación Secundaria — MINEDU, 2016 (R.M. N.° 649-2016-MINEDU)",
+        "pdfPages": [
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42
+        ]
+      },
+      "verificationStatus": "capacities-visually-verified; cycle-standards-transcribed; grade-performances-pending",
+      "extractionNotes": "Capacidades y estándares VI/VII cotejados visualmente contra páginas impresas 33, 34 y 38, 39. Desempeños por grado aún pendientes."
+    },
+    {
+      "id": "CONVIVE_PARTICIPA_DEMOCRATICAMENTE",
+      "areaId": "desarrollo-personal-ciudadania-y-civica",
+      "areaName": "Desarrollo Personal, Ciudadanía y Cívica",
+      "name": "Convive y participa democráticamente en la búsqueda del bien común",
+      "cycle": null,
+      "grades": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "capacities": [
+        {
+          "id": "CONVIVE_PARTICIPA_DEMOCRATICAMENTE_CAP_01",
+          "name": "Interactúa con todas las personas",
+          "description": "Reconoce a todos como personas valiosas y con derechos, muestra preocupación por el otro, respeta las diferencias y se enriquece de ellas. Actúa frente a las distintas formas de discriminación (por género, fenotipo, origen étnico, lengua, discapacidad, orientación sexual, edad, nivel socioeconómico, entre otras) y reflexiona sobre las diversas situaciones que vulneran la convivencia democrática.",
+          "sourceRef": {
+            "document": "Programa Curricular de Educación Secundaria — MINEDU, 2016",
+            "pdfPages": [
+              38
+            ],
+            "printedPages": [
+              38
+            ]
+          }
+        },
+        {
+          "id": "CONVIVE_PARTICIPA_DEMOCRATICAMENTE_CAP_02",
+          "name": "Construye normas y asume acuerdos y leyes",
+          "description": "El estudiante participa en la construcción de normas, las respeta y evalúa en relación a los principios que las sustentan, así como cumple los acuerdos y las leyes, reconociendo la importancia de estas para la convivencia; para lo cual, maneja información y conceptos relacionados con la convivencia (como la equidad, el respeto y la libertad) y hace suyos los principios democráticos (la autofundación, la secularidad, la incertidumbre, la ética, la complejidad y lo público).",
+          "sourceRef": {
+            "document": "Programa Curricular de Educación Secundaria — MINEDU, 2016",
+            "pdfPages": [
+              38
+            ],
+            "printedPages": [
+              38
+            ]
+          }
+        },
+        {
+          "id": "CONVIVE_PARTICIPA_DEMOCRATICAMENTE_CAP_03",
+          "name": "Maneja conflictos de manera constructiva",
+          "description": "Es que el estudiante actúe con empatía y asertividad frente a ellos y ponga en práctica pautas y estrategias para resolverlos de manera pacífica y creativa, contribuyendo a construir comunidades democráticas; para lo cual parte de comprender el conflicto como inherente a las relaciones humanas, así como desarrollar criterios para evaluar situaciones en las que estos ocurren.",
+          "sourceRef": {
+            "document": "Programa Curricular de Educación Secundaria — MINEDU, 2016",
+            "pdfPages": [
+              38
+            ],
+            "printedPages": [
+              38
+            ]
+          }
+        },
+        {
+          "id": "CONVIVE_PARTICIPA_DEMOCRATICAMENTE_CAP_04",
+          "name": "Delibera sobre asuntos públicos",
+          "description": "Es que participe en un proceso de reflexión y diálogo sobre asuntos que involucran a todos, donde se plantean diversos puntos de vista y se busca llegar a consensos orientados al bien común. Supone construir una posición propia sobre dichos asuntos basándose en argumentos razonados, la institucionalidad, el Estado de derecho y los principios democráticos, así como valorar y contraponer las diversas posiciones.",
+          "sourceRef": {
+            "document": "Programa Curricular de Educación Secundaria — MINEDU, 2016",
+            "pdfPages": [
+              38
+            ],
+            "printedPages": [
+              38
+            ]
+          }
+        },
+        {
+          "id": "CONVIVE_PARTICIPA_DEMOCRATICAMENTE_CAP_05",
+          "name": "Participa en acciones que promueven el bienestar común",
+          "description": "Es que proponga y gestione iniciativas vinculadas con el interés común y con la promoción y defensa de los derechos humanos, tanto en la escuela como en la comunidad. Para ello, se apropia y utiliza canales y mecanismos de participación democrática.",
+          "sourceRef": {
+            "document": "Programa Curricular de Educación Secundaria — MINEDU, 2016",
+            "pdfPages": [
+              38
+            ],
+            "printedPages": [
+              38
+            ]
+          }
+        }
+      ],
+      "standardsByCycle": {
+        "VI": {
+          "description": "Convive y participa democráticamente cuando se relaciona con los demás, respetando las diferencias y los derechos de cada uno, cumpliendo sus deberes y buscando que otros también las cumplan. Se relaciona con personas de culturas distintas, respetando sus costumbres. Construye y evalúa de manera colectiva las normas de convivencia en el aula y en la escuela con base en principios democráticos. Ejerce el rol de mediador en su grupo haciendo uso de la negociación y el diálogo para el manejo de conflictos. Propone, planifica y ejecuta acciones de manera cooperativa, dirigidas a promover el bien común, la defensa de sus derechos y el cumplimiento de sus deberes como miembro de una comunidad. Delibera sobre asuntos públicos formulando preguntas sobre sus causas y consecuencias, analizando argumentos contrarios a los propios y argumentando su postura basándose en fuentes y en otras opiniones.",
+          "sourceRef": {
+            "document": "Programa Curricular de Educación Secundaria — MINEDU, 2016 (R.M. N.° 649-2016-MINEDU)",
+            "pdfPages": [
+              39
+            ],
+            "printedPages": [
+              39
+            ]
+          },
+          "verificationStatus": "transcribed-from-source-OCR-pending-final-visual-proofread"
+        },
+        "VII": {
+          "description": "Convive y participa democráticamente, relacionándose con los demás, respetando las diferencias y promoviendo los derechos de todos, así como cumpliendo sus deberes y evaluando sus consecuencias. Se relaciona con personas de diferentes culturas respetando sus costumbres y creencias. Evalúa y propone normas para la convivencia social basadas en los principios democráticos y en la legislación vigente. Utiliza estrategias de negociación y diálogo para el manejo de conflictos. Asume deberes en la organización y ejecución de acciones colectivas para promover sus derechos y deberes frente a situaciones que involucran a su comunidad. Delibera sobre asuntos públicos con argumentos basados en fuentes confiables, los principios democráticos y la institucionalidad, y aporta a la construcción de consensos. Rechaza posiciones que legitiman la violencia o la vulneración de derechos.",
+          "sourceRef": {
+            "document": "Programa Curricular de Educación Secundaria — MINEDU, 2016 (R.M. N.° 649-2016-MINEDU)",
+            "pdfPages": [
+              39
+            ],
+            "printedPages": [
+              39
+            ]
+          },
+          "verificationStatus": "transcribed-from-source-OCR-pending-final-visual-proofread"
+        }
+      },
+      "performancesByGrade": {
+        "1": null,
+        "2": null,
+        "3": null,
+        "4": null,
+        "5": null
+      },
+      "sourceRef": {
+        "document": "Programa Curricular de Educación Secundaria — MINEDU, 2016 (R.M. N.° 649-2016-MINEDU)",
+        "pdfPages": [
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42
+        ]
+      },
+      "verificationStatus": "capacities-visually-verified; cycle-standards-transcribed; grade-performances-pending",
+      "extractionNotes": "Capacidades cotejadas visualmente. Estándares VI/VII transcritos desde OCR de las páginas fuente; requieren una última corrección tipográfica visual. Desempeños por grado aún pendientes."
+    }
+  ],
+  "auditNotes": [
+    "Primera pasada OCR.",
+    "Capacidades, estándares y desempeños pendientes de extracción y cotejo visual.",
+    "Estándares VI y VII de ambas competencias incorporados desde OCR de páginas 34 y 39; se mantienen pendientes de corrección tipográfica final contra imagen.",
+    "Desempeños de 1.º a 5.º aún no estructurados; no habilitar generación."
+  ]
 }

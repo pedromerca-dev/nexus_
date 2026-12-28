@@ -1,0 +1,64 @@
+{
+  "areaId": "desarrollo-personal-ciudadania-y-civica",
+  "phase": "2-partial",
+  "sourceDocument": "Programa Curricular de Educación Secundaria — MINEDU 2016, R.M. N.° 649-2016-MINEDU",
+  "reviewedPdfPages": [
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42
+  ],
+  "printedPages": [
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42
+  ],
+  "visuallyInspected": true,
+  "scanLegibility": "legible-at-high-resolution",
+  "ocr": "supporting-transcript-only",
+  "competencies": [
+    {
+      "id": "CONSTRUYE_SU_IDENTIDAD",
+      "capacities": "visually-transcribed-and-checked",
+      "cycleStandards": "VI and VII transcribed and visually checked against printed page 34",
+      "gradePerformances": {
+        "1": 35,
+        "2": 35,
+        "3": 36,
+        "4": 36,
+        "5": 37
+      }
+    },
+    {
+      "id": "CONVIVE_PARTICIPA_DEMOCRATICAMENTE",
+      "capacities": "visually-transcribed-and-checked",
+      "cycleStandards": "VI and VII transcribed and visually checked against printed page 39",
+      "gradePerformances": {
+        "1": 40,
+        "2": 40,
+        "3": 41,
+        "4": 41,
+        "5": 42
+      }
+    }
+  ],
+  "notReadyForGeneration": true,
+  "pending": [
+    "transcribir desempeños completos por grado en campos estructurados",
+    "cotejar literalmente cada desempeño contra imagen y revisar ejemplos/notas al pie",
+    "pruebas de integridad de cobertura DPCC"
+  ]
+}

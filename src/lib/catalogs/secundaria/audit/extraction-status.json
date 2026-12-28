@@ -1,0 +1,74 @@
+{
+  "catalogId": "CNEB-SECUNDARIA",
+  "version": "0.2.0-label-extraction",
+  "overallStatus": "incomplete-not-production-verified",
+  "sourceDocumentVerified": true,
+  "sourcePageCount": 259,
+  "checks": [
+    {
+      "id": "source-identity",
+      "status": "verified-at-document-level",
+      "evidence": "PDF suministrado: Programa Curricular de Educación Secundaria, MINEDU, R.M. N.° 649-2016-MINEDU; 259 páginas físicas."
+    },
+    {
+      "id": "grade-cycle-structure",
+      "status": "verified-at-structure-level",
+      "evidence": "Cinco grados; ciclo VI (1.° y 2.°), ciclo VII (3.°, 4.° y 5.°)."
+    },
+    {
+      "id": "area-count",
+      "status": "extracted-pending-visual-audit",
+      "evidence": "11 áreas curriculares identificadas."
+    },
+    {
+      "id": "competency-labels",
+      "status": "extracted-pending-visual-audit",
+      "evidence": "29 competencias de área y 2 transversales identificadas en primera pasada OCR."
+    },
+    {
+      "id": "capacities",
+      "status": "pending-extraction",
+      "evidence": "No incorporadas en esta fase."
+    },
+    {
+      "id": "cycle-standards",
+      "status": "pending-extraction",
+      "evidence": "Estándares de VI y VII aún no transcritos ni cotejados."
+    },
+    {
+      "id": "grade-performances",
+      "status": "pending-extraction",
+      "evidence": "Desempeños de 1.° a 5.° aún no transcritos ni cotejados."
+    },
+    {
+      "id": "examples",
+      "status": "pending-extraction",
+      "evidence": "Ejemplos no extraídos; deberán separarse de los desempeños."
+    },
+    {
+      "id": "source-page-traceability",
+      "status": "partial",
+      "evidence": "Rangos físicos preliminares por sección; falta mapear página impresa exacta por registro."
+    },
+    {
+      "id": "visual-audit",
+      "status": "pending",
+      "evidence": "OCR de páginas escaneadas requiere cotejo visual de tablas y diagramas."
+    },
+    {
+      "id": "primary-fallback",
+      "status": "prohibited",
+      "evidence": "No se permite fallback al catálogo de Primaria."
+    }
+  ],
+  "releaseGate": [
+    "Transcribir capacidades oficiales de las 31 competencias.",
+    "Transcribir estándares de aprendizaje de ciclos VI y VII por competencia.",
+    "Transcribir desempeños por grado sin derivarlos de estándares de ciclo.",
+    "Separar ejemplos de desempeños.",
+    "Completar página impresa y página física por registro.",
+    "Cotejar visualmente las páginas fuente y ejecutar pruebas de integridad, aislamiento y generación."
+  ],
+  "dpccPhase2": "capacities and VI/VII cycle standards visually checked; grade performances pending",
+  "generationEnabled": false
+}

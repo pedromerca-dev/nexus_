@@ -1,0 +1,111 @@
+{
+  "document": "Programa Curricular de Educación Secundaria — MINEDU, 2016 (R.M. N.° 649-2016-MINEDU)",
+  "physicalPageCount": 259,
+  "areas": [
+    {
+      "areaId": "desarrollo-personal-ciudadania-y-civica",
+      "section": "6.1",
+      "pdfPages": [
+        31,
+        42
+      ]
+    },
+    {
+      "areaId": "ciencias-sociales",
+      "section": "6.2",
+      "pdfPages": [
+        43,
+        60
+      ]
+    },
+    {
+      "areaId": "educacion-fisica",
+      "section": "6.3",
+      "pdfPages": [
+        61,
+        77
+      ]
+    },
+    {
+      "areaId": "arte-y-cultura",
+      "section": "6.4",
+      "pdfPages": [
+        78,
+        89
+      ]
+    },
+    {
+      "areaId": "comunicacion",
+      "section": "6.5",
+      "pdfPages": [
+        90,
+        108
+      ]
+    },
+    {
+      "areaId": "castellano-como-segunda-lengua",
+      "section": "6.6",
+      "pdfPages": [
+        109,
+        127
+      ]
+    },
+    {
+      "areaId": "ingles-como-lengua-extranjera",
+      "section": "6.7",
+      "pdfPages": [
+        128,
+        146
+      ]
+    },
+    {
+      "areaId": "matematica",
+      "section": "6.8",
+      "pdfPages": [
+        147,
+        176
+      ]
+    },
+    {
+      "areaId": "ciencia-y-tecnologia",
+      "section": "6.9",
+      "pdfPages": [
+        177,
+        194
+      ]
+    },
+    {
+      "areaId": "educacion-para-el-trabajo",
+      "section": "6.10",
+      "pdfPages": [
+        195,
+        201
+      ]
+    },
+    {
+      "areaId": "educacion-religiosa",
+      "section": "6.11",
+      "pdfPages": [
+        202,
+        213
+      ]
+    }
+  ],
+  "transversals": [
+    {
+      "id": "SE_DESENVUELVE_ENTORNOS_VIRTUALES_TIC",
+      "pdfPages": [
+        214,
+        219
+      ]
+    },
+    {
+      "id": "GESTIONA_APRENDIZAJE_AUTONOMA",
+      "pdfPages": [
+        220,
+        225
+      ]
+    }
+  ],
+  "note": "Rangos físicos preliminares obtenidos por OCR; no equivalen a páginas impresas MINEDU. Cotejo visual pendiente."
+}
