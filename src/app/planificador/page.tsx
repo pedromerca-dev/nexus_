@@ -2444,20 +2444,8 @@ export default function PlanificadorCurricularPage() {
       construirContextoContinuidadDeRama(convObjetivo, unidadNumero);
 
     const esRegeneracion = Boolean(unidadExistente);
-    if (!esRegeneracion && !instruccionOpcional && !preservacion && !seleccionOverride && pcaDoc) {
-      // No se está generando todavía: se abre el paso de alineación curricular.
-      // Liberar el bloqueo evita dejar la aplicación en «Generando documento».
-      generacionRamaEnCursoRef.current.delete(lockKey);
-      setModalGeneracionRama(false);
-      setIsGenerating(false);
-      setProgresoGeneracionTexto(null);
-      abrirModalHerenciaCurricular({
-        modo: 'UNIDAD_DESDE_PCA',
-        conv: convObjetivo,
-        unidadNumero,
-      });
-      return true;
-    }
+    // La generación derivada desde una PCA importa automáticamente el contexto,
+    // propósitos, competencias y alineación curricular. No se abre un modal intermedio.
     const esInicialCicloII =
       (pcaDoc?.nivelEducativo || unidadExistente?.nivelEducativo || convObjetivo.parametrosBase.nivel) === 'Inicial';
     const horaActual = new Date().toLocaleTimeString('es-PE', {
@@ -2732,20 +2720,8 @@ export default function PlanificadorCurricularPage() {
     } = construirContextoContinuidadDeRama(convObjetivo, unidadNumero, sesionNumero);
 
     const esRegeneracion = Boolean(sesionExistente);
-    if (!esRegeneracion && !instruccionOpcional && !preservacion && !seleccionOverride && (unidadExistente || pcaDoc)) {
-      // La alineación curricular es un paso previo; no debe retener el bloqueo de generación.
-      generacionRamaEnCursoRef.current.delete(lockKey);
-      setModalGeneracionRama(false);
-      setIsGenerating(false);
-      setProgresoGeneracionTexto(null);
-      abrirModalHerenciaCurricular({
-        modo: 'SESION_DESDE_UNIDAD',
-        conv: convObjetivo,
-        unidadNumero,
-        sesionNumero,
-      });
-      return true;
-    }
+    // La sesión hereda automáticamente la matriz curricular y el contexto de su unidad
+    // (y de la PCA de origen). El docente pasa directamente al modal de generación.
     const esInicialCicloII =
       (unidadExistente?.nivelEducativo || pcaDoc?.nivelEducativo || convObjetivo.parametrosBase.nivel) === 'Inicial';
     const horaActual = new Date().toLocaleTimeString('es-PE', {
