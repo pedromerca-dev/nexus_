@@ -126,6 +126,37 @@ async function startServer() {
   app.use('/api/auth', authRouter);
   app.use('/api', persistenceRouter);
 
+  // Respuestas JSON uniformes para errores del parser y payloads excesivos.
+  // Se coloca después de las rutas API para capturar errores propagados por express.json.
+  app.use((error: unknown, req: express.Request, res: express.Response, next: express.NextFunction) => {
+    const parserError = error as { type?: string; status?: number; statusCode?: number } | null;
+    if (!req.path.startsWith('/api/')) {
+      return next(error);
+    }
+    if (parserError?.type === 'entity.too.large' || parserError?.status === 413 || parserError?.statusCode === 413) {
+      return res.status(413).json({
+        error: 'La solicitud supera el tamaño permitido. Reduce el contenido e inténtalo nuevamente.',
+        code: 'PAYLOAD_TOO_LARGE',
+      });
+    }
+    if (parserError instanceof SyntaxError && 'body' in parserError) {
+      return res.status(400).json({
+        error: 'El cuerpo de la solicitud no contiene JSON válido.',
+        code: 'INVALID_JSON',
+      });
+    }
+    console.error('[API] Error no controlado', {
+      method: req.method,
+      path: req.path,
+      status: parserError?.status || parserError?.statusCode || 500,
+      type: parserError?.type || 'UNKNOWN',
+    });
+    return res.status(500).json({
+      error: 'No se pudo completar la solicitud. Inténtalo nuevamente.',
+      code: 'API_INTERNAL_ERROR',
+    });
+  });
+
   // 1. Ruta exclusiva para la prueba de salud (Health Check) en Cloud Run
   app.get('/health', (_req, res) => {
     res.status(200).send('OK');

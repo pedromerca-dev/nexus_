@@ -77,6 +77,18 @@ function isPlainObject(value: unknown): value is Record<string, unknown> {
   return Boolean(value) && typeof value === 'object' && !Array.isArray(value);
 }
 
+function readOptionalBoolean(
+  body: Record<string, unknown>,
+  key: string
+): { valid: true; value: boolean } | { valid: false } {
+  if (!Object.prototype.hasOwnProperty.call(body, key)) {
+    return { valid: true, value: false };
+  }
+  return typeof body[key] === 'boolean'
+    ? { valid: true, value: body[key] as boolean }
+    : { valid: false };
+}
+
 function isValidClientId(value: unknown): value is string {
   if (typeof value !== 'string') return false;
   const trimmed = value.trim();
@@ -540,7 +552,14 @@ router.put(
 
       const expectedUpdatedAt =
         body && typeof body.expectedUpdatedAt === 'string' ? body.expectedUpdatedAt.trim() : null;
-      const forceOverwrite = Boolean(body?.forceOverwrite);
+      if (body && body.expectedUpdatedAt !== undefined && expectedUpdatedAt === null) {
+        return res.status(400).json({ error: 'La versión esperada del espacio de trabajo no es válida.' });
+      }
+      const forceOverwriteResult = body ? readOptionalBoolean(body, 'forceOverwrite') : { valid: true as const, value: false };
+      if (!forceOverwriteResult.valid) {
+        return res.status(400).json({ error: 'forceOverwrite debe ser un valor booleano.' });
+      }
+      const forceOverwrite = forceOverwriteResult.value;
 
       const client = await pool.connect();
       try {
@@ -783,7 +802,10 @@ router.post(
         return res.status(400).json({ error: 'Solicitud de sincronización no válida.' });
       }
 
-      const rawDocs = Array.isArray(body.documents) ? body.documents : [];
+      if (!Array.isArray(body.documents)) {
+        return res.status(400).json({ error: 'documents debe ser una lista de documentos.' });
+      }
+      const rawDocs = body.documents;
       if (rawDocs.length > MAX_SYNC_BATCH) {
         return res.status(400).json({
           error: `Se permite sincronizar un máximo de ${MAX_SYNC_BATCH} documentos por lote.`,
@@ -805,10 +827,10 @@ router.post(
         return res.status(400).json({ error: 'El estado del espacio de trabajo no es válido.' });
       }
 
-      const conflictStrategy =
-        body.conflictStrategy === 'overwrite' || body.conflictStrategy === 'keep_remote'
-          ? body.conflictStrategy
-          : 'reject';
+      const conflictStrategy = body.conflictStrategy === undefined ? 'reject' : body.conflictStrategy;
+      if (!['reject', 'overwrite', 'keep_remote'].includes(String(conflictStrategy))) {
+        return res.status(400).json({ error: 'Estrategia de conflicto no válida.' });
+      }
 
       const client = await pool.connect();
       try {
@@ -1052,7 +1074,14 @@ router.post(
         typeof body.expectedUpdatedAt === 'string' && body.expectedUpdatedAt.trim()
           ? body.expectedUpdatedAt.trim()
           : null;
-      const forceOverwrite = Boolean(body.forceOverwrite);
+      if (body.expectedUpdatedAt !== undefined && expectedUpdatedAt === null) {
+        return res.status(400).json({ error: 'La versión esperada del documento no es válida.' });
+      }
+      const forceOverwriteResult = readOptionalBoolean(body, 'forceOverwrite');
+      if (!forceOverwriteResult.valid) {
+        return res.status(400).json({ error: 'forceOverwrite debe ser un valor booleano.' });
+      }
+      const forceOverwrite = forceOverwriteResult.value;
 
       if (!isValidClientId(clientDocumentId)) {
         return res.status(400).json({ error: 'Identificador del documento no válido.' });
@@ -1066,7 +1095,7 @@ router.post(
       if (!content) {
         return res.status(400).json({ error: 'El contenido del documento debe ser un objeto JSON válido.' });
       }
-      if (projectId && !isValidClientId(projectId)) {
+      if (projectId && (!isValidClientId(projectId) || isMalformedUuidCandidate(projectId))) {
         return res.status(400).json({ error: 'Identificador de proyecto no válido.' });
       }
 
@@ -1274,7 +1303,10 @@ router.get(
         if (!['Inicial', 'Primaria', 'Secundaria'].includes(level)) return res.status(400).json({ error: 'Nivel educativo no válido.' });
         conditions.push(`d.educational_level = ${add(level)}`);
       }
-      const q = typeof req.query.q === 'string' ? req.query.q.trim().slice(0, 120) : '';
+      const q = typeof req.query.q === 'string' ? req.query.q.trim() : '';
+      if (q.length > 120) {
+        return res.status(400).json({ error: 'La búsqueda no puede superar los 120 caracteres.' });
+      }
       if (q) {
         const term = add(`%${q}%`);
         conditions.push(`(d.title ILIKE ${term} OR d.client_document_id ILIKE ${term} OR COALESCE(h.summary, '') ILIKE ${term})`);
@@ -1434,7 +1466,14 @@ router.put(
         typeof body.expectedUpdatedAt === 'string' && body.expectedUpdatedAt.trim()
           ? body.expectedUpdatedAt.trim()
           : null;
-      const forceOverwrite = Boolean(body.forceOverwrite);
+      if (body.expectedUpdatedAt !== undefined && expectedUpdatedAt === null) {
+        return res.status(400).json({ error: 'La versión esperada del documento no es válida.' });
+      }
+      const forceOverwriteResult = readOptionalBoolean(body, 'forceOverwrite');
+      if (!forceOverwriteResult.valid) {
+        return res.status(400).json({ error: 'forceOverwrite debe ser un valor booleano.' });
+      }
+      const forceOverwrite = forceOverwriteResult.value;
 
       const client = await pool.connect();
       try {
@@ -1494,7 +1533,7 @@ router.put(
         const nextProjectId = body.projectId !== undefined
           ? (typeof body.projectId === 'string' && body.projectId.trim() ? body.projectId.trim() : null)
           : existing.project_id;
-        if (nextProjectId && !isValidClientId(nextProjectId)) {
+        if (nextProjectId && (!isValidClientId(nextProjectId) || isMalformedUuidCandidate(nextProjectId))) {
           await client.query('ROLLBACK');
           return res.status(400).json({ error: 'Identificador de proyecto no válido.' });
         }
