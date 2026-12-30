@@ -2,13 +2,17 @@
   "catalogId": "CNEB-SECUNDARIA",
   "areaId": "matematica",
   "areaName": "Matemática",
-  "sourceSection": "6.8",
-  "status": "partial-extraction-not-production-ready",
+  "sourceSection": "2.8",
+  "status": "extracted-from-draft-documento-de-trabajo-pending-rm649-final-audit",
   "sourceRef": {
-    "document": "Programa Curricular de Educación Secundaria — MINEDU, 2016 (R.M. N.° 649-2016-MINEDU)",
+    "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
     "pdfPages": [
-      147,
-      176
+      137,
+      167
+    ],
+    "printedPages": [
+      137,
+      167
     ]
   },
   "competencies": [
@@ -25,55 +29,431 @@
         4,
         5
       ],
-      "capacities": [],
+      "capacities": [
+        {
+          "id": "RESUELVE_PROBLEMAS_CANTIDAD_CAP_01",
+          "name": "Traduce cantidades a expresiones numéricas",
+          "description": "Es transformar las relaciones entre los datos y condiciones de un problema, a una expresión numérica (modelo) que reproduzca las relaciones entre estos; esta expresión se comporta como un sistema compuesto por números, operaciones y sus propiedades. Es plantear problemas a partir de una situación o una expresión numérica dada. También implica evaluar si el resultado obtenido o la expresión numérica formulada (modelo), cumplen las condiciones iniciales del problema.",
+          "sourceRef": {
+            "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+            "pdfPages": [
+              141
+            ],
+            "printedPages": [
+              141
+            ]
+          }
+        },
+        {
+          "id": "RESUELVE_PROBLEMAS_CANTIDAD_CAP_02",
+          "name": "Comunica su comprensión sobre los números y las operaciones",
+          "description": "Es expresar la comprensión de los conceptos numéricos, las operaciones y propiedades, las unidades de medida, las relaciones que establece entre ellos; usando lenguaje numérico y dive rsas representaciones; así como leer sus representaciones e información con contenido numérico.",
+          "sourceRef": {
+            "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+            "pdfPages": [
+              141
+            ],
+            "printedPages": [
+              141
+            ]
+          }
+        },
+        {
+          "id": "RESUELVE_PROBLEMAS_CANTIDAD_CAP_03",
+          "name": "Usa estrategias y procedimientos de estimación y cálculo",
+          "description": "Es seleccionar, adaptar, combinar o crear una variedad de estrategias, procedimientos como el cálculo mental y escrito, la estimación, la aproximación y medición, comparar cantidades; y emplear diversos recursos.",
+          "sourceRef": {
+            "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+            "pdfPages": [
+              141
+            ],
+            "printedPages": [
+              141
+            ]
+          }
+        },
+        {
+          "id": "RESUELVE_PROBLEMAS_CANTIDAD_CAP_04",
+          "name": "Argumenta afirmaciones sobre las relaciones numéricas y las operaciones",
+          "description": "Es elaborar afirmaciones sobre las posibles relaciones entre números naturales, enteros, racionales, reales, sus operaciones y propiedades; en base a comparaciones y experiencias en las que induce propiedades a partir de casos particulares; así como explicarlas con analogías, justificarlas, validarlas o refutarlas con ejemplos y contraejemplos.",
+          "sourceRef": {
+            "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+            "pdfPages": [
+              141
+            ],
+            "printedPages": [
+              141
+            ]
+          }
+        }
+      ],
       "standardsByCycle": {
-        "VI": null,
-        "VII": null
+        "VI": {
+          "description": "Resuelve problemas referidos a las relaciones entre cantidades o magnitudes , traduciéndolas a expresiones numéricas y operativas con números naturales, enteros y racionales, y descuentos porcentuales sucesivos., verificando si estas expresiones cumplen con las condiciones iniciales del problema. Expresa su comprensión d e la relación entre los órdenes del sistema de numeración decimal con las potencias de base diez, y entre las operaciones con números enteros y racionales; y las usa para interpretar enunciados o textos diversos de contenido matemático. Representa relaciones de equivalencia entre expresiones decimales, fraccionarias y porcentuales, entre unidades de masa, tiempo y monetarias; empleando lenguaje matemático. Selecciona, emplea y combina recursos, estrategias, procedimientos, y propiedades de las operaciones y de los números para estimar o calcular con enteros y racionales; y realizar conversiones entre unidades de masa, tiempo y temperatura; verificando su eficacia. Plantea afirmaciones sobre los números enteros y racionales, sus propiedades y relaciones, y las justifica mediante ejemplos y sus conocimientos de las operaciones, e identifica errores o vacíos en las argumentaciones propias o de otros y las corrige.",
+          "sourceRef": {
+            "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+            "pdfPages": [
+              142
+            ],
+            "printedPages": [
+              142
+            ]
+          },
+          "verificationStatus": "extracted-from-pdf-text-layer-draft-documento-de-trabajo",
+          "note": "29 10%, 25%, 50%, 75%, 100% | 30 Con denominadores 2, 4, 8, 3, 6, 5, y 10. | 31 En este documento del área, entendemos que un problema está enmarcado siempre en una situación fenomenológica, tal y como se declara en el | enfoque del área."
+        },
+        "VII": {
+          "description": "Resuelve problemas referidos a las relaciones entre cantidades muy grandes o muy pequeñas, magnitudes o intercambios financieros, traduciéndolas a expresiones numéricas y operativas con números irracionales o racionales, notación científica, intervalos, y tasa de interés simple y compuesto. Evalúa si estas expresiones cumplen con las condiciones iniciales del problema. Expresa su comprensión de los números racionales e irracionales, de sus operaciones y propiedades, así como de la notación científica; establece relaciones de equivalencia entre múltiplos y submúltiplos de unidades de masa, y tiempo, y entre escalas de temperatura , empleando lenguaje matemático y diversas representaciones; en base a esto interpreta e integra información contenida en varias fuentes de información. Selecciona, combina y adapta variados recursos, estrategias y procedimientos matemáticos de cálculo y estimación para resolver problemas, los evalúa y opta por aquellos más idóneos según las condiciones del problema. Plantea y compara afirmaciones sobre números racionales y sus propiedades, formula enunciados opuestos o casos especiales que se cumplen entre expresiones numéricas; justifica, comprueba o descarta la validez de la afirmación mediante contraejemplos o propiedades matemáticas.",
+          "sourceRef": {
+            "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+            "pdfPages": [
+              142
+            ],
+            "printedPages": [
+              142
+            ]
+          },
+          "verificationStatus": "extracted-from-pdf-text-layer-draft-documento-de-trabajo",
+          "note": "29 10%, 25%, 50%, 75%, 100% | 30 Con denominadores 2, 4, 8, 3, 6, 5, y 10. | 31 En este documento del área, entendemos que un problema está enmarcado siempre en una situación fenomenológica, tal y como se declara en el | enfoque del área."
+        }
       },
       "performancesByGrade": {
-        "1": null,
-        "2": null,
-        "3": null,
-        "4": null,
-        "5": null
-      },
-      "sourceRef": {
-        "document": "Programa Curricular de Educación Secundaria — MINEDU, 2016 (R.M. N.° 649-2016-MINEDU)",
-        "pdfPages": [
-          147,
-          148,
-          149,
-          150,
-          151,
-          152,
-          153,
-          154,
-          155,
-          156,
-          157,
-          158,
-          159,
-          160,
-          161,
-          162,
-          163,
-          164,
-          165,
-          166,
-          167,
-          168,
-          169,
-          170,
-          171,
-          172,
-          173,
-          174,
-          175,
-          176
+        "1": [
+          {
+            "id": "RESUELVE_PROBLEMAS_CANTIDAD_G1_01",
+            "text": "Traduce relaciones entre datos y acciones de comparar e igualar cantidades (unidades de masa, temperatura, monetarias y otros), de aumentos o descuentos porcentuales; a expresiones numéricas que incluyen operaciones con números enteros, relaciones de proporcionalidad, y expresiones porcentuales, fraccionarias o decimales; al plantear y resolver problemas.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                143
+              ],
+              "printedPages": [
+                143
+              ]
+            },
+            "pdfPage": 143,
+            "printedPage": 143
+          },
+          {
+            "id": "RESUELVE_PROBLEMAS_CANTIDAD_G1_02",
+            "text": "Expresa el significado del valor posicional de las cifras de un número, las unidades de medida (masa, temperatura y monetarias), porcentaje como fracción, el descuento porcentual, y el significado del signo positivo y negativo en un número entero; el significado de la equivalencia entre expresiones fraccionarias, decimales y porcentuales; según el contexto de la situación. Usa lenguaje matemático y diversas representaciones.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                143
+              ],
+              "printedPages": [
+                143
+              ]
+            },
+            "pdfPage": 143,
+            "printedPage": 143
+          },
+          {
+            "id": "RESUELVE_PROBLEMAS_CANTIDAD_G1_03",
+            "text": "Selecciona y emplea estrategias de cálculo, estimación y procedimientos matemáticos p ara realizar operaciones con números enteros, expresiones fraccionarias y decimales, y para simplificar expresiones numéricas. Selecciona y usa unidades e instrumentos de medición pertinentes para medir o estimar la masa, el tiempo o la temperatura, y realizar conversiones entre unidades, de acuerdo a la situación planteada.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                143
+              ],
+              "printedPages": [
+                143
+              ]
+            },
+            "pdfPage": 143,
+            "printedPage": 143
+          },
+          {
+            "id": "RESUELVE_PROBLEMAS_CANTIDAD_G1_04",
+            "text": "Plantea afirmaciones sobre los criterios de divisibilidad; las propiedades de las operaciones con números enteros y expresiones decimales, así como las relaciones inversas entre las operaciones. Justifica dichas afirmaciones con ejemplos, y propiedades de los números y operaciones; e infiere relaciones entre estas. Reconoce errores en sus justificaciones y la de otros, y las corrige.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                143
+              ],
+              "printedPages": [
+                143
+              ]
+            },
+            "pdfPage": 143,
+            "printedPage": 143
+          }
+        ],
+        "2": [
+          {
+            "id": "RESUELVE_PROBLEMAS_CANTIDAD_G2_01",
+            "text": "Traduce relaciones entre datos y acciones de comparar e igualar cantidades (unidades de masa, temperatura, monetarias), aumentos y descuen tos sucesivos; a expresiones numéricas que incluyen operaciones con números enteros, expresiones fraccionarias, decimales o porcentuales, y potencias de base 10 y con exponente entero, la proporcionalidad directa o inversa; al plantear y resolver problemas.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                143
+              ],
+              "printedPages": [
+                143
+              ]
+            },
+            "pdfPage": 143,
+            "printedPage": 143
+          },
+          {
+            "id": "RESUELVE_PROBLEMAS_CANTIDAD_G2_02",
+            "text": "Expresa el significado de la relación entre los órdenes del sistema de numeración decimal, de las relaciones de equivalencia entre números racionales, las equivalencias entre múltiplos y sub múltiplos de las unidades de tiempo, masa, temperatura y mone tarias de diferentes países. Así como el significado del descuento o aumento porcentual sucesivo, el IGV y las propiedades de las potencias. De acuerdo al contexto de la situación, usando lenguaje matemático y diversas representaciones.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                143
+              ],
+              "printedPages": [
+                143
+              ]
+            },
+            "pdfPage": 143,
+            "printedPage": 143
+          },
+          {
+            "id": "RESUELVE_PROBLEMAS_CANTIDAD_G2_03",
+            "text": "Selecciona, emplea y combina estrategias y procedimientos matemáticos y propiedades de las operaciones para operar y simplificar expresiones numéricas con números enteros y racionales, según sea más conveniente a cada situación. Selecciona y usa unidades e instrumentos de me dición pertinentes para estimar y medir el tiempo, la masa, la temperatura; y realizar conversiones entre unidades, de acuerdo a la situación planteada.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                143
+              ],
+              "printedPages": [
+                143
+              ]
+            },
+            "pdfPage": 143,
+            "printedPage": 143
+          },
+          {
+            "id": "RESUELVE_PROBLEMAS_CANTIDAD_G2_04",
+            "text": "Plantea afirmaciones sobre relaciones entre las propiedades de la potenciación y la radicación e infiere relaciones propiedades; el orden entre dos números racionales, equivalencias entre descuentos porcentuales sucesivos. Justifica dichas afirmaciones con base a ejemplos, propiedades de las operaciones. Reconoce errores o vacíos en sus argumentaciones y las de otros, y las corrige.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                143
+              ],
+              "printedPages": [
+                143
+              ]
+            },
+            "pdfPage": 143,
+            "printedPage": 143
+          }
+        ],
+        "3": [
+          {
+            "id": "RESUELVE_PROBLEMAS_CANTIDAD_G3_01",
+            "text": "Traduce relaciones entre cantidades, magnitudes y tasas de interés simple; a expresiones numéricas con números racionales y sus operaciones, notación exponencial y modelos financieros; al plantear y resolver problemas. Comprueba si dicha expresión reproduce todas las condiciones de la situación.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                144
+              ],
+              "printedPages": [
+                144
+              ]
+            },
+            "pdfPage": 144,
+            "printedPage": 144
+          },
+          {
+            "id": "RESUELVE_PROBLEMAS_CANTIDAD_G3_02",
+            "text": "Expresa el significado de los racionales como decimales periódicos, las operaciones con racionales y sus propiedades, las expresiones con notación científica; y de términos asociados a modelos financieros de interés simple (tasa mensual, tasa anual e impuesto a las transacciones financieras). De acuerdo al contexto de la situación, y usando lenguaje matemático y representaciones simbólicas.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                144
+              ],
+              "printedPages": [
+                144
+              ]
+            },
+            "pdfPage": 144,
+            "printedPage": 144
+          },
+          {
+            "id": "RESUELVE_PROBLEMAS_CANTIDAD_G3_03",
+            "text": "Selecciona, emplea y combina estrategias, recursos, procedimientos matemáticos y propiedades de las operaciones con números racionales para simplificar, calcular o estimar el resultado de operaciones, tasas de interés y el valor de impuesto a las transacciones financieras, según las condiciones de la situación. Selecciona y usa unidades e instrumentos de medición pertin entes para estimar y medir el tiempo, la masa, la temperatura; y realizar conversiones entre unidades y sub unidades, de acuerdo a la s condiciones de la situación planteada.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                144
+              ],
+              "printedPages": [
+                144
+              ]
+            },
+            "pdfPage": 144,
+            "printedPage": 144
+          },
+          {
+            "id": "RESUELVE_PROBLEMAS_CANTIDAD_G3_04",
+            "text": "Plantea y compara afirmaciones sobre: relaciones entre las propiedades de las operaciones con números racionales, la equivalencia entre tasas de interés o de procedimientos para calcular el impuesto a la renta. Justifica dichas afirmaciones utilizando ejemplos y propiedades matemáticas. Comprueba la validez o falsedad de su afirmación usando ejemplos.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                144,
+                145
+              ],
+              "printedPages": [
+                144,
+                145
+              ]
+            },
+            "pdfPage": 144,
+            "printedPage": 144
+          }
+        ],
+        "4": [
+          {
+            "id": "RESUELVE_PROBLEMAS_CANTIDAD_G4_01",
+            "text": "Traduce relaciones entre cantidades, entre magnitude s derivadas (velocidad), tasas de interés simple y compuesto; a expresiones numéricas con números racionales y raíces inexactas, notación exponencial y científica, o a modelos financieros; al plantear y resolver problemas. Evalúa si la expresión numérica u sada reprodujo todas las condiciones de la situación y le facilitó resolverla.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                144
+              ],
+              "printedPages": [
+                144
+              ]
+            },
+            "pdfPage": 144,
+            "printedPage": 144
+          },
+          {
+            "id": "RESUELVE_PROBLEMAS_CANTIDAD_G4_02",
+            "text": "Expresa el significado de las relaciones de equivalencia entre números racionales en su forma fraccionaria y los decimal periódicos puro o mixto, la diferencia entre expresión exponencial de base 10 y notación científica, las operaciones con raíces inexactas y sus propiedades, la noción de densidad en los racionales, asociándolos a puntos de la recta numérica; así como los términos asociados a modelos financieros (impuesto a la renta, tasa de interés simple y compuesto, capitalización); usando lenguaje matemático y representaciones simbólicas y formales.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                144
+              ],
+              "printedPages": [
+                144
+              ]
+            },
+            "pdfPage": 144,
+            "printedPage": 144
+          },
+          {
+            "id": "RESUELVE_PROBLEMAS_CANTIDAD_G4_03",
+            "text": "Selecciona, combina y adapta estrategias, recursos, procedimientos matemáticos y propiedades de las operaciones con números raci onales, raíces inexactas, expresiones con notación científica e intervalos, que le permitan simplificar, calcular o estimar el resultado de operaciones, o del uso de tasas de interés compuesto; según las condiciones de la situación. Selecciona y usa unidades, sub unidades e instrumentos pertinentes para estimar y medir magnitudes derivadas (ve locidad y aceleración); según el nivel de exactitud exigido en la situación planteada.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                144,
+                145
+              ],
+              "printedPages": [
+                144,
+                145
+              ]
+            },
+            "pdfPage": 144,
+            "printedPage": 144
+          },
+          {
+            "id": "RESUELVE_PROBLEMAS_CANTIDAD_G4_04",
+            "text": "Plantea y compara afirmaciones sobre: las relaciones entre las propiedades de las operaciones con números racionales y raíces inexactas, la existencia de un numero racional entre otros dos, la equivalencia o comparación de tasas de interés compuesto, o de intercambios financieros. Las justifica usando ejemplos, contraejemplos y propiedades matemáticas. Comprueba o descarta la validez de una afirmación mediante un contraejemplo el razonamiento inductivo o deductivo.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                145
+              ],
+              "printedPages": [
+                145
+              ]
+            },
+            "pdfPage": 145,
+            "printedPage": 145
+          }
+        ],
+        "5": [
+          {
+            "id": "RESUELVE_PROBLEMAS_CANTIDAD_G5_01",
+            "text": "Traduce relaciones entre cantidades y entre magnitudes derivadas, tasas de interés simple y compuesto; a expresiones numéricas con racionales y raíces inexactas, notación científica, o modelos financieros; al plantear y resolver problemas. Evalúa si las expresiones reprodujeron las condiciones plateadas en la situación y si le facilitaron su solución.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                146
+              ],
+              "printedPages": [
+                146
+              ]
+            },
+            "pdfPage": 146,
+            "printedPage": 146
+          },
+          {
+            "id": "RESUELVE_PROBLEMAS_CANTIDAD_G5_02",
+            "text": "Expresa el significado de la equivalencia entre números expresados en notación científica y sus operaciones, las propiedades de las raíces inexactas o el significado de los números (π, €, ℮), así como términos asociados a modelos financieros (capital, monto, interés, tiempo, impuesto a la renta, índice per cápita); usando lenguaje matemático, expresiones gráficas, simbólicas y formales.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                146
+              ],
+              "printedPages": [
+                146
+              ]
+            },
+            "pdfPage": 146,
+            "printedPage": 146
+          },
+          {
+            "id": "RESUELVE_PROBLEMAS_CANTIDAD_G5_03",
+            "text": "Selecciona, combina y adapta estrategias, recursos, procedimientos matemáticos, propiedades de las operaciones con números racionales y raíces inexactas aproximadas, expresiones con notación científica, operaciones con intervalos; optando por lo más idóneos para calcular o estimar tasas de interés, operaciones con números racionales o con números expresados en notación científica. Selecciona y usa unidades y sub unidades para estimar o expresar el valor de una magnitud derivada (velocidad, aceleración); según nivel de exactitud exigido en la situación planteada.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                146
+              ],
+              "printedPages": [
+                146
+              ]
+            },
+            "pdfPage": 146,
+            "printedPage": 146
+          },
+          {
+            "id": "RESUELVE_PROBLEMAS_CANTIDAD_G5_04",
+            "text": "Plantea y compara afirmaciones sobre relaciones entre números, propiedades de las operaciones con raíces inexactas aproximadas; sobre la conveniencia o no de determinadas tasas o índices al re alizar intercambios financieros; las justifica utilizando ejemplos, contraejemplos, propiedades matemáticas y las relaciones entre estas. Comprueba o descarta la validez de una afirmación mediante un contraejemplo el razonamiento inductivo o deductivo.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                146
+              ],
+              "printedPages": [
+                146
+              ]
+            },
+            "pdfPage": 146,
+            "printedPage": 146
+          }
         ]
       },
-      "verificationStatus": "label-extracted-pending-curricular-extraction",
-      "extractionNotes": "Nombre normalizado en primera pasada OCR; capacidades, estándares y desempeños pendientes de transcripción y cotejo visual."
+      "sourceRef": {
+        "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+        "pdfPages": [
+          141,
+          142,
+          143,
+          144,
+          145,
+          146
+        ],
+        "printedPages": [
+          141,
+          142,
+          143,
+          144,
+          145,
+          146
+        ]
+      },
+      "verificationStatus": "extracted-from-draft-pdf-text-layer-pending-final-rm649-audit",
+      "extractionNotes": "Extraído de capa de texto digital del Documento de trabajo (217 pp.)."
     },
     {
       "id": "RESUELVE_PROBLEMAS_REGULARIDAD",
@@ -88,20 +468,487 @@
         4,
         5
       ],
-      "capacities": [],
+      "capacities": [
+        {
+          "id": "RESUELVE_PROBLEMAS_REGULARIDAD_CAP_01",
+          "name": "Traduce datos y condiciones a expresiones algebraicas",
+          "description": "Es transformar los datos, valores desconocidos, variables y relaciones de un problema a una expresión gráfica o algebraica (modelo) que generalice la interacción entre estos. Implica también evaluar el resultado o la expresión formulada, con respecto a las condiciones de la situación; y formular preguntas o problemas a partir de una situación o una expresión.",
+          "sourceRef": {
+            "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+            "pdfPages": [
+              147
+            ],
+            "printedPages": [
+              147
+            ]
+          }
+        },
+        {
+          "id": "RESUELVE_PROBLEMAS_REGULARIDAD_CAP_02",
+          "name": "Comunica su comprensión sobre las relaciones algebraicas",
+          "description": "Es expresar su comprensión de la noción, concepto o propiedades de los patrones, funciones, ecuaciones e inecuaciones estableciendo relaciones entre estas; usando lenguaje algebraico y diversas representaciones. Así como interpretar información que presente contenido algebraico .",
+          "sourceRef": {
+            "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+            "pdfPages": [
+              147
+            ],
+            "printedPages": [
+              147
+            ]
+          }
+        },
+        {
+          "id": "RESUELVE_PROBLEMAS_REGULARIDAD_CAP_03",
+          "name": "Usa estrategias y proced imientos para encontrar reglas generales",
+          "description": "Es seleccionar, adaptar, combinar o crear, procedimientos, estrategias y algunas propiedades para simplificar o transformar ecuaciones , inecuaciones y expresiones simbólicas que le permitan resolver ecuaciones, determinar dominios y rangos, representar rectas, parábolas, y diversas funciones.",
+          "sourceRef": {
+            "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+            "pdfPages": [
+              147
+            ],
+            "printedPages": [
+              147
+            ]
+          }
+        },
+        {
+          "id": "RESUELVE_PROBLEMAS_REGULARIDAD_CAP_04",
+          "name": "Argumenta afirmaciones sobre rela ciones de cambio y equivalencia",
+          "description": "Es elaborar afirmaciones sobre variables, reglas algebraicas y propiedades algebraicas, razonando de manera inductiva para generalizar una regla y de manera deductiva probando y comprobando propiedades y nuevas relaciones.",
+          "sourceRef": {
+            "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+            "pdfPages": [
+              147
+            ],
+            "printedPages": [
+              147
+            ]
+          }
+        }
+      ],
       "standardsByCycle": {
-        "VI": null,
-        "VII": null
+        "VI": {
+          "description": "Resuelve problemas referidos a interpretar cambios constantes o regularidades entre magnitudes, valores o entre expresiones; traduciéndolas a patrones numéricos y gráficos, progresiones aritméticas, ecuaciones e inecuaciones con una incógnita, funciones lineales y afín, y relaciones de proporcionalidad directa e inversa. Comprueba si la expresión algébrica usada expresó o reprodujo las condiciones del problema. Expresa su comprensión de: la relación entre función lineal y proporcionalidad directa; las diferencias entre una ecuación e inecuación lineal y sus propiedades; la variable como un valor que cambia; el conjunto de valores que puede tomar un término desconocido para verificar una inecuación; las usa para interpretar enunciados, expresiones algebraicas o textos diversos de contenido matemático. Selecciona, emplea y combina recursos, estrategias, métodos gráficos y procedimientos matemáticos para determinar el valor de términos desconocidos en una progresión aritmética, simplificar expresiones algebraicas y dar solución a ecuaciones e inecuaciones lineales, y evaluar funciones lineales. Plantea afirmaciones sobre propiedades de las progresiones aritméticas, ecuaciones e inecuaciones así como de una función lineal, lineal afín con base a sus experiencias, y las justifica mediante ejemplos y propiedades matemáticas; encuentra errores o vacíos en las argumentaciones propias y las de otros y las corrige.",
+          "sourceRef": {
+            "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+            "pdfPages": [
+              148
+            ],
+            "printedPages": [
+              148
+            ]
+          },
+          "verificationStatus": "extracted-from-pdf-text-layer-draft-documento-de-trabajo",
+          "note": "32 Que se generan al aplicar reflexiones o giros | * En el caso de los niños y las niñas de educación inicial, los niveles I y II de la competencia Resuelve problemas de cantidad es la base para | desarrollar la competencia de Resuelve problemas de regularidad, equivalencia y cambio de esta misma área."
+        },
+        "VII": {
+          "description": "Resuelve problemas referidos a analizar cambios continuos o periódicos, o regularidades entre magnitudes, valores, o expresiones; traduciéndolas a expresiones algebraicas que pueden contener la regla general de progresiones geométricas, sistema de ecuaciones lineales, ecuaciones y funciones cuadráticas y exponenciales, Evalúa si la expresión algebraica reproduce las condiciones del problema. Expresa su comprensión de la regla de formación de sucesiones y progresiones geométricas; la solución o conjunto solución de sistemas de ecuaciones lineales e inecuaciones; la diferencia entre una función lineal y una función cuadrática y exponencial; y sus parámetros; las usa para interpretar enunciados o textos o fuentes de información usando lenguaje matemático y gráficos. Selecciona, combina y adapta variados recursos, estrategias y procedimientos matemáticos para determ inar términos desconocidos en progresiones geométricas, solucionar ecuaciones lineales o cuadráticas, simplificar expresiones usando identidades algebraicas; evalúa y opta por aquellos más idóneos según las condiciones del problema. Plantea afirmaciones sobre enunciados opuestos o casos especiales que se cumplen entre expresiones algebraicas; así como predecir el comportamiento de variables; comprueba o descarta la validez de la afirmación mediante contraejemplos, y propiedades matemáticas.",
+          "sourceRef": {
+            "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+            "pdfPages": [
+              148
+            ],
+            "printedPages": [
+              148
+            ]
+          },
+          "verificationStatus": "extracted-from-pdf-text-layer-draft-documento-de-trabajo",
+          "note": "32 Que se generan al aplicar reflexiones o giros | * En el caso de los niños y las niñas de educación inicial, los niveles I y II de la competencia Resuelve problemas de cantidad es la base para | desarrollar la competencia de Resuelve problemas de regularidad, equivalencia y cambio de esta misma área."
+        }
       },
       "performancesByGrade": {
-        "1": null,
-        "2": null,
-        "3": null,
-        "4": null,
-        "5": null
+        "1": [
+          {
+            "id": "RESUELVE_PROBLEMAS_REGULARIDAD_G1_01",
+            "text": "Traduce datos, términos desconocidos, regularidades, relaciones de equivalencia o variación entre dos magnitudes; a la regla de formación de progresiones aritméticas con soportegráfico, ecuaciones lineales (ax+b=c; a≠0, aєZ), desigualdades (x>a o x<b), funciones lineales, la proporcionalidad directa o a gráficos cartesianos; al plantear y resolver problemas. Comprueba si la expresión algebraica usada permitió hallar el dato desconocido y si este valor cumple las condiciones del problema.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                149
+              ],
+              "printedPages": [
+                149
+              ]
+            },
+            "pdfPage": 149,
+            "printedPage": 149
+          },
+          {
+            "id": "RESUELVE_PROBLEMAS_REGULARIDAD_G1_02",
+            "text": "Expresa el significado de: la regla de formación de un patrón gráfico o una progresión aritmética, de la solución de una ecuación lineal, del conjunto solución de una condición de desigualdad; según el contexto de la situación. Usa lenguaje matemático y diversas representaciones gráficas, tabulares y simbólicas; estableciendo relaciones entre representaciones.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                149
+              ],
+              "printedPages": [
+                149
+              ]
+            },
+            "pdfPage": 149,
+            "printedPage": 149
+          },
+          {
+            "id": "RESUELVE_PROBLEMAS_REGULARIDAD_G1_03",
+            "text": "Expresa el significado de: la función lineal, su comportamiento gráfico, sus intercepto con los ejes, pendiente, dominio y rango, así como de la relación entre la función lineal y la relación de proporcionalidad; en el contexto de la situación a resolver. Usa lenguaje algebraico y representaciones diversas para comunicar sus comprensiones y establece relaciones entre estas.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                149
+              ],
+              "printedPages": [
+                149
+              ]
+            },
+            "pdfPage": 149,
+            "printedPage": 149
+          },
+          {
+            "id": "RESUELVE_PROBLEMAS_REGULARIDAD_G1_04",
+            "text": "Selecciona y emplea recursos, estrategias heurísticas y procedimientos pertinentes a las condiciones de la situación para determinar términos desconocidos en un patrón gráfico o progresión aritmética, simplificar expresiones algebraicas haciendo uso de propiedades de la igualdad, solucionar ecuaciones e inecuaciones lineales, y determinar el dominio y rango de una función lineal.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                150
+              ],
+              "printedPages": [
+                150
+              ]
+            },
+            "pdfPage": 150,
+            "printedPage": 150
+          },
+          {
+            "id": "RESUELVE_PROBLEMAS_REGULARIDAD_G1_05",
+            "text": "Plantea afirmaciones sobre: las propiedades algebraicas u operativas que sustentan la simplificación de ambos miembros de una ecuación, las condiciones para que dos ecuaciones se an equivalentes, o tengan una solución posible, propiedades o elementos que caracterizan una función lineal; las justifica con ejemplos y sus conocimientos matemáticos. Reconoce errores en sus justificaciones o las de otros y las corrige.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                150
+              ],
+              "printedPages": [
+                150
+              ]
+            },
+            "pdfPage": 150,
+            "printedPage": 150
+          }
+        ],
+        "2": [
+          {
+            "id": "RESUELVE_PROBLEMAS_REGULARIDAD_G2_01",
+            "text": "Traduce datos, valores desconocidos, regularidades, relaciones equivalencia o variación entre dos magnitudes; a secuencias gráficas, la regla de formación de progresiones aritméticas, ecuaciones (ax+b=c; a≠0, aєZ, a es decimal), desigualdades (ax >b o ax< b, ∀ a≠0.), funciones lineales y afín, la proporcionalidad inversa o a gráficos cartesianos; al plantear y resolver problemas. Comprueba si la expresión algebraica usada permitió hallar el dato desconocido y si este valor cumple las condiciones del problema.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                149
+              ],
+              "printedPages": [
+                149
+              ]
+            },
+            "pdfPage": 149,
+            "printedPage": 149
+          },
+          {
+            "id": "RESUELVE_PROBLEMAS_REGULARIDAD_G2_02",
+            "text": "Expresa el significado de: la regla de formación de progresiones aritméticas y de la suma de sus términos, la solución de una ecuación lineal, el conjunto solución de una condición de desigualdad; las interpreta y explica en el contexto de la situación, usando lenguaje algebraico y conectando representaciones gráficas, tabulares y simbólicas.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                149
+              ],
+              "printedPages": [
+                149
+              ]
+            },
+            "pdfPage": 149,
+            "printedPage": 149
+          },
+          {
+            "id": "RESUELVE_PROBLEMAS_REGULARIDAD_G2_03",
+            "text": "Expresa el significado de la relación entre la constante de cambio de una función lineal y el valor de la pendiente, así como la diferencia entre una proporcionalidad directa e inversa; usando lenguaje algebraico y conectando representaciones gráficas, tabulares y simbólicas.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                149
+              ],
+              "printedPages": [
+                149
+              ]
+            },
+            "pdfPage": 149,
+            "printedPage": 149
+          },
+          {
+            "id": "RESUELVE_PROBLEMAS_REGULARIDAD_G2_04",
+            "text": "Selecciona y comb ina recursos, estrategias heurísticas y el procedimiento matemático más conveniente a la situación para, determinar términos desconocidos, la regla de formación y la suma de “n” términos de una progresión aritmética, simplificar expresiones algebraicas usando factorización y propiedades de las operaciones, solucionar ecuaciones e inecuaciones lineales, y evaluar el conjunto de valores de una función lineal.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                150
+              ],
+              "printedPages": [
+                150
+              ]
+            },
+            "pdfPage": 150,
+            "printedPage": 150
+          },
+          {
+            "id": "RESUELVE_PROBLEMAS_REGULARIDAD_G2_05",
+            "text": "Plantea afirmaciones sobre la relación entre términos de una progresión aritmética y su regla de form ación, las propiedades operativas que sustentan la transformación de expresiones algebraicas, la simplificación o solución de ecuaciones y desigualdades, las diferencias entre la función lineal y afín; y entre la proporcionalidad directa e inversa. Justifica la validez de sus afirmaciones mediante ejemplos y sus conocimientos matemáticos. Reconoce errores en sus justificaciones o las de otros y las corrige.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                150
+              ],
+              "printedPages": [
+                150
+              ]
+            },
+            "pdfPage": 150,
+            "printedPage": 150
+          }
+        ],
+        "3": [
+          {
+            "id": "RESUELVE_PROBLEMAS_REGULARIDAD_G3_01",
+            "text": "Traduce datos, valores desconocidos, regularidades, condiciones de equivalencia o variación entre magnitudes; a la regla de formación de una progresión geométric a, a sistema de ecuaciones lineales con dos variables, inecuaciones (ax±b<c, ax±b>c ax±b≤c y 2 ax≥b<c, ∀ a ≠0), y ecuaciones cuadráticas (ax=c) y 2 2 funciones cuadrática (f(x)= x, f(x)= ax+c ∀ a≠0) con coeficientes enteros, y proporcionalidad compuesta; al plantear y resolver problemas. Evalúa si la solución cumple con las condiciones iniciales del problema y si estas condiciones se reproducen en el modelo (expresión algebraica).",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                151
+              ],
+              "printedPages": [
+                151
+              ]
+            },
+            "pdfPage": 151,
+            "printedPage": 151
+          },
+          {
+            "id": "RESUELVE_PROBLEMAS_REGULARIDAD_G3_02",
+            "text": "Expresa el significado de: la regla de formación de una progresión geométrica, d e las soluciones de un sistema de ecuaciones lineales, de la ecuación cuadrática e inecuación lineal; las interpreta y explica en el contexto de la situación, usando lenguaje algebraico y haciendo uso de conexiones entre representaciones gráficas, tabulares y simbólicas.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                151
+              ],
+              "printedPages": [
+                151
+              ]
+            },
+            "pdfPage": 151,
+            "printedPage": 151
+          },
+          {
+            "id": "RESUELVE_PROBLEMAS_REGULARIDAD_G3_03",
+            "text": "Interpreta el significado del comportamiento gráfico de una función cuadrática al variar sus interceptos, sus valores máximos y mínimos, el eje de simetría, vértice y orientación; en el contexto de la situación, usando mezcla, aleación lenguaje algebraico y conectando representaciones gráficas, tabulares y simbólicas.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                151,
+                152
+              ],
+              "printedPages": [
+                151,
+                152
+              ]
+            },
+            "pdfPage": 151,
+            "printedPage": 151
+          },
+          {
+            "id": "RESUELVE_PROBLEMAS_REGULARIDAD_G3_04",
+            "text": "Selecciona y combina de manera apropiada estrategias heurísticas, métodos gráficos, recursos y procedimientos matemáticos para determinar el valor de los términos desconocidos de una progresión geométrica, simplificar expresiones algebraicas, sistema de ecuaciones lineales e inecuaciones; así como, reconocer el conjunto de valores en una gráfica y la variación de los mismos cuando los coeficientes cambian en la función cuadrática.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                152
+              ],
+              "printedPages": [
+                152
+              ]
+            },
+            "pdfPage": 152,
+            "printedPage": 152
+          },
+          {
+            "id": "RESUELVE_PROBLEMAS_REGULARIDAD_G3_05",
+            "text": "Plantea afirmaciones sobre, la relación entre términos y valores posicionales de una progresión geométrica, los puntos de intersección de dos funciones lineales que satisfacen dos ecuaciones simultáneamente, la relación entre dos o más sistemas de ecuaciones equivalentes, el cambio que produce el signo de coeficiente cuadrático de una función en su gráfica; Comprueba la validez de sus afirmaciones mediante ejemplos, propiedades matemáticas o el razonamiento inductivo y deductivo.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                152
+              ],
+              "printedPages": [
+                152
+              ]
+            },
+            "pdfPage": 152,
+            "printedPage": 152
+          }
+        ],
+        "4": [
+          {
+            "id": "RESUELVE_PROBLEMAS_REGULARIDAD_G4_01",
+            "text": "Traduce datos, valores desconocidos, regularidades, condiciones de equivalencia o variación entre magnitudes; a con la regla de formación de una progresión geométrica, un sistema de ecuaciones lineales con dos incógnitas, inecuaciones (ax+b<cx+d, ax+b≥cx+d, ax+b≤cx+d; ∀ a y c≠0), ecuaciones cuadráticas (ax2 + bx + c = 0, a≠0 y aЄQ), 2 y funciones cuadráticas (f(x)= ax+bx+c ∀ a≠0 y aЄQ); 33 reparto proporcional ; al plantear y resolver problemas. Evalúa si la solución cumple con las condiciones iniciales del problema y si otras expresiones algebraicas planteadas (modelos) reproducen mejor las condiciones del problema.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                151
+              ],
+              "printedPages": [
+                151
+              ]
+            },
+            "pdfPage": 151,
+            "printedPage": 151
+          },
+          {
+            "id": "RESUELVE_PROBLEMAS_REGULARIDAD_G4_02",
+            "text": "Expresa el significado de: la regla de formación, la suma de términos y características de una progresión geométrica; o de la solución o soluciones de un sistema de ecuaciones lineales, la ecuación cuadrática, e inecuación lineal; usando lenguaje algebraico y haciendo uso de conexiones entre representaciones gráficas, tabulares y simbólicas.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                151
+              ],
+              "printedPages": [
+                151
+              ]
+            },
+            "pdfPage": 151,
+            "printedPage": 151
+          },
+          {
+            "id": "RESUELVE_PROBLEMAS_REGULARIDAD_G4_03",
+            "text": "Interpreta el significado del dominio y rango de una función cuadrática, la relación entre la variación de sus coeficientes y su representación gráfica; en el contexto de las situación, usando lenguaje algebraico y haciendo uso de representaciones gráficas, tabulares y simbólicas, pasando de una a otra con facilidad.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                151,
+                152
+              ],
+              "printedPages": [
+                151,
+                152
+              ]
+            },
+            "pdfPage": 151,
+            "printedPage": 151
+          },
+          {
+            "id": "RESUELVE_PROBLEMAS_REGULARIDAD_G4_04",
+            "text": "Combina y adapta estrategias heurísticas, recursos, métodos gráficos, procedimientos y propiedades algebraicas, para determinar términos desconocidos y la suma de términos de una progresión geométrica, simplificar expresiones algebraicas, la solución o soluciones de sistemas de ecuaciones lineales e inecuaciones.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                152
+              ],
+              "printedPages": [
+                152
+              ]
+            },
+            "pdfPage": 152,
+            "printedPage": 152
+          },
+          {
+            "id": "RESUELVE_PROBLEMAS_REGULARIDAD_G4_05",
+            "text": "Plantea afirmaciones sobre las características de una progresión geométrica, las posibles soluciones a un sistema de ecuaciones lineales, respecto al valor y 2 atributo de “p” en funciones de la forma f(x)=ax+p, 2 f(x)=ax+bx+p, ∀ a≠0; con base a observación de regularidades. Descarta la validez de afirmaciones mediante un contraejemplo; mediante propiedades matemáticas o el razonamiento inductivo y deductivo.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                152
+              ],
+              "printedPages": [
+                152
+              ]
+            },
+            "pdfPage": 152,
+            "printedPage": 152
+          }
+        ],
+        "5": [
+          {
+            "id": "RESUELVE_PROBLEMAS_REGULARIDAD_G5_01",
+            "text": "Traduce datos, valores desconocidos, regularidades, y condiciones de equivalencia o de variación entre magnitudes; a sucesiones crecientes o decrecientes, sistemas de ecuaciones lineales con dos incógnitas, inecuaciones y ecuaciones lineales de dos variables, funciones cuadráticas con coeficientes racionales y funciones exponenciales ; al plantear y resolver problemas. Evalúa si la solución cumple con las condiciones iniciales del problema, modifica o ajusta la expresión algebraica (modelo) para que reproduzca mejor las condiciones del problema.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                153
+              ],
+              "printedPages": [
+                153
+              ]
+            },
+            "pdfPage": 153,
+            "printedPage": 153
+          },
+          {
+            "id": "RESUELVE_PROBLEMAS_REGULARIDAD_G5_02",
+            "text": "Expresa el significado de: la regla de formación de una sucesión creciente y decreciente, la solución o conjunto solución de un sistema de ecuaciones lineales, la ecuación cuadrática y sus valores máximos o mínimos; usando lenguaje algebraico y representaciones gráficas, tabulares y simbólicas.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                153
+              ],
+              "printedPages": [
+                153
+              ]
+            },
+            "pdfPage": 153,
+            "printedPage": 153
+          },
+          {
+            "id": "RESUELVE_PROBLEMAS_REGULARIDAD_G5_03",
+            "text": "Expresa el significado de la dilatación y contracción de una función cuadrática al variar sus coeficientes, y el crecimiento de la función exponencial; sus desplazamientos horizontales y verticales. Usa lenguaje algebraico y diversas representaciones.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                153
+              ],
+              "printedPages": [
+                153
+              ]
+            },
+            "pdfPage": 153,
+            "printedPage": 153
+          },
+          {
+            "id": "RESUELVE_PROBLEMAS_REGULARIDAD_G5_04",
+            "text": "Combina y adapta estrategias heurísticas, recursos, métodos gráficos o procedimientos para hallar términos desconocidos de una sucesión creciente o decreciente, solucionar un sistema de ecuaciones lineales, una ecuación cuadrática y exponencial ; así como determinar los parámetros de la función cuadrática, analizar la gráfica y la variación de los mismos cuando los coeficientes varían.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                153
+              ],
+              "printedPages": [
+                153
+              ]
+            },
+            "pdfPage": 153,
+            "printedPage": 153
+          },
+          {
+            "id": "RESUELVE_PROBLEMAS_REGULARIDAD_G5_05",
+            "text": "Plantea afirmaciones sobre características de una sucesión creciente y decreciente, la posibilidad o imposibilidad de solución de una ecuación cuadrática en base al discriminante. Comprueba la validez de una afirmación opuesta a otra o de un caso especial, mediante ejemplos, contraejemplos, conocimientos geométricos o el razonamiento inductivo y deductivo.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                153
+              ],
+              "printedPages": [
+                153
+              ]
+            },
+            "pdfPage": 153,
+            "printedPage": 153
+          }
+        ]
       },
       "sourceRef": {
-        "document": "Programa Curricular de Educación Secundaria — MINEDU, 2016 (R.M. N.° 649-2016-MINEDU)",
+        "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
         "pdfPages": [
           147,
           148,
@@ -109,34 +956,20 @@
           150,
           151,
           152,
-          153,
-          154,
-          155,
-          156,
-          157,
-          158,
-          159,
-          160,
-          161,
-          162,
-          163,
-          164,
-          165,
-          166,
-          167,
-          168,
-          169,
-          170,
-          171,
-          172,
-          173,
-          174,
-          175,
-          176
+          153
+        ],
+        "printedPages": [
+          147,
+          148,
+          149,
+          150,
+          151,
+          152,
+          153
         ]
       },
-      "verificationStatus": "label-extracted-pending-curricular-extraction",
-      "extractionNotes": "Nombre normalizado en primera pasada OCR; capacidades, estándares y desempeños pendientes de transcripción y cotejo visual."
+      "verificationStatus": "extracted-from-draft-pdf-text-layer-pending-final-rm649-audit",
+      "extractionNotes": "Extraído de capa de texto digital del Documento de trabajo (217 pp.). Observaciones de fuente: En pp. 149, 151 y 153 la línea introductoria impresa repite por error \"Resuelve problemas de cantidad\"."
     },
     {
       "id": "RESUELVE_PROBLEMAS_FORMA",
@@ -151,55 +984,507 @@
         4,
         5
       ],
-      "capacities": [],
+      "capacities": [
+        {
+          "id": "RESUELVE_PROBLEMAS_FORMA_CAP_01",
+          "name": "Modela objetos con formas geom étricas y sus transformaciones",
+          "description": "Es construir un modelo que reproduzca las características de los objetos, su localización y movimiento, mediante formas geométricas, sus elementos y propiedades; la ubicación y transformaciones en el plano. Es también evaluar si el modelo cumple con las condiciones dadas en el problema.",
+          "sourceRef": {
+            "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+            "pdfPages": [
+              154
+            ],
+            "printedPages": [
+              154
+            ]
+          }
+        },
+        {
+          "id": "RESUELVE_PROBLEMAS_FORMA_CAP_02",
+          "name": "Comunica su comprensión sobre las formas y relaciones geométricas",
+          "description": "Es comunicar s u comprensión de las propiedades de las formas geométricas, sus transformaciones y la ubicación en un sistema de referencia; es también establecer relaciones entre estas formas, usando lenguaje geométrico y representaciones gráficas o simbólicas",
+          "sourceRef": {
+            "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+            "pdfPages": [
+              154
+            ],
+            "printedPages": [
+              154
+            ]
+          }
+        },
+        {
+          "id": "RESUELVE_PROBLEMAS_FORMA_CAP_03",
+          "name": "Usa estrategias y procedimientos para orientarse en el espacio",
+          "description": "Es seleccionar, adaptar, combinar o crear, una variedad de estrategias, procedimientos y recursos para construir formas geométricas, trazar rutas, medir o estimar distancias y superficies, y transformar las formas bidimensionales y tridimensionales.",
+          "sourceRef": {
+            "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+            "pdfPages": [
+              154
+            ],
+            "printedPages": [
+              154
+            ]
+          }
+        },
+        {
+          "id": "RESUELVE_PROBLEMAS_FORMA_CAP_04",
+          "name": "Argumenta afirmaciones sobre relaciones geométricas",
+          "description": "Es elaborar afirmaciones sobre las posibles relaciones entre los elementos y las propiedades de las formas geométricas; en base a su exploración o visualización. Asimismo, justificarlas, validarlas o refutarlas, en base a su experiencia, ejemplos o contraejemplos, y conocimientos sobre propiedades geométricas; usando el razonamiento inductivo o deductivo.",
+          "sourceRef": {
+            "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+            "pdfPages": [
+              154
+            ],
+            "printedPages": [
+              154
+            ]
+          }
+        }
+      ],
       "standardsByCycle": {
-        "VI": null,
-        "VII": null
+        "VI": {
+          "description": "Resuelve problemas en los que modela cara cterísticas de objetos mediante prismas, pirámides y polígonos, sus elementos y propiedades, y la semejanza y congruencia de formas geométricas; así como la ubicación y movimiento mediante coordenadas en el plano cartesi ano, mapas y planos a escala; transformaciones. Expresa su comprensión de las formas congruentes y semejantes, la relación entre una forma geométrica y sus diferentes perspectivas; usando dibujos y construcciones. Clasifica prismas, pirámides, polígonos y círculos, según sus propiedades. Selecciona y emplea estrategias, procedimientos y recursos para determinar la longitud, área o volumen de formas geométricas en unidades convencionales y para construir formas geométricas escala.Plantea afirmaciones sobre la semejanza y congruencia de formas, entre relaciones entre áreas de formas geométricas; las justifica mediante ejemplos y propiedades geométricas.",
+          "sourceRef": {
+            "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+            "pdfPages": [
+              155
+            ],
+            "printedPages": [
+              155
+            ]
+          },
+          "verificationStatus": "extracted-from-pdf-text-layer-draft-documento-de-trabajo"
+        },
+        "VII": {
+          "description": "Resuelve problemas en los que modela características de objetos con formas geométricas compuestas, cuerpos de revolución, sus elemento s y propiedades, líneas, puntos notables, relaciones métricas de triángulos, distancia entre dos puntos, ecuación de la recta, parábola y circunferencia; la ubicación, distancias inaccesibles, movimiento y trayectorias complejas de objetos mediante coordenadas cartesianas, razones trigonométricas, mapas y planos a escala. Expresa su comprensión de la relación entre las medidas de los lados de un triángulo y sus proyecciones, la distinción entre trasformaciones geométricas que conservan la forma de aquellas que conservan las medidas de los objetos, y de cómo se generan cuerpos de revolución, usando construcciones con regla y compas. Clasifica polígonos y cuerpos geométricos según sus propiedades, reconociendo la inclusión de una clase en otra. Selecciona, combina y adapta variados estrategias, procedimientos y recursos para determinar la longitud, perímetro, área o volumen de formas compuestas, así como construir mapas a escala, homotecias e isometrías. Plantea y compara afirmaciones sobre enunciados opuestos o casos especiales de las propiedades de las formas geométricas; justifica, comprueba o descarta la validez de la afirmación mediante contraejemplos o propiedades geométricas.",
+          "sourceRef": {
+            "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+            "pdfPages": [
+              155
+            ],
+            "printedPages": [
+              155
+            ]
+          },
+          "verificationStatus": "extracted-from-pdf-text-layer-draft-documento-de-trabajo"
+        }
       },
       "performancesByGrade": {
-        "1": null,
-        "2": null,
-        "3": null,
-        "4": null,
-        "5": null
+        "1": [
+          {
+            "id": "RESUELVE_PROBLEMAS_FORMA_G1_01",
+            "text": "Modela las características y atributos medibles de los objetos, con formas bidimensionales, elementos y propiedades, la semejanza de triángulos, prismas, pirámides regulares y el cubo; Así como la ubicación o movimientos de los objetos, mediante coordenadas cartesianas, planos o mapas a escala; y con transformaciones como la traslación rotación o reflexión.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                156
+              ],
+              "printedPages": [
+                156
+              ]
+            },
+            "pdfPage": 156,
+            "printedPage": 156
+          },
+          {
+            "id": "RESUELVE_PROBLEMAS_FORMA_G1_02",
+            "text": "Expresa el significado de elementos y las relaciones entre propiedades de prismas, cuadri láteros, triángulos, y círculos, relaciones de paralelismo y perpendicularidad entre rectas, aun cuando estas cambian de posición y vistas; interpreta y explica el significado de estas en el contexto del problema, haciendo uso de lenguaje geométrico, dibujos, construcciones con regla y compás, y material concreto.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                156
+              ],
+              "printedPages": [
+                156
+              ]
+            },
+            "pdfPage": 156,
+            "printedPage": 156
+          },
+          {
+            "id": "RESUELVE_PROBLEMAS_FORMA_G1_03",
+            "text": "Interpreta enunciados verbales y gráficos que describen características, elementos o propiedades de las formas geométricas bi y tri dimensionales, las rectas paralelas y secantes, así como la rotación, traslación, reflexión de figuras.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                156
+              ],
+              "printedPages": [
+                156
+              ]
+            },
+            "pdfPage": 156,
+            "printedPage": 156
+          },
+          {
+            "id": "RESUELVE_PROBLEMAS_FORMA_G1_04",
+            "text": "Selecciona y emplea estrategias heurísticas, recursos o procedimientos para determinar la longitud, el perímetro, área o volumen de prismas, cuadriláteros y triángulos; así también describir el movimiento, localización o perspectivas (vistas) de los objetos, empleando unidades convencionales y no convencionales. Longitud, perímetro, área, volumen.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                156
+              ],
+              "printedPages": [
+                156
+              ]
+            },
+            "pdfPage": 156,
+            "printedPage": 156
+          },
+          {
+            "id": "RESUELVE_PROBLEMAS_FORMA_G1_05",
+            "text": "Plantea afirmaciones sobre relaciones y propiedades de las formas geométricas; con base a simulaciones y la observación de casos. Las sustenta con ejemplos y sus conocimientos geométricos. Reconoce errores en las justificaciones y las corrige.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                157
+              ],
+              "printedPages": [
+                157
+              ]
+            },
+            "pdfPage": 157,
+            "printedPage": 157
+          }
+        ],
+        "2": [
+          {
+            "id": "RESUELVE_PROBLEMAS_FORMA_G2_01",
+            "text": "Modela las características y atributos medibles de los objetos, con polígonos regulares, círculo, prismas y pirámides, sus elementos y propiedades; con la semejanza y congruencias de formas geométricas, Así como la ubicación, movimientos y trayectoria de objetos, mediante coordenadas cartesianas, mapas y planos a escala, y transformaciones como la traslación, rotación, ampliación o reflexión.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                156
+              ],
+              "printedPages": [
+                156
+              ]
+            },
+            "pdfPage": 156,
+            "printedPage": 156
+          },
+          {
+            "id": "RESUELVE_PROBLEMAS_FORMA_G2_02",
+            "text": "Expresa el significado de elementos, atributos medibles y las relaciones entre las propiedades de prismas, pirámides, polígonos, y la semejanza de triángulos o formas bidimensionales, aun cuando estas cambian de posición y vistas; interpreta y explica el significado de estos en el contexto del problema, usando lenguaje geométrico, diversas representaciones, dibujos, construcciones con regla y compás, y material concreto.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                156
+              ],
+              "printedPages": [
+                156
+              ]
+            },
+            "pdfPage": 156,
+            "printedPage": 156
+          },
+          {
+            "id": "RESUELVE_PROBLEMAS_FORMA_G2_03",
+            "text": "Interpreta enunciados verbales y gráficos que describen características, elementos o propiedades de las formas geométricas bi y tri dimensionales, las rectas paralelas y secantes, así como la composición de transformaciones de rotar, ampliar y reducir.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                156
+              ],
+              "printedPages": [
+                156
+              ]
+            },
+            "pdfPage": 156,
+            "printedPage": 156
+          },
+          {
+            "id": "RESUELVE_PROBLEMAS_FORMA_G2_04",
+            "text": "Selecciona y emplea estrategias, recursos, y procedimientos para determinar la longitud, perímetro, área o volumen de prismas, pirámides, polígonos y círculos, empleando unid ades convencionales (cuales); así como describir el movimiento, la localización o perspectivas (vistas) de objetos en planos a escala.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                156,
+                157
+              ],
+              "printedPages": [
+                156,
+                157
+              ]
+            },
+            "pdfPage": 156,
+            "printedPage": 156
+          },
+          {
+            "id": "RESUELVE_PROBLEMAS_FORMA_G2_05",
+            "text": "Plantea afirmaciones sobre relaciones entre las propiedades de las formas geométricas; en base a observación de casos o simulaciones. Las sustenta con ejemplos y sus conocimientos geométricos. Reconoce errores en sus justificaciones y las de otros, y las corrige.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                157
+              ],
+              "printedPages": [
+                157
+              ]
+            },
+            "pdfPage": 157,
+            "printedPage": 157
+          }
+        ],
+        "3": [
+          {
+            "id": "RESUELVE_PROBLEMAS_FORMA_G3_01",
+            "text": "Modela las características y atributos medibles de los objetos, con formas geométricas compuestas, sus elementos y propiedades, polígonos, círculos, prismas y pirámides; líneas, puntos notables y relaciones métricas de triángulos. Así también, la ubicación, distancia, movimiento y trayectoria de objetos, mediante la combinación de dos transformaciones en coordenadas cartesianas, la distancia entre dos puntos, mapas y planos a escala.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                158
+              ],
+              "printedPages": [
+                158
+              ]
+            },
+            "pdfPage": 158,
+            "printedPage": 158
+          },
+          {
+            "id": "RESUELVE_PROBLEMAS_FORMA_G3_02",
+            "text": "Expresa el significado y relación entre propiedades de los polígonos, prismas y el cilindro; así como de la conservación o cambio de la forma o tamaño al realizar ampliaciones, reducciones, o rotaciones en figuras planas; interpreta y explica el significado de estos en el contexto del problema, usando lenguaje geométrico y diversas representaciones y construcciones con regla y compas. Organiza las formas geométricas planas y las agrupa y reagrupa por sus propiedades.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                158
+              ],
+              "printedPages": [
+                158
+              ]
+            },
+            "pdfPage": 158,
+            "printedPage": 158
+          },
+          {
+            "id": "RESUELVE_PROBLEMAS_FORMA_G3_03",
+            "text": "Interpreta enunciados verbales, terminologías y gráficos que describen las propiedades, semejanza y congruencia entre triángulos, razones trigonométricas, expresa su entendimiento mediante dibujos o construcciones con regla y compás.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                158
+              ],
+              "printedPages": [
+                158
+              ]
+            },
+            "pdfPage": 158,
+            "printedPage": 158
+          },
+          {
+            "id": "RESUELVE_PROBLEMAS_FORMA_G3_04",
+            "text": "Selecciona y adapta estrategias, recursos, y procedimientos para determinar la longitud, área y volumen de prismas, polígonos; así como para representar las diferentes vistas de un forma tridimensional (frente, perfil y base) y reconstruirla en base a estas, relaciones métricas empleando unidades convencionales, y coordenadas cartesianas.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                159
+              ],
+              "printedPages": [
+                159
+              ]
+            },
+            "pdfPage": 159,
+            "printedPage": 159
+          },
+          {
+            "id": "RESUELVE_PROBLEMAS_FORMA_G3_05",
+            "text": "Plantea y contrasta afirmaciones sobre relaciones y propiedades que se pueden establecer entre formas geométricas, en base a simulaciones y la observación de casos. Comprueba o descarta la validez de la afirmación mediante ejemplos, propiedades geométricas, y razonamientos inductivo y deductivo.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                159
+              ],
+              "printedPages": [
+                159
+              ]
+            },
+            "pdfPage": 159,
+            "printedPage": 159
+          }
+        ],
+        "4": [
+          {
+            "id": "RESUELVE_PROBLEMAS_FORMA_G4_01",
+            "text": "Modela las características y atributos medibles de los objetos con cuerpos geométricos compuestos que resultan de combinar poliedros, prismas, pirámides, conos, sus elementos y propiedades; líneas, puntos notables y relaciones métricas de triángulos, y sus razones trigonométricas. Así también, la ubicación, distancias, alturas inaccesibles, y trayectorias complejas, con la ecuación de la recta, razones trigonométricas, ángulos de elevación y depresión, o varias transformaciones geométricas sucesivas; mapas y planos de diferente escala.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                158
+              ],
+              "printedPages": [
+                158
+              ]
+            },
+            "pdfPage": 158,
+            "printedPage": 158
+          },
+          {
+            "id": "RESUELVE_PROBLEMAS_FORMA_G4_02",
+            "text": "Expresa el significado y relación entre propiedades de poliedros, prismas, cuerpos de revolución, así como de la conservación y cambio en la forma geométrica al realizar la ampliación, reducción, rotación, u homotecia en figuras planas; interpreta y explica el significado de estos en el contexto del problema, usando lenguaje geométrico y diversas representaciones y construcciones con regla y compas. Organiza las formas geométricas de acuerdo a la medida de sus lados o de sus ángulos u otras propiedades comunes.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                158
+              ],
+              "printedPages": [
+                158
+              ]
+            },
+            "pdfPage": 158,
+            "printedPage": 158
+          },
+          {
+            "id": "RESUELVE_PROBLEMAS_FORMA_G4_03",
+            "text": "Interpreta enunciados verbales, terminologías y gráficos que describen propiedades, la semejanza y congruencia de formas bidimensionales y razones trigonométricas; expresa su entendimiento mediante dibujos o construcciones con regla y compás y lenguaje geométrico.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                158,
+                159
+              ],
+              "printedPages": [
+                158,
+                159
+              ]
+            },
+            "pdfPage": 158,
+            "printedPage": 158
+          },
+          {
+            "id": "RESUELVE_PROBLEMAS_FORMA_G4_04",
+            "text": "Combina y adapta estrategias heurísticas, recursos y procedimientos más convenientes para determinar la longitud, área y volumen de poliedros, cuerpos compuestos; así como distancias inaccesibles, empleando unidades convencionales.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                159
+              ],
+              "printedPages": [
+                159
+              ]
+            },
+            "pdfPage": 159,
+            "printedPage": 159
+          },
+          {
+            "id": "RESUELVE_PROBLEMAS_FORMA_G4_05",
+            "text": "Plantea afirmaciones sobre relaciones y propiedades que se pueden establecer entre formas geométricas, en base a experiencias directas o simulaciones. Comprueba o descarta la validez o invalidez de una afirmación mediante un contraejemplo, propiedades geométricas, y razonamientos inductivo y deductivo.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                159
+              ],
+              "printedPages": [
+                159
+              ]
+            },
+            "pdfPage": 159,
+            "printedPage": 159
+          }
+        ],
+        "5": [
+          {
+            "id": "RESUELVE_PROBLEMAS_FORMA_G5_01",
+            "text": "Modela las características y atributos medibles de los objetos con formas geométricas compuestas que resultan 35 de combinar formas geométricas tridimensionales y cuerpos de revolución , relaciones métricas de triángulos. Así también, la ubicación, distancias, alturas inaccesibles, y trayectorias complejas; con razones trigonométricas, mapas y planos de diferente escala, la ecuación de la parábola y circunferencia.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                160
+              ],
+              "printedPages": [
+                160
+              ]
+            },
+            "pdfPage": 160,
+            "printedPage": 160,
+            "example": "Modelar la forma de un lápiz con la unión de dos sólidos como el cilindro y un cono de la misma base. Esta nueva forma se denomina formas geométricas compuestas ."
+          },
+          {
+            "id": "RESUELVE_PROBLEMAS_FORMA_G5_02",
+            "text": "Expresa el significado de las propiedades de los cuerpos de revolución o compuestos, así como la conservación y los cambios en las medidas de las figura luego de una combinación de transformaciones geométricas; usando lenguaje geométrico, diversas representaciones o construcciones con regla y compás. Clasifica las formas geométricas pro sus características y propiedades comunes o distintivas.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                160
+              ],
+              "printedPages": [
+                160
+              ]
+            },
+            "pdfPage": 160,
+            "printedPage": 160
+          },
+          {
+            "id": "RESUELVE_PROBLEMAS_FORMA_G5_03",
+            "text": "Interpreta enunciados verbales, terminologías y gráficos que describen las propiedades de los cuerpos de revolución, compuestos y truncados; expresa su entendimiento usando lenguaje geométrico, dibujos o construcciones con regla y compas.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                160
+              ],
+              "printedPages": [
+                160
+              ]
+            },
+            "pdfPage": 160,
+            "printedPage": 160
+          },
+          {
+            "id": "RESUELVE_PROBLEMAS_FORMA_G5_04",
+            "text": "Combina y adapta estrategias, recursos y procedimientos para determinar la longitud, área y volumen de cuerpos geométricos compuestos y de revolución, y de áreas irregulares con apoyo de mapas y planos; empleando unidades de medida convencionales.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                160
+              ],
+              "printedPages": [
+                160
+              ]
+            },
+            "pdfPage": 160,
+            "printedPage": 160
+          },
+          {
+            "id": "RESUELVE_PROBLEMAS_FORMA_G5_05",
+            "text": "Plantea y contrasta afirmaciones sobre relaciones y propiedades de las formas geométricas, a partir de experiencias directas o simulaciones. Comprueba, la validez de una afirmación opuesta a otra o de un caso especial, mediante contraejemplos, conocimientos geométricos, y razonamientos inductivo y deductivo. Cilindro, esfera, cono.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                160
+              ],
+              "printedPages": [
+                160
+              ]
+            },
+            "pdfPage": 160,
+            "printedPage": 160
+          }
+        ]
       },
       "sourceRef": {
-        "document": "Programa Curricular de Educación Secundaria — MINEDU, 2016 (R.M. N.° 649-2016-MINEDU)",
+        "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
         "pdfPages": [
-          147,
-          148,
-          149,
-          150,
-          151,
-          152,
-          153,
           154,
           155,
           156,
           157,
           158,
           159,
-          160,
-          161,
-          162,
-          163,
-          164,
-          165,
-          166,
-          167,
-          168,
-          169,
-          170,
-          171,
-          172,
-          173,
-          174,
-          175,
-          176
+          160
+        ],
+        "printedPages": [
+          154,
+          155,
+          156,
+          157,
+          158,
+          159,
+          160
         ]
       },
-      "verificationStatus": "label-extracted-pending-curricular-extraction",
-      "extractionNotes": "Nombre normalizado en primera pasada OCR; capacidades, estándares y desempeños pendientes de transcripción y cotejo visual."
+      "verificationStatus": "extracted-from-draft-pdf-text-layer-pending-final-rm649-audit",
+      "extractionNotes": "Extraído de capa de texto digital del Documento de trabajo (217 pp.). Observaciones de fuente: En pp. 156, 158 y 160 la línea introductoria impresa repite por error \"Resuelve problemas de cantidad\"."
     },
     {
       "id": "RESUELVE_PROBLEMAS_DATOS",
@@ -214,61 +1499,467 @@
         4,
         5
       ],
-      "capacities": [],
+      "capacities": [
+        {
+          "id": "RESUELVE_PROBLEMAS_DATOS_CAP_01",
+          "name": "Representa datos con gráficos y medidas estadísticas o probabilísticas",
+          "description": "Es representar el comportamiento de un conjunto de datos, seleccionando tablas o gráficos estadísticos, medidas de tendencia central, de localización o dispersión. Reconocer variables de la población o la muestra al plantear un tema de estudio. Así también implica el análisis de situaciones aleatorias y representar la ocurrencia de sucesos mediante el valor de la probabilidad.",
+          "sourceRef": {
+            "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+            "pdfPages": [
+              161
+            ],
+            "printedPages": [
+              161
+            ]
+          }
+        },
+        {
+          "id": "RESUELVE_PROBLEMAS_DATOS_CAP_02",
+          "name": "Comunica la comprensión de los conceptos estadísticos y probabilísticos",
+          "description": "Es comunicar su comprensión de conceptos estadísticos y probabilísticos en relación a la situación. Leer, describir e interpretar información estadística contenida en gráficos o tablas provenientes de diferentes fuentes.",
+          "sourceRef": {
+            "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+            "pdfPages": [
+              161
+            ],
+            "printedPages": [
+              161
+            ]
+          }
+        },
+        {
+          "id": "RESUELVE_PROBLEMAS_DATOS_CAP_03",
+          "name": "Usa estrategias y procedimientos para recopilar y procesar datos",
+          "description": "Es seleccionar, adaptar, combinar o crear una variedad de procedimientos, estrategias y recursos para recopilar, procesar y analizar datos, así como el uso de técnicas de muestreo y el cálculo de las medidas estadísticas y probabilísticas.",
+          "sourceRef": {
+            "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+            "pdfPages": [
+              161
+            ],
+            "printedPages": [
+              161
+            ]
+          }
+        },
+        {
+          "id": "RESUELVE_PROBLEMAS_DATOS_CAP_04",
+          "name": "Sustenta conclusiones o decisiones en base a información obtenida",
+          "description": "Es tomar decisiones, hacer predicciones o elaborar conclusiones, y sustentarlas en base a la información obtenida del procesamiento y análisis de datos, y de la revisión o valoración de los procesos.",
+          "sourceRef": {
+            "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+            "pdfPages": [
+              161
+            ],
+            "printedPages": [
+              161
+            ]
+          }
+        }
+      ],
       "standardsByCycle": {
-        "VI": null,
-        "VII": null
+        "VI": {
+          "description": "Resuelve problemas en los que plantea temas de estudio, identificando la población pertinente y las variables cuantitativas continuas, así como cualitativas nominales y ordinales. Recolecta datos mediante encuestas y los registra en tablas de datos agrupados, así también determina la media aritmética y mediana de datos discretos; representa su comportamiento en histogramas o polígonos de frecuencia, tablas de frecuencia y medidas de tendencia central; usa el significado de las medidas de tendencia central para interpretar y comparar la información contenida en estos. En base a esto, plantea y contrasta conclusiones, sobre las características de una población. Expresa la probabilidad de un evento aleatorio como decimal o fracción, así como su espacio muestral; e interpreta que un suceso seguro, probable e imposible se asocia a los valores entre 0 y 1. Hace predicciones sobre la ocurrencia de eventos y las justifica.",
+          "sourceRef": {
+            "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+            "pdfPages": [
+              162
+            ],
+            "printedPages": [
+              162
+            ]
+          },
+          "verificationStatus": "extracted-from-pdf-text-layer-draft-documento-de-trabajo"
+        },
+        "VII": {
+          "description": "Resuelve problemas en los que plantea temas de estudio, caracterizando la población y la muestra e identificando las variables a estudiar; empleando el muestreo aleatorio para determinar una muestra representativa. Recolecta datos mediante encuestas y los registra en tablas, determina terciles, cuartiles y quintiles; la desviación estándar, y el rango de un conjunto de datos; representa el comportamiento de estos usando gráficos y medidas estadísticas más apropiadas a las variables en estudio. Interpreta la información contenida en estos, o la información relacionadas a su tema de estudio proveniente de diversas fuentes, haciendo uso del significado de la desviación estándar, las medidas de localización estudiadas y el lenguaje estadístico; en base a esto contrasta y justifica conclusiones sobre las características de la población. Expresa la ocurrencia de sucesos dependientes, independientes, simples o compuestos de una situación aleatoria mediante la probabilidad, y determina su espacio muestral; interpreta las propiedades básicas de la probabilidad de acuerdo a las condiciones de la situación; justifica sus predicciones con base a los resultados de su experimento o propiedades.",
+          "sourceRef": {
+            "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+            "pdfPages": [
+              162
+            ],
+            "printedPages": [
+              162
+            ]
+          },
+          "verificationStatus": "extracted-from-pdf-text-layer-draft-documento-de-trabajo"
+        }
       },
       "performancesByGrade": {
-        "1": null,
-        "2": null,
-        "3": null,
-        "4": null,
-        "5": null
+        "1": [
+          {
+            "id": "RESUELVE_PROBLEMAS_DATOS_G1_01",
+            "text": "Organiza y representa datos de una población en estudio, mediante variables cualitativas o cuantitativas, gráficos de barras, gráficos circulares o medidas de tendencia central. Organiza las condiciones de una situación aleatoria simple y expresa la ocurrencia de sucesos más o menos probables mediante el valor de la probabilidad en su expresión porcentual o decimal.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                163
+              ],
+              "printedPages": [
+                163
+              ]
+            },
+            "pdfPage": 163,
+            "printedPage": 163
+          },
+          {
+            "id": "RESUELVE_PROBLEMAS_DATOS_G1_02",
+            "text": "Expresa el significado de: la mediana y moda, según el contexto de la población en estudio; y del valor de la probabilidad para caracterizar la ocurrencia de eventos de una situación aleatoria. Elabora, lee e interpreta información contenida en tablas y gráficos de barras o circulares, así como en diversos textos que contengan valores de medida de tendencia central, o descripciones de situaciones aleatorias.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                163
+              ],
+              "printedPages": [
+                163
+              ]
+            },
+            "pdfPage": 163,
+            "printedPage": 163
+          },
+          {
+            "id": "RESUELVE_PROBLEMAS_DATOS_G1_03",
+            "text": "Selecciona y emplea procedimientos para recopilar datos de variables (cualitativas o cuantitativas discretas) pertinentes al estudio en una población, mediante encuestas; y las organiza en tablas con el propósito de producir información.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                163
+              ],
+              "printedPages": [
+                163
+              ]
+            },
+            "pdfPage": 163,
+            "printedPage": 163
+          },
+          {
+            "id": "RESUELVE_PROBLEMAS_DATOS_G1_04",
+            "text": "Selecciona y emplea procedimientos para hallar la mediana y moda de datos no agrupados, la probabilidad de sucesos simples de una situación aleatoria mediante el uso de la regla de Laplace. Revisa sus procedimientos y resultados.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                163,
+                164
+              ],
+              "printedPages": [
+                163,
+                164
+              ]
+            },
+            "pdfPage": 163,
+            "printedPage": 163
+          },
+          {
+            "id": "RESUELVE_PROBLEMAS_DATOS_G1_05",
+            "text": "Plantea afirmaciones o conclusiones sobre la información cualitativa y cuantitativa (con datos discretos) de una población o la probabilidad de ocurrencia de eventos que suceden en estas; las justifica con base a la información obtenida y sus conocimientos estadísticos. Reconoce errores en sus justificaciones y los corrige.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                164
+              ],
+              "printedPages": [
+                164
+              ]
+            },
+            "pdfPage": 164,
+            "printedPage": 164
+          }
+        ],
+        "2": [
+          {
+            "id": "RESUELVE_PROBLEMAS_DATOS_G2_01",
+            "text": "Organiza y representa datos de una población en estudio mediante variables cualitativas nominales y ordinales o cuantitativas discretas y continuas; y su comportamiento a través de histogramas, polígonos de frecuencia o medidas de tendencia central. Organiza y relaciona elementos del espacio muestral de una situación aleatoria; y expresa ocurrencia de sus sucesos seguros, probables o imposibles mediante el valor decimal o fraccionario de su probabilidad.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                163
+              ],
+              "printedPages": [
+                163
+              ]
+            },
+            "pdfPage": 163,
+            "printedPage": 163
+          },
+          {
+            "id": "RESUELVE_PROBLEMAS_DATOS_G2_02",
+            "text": "Expresa el significado de la media, mediana o moda de datos no agrupados, según el contexto y población del estudio; y el significado de la probabilidad para interpretar la mayor o menor probabilidad de los sucesos de una situación aleatoria. Elabora, lee e interpreta información de tablas, histogramas, polígonos de frecuencia; así como diversas fuentes de información que contengan valores de las medidas de tendencia central y de la ocurrencia de eventos en situaciones aleatorias.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                163
+              ],
+              "printedPages": [
+                163
+              ]
+            },
+            "pdfPage": 163,
+            "printedPage": 163
+          },
+          {
+            "id": "RESUELVE_PROBLEMAS_DATOS_G2_03",
+            "text": "Selecciona y combina procedimientos para recopilar datos de variables (cualitativas nominales u ordinales, y cuantitativas discretas o continuas) pertinentes al estudio en una población, mediante encuestas y los organiza agrupándolos en tablas; con el propósito de producir información.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                163
+              ],
+              "printedPages": [
+                163
+              ]
+            },
+            "pdfPage": 163,
+            "printedPage": 163
+          },
+          {
+            "id": "RESUELVE_PROBLEMAS_DATOS_G2_04",
+            "text": "Selecciona y emplea procedimientos para hallar medida s de tendencia central de datos no agrupados; así como determinar la probabilidad de sucesos mediante el uso de la regla de Laplace; revisa sus procedimientos y resultados.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                163,
+                164
+              ],
+              "printedPages": [
+                163,
+                164
+              ]
+            },
+            "pdfPage": 163,
+            "printedPage": 163
+          },
+          {
+            "id": "RESUELVE_PROBLEMAS_DATOS_G2_05",
+            "text": "Plantea afirmaciones, conclusiones e inferencias directas sobre las características más resaltantes o tendencias de los datos de una población o la probabilidad de ocurrencia de eventos; las justifica con base en la información obtenida y sus conocimientos estadísticos. Reconoce errores en sus justificaciones y las de otros, y los corrige.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                164
+              ],
+              "printedPages": [
+                164
+              ]
+            },
+            "pdfPage": 164,
+            "printedPage": 164
+          }
+        ],
+        "3": [
+          {
+            "id": "RESUELVE_PROBLEMAS_DATOS_G3_01",
+            "text": "Representa las características de una población, según las variables pertinentes, a partir del estudio de una muestra; las asocia con tablas, gráficos estadísticos, medidas de tendencia central y desviación estándar según sea más apropiado. Analiza y representa la ocurrencia de eventos independientes y los represen ta con la probabilidad en su valor decimal o fraccionario.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                165
+              ],
+              "printedPages": [
+                165
+              ]
+            },
+            "pdfPage": 165,
+            "printedPage": 165
+          },
+          {
+            "id": "RESUELVE_PROBLEMAS_DATOS_G3_02",
+            "text": "Expresa el significado de la desviación estándar en relación a la media para datos no agrupados, de acuerdo al contexto de la población; y la probabilidad de sucesos independientes de una situación aleatoria; usando diversas representaciones gráficas. Elabora, interpreta e identifica información contenida en textos, gráficos, tablas, medidas de estadísticas, así como la probabilidad de sucesos aleatorios.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                165
+              ],
+              "printedPages": [
+                165
+              ]
+            },
+            "pdfPage": 165,
+            "printedPage": 165
+          },
+          {
+            "id": "RESUELVE_PROBLEMAS_DATOS_G3_03",
+            "text": "Selecciona, combina y adapta estrategias, métodos, recursos, y procedimientos para recopilar y organizar de manera adecuada datos de variables cualitativas y cuantitativas, en una muestra pertinente al objetivo del estudio y a la población estudiada. Selecciona, combina y adapta estrategias y proced imientos para hallar medidas de tendencia central y desviación estándar; así como la probabilidad de sucesos independientes usando sus propiedades. Revisa los procedimientos utilizados y los adecua a otros contextos de estudio.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                165
+              ],
+              "printedPages": [
+                165
+              ]
+            },
+            "pdfPage": 165,
+            "printedPage": 165
+          },
+          {
+            "id": "RESUELVE_PROBLEMAS_DATOS_G3_04",
+            "text": "Plantea afirmaciones, conclusiones e inferencias sobre las características o tendencias de la población estudiada o de eventos aleatorios que suceden en estas; a partir de sus observaciones o análisis de datos; las justifica con ejemplos y con base a la información obtenida en su investigación o sus conocimientos estadísticos y probabilísticos. Reconoce errores o vacíos en sus justificaciones y las de otros, y las corrige.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                165,
+                166
+              ],
+              "printedPages": [
+                165,
+                166
+              ]
+            },
+            "pdfPage": 165,
+            "printedPage": 165
+          }
+        ],
+        "4": [
+          {
+            "id": "RESUELVE_PROBLEMAS_DATOS_G4_01",
+            "text": "Representa las características de una población, según las variables pertinentes, a partir del estudio de una muestra representativa; con medidas de tendencia central, desviación estándar, o gráficos estadísticos. Analiza y representa la ocurrencia de eventos independientes y dependientes, y los representa con la probabilidad como valor racional desde 0 a 1.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                165
+              ],
+              "printedPages": [
+                165
+              ]
+            },
+            "pdfPage": 165,
+            "printedPage": 165
+          },
+          {
+            "id": "RESUELVE_PROBLEMAS_DATOS_G4_02",
+            "text": "Expresa el significado de la mediana o los terciles en una distribución de datos, así como la relación entre media y desviación estándar, para caracterizar una población; o la probabilidad de sucesos dependientes e independientes en base a las condiciones en que ocurren. Describe las características más representativas de una población, a partir de la comparación de distintas representaciones. Elabora, interpreta e infiere información contenida en textos informativos, gráficos y tablas, que contengan medidas de tendencia central, dispersión y posición, así como la probabilidad de sucesos aleatorios.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                165
+              ],
+              "printedPages": [
+                165
+              ]
+            },
+            "pdfPage": 165,
+            "printedPage": 165
+          },
+          {
+            "id": "RESUELVE_PROBLEMAS_DATOS_G4_03",
+            "text": "Combina y adapta recursos, métodos, instrumentos y procedimientos para recopilar, organizar y representar de manera adecuada datos de variables cualitativas o cuantitativas; y para determinar muestras simples ; según la población, y el objetivo del problema o estudio. Combina y adapta recursos y procedimientos para calcular medidas de tendencia central y de desviación estándar, así como la probabilidad de sucesos independientes y dependientes que suceden en la población estudiada. Revisa los procedimientos utilizados y los adecua a otros contextos de estudio.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                165
+              ],
+              "printedPages": [
+                165
+              ]
+            },
+            "pdfPage": 165,
+            "printedPage": 165
+          },
+          {
+            "id": "RESUELVE_PROBLEMAS_DATOS_G4_04",
+            "text": "Plantea y contrasta afirmaciones sobre la característica o la tendencia de una población, así como de eventos aleatorios de una situación aleatoria; justifica sus predicciones con ejemplos y con base a la información obtenida y sus conocimientos estadísticos. Reconoce errores o vacíos en su conclusiones o las de otros estudios, y las corrige.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                166
+              ],
+              "printedPages": [
+                166
+              ]
+            },
+            "pdfPage": 166,
+            "printedPage": 166
+          }
+        ],
+        "5": [
+          {
+            "id": "RESUELVE_PROBLEMAS_DATOS_G5_01",
+            "text": "Representa las características de una población, considerando las variables pertinentes a estudiar y la muestra en estudio; con tablas, gráficos estadísticos, medidas de tendencia central o dispersión más apropiados para explicar el comportamiento de los datos de la población. Analiza y representa la ocurrencia de sucesos aleatorios simples y compuestos, considerando las condiciones en el que ocurren, determina su espacio muestral, y calcula su probabilidad.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                167
+              ],
+              "printedPages": [
+                167
+              ]
+            },
+            "pdfPage": 167,
+            "printedPage": 167
+          },
+          {
+            "id": "RESUELVE_PROBLEMAS_DATOS_G5_02",
+            "text": "Expresa el significado del valor de cuartiles y quintiles, medidas de tendencia central o de la desviación estándar en una distribución de datos; así como las propiedades de la probabilidad de sucesos simples y compuestos; de acuerdo al contexto de la situación. Interpreta, produce y explica información de diversas fuentes de información que contenga gráficos, y tablas, o medidas estadísticas de una población y medidas probabilísticas en estudio.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                167
+              ],
+              "printedPages": [
+                167
+              ]
+            },
+            "pdfPage": 167,
+            "printedPage": 167
+          },
+          {
+            "id": "RESUELVE_PROBLEMAS_DATOS_G5_03",
+            "text": "Combina, ada pta y crea procedimientos, métodos, instrumentos y recursos para recopilar, representar y analizar el comportamiento de datos cualitativos o cuantitativos de una población; para determinar muestras representativas mediante el muestreo simple; medidas de t endencia central, desviación estándar, medidas de localización en una distribución de datos; así como la probabilidad de eventos simples o compuestos que suceden en la población.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                167
+              ],
+              "printedPages": [
+                167
+              ]
+            },
+            "pdfPage": 167,
+            "printedPage": 167
+          },
+          {
+            "id": "RESUELVE_PROBLEMAS_DATOS_G5_04",
+            "text": "Plantea y contrasta afirmaciones o conclusiones sobre las características o tendencias de una población o de eventos aleatorios; a partir de sus observaciones o análisis de datos. Justifica sus conclusiones o predicciones con ejemplos y contraejemplos, o con base a la información obtenida en su investigación, y sus conocimientos estadísticos. Reconoce errores o vacíos en su conclusiones o las de otros estudios, y las corrige.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                167
+              ],
+              "printedPages": [
+                167
+              ]
+            },
+            "pdfPage": 167,
+            "printedPage": 167
+          }
+        ]
       },
       "sourceRef": {
-        "document": "Programa Curricular de Educación Secundaria — MINEDU, 2016 (R.M. N.° 649-2016-MINEDU)",
+        "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
         "pdfPages": [
-          147,
-          148,
-          149,
-          150,
-          151,
-          152,
-          153,
-          154,
-          155,
-          156,
-          157,
-          158,
-          159,
-          160,
           161,
           162,
           163,
           164,
           165,
           166,
-          167,
-          168,
-          169,
-          170,
-          171,
-          172,
-          173,
-          174,
-          175,
-          176
+          167
+        ],
+        "printedPages": [
+          161,
+          162,
+          163,
+          164,
+          165,
+          166,
+          167
         ]
       },
-      "verificationStatus": "label-extracted-pending-curricular-extraction",
-      "extractionNotes": "Nombre normalizado en primera pasada OCR; capacidades, estándares y desempeños pendientes de transcripción y cotejo visual."
+      "verificationStatus": "extracted-from-draft-pdf-text-layer-pending-final-rm649-audit",
+      "extractionNotes": "Extraído de capa de texto digital del Documento de trabajo (217 pp.). Observaciones de fuente: En pp. 163, 165 y 167 la línea introductoria impresa repite por error \"Resuelve problemas de cantidad\". En p. 165 el recuadro impreso repite por error el estándar del ciclo VI; se tomó el estándar oficial del ciclo VII desde la tabla de p. 162."
     }
   ],
   "auditNotes": [
-    "Primera pasada OCR.",
-    "Capacidades, estándares y desempeños pendientes de extracción y cotejo visual.",
-    "Este archivo conserva las competencias identificadas, pero capacidades, estándares y desempeños permanecen pendientes.",
-    "No usar como catálogo completo ni habilitar generación documental curricular con estos registros hasta completar la extracción y auditoría visual."
+    "Extraído directamente de la capa de texto digital del PDF adjunto (Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)), páginas 137–167.",
+    "El PDF fuente corresponde a la versión \"Documento de trabajo\" (217 pp., marca de agua vectorial); mantiene pending-visual-audit respecto al PDF final escaneado R.M. N.° 649-2016-MINEDU (259 pp.)."
   ]
 }

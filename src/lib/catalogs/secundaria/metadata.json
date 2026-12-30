@@ -1,24 +1,52 @@
 {
   "catalogId": "CNEB-SECUNDARIA",
-  "version": "0.3.0-operational-integration",
-  "status": "pending-extraction",
+  "version": "0.5.0-complete-with-religion-rm649",
+  "status": "complete-31-of-31-pending-visual-audit-of-29-draft-competencies",
   "operationalStatus": "ready",
   "documentaryAuditStatus": "pending-visual-audit",
   "generationEnabled": true,
   "source": {
-    "title": "Programa Curricular de Educación Secundaria — MINEDU, 2016 (R.M. N.° 649-2016-MINEDU)",
-    "pdfFile": "programa-curricular-educacion-secundaria_3f4443dd.pdf",
-    "totalPages": 259,
+    "title": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp.) + R.M. N.° 649-2016-MINEDU (259 pp.) para Educación Religiosa",
+    "pdfFile": "programa-nivel-secundaria-ebr__1__f654c79a.pdf",
+    "totalPages": 217,
+    "normativeReference": "R.M. N.° 649-2016-MINEDU (PDF oficial escaneado de 259 pp. utilizado para completar Educación Religiosa pp. 202–213 y confirmar cuadro oficial p. 29; cotejo visual pendiente para las otras 29 competencias)",
+    "alternateOfficialScannedPdf": "programa-curricular-educacion-secundaria_3f4443dd.pdf",
     "cycles": {
-      "VI": [1, 2],
-      "VII": [3, 4, 5]
+      "VI": [
+        1,
+        2
+      ],
+      "VII": [
+        3,
+        4,
+        5
+      ]
     }
   },
   "structure": {
-    "grades": [1, 2, 3, 4, 5],
+    "grades": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
     "cycles": [
-      { "id": "VI", "grades": [1, 2] },
-      { "id": "VII", "grades": [3, 4, 5] }
+      {
+        "id": "VI",
+        "grades": [
+          1,
+          2
+        ]
+      },
+      {
+        "id": "VII",
+        "grades": [
+          3,
+          4,
+          5
+        ]
+      }
     ]
   },
   "auditPolicy": {
@@ -33,14 +61,23 @@
     "areaCompetencies": 29,
     "transversalCompetencies": 2,
     "totalCompetencies": 31,
-    "competenciesWithCapacities": 2,
-    "competenciesWithCycleStandards": 2,
-    "competenciesWithGradePerformances": 0
+    "competenciesWithCapacities": 31,
+    "totalCapacities": 110,
+    "competenciesWithStandardVI": 31,
+    "competenciesWithStandardVII": 31,
+    "competenciesWithCycleStandards": 31,
+    "totalCycleStandards": 62,
+    "competenciesWithGradePerformances": 31,
+    "totalGradePerformances": 769,
+    "totalSeparatedExamples": 16
   },
   "notes": [
-    "Estado operativo habilitado para selección guiada por grado (1.º–5.º), área (11 áreas), competencias (29 de área + 2 transversales) y generación aislada CNEB-SECUNDARIA sin fallback a Primaria ni Inicial.",
-    "Estado documental mantenido honestamente en pending-visual-audit / isReady: false hasta incorporar y cotejar los textos literales completos de capacidades, estándares VI/VII y desempeños 1.º–5.º.",
-    "DPCC cuenta con 9 capacidades verificadas (pp. 33 y 38) y estándares VI/VII transcritos (pp. 34 y 39); desempeños de DPCC y textos literales de las otras 10 áreas + 2 transversales siguen pendientes de carga documental.",
-    "Erratas editoriales conocidas en la fuente impresa para documentar durante la carga final: p. 186 dice 'Primaria' en lugar de 'Secundaria' (2.º grado CyT); p. 218 dice 'ciclo VI' en 3.º/4.º TIC (corresponde a ciclo VII); p. 155 y p. 208 omiten viñetas tipográficas."
+    "Verificación contra el cuadro oficial \"VI. ÁREAS CURRICULARES\" (R.M. N.° 649-2016-MINEDU, p. 29): confirma exactamente 11 áreas curriculares y 31 competencias (29 competencias de área + 2 competencias transversales). No existen competencias adicionales ausentes.",
+    "Educación Religiosa (2 competencias: CONSTRUYE_IDENTIDAD_PERSONA_HUMANA y ASUME_EXPERIENCIA_ENCUENTRO_DIOS) fue completada mediante transcripción visual directa del PDF oficial escaneado y visado R.M. N.° 649-2016-MINEDU (programa-curricular-educacion-secundaria_3f4443dd.pdf, 259 pp., sección 6.11 elaborada por la ONDEC, pp. físicas e impresas 202–213): +4 capacidades, +4 estándares (VI y VII), +45 desempeños (1.º–5.º grado).",
+    "Estado global de completitud: 31/31 competencias (110 capacidades, 62/62 estándares VI/VII, 769 desempeños por grado 1.º–5.º, 16 ejemplos separados).",
+    "documentaryAuditStatus se mantiene en \"pending-visual-audit\" (isReady documental: false) porque las otras 29 competencias proceden del Documento de trabajo digital (217 pp.) y aún no han sido cotejadas visualmente página por página frente al PDF oficial escaneado R.M. N.° 649-2016-MINEDU (259 pp.).",
+    "Diferencia de denominación observada en el cuadro oficial p. 29 de R.M. N.° 649-2016-MINEDU frente al borrador de 217 pp.: DPCC registra \"Convive y participa democráticamente en la búsqueda del bien común.\" (registrada como pendiente de cotejo visual junto con las demás 28 competencias).",
+    "Erratas editoriales detectadas en el PDF Documento de trabajo (217 pp.) y documentadas en cada archivo: p. 13 (\"SEGUNDO GRADO 2\"), pp. 19–20 y 27 (\"construye su identidad\"), p. 33 (viñeta vacía omitida), p. 102 (\"ciclo V\" en 2.º), pp. 149/151/153/156/158/160/163/165/167 (\"cantidad\" en encabezados de otras competencias de Matemática), p. 165 (estándar VI pegado en cabecera VII de Datos — se tomó VII de p. 162), p. 179 (\"PRIMARIA\" en 2.º de CyT), p. 204 (\"Ciencias Sociales\" en título TIC), y pp. 207–208 (viñetas de Ciencia copiadas por error en TIC — se conservaron las 4 capacidades oficiales de TIC de p. 205).",
+    "operationalStatus se mantiene en \"ready\" y generationEnabled en true con aislamiento estricto Ciclo VI/VII y sin fallback a Primaria ni Inicial."
   ]
 }

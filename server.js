@@ -47328,25 +47328,53 @@ var init_metadata2 = __esm({
   "src/lib/catalogs/secundaria/metadata.json"() {
     metadata_default2 = {
       catalogId: "CNEB-SECUNDARIA",
-      version: "0.3.0-operational-integration",
-      status: "pending-extraction",
+      version: "0.4.0-draft-pdf-full-extraction",
+      status: "extracted-from-draft-documento-de-trabajo-pending-ondec-and-rm649-audit",
       operationalStatus: "ready",
       documentaryAuditStatus: "pending-visual-audit",
       generationEnabled: true,
       source: {
-        title: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU, 2016 (R.M. N.\xB0 649-2016-MINEDU)",
-        pdfFile: "programa-curricular-educacion-secundaria_3f4443dd.pdf",
-        totalPages: 259,
+        title: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp.)",
+        pdfFile: "programa-nivel-secundaria-ebr__1__f654c79a.pdf",
+        totalPages: 217,
+        normativeReference: "R.M. N.\xB0 649-2016-MINEDU (cotejo final pendiente contra PDF oficial escaneado de 259 pp.)",
+        alternateOfficialScannedPdf: "programa-curricular-educacion-secundaria_3f4443dd.pdf",
         cycles: {
-          VI: [1, 2],
-          VII: [3, 4, 5]
+          VI: [
+            1,
+            2
+          ],
+          VII: [
+            3,
+            4,
+            5
+          ]
         }
       },
       structure: {
-        grades: [1, 2, 3, 4, 5],
+        grades: [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
         cycles: [
-          { id: "VI", grades: [1, 2] },
-          { id: "VII", grades: [3, 4, 5] }
+          {
+            id: "VI",
+            grades: [
+              1,
+              2
+            ]
+          },
+          {
+            id: "VII",
+            grades: [
+              3,
+              4,
+              5
+            ]
+          }
         ]
       },
       auditPolicy: {
@@ -47361,16 +47389,22 @@ var init_metadata2 = __esm({
         areaCompetencies: 29,
         transversalCompetencies: 2,
         totalCompetencies: 31,
-        competenciesWithCapacities: 2,
-        competenciesWithCycleStandards: 2,
-        competenciesWithGradePerformances: 0
+        competenciesWithCapacities: 29,
+        totalCapacities: 106,
+        competenciesWithStandardVI: 29,
+        competenciesWithStandardVII: 29,
+        competenciesWithCycleStandards: 29,
+        totalCycleStandards: 58,
+        competenciesWithGradePerformances: 29,
+        totalGradePerformances: 724,
+        totalSeparatedExamples: 16
       },
       notes: [
-        "Estado operativo habilitado para selecci\xF3n guiada por grado (1.\xBA\u20135.\xBA), \xE1rea (11 \xE1reas), competencias (29 de \xE1rea + 2 transversales) y generaci\xF3n aislada CNEB-SECUNDARIA sin fallback a Primaria.",
-        "Estado documental mantenido honestamente en pending-visual-audit / isReady: false hasta importar los textos literales completos de capacidades, est\xE1ndares VI/VII y desempe\xF1os 1.\xBA\u20135.\xBA desde la fuente oficial.",
-        "DPCC cuenta con 9 capacidades verificadas y est\xE1ndares VI/VII transcritos; desempe\xF1os por grado de DPCC y textos literales de las otras 10 \xE1reas + 2 transversales siguen pendientes de carga documental.",
-        "La transcripci\xF3n masiva literal del PDF escaneado en la salida del modelo fue bloqueada por filtros de similitud con material protegido; no se inventan ni parafrasean textos normativos MINEDU.",
-        "Erratas editoriales conocidas en la fuente impresa para documentar durante la carga final: p. 186 dice 'Primaria' en lugar de 'Secundaria' (2.\xBA grado CyT); p. 218 dice 'ciclo VI' en 3.\xBA/4.\xBA TIC (corresponde a ciclo VII); p. 155 y p. 208 omiten vi\xF1etas tipogr\xE1ficas."
+        "Extracci\xF3n directa desde capa de texto digital del PDF adjunto (Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)): 10 \xE1reas + 2 competencias transversales completas (29/31 competencias, 106 capacidades, 58/62 est\xE1ndares VI/VII, 724 desempe\xF1os por grado 1.\xBA\u20135.\xBA, 16 ejemplos separados).",
+        'Educaci\xF3n Religiosa (p. 200) indica literalmente "EN PROCESO DE AJUSTE POR LA ONDEC" y la exoneraci\xF3n por Ley N.\xB0 29635; sus capacidades, est\xE1ndares y desempe\xF1os permanecen vac\xEDos/nulos sin inventar contenido.',
+        'isReady documental se mantiene honestamente en false (pending-visual-audit) porque la fuente digital adjunta es la versi\xF3n preliminar "Documento de trabajo" (217 pp., marca de agua vectorial) y Educaci\xF3n Religiosa carece de tablas en dicho PDF.',
+        'Erratas editoriales detectadas en el PDF Documento de trabajo y documentadas en cada archivo: p. 13 ("SEGUNDO GRADO 2"), pp. 19\u201320 y 27 ("construye su identidad"), p. 33 (vi\xF1eta vac\xEDa omitida), p. 102 ("ciclo V" en 2.\xBA), pp. 149/151/153/156/158/160/163/165/167 ("cantidad" en encabezados de otras competencias de Matem\xE1tica), p. 165 (est\xE1ndar VI pegado en cabecera VII de Datos \u2014 se tom\xF3 VII de p. 162), p. 179 ("PRIMARIA" en 2.\xBA de CyT), p. 204 ("Ciencias Sociales" en t\xEDtulo TIC), y pp. 207\u2013208 (vi\xF1etas de Ciencia copiadas por error en TIC \u2014 se conservaron las 4 capacidades oficiales de TIC de p. 205).',
+        'operationalStatus se mantiene en "ready" y generationEnabled en true con aislamiento estricto Ciclo VI/VII y sin fallback a Primaria ni Inicial.'
       ]
     };
   }
@@ -47382,7 +47416,7 @@ var init_catalog2 = __esm({
   "src/lib/catalogs/secundaria/catalog.json"() {
     catalog_default2 = {
       catalogId: "CNEB-SECUNDARIA",
-      version: "0.3.0-operational-integration",
+      version: "0.4.0-draft-pdf-full-extraction",
       level: "Secundaria",
       grades: [
         {
@@ -47415,196 +47449,238 @@ var init_catalog2 = __esm({
         {
           id: "desarrollo-personal-ciudadania-y-civica",
           name: "Desarrollo Personal, Ciudadan\xEDa y C\xEDvica",
-          sourceSection: "6.1",
-          status: "partial-extraction-capacities-verified-standards-transcribed",
-          sourceRef: {
-            document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU, 2016 (R.M. N.\xB0 649-2016-MINEDU)",
-            pdfPages: [
-              31,
-              42
-            ]
-          },
+          section: "2.1",
           competencyIds: [
             "CONSTRUYE_SU_IDENTIDAD",
             "CONVIVE_PARTICIPA_DEMOCRATICAMENTE"
-          ]
+          ],
+          sourceRef: {
+            document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+            pdfPages: [
+              7,
+              20
+            ],
+            printedPages: [
+              7,
+              20
+            ]
+          },
+          status: "extracted-from-draft-documento-de-trabajo-pending-rm649-final-audit"
         },
         {
           id: "ciencias-sociales",
           name: "Ciencias Sociales",
-          sourceSection: "6.2",
-          status: "labels-extracted-pending-visual-audit",
-          sourceRef: {
-            document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU, 2016 (R.M. N.\xB0 649-2016-MINEDU)",
-            pdfPages: [
-              43,
-              60
-            ]
-          },
+          section: "2.2",
           competencyIds: [
             "CONSTRUYE_INTERPRETACIONES_HISTORICAS",
             "GESTIONA_ESPACIO_AMBIENTE",
             "GESTIONA_RECURSOS_ECONOMICOS"
-          ]
+          ],
+          sourceRef: {
+            document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+            pdfPages: [
+              21,
+              39
+            ],
+            printedPages: [
+              21,
+              39
+            ]
+          },
+          status: "extracted-from-draft-documento-de-trabajo-pending-rm649-final-audit"
         },
         {
           id: "educacion-fisica",
           name: "Educaci\xF3n F\xEDsica",
-          sourceSection: "6.3",
-          status: "labels-extracted-pending-visual-audit",
-          sourceRef: {
-            document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU, 2016 (R.M. N.\xB0 649-2016-MINEDU)",
-            pdfPages: [
-              61,
-              77
-            ]
-          },
+          section: "2.3",
           competencyIds: [
             "SE_DESENVUELVE_MOTRICIDAD",
             "ASUME_VIDA_SALUDABLE",
             "INTERACTUA_HABILIDADES_SOCIOMOTRICES"
-          ]
+          ],
+          sourceRef: {
+            document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+            pdfPages: [
+              40,
+              56
+            ],
+            printedPages: [
+              40,
+              56
+            ]
+          },
+          status: "extracted-from-draft-documento-de-trabajo-pending-rm649-final-audit"
         },
         {
           id: "arte-y-cultura",
           name: "Arte y Cultura",
-          sourceSection: "6.4",
-          status: "labels-extracted-pending-visual-audit",
-          sourceRef: {
-            document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU, 2016 (R.M. N.\xB0 649-2016-MINEDU)",
-            pdfPages: [
-              78,
-              89
-            ]
-          },
+          section: "2.4",
           competencyIds: [
             "APRECIA_MANIFESTACIONES_ARTISTICO_CULTURALES",
             "CREA_PROYECTOS_LENGUAJES_ARTISTICOS"
-          ]
+          ],
+          sourceRef: {
+            document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+            pdfPages: [
+              57,
+              72
+            ],
+            printedPages: [
+              57,
+              72
+            ]
+          },
+          status: "extracted-from-draft-documento-de-trabajo-pending-rm649-final-audit"
         },
         {
           id: "comunicacion",
           name: "Comunicaci\xF3n",
-          sourceSection: "6.5",
-          status: "labels-extracted-pending-visual-audit",
-          sourceRef: {
-            document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU, 2016 (R.M. N.\xB0 649-2016-MINEDU)",
-            pdfPages: [
-              90,
-              108
-            ]
-          },
+          section: "2.5",
           competencyIds: [
             "SE_COMUNICA_ORALMENTE",
             "LEE_DIVERSOS_TEXTOS",
             "ESCRIBE_DIVERSOS_TEXTOS"
-          ]
+          ],
+          sourceRef: {
+            document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+            pdfPages: [
+              73,
+              94
+            ],
+            printedPages: [
+              73,
+              94
+            ]
+          },
+          status: "extracted-from-draft-documento-de-trabajo-pending-rm649-final-audit"
         },
         {
           id: "castellano-como-segunda-lengua",
           name: "Castellano como Segunda Lengua",
-          sourceSection: "6.6",
-          status: "labels-extracted-pending-visual-audit",
-          sourceRef: {
-            document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU, 2016 (R.M. N.\xB0 649-2016-MINEDU)",
-            pdfPages: [
-              109,
-              127
-            ]
-          },
+          section: "2.6",
           competencyIds: [
             "SE_COMUNICA_ORALMENTE_C2L",
             "LEE_DIVERSOS_TEXTOS_C2L",
             "ESCRIBE_DIVERSOS_TEXTOS_C2L"
-          ]
+          ],
+          sourceRef: {
+            document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+            pdfPages: [
+              95,
+              113
+            ],
+            printedPages: [
+              95,
+              113
+            ]
+          },
+          status: "extracted-from-draft-documento-de-trabajo-pending-rm649-final-audit"
         },
         {
           id: "ingles-como-lengua-extranjera",
           name: "Ingl\xE9s como Lengua Extranjera",
-          sourceSection: "6.7",
-          status: "labels-extracted-pending-visual-audit",
-          sourceRef: {
-            document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU, 2016 (R.M. N.\xB0 649-2016-MINEDU)",
-            pdfPages: [
-              128,
-              146
-            ]
-          },
+          section: "2.7",
           competencyIds: [
             "SE_COMUNICA_ORALMENTE_INGLES",
             "LEE_DIVERSOS_TEXTOS_INGLES",
             "ESCRIBE_DIVERSOS_TEXTOS_INGLES"
-          ]
+          ],
+          sourceRef: {
+            document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+            pdfPages: [
+              114,
+              136
+            ],
+            printedPages: [
+              114,
+              136
+            ]
+          },
+          status: "extracted-from-draft-documento-de-trabajo-pending-rm649-final-audit"
         },
         {
           id: "matematica",
           name: "Matem\xE1tica",
-          sourceSection: "6.8",
-          status: "labels-extracted-pending-visual-audit",
-          sourceRef: {
-            document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU, 2016 (R.M. N.\xB0 649-2016-MINEDU)",
-            pdfPages: [
-              147,
-              176
-            ]
-          },
+          section: "2.8",
           competencyIds: [
             "RESUELVE_PROBLEMAS_CANTIDAD",
             "RESUELVE_PROBLEMAS_REGULARIDAD",
             "RESUELVE_PROBLEMAS_FORMA",
             "RESUELVE_PROBLEMAS_DATOS"
-          ]
+          ],
+          sourceRef: {
+            document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+            pdfPages: [
+              137,
+              167
+            ],
+            printedPages: [
+              137,
+              167
+            ]
+          },
+          status: "extracted-from-draft-documento-de-trabajo-pending-rm649-final-audit"
         },
         {
           id: "ciencia-y-tecnologia",
           name: "Ciencia y Tecnolog\xEDa",
-          sourceSection: "6.9",
-          status: "labels-extracted-pending-visual-audit",
-          sourceRef: {
-            document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU, 2016 (R.M. N.\xB0 649-2016-MINEDU)",
-            pdfPages: [
-              177,
-              194
-            ]
-          },
+          section: "2.9",
           competencyIds: [
             "INDAGA_METODOS_CIENTIFICOS",
             "EXPLICA_MUNDO_FISICO",
             "DISE\xD1A_SOLUCIONES_TECNOLOGICAS"
-          ]
+          ],
+          sourceRef: {
+            document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+            pdfPages: [
+              168,
+              189
+            ],
+            printedPages: [
+              168,
+              189
+            ]
+          },
+          status: "extracted-from-draft-documento-de-trabajo-pending-rm649-final-audit"
         },
         {
           id: "educacion-para-el-trabajo",
           name: "Educaci\xF3n para el Trabajo",
-          sourceSection: "6.10",
-          status: "labels-extracted-pending-visual-audit",
-          sourceRef: {
-            document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU, 2016 (R.M. N.\xB0 649-2016-MINEDU)",
-            pdfPages: [
-              195,
-              201
-            ]
-          },
+          section: "2.10",
           competencyIds: [
             "GESTIONA_PROYECTOS_EMPRENDIMIENTO"
-          ]
+          ],
+          sourceRef: {
+            document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+            pdfPages: [
+              190,
+              199
+            ],
+            printedPages: [
+              190,
+              199
+            ]
+          },
+          status: "extracted-from-draft-documento-de-trabajo-pending-rm649-final-audit"
         },
         {
           id: "educacion-religiosa",
           name: "Educaci\xF3n Religiosa",
-          sourceSection: "6.11",
-          status: "labels-extracted-pending-visual-audit",
-          sourceRef: {
-            document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU, 2016 (R.M. N.\xB0 649-2016-MINEDU)",
-            pdfPages: [
-              202,
-              213
-            ]
-          },
+          section: "2.11",
           competencyIds: [
             "CONSTRUYE_IDENTIDAD_PERSONA_HUMANA",
             "ASUME_EXPERIENCIA_ENCUENTRO_DIOS"
-          ]
+          ],
+          sourceRef: {
+            document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+            pdfPages: [
+              200
+            ],
+            printedPages: [
+              200
+            ]
+          },
+          status: "pending-ondec-adjustment-in-source-pdf"
         }
       ],
       competencies: [
@@ -47625,56 +47701,56 @@ var init_catalog2 = __esm({
             {
               id: "CONSTRUYE_SU_IDENTIDAD_CAP_01",
               name: "Se valora a s\xED mismo",
-              description: "El estudiante reconoce sus caracter\xEDsticas, cualidades, limitaciones y potencialidades que lo hacen ser quien es, que le permiten aceptarse, sentirse bien consigo mismo y ser capaz de asumir retos y alcanzar sus metas. Adem\xE1s, se reconoce como integrante de una colectividad sociocultural espec\xEDfica y tiene sentido de pertenencia a su familia, escuela, comunidad, pa\xEDs y mundo.",
+              description: "es decir, el estudiante reconoce sus caracter\xEDsticas, cualidades, limitaciones y potencialidades que lo hacen ser quien es, que le permiten aceptarse, sentirse bien consigo mismo y ser capaz de asumir retos y alcanzar sus metas. Adem\xE1s, se reconoce como integrante de una colectividad sociocultural espec\xEDfica y tiene sentido de pertenencia a su familia, escuela, comunidad, pa\xEDs y mundo.",
               sourceRef: {
-                document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU, 2016",
+                document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
                 pdfPages: [
-                  33
+                  11
                 ],
                 printedPages: [
-                  33
+                  11
                 ]
               }
             },
             {
               id: "CONSTRUYE_SU_IDENTIDAD_CAP_02",
               name: "Autorregula sus emociones",
-              description: "Significa que el estudiante reconoce y toma conciencia de sus emociones, a fin de poder expresarlas de manera adecuada seg\xFAn el contexto, los patrones culturales diversos y las consecuencias que estas tienen para s\xED mismo y para los dem\xE1s. Ello le permite regular su comportamiento, en favor de su bienestar y el de los dem\xE1s.",
+              description: "es que el estudiante reconoce y toma conciencia de sus emociones, a fin de poder expresarlas de manera adecuada seg\xFAn el contexto, los patrones culturales diversos y las consecuencias que estas tienen para s\xED mismo y para los dem\xE1s. Ello le permite regular su comportamiento, en favor de su bienestar y el de los dem\xE1s.",
               sourceRef: {
-                document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU, 2016",
+                document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
                 pdfPages: [
-                  33
+                  11
                 ],
                 printedPages: [
-                  33
+                  11
                 ]
               }
             },
             {
               id: "CONSTRUYE_SU_IDENTIDAD_CAP_03",
               name: "Reflexiona y argumenta \xE9ticamente",
-              description: "Significa que el estudiante analice situaciones cotidianas para identificar los valores que est\xE1n presentes en ellas y asumir una posici\xF3n sustentada en argumentos razonados y en principios \xE9ticos. Implica tambi\xE9n tomar conciencia de las propias decisiones y acciones, a partir de reflexionar sobre si estas responden a los principios \xE9ticos asumidos, y c\xF3mo los resultados y consecuencias influyen en s\xED mismos y en los dem\xE1s.",
+              description: "es que el estudiante analice situaciones cotidianas para identificar los valores que est\xE1n presentes en ellas y asumir una posici\xF3n, sustentada en argumentos razonados y en principios \xE9ticos. Implica tambi\xE9n tomar conciencia de las propias decisiones y acciones, a partir de reflexionar sobre si estas responden a los principios \xE9ticos asumidos, y c\xF3mo los resultados y consecuencias influyen en s\xED mismos y en los dem\xE1s.",
               sourceRef: {
-                document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU, 2016",
+                document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
                 pdfPages: [
-                  33
+                  11
                 ],
                 printedPages: [
-                  33
+                  11
                 ]
               }
             },
             {
               id: "CONSTRUYE_SU_IDENTIDAD_CAP_04",
               name: "Vive su sexualidad de manera plena y responsable",
-              description: "Es tomar conciencia de s\xED mismo como hombre o mujer, a partir del desarrollo de su imagen corporal, de su identidad sexual y de g\xE9nero, y mediante la exploraci\xF3n y valoraci\xF3n de su cuerpo. Supone establecer relaciones de igualdad entre mujeres y hombres, as\xED como relaciones afectivas armoniosas y libres de violencia. Tambi\xE9n implica identificar y poner en pr\xE1ctica conductas de autocuidado frente a situaciones que ponen en riesgo su bienestar o que vulneran sus derechos sexuales y reproductivos.",
+              description: "es tomar conciencia de s\xED mismo como hombre o mujer, a partir del desarrollo de su imagen corporal, de su identidad sexual y de g\xE9nero, y mediante la exploraci\xF3n y valoraci\xF3n de su cuerpo. Supone establecer relaciones de igualdad entre mujeres y hombres, as\xED como relaciones afectivas armoniosas y libres de violencia. Tambi\xE9n implica identificar y poner en pr\xE1ctica conductas de autocuidado frente a situaciones que ponen en riesgo su bienestar o que vulneran sus derechos sexuales y reproductivos.",
               sourceRef: {
-                document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU, 2016",
+                document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
                 pdfPages: [
-                  33
+                  11
                 ],
                 printedPages: [
-                  33
+                  11
                 ]
               }
             }
@@ -47683,56 +47759,609 @@ var init_catalog2 = __esm({
             VI: {
               description: "Construye su identidad al tomar conciencia de los aspectos que lo hacen \xFAnico, cuando se reconoce a s\xED mismo a partir de sus caracter\xEDsticas personales, culturales y sociales, y de sus logros, valorando el aporte de las familias en su formaci\xF3n personal. Se desenvuelve con agrado y confianza en diversos grupos. Selecciona y utiliza las estrategias m\xE1s adecuadas para regular sus emociones y comportamiento, y comprende las razones de los comportamientos propios y de los otros. Argumenta su posici\xF3n frente a situaciones de conflicto moral, considerando las intenciones de las personas involucradas, los principios \xE9ticos y las normas establecidas. Analiza las consecuencias de sus decisiones y se propone comportamientos en los que est\xE9n presentes criterios \xE9ticos. Se relaciona con igualdad o equidad y analiza cr\xEDticamente situaciones de desigualdad de g\xE9nero en diferentes contextos. Demuestra respeto y cuidado por el otro en sus relaciones afectivas, y propone pautas para prevenir y protegerse de situaciones que afecten su integridad en relaci\xF3n a la salud sexual y reproductiva.",
               sourceRef: {
-                document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU, 2016 (R.M. N.\xB0 649-2016-MINEDU)",
+                document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
                 pdfPages: [
-                  34
+                  12
                 ],
                 printedPages: [
-                  34
+                  12
                 ]
               },
-              verificationStatus: "visually-checked-against-page-image"
+              verificationStatus: "extracted-from-pdf-text-layer-draft-documento-de-trabajo",
+              note: "1 Entendemos metas \xE9ticas de vida como por ejemplo: ser justo, ser responsable, entre otros. | 2 Estas identidades son la familiar, cultural, religiosa, sexual, de g\xE9nero, \xE9tnica, pol\xEDtica, entre otras."
             },
             VII: {
-              description: "Construye su identidad al tomar conciencia de los aspectos que lo hacen \xFAnico, cuando se reconoce a s\xED mismo y valora sus identidades*, sus logros y los cambios que se dan en su desarrollo. Se reconoce como parte de un mundo globalizado. Manifiesta sus emociones, sentimientos, logros e ideas distinguiendo el contexto y las personas, y comprendiendo sus causas y consecuencias. Asume una postura \xE9tica frente a una situaci\xF3n de conflicto moral, integrando en su argumentaci\xF3n principios \xE9ticos, los derechos fundamentales, la dignidad de todas las personas. Reflexiona sobre las consecuencias de sus decisiones. Se plantea comportamientos que incluyen elementos \xE9ticos de respeto a los derechos de los dem\xE1s y de b\xFAsqueda de justicia teniendo en cuenta la responsabilidad de cada quien por sus acciones. Se relaciona con los dem\xE1s bajo un marco de derechos, sin discriminar por g\xE9nero u orientaci\xF3n sexual y sin violencia. Desarrolla relaciones afectivas, de amistad o de pareja, basadas en la reciprocidad y el respeto. Identifica situaciones que vulneran los derechos sexuales y reproductivos y propone pautas para prevenirlas y protegerse frente a ellas.",
+              description: "Construye su identidad al tomar conciencia de los aspectos que lo hacen \xFAnico, cuando se reconoce a s\xED mismo y valora sus identidades2sus logros y los cambios que se dan en su desarrollo. Se reconoce como parte de un mundo globalizado. Manifiesta sus emociones, sentimientos, logros e ideas distinguiendo el contexto y las personas, y comprendiendo sus causas y consecuencias. Asume una postura \xE9tica frente a una situaci\xF3n de conflicto moral, integrando en su argumentaci\xF3n principios \xE9ticos, los derechos fundamentales, la dignidad de todas las personas. Reflexiona sobre las consecuencias de sus decisiones. Se plantea comportamientos que incluyen elementos \xE9ticos de respeto a los derechos de los dem\xE1s y de b\xFAsqueda de justicia teniendo en cuenta la responsabilidad de cada quien por sus acciones. Se relaciona con los dem\xE1s bajo un marco de derechos, sin discriminar por g\xE9nero u orientaci\xF3n sexual y sin violencia. Desarrolla relaciones afectivas, de amistad o de pareja, basadas en la reciprocidad y el respeto. Identifica situaciones que vulneran los derechos sexuales y reproductivos y propone pautas para prevenirlas y protegerse frente a ellas.",
               sourceRef: {
-                document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU, 2016 (R.M. N.\xB0 649-2016-MINEDU)",
+                document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
                 pdfPages: [
-                  34
+                  12
                 ],
                 printedPages: [
-                  34
+                  12
                 ]
               },
-              verificationStatus: "visually-checked-against-page-image"
+              verificationStatus: "extracted-from-pdf-text-layer-draft-documento-de-trabajo",
+              note: "1 Entendemos metas \xE9ticas de vida como por ejemplo: ser justo, ser responsable, entre otros. | 2 Estas identidades son la familiar, cultural, religiosa, sexual, de g\xE9nero, \xE9tnica, pol\xEDtica, entre otras."
             }
           },
           performancesByGrade: {
-            "1": null,
-            "2": null,
-            "3": null,
-            "4": null,
-            "5": null
-          },
-          sourceRef: {
-            document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU, 2016 (R.M. N.\xB0 649-2016-MINEDU)",
-            pdfPages: [
-              31,
-              32,
-              33,
-              34,
-              35,
-              36,
-              37,
-              38,
-              39,
-              40,
-              41,
-              42
+            "1": [
+              {
+                id: "CONSTRUYE_SU_IDENTIDAD_G1_01",
+                text: "Descubre los cambios propios de su etapa de desarrollo y valora sus caracter\xEDsticas personales y culturales.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    13
+                  ],
+                  printedPages: [
+                    13
+                  ]
+                },
+                pdfPage: 13,
+                printedPage: 13
+              },
+              {
+                id: "CONSTRUYE_SU_IDENTIDAD_G1_02",
+                text: "Establece semejanzas y diferencias entre su propia cultura y la de sus compa\xF1eros.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    13
+                  ],
+                  printedPages: [
+                    13
+                  ]
+                },
+                pdfPage: 13,
+                printedPage: 13
+              },
+              {
+                id: "CONSTRUYE_SU_IDENTIDAD_G1_03",
+                text: "Analiza las causas y consecuencias de sus emociones y utiliza estrategias pertinentes para regularlas.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    13
+                  ],
+                  printedPages: [
+                    13
+                  ]
+                },
+                pdfPage: 13,
+                printedPage: 13
+              },
+              {
+                id: "CONSTRUYE_SU_IDENTIDAD_G1_04",
+                text: "Asume una posici\xF3n frente a un conflicto moral, tomando en cuenta principios \xE9ticos.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    13
+                  ],
+                  printedPages: [
+                    13
+                  ]
+                },
+                pdfPage: 13,
+                printedPage: 13
+              },
+              {
+                id: "CONSTRUYE_SU_IDENTIDAD_G1_05",
+                text: "Manifiesta su deseo de ser una persona que no lastime a los otros.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    13
+                  ],
+                  printedPages: [
+                    13
+                  ]
+                },
+                pdfPage: 13,
+                printedPage: 13
+              },
+              {
+                id: "CONSTRUYE_SU_IDENTIDAD_G1_06",
+                text: "Se relaciona con sus compa\xF1eros con equidad y reflexiona sobre los efectos de las normas sociales en la vida de mujeres y hombres, mostrando rechazo frente a aquellas que generan desigualdad.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    13
+                  ],
+                  printedPages: [
+                    13
+                  ]
+                },
+                pdfPage: 13,
+                printedPage: 13
+              },
+              {
+                id: "CONSTRUYE_SU_IDENTIDAD_G1_07",
+                text: "Dialoga sobre la importancia del cuidado de s\xED mismo en relaci\xF3n a la salud sexual y reproductiva identificando situaciones que la ponen en riesgo.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    13
+                  ],
+                  printedPages: [
+                    13
+                  ]
+                },
+                pdfPage: 13,
+                printedPage: 13
+              }
+            ],
+            "2": [
+              {
+                id: "CONSTRUYE_SU_IDENTIDAD_G2_01",
+                text: "Acepta sus caracter\xEDsticas personales, culturales, sociales y sus logros y valora la participaci\xF3n de su familia en su formaci\xF3n.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    13
+                  ],
+                  printedPages: [
+                    13
+                  ]
+                },
+                pdfPage: 13,
+                printedPage: 13
+              },
+              {
+                id: "CONSTRUYE_SU_IDENTIDAD_G2_02",
+                text: "Explica que una persona puede pertenecer a diferentes grupos culturales y sociales (religiosos, ambientalistas, animalistas, de g\xE9nero, organizaciones juveniles, etc.) y que eso enriquece su identidad.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    13
+                  ],
+                  printedPages: [
+                    13
+                  ]
+                },
+                pdfPage: 13,
+                printedPage: 13
+              },
+              {
+                id: "CONSTRUYE_SU_IDENTIDAD_G2_03",
+                text: "Comprende las causas y consecuencias de sus emociones, sentimientos y comportamientos y el de los dem\xE1s, utiliza estrategias de autorregulaci\xF3n de acuerdo a la situaci\xF3n que se presenta.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    13
+                  ],
+                  printedPages: [
+                    13
+                  ]
+                },
+                pdfPage: 13,
+                printedPage: 13
+              },
+              {
+                id: "CONSTRUYE_SU_IDENTIDAD_G2_04",
+                text: "Argumenta las razones de su posici\xF3n tomando en cuenta principios \xE9ticos sobre lo correcto o incorrecto de sus acciones y de las acciones de las personas.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    13
+                  ],
+                  printedPages: [
+                    13
+                  ]
+                },
+                pdfPage: 13,
+                printedPage: 13
+              },
+              {
+                id: "CONSTRUYE_SU_IDENTIDAD_G2_05",
+                text: "Manifiesta su deseo de ser una persona que no lastime a los otros y rija su vida con una perspectiva \xE9tica.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    13
+                  ],
+                  printedPages: [
+                    13
+                  ]
+                },
+                pdfPage: 13,
+                printedPage: 13
+              },
+              {
+                id: "CONSTRUYE_SU_IDENTIDAD_G2_06",
+                text: "Se relaciona con sus compa\xF1eros y compa\xF1eras con equidad o igualdad y analiza cr\xEDticamente situaciones de desigualdad de g\xE9nero en diferentes contextos y promueve el cuidado del otro y la reciprocidad en las relaciones de amistad y pareja.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    13
+                  ],
+                  printedPages: [
+                    13
+                  ]
+                },
+                pdfPage: 13,
+                printedPage: 13
+              },
+              {
+                id: "CONSTRUYE_SU_IDENTIDAD_G2_07",
+                text: "Propon e pautas para prevenir y protegerse de situaciones que afecten su integridad en relaci\xF3n a la salud sexual y reproductiva, reconociendo la importancia del autocuidado.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    13
+                  ],
+                  printedPages: [
+                    13
+                  ]
+                },
+                pdfPage: 13,
+                printedPage: 13
+              }
+            ],
+            "3": [
+              {
+                id: "CONSTRUYE_SU_IDENTIDAD_G3_01",
+                text: "Valora sus caracter\xEDsticas personales, culturales, sociales, sus logros y sus potencialidades, comprendiendo que cada uno tiene un proceso propio de desarrollo",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    14
+                  ],
+                  printedPages: [
+                    14
+                  ]
+                },
+                pdfPage: 14,
+                printedPage: 14,
+                note: "3 Estas identidades son la familiar, cultural, religiosa, sexual, de g\xE9nero, \xE9tnica, pol\xEDtica, entre otras."
+              },
+              {
+                id: "CONSTRUYE_SU_IDENTIDAD_G3_02",
+                text: "Reflexiona sobre las pr\xE1cticas culturales de su pueblo y muestra aprecio por su herencia cultural y la del pa\xEDs, sinti\xE9ndose parte de \xE9l.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    14
+                  ],
+                  printedPages: [
+                    14
+                  ]
+                },
+                pdfPage: 14,
+                printedPage: 14,
+                note: "3 Estas identidades son la familiar, cultural, religiosa, sexual, de g\xE9nero, \xE9tnica, pol\xEDtica, entre otras."
+              },
+              {
+                id: "CONSTRUYE_SU_IDENTIDAD_G3_03",
+                text: "Manifiesta sus emociones y sentimientos de acuerdo a la situaci\xF3n que se presenta y utiliza estrategias para la autorregulaci\xF3n que le hacen sentir bien.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    14
+                  ],
+                  printedPages: [
+                    14
+                  ]
+                },
+                pdfPage: 14,
+                printedPage: 14,
+                note: "3 Estas identidades son la familiar, cultural, religiosa, sexual, de g\xE9nero, \xE9tnica, pol\xEDtica, entre otras."
+              },
+              {
+                id: "CONSTRUYE_SU_IDENTIDAD_G3_04",
+                text: "Sustenta con argumentos razonados una postura \xE9tica ante una situaci\xF3n de conflicto moral que involucra los derechos humanos.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    14
+                  ],
+                  printedPages: [
+                    14
+                  ]
+                },
+                pdfPage: 14,
+                printedPage: 14,
+                note: "3 Estas identidades son la familiar, cultural, religiosa, sexual, de g\xE9nero, \xE9tnica, pol\xEDtica, entre otras."
+              },
+              {
+                id: "CONSTRUYE_SU_IDENTIDAD_G3_05",
+                text: "Expresa su decisi\xF3n de ser una persona que no lastime a los otros, colabore con el bien com\xFAn y rija su vida con una perspectiva \xE9tica.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    14
+                  ],
+                  printedPages: [
+                    14
+                  ]
+                },
+                pdfPage: 14,
+                printedPage: 14,
+                note: "3 Estas identidades son la familiar, cultural, religiosa, sexual, de g\xE9nero, \xE9tnica, pol\xEDtica, entre otras."
+              },
+              {
+                id: "CONSTRUYE_SU_IDENTIDAD_G3_06",
+                text: "Se relaciona con todas las personas con equidad, analiza cr\xEDticamente estereotipos relacionados a la sexualidad y aquellos que son fuente de discriminaci\xF3n, reconoce conducta s violentas en las relaciones de amistad o pareja, mostrando rechazo frente a ellas, explica la importancia del respeto, el consentimiento, cuidado del otro y la reciprocidad.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    14
+                  ],
+                  printedPages: [
+                    14
+                  ]
+                },
+                pdfPage: 14,
+                printedPage: 14,
+                note: "3 Estas identidades son la familiar, cultural, religiosa, sexual, de g\xE9nero, \xE9tnica, pol\xEDtica, entre otras."
+              },
+              {
+                id: "CONSTRUYE_SU_IDENTIDAD_G3_07",
+                text: "Identifica conductas de autocuidado frente a situaciones que vulneran sus derech os y salud sexual y reproductiva.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    14
+                  ],
+                  printedPages: [
+                    14
+                  ]
+                },
+                pdfPage: 14,
+                printedPage: 14,
+                note: "3 Estas identidades son la familiar, cultural, religiosa, sexual, de g\xE9nero, \xE9tnica, pol\xEDtica, entre otras."
+              }
+            ],
+            "4": [
+              {
+                id: "CONSTRUYE_SU_IDENTIDAD_G4_01",
+                text: "Valora sus caracter\xEDsticas personales, culturales, sociales, sus logros, sus potencialidades; eval\xFAa sus limitaciones y muestra disposici\xF3n para superarlas.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    14
+                  ],
+                  printedPages: [
+                    14
+                  ]
+                },
+                pdfPage: 14,
+                printedPage: 14,
+                note: "3 Estas identidades son la familiar, cultural, religiosa, sexual, de g\xE9nero, \xE9tnica, pol\xEDtica, entre otras."
+              },
+              {
+                id: "CONSTRUYE_SU_IDENTIDAD_G4_02",
+                text: "Reflexiona sobre sus pr\xE1cticas culturales del pa\xEDs, explica la importancia de identificarse con sus grupos sociales (familia, escuela, asociaciones religiosas, ambientalistas, ecologistas, etc.) que configuran su identidad y contribuyen a su desarrollo y el de los dem\xE1s.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    14
+                  ],
+                  printedPages: [
+                    14
+                  ]
+                },
+                pdfPage: 14,
+                printedPage: 14,
+                note: "3 Estas identidades son la familiar, cultural, religiosa, sexual, de g\xE9nero, \xE9tnica, pol\xEDtica, entre otras."
+              },
+              {
+                id: "CONSTRUYE_SU_IDENTIDAD_G4_03",
+                text: "Expresa sus emociones y sentimientos y utiliza estrategias de autorregulaci\xF3n que le permiten establecer relaciones justas, asertivas y emp\xE1ticas para el bien con uno mismo y el de los dem\xE1s.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    14
+                  ],
+                  printedPages: [
+                    14
+                  ]
+                },
+                pdfPage: 14,
+                printedPage: 14,
+                note: "3 Estas identidades son la familiar, cultural, religiosa, sexual, de g\xE9nero, \xE9tnica, pol\xEDtica, entre otras."
+              },
+              {
+                id: "CONSTRUYE_SU_IDENTIDAD_G4_04",
+                text: "Sustenta con argumentos razonados una postura \xE9tica ante una situaci\xF3n de conflicto o dilema moral, considerando principios \xE9ticos, la dignidad de los seres humanos.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    14
+                  ],
+                  printedPages: [
+                    14
+                  ]
+                },
+                pdfPage: 14,
+                printedPage: 14,
+                note: "3 Estas identidades son la familiar, cultural, religiosa, sexual, de g\xE9nero, \xE9tnica, pol\xEDtica, entre otras."
+              },
+              {
+                id: "CONSTRUYE_SU_IDENTIDAD_G4_05",
+                text: "Expresa su decisi\xF3n de ser una persona que no lastime a los otros, se involucra en acciones para la b\xFAsqueda del bien com\xFAn y rija su vida con una perspectiva \xE9tica.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    14
+                  ],
+                  printedPages: [
+                    14
+                  ]
+                },
+                pdfPage: 14,
+                printedPage: 14,
+                note: "3 Estas identidades son la familiar, cultural, religiosa, sexual, de g\xE9nero, \xE9tnica, pol\xEDtica, entre otras."
+              },
+              {
+                id: "CONSTRUYE_SU_IDENTIDAD_G4_06",
+                text: "Se relaciona con mujeres y varones con equidad y respeto y explica la importancia de establecer v\xEDnculos afectivos positivos basados en la reciprocidad, el cuidado del otro y el consentimiento, rechazando toda forma de violencia.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    14
+                  ],
+                  printedPages: [
+                    14
+                  ]
+                },
+                pdfPage: 14,
+                printedPage: 14,
+                note: "3 Estas identidades son la familiar, cultural, religiosa, sexual, de g\xE9nero, \xE9tnica, pol\xEDtica, entre otras."
+              },
+              {
+                id: "CONSTRUYE_SU_IDENTIDAD_G4_07",
+                text: "Realiza acciones para prevenir y protegerse de situaciones que afectan su integridad sexual y la de los dem\xE1s.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    14
+                  ],
+                  printedPages: [
+                    14
+                  ]
+                },
+                pdfPage: 14,
+                printedPage: 14,
+                note: "3 Estas identidades son la familiar, cultural, religiosa, sexual, de g\xE9nero, \xE9tnica, pol\xEDtica, entre otras."
+              }
+            ],
+            "5": [
+              {
+                id: "CONSTRUYE_SU_IDENTIDAD_G5_01",
+                text: "Valora sus caracter\xEDsticas personales, culturales, sociales, \xE9ticas, sus potencialidades, logros y eval\xFAa sus limitaciones planteando estrategias para superarlas.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    15
+                  ],
+                  printedPages: [
+                    15
+                  ]
+                },
+                pdfPage: 15,
+                printedPage: 15,
+                note: "4 Estas identidades son la familiar, cultural, sexual, de g\xE9nero, \xE9tnica, pol\xEDtica, entre otras."
+              },
+              {
+                id: "CONSTRUYE_SU_IDENTIDAD_G5_02",
+                text: "Asume una postura cr\xEDtica sobre sus pr\xE1cticas culturales, del pa\xEDs y del mundo y explica c\xF3mo la pertenencia a diversos grupos (culturales religiosos, de g\xE9nero, \xE9tnicos, pol\xEDticos, etc.) Influye en la construcci\xF3n de su identidad.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    15
+                  ],
+                  printedPages: [
+                    15
+                  ]
+                },
+                pdfPage: 15,
+                printedPage: 15,
+                note: "4 Estas identidades son la familiar, cultural, sexual, de g\xE9nero, \xE9tnica, pol\xEDtica, entre otras."
+              },
+              {
+                id: "CONSTRUYE_SU_IDENTIDAD_G5_03",
+                text: "Manifiesta sus emociones, sentimientos e ideas distinguiendo el contexto y las personas, utiliza estrategias para regularlas, con empat\xEDa y asertividad en diversos espacios para su bienestar y el de los dem\xE1s.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    15
+                  ],
+                  printedPages: [
+                    15
+                  ]
+                },
+                pdfPage: 15,
+                printedPage: 15,
+                note: "4 Estas identidades son la familiar, cultural, sexual, de g\xE9nero, \xE9tnica, pol\xEDtica, entre otras."
+              },
+              {
+                id: "CONSTRUYE_SU_IDENTIDAD_G5_04",
+                text: "Asume con argumentos su posici\xF3n frente a situaciones de conflicto moral, considerando las intenciones de las personas involucradas, las consecuencias de sus posibles decisiones y las normas sociales establecidas.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    15
+                  ],
+                  printedPages: [
+                    15
+                  ]
+                },
+                pdfPage: 15,
+                printedPage: 15,
+                note: "4 Estas identidades son la familiar, cultural, sexual, de g\xE9nero, \xE9tnica, pol\xEDtica, entre otras."
+              },
+              {
+                id: "CONSTRUYE_SU_IDENTIDAD_G5_05",
+                text: "Expresa su decisi\xF3n de ser una persona que no lastime a los otros y rija su vida con una perspectiva \xE9tica y, cuando es posible, se involucra en acciones para la b\xFAsqueda de justicia y el bien com\xFAn.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    15
+                  ],
+                  printedPages: [
+                    15
+                  ]
+                },
+                pdfPage: 15,
+                printedPage: 15,
+                note: "4 Estas identidades son la familiar, cultural, sexual, de g\xE9nero, \xE9tnica, pol\xEDtica, entre otras."
+              },
+              {
+                id: "CONSTRUYE_SU_IDENTIDAD_G5_06",
+                text: "Se relaciona con mujeres y varones con equidad y respeto, explica la importancia de aceptar y comprender su sexualidad para su desarrollo personal y tomar decisiones responsables en la vivencia de la sexualidad en relaci\xF3n a su proyecto de vida. Distingue signos de violencia en las relaciones de amistad o pareja.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    15
+                  ],
+                  printedPages: [
+                    15
+                  ]
+                },
+                pdfPage: 15,
+                printedPage: 15,
+                note: "4 Estas identidades son la familiar, cultural, sexual, de g\xE9nero, \xE9tnica, pol\xEDtica, entre otras."
+              },
+              {
+                id: "CONSTRUYE_SU_IDENTIDAD_G5_07",
+                text: "Realiza acciones para difundir situaciones que vulneran los derechos sexuales y reproductivos y propone pautas de prevenci\xF3n y protecci\xF3n en la escuela y comunidad.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    15
+                  ],
+                  printedPages: [
+                    15
+                  ]
+                },
+                pdfPage: 15,
+                printedPage: 15,
+                note: "4 Estas identidades son la familiar, cultural, sexual, de g\xE9nero, \xE9tnica, pol\xEDtica, entre otras."
+              }
             ]
           },
-          verificationStatus: "capacities-visually-verified; cycle-standards-transcribed; grade-performances-pending",
-          extractionNotes: "Capacidades y est\xE1ndares VI/VII cotejados visualmente contra p\xE1ginas impresas 33, 34 y 38, 39. Desempe\xF1os por grado a\xFAn pendientes."
+          sourceRef: {
+            document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+            pdfPages: [
+              11,
+              12,
+              13,
+              14,
+              15
+            ],
+            printedPages: [
+              11,
+              12,
+              13,
+              14,
+              15
+            ]
+          },
+          verificationStatus: "extracted-from-draft-pdf-text-layer-pending-final-rm649-audit",
+          extractionNotes: 'Extra\xEDdo de capa de texto digital del Documento de trabajo (217 pp.). Observaciones de fuente: En p. 13 el encabezado derecho dice "Desempe\xF1os SEGUNDO GRADO 2".'
         },
         {
           id: "CONVIVE_PARTICIPA_DEMOCRATICAMENTE",
@@ -47751,128 +48380,658 @@ var init_catalog2 = __esm({
             {
               id: "CONVIVE_PARTICIPA_DEMOCRATICAMENTE_CAP_01",
               name: "Interact\xFAa con todas las personas",
-              description: "Reconoce a todos como personas valiosas y con derechos, muestra preocupaci\xF3n por el otro, respeta las diferencias y se enriquece de ellas. Act\xFAa frente a las distintas formas de discriminaci\xF3n (por g\xE9nero, fenotipo, origen \xE9tnico, lengua, discapacidad, orientaci\xF3n sexual, edad, nivel socioecon\xF3mico, entre otras) y reflexiona sobre las diversas situaciones que vulneran la convivencia democr\xE1tica.",
+              description: "es decir, reconoce a todos como personas valiosas y con derechos, muestra preocupaci\xF3n por el otro, respeta las diferencias y se enriquecerse de ellas. Act\xFAa frente a las distintas formas de discriminaci\xF3n (por g\xE9nero, fenotipo, origen \xE9tnico, lengua, discapacidad, orientaci\xF3n sexual, edad, nivel socioecon\xF3mico, entre otras), y reflexiona sobre las diversas situaciones que vulneran la convivencia democr\xE1tica.",
               sourceRef: {
-                document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU, 2016",
+                document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
                 pdfPages: [
-                  38
+                  16
                 ],
                 printedPages: [
-                  38
+                  16
                 ]
               }
             },
             {
               id: "CONVIVE_PARTICIPA_DEMOCRATICAMENTE_CAP_02",
               name: "Construye normas y asume acuerdos y leyes",
-              description: "El estudiante participa en la construcci\xF3n de normas, las respeta y eval\xFAa en relaci\xF3n a los principios que las sustentan, as\xED como cumple los acuerdos y las leyes, reconociendo la importancia de estas para la convivencia; para lo cual, maneja informaci\xF3n y conceptos relacionados con la convivencia (como la equidad, el respeto y la libertad) y hace suyos los principios democr\xE1ticos (la autofundaci\xF3n, la secularidad, la incertidumbre, la \xE9tica, la complejidad y lo p\xFAblico).",
+              description: "es que el estudiante participe en la construcci\xF3n de normas, las respete y eval\xFAe en relaci\xF3n a los principios que las sustentan, as\xED como, cumple con los acuerdos y las leyes, reconociendo la importancia de estas para la convivencia. Para lo cual, maneja informaci\xF3n y conceptos relacionados con la convivencia (como la equidad, el respeto y la libertad) y hace suyo los principios democr\xE1ticos (la autofundaci\xF3n, la secularidad, la incertidumbre, la \xE9tica, la complejidad y lo p\xFAblico).",
               sourceRef: {
-                document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU, 2016",
+                document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
                 pdfPages: [
-                  38
+                  16
                 ],
                 printedPages: [
-                  38
+                  16
                 ]
               }
             },
             {
               id: "CONVIVE_PARTICIPA_DEMOCRATICAMENTE_CAP_03",
               name: "Maneja conflictos de manera constructiva",
-              description: "Es que el estudiante act\xFAe con empat\xEDa y asertividad frente a ellos y ponga en pr\xE1ctica pautas y estrategias para resolverlos de manera pac\xEDfica y creativa, contribuyendo a construir comunidades democr\xE1ticas; para lo cual parte de comprender el conflicto como inherente a las relaciones humanas, as\xED como desarrollar criterios para evaluar situaciones en las que estos ocurren.",
+              description: "es que act\xFAe con empat\xEDa y asertividad frente a ellos, y ponga en pr\xE1ctica pautas y estrategias para resolverlos de manera pac\xEDfica y creativa, contribuyendo a construir comunidades democr\xE1ticas. Para lo cual parte de comprender el conflicto como inherente a las relaciones humanas, as\xED como desarrollar criterios para evaluar situaciones en las que estos ocurren.",
               sourceRef: {
-                document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU, 2016",
+                document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
                 pdfPages: [
-                  38
+                  16
                 ],
                 printedPages: [
-                  38
+                  16
                 ]
               }
             },
             {
               id: "CONVIVE_PARTICIPA_DEMOCRATICAMENTE_CAP_04",
               name: "Delibera sobre asuntos p\xFAblicos",
-              description: "Es que participe en un proceso de reflexi\xF3n y di\xE1logo sobre asuntos que involucran a todos, donde se plantean diversos puntos de vista y se busca llegar a consensos orientados al bien com\xFAn. Supone construir una posici\xF3n propia sobre dichos asuntos bas\xE1ndose en argumentos razonados, la institucionalidad, el Estado de derecho y los principios democr\xE1ticos, as\xED como valorar y contraponer las diversas posiciones.",
+              description: "es que participe en un proceso de reflexi\xF3n y di\xE1logo sobre asuntos que involucran a todos, donde se plantean diversos puntos de vista y se busca llegar a consensos orientados al bien com\xFAn. Supone construir una posici\xF3n propia sobre dichos asuntos bas\xE1ndose en argumentos razonados, la institucionalidad, el Estado de derecho y los principios democr\xE1ticos, as\xED como valorar y contraponer las diversas posiciones.",
               sourceRef: {
-                document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU, 2016",
+                document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
                 pdfPages: [
-                  38
+                  16
                 ],
                 printedPages: [
-                  38
+                  16
                 ]
               }
             },
             {
               id: "CONVIVE_PARTICIPA_DEMOCRATICAMENTE_CAP_05",
               name: "Participa en acciones que promueven el bienestar com\xFAn",
-              description: "Es que proponga y gestione iniciativas vinculadas con el inter\xE9s com\xFAn y con la promoci\xF3n y defensa de los derechos humanos, tanto en la escuela como en la comunidad. Para ello, se apropia y utiliza canales y mecanismos de participaci\xF3n democr\xE1tica.",
+              description: "es que proponga y gestione iniciativas vinculadas con el inter\xE9s com\xFAn y con la promoci\xF3n y defensa de los derechos humanos, tanto en la escuela como en la comunidad. Para ello, se apropia y utiliza canales y mecanismos de participaci\xF3n democr\xE1tica.",
               sourceRef: {
-                document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU, 2016",
+                document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
                 pdfPages: [
-                  38
+                  16
                 ],
                 printedPages: [
-                  38
+                  16
                 ]
               }
             }
           ],
           standardsByCycle: {
             VI: {
-              description: "Convive y participa democr\xE1ticamente cuando se relaciona con los dem\xE1s, respetando las diferencias y los derechos de cada uno, cumpliendo sus deberes y buscando que otros tambi\xE9n las cumplan. Se relaciona con personas de culturas distintas, respetando sus costumbres. Construye y eval\xFAa de manera colectiva las normas de convivencia en el aula y en la escuela con base en principios democr\xE1ticos. Ejerce el rol de mediador en su grupo haciendo uso de la negociaci\xF3n y el di\xE1logo para el manejo de conflictos. Propone, planifica y ejecuta acciones de manera cooperativa, dirigidas a promover el bien com\xFAn, la defensa de sus derechos y el cumplimiento de sus deberes como miembro de una comunidad. Delibera sobre asuntos p\xFAblicos formulando preguntas sobre sus causas y consecuencias, analizando argumentos contrarios a los propios y argumentando su postura bas\xE1ndose en fuentes y en otras opiniones.",
+              description: "Convive y participa democr\xE1ticamente cuando se relaciona con los dem\xE1s respetando las diferencias y los derechos de cada uno, cumpliendo sus responsabilidades y buscando que otros tambi\xE9n las cumplan. Se relaciona con personas de culturas distintas, respetando sus costumbres. Construye y eval\xFAa de manera colectiva las normas de convivencia en el aula y en la escuela en base a principios democr\xE1ticos. Ejerce el rol de mediador en su grupo haciendo uso de la negociaci\xF3n y el di\xE1logo para el manejo de conflictos. Propone, planifica y ejecuta acciones de manera cooperativa, dirigidas a promover el bien com\xFAn, la defensa de sus derechos y el cumplimiento de sus responsabilidades como miembro de una comunidad. Delibera sobre asuntos p\xFAblicos formulando preguntas sobre sus causas y consecuencias, analizando argumentos contrarios a los propios y argumentando su postura bas\xE1ndose en fuentes y en otras opiniones.",
               sourceRef: {
-                document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU, 2016 (R.M. N.\xB0 649-2016-MINEDU)",
+                document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
                 pdfPages: [
-                  39
+                  17
                 ],
                 printedPages: [
-                  39
+                  17
                 ]
               },
-              verificationStatus: "transcribed-from-source-OCR-pending-final-visual-proofread"
+              verificationStatus: "extracted-from-pdf-text-layer-draft-documento-de-trabajo"
             },
             VII: {
-              description: "Convive y participa democr\xE1ticamente, relacion\xE1ndose con los dem\xE1s, respetando las diferencias y promoviendo los derechos de todos, as\xED como cumpliendo sus deberes y evaluando sus consecuencias. Se relaciona con personas de diferentes culturas respetando sus costumbres y creencias. Eval\xFAa y propone normas para la convivencia social basadas en los principios democr\xE1ticos y en la legislaci\xF3n vigente. Utiliza estrategias de negociaci\xF3n y di\xE1logo para el manejo de conflictos. Asume deberes en la organizaci\xF3n y ejecuci\xF3n de acciones colectivas para promover sus derechos y deberes frente a situaciones que involucran a su comunidad. Delibera sobre asuntos p\xFAblicos con argumentos basados en fuentes confiables, los principios democr\xE1ticos y la institucionalidad, y aporta a la construcci\xF3n de consensos. Rechaza posiciones que legitiman la violencia o la vulneraci\xF3n de derechos.",
+              description: "Convive y participa democr\xE1ticamente, relacion\xE1ndose con los dem \xE1s, respetando las diferencias y promoviendo los derechos de todos, as\xED como cumpliendo sus responsabilidades y evaluando sus consecuencias. Se relaciona con personas de diferentes culturas respetando sus costumbres y creencias. Eval\xFAa y propone normas para la convivencia social basadas en los principios democr\xE1ticos y en la legislaci\xF3n vigente. Utiliza estrategia de negociaci\xF3n y di\xE1logo para el manejo de conflictos. Asume responsabilidades en la organizaci\xF3n y ejecuci\xF3n de acciones colectivas para promover sus derechos y responsabilidades frente a situaciones que involucran a su comunidad. Delibera sobre asuntos p\xFAblicos con argumentos basados en fuentes confiables, los principios democr\xE1ticos y la institucionalidad, y aporta a la construcci\xF3n de consensos. Rechaza posiciones que legitiman la violencia o la vulneraci\xF3n de derechos.",
               sourceRef: {
-                document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU, 2016 (R.M. N.\xB0 649-2016-MINEDU)",
+                document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
                 pdfPages: [
-                  39
+                  17
                 ],
                 printedPages: [
-                  39
+                  17
                 ]
               },
-              verificationStatus: "transcribed-from-source-OCR-pending-final-visual-proofread"
+              verificationStatus: "extracted-from-pdf-text-layer-draft-documento-de-trabajo"
             }
           },
           performancesByGrade: {
-            "1": null,
-            "2": null,
-            "3": null,
-            "4": null,
-            "5": null
-          },
-          sourceRef: {
-            document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU, 2016 (R.M. N.\xB0 649-2016-MINEDU)",
-            pdfPages: [
-              31,
-              32,
-              33,
-              34,
-              35,
-              36,
-              37,
-              38,
-              39,
-              40,
-              41,
-              42
+            "1": [
+              {
+                id: "CONVIVE_PARTICIPA_DEMOCRATICAMENTE_G1_01",
+                text: "Establece relaciones basadas en el respeto y el di\xE1logo hacia sus compa\xF1eros y cuestiona los prejuicios y estereotipos m\xE1s comunes que se dan en su entorno.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    18
+                  ],
+                  printedPages: [
+                    18
+                  ]
+                },
+                pdfPage: 18,
+                printedPage: 18
+              },
+              {
+                id: "CONVIVE_PARTICIPA_DEMOCRATICAMENTE_G1_02",
+                text: "Explica como la diversidad de distintos pueblos y sus culturas enriquecen y complementan n uestra vida",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    18
+                  ],
+                  printedPages: [
+                    18
+                  ]
+                },
+                pdfPage: 18,
+                printedPage: 18
+              },
+              {
+                id: "CONVIVE_PARTICIPA_DEMOCRATICAMENTE_G1_03",
+                text: "Explica la importancia del cumplimiento de las responsabilidades en relaci\xF3n a la mejora de la convivencia.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    18
+                  ],
+                  printedPages: [
+                    18
+                  ]
+                },
+                pdfPage: 18,
+                printedPage: 18
+              },
+              {
+                id: "CONVIVE_PARTICIPA_DEMOCRATICAMENTE_G1_04",
+                text: "Analiza si las normas y los acuerdos que se toman en la escuela, se basan en los derechos del ni\xF1o y del adolescente frente a ello propone normas que regulan la convivencia en la escuela.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    18
+                  ],
+                  printedPages: [
+                    18
+                  ]
+                },
+                pdfPage: 18,
+                printedPage: 18
+              },
+              {
+                id: "CONVIVE_PARTICIPA_DEMOCRATICAMENTE_G1_05",
+                text: "Muestra disposici\xF3n a intervenir como mediador ante conflictos cercanos a \xE9l, utilizando el di\xE1logo y la negociaci\xF3n.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    18
+                  ],
+                  printedPages: [
+                    18
+                  ]
+                },
+                pdfPage: 18,
+                printedPage: 18
+              },
+              {
+                id: "CONVIVE_PARTICIPA_DEMOCRATICAMENTE_G1_06",
+                text: "Delibera sobre asuntos p\xFAblicos sustentando su posici\xF3n en informaci\xF3n de diversas fuentes y aportando a la construcci\xF3n de consensos que contribuyan al bien com\xFAn.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    18
+                  ],
+                  printedPages: [
+                    18
+                  ]
+                },
+                pdfPage: 18,
+                printedPage: 18
+              },
+              {
+                id: "CONVIVE_PARTICIPA_DEMOCRATICAMENTE_G1_07",
+                text: "Propone acciones colectivas en la escuela en apoyo a grupos vulnerables en situaci\xF3n de desventaja social y econ\xF3mica, tomando como base los derechos del Ni\xF1o.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    18
+                  ],
+                  printedPages: [
+                    18
+                  ]
+                },
+                pdfPage: 18,
+                printedPage: 18
+              },
+              {
+                id: "CONVIVE_PARTICIPA_DEMOCRATICAMENTE_G1_08",
+                text: "Explica y utiliza mecanismos democr\xE1ticos de fiscalizaci\xF3n del poder en la escuela.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    18
+                  ],
+                  printedPages: [
+                    18
+                  ]
+                },
+                pdfPage: 18,
+                printedPage: 18
+              }
+            ],
+            "2": [
+              {
+                id: "CONVIVE_PARTICIPA_DEMOCRATICAMENTE_G2_01",
+                text: "Demuest ra actitudes de respeto a sus compa\xF1eros, defiende sus derechos ante situaciones de vulneraci\xF3n y cuestiona los prejuicios y estereotipos por etnia, g\xE9nero o discapacidad m\xE1s comunes de su entorno. Muestra disposici\xF3n al intercambio de ideas y experiencias con miembros de otras culturas.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    18
+                  ],
+                  printedPages: [
+                    18
+                  ]
+                },
+                pdfPage: 18,
+                printedPage: 18
+              },
+              {
+                id: "CONVIVE_PARTICIPA_DEMOCRATICAMENTE_G2_02",
+                text: "Explica la importancia del cuidado de los espacios p\xFAblicos y que las personas cumplan con sus responsabilidades.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    18
+                  ],
+                  printedPages: [
+                    18
+                  ]
+                },
+                pdfPage: 18,
+                printedPage: 18
+              },
+              {
+                id: "CONVIVE_PARTICIPA_DEMOCRATICAMENTE_G2_03",
+                text: "Propone normas que regulan la convivencia en la escuela, las eval\xFAa cr\xEDticamente a partir de los principios democr\xE1ticos y las modifica cuando se contraponen con los derechos del ni\xF1o y del adolescente.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    18
+                  ],
+                  printedPages: [
+                    18
+                  ]
+                },
+                pdfPage: 18,
+                printedPage: 18
+              },
+              {
+                id: "CONVIVE_PARTICIPA_DEMOCRATICAMENTE_G2_04",
+                text: "Act\xFAa como mediador en conflictos de sus compa\xF1eros haciendo uso de habilidades sociales, el di\xE1logo y la negociaci\xF3n.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    18
+                  ],
+                  printedPages: [
+                    18
+                  ]
+                },
+                pdfPage: 18,
+                printedPage: 18
+              },
+              {
+                id: "CONVIVE_PARTICIPA_DEMOCRATICAMENTE_G2_05",
+                text: "Delibera sobre asuntos p\xFAblicos sustentando su posici\xF3n a partir de otras las posturas y bas\xE1ndose en principios democr\xE1ticos. Aporta a la construcci\xF3n de consensos que contribuyan al bien com\xFAn.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    18
+                  ],
+                  printedPages: [
+                    18
+                  ]
+                },
+                pdfPage: 18,
+                printedPage: 18
+              },
+              {
+                id: "CONVIVE_PARTICIPA_DEMOCRATICAMENTE_G2_06",
+                text: "Participa cooperativamente en la planeaci\xF3n y ejecuci\xF3n de acciones en defensa de los derechos de la ni\xF1ez, y la diversidad cultural, en base al an\xE1lisis de los derechos y libertades fundamentales establecidas en la Constituci\xF3n Pol\xEDtica.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    18
+                  ],
+                  printedPages: [
+                    18
+                  ]
+                },
+                pdfPage: 18,
+                printedPage: 18
+              },
+              {
+                id: "CONVIVE_PARTICIPA_DEMOCRATICAMENTE_G2_07",
+                text: "Utiliza los mecanismos de participaci\xF3n estudiantil para evaluar la gesti\xF3n de sus autoridades escolares.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    18
+                  ],
+                  printedPages: [
+                    18
+                  ]
+                },
+                pdfPage: 18,
+                printedPage: 18
+              }
+            ],
+            "3": [
+              {
+                id: "CONVIVE_PARTICIPA_DEMOCRATICAMENTE_G3_01",
+                text: "Promueve en el aula y la escuela la integraci\xF3n de todos los compa\xF1eros y cuestiona los prejuicios y estereotipos culturales m\xE1s comunes entre adolescentes que se dan en los espacios p\xFAblicos.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    19
+                  ],
+                  printedPages: [
+                    19
+                  ]
+                },
+                pdfPage: 19,
+                printedPage: 19
+              },
+              {
+                id: "CONVIVE_PARTICIPA_DEMOCRATICAMENTE_G3_02",
+                text: "Cumple con sus responsabilidades frente a la preservaci\xF3n de los espacios p\xFAblicos de su escuela y localidad.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    19
+                  ],
+                  printedPages: [
+                    19
+                  ]
+                },
+                pdfPage: 19,
+                printedPage: 19
+              },
+              {
+                id: "CONVIVE_PARTICIPA_DEMOCRATICAMENTE_G3_03",
+                text: "Analiza las normas de convivencia y los acuerdos a partir del criterio de bien com\xFAn y las asume.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    19
+                  ],
+                  printedPages: [
+                    19
+                  ]
+                },
+                pdfPage: 19,
+                printedPage: 19
+              },
+              {
+                id: "CONVIVE_PARTICIPA_DEMOCRATICAMENTE_G3_04",
+                text: "Diferencia conflictos originados por la din\xE1mica de las relaciones humanas de aquellos generados por su estancamiento. Utiliza estrategias diversas y creativas para prevenir y enfrentar conflictos.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    19
+                  ],
+                  printedPages: [
+                    19
+                  ]
+                },
+                pdfPage: 19,
+                printedPage: 19
+              },
+              {
+                id: "CONVIVE_PARTICIPA_DEMOCRATICAMENTE_G3_05",
+                text: "Delibera sobre asuntos p\xFAblicos sustentando su posici\xF3n a partir de la contraposici\xF3n de los puntos de vista distintos y del an\xE1lisis de la postura y los posibles intereses, aportando ello a la construcci\xF3n de consensos.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    19
+                  ],
+                  printedPages: [
+                    19
+                  ]
+                },
+                pdfPage: 19,
+                printedPage: 19
+              },
+              {
+                id: "CONVIVE_PARTICIPA_DEMOCRATICAMENTE_G3_06",
+                text: "Participa en acciones colectivas orientadas al bien com\xFAn y a la promoci\xF3n y defensa de los derechos humanos (civiles, pol\xEDticos, econ\xF3micos, sociales, culturales, entre otros).",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    19
+                  ],
+                  printedPages: [
+                    19
+                  ]
+                },
+                pdfPage: 19,
+                printedPage: 19
+              }
+            ],
+            "4": [
+              {
+                id: "CONVIVE_PARTICIPA_DEMOCRATICAMENTE_G4_01",
+                text: "Justifica la necesidad de rechazar conductas de violencia, marginaci\xF3n y explotaci\xF3n que afectan a determinados grupos vulnerables y personas de distinta cultura en nuestro pa\xEDs.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    19
+                  ],
+                  printedPages: [
+                    19
+                  ]
+                },
+                pdfPage: 19,
+                printedPage: 19
+              },
+              {
+                id: "CONVIVE_PARTICIPA_DEMOCRATICAMENTE_G4_02",
+                text: "Argumenta la importancia y cumple con sus responsabilidades frente a la preservaci\xF3n de los espacios p\xFAblicos de su localidad y regi\xF3n.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    19
+                  ],
+                  printedPages: [
+                    19
+                  ]
+                },
+                pdfPage: 19,
+                printedPage: 19
+              },
+              {
+                id: "CONVIVE_PARTICIPA_DEMOCRATICAMENTE_G4_03",
+                text: "Eval\xFAa y propone acuerdos y normas para una convivencia arm\xF3nica en su regi\xF3n, en base a los principios democr\xE1ticos y los derechos humanos.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    19
+                  ],
+                  printedPages: [
+                    19
+                  ]
+                },
+                pdfPage: 19,
+                printedPage: 19
+              },
+              {
+                id: "CONVIVE_PARTICIPA_DEMOCRATICAMENTE_G4_04",
+                text: "Expresa argumentos sobre la importancia que tiene el Estado como instituci\xF3n que garantiza el cumplimiento de las leyes y la defensa nacional en el marco del Estado de derecho.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    19
+                  ],
+                  printedPages: [
+                    19
+                  ]
+                },
+                pdfPage: 19,
+                printedPage: 19
+              },
+              {
+                id: "CONVIVE_PARTICIPA_DEMOCRATICAMENTE_G4_05",
+                text: "Explica las caracter\xEDsticas de los diversos tipos de conflictos que se dan en la escuela y la comunidad y los procedimientos que se deben seguir para su manejo. Utiliza mecanismos como la mediaci\xF3n, la conciliaci\xF3n y el arbitraje",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    19
+                  ],
+                  printedPages: [
+                    19
+                  ]
+                },
+                pdfPage: 19,
+                printedPage: 19
+              },
+              {
+                id: "CONVIVE_PARTICIPA_DEMOCRATICAMENTE_G4_06",
+                text: "Delibera sobre asuntos p\xFAblicos que afectan el sistema democr\xE1tico, la institucionalidad y el estado de derecho. Promueve la construcci\xF3n de consensos orientados al bien com\xFAn bas\xE1ndose en principios democr\xE1ticos.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    19
+                  ],
+                  printedPages: [
+                    19
+                  ]
+                },
+                pdfPage: 19,
+                printedPage: 19
+              },
+              {
+                id: "CONVIVE_PARTICIPA_DEMOCRATICAMENTE_G4_07",
+                text: "Participa en acciones colectivas orientadas al bien com\xFAn, a trav\xE9s de la promoci\xF3n de los derechos humanos y de los mecanismos de participaci\xF3n ciudadana. Sustenta la pertinencia de recurrir a instancias frente a casos de vulneraci\xF3n de los derechos.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    19
+                  ],
+                  printedPages: [
+                    19
+                  ]
+                },
+                pdfPage: 19,
+                printedPage: 19
+              }
+            ],
+            "5": [
+              {
+                id: "CONVIVE_PARTICIPA_DEMOCRATICAMENTE_G5_01",
+                text: "Demuestra actitudes de respeto a las personas con necesidades educativas especiales y personas de distinta cultura, rechaza situaciones de discriminaci\xF3n que afectan los derechos de los grupos vulnerables.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    20
+                  ],
+                  printedPages: [
+                    20
+                  ]
+                },
+                pdfPage: 20,
+                printedPage: 20
+              },
+              {
+                id: "CONVIVE_PARTICIPA_DEMOCRATICAMENTE_G5_02",
+                text: "Promueve acciones en bien de la preservaci\xF3n de espacios p\xFAblicos y el cumplimiento de las responsabilidades a nivel de pa\xEDs.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    20
+                  ],
+                  printedPages: [
+                    20
+                  ]
+                },
+                pdfPage: 20,
+                printedPage: 20
+              },
+              {
+                id: "CONVIVE_PARTICIPA_DEMOCRATICAMENTE_G5_03",
+                text: "Propone normas que regulan la convivencia que buscan evitar problemas de discriminaci\xF3n, basadas la normatividad vigentes.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    20
+                  ],
+                  printedPages: [
+                    20
+                  ]
+                },
+                pdfPage: 20,
+                printedPage: 20
+              },
+              {
+                id: "CONVIVE_PARTICIPA_DEMOCRATICAMENTE_G5_04",
+                text: "Explica que el Estado, para garantizar la convivencia, debe administrar justicia y hacer uso de la fuerza, en el marco de la legalidad.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    20
+                  ],
+                  printedPages: [
+                    20
+                  ]
+                },
+                pdfPage: 20,
+                printedPage: 20
+              },
+              {
+                id: "CONVIVE_PARTICIPA_DEMOCRATICAMENTE_G5_05",
+                text: "Explica c\xF3mo se desarrolla la din\xE1mica del conflicto, se\xF1ala las actitudes que son fuente de conflicto. Pone en pr\xE1ctica su rol mediador para el manejo de conflictos.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    20
+                  ],
+                  printedPages: [
+                    20
+                  ]
+                },
+                pdfPage: 20,
+                printedPage: 20
+              },
+              {
+                id: "CONVIVE_PARTICIPA_DEMOCRATICAMENTE_G5_06",
+                text: "Delibera sobre asuntos p\xFAblicos que afectan los derechos humanos, la seguridad ciudadana y la defensa nacional. Promueve la construcci\xF3n de consensos orientados al bien com\xFAn bas\xE1ndose en principios democr\xE1ticos.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    20
+                  ],
+                  printedPages: [
+                    20
+                  ]
+                },
+                pdfPage: 20,
+                printedPage: 20
+              },
+              {
+                id: "CONVIVE_PARTICIPA_DEMOCRATICAMENTE_G5_07",
+                text: "Gestiona acciones participativas para promover y defender los derechos humanos y la justicia social. Analiza las funciones de los organismos e instituciones que velan por los derechos humanos en el Per\xFA y el mundo.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    20
+                  ],
+                  printedPages: [
+                    20
+                  ]
+                },
+                pdfPage: 20,
+                printedPage: 20
+              }
             ]
           },
-          verificationStatus: "capacities-visually-verified; cycle-standards-transcribed; grade-performances-pending",
-          extractionNotes: "Capacidades cotejadas visualmente. Est\xE1ndares VI/VII transcritos desde OCR de las p\xE1ginas fuente; requieren una \xFAltima correcci\xF3n tipogr\xE1fica visual. Desempe\xF1os por grado a\xFAn pendientes."
+          sourceRef: {
+            document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+            pdfPages: [
+              16,
+              17,
+              18,
+              19,
+              20
+            ],
+            printedPages: [
+              16,
+              17,
+              18,
+              19,
+              20
+            ]
+          },
+          verificationStatus: "extracted-from-draft-pdf-text-layer-pending-final-rm649-audit",
+          extractionNotes: 'Extra\xEDdo de capa de texto digital del Documento de trabajo (217 pp.). Observaciones de fuente: En pp. 19\u201320 la l\xEDnea introductoria impresa menciona por error "construye su identidad"; corresponde a Convive y participa democr\xE1ticamente.'
         },
         {
           id: "CONSTRUYE_INTERPRETACIONES_HISTORICAS",
@@ -47887,43 +49046,499 @@ var init_catalog2 = __esm({
             4,
             5
           ],
-          capacities: [],
+          capacities: [
+            {
+              id: "CONSTRUYE_INTERPRETACIONES_HISTORICAS_CAP_01",
+              name: "Interpreta cr\xEDticamente fuentes diversas",
+              description: "Es reconocer la diversidad de fuentes y su diferente utilidad para abordar un hecho o proceso hist\xF3rico. Supone ubicarlas en su contexto y comprender, de manera cr\xEDtica, que estas reflejan una perspectiva particular y tienen diferentes grados de fiabilidad. Tambi\xE9n implica recurrir a m\xFAltiples fuentes.",
+              sourceRef: {
+                document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                pdfPages: [
+                  25
+                ],
+                printedPages: [
+                  25
+                ]
+              }
+            },
+            {
+              id: "CONSTRUYE_INTERPRETACIONES_HISTORICAS_CAP_02",
+              name: "Comprende el tiempo hist\xF3rico",
+              description: "Es usar las nociones relativas al tiempo de manera pertinente, reconociendo que los sistemas de medici\xF3n temporal son convenciones que dependen de distintas tradiciones culturales y que el tiempo hist\xF3rico tiene diferentes duraciones. Asimismo, implica ordenar los hechos y procesos hist\xF3ricos cronol\xF3gicamente y explicar los cambios y permanencias que se dan en ellos.",
+              sourceRef: {
+                document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                pdfPages: [
+                  25
+                ],
+                printedPages: [
+                  25
+                ]
+              }
+            },
+            {
+              id: "CONSTRUYE_INTERPRETACIONES_HISTORICAS_CAP_03",
+              name: "Elabora explicaciones sobre procesos hist\xF3ricos",
+              description: "Es jerarquizar las causas de los procesos hist\xF3ricos relacionando las motivaciones de sus protagonistas con su cosmovisi\xF3n y la \xE9poca en la que vivieron. Tambi\xE9n es establecer las m\xFAltiples consecuencias de los procesos del pasado y sus implicancias en el presente, as\xED como reconocer que este va construyendo nuestro futuro.",
+              sourceRef: {
+                document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                pdfPages: [
+                  25
+                ],
+                printedPages: [
+                  25
+                ]
+              }
+            }
+          ],
           standardsByCycle: {
-            VI: null,
-            VII: null
+            VI: {
+              description: "Construye interpretaciones hist\xF3ricas sobre hechos o procesos del Per\xFA y el mundo, en los que explica hechos o procesos hist\xF3ricos, a partir de la clasificaci\xF3n de las causas y consecuencias, reconociendo sus cambios y permanencias, y usando t\xE9rminos hist\xF3ricos. Explica su relevancia a partir de los cambios y permanencias que generan en el tiempo, empleando distintos referentes y convenciones temporales, as\xED como conceptos relacionados a instituciones sociopol\xEDticas y la econom\xEDa. Compara e integra informaci\xF3n de diversas fuentes, estableciendo diferencias entre las narraciones de los hechos y las interpretaciones de los autores de las fuentes.",
+              sourceRef: {
+                document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                pdfPages: [
+                  26
+                ],
+                printedPages: [
+                  26
+                ]
+              },
+              verificationStatus: "extracted-from-pdf-text-layer-draft-documento-de-trabajo"
+            },
+            VII: {
+              description: "Construye interpretaciones hist\xF3ricas sobre la base de los problemas hist\xF3ricos del Per\xFA y el mundo en relaci\xF3n a los grandes cambios y permanencias a lo largo de la historia, empleando conceptos sociales, pol\xEDticos y econ\xF3micos abstractos y complejos. Jerarquiza m\xFAltiples causas y consecuencias de los hechos o procesos hist\xF3ricos. Establece relaciones entre esos procesos hist\xF3ricos y situaciones o procesos actuales. Explica c\xF3mo, las acciones humanas, individuales o grupales, van configurando el pasado y el presente y pueden configurar el futuro. Explica la perspectiva de los protagonistas, relacionando sus acciones con sus motivaciones. Contrasta diversas interpretaciones del pasado, a partir de distintas fuentes evaluadas en su contexto y perspectiva. Reconoce la validez de las fuentes para comprender variados puntos de vista.",
+              sourceRef: {
+                document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                pdfPages: [
+                  26
+                ],
+                printedPages: [
+                  26
+                ]
+              },
+              verificationStatus: "extracted-from-pdf-text-layer-draft-documento-de-trabajo"
+            }
           },
           performancesByGrade: {
-            "1": null,
-            "2": null,
-            "3": null,
-            "4": null,
-            "5": null
-          },
-          sourceRef: {
-            document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU, 2016 (R.M. N.\xB0 649-2016-MINEDU)",
-            pdfPages: [
-              43,
-              44,
-              45,
-              46,
-              47,
-              48,
-              49,
-              50,
-              51,
-              52,
-              53,
-              54,
-              55,
-              56,
-              57,
-              58,
-              59,
-              60
+            "1": [
+              {
+                id: "CONSTRUYE_INTERPRETACIONES_HISTORICAS_G1_01",
+                text: "Obtiene informaci\xF3 n de diversas fuentes sobre un hecho o proceso hist\xF3rico, distinguiendo entre los hechos y las interpretaciones del pasado. Explica que no hay interpretaciones correctas o incorrectas del pasado, sino que todas reflejan diversos puntos de vista.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    27
+                  ],
+                  printedPages: [
+                    27
+                  ]
+                },
+                pdfPage: 27,
+                printedPage: 27
+              },
+              {
+                id: "CONSTRUYE_INTERPRETACIONES_HISTORICAS_G1_02",
+                text: "Sit\xFAa en sucesi\xF3n distintos hechos o procesos de la historia local, regional y nacional, y establece la distancia temporal que hay entre ellos y la actualidad utilizando convenciones temporales, as\xED como per\xEDodos o subper\xEDodos de la historia nacional y mundial.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    27
+                  ],
+                  printedPages: [
+                    27
+                  ]
+                },
+                pdfPage: 27,
+                printedPage: 27
+              },
+              {
+                id: "CONSTRUYE_INTERPRETACIONES_HISTORICAS_G1_03",
+                text: "Elabora explicaciones sobre un hecho o proceso hist\xF3rico basadas en sus causas y consecuencias.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    27
+                  ],
+                  printedPages: [
+                    27
+                  ]
+                },
+                pdfPage: 27,
+                printedPage: 27
+              },
+              {
+                id: "CONSTRUYE_INTERPRETACIONES_HISTORICAS_G1_04",
+                text: "Explica las ideas, creencias, valores y actitudes de personajes hist\xF3ricos o grupos sociales seg\xFAn el contexto en el que vivieron.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    27
+                  ],
+                  printedPages: [
+                    27
+                  ]
+                },
+                pdfPage: 27,
+                printedPage: 27
+              }
+            ],
+            "2": [
+              {
+                id: "CONSTRUYE_INTERPRETACIONES_HISTORICAS_G2_01",
+                text: "Utiliza diversas fuentes para indagar sobre un determinado hecho o proceso hist\xF3rico, identificando el contexto hist\xF3rico (caracter\xEDsticas de la \xE9poca) en el que fueron producidas y complementando una con otra.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    27
+                  ],
+                  printedPages: [
+                    27
+                  ]
+                },
+                pdfPage: 27,
+                printedPage: 27
+              },
+              {
+                id: "CONSTRUYE_INTERPRETACIONES_HISTORICAS_G2_02",
+                text: "Sit\xFAa en sucesi\xF3n distintos hechos o procesos de la historia local, regional y nacional, y los relaciona con hechos o procesos hist\xF3ricos m\xE1s generales. Identifica c\xF3mo, en distintas \xE9pocas, hay algunos aspectos que cambian y otros que permanecen igual.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    27
+                  ],
+                  printedPages: [
+                    27
+                  ]
+                },
+                pdfPage: 27,
+                printedPage: 27
+              },
+              {
+                id: "CONSTRUYE_INTERPRETACIONES_HISTORICAS_G2_03",
+                text: "Elabora explicaciones sobre hechos o procesos hist\xF3ricos a partir de la clasificaci\xF3n de sus causas y consecuencias, reconociendo la simultaneidad en algunos de ellos y utilizando t\xE9rminos hist\xF3ricos.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    27
+                  ],
+                  printedPages: [
+                    27
+                  ]
+                },
+                pdfPage: 27,
+                printedPage: 27
+              },
+              {
+                id: "CONSTRUYE_INTERPRETACIONES_HISTORICAS_G2_04",
+                text: "Explica la importancia de los hechos o procesos hist\xF3ricos y menciona las razones por las que todas las personas son actores de la historia.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    27
+                  ],
+                  printedPages: [
+                    27
+                  ]
+                },
+                pdfPage: 27,
+                printedPage: 27
+              }
+            ],
+            "3": [
+              {
+                id: "CONSTRUYE_INTERPRETACIONES_HISTORICAS_G3_01",
+                text: "Analiza distintas fuentes hist\xF3ricas siguiendo distintas pautas para identificar sus caracter\xEDsticas, fiabilidad y finalidad.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    28
+                  ],
+                  printedPages: [
+                    28
+                  ]
+                },
+                pdfPage: 28,
+                printedPage: 28
+              },
+              {
+                id: "CONSTRUYE_INTERPRETACIONES_HISTORICAS_G3_02",
+                text: "Identifica coincidencias y contradicciones entre ellas, y complementa la informaci\xF3n que brindan sobre un mismo aspecto.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    28
+                  ],
+                  printedPages: [
+                    28
+                  ]
+                },
+                pdfPage: 28,
+                printedPage: 28
+              },
+              {
+                id: "CONSTRUYE_INTERPRETACIONES_HISTORICAS_G3_03",
+                text: "Relaciona distintos hechos de la historia regional con hechos de la historia nacional y mundial y distingue diversos tipos de duraciones hist\xF3ricas: de acontecimientos de corto , mediano y largo plazo.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    28
+                  ],
+                  printedPages: [
+                    28
+                  ]
+                },
+                pdfPage: 28,
+                printedPage: 28
+              },
+              {
+                id: "CONSTRUYE_INTERPRETACIONES_HISTORICAS_G3_04",
+                text: "Elabora explicaciones hist\xF3ricas sobre hechos, procesos o problemas hist\xF3ricos a partir de la formulaci\xF3n de preguntas y utilizando t\xE9rminos hist\xF3ricos.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    28
+                  ],
+                  printedPages: [
+                    28
+                  ]
+                },
+                pdfPage: 28,
+                printedPage: 28
+              },
+              {
+                id: "CONSTRUYE_INTERPRETACIONES_HISTORICAS_G3_05",
+                text: "Se\xF1ala las semejanzas entre algunos aspectos de la forma de vida actual con algunos hechos o procesos hist\xF3ricos relevantes.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    28
+                  ],
+                  printedPages: [
+                    28
+                  ]
+                },
+                pdfPage: 28,
+                printedPage: 28
+              }
+            ],
+            "4": [
+              {
+                id: "CONSTRUYE_INTERPRETACIONES_HISTORICAS_G4_01",
+                text: "Contrasta las interpretaciones del pasado que se presentan en diversas fuentes y explica que estas tienen distinta utilidad de acuerdo al aspecto que est\xE9n indagando.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    28
+                  ],
+                  printedPages: [
+                    28
+                  ]
+                },
+                pdfPage: 28,
+                printedPage: 28
+              },
+              {
+                id: "CONSTRUYE_INTERPRETACIONES_HISTORICAS_G4_02",
+                text: "Explica que las divisiones entre un periodo hist\xF3rico y otro se usan para diferenciar \xE9pocas que tienen un conjunto de caracter\xEDsticas que denotan una gran transformaci\xF3n de las sociedades.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    28
+                  ],
+                  printedPages: [
+                    28
+                  ]
+                },
+                pdfPage: 28,
+                printedPage: 28
+              },
+              {
+                id: "CONSTRUYE_INTERPRETACIONES_HISTORICAS_G4_03",
+                text: "Explica que existen hechos que cambian radicalmente algunos aspectos de la forma de vida de las personas pero que otros permanecen igual.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    28
+                  ],
+                  printedPages: [
+                    28
+                  ]
+                },
+                pdfPage: 28,
+                printedPage: 28
+              },
+              {
+                id: "CONSTRUYE_INTERPRETACIONES_HISTORICAS_G4_04",
+                text: "Elabora explicaciones hist\xF3 ricas sobre problemas hist\xF3ricos a partir de evidencias diversas y el planteamiento de hip\xF3tesis, y utilizando t\xE9rminos hist\xF3ricos.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    28
+                  ],
+                  printedPages: [
+                    28
+                  ]
+                },
+                pdfPage: 28,
+                printedPage: 28
+              },
+              {
+                id: "CONSTRUYE_INTERPRETACIONES_HISTORICAS_G4_05",
+                text: "Menciona ejemplos de c\xF3mo se relacionan las causas de un hecho con sus consecuencias.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    28
+                  ],
+                  printedPages: [
+                    28
+                  ]
+                },
+                pdfPage: 28,
+                printedPage: 28
+              },
+              {
+                id: "CONSTRUYE_INTERPRETACIONES_HISTORICAS_G4_06",
+                text: "Reconoce que algunos procesos del pasado permiten explicar las situaciones del presente.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    28
+                  ],
+                  printedPages: [
+                    28
+                  ]
+                },
+                pdfPage: 28,
+                printedPage: 28
+              }
+            ],
+            "5": [
+              {
+                id: "CONSTRUYE_INTERPRETACIONES_HISTORICAS_G5_01",
+                text: "Produce fuentes orales a partir del procesamiento de informaci\xF3n obtenida de entrevistas, testimonios, etc.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    29
+                  ],
+                  printedPages: [
+                    29
+                  ]
+                },
+                pdfPage: 29,
+                printedPage: 29
+              },
+              {
+                id: "CONSTRUYE_INTERPRETACIONES_HISTORICAS_G5_02",
+                text: "Utiliza constantemente todo tipo de fuentes para indagar sobre un hecho o proceso hist\xF3rico y eval\xFAa la utilidad de estas.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    29
+                  ],
+                  printedPages: [
+                    29
+                  ]
+                },
+                pdfPage: 29,
+                printedPage: 29
+              },
+              {
+                id: "CONSTRUYE_INTERPRETACIONES_HISTORICAS_G5_03",
+                text: "Explica que las interpretaciones del pasado se enriquecen cuando se usa variedad de fuentes.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    29
+                  ],
+                  printedPages: [
+                    29
+                  ]
+                },
+                pdfPage: 29,
+                printedPage: 29
+              },
+              {
+                id: "CONSTRUYE_INTERPRETACIONES_HISTORICAS_G5_04",
+                text: "Relaciona distintos hechos o procesos hist\xF3ricos a diversas escalas, explica los cambios y permanencias que se derivan de ellos.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    29
+                  ],
+                  printedPages: [
+                    29
+                  ]
+                },
+                pdfPage: 29,
+                printedPage: 29
+              },
+              {
+                id: "CONSTRUYE_INTERPRETACIONES_HISTORICAS_G5_05",
+                text: "Analiza como los cambios se producen a ritmos r\xE1pidos o lentos en diferentes momentos y explica que dichos cambios no necesariamente conllevan progreso.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    29
+                  ],
+                  printedPages: [
+                    29
+                  ]
+                },
+                pdfPage: 29,
+                printedPage: 29
+              },
+              {
+                id: "CONSTRUYE_INTERPRETACIONES_HISTORICAS_G5_06",
+                text: "Elabora explicaciones hist\xF3ricas sobre hechos, procesos o problemas hist\xF3ricos, estableciendo jerarqu\xEDas entre las m\xFAltiples causas y evaluando sus consecuencias en hechos posteriores o en la actualidad. Explica las perspectivas de los protagonistas de la historia",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    29
+                  ],
+                  printedPages: [
+                    29
+                  ]
+                },
+                pdfPage: 29,
+                printedPage: 29
+              },
+              {
+                id: "CONSTRUYE_INTERPRETACIONES_HISTORICAS_G5_07",
+                text: "Explica c\xF3mo las acciones u omisiones de las personas han configurado el presente e intervienen en la construcci\xF3n del futuro",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    29
+                  ],
+                  printedPages: [
+                    29
+                  ]
+                },
+                pdfPage: 29,
+                printedPage: 29
+              }
             ]
           },
-          verificationStatus: "label-extracted-pending-visual-audit",
-          extractionNotes: "Nombre normalizado en primera pasada OCR; capacidades, est\xE1ndares y desempe\xF1os pendientes de transcripci\xF3n y cotejo visual."
+          sourceRef: {
+            document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+            pdfPages: [
+              25,
+              26,
+              27,
+              28,
+              29
+            ],
+            printedPages: [
+              25,
+              26,
+              27,
+              28,
+              29
+            ]
+          },
+          verificationStatus: "extracted-from-draft-pdf-text-layer-pending-final-rm649-audit",
+          extractionNotes: 'Extra\xEDdo de capa de texto digital del Documento de trabajo (217 pp.). Observaciones de fuente: En p. 27 la l\xEDnea introductoria impresa menciona por error "construye su identidad"; corresponde a Construye interpretaciones hist\xF3ricas.'
         },
         {
           id: "GESTIONA_ESPACIO_AMBIENTE",
@@ -47938,43 +49553,499 @@ var init_catalog2 = __esm({
             4,
             5
           ],
-          capacities: [],
+          capacities: [
+            {
+              id: "GESTIONA_ESPACIO_AMBIENTE_CAP_01",
+              name: "Comprende las relaciones entre los elementos naturales y sociales",
+              description: "Es explicar las din\xE1micas y transformaciones del espacio geogr\xE1fico, a partir del reconocimiento de sus elementos naturales y sociales que los componen, as\xED como de las interacciones que se dan entre ambos a escala local, nacional o global.",
+              sourceRef: {
+                document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                pdfPages: [
+                  30
+                ],
+                printedPages: [
+                  30
+                ]
+              }
+            },
+            {
+              id: "GESTIONA_ESPACIO_AMBIENTE_CAP_02",
+              name: "Maneja fuentes de informaci\xF3n para comprender el espacio geogr\xE1fico",
+              description: "Es usar distintas fuentes: cartogr\xE1ficas, fotogr\xE1ficas e im\xE1genes diversas, cuadros y gr\xE1ficos estad\xEDsticos, entre otros, para analizar el espacio geogr\xE1fico, orientarse y desplazarse en \xE9l.",
+              sourceRef: {
+                document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                pdfPages: [
+                  30
+                ],
+                printedPages: [
+                  30
+                ]
+              }
+            },
+            {
+              id: "GESTIONA_ESPACIO_AMBIENTE_CAP_03",
+              name: "Genera acciones para preservar el ambiente",
+              description: "Es proponer y poner en pr\xE1ctica acciones orientadas al cuidado del ambiente y a contribuir a la prevenci\xF3n de situaciones de riesgo de desastre. Esto supone analizar el impacto de las problem\xE1ticas ambientales y territoriales en la vida de las personas.",
+              sourceRef: {
+                document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                pdfPages: [
+                  30
+                ],
+                printedPages: [
+                  30
+                ]
+              }
+            }
+          ],
           standardsByCycle: {
-            VI: null,
-            VII: null
+            VI: {
+              description: "Gestiona responsablemente el espacio y ambiente al realizar actividades orientadas al cuidado de su localidad. Compara las causas y consecuencias de diversas situaciones de riesgo a diversas escalas para proponer medidas de prevenci\xF3n. Explica cambios y permanencias en el espacio geogr\xE1fico a diferentes escalas. Explica conflictos socioambientales y territoriales reconociendo sus m\xFAltiples dimensiones. Utiliza informaci\xF3n y diversas herramientas cartogr\xE1ficas para ubicar y orientar distintos elementos del espacio geogr\xE1fico, incluy\xE9ndose \xE9l.",
+              sourceRef: {
+                document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                pdfPages: [
+                  31
+                ],
+                printedPages: [
+                  31
+                ]
+              },
+              verificationStatus: "extracted-from-pdf-text-layer-draft-documento-de-trabajo"
+            },
+            VII: {
+              description: "Gestiona responsablemente el espacio y ambiente al proponer alternativas y promover la sostenibilidad del ambiente y la prevenci\xF3n de riesgo de desastre considerando las m\xFAltiples dimensiones. Explica las diferentes formas en las que se organiza el espacio geogr\xE1fico como resultado de las decisiones (acciones o intervenci\xF3n) de los actores sociales. Utiliza fuentes de informaci\xF3n geogr\xE1fica y herramientas digitales para representar e interpretar el espacio geogr\xE1fico.",
+              sourceRef: {
+                document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                pdfPages: [
+                  31
+                ],
+                printedPages: [
+                  31
+                ]
+              },
+              verificationStatus: "extracted-from-pdf-text-layer-draft-documento-de-trabajo"
+            }
           },
           performancesByGrade: {
-            "1": null,
-            "2": null,
-            "3": null,
-            "4": null,
-            "5": null
-          },
-          sourceRef: {
-            document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU, 2016 (R.M. N.\xB0 649-2016-MINEDU)",
-            pdfPages: [
-              43,
-              44,
-              45,
-              46,
-              47,
-              48,
-              49,
-              50,
-              51,
-              52,
-              53,
-              54,
-              55,
-              56,
-              57,
-              58,
-              59,
-              60
+            "1": [
+              {
+                id: "GESTIONA_ESPACIO_AMBIENTE_G1_01",
+                text: "Describe las caracter\xEDsticas de un espacio geogr\xE1fico de acuerdo a las acciones realizadas por los actores sociales.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    32
+                  ],
+                  printedPages: [
+                    32
+                  ]
+                },
+                pdfPage: 32,
+                printedPage: 32
+              },
+              {
+                id: "GESTIONA_ESPACIO_AMBIENTE_G1_02",
+                text: "Utiliza fuentes cartogr\xE1ficas para abordar diversos temas.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    32
+                  ],
+                  printedPages: [
+                    32
+                  ]
+                },
+                pdfPage: 32,
+                printedPage: 32
+              },
+              {
+                id: "GESTIONA_ESPACIO_AMBIENTE_G1_03",
+                text: "Utiliza herramientas cartogr\xE1ficas y referencias para ubicarse y ubicar diversos elementos en el espacio geogr\xE1fico.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    32
+                  ],
+                  printedPages: [
+                    32
+                  ]
+                },
+                pdfPage: 32,
+                printedPage: 32
+              },
+              {
+                id: "GESTIONA_ESPACIO_AMBIENTE_G1_04",
+                text: "Describe el rol de los diversos actores sociales en las problem\xE1ticas ambientale s y territoriales, as\xED como ante situaciones de riesgo; y planifica y ejecuta acciones para el cuidado de su ambiente escolar.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    32
+                  ],
+                  printedPages: [
+                    32
+                  ]
+                },
+                pdfPage: 32,
+                printedPage: 32
+              }
+            ],
+            "2": [
+              {
+                id: "GESTIONA_ESPACIO_AMBIENTE_G2_01",
+                text: "Describe el espacio geogr\xE1fico a diferentes escalas, explicando sus cambios y permanencias.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    32
+                  ],
+                  printedPages: [
+                    32
+                  ]
+                },
+                pdfPage: 32,
+                printedPage: 32
+              },
+              {
+                id: "GESTIONA_ESPACIO_AMBIENTE_G2_02",
+                text: "Elabora fuentes cuantitativas (estad\xEDsticas) y cualitativas (entrevistas, fotos, etc.) para obtener informaci\xF3n vinculada a las tem\xE1ticas de estudio.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    32
+                  ],
+                  printedPages: [
+                    32
+                  ]
+                },
+                pdfPage: 32,
+                printedPage: 32
+              },
+              {
+                id: "GESTIONA_ESPACIO_AMBIENTE_G2_03",
+                text: "Utiliza fuentes cartogr\xE1ficas para abordar diversos temas y emplea la informaci\xF3n obtenida en estas fuentes, as\xED como referencias para ubicarse y ubicar diversos elementos en el espacio.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    32
+                  ],
+                  printedPages: [
+                    32
+                  ]
+                },
+                pdfPage: 32,
+                printedPage: 32
+              },
+              {
+                id: "GESTIONA_ESPACIO_AMBIENTE_G2_04",
+                text: "Explica las diferentes dimensiones de las problem\xE1ticas ambientales o territoriales.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    32
+                  ],
+                  printedPages: [
+                    32
+                  ]
+                },
+                pdfPage: 32,
+                printedPage: 32
+              },
+              {
+                id: "GESTIONA_ESPACIO_AMBIENTE_G2_05",
+                text: "Compara las causas y consecuencias de diversas situaciones de desastre de origen natural o inducido ocurridas en distintos espacios.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    32
+                  ],
+                  printedPages: [
+                    32
+                  ]
+                },
+                pdfPage: 32,
+                printedPage: 32
+              },
+              {
+                id: "GESTIONA_ESPACIO_AMBIENTE_G2_06",
+                text: "Elabora propuestas para prevenir da\xF1os ante riesgo de desastre en su localidad.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    32
+                  ],
+                  printedPages: [
+                    32
+                  ]
+                },
+                pdfPage: 32,
+                printedPage: 32
+              }
+            ],
+            "3": [
+              {
+                id: "GESTIONA_ESPACIO_AMBIENTE_G3_01",
+                text: "Explica la influencia de los elementos naturales y sociales en las condiciones de vida de la poblaci\xF3n.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    33
+                  ],
+                  printedPages: [
+                    33
+                  ]
+                },
+                pdfPage: 33,
+                printedPage: 33
+              },
+              {
+                id: "GESTIONA_ESPACIO_AMBIENTE_G3_02",
+                text: "Utiliza cuadros y gr\xE1ficos estad\xEDsticos para explicar los resultados de sus indagaciones.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    33
+                  ],
+                  printedPages: [
+                    33
+                  ]
+                },
+                pdfPage: 33,
+                printedPage: 33
+              },
+              {
+                id: "GESTIONA_ESPACIO_AMBIENTE_G3_03",
+                text: "Utiliza diversas herramientas cartogr\xE1ficas para representar un determinado espacio geogr\xE1fico.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    33
+                  ],
+                  printedPages: [
+                    33
+                  ]
+                },
+                pdfPage: 33,
+                printedPage: 33
+              },
+              {
+                id: "GESTIONA_ESPACIO_AMBIENTE_G3_04",
+                text: "Explica c\xF3mo una problem\xE1tica ambiental o territorial puede derivar en un conflicto.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    33
+                  ],
+                  printedPages: [
+                    33
+                  ]
+                },
+                pdfPage: 33,
+                printedPage: 33
+              },
+              {
+                id: "GESTIONA_ESPACIO_AMBIENTE_G3_05",
+                text: "Describe las acciones u omisiones de los actores sociales ante situaciones de riesgo de desastres y problem\xE1ticas ambientales y/o territoriales. Explica que la gesti\xF3n sostenible del ambiente permitir\xE1 mejorar la calidad de vida de las personas.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    33
+                  ],
+                  printedPages: [
+                    33
+                  ]
+                },
+                pdfPage: 33,
+                printedPage: 33
+              }
+            ],
+            "4": [
+              {
+                id: "GESTIONA_ESPACIO_AMBIENTE_G4_01",
+                text: "Explica c\xF3mo intervienen los actores sociales en la configuraci\xF3n del espacio geogr\xE1fico y se\xF1ala las potencialidades que este ofrece.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    33
+                  ],
+                  printedPages: [
+                    33
+                  ]
+                },
+                pdfPage: 33,
+                printedPage: 33
+              },
+              {
+                id: "GESTIONA_ESPACIO_AMBIENTE_G4_02",
+                text: "Elabora mapas tem\xE1ticos simples y de s\xEDntesis a diferentes escalas, as\xED como otras representaciones, a partir de diversas fuentes y los utiliza para interpretar el espacio geogr\xE1fico.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    33
+                  ],
+                  printedPages: [
+                    33
+                  ]
+                },
+                pdfPage: 33,
+                printedPage: 33
+              },
+              {
+                id: "GESTIONA_ESPACIO_AMBIENTE_G4_03",
+                text: "Analiza un conflicto ambiental y territorial, y reconoce la importancia de la normatividad para prevenirlo.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    33
+                  ],
+                  printedPages: [
+                    33
+                  ]
+                },
+                pdfPage: 33,
+                printedPage: 33
+              },
+              {
+                id: "GESTIONA_ESPACIO_AMBIENTE_G4_04",
+                text: "Analiza situaciones de riesgo de desastre considerando las diferentes escalas y plantea acciones a realizar frente al cambio clim\xE1tico.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    33
+                  ],
+                  printedPages: [
+                    33
+                  ]
+                },
+                pdfPage: 33,
+                printedPage: 33
+              },
+              {
+                id: "GESTIONA_ESPACIO_AMBIENTE_G4_05",
+                text: "Realiza acciones para el aprovechamiento sostenible de diversos recursos naturales.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    33
+                  ],
+                  printedPages: [
+                    33
+                  ]
+                },
+                pdfPage: 33,
+                printedPage: 33
+              }
+            ],
+            "5": [
+              {
+                id: "GESTIONA_ESPACIO_AMBIENTE_G5_01",
+                text: "Explica las razones por las que se elige un espacio o \xE1rea geogr\xE1fica para realizar una actividad, un servicio o ubicar un asentamiento poblacional tomando en cuenta sus elementos naturales y sociales.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    34
+                  ],
+                  printedPages: [
+                    34
+                  ]
+                },
+                pdfPage: 34,
+                printedPage: 34
+              },
+              {
+                id: "GESTIONA_ESPACIO_AMBIENTE_G5_02",
+                text: "Eval\xFAa las formas de utilizar el espacio geogr\xE1fico a diversas escalas en base a las acciones realizadas por los actores sociales y al impacto en las condiciones de vida de la poblaci\xF3n.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    34
+                  ],
+                  printedPages: [
+                    34
+                  ]
+                },
+                pdfPage: 34,
+                printedPage: 34
+              },
+              {
+                id: "GESTIONA_ESPACIO_AMBIENTE_G5_03",
+                text: "Emplea mapas, instrumentos y/o herramientas digitales para trazar rutas y describir desplazamientos a diversas escalas.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    34
+                  ],
+                  printedPages: [
+                    34
+                  ]
+                },
+                pdfPage: 34,
+                printedPage: 34
+              },
+              {
+                id: "GESTIONA_ESPACIO_AMBIENTE_G5_04",
+                text: "Elabora diversas fuentes y utiliza herramientas cartogr\xE1ficas para representar e interpretar el espacio geogr\xE1fico a distintas escalas.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    34
+                  ],
+                  printedPages: [
+                    34
+                  ]
+                },
+                pdfPage: 34,
+                printedPage: 34
+              },
+              {
+                id: "GESTIONA_ESPACIO_AMBIENTE_G5_05",
+                text: "Explica las razones por las que una problem\xE1tica ambiental o territorial es compleja, en distintas escalas y dimensiones, reconociendo los conflictos reales o potenciales; y propone acciones para prevenirlas.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    34
+                  ],
+                  printedPages: [
+                    34
+                  ]
+                },
+                pdfPage: 34,
+                printedPage: 34
+              },
+              {
+                id: "GESTIONA_ESPACIO_AMBIENTE_G5_06",
+                text: "Plantea estrategias para reducir la vulnerabilidad frente a posibles desastres y para adaptarse al cambio clim\xE1tico considerando la participaci\xF3n de distintos actores sociales.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    34
+                  ],
+                  printedPages: [
+                    34
+                  ]
+                },
+                pdfPage: 34,
+                printedPage: 34
+              }
             ]
           },
-          verificationStatus: "label-extracted-pending-visual-audit",
-          extractionNotes: "Nombre normalizado en primera pasada OCR; capacidades, est\xE1ndares y desempe\xF1os pendientes de transcripci\xF3n y cotejo visual."
+          sourceRef: {
+            document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+            pdfPages: [
+              30,
+              31,
+              32,
+              33,
+              34
+            ],
+            printedPages: [
+              30,
+              31,
+              32,
+              33,
+              34
+            ]
+          },
+          verificationStatus: "extracted-from-draft-pdf-text-layer-pending-final-rm649-audit",
+          extractionNotes: "Extra\xEDdo de capa de texto digital del Documento de trabajo (217 pp.). Observaciones de fuente: En p. 33 (4.\xBA grado) existe una vi\xF1eta vac\xEDa residual que fue omitida."
         },
         {
           id: "GESTIONA_RECURSOS_ECONOMICOS",
@@ -47989,43 +50060,397 @@ var init_catalog2 = __esm({
             4,
             5
           ],
-          capacities: [],
+          capacities: [
+            {
+              id: "GESTIONA_RECURSOS_ECONOMICOS_CAP_01",
+              name: "Comprende el funcionam iento del sistema econ\xF3mico y financiero",
+              description: "Supone identificar los roles de los diversos agentes que intervienen en el sistema, analizar las interacciones entre ellos y comprender el rol del Estado en dichas interrelaciones.",
+              sourceRef: {
+                document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                pdfPages: [
+                  35
+                ],
+                printedPages: [
+                  35
+                ]
+              }
+            },
+            {
+              id: "GESTIONA_RECURSOS_ECONOMICOS_CAP_02",
+              name: "Toma decisiones econ\xF3micas y financieras",
+              description: "Supone planificar el uso de sus recursos econ\xF3micos de manera sostenible, en funci\xF3n a sus necesidades y posibilidades. Tambi\xE9n implica asumir una posici\xF3n cr\xEDtica frente a los sistemas de producci\xF3n y de consumo, as\xED como ejercer sus derechos y responsabilidades como consumidor informado.",
+              sourceRef: {
+                document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                pdfPages: [
+                  35
+                ],
+                printedPages: [
+                  35
+                ]
+              }
+            }
+          ],
           standardsByCycle: {
-            VI: null,
-            VII: null
+            VI: {
+              description: "Gestiona responsablemente los recursos econ\xF3micos al promover el ahorro y la inver si\xF3n de los recursos. Promueve el consumo informado frente a los recursos econ\xF3micos y los productos y servicios financieros, asumiendo una posici\xF3n cr\xEDtica respecto a la publicidad y rechazando toda actividad financiera informal e 5 ilegal. Explica las interrelaciones entre los agentes del sistema econ\xF3mico y financiero nacional teniendo como referencia el mercado. Explica el rol del Estado en el financiamiento del presupuesto nacional.",
+              sourceRef: {
+                document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                pdfPages: [
+                  36
+                ],
+                printedPages: [
+                  36
+                ]
+              },
+              verificationStatus: "extracted-from-pdf-text-layer-draft-documento-de-trabajo",
+              note: "familia, empresa, Estado"
+            },
+            VII: {
+              description: "Gestiona responsablemente los recurso s econ\xF3micos al promover el ahorro y la inversi\xF3n de los recursos considerando sus objetivos, riesgos y oportunidades. Asume una posici\xF3n cr\xEDtica frente a las actividades econ\xF3micas y financieras il\xEDcitas e informales, pr\xE1cticas de producci\xF3n y consumo que deterioran el ambiente y afectan los derechos humanos, el incumplimiento de responsabilidades tributarias y de las decisiones financieras que no consideran un fin previsional. Analiza las interrelaciones entre los agentes del sistema econ\xF3mico y financiero global teniendo en cuenta el mercado y el comercio mundial. Explica el rol del Estado como agente supervisor del sistema financiero.",
+              sourceRef: {
+                document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                pdfPages: [
+                  36
+                ],
+                printedPages: [
+                  36
+                ]
+              },
+              verificationStatus: "extracted-from-pdf-text-layer-draft-documento-de-trabajo",
+              note: "familia, empresa, Estado"
+            }
           },
           performancesByGrade: {
-            "1": null,
-            "2": null,
-            "3": null,
-            "4": null,
-            "5": null
-          },
-          sourceRef: {
-            document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU, 2016 (R.M. N.\xB0 649-2016-MINEDU)",
-            pdfPages: [
-              43,
-              44,
-              45,
-              46,
-              47,
-              48,
-              49,
-              50,
-              51,
-              52,
-              53,
-              54,
-              55,
-              56,
-              57,
-              58,
-              59,
-              60
+            "1": [
+              {
+                id: "GESTIONA_RECURSOS_ECONOMICOS_G1_01",
+                text: "Explica que los recursos econ\xF3micos son limitados y que por ello se debe tomar decisiones sobre c\xF3mo utilizarlos.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    37
+                  ],
+                  printedPages: [
+                    37
+                  ]
+                },
+                pdfPage: 37,
+                printedPage: 37
+              },
+              {
+                id: "GESTIONA_RECURSOS_ECONOMICOS_G1_02",
+                text: "Explica los roles que desempe\xF1an la familia, las empresas y el Estado en el sistema econ\xF3mico y financiero y que cada uno tiene un rol frente a los procesos econ\xF3micos en el mercado ( producci\xF3n, distribuci\xF3n, consumo).",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    37
+                  ],
+                  printedPages: [
+                    37
+                  ]
+                },
+                pdfPage: 37,
+                printedPage: 37
+              },
+              {
+                id: "GESTIONA_RECURSOS_ECONOMICOS_G1_03",
+                text: "Promueve el ahorro y la inversi\xF3n de los recursos econ\xF3micos y financieros a fin de mejorar su bienestar y el de su familia.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    37
+                  ],
+                  printedPages: [
+                    37
+                  ]
+                },
+                pdfPage: 37,
+                printedPage: 37
+              },
+              {
+                id: "GESTIONA_RECURSOS_ECONOMICOS_G1_04",
+                text: "Analiza de manera reflexiva c\xF3mo la publicidad busca influir en sus consumos, proponiendo frente a ello formas de vivir econ\xF3micamente responsable.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    37
+                  ],
+                  printedPages: [
+                    37
+                  ]
+                },
+                pdfPage: 37,
+                printedPage: 37
+              }
+            ],
+            "2": [
+              {
+                id: "GESTIONA_RECURSOS_ECONOMICOS_G2_01",
+                text: "Explica los roles que desempe\xF1an la familia, las empresas y el Estado en el sistema econ\xF3mic o y financiero, considerando que uno de los roles del Estado es garantizar el bien com\xFAn de las personas y que para ello debe asegurar un presupuesto nacional a trav\xE9s de los impuestos.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    37
+                  ],
+                  printedPages: [
+                    37
+                  ]
+                },
+                pdfPage: 37,
+                printedPage: 37
+              },
+              {
+                id: "GESTIONA_RECURSOS_ECONOMICOS_G2_02",
+                text: "Explica c\xF3mo la escasez de los recursos influye en las decisiones de que toma cada agente econ\xF3mico y que frente a ello se dan interacciones entre compradores (demanda) y vendedores (oferta).",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    37
+                  ],
+                  printedPages: [
+                    37
+                  ]
+                },
+                pdfPage: 37,
+                printedPage: 37
+              },
+              {
+                id: "GESTIONA_RECURSOS_ECONOMICOS_G2_03",
+                text: "Promueve el ahorro y la inversi\xF3n de los recursos econ\xF3micos y financieros a fin de mejorar su bienestar y el de su familia, frente a ello propone la formulaci\xF3n de presupuestos personales con los ingresos y egresos individuales o del hogar. Asimismo, explica el riesgo que supone para \xE9l y la sociedad optar por la informalidad al momento de tomar decisiones financieras.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    37
+                  ],
+                  printedPages: [
+                    37
+                  ]
+                },
+                pdfPage: 37,
+                printedPage: 37
+              },
+              {
+                id: "GESTIONA_RECURSOS_ECONOMICOS_G2_04",
+                text: "Ejerce sus derechos y responsabilidades como consumidor informado al tomar decisiones financieras, reconociendo que cada elecci\xF3n implica renunciar a otras necesidades que tienen que ser cubiertas con los mismos recursos.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    37
+                  ],
+                  printedPages: [
+                    37
+                  ]
+                },
+                pdfPage: 37,
+                printedPage: 37
+              }
+            ],
+            "3": [
+              {
+                id: "GESTIONA_RECURSOS_ECONOMICOS_G3_01",
+                text: "Explica c\xF3mo las empresas y las familias toman de cisiones econ\xF3micas y financieras considerando los indicadores econ\xF3micos, y los factores que influyen en la oferta y la demanda.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    38
+                  ],
+                  printedPages: [
+                    38
+                  ]
+                },
+                pdfPage: 38,
+                printedPage: 38
+              },
+              {
+                id: "GESTIONA_RECURSOS_ECONOMICOS_G3_02",
+                text: "Explica que el Estado toma medidas de pol\xEDtica econ\xF3mica que permiten la sostenibilidad y el desarrollo econ\xF3mico del pa\xEDs, y que el Estado tiene un rol frente a los delitos econ\xF3micos y financieros.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    38
+                  ],
+                  printedPages: [
+                    38
+                  ]
+                },
+                pdfPage: 38,
+                printedPage: 38
+              },
+              {
+                id: "GESTIONA_RECURSOS_ECONOMICOS_G3_03",
+                text: "Formula presupuestos considerando necesidades, deudas y futuros proyectos de ahorro e inversi\xF3n.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    38
+                  ],
+                  printedPages: [
+                    38
+                  ]
+                },
+                pdfPage: 38,
+                printedPage: 38
+              },
+              {
+                id: "GESTIONA_RECURSOS_ECONOMICOS_G3_04",
+                text: "Argumenta la importancia del C\xF3digo de Protecci\xF3n y Defensa del Consumidor para hacer respetar los derechos de consumidor.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    38
+                  ],
+                  printedPages: [
+                    38
+                  ]
+                },
+                pdfPage: 38,
+                printedPage: 38
+              }
+            ],
+            "4": [
+              {
+                id: "GESTIONA_RECURSOS_ECONOMICOS_G4_01",
+                text: "Explica c\xF3mo el Estado cumple un rol supervisor dentro sistema financiero nacional y define la pol\xEDtica fiscal y monetaria del pa\xEDs.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    38
+                  ],
+                  printedPages: [
+                    38
+                  ]
+                },
+                pdfPage: 38,
+                printedPage: 38
+              },
+              {
+                id: "GESTIONA_RECURSOS_ECONOMICOS_G4_02",
+                text: "Explica la importancia de optar por un fondo previsional y reflexiona sobre las consecuencias negativas que trae el incumplimiento de obligaciones tributarias y crediticias.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    38
+                  ],
+                  printedPages: [
+                    38
+                  ]
+                },
+                pdfPage: 38,
+                printedPage: 38
+              },
+              {
+                id: "GESTIONA_RECURSOS_ECONOMICOS_G4_03",
+                text: "Decide de forma razonada la elecci\xF3n de productos y servicios que ofrece el mercado financiero peruano a trav\xE9s de los intermediaci\xF3n financiera directa e indirecta.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    38
+                  ],
+                  printedPages: [
+                    38
+                  ]
+                },
+                pdfPage: 38,
+                printedPage: 38
+              },
+              {
+                id: "GESTIONA_RECURSOS_ECONOMICOS_G4_04",
+                text: "Reflexiona sobre los riesgos que suponen optar por el consumo de productos y bienes que afectan al ambiente y los derechos humanos.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    38
+                  ],
+                  printedPages: [
+                    38
+                  ]
+                },
+                pdfPage: 38,
+                printedPage: 38
+              }
+            ],
+            "5": [
+              {
+                id: "GESTIONA_RECURSOS_ECONOMICOS_G5_01",
+                text: "Analiza las interrelaciones entre los agentes del sistema econ\xF3mico y financiero nacional y global y reflexiona sobre el impacto de la globalizaci\xF3n en su vida y en la de los dem\xE1s.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    39
+                  ],
+                  printedPages: [
+                    39
+                  ]
+                },
+                pdfPage: 39,
+                printedPage: 39
+              },
+              {
+                id: "GESTIONA_RECURSOS_ECONOMICOS_G5_02",
+                text: "Explica la din\xE1mica de los bloques econ\xF3micos mundiales y el papel de los organismos financieros internacionales. Expresa la importancia que tienen los tratados y convenios econ\xF3micos, el mercado de capitales internacionales y el comercio internacional para el desarrollo del pa\xEDs.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    39
+                  ],
+                  printedPages: [
+                    39
+                  ]
+                },
+                pdfPage: 39,
+                printedPage: 39
+              },
+              {
+                id: "GESTIONA_RECURSOS_ECONOMICOS_G5_03",
+                text: "Propone alternativas para el uso responsable de los recursos econ\xF3micos y financieros del pa\xEDs teniendo en cuenta los riesgos y oportunidades que ofrece el contexto econ\xF3mico global.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    39
+                  ],
+                  printedPages: [
+                    39
+                  ]
+                },
+                pdfPage: 39,
+                printedPage: 39
+              },
+              {
+                id: "GESTIONA_RECURSOS_ECONOMICOS_G5_04",
+                text: "Utiliza las normas que protegen los derechos de los consumidores en sus decisiones econ\xF3micas y financieras.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    39
+                  ],
+                  printedPages: [
+                    39
+                  ]
+                },
+                pdfPage: 39,
+                printedPage: 39
+              }
             ]
           },
-          verificationStatus: "label-extracted-pending-visual-audit",
-          extractionNotes: "Nombre normalizado en primera pasada OCR; capacidades, est\xE1ndares y desempe\xF1os pendientes de transcripci\xF3n y cotejo visual."
+          sourceRef: {
+            document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+            pdfPages: [
+              35,
+              36,
+              37,
+              38,
+              39
+            ],
+            printedPages: [
+              35,
+              36,
+              37,
+              38,
+              39
+            ]
+          },
+          verificationStatus: "extracted-from-draft-pdf-text-layer-pending-final-rm649-audit",
+          extractionNotes: "Extra\xEDdo de capa de texto digital del Documento de trabajo (217 pp.)."
         },
         {
           id: "SE_DESENVUELVE_MOTRICIDAD",
@@ -48040,42 +50465,380 @@ var init_catalog2 = __esm({
             4,
             5
           ],
-          capacities: [],
+          capacities: [
+            {
+              id: "SE_DESENVUELVE_MOTRICIDAD_CAP_01",
+              name: "Comprende su cuerpo",
+              description: "es decir interioriza su cuerpo en estado est\xE1tico o en movimiento en relaci\xF3n al espacio, el tiempo, los objetos y dem\xE1s personas de su entorno, representando mentalmente su cuerpo y desarrollando su identidad.",
+              sourceRef: {
+                document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                pdfPages: [
+                  45
+                ],
+                printedPages: [
+                  45
+                ]
+              }
+            },
+            {
+              id: "SE_DESENVUELVE_MOTRICIDAD_CAP_02",
+              name: "Se expresa corporalmente",
+              description: "usa el lenguaje corporal para comunicar emociones, sentimientos y pensamientos. Implica utilizar el tono, los gestos, m\xEDmicas, posturas y movimientos para expresarse, desarrollando la creatividad al usar todos los recursos que ofrece el cuerpo y el movimiento.",
+              sourceRef: {
+                document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                pdfPages: [
+                  45
+                ],
+                printedPages: [
+                  45
+                ]
+              }
+            }
+          ],
           standardsByCycle: {
-            VI: null,
-            VII: null
+            VI: {
+              description: "Se desenvuelve de manera aut\xF3noma a trav\xE9s de su motricidad cuando relaciona c\xF3mo su imagen corporal y la aceptaci\xF3n de los otros influyen en el concepto de s\xED mismo. Realiza habilidades motrices espec\xEDficas, regulando su tono, postura, equilibrio y tomando como referencia la trayectoria de objetos, los otros y sus propios desplazamientos. Produce secuencias de movimientos y gestos corporales para manifestar sus emociones con base en el ritmo y la m\xFAsica y utilizando diferentes materiales.",
+              sourceRef: {
+                document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                pdfPages: [
+                  46
+                ],
+                printedPages: [
+                  46
+                ]
+              },
+              verificationStatus: "extracted-from-pdf-text-layer-draft-documento-de-trabajo",
+              note: "Entendemos por di\xE1logos corporales a las secuencias r\xEDtmicas de movimiento, gestos, coreograf\xEDas, | im\xE1genes, etc. | Dichos movimientos pueden expresar ideas, emoc iones, sentimientos, pensamientos, etc. | Pueden ser momentos de cuidado, exploraci\xF3n y/o juego."
+            },
+            VII: {
+              description: "Se desenvuelve de manera aut\xF3noma a trav\xE9s de su motricidad cuando tom a conciencia de c\xF3mo su imagen corporal contribuye a la construcci\xF3n de su identidad y autoestima. Organiza su cuerpo en relaci\xF3n a las acciones y habilidades motrices seg\xFAn la pr\xE1ctica de actividad f\xEDsica que quiere realizar. 6 Produce con sus compa\xF1eros d i\xE1logos corporales que combinan movimientos en las que expresan emociones, sentimientos y pensamientos sobre temas de su inter\xE9s en un determinado contexto.",
+              sourceRef: {
+                document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                pdfPages: [
+                  46
+                ],
+                printedPages: [
+                  46
+                ]
+              },
+              verificationStatus: "extracted-from-pdf-text-layer-draft-documento-de-trabajo",
+              note: "Entendemos por di\xE1logos corporales a las secuencias r\xEDtmicas de movimiento, gestos, coreograf\xEDas, | im\xE1genes, etc. | Dichos movimientos pueden expresar ideas, emoc iones, sentimientos, pensamientos, etc. | Pueden ser momentos de cuidado, exploraci\xF3n y/o juego."
+            }
           },
           performancesByGrade: {
-            "1": null,
-            "2": null,
-            "3": null,
-            "4": null,
-            "5": null
-          },
-          sourceRef: {
-            document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU, 2016 (R.M. N.\xB0 649-2016-MINEDU)",
-            pdfPages: [
-              61,
-              62,
-              63,
-              64,
-              65,
-              66,
-              67,
-              68,
-              69,
-              70,
-              71,
-              72,
-              73,
-              74,
-              75,
-              76,
-              77
+            "1": [
+              {
+                id: "SE_DESENVUELVE_MOTRICIDAD_G1_01",
+                text: "Afianza habilidades motrices espec\xEDficas para mejorar la calidad de respuesta en diferentes acciones, demostrando coordinaci \xF3n en sus movimientos (ajuste del cuerpo, fluidez y armon\xEDa en los movimientos, entre otros) al realizar actividades l\xFAdicas y predeportivas.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    47
+                  ],
+                  printedPages: [
+                    47
+                  ]
+                },
+                pdfPage: 47,
+                printedPage: 47
+              },
+              {
+                id: "SE_DESENVUELVE_MOTRICIDAD_G1_02",
+                text: "Resuelve situaciones motrices a trav\xE9s del dominio y alternancia de sus lados, de su orientaci\xF3n en un espacio, tiempo, los objetos y los dem\xE1s, tomando conciencia de su cuerpo en la acci\xF3n.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    47
+                  ],
+                  printedPages: [
+                    47
+                  ]
+                },
+                pdfPage: 47,
+                printedPage: 47
+              },
+              {
+                id: "SE_DESENVUELVE_MOTRICIDAD_G1_03",
+                text: "Realiza t\xE9cnicas de expresi\xF3n motriz (m\xEDmica, gestual, postural) para la manifestaci\xF3n de sus emociones en situaciones de juego y actividad f\xEDsica y representa secuencias de mov imiento y gestos corporales propios de las manifestaciones culturales de su regi\xF3n.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    47
+                  ],
+                  printedPages: [
+                    47
+                  ]
+                },
+                pdfPage: 47,
+                printedPage: 47
+              },
+              {
+                id: "SE_DESENVUELVE_MOTRICIDAD_G1_04",
+                text: "Expresa emociones, ideas y sentimientos a trav\xE9s de su cuerpo y el movimiento con diferentes materiales (cintas, balones, bastones, cuerdas) para encontrarse consigo mismo y con los dem\xE1s.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    47
+                  ],
+                  printedPages: [
+                    47
+                  ]
+                },
+                pdfPage: 47,
+                printedPage: 47
+              }
+            ],
+            "2": [
+              {
+                id: "SE_DESENVUELVE_MOTRICIDAD_G2_01",
+                text: "Adapta su cuerpo en la realizaci\xF3n de habilidades motrices espec\xEDficas regulando su tono muscular, postura y equilibrio teniendo como referencia la trayectoria de objetos, los otros y sus propios desplazamientos en situaciones predeportivas y deportivas.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    47
+                  ],
+                  printedPages: [
+                    47
+                  ]
+                },
+                pdfPage: 47,
+                printedPage: 47
+              },
+              {
+                id: "SE_DESENVUELVE_MOTRICIDAD_G2_02",
+                text: "Demuestra coordinaci\xF3n con segurid ad y confianza al realizar diversos movimientos en diferentes situaciones y entornos.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    47
+                  ],
+                  printedPages: [
+                    47
+                  ]
+                },
+                pdfPage: 47,
+                printedPage: 47
+              },
+              {
+                id: "SE_DESENVUELVE_MOTRICIDAD_G2_03",
+                text: "Adapta su cuerpo al reproducir secuencias de movimientos y gestos corporales para manifestar sus emociones con base en el ritmo y la m\xFAsica de su regi\xF3n.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    47
+                  ],
+                  printedPages: [
+                    47
+                  ]
+                },
+                pdfPage: 47,
+                printedPage: 47
+              },
+              {
+                id: "SE_DESENVUELVE_MOTRICIDAD_G2_04",
+                text: "Crea acciones motrices utilizando diferentes materiales (cintas, balones, bastones, cuerdas) expres\xE1ndose a trav\xE9s de su cuerpo y el movimiento, para encontrarse consigo mismo y con los dem\xE1s.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    47
+                  ],
+                  printedPages: [
+                    47
+                  ]
+                },
+                pdfPage: 47,
+                printedPage: 47
+              }
+            ],
+            "3": [
+              {
+                id: "SE_DESENVUELVE_MOTRICIDAD_G3_01",
+                text: "Regula su cuerpo al combinar con eficacia las habilidades motrices espec\xEDficas teniendo como referencia la trayectoria de objetos y los dem\xE1s, en situaciones predeportivas y deportivas.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    48
+                  ],
+                  printedPages: [
+                    48
+                  ]
+                },
+                pdfPage: 48,
+                printedPage: 48
+              },
+              {
+                id: "SE_DESENVUELVE_MOTRICIDAD_G3_02",
+                text: "Se adapta a los cambios que experimenta su cuerpo en relaci\xF3n a su imagen corporal durante la pr\xE1ctica de actividades f\xEDsicas.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    48
+                  ],
+                  printedPages: [
+                    48
+                  ]
+                },
+                pdfPage: 48,
+                printedPage: 48
+              },
+              {
+                id: "SE_DESENVUELVE_MOTRICIDAD_G3_03",
+                text: "Elabora secuenc ias r\xEDtmicas individuales comunicando sus ideas y emociones, aceptando y valorando sus aportes y el de sus compa\xF1eros.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    48
+                  ],
+                  printedPages: [
+                    48
+                  ]
+                },
+                pdfPage: 48,
+                printedPage: 48
+              },
+              {
+                id: "SE_DESENVUELVE_MOTRICIDAD_G3_04",
+                text: "Crea rutinas de movimientos colectivos (drilles, coreograf\xEDas) incorporando diferentes materiales (cintas, balones, bastones, cuerdas, etc.). Entendemos por di\xE1logos corporales a las secuencias r\xEDtmicas de movimiento, gestos, coreograf\xEDas, im\xE1genes, etc.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    48
+                  ],
+                  printedPages: [
+                    48
+                  ]
+                },
+                pdfPage: 48,
+                printedPage: 48
+              }
+            ],
+            "4": [
+              {
+                id: "SE_DESENVUELVE_MOTRICIDAD_G4_01",
+                text: "Demuestra autonom\xEDa, precisi\xF3n y coordinaci\xF3n en acciones motrices de su preferencia para lograr un objetivo determinado y act\xFAa en funci\xF3n de sus posibilidades y limitaciones.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    48
+                  ],
+                  printedPages: [
+                    48
+                  ]
+                },
+                pdfPage: 48,
+                printedPage: 48
+              },
+              {
+                id: "SE_DESENVUELVE_MOTRICIDAD_G4_02",
+                text: "Analiza el control y ejecuci\xF3n de sus habilidades motrices espec\xEDficas para mejorarlas durante la pr\xE1ctica de diferentes actividades f\xEDsicas.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    48
+                  ],
+                  printedPages: [
+                    48
+                  ]
+                },
+                pdfPage: 48,
+                printedPage: 48
+              },
+              {
+                id: "SE_DESENVUELVE_MOTRICIDAD_G4_03",
+                text: "Crea pr\xE1cticas corporales - expresivas para la producci\xF3n de secuencias coreogr\xE1ficas individuales, relacionadas con historias, mitos, leyendas, cuentos aut\xF3ctonos, etc.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    48
+                  ],
+                  printedPages: [
+                    48
+                  ]
+                },
+                pdfPage: 48,
+                printedPage: 48
+              },
+              {
+                id: "SE_DESENVUELVE_MOTRICIDAD_G4_04",
+                text: "Crea con sus pares secuencias r\xEDtmicas, musicales, l\xFAdicas y deportivas propias de su regi\xF3n, de otras regiones y de otras partes del mundo, como medio de comunicaci\xF3n de ideas y emociones.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    48
+                  ],
+                  printedPages: [
+                    48
+                  ]
+                },
+                pdfPage: 48,
+                printedPage: 48
+              }
+            ],
+            "5": [
+              {
+                id: "SE_DESENVUELVE_MOTRICIDAD_G5_01",
+                text: "Reorganiza sus acciones l\xFAdicas y deportivas, adaptando su cuerpo a los cambios que se dan en su imagen corporal.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    48
+                  ],
+                  printedPages: [
+                    48
+                  ]
+                },
+                pdfPage: 48,
+                printedPage: 48
+              },
+              {
+                id: "SE_DESENVUELVE_MOTRICIDAD_G5_02",
+                text: "Regula su cuerpo y da respuestas motrices eficaces durante la pr\xE1ctica de actividad f\xEDsica, monitoreando las mejoras en el control de su cuerpo en donde se aplique la comprensi\xF3n de las fases de movimiento, la preparaci\xF3n y ejecuci\xF3n de las acciones motrices, con seguridad y confianza.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    48
+                  ],
+                  printedPages: [
+                    48
+                  ]
+                },
+                pdfPage: 48,
+                printedPage: 48
+              },
+              {
+                id: "SE_DESENVUELVE_MOTRICIDAD_G5_03",
+                text: "Elabora con sus compa\xF1 eros con seguridad y confianza, di\xE1logos corporales (secuencias r\xEDtmicas de movimiento, gestos, coreograf\xEDas, im\xE1genes, figuras corporales expresivas, etc.) que combinen movimiento y representaci\xF3n de expresiones emocionales y afectivas, en un determinado contexto hist\xF3rico y cultural.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    48
+                  ],
+                  printedPages: [
+                    48
+                  ]
+                },
+                pdfPage: 48,
+                printedPage: 48
+              }
             ]
           },
-          verificationStatus: "label-extracted-pending-visual-audit",
-          extractionNotes: "Nombre normalizado en primera pasada OCR; capacidades, est\xE1ndares y desempe\xF1os pendientes de transcripci\xF3n y cotejo visual."
+          sourceRef: {
+            document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+            pdfPages: [
+              45,
+              46,
+              47,
+              48
+            ],
+            printedPages: [
+              45,
+              46,
+              47,
+              48
+            ]
+          },
+          verificationStatus: "extracted-from-draft-pdf-text-layer-pending-final-rm649-audit",
+          extractionNotes: "Extra\xEDdo de capa de texto digital del Documento de trabajo (217 pp.)."
         },
         {
           id: "ASUME_VIDA_SALUDABLE",
@@ -48090,42 +50853,380 @@ var init_catalog2 = __esm({
             4,
             5
           ],
-          capacities: [],
+          capacities: [
+            {
+              id: "ASUME_VIDA_SALUDABLE_CAP_01",
+              name: "Comprende las relaciones entre la actividad f\xEDsica, alimentaci\xF3n, postura e higiene corporal y la salud",
+              description: "es analizar y comprender los procesos vinculados con la alimentaci\xF3n, la postura, la higiene corporal y la pr\xE1ctica de actividad f\xEDsica y c\xF3mo estos influyen en las diferentes actividades f\xEDsicas o de la vida cotidiana, para el logro de un estado de bienestar integral (f\xEDsico, psicol\xF3gico y emocional), seg\xFAn sus recursos y entorno.",
+              sourceRef: {
+                document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                pdfPages: [
+                  49
+                ],
+                printedPages: [
+                  49
+                ]
+              }
+            },
+            {
+              id: "ASUME_VIDA_SALUDABLE_CAP_02",
+              name: "Incorpora pr\xE1cticas que mejoran su calidad de vida",
+              description: "es asumir una actitud cr\xEDtica sobre la importancia de h\xE1bitos saludables y sus beneficios vinculados con la mejora de la calidad de vida. Esto supone la planificaci\xF3n de rutinas, dietas o planes que pongan en pr\xE1ctica sus conocimientos sobre alimentaci\xF3n, higiene corporal, posturas y actividad f\xEDsica para la salud seg\xFAn sus propias necesidades, recursos y entorno.",
+              sourceRef: {
+                document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                pdfPages: [
+                  49
+                ],
+                printedPages: [
+                  49
+                ]
+              }
+            }
+          ],
           standardsByCycle: {
-            VI: null,
-            VII: null
+            VI: {
+              description: "Asume una vida saludable cuando comprende los beneficios que la pr\xE1ctica de actividad f\xEDsica produce sobre su 4 salud , para mejorar su aptitud f\xEDsica y calidad de vida. Conoce su estado nutricional e identifica los beneficios nutritivos en los alimentos de su regi\xF3n, analiza la proporci\xF3n adecuada de ingesta para mejorar su rendimiento f\xEDsico y mental y analiza los h\xE1bitos perjudiciales para su organismo como el consumo de comida r\xE1pida, alcohol, tabaco, drogas, entre otros. Adopta posturas adecuadas en desplazamientos, saltos y lanzamientos para evitar lesiones y accidentes en la pr\xE1ctica de actividad f\xEDsica y en la vida cotidiana. Realiza pr\xE1cticas que ayuden a mejorar sus capacidades f\xEDsicas con las que regula su esfuerzo controlando su frecuencia cardiaca y respiratoria, al participar en sesiones de actividad f\xEDsica de diferente intensidad.",
+              sourceRef: {
+                document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                pdfPages: [
+                  50
+                ],
+                printedPages: [
+                  50
+                ]
+              },
+              verificationStatus: "extracted-from-pdf-text-layer-draft-documento-de-trabajo",
+              note: "La salud entendida a nivel f\xEDsico, psicol\xF3gico y emocional. | Pr\xE1cticas relacionadas con el calentamiento y la disposici\xF3n de atenci\xF3n, concentraci\xF3n y motivaci\xF3n para | la acci\xF3n que va a realizar."
+            },
+            VII: {
+              description: "Asume una vida saludable cuando eval\xFAa sus necesidades cal\xF3ricas y toma en cuenta su gasto cal\xF3rico diario, los alimentos que consume y las caracter\xEDsticas de la actividad f\xEDsica que practica, y elabora un programa de actividad f\xEDsica para mantener y/o mejorar su bienestar, interpretando los resultados de las pruebas de aptitud f\xEDsica. Participa regularmente en sesiones de actividad f\xEDsica de diferente intensidad y promueve campa\xF1as donde se 10 promocione la salud integrada al bienestar colectivo.",
+              sourceRef: {
+                document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                pdfPages: [
+                  50
+                ],
+                printedPages: [
+                  50
+                ]
+              },
+              verificationStatus: "extracted-from-pdf-text-layer-draft-documento-de-trabajo",
+              note: "La salud entendida a nivel f\xEDsico, psicol\xF3gico y emocional. | Pr\xE1cticas relacionadas con el calentamiento y la disposici\xF3n de atenci\xF3n, concentraci\xF3n y motivaci\xF3n para | la acci\xF3n que va a realizar."
+            }
           },
           performancesByGrade: {
-            "1": null,
-            "2": null,
-            "3": null,
-            "4": null,
-            "5": null
-          },
-          sourceRef: {
-            document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU, 2016 (R.M. N.\xB0 649-2016-MINEDU)",
-            pdfPages: [
-              61,
-              62,
-              63,
-              64,
-              65,
-              66,
-              67,
-              68,
-              69,
-              70,
-              71,
-              72,
-              73,
-              74,
-              75,
-              76,
-              77
+            "1": [
+              {
+                id: "ASUME_VIDA_SALUDABLE_G1_01",
+                text: "Explica acerca del bienestar (predisposici\xF3n , disponibilidad, motivaci\xF3n) que produce la actividad f\xEDsica en relaci\xF3n a la salud (f\xEDsica, emocional, psicol\xF3gica, etc.) antes, durante y despu\xE9s de la pr\xE1ctica.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    51
+                  ],
+                  printedPages: [
+                    51
+                  ]
+                },
+                pdfPage: 51,
+                printedPage: 51
+              },
+              {
+                id: "ASUME_VIDA_SALUDABLE_G1_02",
+                text: "Analiza la importancia de realizar ejercicios y movimientos espec\xEDficos para la activaci\xF3n y relajaci\xF3n explicando su utilidad antes, durante y despu\xE9s de la pr\xE1ctica de actividad f\xEDsica y establece relaciones entre los principales trastornos posturales (escoliosis, cifosis y lordosis), de desplazamiento (mala pisada, ca\xEDda, cruce de piernas) y alimenticios (bulimia, anorexia, obesidad) para prevenirlos.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    51
+                  ],
+                  printedPages: [
+                    51
+                  ]
+                },
+                pdfPage: 51,
+                printedPage: 51
+              },
+              {
+                id: "ASUME_VIDA_SALUDABLE_G1_03",
+                text: "Realiza ejercicios y movimientos que no da\xF1en su salud en la pr\xE1ctica de actividad f\xEDsica e interpreta los resultados obtenidos en las pruebas que eval\xFAan la aptitud f\xEDsica para mejorar la calidad de vida y en relaci\xF3n a sus caracter\xEDsticas personales.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    51
+                  ],
+                  printedPages: [
+                    51
+                  ]
+                },
+                pdfPage: 51,
+                printedPage: 51
+              },
+              {
+                id: "ASUME_VIDA_SALUDABLE_G1_04",
+                text: "Incorpora nuevas pr\xE1cticas de higiene personal al tomar conciencia de los cambios (f\xEDsicos, org\xE1nicos, psicol\xF3gicos) que experimenta su cuerpo en la pr\xE1ctica de actividad f\xEDsica y en la vida cotidiana.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    51
+                  ],
+                  printedPages: [
+                    51
+                  ]
+                },
+                pdfPage: 51,
+                printedPage: 51
+              }
+            ],
+            "2": [
+              {
+                id: "ASUME_VIDA_SALUDABLE_G2_01",
+                text: "Comprende los beneficios que la pr\xE1ctica de actividad f\xEDsica produce sobre su salud (f\xEDsica, emocional, psicol\xF3gica, etc.), para mejorar su aptitud f\xEDsica y calidad de vida en actividades deportivas de su preferencia.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    51
+                  ],
+                  printedPages: [
+                    51
+                  ]
+                },
+                pdfPage: 51,
+                printedPage: 51
+              },
+              {
+                id: "ASUME_VIDA_SALUDABLE_G2_02",
+                text: "Analiza la cantidad de carbohidratos, prote\xEDnas, grasas, vitaminas y minerales que son necesarios para la pr\xE1ctica de actividad f\xEDsica y que ayudan a la mejora del rendimiento f\xEDsico y mental y evita h\xE1bitos perjudiciales para su organismo como el consumo de comida r\xE1pida, alcohol, tabaco, drogas, des\xF3rdenes alimenticios, entre otros.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    51
+                  ],
+                  printedPages: [
+                    51
+                  ]
+                },
+                pdfPage: 51,
+                printedPage: 51
+              },
+              {
+                id: "ASUME_VIDA_SALUDABLE_G2_03",
+                text: "Adopta posturas adecuadas en desplaz amientos, saltos y lanzamientos para evitar lesiones y accidentes en la actividad f\xEDsica y en su vida cotidiana.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    51
+                  ],
+                  printedPages: [
+                    51
+                  ]
+                },
+                pdfPage: 51,
+                printedPage: 51
+              },
+              {
+                id: "ASUME_VIDA_SALUDABLE_G2_04",
+                text: "Realiza actividades para mejorar sus capacidades f\xEDsicas (fuerza, resistencia, velocidad, flexibildad) controlando su frecuencia cardiaca y respiratoria y realiza ejercicios y movimientos espec\xEDficos para la activaci\xF3n y relajaci\xF3n explicando su utilidad e identificando la intensidad del esfuerzo antes, durante y despu\xE9s de la pr\xE1ctica de actividad f\xEDsica.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    51
+                  ],
+                  printedPages: [
+                    51
+                  ]
+                },
+                pdfPage: 51,
+                printedPage: 51
+              }
+            ],
+            "3": [
+              {
+                id: "ASUME_VIDA_SALUDABLE_G3_01",
+                text: "Eval\xFAa sus necesidades cal\xF3ricas diarias en funci\xF3n al gasto energ\xE9tico que le demanda la pr\xE1ctica de actividad f\xEDsica y conoce las consecuencias que el sedentarismo produce sobre su salud.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    52
+                  ],
+                  printedPages: [
+                    52
+                  ]
+                },
+                pdfPage: 52,
+                printedPage: 52
+              },
+              {
+                id: "ASUME_VIDA_SALUDABLE_G3_02",
+                text: "Comprende la repercusi\xF3n que tiene la pr\xE1ctica de actividad f\xEDsica sobre su estado de \xE1nimo y sus emociones, dosifica su esfuerzo y aprende a observarlo en sus compa\xF1eros al participar en actividades predeportivas y deportivas.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    52
+                  ],
+                  printedPages: [
+                    52
+                  ]
+                },
+                pdfPage: 52,
+                printedPage: 52
+              },
+              {
+                id: "ASUME_VIDA_SALUDABLE_G3_03",
+                text: "Realiza actividades para mejorar sus capacidades f\xEDsicas y condicionales, que contribuyan al mejoramiento de su rendimiento y su salud, seg\xFAn su aptitud f\xEDsica y ejecuta de manera aut\xF3noma ejercicios y movimientos espec\xEDficos para la activaci\xF3n y relajaci\xF3n explicando su utilidad e identificando la intensidad del esfuerzo antes, durante y despu\xE9s de la pr\xE1ctica de actividad f\xEDsica.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    52
+                  ],
+                  printedPages: [
+                    52
+                  ]
+                },
+                pdfPage: 52,
+                printedPage: 52
+              },
+              {
+                id: "ASUME_VIDA_SALUDABLE_G3_04",
+                text: "Promueve actividades para el cuidado de la salud evitando h\xE1bitos perjudiciales para su organismo como el consumo de comida r\xE1pida, alcohol, tabaco, drogas, entre otros. La salud entendida a nivel",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    52
+                  ],
+                  printedPages: [
+                    52
+                  ]
+                },
+                pdfPage: 52,
+                printedPage: 52
+              }
+            ],
+            "4": [
+              {
+                id: "ASUME_VIDA_SALUDABLE_G4_01",
+                text: "Determina el volumen y la intensidad de la actividad f\xEDsica y selecciona lo que mejor se adec\xFAa a sus posibilidades para mantener y/o mejorar su aptitud f\xEDsica y calidad de vida.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    52
+                  ],
+                  printedPages: [
+                    52
+                  ]
+                },
+                pdfPage: 52,
+                printedPage: 52
+              },
+              {
+                id: "ASUME_VIDA_SALUDABLE_G4_02",
+                text: "Comprende los efectos negativos que produce el abuso de la actividad f\xEDsica y el uso de sustancias utilizadas para evitar el cansancio e incrementar el rendimiento f\xEDsico, evitando su consumo.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    52
+                  ],
+                  printedPages: [
+                    52
+                  ]
+                },
+                pdfPage: 52,
+                printedPage: 52
+              },
+              {
+                id: "ASUME_VIDA_SALUDABLE_G4_03",
+                text: "Incorpora pr\xE1cticas saludables en su tiempo libre (actividades en la naturaleza, actividades recreativas, deportivas, etc.), evitando el uso excesivo de las tecnolog\xEDas y el sendentarismo, elaborando en equipo un plan de actividades para la promoci\xF3n de la salud.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    52
+                  ],
+                  printedPages: [
+                    52
+                  ]
+                },
+                pdfPage: 52,
+                printedPage: 52
+              },
+              {
+                id: "ASUME_VIDA_SALUDABLE_G4_04",
+                text: "Participa en actividades f\xEDsicas de diferente intensidad de acuerdo a sus intereses personales, capacidades f\xEDsicas y condicionales, ejecutando de manera aut\xF3noma actividades de activ aci\xF3n y relajaci\xF3n. f\xEDsico, psicol\xF3gico y emocional.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    52
+                  ],
+                  printedPages: [
+                    52
+                  ]
+                },
+                pdfPage: 52,
+                printedPage: 52
+              }
+            ],
+            "5": [
+              {
+                id: "ASUME_VIDA_SALUDABLE_G5_01",
+                text: "Interpreta las necesidades de actividad f\xEDsica que debe practicar seg\xFAn las caracter\xEDsticas individuales para la mejora de su calidad de vida.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    52
+                  ],
+                  printedPages: [
+                    52
+                  ]
+                },
+                pdfPage: 52,
+                printedPage: 52
+              },
+              {
+                id: "ASUME_VIDA_SALUDABLE_G5_02",
+                text: "Promueve campa\xF1as en donde se promocione la salud (f\xEDsica, psicol\xF3gica y emocional) integrada al bienestar colectivo y participa regularmente en sesiones de actividad f\xEDsica que vayan de acuerdo a sus necesidades e intereses.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    52
+                  ],
+                  printedPages: [
+                    52
+                  ]
+                },
+                pdfPage: 52,
+                printedPage: 52
+              },
+              {
+                id: "ASUME_VIDA_SALUDABLE_G5_03",
+                text: "Elabora un plan de actividades para mantener o mejorar su bienestar (f\xEDsico, psicol\xF3gico y emocional) tomando en cuenta su gasto cal\xF3rico diario, los alimentos que consume y las caracter\xEDsticas de la actividad f\xEDsica que practica e interpretando los resultados de las pruebas que miden su aptitud f\xEDsica.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    52
+                  ],
+                  printedPages: [
+                    52
+                  ]
+                },
+                pdfPage: 52,
+                printedPage: 52
+              }
             ]
           },
-          verificationStatus: "label-extracted-pending-visual-audit",
-          extractionNotes: "Nombre normalizado en primera pasada OCR; capacidades, est\xE1ndares y desempe\xF1os pendientes de transcripci\xF3n y cotejo visual."
+          sourceRef: {
+            document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+            pdfPages: [
+              49,
+              50,
+              51,
+              52
+            ],
+            printedPages: [
+              49,
+              50,
+              51,
+              52
+            ]
+          },
+          verificationStatus: "extracted-from-draft-pdf-text-layer-pending-final-rm649-audit",
+          extractionNotes: "Extra\xEDdo de capa de texto digital del Documento de trabajo (217 pp.)."
         },
         {
           id: "INTERACTUA_HABILIDADES_SOCIOMOTRICES",
@@ -48140,42 +51241,318 @@ var init_catalog2 = __esm({
             4,
             5
           ],
-          capacities: [],
+          capacities: [
+            {
+              id: "INTERACTUA_HABILIDADES_SOCIOMOTRICES_CAP_01",
+              name: "Se relaciona utilizando sus habilidades sociomotrices",
+              description: "supone interactuar de manera asertiva con los dem\xE1s en la pr\xE1ctica l\xFAdica y deportiva experimentando el placer y disfrute que ella representa. Por otro lado desarrolla habilidades como el respeto a las normas de juego, liderazgo, tolerancia, actitud proactiva, la resoluci\xF3n de conflictos interpersonales, la pertenencia positiva a un grupo, entre otras.",
+              sourceRef: {
+                document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                pdfPages: [
+                  53
+                ],
+                printedPages: [
+                  53
+                ]
+              }
+            },
+            {
+              id: "INTERACTUA_HABILIDADES_SOCIOMOTRICES_CAP_02",
+              name: "Crea y aplica estrategias y t\xE1cticas de juego",
+              description: "supone emplear los recursos personales y las potencialidades de cada miembro del equipo para el logro de un objetivo com\xFAn, desarrollando y aplicando reglas y soluciones t\xE1cticas de juego en actividades f\xEDsicas de colaboraci\xF3n, cooperaci\xF3n y oposici\xF3n.",
+              sourceRef: {
+                document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                pdfPages: [
+                  53
+                ],
+                printedPages: [
+                  53
+                ]
+              }
+            }
+          ],
           standardsByCycle: {
-            VI: null,
-            VII: null
+            VI: {
+              description: "Interact\xFAa a trav\xE9s de sus habilidades sociomotrices con autonom\xEDa en situaciones que no le son favorables y asume con una actitud de liderazgo los desaf\xEDos propios de la pr\xE1ctica de actividades f\xEDsicas, experimentando el placer y disfrute que ellas representan. Formula y aplica estrategias para solucionar problemas individuales colectivos, incorporando elementos t\xE9cnicos y t\xE1cticos pertinentes y adecu\xE1ndose a los cambios que se dan en la pr\xE1ctica. Analiza los posibles aciertos y dificultades ocurridos durante la pr\xE1ctica para mejorar la estrategia de juego.",
+              sourceRef: {
+                document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                pdfPages: [
+                  54
+                ],
+                printedPages: [
+                  54
+                ]
+              },
+              verificationStatus: "extracted-from-pdf-text-layer-draft-documento-de-trabajo"
+            },
+            VII: {
+              description: "Interact\xFAa a trav\xE9s de sus habilidades sociomotrices integrando a todas las personas de la comunidad educativa en eventos l\xFAdico - deportivos y promoviendo la pr\xE1ctica de actividad f\xEDsica basada en el disfrute, la tolerancia, equidad de g\xE9nero, inclusi\xF3n y respeto, asumiendo su responsabilidad durante todo el proceso. Propone sistemas t\xE1cticos de juego en la resoluci\xF3n de problemas y los adec\xFAa seg\xFAn las necesidades del entorno, asumiendo y adjudicando roles y funciones bajo un sistema de juego que vincula las habilidades y capacidades de cada uno de los integrantes del equipo en la pr\xE1ctica de diferentes actividades f\xEDsicas.",
+              sourceRef: {
+                document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                pdfPages: [
+                  54
+                ],
+                printedPages: [
+                  54
+                ]
+              },
+              verificationStatus: "extracted-from-pdf-text-layer-draft-documento-de-trabajo"
+            }
           },
           performancesByGrade: {
-            "1": null,
-            "2": null,
-            "3": null,
-            "4": null,
-            "5": null
-          },
-          sourceRef: {
-            document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU, 2016 (R.M. N.\xB0 649-2016-MINEDU)",
-            pdfPages: [
-              61,
-              62,
-              63,
-              64,
-              65,
-              66,
-              67,
-              68,
-              69,
-              70,
-              71,
-              72,
-              73,
-              74,
-              75,
-              76,
-              77
+            "1": [
+              {
+                id: "INTERACTUA_HABILIDADES_SOCIOMOTRICES_G1_01",
+                text: "Interact\xFAa con sus compa\xF1eros en diversos entornos, y se relaciona asertivamente valorando el juego como manifestaci\xF3n social y cultural de los pueblos y evitando la discriminaci\xF3n en la pr\xE1ctica de actividades l\xFAdicas y deportivas.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    55
+                  ],
+                  printedPages: [
+                    55
+                  ]
+                },
+                pdfPage: 55,
+                printedPage: 55
+              },
+              {
+                id: "INTERACTUA_HABILIDADES_SOCIOMOTRICES_G1_02",
+                text: "Muestra actitudes de responsabilidad, solidaridad, respeto, cuidado de s\xED mismo y de los otros teniendo en cuenta la no discriminaci\xF3n en las diferentes actividades l\xFAdicas y deportivas y promoviendo la integraci\xF3n de sus pares de distinto g\xE9nero y con desarrollo diferente.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    55
+                  ],
+                  printedPages: [
+                    55
+                  ]
+                },
+                pdfPage: 55,
+                printedPage: 55
+              },
+              {
+                id: "INTERACTUA_HABILIDADES_SOCIOMOTRICES_G1_03",
+                text: "Aplica estrategias ofensivas y defensivas colectivas utilizando los fundamentos en juegos predeportivos y deportivos, adecu\xE1ndose a las variaciones del entorno, las reglas y la incorporaci\xF3n de habilidades motrices espec\xEDficas propias de los deportes.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    55
+                  ],
+                  printedPages: [
+                    55
+                  ]
+                },
+                pdfPage: 55,
+                printedPage: 55
+              }
+            ],
+            "2": [
+              {
+                id: "INTERACTUA_HABILIDADES_SOCIOMOTRICES_G2_01",
+                text: "Responde a situaciones motrices que no le son favorables, asumiendo las dificultades y desaf\xEDos, as\xED mismo participa con entusiasmo en los juegos tradicionales y/o populares, deportivos y en la organizaci\xF3n y realizaci\xF3n de actividades f\xEDsicas en la naturaleza mostrando una actitud de cuidado hacia el medio ambien te desde su propia iniciativa.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    55
+                  ],
+                  printedPages: [
+                    55
+                  ]
+                },
+                pdfPage: 55,
+                printedPage: 55
+              },
+              {
+                id: "INTERACTUA_HABILIDADES_SOCIOMOTRICES_G2_02",
+                text: "Construye juegos y actividades que se adec\xFAen a las necesidades y posibilidades del grupo y a la l\xF3gica del juego deportivo, integrando a pares de distinto g\xE9nero y a compa\xF1eros con desarrollo diferente, con una actitud cr\xEDtica ante todo tipo de discriminaci\xF3n durante la pr\xE1ctica de actividades l\xFAdicas y deportivas, dentro y fuera de la IIEE.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    55
+                  ],
+                  printedPages: [
+                    55
+                  ]
+                },
+                pdfPage: 55,
+                printedPage: 55
+              },
+              {
+                id: "INTERACTUA_HABILIDADES_SOCIOMOTRICES_G2_03",
+                text: "Establece junto a sus pares soluciones estrat\xE9gicas incorporando elementos t\xE9cnicos y t\xE1cticos, adecu\xE1ndose a los cambios que se dan e n el entorno y las reglas de juego propuestas, evaluando el desempe\xF1o del grupo a trav\xE9s de posibles aciertos y dificultades que le sirvan para ofrecer alternativas de soluci\xF3n y mejora de su desempe\xF1o.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    55
+                  ],
+                  printedPages: [
+                    55
+                  ]
+                },
+                pdfPage: 55,
+                printedPage: 55
+              }
+            ],
+            "3": [
+              {
+                id: "INTERACTUA_HABILIDADES_SOCIOMOTRICES_G3_01",
+                text: "Participa activa y placenteramente en los juegos tradicionales y/o populares, predeportivos y deportivos, mostrando una actitud positiva e integradora al trabajar en equipo, conciliando distintos intereses entre sus compa\xF1eros, compartiendo con sus pares de distinto g\xE9nero e incluyendo a compa\xF1eros con desarrollo diferente en la pr\xE1ctica de diferentes actividades f\xEDsicas.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    56
+                  ],
+                  printedPages: [
+                    56
+                  ]
+                },
+                pdfPage: 56,
+                printedPage: 56
+              },
+              {
+                id: "INTERACTUA_HABILIDADES_SOCIOMOTRICES_G3_02",
+                text: "Analiza la importancia de los acuerdos grupales en actividades l\xFAdicas y deportivas para la elaboraci\xF3n y construcci\xF3n de normas democr\xE1ticas mostrando una actitud cr\xEDtica ante todo tipo de discriminaci\xF3n por g\xE9nero, etnia, capacidades diferentes, condici\xF3n social y religi\xF3n, durante la pr\xE1ctica de actividades l\xFAdicas, predeportivas y deportivas, dentro y fuera de la IIEE.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    56
+                  ],
+                  printedPages: [
+                    56
+                  ]
+                },
+                pdfPage: 56,
+                printedPage: 56
+              },
+              {
+                id: "INTERACTUA_HABILIDADES_SOCIOMOTRICES_G3_03",
+                text: "Establece soluciones a situaciones l\xFAdicas y deportivas al utilizar elementos t\xE9cnicos y t\xE1cticos como elementos propios de una estrategia de juego que le permiten mayor eficacia en la pr\xE1ctica deportiva tomando en cuenta las caracter\xEDsticas de cada integrante del equipo y mejoren su sentido de pertenencia e identidad al grupo.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    56
+                  ],
+                  printedPages: [
+                    56
+                  ]
+                },
+                pdfPage: 56,
+                printedPage: 56
+              }
+            ],
+            "4": [
+              {
+                id: "INTERACTUA_HABILIDADES_SOCIOMOTRICES_G4_01",
+                text: "Promueve una actitud de respeto al trabajar en equipo basada en la integraci\xF3n de sus compa\xF1eros, compartiendo con sus pares de distinto g\xE9nero e incluyendo a compa\xF1eros con desarrollo diferente, asumiendo su responsabilidad durante todo el proceso al practicar diferentes actividades f\xEDsicas.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    56
+                  ],
+                  printedPages: [
+                    56
+                  ]
+                },
+                pdfPage: 56,
+                printedPage: 56
+              },
+              {
+                id: "INTERACTUA_HABILIDADES_SOCIOMOTRICES_G4_02",
+                text: "Se vincula con su comunidad al participar activamente en juegos deportivos, tradicion ales y/o populares, en la naturaleza, entre otros, evitando todo tipo de discriminaci\xF3n por g\xE9nero, etnia, capacidades diferentes, condici\xF3n social y religi\xF3n, dentro y fuera de la IIEE.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    56
+                  ],
+                  printedPages: [
+                    56
+                  ]
+                },
+                pdfPage: 56,
+                printedPage: 56
+              },
+              {
+                id: "INTERACTUA_HABILIDADES_SOCIOMOTRICES_G4_03",
+                text: "Distribuye roles y funciones en el equipo para aprovechar las fortalezas y caracter\xEDsticas personales de cada uno y mejorar la estrategia de juego del grupo estableciendo soluciones a situaciones l\xFAdicas deportivas al utilizar y tomar en cuenta las caracter\xEDsticas de cada integrante del equipo.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    56
+                  ],
+                  printedPages: [
+                    56
+                  ]
+                },
+                pdfPage: 56,
+                printedPage: 56
+              }
+            ],
+            "5": [
+              {
+                id: "INTERACTUA_HABILIDADES_SOCIOMOTRICES_G5_01",
+                text: "Organiza eventos deportivos integrando a todas las personas de la comunidad educati va y promueve la pr\xE1ctica de actividad f\xEDsica basada en el disfrute del juego, la tolerancia y el respeto, asumiendo su responsabilidad durante todo el proceso, compartiendo con sus pares de distinto g\xE9nero e incluyendo a compa\xF1eros con desarrollo diferente",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    56
+                  ],
+                  printedPages: [
+                    56
+                  ]
+                },
+                pdfPage: 56,
+                printedPage: 56
+              },
+              {
+                id: "INTERACTUA_HABILIDADES_SOCIOMOTRICES_G5_02",
+                text: "Promueve el rechazo a todo tipo de discriminaci\xF3n por g\xE9nero, etnia, capacidades diferentes, condici\xF3n social y religi\xF3n, durante la pr\xE1ctica de actividades l\xFAdicas y deportivas, dentro y fuera de la IIEE.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    56
+                  ],
+                  printedPages: [
+                    56
+                  ]
+                },
+                pdfPage: 56,
+                printedPage: 56
+              },
+              {
+                id: "INTERACTUA_HABILIDADES_SOCIOMOTRICES_G5_03",
+                text: "Aplica su pensamiento estrat\xE9gico en acciones t\xE1cticas en los juegos y actividades deportivas de inter\xE9s colectivo en actividades deportivas asumiendo roles y funciones bajo un sistema de juego que vincula las habilidades y capacidades de cada uno de los integrantes del equipo.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    56
+                  ],
+                  printedPages: [
+                    56
+                  ]
+                },
+                pdfPage: 56,
+                printedPage: 56
+              }
             ]
           },
-          verificationStatus: "label-extracted-pending-visual-audit",
-          extractionNotes: "Nombre normalizado en primera pasada OCR; capacidades, est\xE1ndares y desempe\xF1os pendientes de transcripci\xF3n y cotejo visual."
+          sourceRef: {
+            document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+            pdfPages: [
+              53,
+              54,
+              55,
+              56
+            ],
+            printedPages: [
+              53,
+              54,
+              55,
+              56
+            ]
+          },
+          verificationStatus: "extracted-from-draft-pdf-text-layer-pending-final-rm649-audit",
+          extractionNotes: "Extra\xEDdo de capa de texto digital del Documento de trabajo (217 pp.)."
         },
         {
           id: "APRECIA_MANIFESTACIONES_ARTISTICO_CULTURALES",
@@ -48190,37 +51567,334 @@ var init_catalog2 = __esm({
             4,
             5
           ],
-          capacities: [],
+          capacities: [
+            {
+              id: "APRECIA_MANIFESTACIONES_ARTISTICO_CULTURALES_CAP_01",
+              name: "Percibe manifestaciones art\xEDstico-culturales",
+              description: "Consiste en usar los sentidos para observar, escuchar, describir y analizar las cualidades visuales, t\xE1ctiles, sonoras y kinest\xE9sicas de diversas manifestaciones art\xEDstico-culturales.",
+              sourceRef: {
+                document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                pdfPages: [
+                  63
+                ],
+                printedPages: [
+                  63
+                ]
+              }
+            },
+            {
+              id: "APRECIA_MANIFESTACIONES_ARTISTICO_CULTURALES_CAP_02",
+              name: "Contextualiza las manifestaciones culturales",
+              description: "Es informarse acerca de la cultura en que se origina una manifestaci\xF3n art\xEDstica para entender c\xF3mo el contexto social, cultural e hist\xF3rico de esta influye en su creaci\xF3n y la manera en que transmite sus significados.",
+              sourceRef: {
+                document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                pdfPages: [
+                  63
+                ],
+                printedPages: [
+                  63
+                ]
+              }
+            },
+            {
+              id: "APRECIA_MANIFESTACIONES_ARTISTICO_CULTURALES_CAP_03",
+              name: "Reflexiona creativa y cr\xEDticamente",
+              description: "Supone interpretar las intenciones y significados de manifestaciones art\xEDstico-culturales que hayan visto o experimentado y emitir juicios de valor, entrelazando informaci\xF3n obtenida a trav\xE9s de la percepci\xF3n, el an\xE1lisis y la comprensi\xF3n de los contextos.",
+              sourceRef: {
+                document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                pdfPages: [
+                  63
+                ],
+                printedPages: [
+                  63
+                ]
+              }
+            }
+          ],
           standardsByCycle: {
-            VI: null,
-            VII: null
+            VI: {
+              description: "Aprecia de manera cr\xEDtica manifestaciones art\xEDstico-culturales cuando describe las caracter\xEDsticas fundamentales de los diversos lenguajes del arte y las culturas que los producen, y las asocia a experiencias, mensajes, emociones e ideas, siendo consciente de que generan diferentes reacciones e interpretaciones en las personas. Investiga las creencias, cosmovisiones, tradiciones y la funci\xF3n social de manifestaciones art\xEDstico-culturales de diversos tiempos y lugares y distingue las diferentes maneras en que se usa el arte para representar y reflejar la identidad de un grupo de personas. Integra la informaci\xF3n recogida para describir la complejidad y la riqueza de la obra, as\xED como para generar hip\xF3tesis sobre el significado y la intenci\xF3n del artista. Eval\xFAa la eficacia del uso de las t\xE9cnicas utilizadas en relaci\xF3n a las intenciones espec\xEDficas.",
+              sourceRef: {
+                document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                pdfPages: [
+                  64
+                ],
+                printedPages: [
+                  64
+                ]
+              },
+              verificationStatus: "extracted-from-pdf-text-layer-draft-documento-de-trabajo"
+            },
+            VII: {
+              description: "Aprecia de manera cr\xEDtica manifestaciones art\xEDstico-culturales cuando reconoce en estas la funci\xF3n comunicativa de los elementos y c\xF3digos de los lenguajes de las artes de diversas \xE9pocas y lugares; comprende que generan diferentes reacciones en las personas y que existen diferentes maneras de interpretarlas seg\xFAn los referentes socio-culturales de las personas que lo aprecian. Investiga el impacto de los medios de comunicaci\xF3n, los cambios sociales y tecnol\xF3gicos en las manifestaciones art\xEDstico-culturales contempor\xE1neas y compara las diversas funciones que ha cumplido el arte en una variedad de contextos sociales, culturales e hist\xF3ricos. Integra la informaci\xF3n recogida y describe c\xF3mo una manifestaci\xF3n art\xEDstico-cultural nos reta a interpretar sus ideas y significados. Eval\xFAa la eficacia del uso de las t\xE9cnicas utilizadas en comparaci\xF3n con la intenci\xF3n de la obra, de otros trabajos y artistas afines y hace comentarios sobre los impactos que pued e tener una manifestaci\xF3n sobre aquellos que lo observan o experimentan.",
+              sourceRef: {
+                document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                pdfPages: [
+                  64
+                ],
+                printedPages: [
+                  64
+                ]
+              },
+              verificationStatus: "extracted-from-pdf-text-layer-draft-documento-de-trabajo"
+            }
           },
           performancesByGrade: {
-            "1": null,
-            "2": null,
-            "3": null,
-            "4": null,
-            "5": null
-          },
-          sourceRef: {
-            document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU, 2016 (R.M. N.\xB0 649-2016-MINEDU)",
-            pdfPages: [
-              78,
-              79,
-              80,
-              81,
-              82,
-              83,
-              84,
-              85,
-              86,
-              87,
-              88,
-              89
+            "1": [
+              {
+                id: "APRECIA_MANIFESTACIONES_ARTISTICO_CULTURALES_G1_01",
+                text: "Analiza e interpreta las cualidades est\xE9ticas de manifestaciones art\xEDstico -culturales diversas usando referentes personales y sociales. Describe las diferentes reacciones que las expresiones art\xEDstico-culturales generan (emociones, sensaciones e ideas) en \xE9l y en los otros, y reconoce que corresponden a diferentes maneras de interpretar la realidad.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    65
+                  ],
+                  printedPages: [
+                    65
+                  ]
+                },
+                pdfPage: 65,
+                printedPage: 65
+              },
+              {
+                id: "APRECIA_MANIFESTACIONES_ARTISTICO_CULTURALES_G1_02",
+                text: "Analiza las caracter\xEDsticas principales a trav\xE9s de las cuales se representan las cosmovisiones, intenciones y funciones de manifestaciones art\xEDstico -culturales de diversos contextos.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    65
+                  ],
+                  printedPages: [
+                    65
+                  ]
+                },
+                pdfPage: 65,
+                printedPage: 65
+              },
+              {
+                id: "APRECIA_MANIFESTACIONES_ARTISTICO_CULTURALES_G1_03",
+                text: "Integra y analiza la informaci\xF3n que obtiene para generar hip\xF3tesis sobre los posibles significados e intenciones. Eval\xFAa la eficacia de las t\xE9cnicas aplicadas en funci\xF3n del impacto que tienen en la audiencia.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    65
+                  ],
+                  printedPages: [
+                    65
+                  ]
+                },
+                pdfPage: 65,
+                printedPage: 65
+              }
+            ],
+            "2": [
+              {
+                id: "APRECIA_MANIFESTACIONES_ARTISTICO_CULTURALES_G2_01",
+                text: "Interpreta las cualidades est\xE9ticas de las expresiones art\xEDstico-culturales de diversos entornos, empleando el lenguaje de las artes y sus referentes personales y sociales. Reconoce las caracter\xEDsticas fundamentales del lenguaje de las artes (principios, elementos y c\xF3digos presentes y las vincula con los individuos, contextos y \xE9pocas en las que fueron producidas.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    65
+                  ],
+                  printedPages: [
+                    65
+                  ]
+                },
+                pdfPage: 65,
+                printedPage: 65
+              },
+              {
+                id: "APRECIA_MANIFESTACIONES_ARTISTICO_CULTURALES_G2_02",
+                text: "Analiza e investiga las caracter\xEDsticas principales de manifestaciones art\xEDstico-culturales de diversos contextos e identifica las reacciones que genera en su audiencia.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    65
+                  ],
+                  printedPages: [
+                    65
+                  ]
+                },
+                pdfPage: 65,
+                printedPage: 65
+              },
+              {
+                id: "APRECIA_MANIFESTACIONES_ARTISTICO_CULTURALES_G2_03",
+                text: "Genera hip\xF3tesis sobre el significado a partir de la informaci\xF3n recogida y explica la relaci\xF3n que existe entre los elementos que la componen y las ideas que comunica. Eval\xFAa la eficacia de las t\xE9cnicas aplicadas en funci\xF3n del impacto que tienen en la audiencia.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    65
+                  ],
+                  printedPages: [
+                    65
+                  ]
+                },
+                pdfPage: 65,
+                printedPage: 65
+              }
+            ],
+            "3": [
+              {
+                id: "APRECIA_MANIFESTACIONES_ARTISTICO_CULTURALES_G3_01",
+                text: "Reconoce y describe el modo en que los elementos, principios, y c\xF3digos son utilizados para comunicar mensajes, ideas y sentimientos.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    66
+                  ],
+                  printedPages: [
+                    66
+                  ]
+                },
+                pdfPage: 66,
+                printedPage: 66
+              },
+              {
+                id: "APRECIA_MANIFESTACIONES_ARTISTICO_CULTURALES_G3_02",
+                text: "Investiga el desarrollo de diversos estilos y modos de producci\xF3n (tecnolog\xEDas aplicadas) en las expresiones art\xEDstico- culturales a lo largo de la historia, para identificar y describir las transformaciones que han experimentado en diferentes contextos y \xE9pocas.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    66
+                  ],
+                  printedPages: [
+                    66
+                  ]
+                },
+                pdfPage: 66,
+                printedPage: 66
+              },
+              {
+                id: "APRECIA_MANIFESTACIONES_ARTISTICO_CULTURALES_G3_03",
+                text: "Interpreta una expresi\xF3n art\xEDstico-cultural a partir de criterios propios, e integra la informaci\xF3n recabada para comparar y dar sentido a las expresiones con las que se vincula. Asume una postura a partir de la informaci\xF3n que ha recogido en su investigaci\xF3n.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    66
+                  ],
+                  printedPages: [
+                    66
+                  ]
+                },
+                pdfPage: 66,
+                printedPage: 66
+              }
+            ],
+            "4": [
+              {
+                id: "APRECIA_MANIFESTACIONES_ARTISTICO_CULTURALES_G4_01",
+                text: "Reconoce la funci\xF3n comu nicativa de los elementos, principios y c\xF3digos de manifestaciones art\xEDstico- culturales de diversas culturas, y se cuestiona sobre aquello que distingue las artes de otras expresiones y producciones del ser humano.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    66
+                  ],
+                  printedPages: [
+                    66
+                  ]
+                },
+                pdfPage: 66,
+                printedPage: 66
+              },
+              {
+                id: "APRECIA_MANIFESTACIONES_ARTISTICO_CULTURALES_G4_02",
+                text: "Investiga las similitudes y diferencias en el estilo, los temas, las intenciones y las cualidades est\xE9ticas de manifestaciones art\xEDstico-culturales de diversos contextos y \xE9pocas. Discute sobre la contribuci\xF3n de las artes y los artistas a la sociedad.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    66
+                  ],
+                  printedPages: [
+                    66
+                  ]
+                },
+                pdfPage: 66,
+                printedPage: 66
+              },
+              {
+                id: "APRECIA_MANIFESTACIONES_ARTISTICO_CULTURALES_G4_03",
+                text: "Interpreta el sentido de una expresi\xF3n art\xEDstico-cultural y lo justifica utilizando el lenguaje propio de las artes. Contrasta su postura personal con las opiniones de sus pares.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    66
+                  ],
+                  printedPages: [
+                    66
+                  ]
+                },
+                pdfPage: 66,
+                printedPage: 66
+              }
+            ],
+            "5": [
+              {
+                id: "APRECIA_MANIFESTACIONES_ARTISTICO_CULTURALES_G5_01",
+                text: "Reconoce la funci\xF3n comunicativa y las cualidades est\xE9ticas de los elementos, principios y c\xF3digos asociados a cada lenguaje del arte.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    67
+                  ],
+                  printedPages: [
+                    67
+                  ]
+                },
+                pdfPage: 67,
+                printedPage: 67
+              },
+              {
+                id: "APRECIA_MANIFESTACIONES_ARTISTICO_CULTURALES_G5_02",
+                text: "Investiga el desarrollo de diversos estilos y modos de producci\xF3n en las expresiones art\xEDstico- culturales a lo largo de la historia, para identificar y describir las transformaciones que han experimentado en diferentes contextos y \xE9pocas. Identifica la manera en que manifestaciones contempor\xE1neas est\xE1n influenciadas por el pasado.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    67
+                  ],
+                  printedPages: [
+                    67
+                  ]
+                },
+                pdfPage: 67,
+                printedPage: 67
+              },
+              {
+                id: "APRECIA_MANIFESTACIONES_ARTISTICO_CULTURALES_G5_03",
+                text: "Integra la informaci\xF3n recogida y eval\xFAa la efectividad de una manifestaci\xF3n de acuerdo a la influencia que puede tener sobre las ideas, sentimientos y actitudes de un p\xFAblico espec\xEDfico. Interpreta las intenciones y los significados y lo justifica bas\xE1ndose en los elementos y principios que definen su riqueza y posible valor cultural.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    67
+                  ],
+                  printedPages: [
+                    67
+                  ]
+                },
+                pdfPage: 67,
+                printedPage: 67
+              }
             ]
           },
-          verificationStatus: "label-extracted-pending-visual-audit",
-          extractionNotes: "Nombre normalizado en primera pasada OCR; capacidades, est\xE1ndares y desempe\xF1os pendientes de transcripci\xF3n y cotejo visual."
+          sourceRef: {
+            document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+            pdfPages: [
+              63,
+              64,
+              65,
+              66,
+              67
+            ],
+            printedPages: [
+              63,
+              64,
+              65,
+              66,
+              67
+            ]
+          },
+          verificationStatus: "extracted-from-draft-pdf-text-layer-pending-final-rm649-audit",
+          extractionNotes: "Extra\xEDdo de capa de texto digital del Documento de trabajo (217 pp.)."
         },
         {
           id: "CREA_PROYECTOS_LENGUAJES_ARTISTICOS",
@@ -48235,43 +51909,340 @@ var init_catalog2 = __esm({
             4,
             5
           ],
-          capacities: [],
+          capacities: [
+            {
+              id: "CREA_PROYECTOS_LENGUAJES_ARTISTICOS_CAP_01",
+              name: "Explora y experimenta los lenguajes del arte",
+              description: "Significa experimentar, improvisar y desarrollar habilidades en el uso de los medios, materiales, herramientas y t\xE9cnicas de los diversos lenguajes del arte.",
+              sourceRef: {
+                document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                pdfPages: [
+                  68
+                ],
+                printedPages: [
+                  68
+                ]
+              }
+            },
+            {
+              id: "CREA_PROYECTOS_LENGUAJES_ARTISTICOS_CAP_02",
+              name: "Aplica procesos creativos",
+              description: "Supone generar ideas, investigar, tomar decisiones y poner en pr\xE1ctica sus conocimientos para elaborar un proyecto art\xEDstico individual o colaborativo en relaci\xF3n a una intenci\xF3n espec\xEDfica.",
+              sourceRef: {
+                document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                pdfPages: [
+                  68
+                ],
+                printedPages: [
+                  68
+                ]
+              }
+            },
+            {
+              id: "CREA_PROYECTOS_LENGUAJES_ARTISTICOS_CAP_03",
+              name: "Eval\xFAa y socializa sus procesos y proyectos",
+              description: "Significa registrar sus experiencias, comunicar sus descubrimientos y compartir sus creaciones con otros, para profundizar en ellos y reflexionar sobre sus ideas y experiencias.",
+              sourceRef: {
+                document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                pdfPages: [
+                  68
+                ],
+                printedPages: [
+                  68
+                ]
+              }
+            }
+          ],
           standardsByCycle: {
-            VI: null,
-            VII: null
+            VI: {
+              description: "Crea proyectos art\xEDsticos individuales o colaborativos que representan y comunican ideas e intenciones espec\xEDficas. Selecciona, experimenta y usa los elementos del arte, los medios, materiales, herramientas, t\xE9cnicas y procedimientos apropiados para sus necesidades de expresi\xF3n y comunicaci\xF3n. Genera o desarrolla ideas investigando una serie de recursos asociados a conceptos, t\xE9cnicas o problemas espec\xEDficos personales o sociales. Planifica, dise\xF1a, improvisa y manipula elementos de los diversos lenguajes del arte para explorar el potencial de sus ideas e incorpora influencias de su propia cultura y de otras. Registra las etapas de sus procesos de creaci\xF3n y reflexiona sobre la efectividad de sus proyectos, modific\xE1ndolos de manera continua para lograr sus intenciones. Establece estrategias de mejora para que sus proyectos tengan un mayor impacto a futuro. Planifica la presentaci\xF3n de sus proyectos considerando su intenci\xF3n y el p\xFAblico al que se dirige.",
+              sourceRef: {
+                document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                pdfPages: [
+                  69
+                ],
+                printedPages: [
+                  69
+                ]
+              },
+              verificationStatus: "extracted-from-pdf-text-layer-draft-documento-de-trabajo"
+            },
+            VII: {
+              description: "Crea proyectos art\xEDsticos que comunican de man era efectiva ideas o asuntos pertinentes a su realidad y a audiencias en particular. Selecciona y prueba nuevas maneras de combinar elementos de los diversos lenguajes art\xEDsticos para lograr sus prop\xF3sitos comunicativos y expresivos. Experimenta con medios convencionales y no-convencionales, materiales y t\xE9cnicas de acuerdo a sus intenciones y muestra dominio en su uso y el desarrollo inicial de un estilo personal. Innova y toma riesgos para concretizar sus ideas y va modificando sus trabajos de acuerdo a descubrimientos que surgen en el proceso de creaci\xF3n art\xEDstica. Genera ideas de manera interdisciplinaria y planifica proyectos art\xEDsticos de manera individual o colaborativa. Utiliza una variedad de referentes culturales, tomando en cuenta tanto pr\xE1cticas tradicionales como nuevas tecnolog\xEDas. Toma decisiones al combinar y manipular los elementos del arte para encontrar la manera m\xE1s efectiva de comunicar mensajes, experiencias, ideas y sentimientos. Registra de manera visual y escrita los procesos usados en el desarrollo de sus propios trabajos. Planifica y adec\xFAa sus presentaciones de acuerdo al p\xFAblico. Eval\xFAa la efectividad de su proyecto, describiendo el impacto del proyecto para \xE9l mismo y para la comunidad.",
+              sourceRef: {
+                document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                pdfPages: [
+                  69
+                ],
+                printedPages: [
+                  69
+                ]
+              },
+              verificationStatus: "extracted-from-pdf-text-layer-draft-documento-de-trabajo"
+            }
           },
           performancesByGrade: {
-            "1": null,
-            "2": null,
-            "3": null,
-            "4": null,
-            "5": null
-          },
-          sourceRef: {
-            document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU, 2016 (R.M. N.\xB0 649-2016-MINEDU)",
-            pdfPages: [
-              78,
-              79,
-              80,
-              81,
-              82,
-              83,
-              84,
-              85,
-              86,
-              87,
-              88,
-              89
+            "1": [
+              {
+                id: "CREA_PROYECTOS_LENGUAJES_ARTISTICOS_G1_01",
+                text: "Reconoce y usa los elementos de los lenguajes del arte cuando explora libremente para ampliar sus recursos expresivos, y explora con distintas maneras de utilizar recursos y t\xE9cnicas para ensayar su efecto en diversos tipos de composic iones art\xEDsticas.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    70
+                  ],
+                  printedPages: [
+                    70
+                  ]
+                },
+                pdfPage: 70,
+                printedPage: 70
+              },
+              {
+                id: "CREA_PROYECTOS_LENGUAJES_ARTISTICOS_G1_02",
+                text: "Planifica trabajos de manera independiente o colaborativa, demostrando entender la intenci\xF3n de su trabajo e incorporando referencias de diversos contextos culturales e hist\xF3ricos (por ejemplo, cuando crea una escultura de una figura en movimiento). Mientras desarrolla sus trabajos, explora y manipula los elementos del arte para comunicar sus ideas con mayor claridad e incorpora recursos tecnol\xF3gicos cuando cree necesario.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    70
+                  ],
+                  printedPages: [
+                    70
+                  ]
+                },
+                pdfPage: 70,
+                printedPage: 70
+              },
+              {
+                id: "CREA_PROYECTOS_LENGUAJES_ARTISTICOS_G1_03",
+                text: "Documenta las fuentes de sus ideas y las razones por las cuales ha tomado decisiones en su proceso creativo. Reflexiona con sus pares y eval\xFAa las cualidades est\xE9ticas y el manejo del lenguaje de las artes en sus creaciones y reconoce su rol en el proceso creativo.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    70
+                  ],
+                  printedPages: [
+                    70
+                  ]
+                },
+                pdfPage: 70,
+                printedPage: 70
+              }
+            ],
+            "2": [
+              {
+                id: "CREA_PROYECTOS_LENGUAJES_ARTISTICOS_G2_01",
+                text: "Explora maneras en que los elementos del arte, los materiales, herramientas, t\xE9cnicas y procedimientos pueden ser combinados y manipulados para ampliar sus posibilidades expresivas y lograr sus intenciones espec\xEDficas.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    70
+                  ],
+                  printedPages: [
+                    70
+                  ]
+                },
+                pdfPage: 70,
+                printedPage: 70
+              },
+              {
+                id: "CREA_PROYECTOS_LENGUAJES_ARTISTICOS_G2_02",
+                text: "Planifica trabajos de manera independiente o colaborativa demuestra una conciencia de la intenci\xF3n y bas\xE1ndose en diversos referentes culturales y tecnol\xF3gicos. Desarrolla trabajos usando las artes de manera integrada para promocionar o comunicar asuntos de importancia social.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    70
+                  ],
+                  printedPages: [
+                    70
+                  ]
+                },
+                pdfPage: 70,
+                printedPage: 70
+              },
+              {
+                id: "CREA_PROYECTOS_LENGUAJES_ARTISTICOS_G2_03",
+                text: "Documenta de manera visual y escrita las decisiones que ha ido tomando durante el proceso creativo. Reflexiona y eval\xFAa las cualidades est\xE9ticas de sus creaciones, el manejo del lenguaje de las artes y el uso efectivo de los medios, materiales, herramientas y t\xE9cnicas en relaci\xF3n a su intenci\xF3n. Reconoce su rol en la creaci\xF3n y las oportunidades de mejora para pr\xF3ximas presentacione s.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    70
+                  ],
+                  printedPages: [
+                    70
+                  ]
+                },
+                pdfPage: 70,
+                printedPage: 70
+              }
+            ],
+            "3": [
+              {
+                id: "CREA_PROYECTOS_LENGUAJES_ARTISTICOS_G3_01",
+                text: "Prueba diferentes maneras de usar y combinar elementos del lenguaje de las artes para potenciar sus intenciones comunicativas o expresivas. Investiga las posibilidades expresivas de los medios, t\xE9cnicas y tecnolog\xEDas y practica con aquellos que no le son familiares, con el fin de dominarlos y aplicarlos en sus creaciones.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    71
+                  ],
+                  printedPages: [
+                    71
+                  ]
+                },
+                pdfPage: 71,
+                printedPage: 71
+              },
+              {
+                id: "CREA_PROYECTOS_LENGUAJES_ARTISTICOS_G3_02",
+                text: "Planifica sus trabajos de manera individual o colaborativa, usando diversos referentes art\xEDstico-culturales con los que ha entrado en contacto y que le son significativos. Dise\xF1a soluciones en las que aplica medios tradicionales y no tradicionales que brinden soluciones a temas o asuntos de inter\xE9s sobre los cuales desea comunicarse.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    71
+                  ],
+                  printedPages: [
+                    71
+                  ]
+                },
+                pdfPage: 71,
+                printedPage: 71
+              },
+              {
+                id: "CREA_PROYECTOS_LENGUAJES_ARTISTICOS_G3_03",
+                text: "Documenta las diversas fuentes que ha usado para generar ideas y muestra im\xE1genes o registros de c\xF3mo ha dise\xF1ado su trabajo de manera individual o colaborativa. Asume diversos roles en la presentaci\xF3n de sus proyectos y participa de algunas estrategias de difusi\xF3n para convocar al p\xFAblico objetivo al que se dirige.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    71
+                  ],
+                  printedPages: [
+                    71
+                  ]
+                },
+                pdfPage: 71,
+                printedPage: 71
+              }
+            ],
+            "4": [
+              {
+                id: "CREA_PROYECTOS_LENGUAJES_ARTISTICOS_G4_01",
+                text: "Investiga y combina elementos, medios y t\xE9cnicas convencionales y no convencionales para enriquecer sus formas de representar, crear discursos o narrativas diversas as\xED como para potenciar sus recursos expresivos.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    71
+                  ],
+                  printedPages: [
+                    71
+                  ]
+                },
+                pdfPage: 71,
+                printedPage: 71
+              },
+              {
+                id: "CREA_PROYECTOS_LENGUAJES_ARTISTICOS_G4_02",
+                text: "Desarrolla y mejora sus ideas en para brindar soluciones innovadoras para resolver problemas planteados colectivamente, que respondan a indagaciones previas e informaci\xF3n proveniente de diversas fuentes de informaci\xF3n. Realiz a proyectos art\xEDsticos interdisciplinarios donde usa nuevas tecnolog\xEDas que son propias de su entorno de aprendizaje.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    71
+                  ],
+                  printedPages: [
+                    71
+                  ]
+                },
+                pdfPage: 71,
+                printedPage: 71
+              },
+              {
+                id: "CREA_PROYECTOS_LENGUAJES_ARTISTICOS_G4_03",
+                text: "Mantiene un registro visual o escrito de los procesos usados para crear sus proyectos. Asume diferentes roles en la organizaci\xF3n y la presentaci\xF3n de su proyectos, tomando en cuenta sus prop\xF3sitos, el p\xFAblico al que se dirige y el contexto, para potenciar el efecto que espera generar. Eval\xFAa el impacto que tienen sus proyectos para \xE9l mismo y los dem\xE1s.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    71
+                  ],
+                  printedPages: [
+                    71
+                  ]
+                },
+                pdfPage: 71,
+                printedPage: 71
+              }
+            ],
+            "5": [
+              {
+                id: "CREA_PROYECTOS_LENGUAJES_ARTISTICOS_G5_01",
+                text: "Propone nuevas maneras de combinar elementos del arte, y practica con una variedad de medios, materiales y t\xE9cnicas para seguir desarrollando y potenciando sus habilidades comunicativas y expresivas. Empieza a desarrollar un estilo personal.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    72
+                  ],
+                  printedPages: [
+                    72
+                  ]
+                },
+                pdfPage: 72,
+                printedPage: 72
+              },
+              {
+                id: "CREA_PROYECTOS_LENGUAJES_ARTISTICOS_G5_02",
+                text: "Desarrolla ideas que reflejan conocimiento de los lenguajes art\xEDsticos que va utilizar y selecciona referentes art\xEDsticos y culturales particulares de acuerdo a sus intenciones. Realiza proyectos art\xEDsticos interdisciplinarios donde combina elementos y principios del arte para lograr sus intenciones y los va mejorando en respuesta a la auto-evaluaci\xF3n y retroalimentaci\xF3n que recibe durante el proceso de creaci\xF3n.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    72
+                  ],
+                  printedPages: [
+                    72
+                  ]
+                },
+                pdfPage: 72,
+                printedPage: 72
+              },
+              {
+                id: "CREA_PROYECTOS_LENGUAJES_ARTISTICOS_G5_03",
+                text: "Documenta sus procesos de manera visual y escrita demostrando entender c\xF3mo ha seleccionado elementos, medios, materiales y t \xE9cnicas para desarrollar sus ideas. Selecciona los formatos de presentaci\xF3n de sus proyectos, tomando en cuenta sus prop\xF3sitos, el p\xFAblico al que se dirige y el contexto, para potenciar el efecto que espera generar. Eval\xFAa el impacto que tienen sus proyectos para \xE9l mismo y los dem\xE1s y sistematiza lo aprendido para aplicarlo en nuevos emprendimientos.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    72
+                  ],
+                  printedPages: [
+                    72
+                  ]
+                },
+                pdfPage: 72,
+                printedPage: 72
+              }
             ]
           },
-          verificationStatus: "label-extracted-pending-visual-audit",
-          extractionNotes: "Nombre normalizado en primera pasada OCR; capacidades, est\xE1ndares y desempe\xF1os pendientes de transcripci\xF3n y cotejo visual."
+          sourceRef: {
+            document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+            pdfPages: [
+              68,
+              69,
+              70,
+              71,
+              72
+            ],
+            printedPages: [
+              68,
+              69,
+              70,
+              71,
+              72
+            ]
+          },
+          verificationStatus: "extracted-from-draft-pdf-text-layer-pending-final-rm649-audit",
+          extractionNotes: "Extra\xEDdo de capa de texto digital del Documento de trabajo (217 pp.)."
         },
         {
           id: "SE_COMUNICA_ORALMENTE",
           areaId: "comunicacion",
           areaName: "Comunicaci\xF3n",
-          name: "Se comunica oralmente",
+          name: "Se comunica oralmente en lengua materna",
           cycle: null,
           grades: [
             1,
@@ -48280,50 +52251,844 @@ var init_catalog2 = __esm({
             4,
             5
           ],
-          capacities: [],
+          capacities: [
+            {
+              id: "SE_COMUNICA_ORALMENTE_CAP_01",
+              name: "Obtiene informaci\xF3n del texto oral",
+              description: "El estudiante recupera y extrae informaci\xF3n expl\xEDcita expresada por los interlocutores.",
+              sourceRef: {
+                document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                pdfPages: [
+                  88
+                ],
+                printedPages: [
+                  88
+                ]
+              }
+            },
+            {
+              id: "SE_COMUNICA_ORALMENTE_CAP_02",
+              name: "Infiere e interpreta informaci\xF3n del texto oral",
+              description: "El estudiante construye el sentido del texto. Para ello, infiere estableciendo diversas relaciones entre la informaci\xF3n expl\xEDcita e impl\xEDcita con el fin de deducir nueva informaci\xF3n y completar los vac\xEDos del texto oral. A partir de estas inferencias, el estudiante interpreta integrando la informaci\xF3n expl\xEDcita e impl\xEDcita, los recursos verbales, no verbales y paraverbales para construir el sentido global y profundo del texto oral, y explicar el prop\xF3sito, el uso est\xE9tico del lenguaje, las intenciones e ideolog\xEDas de los interlocutores, as\xED como su relaci\xF3n con el contexto sociocultural.",
+              sourceRef: {
+                document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                pdfPages: [
+                  88
+                ],
+                printedPages: [
+                  88
+                ]
+              }
+            },
+            {
+              id: "SE_COMUNICA_ORALMENTE_CAP_03",
+              name: "Adec\xFAa, organiza y desarrolla las ideas de forma coherente y cohesionada",
+              description: "El estudiante expresa sus ideas adapt\xE1ndose al prop\xF3sito, destinatario, caracter\xEDsticas del tipo de texto, g\xE9nero discursivo y registro, considerando las normas y modos de cortes\xEDa, as\xED como los contextos socioculturales que enmarcan la comunicaci\xF3n. Asimismo, expresa las ideas en torno a un tema de forma l\xF3gica, relacion\xE1ndolas mediante diversos recursos cohesivos para construir el sentido de distintos tipos de textos y g\xE9neros discursivos.",
+              sourceRef: {
+                document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                pdfPages: [
+                  88
+                ],
+                printedPages: [
+                  88
+                ]
+              }
+            },
+            {
+              id: "SE_COMUNICA_ORALMENTE_CAP_04",
+              name: "Utiliza recursos no verbales y paraverbales de forma estrat\xE9gica",
+              description: "El estudiante emplea variados recursos no verbales (como gestos o movimientos corporales) o paraverbales (como el tono de la voz o silencios) seg\xFAn la situaci\xF3n comunicativa para enfatizar o matizar significados y producir determinados efectos en los interlocutores.",
+              sourceRef: {
+                document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                pdfPages: [
+                  88
+                ],
+                printedPages: [
+                  88
+                ]
+              }
+            },
+            {
+              id: "SE_COMUNICA_ORALMENTE_CAP_05",
+              name: "Interact\xFAa estrat\xE9gicamente con distintos interlocutores",
+              description: "El estudiante intercambia los roles de hablante y oyente alternada y din\xE1micamente, participando de forma pertinente, oportuna y relevante para lograr su prop\xF3sito comunicativo.",
+              sourceRef: {
+                document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                pdfPages: [
+                  88
+                ],
+                printedPages: [
+                  88
+                ]
+              }
+            },
+            {
+              id: "SE_COMUNICA_ORALMENTE_CAP_06",
+              name: "Reflexiona y eval\xFAa la forma, el contenido y contexto del texto oral",
+              description: "Los procesos de reflexi\xF3n y evaluaci\xF3n est\xE1n relacionados porque ambos suponen que el estudiante se distancie de los textos orales en los que participa. Para ello, reflexiona como oyente y hablante, que supone distanciarse de los textos orales en que participa de forma presencial o a trav\xE9s de medios audiovisuales, comparando y contrastando aspectos formales y de contenido, con la experiencia, el contexto, el conocimiento formal y diversas fuentes de informaci\xF3n. Asimismo, eval\xFAa, que implica analizar y valorar los textos orales producidos para construir una opini\xF3n personal o un juicio cr\xEDtico sobre sus aspectos formales, contenidos e ideolog\xEDas, y su relaci\xF3n con el contexto sociocultural, considerando los efectos que producen en los interlocutores.",
+              sourceRef: {
+                document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                pdfPages: [
+                  88
+                ],
+                printedPages: [
+                  88
+                ]
+              }
+            }
+          ],
           standardsByCycle: {
-            VI: null,
-            VII: null
+            VI: {
+              description: "Se comunica oralmente mediante diversos tipos de t extos; infiere el tema, prop\xF3sito, hechos y conclusiones a partir de informaci\xF3n expl\xEDcita e impl\xEDcita, e interpreta la intenci\xF3n del interlocutor en discursos que contienen iron\xEDas y sesgos. Organiza y desarrolla sus ideas en torno a un tema y las relaciona mediante el uso de diversos conectores y referentes, as\xED como de un vocabulario variado y pertinente. Enfatiza significados mediante el uso de recursos no verbales y paraverbales. Reflexiona sobre el texto y eval\xFAa su fiabilidad de acuerdo a sus conocimientos y al contexto sociocultural. Se expresa adecu\xE1ndose a situaciones comunicativas formales e informales. En un intercambio, hace preguntas y utiliza las respuestas escuchadas para desarrollar sus ideas, y sus contribuciones tomando en cuenta los puntos de vista de otros.",
+              sourceRef: {
+                document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                pdfPages: [
+                  89
+                ],
+                printedPages: [
+                  89
+                ]
+              },
+              verificationStatus: "extracted-from-pdf-text-layer-draft-documento-de-trabajo",
+              note: "23 Se refiere a los t\xE9rminos utilizados en los textos acad\xE9mico-cient\xEDficos que pertenecen a una disciplina determinada; asimismo, incluye el | conocimiento de los expertos sobre temas espec\xEDficos. | 24 La adecuaci\xF3n de la pronunciaci\xF3n y entonaci\xF3n considera la variedad dialectal del estudiante; es decir, se debe respetar su variedad sea de la | costa, sierra o selva. | 25 Este vocabulario corresponde a las palabras que utiliza el ni\xF1o de manera cotidiana en su entorno familiar, escolar y local, de acuerdo a su | variedad dialectal."
+            },
+            VII: {
+              description: "Se comun ica oralmente mediante diversos tipos de textos; infiere informaci\xF3n relevante y conclusiones e interpreta la intenci\xF3n del interlocutor y las relaciones de poder en discursos que contienen sesgos, falacias y ambig\xFCedades. Se expresa adecu\xE1ndose a situaciones comunicativas formales e informales y a los g\xE9neros discursivos orales en que participa. Organiza y desarrolla sus ideas en torno a un tema y las relaciona mediante el uso de diversos recursos cohesivos; incorpora un vocabulario especializado y enfatiza los significados mediante el uso de recursos no verbales y paraverbales. Reflexiona sobre el texto y eval\xFAa la validez de la informaci\xF3n y su efecto en los interlocutores, de acuerdo a sus conocimientos, fuentes de informaci\xF3n y al contexto sociocultural. En un intercambio, hace contribuciones relevantes y eval\xFAa las ideas de los otros para contraargumentar, eligiendo estrat\xE9gicamente c\xF3mo y en qu\xE9 momento participa.",
+              sourceRef: {
+                document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                pdfPages: [
+                  89
+                ],
+                printedPages: [
+                  89
+                ]
+              },
+              verificationStatus: "extracted-from-pdf-text-layer-draft-documento-de-trabajo",
+              note: "23 Se refiere a los t\xE9rminos utilizados en los textos acad\xE9mico-cient\xEDficos que pertenecen a una disciplina determinada; asimismo, incluye el | conocimiento de los expertos sobre temas espec\xEDficos. | 24 La adecuaci\xF3n de la pronunciaci\xF3n y entonaci\xF3n considera la variedad dialectal del estudiante; es decir, se debe respetar su variedad sea de la | costa, sierra o selva. | 25 Este vocabulario corresponde a las palabras que utiliza el ni\xF1o de manera cotidiana en su entorno familiar, escolar y local, de acuerdo a su | variedad dialectal."
+            }
           },
           performancesByGrade: {
-            "1": null,
-            "2": null,
-            "3": null,
-            "4": null,
-            "5": null
+            "1": [
+              {
+                id: "SE_COMUNICA_ORALMENTE_G1_01",
+                text: "Expresa oralmente ideas y emociones, adecuando su texto oral a sus interlocutores, contexto, tipo textual y a algunas caracter\xEDsticas del g\xE9nero discursivo, de acuerdo al prop\xF3sito comunicativo, usando un registro formal o informal de modo pertinente, as\xED como recursos no verbales y paraverbales para mantener el inter\xE9s, conmover al p\xFAblico o producir diversos efectos.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    90
+                  ],
+                  printedPages: [
+                    90
+                  ]
+                },
+                pdfPage: 90,
+                printedPage: 90
+              },
+              {
+                id: "SE_COMUNICA_ORALMENTE_G1_02",
+                text: "Desarrolla ideas en torno a un tema, ampliando informaci\xF3n de forma pertinente . Organiza y jerarquiza las ideas, estableciendo relaciones l\xF3gicas entre ellas (en especial, de comparaci\xF3n, simultaneidad y disyunci\xF3n) a trav\xE9s de diversos referentes y conectores, e incorporando un vocabulario pertinente que incluye sin\xF3nimos y t\xE9rmino s propios de los campos del saber.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    90
+                  ],
+                  printedPages: [
+                    90
+                  ]
+                },
+                pdfPage: 90,
+                printedPage: 90
+              },
+              {
+                id: "SE_COMUNICA_ORALMENTE_G1_03",
+                text: "Interact\xFAa en diversas situaciones orales, adaptando lo que dice a los puntos de vista y necesidades de sus interlocutores, para argumentar, aclarar y contrastar ideas, utilizando un vocabulario pertinente que incluye sin\xF3nimos y algunos t\xE9rminos propios de los campos del saber, y recurriendo a normas y modos de cortes\xEDa seg\xFAn el contexto sociocultural.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    90
+                  ],
+                  printedPages: [
+                    90
+                  ]
+                },
+                pdfPage: 90,
+                printedPage: 90
+              },
+              {
+                id: "SE_COMUNICA_ORALMENTE_G1_04",
+                text: "Obtiene informaci\xF3n expl\xEDcita, relevante y complementaria, compara informaci\xF3n contrapuesta en textos orales que presentan expresiones con sentido figurado, y vocabulario que incluye sin\xF3nimos y t\xE9rminos propios de los campos del saber.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    90
+                  ],
+                  printedPages: [
+                    90
+                  ]
+                },
+                pdfPage: 90,
+                printedPage: 90
+              },
+              {
+                id: "SE_COMUNICA_ORALMENTE_G1_05",
+                text: "Infiere informaci\xF3n deduciendo caracter\xEDsticas de seres, objetos, hechos y lugares, el significado de palabras en contexto y expresiones con sentido figurado, as\xED como diversas relaciones l\xF3gicas y jer\xE1rquicas a partir de informaci\xF3n expl\xEDcita y presuposiciones del texto oral.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    90
+                  ],
+                  printedPages: [
+                    90
+                  ]
+                },
+                pdfPage: 90,
+                printedPage: 90
+              },
+              {
+                id: "SE_COMUNICA_ORALMENTE_G1_06",
+                text: "Interpreta el sentido del texto oral seg\xFAn modos culturales diversos, relacionando recursos verbales, no verbales y paraverbales, explicando el tema y prop\xF3sito, clasificando y sintetizando la informaci\xF3n, y elaborando conclusiones sobre lo escuchado.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    90,
+                    91
+                  ],
+                  printedPages: [
+                    90,
+                    91
+                  ]
+                },
+                pdfPage: 90,
+                printedPage: 90
+              },
+              {
+                id: "SE_COMUNICA_ORALMENTE_G1_07",
+                text: "Explica diferentes puntos de vista, contradicciones, motivaciones de personas, personajes, algunas figuras ret\xF3ricas (como hip\xE9rboles, ep\xEDtetos, ant\xEDtesis), la trama y los estereotipos, as\xED como las intenciones de sus interlocutores, en relaci\xF3n al sentido global del texto, vincul\xE1ndolo con su experiencia y el contexto sociocultural.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    91
+                  ],
+                  printedPages: [
+                    91
+                  ]
+                },
+                pdfPage: 91,
+                printedPage: 91
+              },
+              {
+                id: "SE_COMUNICA_ORALMENTE_G1_08",
+                text: "Reflexiona y eval\xFAa como hablante y oyen te textos orales del \xE1mbito escolar, social y de medios de comunicaci\xF3n, opinando sobre la adecuaci\xF3n del texto a la situaci\xF3n comunicativa, la pertinencia de recursos verbales, no verbales y paraverbales, la coherencia y la cohesi\xF3n entre las ideas, considerando las diferentes variedades ling\xFC\xEDsticas del pa\xEDs para valorar su diversidad a partir de su experiencia y de los contextos socioculturales en que se desenvuelve.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    91
+                  ],
+                  printedPages: [
+                    91
+                  ]
+                },
+                pdfPage: 91,
+                printedPage: 91
+              },
+              {
+                id: "SE_COMUNICA_ORALMENTE_G1_09",
+                text: "Justifica su posici\xF3n sobre el contenido del texto, el prop\xF3sito comunicativo, las inten ciones de los interlocutores y el efecto de lo dicho, emitiendo un juicio sobre estereotipos y valores presentes en los textos orales en que participa.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    91
+                  ],
+                  printedPages: [
+                    91
+                  ]
+                },
+                pdfPage: 91,
+                printedPage: 91
+              }
+            ],
+            "2": [
+              {
+                id: "SE_COMUNICA_ORALMENTE_G2_01",
+                text: "Expresa oralmente ideas y emociones, adecuando su texto oral a sus interlocutores, contexto, tipo textual y a algunas caracter\xEDsticas del g\xE9nero discursivo, de acuerdo al prop\xF3sito comunicativo, usando un registro formal o informal de modo pertinente, as\xED como recursos no verbales y paraverbales para mantener el inter\xE9s, conmover al p\xFAblico o producir diversos efectos.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    90
+                  ],
+                  printedPages: [
+                    90
+                  ]
+                },
+                pdfPage: 90,
+                printedPage: 90
+              },
+              {
+                id: "SE_COMUNICA_ORALMENTE_G2_02",
+                text: "Desarrolla ideas en torno a un tema, ampliando informaci\xF3n de forma pertinente. Organiza y jerarquiza las ideas, estableciendo relaciones l\xF3gicas entre ellas (en especial, de comparaci\xF3n, simultaneidad y disyunci\xF3n) a trav\xE9s de diversos referentes y conectores, e incorporando un vocabulario pertinente que incluye sin\xF3nimos y t\xE9rminos propios de los campos del saber.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    90
+                  ],
+                  printedPages: [
+                    90
+                  ]
+                },
+                pdfPage: 90,
+                printedPage: 90
+              },
+              {
+                id: "SE_COMUNICA_ORALMENTE_G2_03",
+                text: "Interact\xFAa en diversas situaciones orales, utilizando algunas estrategias discursivas y adaptando lo que dice a los puntos de vista y necesidades de sus interlocutores, para argumentar, aclarar y contrast ar ideas, utilizando un vocabulario pertinente que incluye sin\xF3nimos y t\xE9rminos propios de los campos del saber y recurriendo a normas y modos de cortes\xEDa seg\xFAn el contexto sociocultural.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    90
+                  ],
+                  printedPages: [
+                    90
+                  ]
+                },
+                pdfPage: 90,
+                printedPage: 90
+              },
+              {
+                id: "SE_COMUNICA_ORALMENTE_G2_04",
+                text: "Obtiene informaci\xF3n expl\xEDcita, relevante y complementaria, compara informaci\xF3n contrapuesta en textos orales que presentan sesgos y expresiones con sentido figurado, diversos registros y vocabulario que incluye sin\xF3nimos y t\xE9rminos propios de los campos del saber.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    90
+                  ],
+                  printedPages: [
+                    90
+                  ]
+                },
+                pdfPage: 90,
+                printedPage: 90
+              },
+              {
+                id: "SE_COMUNICA_ORALMENTE_G2_05",
+                text: "Infiere informaci\xF3n deduciendo caracter\xEDsticas de seres, objetos, hechos y lugares, el significado de palabras en contexto y expresiones con sentido figurado, as\xED como diversas relaciones l\xF3gicas y jer\xE1rquicas a partir de informaci\xF3n contrapuesta, presuposiciones y sesgos del texto oral.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    90
+                  ],
+                  printedPages: [
+                    90
+                  ]
+                },
+                pdfPage: 90,
+                printedPage: 90
+              },
+              {
+                id: "SE_COMUNICA_ORALMENTE_G2_06",
+                text: "Interpreta el sentido del texto oral seg\xFAn modos culturales diversos, relacionando recursos verbales, no verbales y paraverbales, considerando algunas estrategias discursivas utilizadas, explicando el tema y prop\xF3sito, clasificando y sintetizando la informaci\xF3n, y elaborando conclusiones sobre lo escuchado.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    90,
+                    91
+                  ],
+                  printedPages: [
+                    90,
+                    91
+                  ]
+                },
+                pdfPage: 90,
+                printedPage: 90
+              },
+              {
+                id: "SE_COMUNICA_ORALMENTE_G2_07",
+                text: "Explica diferentes puntos de vista, contradicciones, sesgos, algunas figuras ret\xF3ricas (como s\xEDmil, met\xE1fora, aliteraciones), la trama, motivaciones y evoluci\xF3n personajes, los diferentes roles sociales y estereotipos, as\xED como las intenciones de sus interlocutores, en relaci\xF3n al sentido global del texto, vincul\xE1ndolo con su experiencia y el contexto sociocultural.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    91
+                  ],
+                  printedPages: [
+                    91
+                  ]
+                },
+                pdfPage: 91,
+                printedPage: 91
+              },
+              {
+                id: "SE_COMUNICA_ORALMENTE_G2_08",
+                text: "Reflexiona y eval\xFAa como hablante y oyente textos orales del \xE1mbito escolar, social y de medios de comunicaci\xF3n, opinando sobre la adecuaci\xF3n del texto a la situaci\xF3n comunicativa, la pertinencia de recursos verbales, no verbales y paraverbales, la coherencia y la cohesi\xF3n entre las ideas, contrastando las diferentes variedades ling\xFC\xEDsticas del pa\xEDs para valorar su diversidad a partir de su experiencia y de los contextos socioculturales en que se desenvuelve",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    91
+                  ],
+                  printedPages: [
+                    91
+                  ]
+                },
+                pdfPage: 91,
+                printedPage: 91
+              },
+              {
+                id: "SE_COMUNICA_ORALMENTE_G2_09",
+                text: "Justifica su posici\xF3n sobre el contenido del texto, la confiabilidad de la informaci\xF3n, el prop\xF3sito comunicativo, algunas estrategias discursivas, las intenciones de los interlocutores y el efecto de lo dicho, emitiendo un juicio sobre los estereotipos, creencias, valores presentes en los textos orales en que participa.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    91
+                  ],
+                  printedPages: [
+                    91
+                  ]
+                },
+                pdfPage: 91,
+                printedPage: 91
+              }
+            ],
+            "3": [
+              {
+                id: "SE_COMUNICA_ORALMENTE_G3_01",
+                text: "Expresa oralmente ideas y emociones, adecuando su texto oral a sus interlocutores, contexto, tipo textual y g\xE9nero discursivo, de acuerdo al prop\xF3sito comunicativo, usando el registro formal e informal de modo pertinente as\xED como recursos no verbales y paraverbales para mantener el inter\xE9s, conmover al p\xFAblico o producir diversos efectos.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    92
+                  ],
+                  printedPages: [
+                    92
+                  ]
+                },
+                pdfPage: 92,
+                printedPage: 92
+              },
+              {
+                id: "SE_COMUNICA_ORALMENTE_G3_02",
+                text: "Desarrolla ideas en torno a un tema, ampliando informaci\xF3n de forma pertinente. Organiza y jerarquiza las ideas, estableciendo diversas relaciones l\xF3gicas entre ellas a trav\xE9s de un variado conjunto de referentes, conectores y otros marcadores textuales, e incorporando un vocabulario pertinente que incluye sin\xF3nimos y algunos t\xE9rminos especializados.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    92
+                  ],
+                  printedPages: [
+                    92
+                  ]
+                },
+                pdfPage: 92,
+                printedPage: 92
+              },
+              {
+                id: "SE_COMUNICA_ORALMENTE_G3_03",
+                text: "Interact\xFAa en diversas situaciones orales, utilizando estrategias discursivas y decidiendo estrat\xE9gicamente c\xF3mo y en qu\xE9 momento participar para aclarar, persuadir y consensuar, utilizando un vocabulario preciso que incluye sin\xF3nimos y t\xE9rminos propios de los campos del saber y recurriendo a normas y modos de cortes\xEDa seg\xFAn el contexto sociocultural.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    92
+                  ],
+                  printedPages: [
+                    92
+                  ]
+                },
+                pdfPage: 92,
+                printedPage: 92
+              },
+              {
+                id: "SE_COMUNICA_ORALMENTE_G3_04",
+                text: "Obtiene inf ormaci\xF3n expl\xEDcita, relevante y complementaria, compara informaci\xF3n contrapuesta en textos orales que presentan sesgos, ambig\xFCedades, expresiones con sentido figurado, diversos registros y vocabulario que incluye sin\xF3nimos y t\xE9rminos propios de los campos del saber.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    92
+                  ],
+                  printedPages: [
+                    92
+                  ]
+                },
+                pdfPage: 92,
+                printedPage: 92
+              },
+              {
+                id: "SE_COMUNICA_ORALMENTE_G3_05",
+                text: "Infiere informaci\xF3n deduciendo diversas y m\xFAltiples relaciones l\xF3gicas y jer\xE1rquicas en el texto oral, as\xED como caracter\xEDsticas de seres, objetos, hechos y lugares, el significado de palabras en contexto y expresiones con sentido figurado, a partir informaci\xF3n contrapuesta e implicada, presuposiciones y sesgos del texto oral.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    92
+                  ],
+                  printedPages: [
+                    92
+                  ]
+                },
+                pdfPage: 92,
+                printedPage: 92
+              },
+              {
+                id: "SE_COMUNICA_ORALMENTE_G3_06",
+                text: "Interpreta el sentido del texto oral seg\xFAn modos culturales diversos, relacionando recursos verbales, no verbales y paraverbales, considerando algunas estrategias discursivas utilizadas, explicando el tema y prop\xF3sito, clasificando y sintetizando la informaci\xF3n, y elaborando conclusiones sobre lo escuchado.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    93
+                  ],
+                  printedPages: [
+                    93
+                  ]
+                },
+                pdfPage: 93,
+                printedPage: 93
+              },
+              {
+                id: "SE_COMUNICA_ORALMENTE_G3_07",
+                text: "Explica diferentes puntos de vista, contradicciones, sesgos, falacias, algunas figuras ret\xF3ricas (como sinestesia, met\xE1fora, ant\xEDtesis), la trama, motivaciones y evoluci\xF3n de personajes, los diferentes roles sociales y los estereotipos, as\xED como las intenciones de sus interlocutores, en relaci\xF3n al sentido global del texto, vincul\xE1ndolo con su experiencia y el contexto sociocultural.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    93
+                  ],
+                  printedPages: [
+                    93
+                  ]
+                },
+                pdfPage: 93,
+                printedPage: 93
+              },
+              {
+                id: "SE_COMUNICA_ORALMENTE_G3_08",
+                text: "Reflexiona y eval\xFAa como hablante y oyente textos orales del \xE1mbito escolar, social y de medios de comunicaci\xF3n, opinando sobre la adecuaci\xF3n del texto a la situaci\xF3n comunicativa, la eficacia de recursos verbales, no verbales y paraverbales, la coherencia y la cohesi\xF3n entre las ideas, contrastando las diferentes variedades ling\xFC\xEDsticas del pa\xEDs para valorar su diversidad a partir de su experiencia y de los contextos socioculturales en que se desenvuelve",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    93
+                  ],
+                  printedPages: [
+                    93
+                  ]
+                },
+                pdfPage: 93,
+                printedPage: 93
+              },
+              {
+                id: "SE_COMUNICA_ORALMENTE_G3_09",
+                text: "Justifica su posici\xF3n sobre el contenido del texto, la confiabilidad de la informaci\xF3n, el prop\xF3sito comunicativo, las estrategias discursivas, las presentes en los textos, las intenciones de los interlocutores y el efecto de lo dicho, emitiendo un juicio sobre los estereotipos, creencias, valores y relaciones de poder presentes en los textos orales en que participa.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    93
+                  ],
+                  printedPages: [
+                    93
+                  ]
+                },
+                pdfPage: 93,
+                printedPage: 93
+              }
+            ],
+            "4": [
+              {
+                id: "SE_COMUNICA_ORALMENTE_G4_01",
+                text: "Expresa oralmente ideas y emociones, adecuando su texto oral a sus interlocutores, contexto, tipo textual y g\xE9nero discursivo, de acuerdo al prop\xF3sito comunicativo, usando estrat\xE9gicamente el registro formal e informal, as\xED como recursos no verbales y paraverbales para mantener el inter\xE9s, conmover al p\xFAblico o producir diversos efectos.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    92
+                  ],
+                  printedPages: [
+                    92
+                  ]
+                },
+                pdfPage: 92,
+                printedPage: 92
+              },
+              {
+                id: "SE_COMUNICA_ORALMENTE_G4_02",
+                text: "Desarrolla ideas en torno a un tema, ampliando informaci\xF3n de forma pertinente. Organiza y jerarquiza las ideas, estableciendo diversas relaciones l\xF3gicas entre ellas a trav\xE9s de un variado conjunto de referentes, conectores y otros marcadores textuales, incorporando un vocabulario pertinente y preciso que incluye sin\xF3nimos y t\xE9rminos especializados.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    92
+                  ],
+                  printedPages: [
+                    92
+                  ]
+                },
+                pdfPage: 92,
+                printedPage: 92
+              },
+              {
+                id: "SE_COMUNICA_ORALMENTE_G4_03",
+                text: "Interact\xFAa en diversas situaciones orales, utilizando estrategias discursivas y, decidiendo estrat\xE9gicamente c\xF3mo y en qu\xE9 momento participar para persuadir, contraargumentar y consensuar, utilizando un vocabulario preciso o especializado, y recurriendo a normas y modos de cortes\xEDa seg\xFAn el contexto sociocultural.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    92
+                  ],
+                  printedPages: [
+                    92
+                  ]
+                },
+                pdfPage: 92,
+                printedPage: 92
+              },
+              {
+                id: "SE_COMUNICA_ORALMENTE_G4_04",
+                text: "Obtiene informaci\xF3n expl\xEDcita, relevante y complementaria, compara informaci\xF3n contrapuesta en textos orales que presentan falacias, paradojas, sesgos, ambig\xFCedades, expresiones con sentido figurado, diversos registros y vocabulario preciso y especializado.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    92
+                  ],
+                  printedPages: [
+                    92
+                  ]
+                },
+                pdfPage: 92,
+                printedPage: 92
+              },
+              {
+                id: "SE_COMUNICA_ORALMENTE_G4_05",
+                text: "Infiere informaci\xF3n deduciendo diversas y m\xFAltiples relaciones l\xF3gicas y jer\xE1rquicas en el texto oral, as\xED como caracter\xEDsticas de seres, objetos, hechos y lugares, el significado de palabras en contexto y expresiones con sentido figurado, a partir de informaci\xF3n implicada, ambigua y contrapuesta, presuposiciones y sesgos del texto oral.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    92
+                  ],
+                  printedPages: [
+                    92
+                  ]
+                },
+                pdfPage: 92,
+                printedPage: 92
+              },
+              {
+                id: "SE_COMUNICA_ORALMENTE_G4_06",
+                text: "Interpreta el sentido del texto oral seg\xFAn modos culturales diversos, relacionando recursos verbales, no verbales y paraverbales, considerando diversas estrategias discursivas utilizadas, explicando el tema y prop\xF3sito, clasificando y sintetizando la informaci\xF3n, y elaborando conclusiones sobre lo escuchado.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    92,
+                    93
+                  ],
+                  printedPages: [
+                    92,
+                    93
+                  ]
+                },
+                pdfPage: 92,
+                printedPage: 92
+              },
+              {
+                id: "SE_COMUNICA_ORALMENTE_G4_07",
+                text: "Explica diferentes puntos de vista, falacias, ambig\xFCedades, contraargumentos, diversas figuras ret\xF3ricas, la trama y evoluci\xF3n de personajes, as\xED como representaciones sociales, y las intenciones de sus interlocutores, en relaci\xF3n al sentido global del texto, vincul\xE1ndolo con su experiencia y el contexto sociocultural.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    93
+                  ],
+                  printedPages: [
+                    93
+                  ]
+                },
+                pdfPage: 93,
+                printedPage: 93
+              },
+              {
+                id: "SE_COMUNICA_ORALMENTE_G4_08",
+                text: "Reflexiona y eval\xFAa como hablante y oyente t extos orales del \xE1mbito escolar, social y de medios de comunicaci\xF3n, opinando sobre la adecuaci\xF3n del texto a la situaci\xF3n comunicativa, la eficacia de recursos verbales, no verbales y paraverbales, la coherencia y la cohesi\xF3n entre las ideas, contrastando las diferentes variedades ling\xFC\xEDsticas del pa\xEDs para valorar su diversidad a partir de su experiencia y de los contextos socioculturales en que se desenvuelve.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    93
+                  ],
+                  printedPages: [
+                    93
+                  ]
+                },
+                pdfPage: 93,
+                printedPage: 93
+              },
+              {
+                id: "SE_COMUNICA_ORALMENTE_G4_09",
+                text: "Justifica su posici\xF3n sobre el contenido del texto, la validez de la informaci\xF3n, el prop\xF3sito comunicativo, las estrategias discursivas, las intenciones de los interlocutores y el efecto de lo dicho, emitiendo un juicio cr\xEDtico sobre las representaciones sociales, las relaciones de poder e ideolog\xEDas presentes en los textos.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    93
+                  ],
+                  printedPages: [
+                    93
+                  ]
+                },
+                pdfPage: 93,
+                printedPage: 93
+              }
+            ],
+            "5": [
+              {
+                id: "SE_COMUNICA_ORALMENTE_G5_01",
+                text: "Expresa oralmente ideas y emociones, adecuando su texto oral a sus interlocutores, contexto, tipo textual y g\xE9nero discursivo, de acuerdo al prop\xF3sito comunicativo, usando estrat\xE9gicamente el registro formal e informal, as\xED como recursos no verbales y paraverbales para mantener el inter\xE9s, conmover al p\xFAblico o producir diversos efectos.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    94
+                  ],
+                  printedPages: [
+                    94
+                  ]
+                },
+                pdfPage: 94,
+                printedPage: 94
+              },
+              {
+                id: "SE_COMUNICA_ORALMENTE_G5_02",
+                text: "Desarrolla ideas en torno a un tema, ampliando informaci\xF3n de forma pertinente. Organiza y jerarquiza las ideas, estableciendo diversas relaciones l\xF3gicas entre ellas a trav\xE9s de un variado conjunto de referentes, conectores y otros marcadores textuales, incorporando un vocabulario pertinente y preciso que incluye sin\xF3nimos y t\xE9rminos especializados.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    94
+                  ],
+                  printedPages: [
+                    94
+                  ]
+                },
+                pdfPage: 94,
+                printedPage: 94
+              },
+              {
+                id: "SE_COMUNICA_ORALMENTE_G5_03",
+                text: "Interact\xFAa en diversas situaciones orales, utilizando estrategias discursivas y decidiendo estrat\xE9gicamente c\xF3mo y en qu\xE9 momento participar para persuadir, contraargumentar y consensuar, utilizando un vocabulario preciso o especializado y recurriendo a normas y modos de cortes\xEDa seg\xFAn el contexto sociocultural.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    94
+                  ],
+                  printedPages: [
+                    94
+                  ]
+                },
+                pdfPage: 94,
+                printedPage: 94
+              },
+              {
+                id: "SE_COMUNICA_ORALMENTE_G5_04",
+                text: "Obtiene informaci\xF3n expl\xEDcita, relevante y complementaria, compara informaci\xF3n contrapuesta en textos orales que presentan falacias, paradojas, sesgos, ambig\xFCedades, matices, expresiones con sentido figurado, diversos registros y vocabulario preciso y especializado.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    94
+                  ],
+                  printedPages: [
+                    94
+                  ]
+                },
+                pdfPage: 94,
+                printedPage: 94
+              },
+              {
+                id: "SE_COMUNICA_ORALMENTE_G5_05",
+                text: "Infiere informaci\xF3n deduciendo diversas y m\xFAltiples relaciones l\xF3gicas y jer\xE1rquicas en el texto oral, as\xED como caracter\xEDsticas de seres, objetos, hechos y lugares, el significado de palabras en contexto y expresiones con sentido figurado, a partir de informaci\xF3n implicada, ambigua y contrapuesta, presuposiciones y sesgos del texto oral.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    94
+                  ],
+                  printedPages: [
+                    94
+                  ]
+                },
+                pdfPage: 94,
+                printedPage: 94
+              },
+              {
+                id: "SE_COMUNICA_ORALMENTE_G5_06",
+                text: "Interpreta el sentido del texto oral seg\xFAn modos culturales diversos, relacionando recursos verbales, no verbales y paraverbales, considerando diversas estrategias discursivas utilizadas, explicando el tema y prop\xF3sito, clasificando y sintetizando la informaci\xF3n, y elaborando conclusiones sobre lo escuchado.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    94
+                  ],
+                  printedPages: [
+                    94
+                  ]
+                },
+                pdfPage: 94,
+                printedPage: 94
+              },
+              {
+                id: "SE_COMUNICA_ORALMENTE_G5_07",
+                text: "Explica diferentes puntos de vista, falacias, ambig\xFCedades, paradojas y matices, contraargumentos, diversas figuras ret\xF3ricas, la trama y evoluci\xF3n personajes, los niveles de significado (alegor\xEDas y simbolismos), as\xED como representaciones sociales, y las intenciones de sus interlocutores, en relaci\xF3n al sentido global del texto, vincul\xE1ndolo con su experiencia y el contexto sociocultural.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    94
+                  ],
+                  printedPages: [
+                    94
+                  ]
+                },
+                pdfPage: 94,
+                printedPage: 94
+              },
+              {
+                id: "SE_COMUNICA_ORALMENTE_G5_08",
+                text: "Reflexiona y eval\xFAa como hablante y oyente textos orales del \xE1mbito escolar, social y de medios de comunicaci\xF3n, opinando sobre la adecuaci\xF3n del texto a la situaci\xF3n comunicativa, la eficacia de recursos verbales, no verbales y paraverbales, la coherencia y la cohesi\xF3n entre las ideas, contrastando las diferentes variedades ling\xFC\xEDsticas del pa\xEDs para valorar su diversidad a partir de su experiencia y de los contextos socioculturales en que se desenvuelve.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    94
+                  ],
+                  printedPages: [
+                    94
+                  ]
+                },
+                pdfPage: 94,
+                printedPage: 94
+              },
+              {
+                id: "SE_COMUNICA_ORALMENTE_G5_09",
+                text: "Justifica su posici\xF3n sobre el contenido del texto, la validez de la informaci\xF3n, el prop\xF3sito comunicativo, las estrategias discursivas, los estilos de los hablantes, las representaciones sociales, las intenciones de los interlocutores y el efecto de lo dicho, emitiendo un juicio cr\xEDtico sobre las relaciones de poder e ideolog\xEDas presentes en los textos.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    94
+                  ],
+                  printedPages: [
+                    94
+                  ]
+                },
+                pdfPage: 94,
+                printedPage: 94
+              }
+            ]
           },
           sourceRef: {
-            document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU, 2016 (R.M. N.\xB0 649-2016-MINEDU)",
+            document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
             pdfPages: [
+              88,
+              89,
               90,
               91,
               92,
               93,
-              94,
-              95,
-              96,
-              97,
-              98,
-              99,
-              100,
-              101,
-              102,
-              103,
-              104,
-              105,
-              106,
-              107,
-              108
+              94
+            ],
+            printedPages: [
+              88,
+              89,
+              90,
+              91,
+              92,
+              93,
+              94
             ]
           },
-          verificationStatus: "label-extracted-pending-visual-audit",
-          extractionNotes: "Nombre normalizado en primera pasada OCR; capacidades, est\xE1ndares y desempe\xF1os pendientes de transcripci\xF3n y cotejo visual."
+          verificationStatus: "extracted-from-draft-pdf-text-layer-pending-final-rm649-audit",
+          extractionNotes: "Extra\xEDdo de capa de texto digital del Documento de trabajo (217 pp.). Observaciones de fuente: En este PDF Documento de trabajo, Comunicaci\xF3n aparece en orden Lee (pp. 78\u201382), Escribe (pp. 83\u201387) y Se comunica oralmente (pp. 88\u201394)."
         },
         {
           id: "LEE_DIVERSOS_TEXTOS",
           areaId: "comunicacion",
           areaName: "Comunicaci\xF3n",
-          name: "Lee diversos tipos de textos escritos",
+          name: "Lee diversos tipos de textos escritos en lengua materna",
           cycle: null,
           grades: [
             1,
@@ -48332,50 +53097,567 @@ var init_catalog2 = __esm({
             4,
             5
           ],
-          capacities: [],
+          capacities: [
+            {
+              id: "LEE_DIVERSOS_TEXTOS_CAP_01",
+              name: "Obtiene informaci\xF3n del texto escrito",
+              description: "El estudiante localiza y selecciona informaci\xF3n expl\xEDcita en textos escritos con un prop\xF3sito espec\xEDfico.",
+              sourceRef: {
+                document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                pdfPages: [
+                  78
+                ],
+                printedPages: [
+                  78
+                ]
+              }
+            },
+            {
+              id: "LEE_DIVERSOS_TEXTOS_CAP_02",
+              name: "Infiere e interpreta informaci\xF3n del texto",
+              description: "El estudiante construye el sentido del texto. Para ello, infiere estableciendo diversas relaciones entre la informaci\xF3n expl\xEDcita e impl\xEDcita con el fin de deducir nueva informaci\xF3n y completar los vac\xEDos del texto. A partir de estas inferencias, el estudiante interpreta integrando la informaci\xF3n expl\xEDcita e impl\xEDcita, as\xED como los recursos textuales, para construir el sentido global y profundo del texto, y explicar el prop\xF3sito, el uso est\xE9tico del lenguaje, las intenciones del autor, las ideolog\xEDas de los textos as\xED como su relaci\xF3n con el contexto sociocultural del lector y del texto.",
+              sourceRef: {
+                document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                pdfPages: [
+                  78
+                ],
+                printedPages: [
+                  78
+                ]
+              }
+            },
+            {
+              id: "LEE_DIVERSOS_TEXTOS_CAP_03",
+              name: "Reflexiona y eval\xFAa la forma, el contenido y contexto del texto",
+              description: "Los procesos de reflexi\xF3n y evaluaci\xF3n est\xE1n relacionados porque ambos suponen que el estudiante se distancie de los textos escritos situados en \xE9pocas y lugares distintos, y que son presentados en diferentes soportes y formatos. Reflexionar implica comparar y contrastar aspectos formales y de contenido del texto con la experiencia, el conocimiento formal del lector y diversas fuentes de informaci\xF3n. Evaluar implica analizar y valorar los textos escritos para construir una opini\xF3n personal o un juicio cr\xEDtico sobre aspectos formales, est\xE9ticos, contenidos e ideolog\xEDas de los textos considerando los efectos que producen, la relaci\xF3n con otros textos, y el contexto sociocultural del texto y del lector.",
+              sourceRef: {
+                document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                pdfPages: [
+                  78
+                ],
+                printedPages: [
+                  78
+                ]
+              }
+            }
+          ],
           standardsByCycle: {
-            VI: null,
-            VII: null
+            VI: {
+              description: "Lee diversos tipos de texto con estructuras complejas y vocabulario variado. Integra informaci\xF3n contrapuesta que est\xE1 en distintas partes del texto. Interpreta el texto considerando informaci\xF3n relevante y complementaria para construir su sentido global, vali\xE9ndose de otros textos. Reflexiona sobre formas y contenidos del texto a partir de su conocimiento y experiencia. Eval\xFAa el uso del lenguaje, la intenci\xF3n de los recursos textuales y el efecto del texto en el lector a partir de su conocimiento y del contexto sociocultural.",
+              sourceRef: {
+                document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                pdfPages: [
+                  79
+                ],
+                printedPages: [
+                  79
+                ]
+              },
+              verificationStatus: "extracted-from-pdf-text-layer-draft-documento-de-trabajo",
+              note: "14 Leer, en este nivel, se refiere a la lectura no convencional -la lectura que realizan los ni\xF1os sin haber adquirido el sistema de | escritura alfab\xE9tica-. Es decir, los ni\xF1os que leen \u201Csin saber leer\u201D. Ello es posible dado que los ni\xF1os y las ni\xF1as leen textos por s\xED | mismos a partir de elaborar diversas hip\xF3tesis sobre lo que dicen los textos, relacionando sus conocimientos previos con los | elementos que reconocen en los textos: im\xE1genes, indicios, palabras, letras, entre otros."
+            },
+            VII: {
+              description: "Lee diversos tipos de textos con estructuras complejas, vocabulario variado y especializado. Integra informaci\xF3n contrapuesta y ambigua que est\xE1 en distintas partes del texto. Interpreta el texto considerando informaci\xF3n relevante y de detalle para construir su sentido global, vali\xE9ndose de otros textos y reconociendo distintas posturas y sentidos. Reflexiona sobre formas y contenidos del texto y asume una posici\xF3n sobre las relaciones de poder que este presenta. Eval\xFAa el uso del lenguaje, la validez de la informaci\xF3n, el estilo del texto, la intenci\xF3n de estrategias discursivas y recursos textuales. Explica el efecto del texto en el lector a partir de su conocimiento y del contexto sociocultural en el que fue escrito.",
+              sourceRef: {
+                document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                pdfPages: [
+                  79
+                ],
+                printedPages: [
+                  79
+                ]
+              },
+              verificationStatus: "extracted-from-pdf-text-layer-draft-documento-de-trabajo",
+              note: "14 Leer, en este nivel, se refiere a la lectura no convencional -la lectura que realizan los ni\xF1os sin haber adquirido el sistema de | escritura alfab\xE9tica-. Es decir, los ni\xF1os que leen \u201Csin saber leer\u201D. Ello es posible dado que los ni\xF1os y las ni\xF1as leen textos por s\xED | mismos a partir de elaborar diversas hip\xF3tesis sobre lo que dicen los textos, relacionando sus conocimientos previos con los | elementos que reconocen en los textos: im\xE1genes, indicios, palabras, letras, entre otros."
+            }
           },
           performancesByGrade: {
-            "1": null,
-            "2": null,
-            "3": null,
-            "4": null,
-            "5": null
-          },
-          sourceRef: {
-            document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU, 2016 (R.M. N.\xB0 649-2016-MINEDU)",
-            pdfPages: [
-              90,
-              91,
-              92,
-              93,
-              94,
-              95,
-              96,
-              97,
-              98,
-              99,
-              100,
-              101,
-              102,
-              103,
-              104,
-              105,
-              106,
-              107,
-              108
+            "1": [
+              {
+                id: "LEE_DIVERSOS_TEXTOS_G1_01",
+                text: "Obtiene informaci\xF3n expl\xEDcita, relevante y complementaria, distingui\xE9ndola de otra cercana y semejante, e integra datos que se encuentran en distintas partes del texto, o mediante una lectura intertextual, en diversos tipos de texto de estructura compleja y vocabulario variado.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    80
+                  ],
+                  printedPages: [
+                    80
+                  ]
+                },
+                pdfPage: 80,
+                printedPage: 80
+              },
+              {
+                id: "LEE_DIVERSOS_TEXTOS_G1_02",
+                text: "Infiere informaci\xF3n deduciendo caracter\xEDsticas de seres, objetos, hechos y lugares, el significado de palabras en contexto y expresiones con sentido figurado, as\xED como diversas relaciones l\xF3gicas y jer\xE1rquicas a partir de informaci\xF3n contrapuesta del texto, o mediante una lectura intertextual.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    80
+                  ],
+                  printedPages: [
+                    80
+                  ]
+                },
+                pdfPage: 80,
+                printedPage: 80
+              },
+              {
+                id: "LEE_DIVERSOS_TEXTOS_G1_03",
+                text: "Interpreta el sentido global del texto, explicando el tema, subtemas y prop\xF3sito, el dise\xF1o y la composici\xF3n visual considerando las caracter\xEDsticas de los tipos y g\xE9neros textuales, clasificando y sintetizando la informaci\xF3n, y elaborando conclusiones sobre el texto.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    80
+                  ],
+                  printedPages: [
+                    80
+                  ]
+                },
+                pdfPage: 80,
+                printedPage: 80
+              },
+              {
+                id: "LEE_DIVERSOS_TEXTOS_G1_04",
+                text: "Explica diferentes puntos de vista, motivaciones de personas, personajes, algunas figuras ret\xF3ricas (hip\xE9rboles, ep\xEDtetos, ant\xEDtesis, entre otras), la trama y los estereotipos, en relaci\xF3n al sentido global del texto, vincul\xE1ndolo con su experiencia, sus conocimientos y otros textos le\xEDdos.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    80
+                  ],
+                  printedPages: [
+                    80
+                  ]
+                },
+                pdfPage: 80,
+                printedPage: 80
+              },
+              {
+                id: "LEE_DIVERSOS_TEXTOS_G1_05",
+                text: "Reflexiona y eval\xFAa los textos que lee, opinando acerca del contenido, la organizaci\xF3n textual, el sentido de diversos recursos textuales y la intenci\xF3n del autor, y explicando el efecto del texto en los lectores a partir de su experiencia y de los contextos en que se desenvuelve.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    80
+                  ],
+                  printedPages: [
+                    80
+                  ]
+                },
+                pdfPage: 80,
+                printedPage: 80
+              },
+              {
+                id: "LEE_DIVERSOS_TEXTOS_G1_06",
+                text: "Justifica la elecci\xF3n o recomendaci\xF3n de textos de su preferencia, sustentando su posici\xF3n sobre estereotipos y valores presentes en los textos cuando los comparte con otros, y comparando textos entre s\xED para sistematizar caracter\xEDsticas comunes de tipos textuales y g\xE9neros discursivos.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    80
+                  ],
+                  printedPages: [
+                    80
+                  ]
+                },
+                pdfPage: 80,
+                printedPage: 80
+              }
+            ],
+            "2": [
+              {
+                id: "LEE_DIVERSOS_TEXTOS_G2_01",
+                text: "Obtiene e integra informaci\xF3n contrapuesta que se encuentra en distintas partes del texto, o mediante una lectura intertextual, en diversos tipos de texto de estructura compleja y vocabulario variado.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    80
+                  ],
+                  printedPages: [
+                    80
+                  ]
+                },
+                pdfPage: 80,
+                printedPage: 80
+              },
+              {
+                id: "LEE_DIVERSOS_TEXTOS_G2_02",
+                text: "Infiere informaci\xF3n deduciendo caracter\xEDsticas de seres, objetos, hechos y lugares, el significado de palabras en contexto y expresiones con sentido figurado, as\xED como diversas relaciones l\xF3gicas y jer\xE1rquicas a partir de informaci\xF3n contrapuesta del texto, o mediante una lectura intertextual.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    80
+                  ],
+                  printedPages: [
+                    80
+                  ]
+                },
+                pdfPage: 80,
+                printedPage: 80
+              },
+              {
+                id: "LEE_DIVERSOS_TEXTOS_G2_03",
+                text: "Interpreta el sentido global del texto, explicando el tema, subtemas y prop\xF3sito, el dise\xF1o y la composici\xF3n visual, considerando las caracter\xEDsticas de los tipos y g\xE9neros textuales, clasificando y sintetizando la informaci\xF3n, y elaborando conclusiones sobre el texto.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    80
+                  ],
+                  printedPages: [
+                    80
+                  ]
+                },
+                pdfPage: 80,
+                printedPage: 80
+              },
+              {
+                id: "LEE_DIVERSOS_TEXTOS_G2_04",
+                text: "Explica diferentes puntos de vista, contradicciones, algunas figuras ret\xF3ricas (s\xEDmil, met\xE1fora, aliteraciones, entre otras), la trama, motivaciones y evoluci\xF3n personajes, as\xED como los estereotipos, en relaci\xF3n al sentido global del texto, vincul\xE1ndolos con su experiencia, sus conocimientos y otros textos le\xEDdos.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    80
+                  ],
+                  printedPages: [
+                    80
+                  ]
+                },
+                pdfPage: 80,
+                printedPage: 80
+              },
+              {
+                id: "LEE_DIVERSOS_TEXTOS_G2_05",
+                text: "Reflexiona y eval\xFAa los textos que lee, opinando acerca del contenido, la organizaci\xF3n textual, el sentido de diversos recursos textuales y la intenci\xF3n del autor, explicando los efectos del texto en los lectores a partir de su experiencia y de los contextos en que se desenvuelve.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    80
+                  ],
+                  printedPages: [
+                    80
+                  ]
+                },
+                pdfPage: 80,
+                printedPage: 80
+              },
+              {
+                id: "LEE_DIVERSOS_TEXTOS_G2_06",
+                text: "Justifica la elecci\xF3n o recomendaci\xF3n de textos de su preferencia, sustentando su posici\xF3n sobre estereotipos, creencias, valores presentes en los textos cuando los comparte con otros, y comparando textos entre s\xED para sistematizar caracter\xEDsticas de tipos textuales y g\xE9neros discursivos.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    80
+                  ],
+                  printedPages: [
+                    80
+                  ]
+                },
+                pdfPage: 80,
+                printedPage: 80
+              }
+            ],
+            "3": [
+              {
+                id: "LEE_DIVERSOS_TEXTOS_G3_01",
+                text: "Obtiene e integra informaci\xF3n contrapuesta que se encue ntra en distintas partes del texto, o mediante una lectura intertextual, en diversos tipos de texto de estructura compleja y vocabulario variado y especializado.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    81
+                  ],
+                  printedPages: [
+                    81
+                  ]
+                },
+                pdfPage: 81,
+                printedPage: 81
+              },
+              {
+                id: "LEE_DIVERSOS_TEXTOS_G3_02",
+                text: "Infiere informaci\xF3n deduciendo diversas y m\xFAltiples relaciones l\xF3gicas y jer\xE1rquicas en el texto, as\xED como caracter\xEDsticas de seres, objetos, hechos y lugares, el significado de palabras en contexto y expresiones con sentido figurado, a partir de informaci\xF3n contrapuesta, o mediante una lectura intertextual.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    81
+                  ],
+                  printedPages: [
+                    81
+                  ]
+                },
+                pdfPage: 81,
+                printedPage: 81
+              },
+              {
+                id: "LEE_DIVERSOS_TEXTOS_G3_03",
+                text: "Interpreta el sentido global del texto, explicando el tema, subtemas, prop\xF3sito y estrategias discursivas (ret\xF3rica, dise\xF1o y composici\xF3n, paratextos), considerando las caracter\xEDsticas de los tipos y g\xE9neros textuales, clasificando y sintetizando la informaci\xF3n, y elaborando conclusiones sobre el texto.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    81
+                  ],
+                  printedPages: [
+                    81
+                  ]
+                },
+                pdfPage: 81,
+                printedPage: 81
+              },
+              {
+                id: "LEE_DIVERSOS_TEXTOS_G3_04",
+                text: "Explica diferentes puntos de vista, contradicciones, sesgos, algunas figuras ret\xF3ricas (sinestesia, met\xE1fora, ant\xEDtesis, entre otras), la trama, motivaciones y evoluci\xF3n de personajes, estereotipos, as\xED como el uso de la informaci\xF3n estad\xEDstica, en relaci\xF3n al sentido global del texto, vincul\xE1ndolo con su experiencia, otros textos, lenguajes y contextos.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    81
+                  ],
+                  printedPages: [
+                    81
+                  ]
+                },
+                pdfPage: 81,
+                printedPage: 81
+              },
+              {
+                id: "LEE_DIVERSOS_TEXTOS_G3_05",
+                text: "Reflexiona y eval\xFAa los textos que lee, opinando acerca del contenido, la organizaci\xF3n textual, las estrategias discursivas y la intenci\xF3n del autor, explicando la eficacia de la informaci\xF3n y los efectos del texto en los lectores a partir de su experiencia y de los contextos socioculturales",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    81
+                  ],
+                  printedPages: [
+                    81
+                  ]
+                },
+                pdfPage: 81,
+                printedPage: 81
+              },
+              {
+                id: "LEE_DIVERSOS_TEXTOS_G3_06",
+                text: "Justifica la elecci\xF3n o recomendaci\xF3n de textos de su preferencia, sustentando su posici\xF3n sobre estereotipos, creencias, valores y relaciones de poder presentes en los textos cuando los comparte con otros, y comparando textos entre s\xED para sistematizar caracter\xEDsticas de tipos textuales y g\xE9neros discursivos.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    81
+                  ],
+                  printedPages: [
+                    81
+                  ]
+                },
+                pdfPage: 81,
+                printedPage: 81
+              }
+            ],
+            "4": [
+              {
+                id: "LEE_DIVERSOS_TEXTOS_G4_01",
+                text: "Obtiene e integra informaci\xF3n contrapuesta o ambigua que se encuentra en distintas partes del texto, o mediante una lectura intertextual, de diversos tipos de texto de estructura compleja que contienen sesgos y contradicciones, as\xED como vocabulario variado y especializado.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    81
+                  ],
+                  printedPages: [
+                    81
+                  ]
+                },
+                pdfPage: 81,
+                printedPage: 81
+              },
+              {
+                id: "LEE_DIVERSOS_TEXTOS_G4_02",
+                text: "Infiere informaci\xF3n deduciendo diversas y m\xFAltiples relaciones l\xF3gicas y jer\xE1rquicas en el texto, as\xED como caracter\xEDsticas de seres, objetos, hechos y lugares, el significado de palabras en contexto y expresiones con sentido figurado, a partir de informaci\xF3n contrapuesta o de detalle, o mediante una lectura intertextual.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    81
+                  ],
+                  printedPages: [
+                    81
+                  ]
+                },
+                pdfPage: 81,
+                printedPage: 81
+              },
+              {
+                id: "LEE_DIVERSOS_TEXTOS_G4_03",
+                text: "Interpreta el sentido global del texto, explicando el tema, subtemas, prop\xF3sito y estrategias discursivas (ret\xF3rica, dise\xF1o y composici\xF3n, paratextos), considerando las caracter\xEDsticas de los tipos y g\xE9neros textuales, clasificando y sintetizando la informaci\xF3n, y elaborando conclusiones sobre el texto.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    81
+                  ],
+                  printedPages: [
+                    81
+                  ]
+                },
+                pdfPage: 81,
+                printedPage: 81
+              },
+              {
+                id: "LEE_DIVERSOS_TEXTOS_G4_04",
+                text: "Explica diferentes puntos de vista, sesgos, falacias, ambig\xFCedades, contraargumentos, diversas figuras ret\xF3ricas, la trama y evoluci\xF3n de personajes, el uso de la informaci\xF3n estad\xEDstica, las representaciones sociales y la intenci\xF3n del autor, en relaci\xF3n al sentido global del texto, vincul\xE1ndolo con su experiencia, otros textos, lenguajes y contextos.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    81
+                  ],
+                  printedPages: [
+                    81
+                  ]
+                },
+                pdfPage: 81,
+                printedPage: 81
+              },
+              {
+                id: "LEE_DIVERSOS_TEXTOS_G4_05",
+                text: "Reflexiona y eval\xFAa los textos que lee, opinando acerca del contenido, la organizaci\xF3n textual, las estrategias discursivas, las representaciones sociales y la intenci\xF3n del autor, emitiendo un juicio cr\xEDtico sobre la eficacia de la informaci\xF3n y el estilo del autor, as\xED como los efectos del texto en los lectores a partir de su experiencia y de los contextos socioculturales,",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    81
+                  ],
+                  printedPages: [
+                    81
+                  ]
+                },
+                pdfPage: 81,
+                printedPage: 81
+              },
+              {
+                id: "LEE_DIVERSOS_TEXTOS_G4_06",
+                text: "Justifica la elecci\xF3n o recomendaci\xF3n de textos de su preferencia, sustentando su posici\xF3n sobre las relaciones de poder e ideolog\xEDas de los textos cuando los comparte con otros, y comparando textos entre s\xED para sistematizar caracter\xEDsticas de tipos textuales y g\xE9neros discursivos o de movimientos literarios.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    81
+                  ],
+                  printedPages: [
+                    81
+                  ]
+                },
+                pdfPage: 81,
+                printedPage: 81
+              }
+            ],
+            "5": [
+              {
+                id: "LEE_DIVERSOS_TEXTOS_G5_01",
+                text: "Obtiene e integra informaci\xF3n contrapuesta o ambigua que se encuentra en distintas partes del texto, o mediante una lectura intertextual, de diversos tipos de texto de estructura compleja que contienen falacias, paradojas, matices, as\xED como vocabulario variado y especializado.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    82
+                  ],
+                  printedPages: [
+                    82
+                  ]
+                },
+                pdfPage: 82,
+                printedPage: 82
+              },
+              {
+                id: "LEE_DIVERSOS_TEXTOS_G5_02",
+                text: "Infiere informaci\xF3n deduciendo diversas y m\xFAltiples relaciones l\xF3gicas y jer\xE1rquicas en el texto, as\xED como caracter\xEDsticas de seres, objetos, hechos y lugares, el significado de palabras en contexto y expresiones con sentido figurado, a partir de informaci\xF3n contrapuesta, ambigua y de detalle del texto, o mediante una lectura intertextual.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    82
+                  ],
+                  printedPages: [
+                    82
+                  ]
+                },
+                pdfPage: 82,
+                printedPage: 82
+              },
+              {
+                id: "LEE_DIVERSOS_TEXTOS_G5_03",
+                text: "Interpreta el sentido global del texto, explicando el tema, subtemas, prop\xF3sito y estrategias discursivas (ret\xF3rica, dise\xF1o y composici\xF3n, paratextos), considerando las caracter\xEDsticas de los tipos y g\xE9neros textuales, clasificando y sintetizando la informaci\xF3n, y elaborando conclusiones sobre el texto.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    82
+                  ],
+                  printedPages: [
+                    82
+                  ]
+                },
+                pdfPage: 82,
+                printedPage: 82
+              },
+              {
+                id: "LEE_DIVERSOS_TEXTOS_G5_04",
+                text: "Explica diferentes puntos de vista, sesgos, falacias, ambig\xFCedades, paradojas, matices, contraargumentos, diversas figuras ret\xF3ricas, la trama y evoluci\xF3n de personajes, los niveles de significado (alegor\xEDas y simbolismos), el uso de la informaci\xF3n estad\xEDstica, las representaciones sociales y la intenci\xF3n del autor, en relaci\xF3n al sentido global del texto, vincul\xE1ndolo con su experiencia, otros textos, lenguajes y contextos.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    82
+                  ],
+                  printedPages: [
+                    82
+                  ]
+                },
+                pdfPage: 82,
+                printedPage: 82
+              },
+              {
+                id: "LEE_DIVERSOS_TEXTOS_G5_05",
+                text: "Reflexiona sobre los textos, opinando acerca del contenido, la organizaci\xF3n textual, las estrategias discursivas, las representaciones sociales y la intenci\xF3n del autor, emitiendo un juicio cr\xEDtico sobre la eficacia y validez de la informaci\xF3n, el estilo del autor, as\xED como los efectos del texto en los lectores a partir de su experiencia y de los contextos socioculturales.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    82
+                  ],
+                  printedPages: [
+                    82
+                  ]
+                },
+                pdfPage: 82,
+                printedPage: 82
+              },
+              {
+                id: "LEE_DIVERSOS_TEXTOS_G5_06",
+                text: "Justifica la elecci\xF3n o recomendaci\xF3n de textos de su preferencia, sustentando su posici\xF3n sobre las relaciones de poder e ideolog\xEDas de los textos cuando los comparte con otros, comparando textos entre s\xED para sistematizar caracter\xEDsticas de tipos textuales y g\xE9neros discursivo o de movimientos literarios.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    82
+                  ],
+                  printedPages: [
+                    82
+                  ]
+                },
+                pdfPage: 82,
+                printedPage: 82
+              }
             ]
           },
-          verificationStatus: "label-extracted-pending-visual-audit",
-          extractionNotes: "Nombre normalizado en primera pasada OCR; capacidades, est\xE1ndares y desempe\xF1os pendientes de transcripci\xF3n y cotejo visual."
+          sourceRef: {
+            document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+            pdfPages: [
+              78,
+              79,
+              80,
+              81,
+              82
+            ],
+            printedPages: [
+              78,
+              79,
+              80,
+              81,
+              82
+            ]
+          },
+          verificationStatus: "extracted-from-draft-pdf-text-layer-pending-final-rm649-audit",
+          extractionNotes: "Extra\xEDdo de capa de texto digital del Documento de trabajo (217 pp.)."
         },
         {
           id: "ESCRIBE_DIVERSOS_TEXTOS",
           areaId: "comunicacion",
           areaName: "Comunicaci\xF3n",
-          name: "Escribe diversos tipos de textos",
+          name: "Escribe diversos tipos de textos en lengua materna",
           cycle: null,
           grades: [
             1,
@@ -48384,44 +53666,500 @@ var init_catalog2 = __esm({
             4,
             5
           ],
-          capacities: [],
+          capacities: [
+            {
+              id: "ESCRIBE_DIVERSOS_TEXTOS_CAP_01",
+              name: "Adec\xFAa el texto a la situaci\xF3n comunicativa",
+              description: "El estudiante considera el prop\xF3sito, destinatario, tipo de texto, g\xE9nero discursivo y registro que utilizar\xE1 al escribir los textos, as\xED como los contextos socioculturales que enmarcan la comunicaci\xF3n escrita.",
+              sourceRef: {
+                document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                pdfPages: [
+                  83
+                ],
+                printedPages: [
+                  83
+                ]
+              }
+            },
+            {
+              id: "ESCRIBE_DIVERSOS_TEXTOS_CAP_02",
+              name: "Organiza y desarrolla las ideas de forma coherente y cohesionada",
+              description: "El estudiante ordena l\xF3gicamente las ideas en torno a un tema, ampli\xE1ndolas y complement\xE1ndolas, estableciendo relaciones de cohesi\xF3n entre ellas y utilizando un vocabulario pertinente.",
+              sourceRef: {
+                document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                pdfPages: [
+                  83
+                ],
+                printedPages: [
+                  83
+                ]
+              }
+            },
+            {
+              id: "ESCRIBE_DIVERSOS_TEXTOS_CAP_03",
+              name: "Utiliza convenciones del lenguaje escrito de forma pertinente",
+              description: "El estudiante usa de forma apropiada recursos textuales para garantizar la claridad, el uso est\xE9tico del lenguaje y el sentido del texto escrito.",
+              sourceRef: {
+                document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                pdfPages: [
+                  83
+                ],
+                printedPages: [
+                  83
+                ]
+              }
+            },
+            {
+              id: "ESCRIBE_DIVERSOS_TEXTOS_CAP_04",
+              name: "Reflexiona y eval\xFAa la forma, el contenido y contexto del texto escrito",
+              description: "El estudiante se distancia del texto que ha escrito para revisar de manera permanente el contenido, la coherencia, cohesi\xF3n y adecuaci\xF3n a la situaci\xF3n comunicativa con la finalidad de mejorarlo. Tambi\xE9n implica analizar, comparar y contrastar las caracter\xEDsticas de los usos del lenguaje escrito y sus posibilidades, as\xED como su repercusi\xF3n en otras personas o su relaci\xF3n con otros textos seg\xFAn el contexto sociocultural.",
+              sourceRef: {
+                document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                pdfPages: [
+                  83
+                ],
+                printedPages: [
+                  83
+                ]
+              }
+            }
+          ],
           standardsByCycle: {
-            VI: null,
-            VII: null
+            VI: {
+              description: "Escribe diversos tipos de textos de forma reflexiva. Adec\xFAa su texto al destinatario, prop\xF3sito y el registro a partir de su experiencia previa y de fuentes de informaci\xF3n complementarias. Organiza y desarrolla l\xF3gicamente las ideas en torno a un tema, y las estructura en p\xE1rrafos y subt\xEDtulos de acuerdo a algunos g\xE9neros discursivos. Establece relaciones entre ideas a trav\xE9s del uso adecuado de varios tipos de conectores, referentes y emplea vocabulario variado. Utiliza recursos ortogr\xE1ficos y textuales para separar y aclarar expresiones e ideas, as\xED como diferenciar el significado de las palabras1 con la intenci\xF3n de darle claridad y sentido a su texto. Reflexiona y eval\xFAa de manera permanente la coherencia y cohesi\xF3n de las ideas en el texto que escribe, as\xED como el uso del lenguaje para argumentar, reforzar o sugerir sentidos y producir diversos efectos en el lector seg\xFAn la situaci\xF3n comunicativa.",
+              sourceRef: {
+                document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                pdfPages: [
+                  84
+                ],
+                printedPages: [
+                  84
+                ]
+              },
+              verificationStatus: "extracted-from-pdf-text-layer-draft-documento-de-trabajo",
+              note: "15 Para evaluarla coherencia de un texto, en todos los niveles del mapa, se consideran algunos criterios relacionados a los vicios que los escritores deben evitar: saltos | inesperados de informaci\xF3n, digresiones (a\xF1adir informaci\xF3n no relevante), repetici\xF3n y contradicci\xF3n de ideas, as\xED como vac\xEDos de informaci\xF3n. | 16 La habilidad \u201Cestructura en p\xE1rrafos\u201D alude a la distribuci\xF3n de ideas en textos, como, por ejemplo, cuentos, novelas, ensayos, descripciones, entre otros. Las dem\xE1s | habilidades descritas en el mapa aluden tambi\xE9n a la producci\xF3n de otros tipos de textos, como, por ejemplo, afiches, avisos, organizadores de informaci\xF3n, entre otros. | 17 Se refiere al uso del punto y seguido para expresar expresiones e ideas, y el punto aparte para separar p\xE1rrafos. | 18 Para evaluar la coherencia de un texto, en todos los niveles del mapa, se consideran algunos criterios relacionados a los vicios que los criterios deben evitar: saltos | inesperados de informaci\xF3n, digresiones (a\xF1adir informaci\xF3n no relevante), reiteraci\xF3n y contradicci\xF3n de ideas, as\xED como vac\xEDos de informaci\xF3n. | 19 Escribir, a partir de este nivel, se refiere a la escritura convencional. Se espera que los estudiantes se inicien en esta escritura en el primer grado y la consoliden en el | segundo grado de primaria. | 20 En las capacidades descritas por grado se especifican, algunas de las relaciones entre las ideas que establecen los estudiantes y los conectores que usan al escribir. | 21 Los recursos ortogr\xE1ficos b\xE1sicos considerados para este mapa son: may\xFAsculas en nombres de personas y al inicio de un texto, punto final, dos puntos, comas, vi\xF1etas | o guiones en enumeraciones, y signos de interrogaci\xF3n y admiraci\xF3n (en el III Ciclo se consideran solo los subrayados). | 22 Escribir en este nivel se refiere a la escritura no convencional; es decir, los estudiantes producen textos en los que ponen en juego sus hip\xF3tesis de escritura: hip\xF3tesis | de cantidad (\u201Chace falta un cierto n\xFAmero de caracteres cuando se trata de escribir algo\u201D), hip\xF3tesis de variedad (\u201Cpara poder leer cosas diferentes debe haber una diferencia | objetiva en las escrituras\u201D), hip\xF3tesis sil\xE1bica (\u201Ccada letra vale por una s\xEDlaba\u201D), hip\xF3tesis sil\xE1bico\u2013alfab\xE9tica (\u201Cdescubre que la s\xEDlaba est\xE1 compuesta por varios elementos | menores: a veces escribe las letras correspondientes a la s\xEDlaba y a veces contin\xFAa escribiendo una letra por s\xEDlaba\u201D) e hip\xF3tesis alfab\xE9tica (\u201Ccomprende que cada uno de | los caracteres de la escritura corresponden a valores sonoros menores de la s\xEDlaba, y realiza sistem\xE1ticamente un an\xE1lisis sonoro de los fonemas de las palabras que va a | escribir\u201D) (Ferreiro y Teberosky, 2005)."
+            },
+            VII: {
+              description: "Escribe diversos tipos de textos de forma reflexiva. Adec\xFAa su texto al destinatario, prop\xF3sito y el registro a partir de su experiencia previa, de fuentes de informaci\xF3n complementarias y divergentes, y de su conocimiento del contexto hist\xF3rico y sociocultural. Organiza y desarrolla l\xF3gicamente las ideas en torno a un tema, y las estructura en p\xE1rrafos, cap\xEDtulos o apartados de acuerdo a distintos g\xE9neros discursivos. Establece relaciones entre ideas a trav\xE9s del uso preciso de diversos recursos cohesivos. Emplea vocabulario variado, especializado y preciso, as\xED como una variedad de recursos ortogr\xE1ficos y textuales para darle claridad y sentido a su texto. Reflexiona y eval\xFAa de manera permanente la validez de la informaci\xF3n, la coherencia y cohesi\xF3n de las ideas en el texto que escribe; controla el lenguaje para contraargumentar, reforzar o sugerir sentidos y producir diversos efectos en el lector seg\xFAn la situaci\xF3n comunicativa.",
+              sourceRef: {
+                document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                pdfPages: [
+                  84
+                ],
+                printedPages: [
+                  84
+                ]
+              },
+              verificationStatus: "extracted-from-pdf-text-layer-draft-documento-de-trabajo",
+              note: "15 Para evaluarla coherencia de un texto, en todos los niveles del mapa, se consideran algunos criterios relacionados a los vicios que los escritores deben evitar: saltos | inesperados de informaci\xF3n, digresiones (a\xF1adir informaci\xF3n no relevante), repetici\xF3n y contradicci\xF3n de ideas, as\xED como vac\xEDos de informaci\xF3n. | 16 La habilidad \u201Cestructura en p\xE1rrafos\u201D alude a la distribuci\xF3n de ideas en textos, como, por ejemplo, cuentos, novelas, ensayos, descripciones, entre otros. Las dem\xE1s | habilidades descritas en el mapa aluden tambi\xE9n a la producci\xF3n de otros tipos de textos, como, por ejemplo, afiches, avisos, organizadores de informaci\xF3n, entre otros. | 17 Se refiere al uso del punto y seguido para expresar expresiones e ideas, y el punto aparte para separar p\xE1rrafos. | 18 Para evaluar la coherencia de un texto, en todos los niveles del mapa, se consideran algunos criterios relacionados a los vicios que los criterios deben evitar: saltos | inesperados de informaci\xF3n, digresiones (a\xF1adir informaci\xF3n no relevante), reiteraci\xF3n y contradicci\xF3n de ideas, as\xED como vac\xEDos de informaci\xF3n. | 19 Escribir, a partir de este nivel, se refiere a la escritura convencional. Se espera que los estudiantes se inicien en esta escritura en el primer grado y la consoliden en el | segundo grado de primaria. | 20 En las capacidades descritas por grado se especifican, algunas de las relaciones entre las ideas que establecen los estudiantes y los conectores que usan al escribir. | 21 Los recursos ortogr\xE1ficos b\xE1sicos considerados para este mapa son: may\xFAsculas en nombres de personas y al inicio de un texto, punto final, dos puntos, comas, vi\xF1etas | o guiones en enumeraciones, y signos de interrogaci\xF3n y admiraci\xF3n (en el III Ciclo se consideran solo los subrayados). | 22 Escribir en este nivel se refiere a la escritura no convencional; es decir, los estudiantes producen textos en los que ponen en juego sus hip\xF3tesis de escritura: hip\xF3tesis | de cantidad (\u201Chace falta un cierto n\xFAmero de caracteres cuando se trata de escribir algo\u201D), hip\xF3tesis de variedad (\u201Cpara poder leer cosas diferentes debe haber una diferencia | objetiva en las escrituras\u201D), hip\xF3tesis sil\xE1bica (\u201Ccada letra vale por una s\xEDlaba\u201D), hip\xF3tesis sil\xE1bico\u2013alfab\xE9tica (\u201Cdescubre que la s\xEDlaba est\xE1 compuesta por varios elementos | menores: a veces escribe las letras correspondientes a la s\xEDlaba y a veces contin\xFAa escribiendo una letra por s\xEDlaba\u201D) e hip\xF3tesis alfab\xE9tica (\u201Ccomprende que cada uno de | los caracteres de la escritura corresponden a valores sonoros menores de la s\xEDlaba, y realiza sistem\xE1ticamente un an\xE1lisis sonoro de los fonemas de las palabras que va a | escribir\u201D) (Ferreiro y Teberosky, 2005)."
+            }
           },
           performancesByGrade: {
-            "1": null,
-            "2": null,
-            "3": null,
-            "4": null,
-            "5": null
-          },
-          sourceRef: {
-            document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU, 2016 (R.M. N.\xB0 649-2016-MINEDU)",
-            pdfPages: [
-              90,
-              91,
-              92,
-              93,
-              94,
-              95,
-              96,
-              97,
-              98,
-              99,
-              100,
-              101,
-              102,
-              103,
-              104,
-              105,
-              106,
-              107,
-              108
+            "1": [
+              {
+                id: "ESCRIBE_DIVERSOS_TEXTOS_G1_01",
+                text: "Escribe diversos tipos de textos, adecu\xE1ndose al destinatario tipo textual y a algunas caracter\xEDsticas del g\xE9nero discursivo, de acuerdo al prop\xF3sito comunicativo, distinguiendo el registro formal e informal, seleccionando el formato y soporte, e incorporando un vocabulario pertinente que incluye sin\xF3nimos y diversos t\xE9rminos propios de los campos del saber.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    85
+                  ],
+                  printedPages: [
+                    85
+                  ]
+                },
+                pdfPage: 85,
+                printedPage: 85
+              },
+              {
+                id: "ESCRIBE_DIVERSOS_TEXTOS_G1_02",
+                text: "Desarrolla sus ideas en torno a un tema de acuerdo al prop\xF3sito comunicativo , ampliando la informaci\xF3n de forma pertinente. Organiza y jerarquiza las ideas en p\xE1rrafos y subtemas, estableciendo relaciones l\xF3gicas (en especial, de consecuencia, contraste y comparaci\xF3n) a trav\xE9s de algunos referentes y conectores, y utilizando recursos gramaticales y ortogr\xE1ficos (como la tildaci\xF3n diacr\xEDtica) que contribuyen al sentido de su texto.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    85
+                  ],
+                  printedPages: [
+                    85
+                  ]
+                },
+                pdfPage: 85,
+                printedPage: 85
+              },
+              {
+                id: "ESCRIBE_DIVERSOS_TEXTOS_G1_03",
+                text: "Emplea recursos textuales y figuras ret\xF3ricas (comparaciones e hip\xE9rboles, entre otras) con distintos prop\xF3sitos, como aclarar ideas (ejemplificaciones), reforzar o sugerir sentidos en el texto, as\xED como para caracterizar personas, personajes y escenarios, o para elaborar patrones r\xEDtmicos y versos libres, con el fin de producir efectos en el lector (como el entretenimiento o el suspenso).",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    85
+                  ],
+                  printedPages: [
+                    85
+                  ]
+                },
+                pdfPage: 85,
+                printedPage: 85
+              },
+              {
+                id: "ESCRIBE_DIVERSOS_TEXTOS_G1_04",
+                text: "Reflexiona y eval\xFAa de manera permanente el texto que escribe, revisando si se adec\xFAa a la situaci\xF3n comunicativa, si las ideas son coherentes entre s\xED o se presentan vac\xEDos de informaci\xF3n, as\xED como el uso pertinente de conectores, referentes y vocabulario, adem\xE1s de los recursos ortogr\xE1ficos empleados para mejorar y garantizar el sentido de su texto.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    85
+                  ],
+                  printedPages: [
+                    85
+                  ]
+                },
+                pdfPage: 85,
+                printedPage: 85
+              },
+              {
+                id: "ESCRIBE_DIVERSOS_TEXTOS_G1_05",
+                text: "Emite un juicio sobre el sentido de los recursos formales utilizados y el efecto de su texto en los lectores, sistematizando aspectos gramaticales y ortogr\xE1ficos, caracter\xEDsticas de tipos textuales y g\xE9neros discursivos, as\xED como otras convenciones vinculadas con el lenguaje escrito.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    85
+                  ],
+                  printedPages: [
+                    85
+                  ]
+                },
+                pdfPage: 85,
+                printedPage: 85
+              }
+            ],
+            "2": [
+              {
+                id: "ESCRIBE_DIVERSOS_TEXTOS_G2_01",
+                text: "Escribe diversos tipos de textos, adecu\xE1ndose al destinatario, registro formal e informal, tipo textual y a algunas caracter\xEDsticas del g\xE9nero discursivo, de acuerdo al prop\xF3sito comunicativo, distinguiendo el registro formal e informal, seleccionando el formato y soporte, e incorporando un vocabulario pertinente que incluye sin\xF3nimos y diversos t\xE9rminos propios de los campos del saber.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    85
+                  ],
+                  printedPages: [
+                    85
+                  ]
+                },
+                pdfPage: 85,
+                printedPage: 85
+              },
+              {
+                id: "ESCRIBE_DIVERSOS_TEXTOS_G2_02",
+                text: "Desarrolla sus ideas en torno a un tema de acuerdo al prop\xF3sito comunicativo, ampliando l a informaci\xF3n de forma pertinente. Organiza y jerarquiza las ideas en p\xE1rrafos, subtemas o secciones, estableciendo relaciones l\xF3gicas (en especial, de comparaci\xF3n, simultaneidad y disyunci\xF3n) a trav\xE9s de diversos referentes y conectores, y utilizando recursos gramaticales y ortogr\xE1ficos (como la tildaci\xF3n diacr\xEDtica) que contribuyen al sentido de su texto.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    85
+                  ],
+                  printedPages: [
+                    85
+                  ]
+                },
+                pdfPage: 85,
+                printedPage: 85
+              },
+              {
+                id: "ESCRIBE_DIVERSOS_TEXTOS_G2_03",
+                text: "Emplea algunas estrategias discursivas, recursos textuales y figuras ret\xF3ricas (s\xEDmiles, ep\xEDtetos e hip\xE9rboles, entre otras) con distintos prop\xF3sitos, c omo aclarar ideas (ejemplificaciones), reforzar o sugerir sentidos en el texto, as\xED como para caracterizar personas, personajes y escenarios, o para elaborar patrones r\xEDtmicos y versos libres, con el fin de producir efectos (como el entretenimiento, el suspenso o la persuasi\xF3n).",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    85
+                  ],
+                  printedPages: [
+                    85
+                  ]
+                },
+                pdfPage: 85,
+                printedPage: 85
+              },
+              {
+                id: "ESCRIBE_DIVERSOS_TEXTOS_G2_04",
+                text: "Reflexiona y eval\xFAa de manera permanente el texto que escribe, revisando si se adec\xFAa a la situaci\xF3n comunicativa, si las ideas son coherentes entre s\xED o se presentan vac\xEDos de informaci\xF3n, as\xED como el uso pertinente de conectores, referentes y vocabulario, adem\xE1s de los recursos ortogr\xE1ficos empleados para mejorar y garantizar el sentido de su texto.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    85
+                  ],
+                  printedPages: [
+                    85
+                  ]
+                },
+                pdfPage: 85,
+                printedPage: 85
+              },
+              {
+                id: "ESCRIBE_DIVERSOS_TEXTOS_G2_05",
+                text: "Emite un juicio sobre el sentido de los recursos formales utilizados y el efecto de su texto en los lectores, sistematizando aspectos gramaticales y ortogr\xE1ficos, caracter\xEDsticas de diversos tipos textuales y g\xE9neros discursivos, as\xED como otras convenciones vinculadas con el lenguaje escrito.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    85
+                  ],
+                  printedPages: [
+                    85
+                  ]
+                },
+                pdfPage: 85,
+                printedPage: 85
+              }
+            ],
+            "3": [
+              {
+                id: "ESCRIBE_DIVERSOS_TEXTOS_G3_01",
+                text: "Escribe diversos tipos de textos, adecu\xE1ndose al destinatario, tipo textual y a algunas caracter\xEDsticas del g\xE9nero discursivo, de acuerdo al prop\xF3sito comunicativo, usando estrat\xE9gicamente el registro formal e informal, seleccionando el formato y soporte, incorporando un vocabulario pertinente que incluye sin\xF3nimos y algunos t\xE9rminos especializados.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    86
+                  ],
+                  printedPages: [
+                    86
+                  ]
+                },
+                pdfPage: 86,
+                printedPage: 86
+              },
+              {
+                id: "ESCRIBE_DIVERSOS_TEXTOS_G3_02",
+                text: "Desarrolla sus ideas en torno a un tema de acuerdo al prop\xF3sito comunicativo, ampliando la informaci\xF3n de forma pertinente. Organiza y jerarquiza en p\xE1rrafos, subtemas, secciones, estableciendo relaciones l\xF3gicas (en especial, de comparaci\xF3n, simultaneidad y disyunci\xF3n) a trav\xE9s de diversos referentes, conectores y otros marcadores textuales, y utilizando recursos gramaticales y ortogr\xE1ficos (como la tildaci\xF3n diacr\xEDtica) que contribuyen al sentido de su texto.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    86
+                  ],
+                  printedPages: [
+                    86
+                  ]
+                },
+                pdfPage: 86,
+                printedPage: 86
+              },
+              {
+                id: "ESCRIBE_DIVERSOS_TEXTOS_G3_03",
+                text: "Emplea algunas estrategias discursivas, recursos textuales y figuras ret\xF3ricas (met\xE1foras, ant\xEDtesis, sinestesia, entre otras) con distintos prop\xF3sitos, como aclarar ideas (ejemplificaciones), reforzar o sugerir sentidos en el texto, as\xED como para caracterizar personas, personajes y escenarios, o para elaborar patrones r\xEDtmicos y versos libres, con el fin de producir efectos en el lector (como el suspenso y la persuasi\xF3n).",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    86
+                  ],
+                  printedPages: [
+                    86
+                  ]
+                },
+                pdfPage: 86,
+                printedPage: 86
+              },
+              {
+                id: "ESCRIBE_DIVERSOS_TEXTOS_G3_04",
+                text: "Reflexiona y eval\xFAa de manera permanente el texto que escribe, revisando si se adec\xFAa a la situaci\xF3n comunicativa, si las ideas son coherentes y se relacionan entre s\xED, as\xED como el uso preciso de recursos cohesivos y vocabulario especializado, adem\xE1s de los recursos ortogr\xE1ficos empleados para mejorar y garantizar el sentido de su texto.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    86
+                  ],
+                  printedPages: [
+                    86
+                  ]
+                },
+                pdfPage: 86,
+                printedPage: 86
+              },
+              {
+                id: "ESCRIBE_DIVERSOS_TEXTOS_G3_05",
+                text: "Emite un juicio sobre el modo en que el lenguaje refuerza o sugiere sentidos en su texto y produce efectos en los lectores, sistematizando aspectos formales, gramaticales y ortogr\xE1ficos, caracter\xEDsticas de tipos textuales y g\xE9neros discursivos, as\xED como otras convenciones vinculadas con el lenguaje escrito.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    86
+                  ],
+                  printedPages: [
+                    86
+                  ]
+                },
+                pdfPage: 86,
+                printedPage: 86
+              }
+            ],
+            "4": [
+              {
+                id: "ESCRIBE_DIVERSOS_TEXTOS_G4_01",
+                text: "Escribe diversos tipos de textos, adecu\xE1ndose al destinatario, tipo textual y a diversas caracter\xEDsticas del g\xE9nero discursivo, de acuerdo al prop\xF3sito comunicativo, usando estrat\xE9gicamente el registro formal e informal, seleccionando el formato y soporte, y un vocabulario pertinente y preciso que incluye sin\xF3nimos y t\xE9rminos especializados.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    86
+                  ],
+                  printedPages: [
+                    86
+                  ]
+                },
+                pdfPage: 86,
+                printedPage: 86
+              },
+              {
+                id: "ESCRIBE_DIVERSOS_TEXTOS_G4_02",
+                text: "Desarrolla sus ideas en torno a un tema de acuerdo al prop\xF3sito comunicativo, ampliando la informaci\xF3n de forma pertinente. Organiza y jerarquiza en p\xE1rrafos, cap\xEDtulos, secciones, y estableciendo diversas relaciones l\xF3gicas a trav\xE9s de un conjunto variado de referentes, conectores y otros marcadores textuales, y utilizando recursos gramaticales y ortogr\xE1ficos (como la tildaci\xF3n diacr\xEDtica y los tiempos verbales) que contribuyen al sentido de su texto.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    86
+                  ],
+                  printedPages: [
+                    86
+                  ]
+                },
+                pdfPage: 86,
+                printedPage: 86
+              },
+              {
+                id: "ESCRIBE_DIVERSOS_TEXTOS_G4_03",
+                text: "Emplea diversas estrategias discursivas y figuras ret\xF3ricas con distintos prop\xF3sitos, como contraargumentar, reforzar o sugerir sentidos en el texto, as\xED como para caracterizar personas, personajes y escenarios, o para elaborar patrones r\xEDtmicos y versos libres, con el fin de producir efectos en el lector (como el suspenso y la persuasi\xF3n).",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    86
+                  ],
+                  printedPages: [
+                    86
+                  ]
+                },
+                pdfPage: 86,
+                printedPage: 86
+              },
+              {
+                id: "ESCRIBE_DIVERSOS_TEXTOS_G4_04",
+                text: "Reflexiona y eval\xFAa de manera permanente el texto que escribe, revisando si se adec\xFAa a la situaci\xF3n comunicativa, si las ideas son coherentes y se relacionan entre s\xED, as\xED como el uso preciso de recursos cohesivos y vocabulario especializado, adem\xE1s de los recursos ortogr\xE1ficos empleados para mejorar y garantizar el sentido de su texto.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    86
+                  ],
+                  printedPages: [
+                    86
+                  ]
+                },
+                pdfPage: 86,
+                printedPage: 86
+              },
+              {
+                id: "ESCRIBE_DIVERSOS_TEXTOS_G4_05",
+                text: "Emite un juicio cr\xEDtico sobre el modo en que el lenguaje refuerza o sugiere sentidos en el texto que escribe y produce efectos en los lectores, explicando y sistematizando aspectos formales, gramaticales y ortogr\xE1ficos, caracter\xEDsticas de tipos textuales y g\xE9neros discursivos, as\xED como otras convenciones vinculadas con el lenguaje escrito.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    86
+                  ],
+                  printedPages: [
+                    86
+                  ]
+                },
+                pdfPage: 86,
+                printedPage: 86
+              }
+            ],
+            "5": [
+              {
+                id: "ESCRIBE_DIVERSOS_TEXTOS_G5_01",
+                text: "Escribe diversos tipos de textos, adecu\xE1ndose al destinatario, tipo textual y a diversas caracter\xEDsticas del g\xE9nero discursivo de acuerdo al prop\xF3sito comunicativo, usando estrat\xE9gicamente el registro formal e informal, seleccionando el formato y soporte, y un vocabulario pertinente y preciso que incluye sin\xF3nimos y t\xE9rminos especializados.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    87
+                  ],
+                  printedPages: [
+                    87
+                  ]
+                },
+                pdfPage: 87,
+                printedPage: 87
+              },
+              {
+                id: "ESCRIBE_DIVERSOS_TEXTOS_G5_02",
+                text: "Desarrolla sus ideas en torno a un tema de acuerdo al prop\xF3sito comunicativo, ampliando la informaci\xF3n de forma pertinente. Organiza y jerarquiza en p\xE1rrafos, cap\xEDtulos, secciones, y estableciendo diversas relaciones l\xF3gicas a trav\xE9s de un conjunto variado de referentes, conectores y otros marcadores textuales, y utilizando recursos gramaticales y ortogr\xE1ficos (como la tildaci\xF3n diacr\xEDtica y los tiempos verbales) que contribuyen al sentido de su texto.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    87
+                  ],
+                  printedPages: [
+                    87
+                  ]
+                },
+                pdfPage: 87,
+                printedPage: 87
+              },
+              {
+                id: "ESCRIBE_DIVERSOS_TEXTOS_G5_03",
+                text: "Emplea diversas estrategias discursivas y figuras ret\xF3ricas con distintos prop\xF3sitos, como persuadir, contraargumentar, reforzar o sugerir sentidos en el texto, as\xED como para caracterizar personas, personajes y escenarios, o para elaborar patrones r\xEDtmicos y versos libres, con el fin de producir efectos en el lector (como el suspenso y la verosimilitud).",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    87
+                  ],
+                  printedPages: [
+                    87
+                  ]
+                },
+                pdfPage: 87,
+                printedPage: 87
+              },
+              {
+                id: "ESCRIBE_DIVERSOS_TEXTOS_G5_04",
+                text: "Reflexiona y eval\xFAa de manera permanente el texto que escribe, revisando si se adec\xFAa a la situaci\xF3n comunicativa, si las ideas son coherentes y se relacionan entre s\xED, as\xED como el uso preciso de recursos cohesivos y vocabulario especializado, adem\xE1s de los recursos ortogr\xE1ficos empleados para mejorar y garantizar el sentido de su texto.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    87
+                  ],
+                  printedPages: [
+                    87
+                  ]
+                },
+                pdfPage: 87,
+                printedPage: 87
+              },
+              {
+                id: "ESCRIBE_DIVERSOS_TEXTOS_G5_05",
+                text: "Emite un juicio cr\xEDtico sobre el modo en que el lenguaje refuerza o sugiere sentidos en el texto que escribe y produce efectos en los lectores, explicando y sistematizando aspectos formales, gramaticales y ortogr\xE1ficos, caracter\xEDsticas de tipos textuales y g\xE9neros discursivos, as\xED como otras convenciones vinculadas con el lenguaje escrito.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    87
+                  ],
+                  printedPages: [
+                    87
+                  ]
+                },
+                pdfPage: 87,
+                printedPage: 87
+              }
             ]
           },
-          verificationStatus: "label-extracted-pending-visual-audit",
-          extractionNotes: "Nombre normalizado en primera pasada OCR; capacidades, est\xE1ndares y desempe\xF1os pendientes de transcripci\xF3n y cotejo visual."
+          sourceRef: {
+            document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+            pdfPages: [
+              83,
+              84,
+              85,
+              86,
+              87
+            ],
+            printedPages: [
+              83,
+              84,
+              85,
+              86,
+              87
+            ]
+          },
+          verificationStatus: "extracted-from-draft-pdf-text-layer-pending-final-rm649-audit",
+          extractionNotes: "Extra\xEDdo de capa de texto digital del Documento de trabajo (217 pp.)."
         },
         {
           id: "SE_COMUNICA_ORALMENTE_C2L",
@@ -48436,44 +54174,678 @@ var init_catalog2 = __esm({
             4,
             5
           ],
-          capacities: [],
+          capacities: [
+            {
+              id: "SE_COMUNICA_ORALMENTE_C2L_CAP_01",
+              name: "Obtiene informaci\xF3n del texto oral",
+              description: "El estudiante recupera y extrae informaci\xF3n expl\xEDcita expresada por los interlocutores.",
+              sourceRef: {
+                document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                pdfPages: [
+                  100
+                ],
+                printedPages: [
+                  100
+                ]
+              }
+            },
+            {
+              id: "SE_COMUNICA_ORALMENTE_C2L_CAP_02",
+              name: "Infiere e interpreta informaci\xF3n del texto oral",
+              description: "El estudiante construye el sentido del texto. Para ello, infiere estableciendo diversas relaciones entre la informaci\xF3n expl\xEDcita e impl\xEDcita con el fin de deducir nueva informaci\xF3n y completar los vac\xEDos del texto oral. A partir de estas inferencias, el estudiante interpreta integrando la informaci\xF3n expl\xEDcita e impl\xEDcita, los recursos verbales, no verbales y paraverbales para construir el sentido global y profundo del texto oral, y explicar el prop\xF3sito, el uso est\xE9tico del lenguaje, las intenciones e ideolog\xEDas de los interlocutores, as\xED como su relaci\xF3n con el contexto sociocultural.",
+              sourceRef: {
+                document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                pdfPages: [
+                  100
+                ],
+                printedPages: [
+                  100
+                ]
+              }
+            },
+            {
+              id: "SE_COMUNICA_ORALMENTE_C2L_CAP_03",
+              name: "Adec\xFAa, organiza y desarrolla el texto de forma coherente y cohesionada",
+              description: "El estudiante expresa sus ideas adapt\xE1ndose al prop\xF3sito, destinatario, caracter\xEDsticas del tipo de texto, g\xE9nero discursivo y registro, considerando las normas y modos de cortes\xEDa, as\xED como los contextos socioculturales que enmarcan la comunicaci\xF3n. Asimismo, expresa las ideas en torno a un tema de forma l\xF3gica, relacion\xE1ndolas mediante diversos recursos cohesivos para construir el sentido de distintos tipos de textos y g\xE9neros discursivos.",
+              sourceRef: {
+                document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                pdfPages: [
+                  100
+                ],
+                printedPages: [
+                  100
+                ]
+              }
+            },
+            {
+              id: "SE_COMUNICA_ORALMENTE_C2L_CAP_04",
+              name: "Utiliza recursos no verbales y paraverbales de forma estrat\xE9gica",
+              description: "El estudiante emplea variados recursos no verbales (como gestos o movimientos corporales) o paraverbales (como el tono de la voz o silencios) seg\xFAn la situaci\xF3n comunicativa para enfatizar o matizar significados y producir determinados efectos en los interlocutores.",
+              sourceRef: {
+                document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                pdfPages: [
+                  100
+                ],
+                printedPages: [
+                  100
+                ]
+              }
+            },
+            {
+              id: "SE_COMUNICA_ORALMENTE_C2L_CAP_05",
+              name: "Interact\xFAa estrat\xE9gicamente con distintos interlocutores",
+              description: "El estudiante intercambia los roles de hablante y oyente alternada y din\xE1micamente, participando de forma pertinente, oportuna y relevante para lograr su prop\xF3sito comunicativo.",
+              sourceRef: {
+                document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                pdfPages: [
+                  100
+                ],
+                printedPages: [
+                  100
+                ]
+              }
+            },
+            {
+              id: "SE_COMUNICA_ORALMENTE_C2L_CAP_06",
+              name: "Reflexiona y eval\xFAa la forma, el contenido y c ontexto del texto oral",
+              description: "Los procesos de reflexi\xF3n y evaluaci\xF3n est\xE1n relacionados porque ambos suponen que el estudiante se distancie de los textos orales en los que participa. Para ello, reflexiona como oyente y hablante, que supone distanciarse de los textos orales en que participa de forma presencial o a trav\xE9s de medios audiovisuales, comparando y contrastando aspectos formales y de contenido, con la experiencia, el contexto, el conocimiento formal y diversas fuentes de informaci\xF3n. Asimismo, eval\xFAa, que implica analizar y valorar los textos orales producidos para construir una opini\xF3n personal o un juicio cr\xEDtico sobre sus aspectos formales, contenidos e ideolog\xEDas, y su relaci\xF3n con el contexto sociocultural, considerando los efectos que producen en los interlocutores.",
+              sourceRef: {
+                document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                pdfPages: [
+                  100
+                ],
+                printedPages: [
+                  100
+                ]
+              }
+            }
+          ],
           standardsByCycle: {
-            VI: null,
-            VII: null
+            VI: {
+              description: "Se comunica oralmente mediante diverso s tipos de textos. Infiere el tema e interpreta el prop\xF3sito reconociendo la intenci\xF3n comunicativa del interlocutor. Se expresa adecuando su texto oral a situaciones comunicativas formales e informales; usa vocabulario variado. Organiza y desarrolla sus ideas en torno a un tema incorporando diversas fuentes de informaci\xF3n. Utiliza recursos no verbales y paraverbales en diferentes contextos. Eval\xFAa y opina sobre un texto justificando su posici\xF3n. En un intercambio, participa espont\xE1neamente para contribuir eficazmente al tema.",
+              sourceRef: {
+                document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                pdfPages: [
+                  101
+                ],
+                printedPages: [
+                  101
+                ]
+              },
+              verificationStatus: "extracted-from-pdf-text-layer-draft-documento-de-trabajo",
+              note: "26 Se consider\xF3 a los niveles de dominio de la lengua como insumo para la elaboraci\xF3n de los est\xE1ndares de aprendizaje."
+            },
+            VII: {
+              description: "Se comunica oralmente mediante diversos tipos de textos. Interpreta las intenciones del interlocutor. Se expresa adecu\xE1ndose al prop\xF3sito, a su interlocutor, al g\xE9nero discursivo y a los registros; usa vocabulario especializado. Organiza y desarrolla ideas en torno a un tema y las relaciona mediante recursos cohesivos. Utiliza recursos no verbales y paraverbales para producir efecto en el interlocutor. Reflexiona y eval\xFAa sobre lo que escucha de acuerdo a sus conocimientos del tema y del contexto sociocultural. En un intercambio, participa sustentando sus ideas.",
+              sourceRef: {
+                document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                pdfPages: [
+                  101
+                ],
+                printedPages: [
+                  101
+                ]
+              },
+              verificationStatus: "extracted-from-pdf-text-layer-draft-documento-de-trabajo",
+              note: "26 Se consider\xF3 a los niveles de dominio de la lengua como insumo para la elaboraci\xF3n de los est\xE1ndares de aprendizaje."
+            }
           },
           performancesByGrade: {
-            "1": null,
-            "2": null,
-            "3": null,
-            "4": null,
-            "5": null
-          },
-          sourceRef: {
-            document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU, 2016 (R.M. N.\xB0 649-2016-MINEDU)",
-            pdfPages: [
-              109,
-              110,
-              111,
-              112,
-              113,
-              114,
-              115,
-              116,
-              117,
-              118,
-              119,
-              120,
-              121,
-              122,
-              123,
-              124,
-              125,
-              126,
-              127
+            "1": [
+              {
+                id: "SE_COMUNICA_ORALMENTE_C2L_G1_01",
+                text: "Obtiene informaci\xF3n relevante, el tema central y los subtemas a partir de reconocer secuencias temporales lineales, relaciones de semejanza y diferencia, causa-efecto.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    102
+                  ],
+                  printedPages: [
+                    102
+                  ]
+                },
+                pdfPage: 102,
+                printedPage: 102
+              },
+              {
+                id: "SE_COMUNICA_ORALMENTE_C2L_G1_02",
+                text: "Infiere informaci\xF3n deduciendo caracter\xEDsticas de personas, personajes, animales, objetos, hechos, lugares, relaciones de causa-efecto, prop\xF3sito, tema, tema central y temas secundarios, conclusiones.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    102
+                  ],
+                  printedPages: [
+                    102
+                  ]
+                },
+                pdfPage: 102,
+                printedPage: 102
+              },
+              {
+                id: "SE_COMUNICA_ORALMENTE_C2L_G1_03",
+                text: "Interpreta el sentido y el prop\xF3sito comunicativo del texto oral a partir de su contexto sociocultural considerando los recursos verbales, no verbales y paraverbales.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    102
+                  ],
+                  printedPages: [
+                    102
+                  ]
+                },
+                pdfPage: 102,
+                printedPage: 102
+              },
+              {
+                id: "SE_COMUNICA_ORALMENTE_C2L_G1_04",
+                text: "Reflexiona sobre el texto oral, presentando su posici\xF3n sobre las ideas, prop\xF3sito del texto y la postura de su interlocutor, a partir de su experiencia y los contextos socioculturales de los interlocutores",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    102
+                  ],
+                  printedPages: [
+                    102
+                  ]
+                },
+                pdfPage: 102,
+                printedPage: 102
+              },
+              {
+                id: "SE_COMUNICA_ORALMENTE_C2L_G1_05",
+                text: "Expresa oralmente sus ideas a trav\xE9s de textos orales adecu\xE1ndose a su prop\xF3sito, comunicativo e interlocutores. Incluye en su producci\xF3n oral diversas fuentes de informaci\xF3n, usando un registro formal o informal.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    102
+                  ],
+                  printedPages: [
+                    102
+                  ]
+                },
+                pdfPage: 102,
+                printedPage: 102
+              },
+              {
+                id: "SE_COMUNICA_ORALMENTE_C2L_G1_06",
+                text: "Organiza sus ideas seg\xFAn el tipo y g\xE9nero textual, manteni\xE9ndose dentro del tema, y relacion\xE1ndolas mediante diversos recursos cohesivos (conectores, referentes y marcadore s textuales).",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    102
+                  ],
+                  printedPages: [
+                    102
+                  ]
+                },
+                pdfPage: 102,
+                printedPage: 102
+              },
+              {
+                id: "SE_COMUNICA_ORALMENTE_C2L_G1_07",
+                text: "Interact\xFAa con hablantes nativos de castellano respetando sus puntos de vista y necesidades, los turnos de conversaci\xF3n, agregando informaci\xF3n pertinente y relevante al tema.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    102
+                  ],
+                  printedPages: [
+                    102
+                  ]
+                },
+                pdfPage: 102,
+                printedPage: 102
+              }
+            ],
+            "2": [
+              {
+                id: "SE_COMUNICA_ORALMENTE_C2L_G2_01",
+                text: "Obtiene informaci\xF3n relevante, el tema central y los subtemas a partir de reconocer secuencias temporales lineales, relaciones de semejanza y diferencia, causa-efecto.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    102
+                  ],
+                  printedPages: [
+                    102
+                  ]
+                },
+                pdfPage: 102,
+                printedPage: 102
+              },
+              {
+                id: "SE_COMUNICA_ORALMENTE_C2L_G2_02",
+                text: "Infiere informaci\xF3n deduciendo caracter\xEDsticas de personas, personajes, animales, objetos, hechos, lugares, relaciones de causa-efecto, prop\xF3sito, tema, tema central y temas secundarios, conclusiones.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    102
+                  ],
+                  printedPages: [
+                    102
+                  ]
+                },
+                pdfPage: 102,
+                printedPage: 102
+              },
+              {
+                id: "SE_COMUNICA_ORALMENTE_C2L_G2_03",
+                text: "Interpreta el sentido y el prop\xF3sito comunicativo del texto oral a partir de su contexto sociocultural considerando los recursos verbales, no verbales y paraverbales.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    102
+                  ],
+                  printedPages: [
+                    102
+                  ]
+                },
+                pdfPage: 102,
+                printedPage: 102
+              },
+              {
+                id: "SE_COMUNICA_ORALMENTE_C2L_G2_04",
+                text: "Reflexiona sobre el texto oral, presentando su posici\xF3n sobre las ideas, prop\xF3sito del texto y la postura de su interlocutor, a partir de su experiencia y los contextos socioculturales de los interlocutores",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    102
+                  ],
+                  printedPages: [
+                    102
+                  ]
+                },
+                pdfPage: 102,
+                printedPage: 102
+              },
+              {
+                id: "SE_COMUNICA_ORALMENTE_C2L_G2_05",
+                text: "Expresa oralmente sus ideas a trav\xE9s de textos orales adecu\xE1ndose a su prop\xF3sito, comunicativo e interlocutores. Incluye en su producci\xF3n or al diversas fuentes de informaci\xF3n, usando un registro formal o informal.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    102
+                  ],
+                  printedPages: [
+                    102
+                  ]
+                },
+                pdfPage: 102,
+                printedPage: 102
+              },
+              {
+                id: "SE_COMUNICA_ORALMENTE_C2L_G2_06",
+                text: "Organiza sus ideas seg\xFAn el tipo y g\xE9nero textual, manteni\xE9ndose dentro del tema, y relacion\xE1ndolas mediante diversos recursos cohesivos (conectores, referentes y marcadores textuales).",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    102
+                  ],
+                  printedPages: [
+                    102
+                  ]
+                },
+                pdfPage: 102,
+                printedPage: 102
+              },
+              {
+                id: "SE_COMUNICA_ORALMENTE_C2L_G2_07",
+                text: "Interact\xFAa con hablantes nativos de castellano respetando sus puntos de vista y necesidades, los turnos de conversaci\xF3n, agregando informaci\xF3n pertinente y relevante al tema.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    102
+                  ],
+                  printedPages: [
+                    102
+                  ]
+                },
+                pdfPage: 102,
+                printedPage: 102
+              }
+            ],
+            "3": [
+              {
+                id: "SE_COMUNICA_ORALMENTE_C2L_G3_01",
+                text: "Obtiene informaci\xF3n relevante, complementaria y divergente de un texto oral con vocabulario especializado, reconociendo secuencias temporales lineales y no lineales, relaciones de semejanza y diferencia, de causa-efecto e intenci\xF3n, argumentos y contraargumentos.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    103
+                  ],
+                  printedPages: [
+                    103
+                  ]
+                },
+                pdfPage: 103,
+                printedPage: 103
+              },
+              {
+                id: "SE_COMUNICA_ORALMENTE_C2L_G3_02",
+                text: "Infiere informaci\xF3n deduciendo caracter\xEDsticas de personas, personajes, animales, objetos, hechos, lugares, relaciones de causa -efecto, implicaturas, prop\xF3sito, tema, ideas principales y secundarias, conclusiones.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    103
+                  ],
+                  printedPages: [
+                    103
+                  ]
+                },
+                pdfPage: 103,
+                printedPage: 103
+              },
+              {
+                id: "SE_COMUNICA_ORALMENTE_C2L_G3_03",
+                text: "Interpreta el sentido y el prop\xF3sito comunicativo del texto oral a partir de su contexto sociocultural considerando los recursos verbales, no verbales y paraverbales.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    103
+                  ],
+                  printedPages: [
+                    103
+                  ]
+                },
+                pdfPage: 103,
+                printedPage: 103
+              },
+              {
+                id: "SE_COMUNICA_ORALMENTE_C2L_G3_04",
+                text: "Reflexiona sobre el texto oral, opinando sobre las ideas, prop\xF3sito del texto, la postura de su interlocutor, evaluando la fiabilidad de la informaci\xF3n, las estrategias discursivas, los recursos verbales, (significado de palabras y diversas figuras ret\xF3ricas), no verbales (gestos y expresi\xF3n corporal) y paraverbales (ritmo, entonaci\xF3n, volumen de voz, pausas), la adecuaci\xF3n del texto a la situaci\xF3n comunicativa, a partir de su experiencia, de la relaci\xF3n con otros textos y los contextos socioculturales",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    103
+                  ],
+                  printedPages: [
+                    103
+                  ]
+                },
+                pdfPage: 103,
+                printedPage: 103
+              },
+              {
+                id: "SE_COMUNICA_ORALMENTE_C2L_G3_05",
+                text: "Expresa oralmente sus ideas a trav\xE9s de textos orales adecu\xE1ndose a su prop\xF3sito, comunicativo e interlocutores. Incluye en su producci\xF3n oral diversas fuentes de informaci\xF3n, usando un registro formal o informal.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    103
+                  ],
+                  printedPages: [
+                    103
+                  ]
+                },
+                pdfPage: 103,
+                printedPage: 103
+              },
+              {
+                id: "SE_COMUNICA_ORALMENTE_C2L_G3_06",
+                text: "Organiza sus ideas seg\xFAn el tipo y g\xE9nero textual, manteni\xE9ndose dentro del tema, y relacion\xE1n dolas mediante diversos recursos cohesivos (conectores, referentes y marcadores textuales), utilizando estrategias discursivas de acuerdo al efecto y prop\xF3sito comunicativo.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    103
+                  ],
+                  printedPages: [
+                    103
+                  ]
+                },
+                pdfPage: 103,
+                printedPage: 103
+              },
+              {
+                id: "SE_COMUNICA_ORALMENTE_C2L_G3_07",
+                text: "Interact\xFAa con diversos interlocutores en debates y conversaciones aportando infor maci\xF3n relevante y oportuna, las cuales son desarrolladas en el texto oral. Respeta los puntos de vista y las necesidades de su interlocutor. Respeta los turnos de la conversaci\xF3n.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    103
+                  ],
+                  printedPages: [
+                    103
+                  ]
+                },
+                pdfPage: 103,
+                printedPage: 103
+              }
+            ],
+            "4": [
+              {
+                id: "SE_COMUNICA_ORALMENTE_C2L_G4_01",
+                text: "Obtiene informaci\xF3n relevante, complementaria y divergente de un texto oral con vocabulario especializado, reconociendo secuencias temporales lineales y no lineales, relaciones de semejanza y diferencia, de causa-efecto e intenci\xF3n, argumentos y contraargumentos.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    103
+                  ],
+                  printedPages: [
+                    103
+                  ]
+                },
+                pdfPage: 103,
+                printedPage: 103
+              },
+              {
+                id: "SE_COMUNICA_ORALMENTE_C2L_G4_02",
+                text: "Infiere informaci\xF3n deduciendo caracter\xEDsticas de personas, personajes, animales, objetos, hechos, lugares, relaciones de causa-efecto, implicaturas, prop\xF3sito, tema, ideas principales y secundarias, conclusiones.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    103
+                  ],
+                  printedPages: [
+                    103
+                  ]
+                },
+                pdfPage: 103,
+                printedPage: 103
+              },
+              {
+                id: "SE_COMUNICA_ORALMENTE_C2L_G4_03",
+                text: "Interpreta el sentido y el prop\xF3sito comunicativo del texto oral a partir de su contexto sociocultural considerando los recursos verbales, no verbales y paraverbales.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    103
+                  ],
+                  printedPages: [
+                    103
+                  ]
+                },
+                pdfPage: 103,
+                printedPage: 103
+              },
+              {
+                id: "SE_COMUNICA_ORALMENTE_C2L_G4_04",
+                text: "Reflexiona sobre el texto oral, opinando sobre las ideas, prop\xF3sito del texto, la postura de su interlocutor, evaluando la fiabilidad de la informaci\xF3n, las estrategias discursivas, los recursos verbales, (significado de palabras y diversas figuras ret\xF3ricas), no verbales (gestos y expresi\xF3n corporal) y paraverbales (ritmo, entonaci\xF3n, volumen de voz, pausas), la adecuaci\xF3n del texto a la situaci\xF3n comunicativa, a partir de su experiencia, de la relaci\xF3n con otros textos y los contextos socioculturales",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    103
+                  ],
+                  printedPages: [
+                    103
+                  ]
+                },
+                pdfPage: 103,
+                printedPage: 103
+              },
+              {
+                id: "SE_COMUNICA_ORALMENTE_C2L_G4_05",
+                text: "Expresa oralmente sus ideas a trav\xE9s de textos orales adecu\xE1ndose a su prop\xF3sito, comunicativo e interlocutores. Incluye en su producci\xF3n oral diversas fuentes de informaci\xF3n, usando un registro formal o informal.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    103
+                  ],
+                  printedPages: [
+                    103
+                  ]
+                },
+                pdfPage: 103,
+                printedPage: 103
+              },
+              {
+                id: "SE_COMUNICA_ORALMENTE_C2L_G4_06",
+                text: "Organiza sus ideas seg\xFAn el tipo y g\xE9nero textual, manteni\xE9ndose dentro del tema, y relacion\xE1ndolas mediante diversos recursos cohesivos (conectores, referentes y marcadores textuales), utilizando estrategias discursivas de acuerdo al efecto y prop\xF3sito comunicativo.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    103
+                  ],
+                  printedPages: [
+                    103
+                  ]
+                },
+                pdfPage: 103,
+                printedPage: 103
+              },
+              {
+                id: "SE_COMUNICA_ORALMENTE_C2L_G4_07",
+                text: "Interact\xFAa con diversos interlocutores en debates y conversaciones aportando informaci\xF3n relevante y oportuna, las cuales son desarrolladas en el texto oral. Respeta los puntos de vista y las necesidades de su interlocutor. Respeta los turnos de la conversaci\xF3n para presentar oportunamente su posici\xF3n.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    103
+                  ],
+                  printedPages: [
+                    103
+                  ]
+                },
+                pdfPage: 103,
+                printedPage: 103
+              }
+            ],
+            "5": [
+              {
+                id: "SE_COMUNICA_ORALMENTE_C2L_G5_01",
+                text: "Obtiene informaci\xF3n relevante, complementaria y divergente de un texto oral con vocabulario especializado, reconociendo secuencias temporales lineales y no lineales, relaciones de semejanza y diferencia, de causa-efecto e intenci\xF3n-fin, la postura, tesis, argumentos y contraargumentos.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    104
+                  ],
+                  printedPages: [
+                    104
+                  ]
+                },
+                pdfPage: 104,
+                printedPage: 104
+              },
+              {
+                id: "SE_COMUNICA_ORALMENTE_C2L_G5_02",
+                text: "Infiere informaci\xF3n deduciendo caracter\xEDsticas de personas, personajes, animales, objetos, hechos, lugares, relaciones de causa-efecto, intenci\xF3n-fin, implicaturas, prop\xF3sito, tema, ideas principales y secundarias, conclusiones.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    104
+                  ],
+                  printedPages: [
+                    104
+                  ]
+                },
+                pdfPage: 104,
+                printedPage: 104
+              },
+              {
+                id: "SE_COMUNICA_ORALMENTE_C2L_G5_03",
+                text: "Interpreta el sentido y el prop\xF3sito comunicativo del texto oral a partir de su contexto sociocultural considerando los recursos verbales, no verbales y paraverbales.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    104
+                  ],
+                  printedPages: [
+                    104
+                  ]
+                },
+                pdfPage: 104,
+                printedPage: 104
+              },
+              {
+                id: "SE_COMUNICA_ORALMENTE_C2L_G5_04",
+                text: "Reflexiona sobre el texto oral, opinando sobre las ideas, prop\xF3sito del texto, la postura de su interlocutor, evaluando la fiabilidad de la informaci\xF3n, las estrategias discursivas, los recursos verbales, (significado de palabras y diversas figuras ret\xF3ricas), no verbales (gestos y expresi\xF3n corporal) y paraverbales (ritmo, entonaci\xF3n, volumen de voz, pausas), la adecuaci\xF3n del texto a la situaci\xF3n comun icativa, a partir de su experiencia, de la relaci\xF3n con otros textos y los contextos socioculturales para asumir y justificar una posici\xF3n frente a ideolog\xEDas y relaciones de poder presentes en el texto.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    104
+                  ],
+                  printedPages: [
+                    104
+                  ]
+                },
+                pdfPage: 104,
+                printedPage: 104
+              },
+              {
+                id: "SE_COMUNICA_ORALMENTE_C2L_G5_05",
+                text: "Expresa oralmente sus ideas a trav\xE9s de textos orales adecu\xE1ndose a su prop\xF3sito, comunicativo e interlocutores. Incluye en su producci\xF3n oral diversas fuentes de informaci\xF3n, usando un registro formal o informal.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    104
+                  ],
+                  printedPages: [
+                    104
+                  ]
+                },
+                pdfPage: 104,
+                printedPage: 104
+              },
+              {
+                id: "SE_COMUNICA_ORALMENTE_C2L_G5_06",
+                text: "Organiza sus ideas seg\xFAn el tipo y g\xE9nero textual, manteni\xE9ndose dentro del tema, y relacion\xE1ndolas mediante diversos recursos cohesivos (conectores, referentes y marcadores textuales), utilizando estrategias discursivas de acuerdo al efecto y prop\xF3sito comunicativo.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    104
+                  ],
+                  printedPages: [
+                    104
+                  ]
+                },
+                pdfPage: 104,
+                printedPage: 104
+              },
+              {
+                id: "SE_COMUNICA_ORALMENTE_C2L_G5_07",
+                text: "Interact\xFAa con diversos interlocutores en debates y conversaciones aportando informaci\xF3n relevante y oportuna, las cuales son desarrolladas en el texto oral. Respeta los puntos de vista y las necesidades de su interlocutor. Respeta los turnos de la conversaci\xF3n para contraargumentar la posici\xF3n de sus interlocutores.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    104
+                  ],
+                  printedPages: [
+                    104
+                  ]
+                },
+                pdfPage: 104,
+                printedPage: 104
+              }
             ]
           },
-          verificationStatus: "label-extracted-pending-visual-audit",
-          extractionNotes: "Nombre normalizado en primera pasada OCR; capacidades, est\xE1ndares y desempe\xF1os pendientes de transcripci\xF3n y cotejo visual."
+          sourceRef: {
+            document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+            pdfPages: [
+              100,
+              101,
+              102,
+              103,
+              104
+            ],
+            printedPages: [
+              100,
+              101,
+              102,
+              103,
+              104
+            ]
+          },
+          verificationStatus: "extracted-from-draft-pdf-text-layer-pending-final-rm649-audit",
+          extractionNotes: 'Extra\xEDdo de capa de texto digital del Documento de trabajo (217 pp.). Observaciones de fuente: En p. 102 (2.\xBA grado) la l\xEDnea impresa dice por error "ciclo V" en lugar de "ciclo VI". En este PDF Documento de trabajo, los desempe\xF1os impresos de 1.\xBA y 2.\xBA grado (p. 102) son pr\xE1cticamente id\xE9nticos tal como figuran en la fuente.'
         },
         {
           id: "LEE_DIVERSOS_TEXTOS_C2L",
@@ -48488,44 +54860,334 @@ var init_catalog2 = __esm({
             4,
             5
           ],
-          capacities: [],
+          capacities: [
+            {
+              id: "LEE_DIVERSOS_TEXTOS_C2L_CAP_01",
+              name: "Obtiene informaci\xF3n del texto escrito",
+              description: "El estudiante localiza y selecciona informaci\xF3n expl\xEDcita en textos escritos con un prop\xF3sito espec\xEDfico.",
+              sourceRef: {
+                document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                pdfPages: [
+                  105
+                ],
+                printedPages: [
+                  105
+                ]
+              }
+            },
+            {
+              id: "LEE_DIVERSOS_TEXTOS_C2L_CAP_02",
+              name: "Infiere e interpreta informaci\xF3n del texto",
+              description: "El estudiante construye el sentido del texto. Para ello, infiere estableciendo diversas relaciones entre la informaci\xF3n expl\xEDcita e impl\xEDcita con el fin de deducir nueva informaci\xF3n y completar los vac\xEDos del texto. A partir de estas inferencias, el estudiante interpreta integrando la informaci\xF3n expl\xEDcita e impl\xEDcita, as\xED como los recursos textuales, para construir el sentido global y profundo del texto, y explicar el prop\xF3sito, el uso est\xE9tico del lenguaje, las intenciones del autor, las ideolog\xEDas de los textos as\xED como su relaci\xF3n con el contexto sociocultural del lector y del texto.",
+              sourceRef: {
+                document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                pdfPages: [
+                  105
+                ],
+                printedPages: [
+                  105
+                ]
+              }
+            },
+            {
+              id: "LEE_DIVERSOS_TEXTOS_C2L_CAP_03",
+              name: "Reflexiona y eval\xFAa la forma, el contenido y contexto del texto",
+              description: "Los procesos de reflexi\xF3n y evaluaci\xF3n est\xE1n relacionados porque ambos suponen que el estudiante se distancie de los textos escritos situados en \xE9pocas y lugares distintos, y que son presentados en diferentes soportes y formatos. Reflexionar implica comparar y contrastar aspectos formales y de contenido del texto con la experiencia, el conocimiento formal del lector y diversas fuentes de informaci\xF3n. Evaluar implica analizar y valorar los textos escritos para construir una opini\xF3n personal o un juicio cr\xEDtico sobre aspectos formales, est\xE9ticos, contenidos e ideolog\xEDas de los textos considerando los efectos que producen, la relaci\xF3n con otros textos, y el contexto sociocultural del texto y del lector.",
+              sourceRef: {
+                document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                pdfPages: [
+                  105
+                ],
+                printedPages: [
+                  105
+                ]
+              }
+            }
+          ],
           standardsByCycle: {
-            VI: null,
-            VII: null
+            VI: {
+              description: "Lee textos complejos que tienen vocabulario variado. Relaciona informaci\xF3n ubicada en distintas partes del texto, infiere el prop\xF3sito comunicativo, el tema central y las ideas principales. Interpreta integrando informaci\xF3n para construir el sentido de un texto relacion\xE1ndolo con otros textos y su contexto sociocultural. Explica la intenci\xF3n de elementos formales del texto. Opina sobre sucesos e ideas del texto, y lo relaciona con el contexto sociocultural en el que fue escrito.",
+              sourceRef: {
+                document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                pdfPages: [
+                  106
+                ],
+                printedPages: [
+                  106
+                ]
+              },
+              verificationStatus: "extracted-from-pdf-text-layer-draft-documento-de-trabajo"
+            },
+            VII: {
+              description: "Lee textos complejos que tienen vocabulario var iado y especializado. Interpreta integrando informaci\xF3n para construir el sentido global de un texto contrast\xE1ndolo con otros textos que presentan ideas diferentes y su contexto sociocultural. Eval\xFAa la efectividad del contenido del texto y explica la intenci\xF3n de diversos elementos formales. Reflexiona sobre distintos sucesos e ideas del texto, y lo relaciona con el contexto sociocultural e ideol\xF3gico en el que fue escrito.",
+              sourceRef: {
+                document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                pdfPages: [
+                  106
+                ],
+                printedPages: [
+                  106
+                ]
+              },
+              verificationStatus: "extracted-from-pdf-text-layer-draft-documento-de-trabajo"
+            }
           },
           performancesByGrade: {
-            "1": null,
-            "2": null,
-            "3": null,
-            "4": null,
-            "5": null
-          },
-          sourceRef: {
-            document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU, 2016 (R.M. N.\xB0 649-2016-MINEDU)",
-            pdfPages: [
-              109,
-              110,
-              111,
-              112,
-              113,
-              114,
-              115,
-              116,
-              117,
-              118,
-              119,
-              120,
-              121,
-              122,
-              123,
-              124,
-              125,
-              126,
-              127
+            "1": [
+              {
+                id: "LEE_DIVERSOS_TEXTOS_C2L_G1_01",
+                text: "Relaciona informaci\xF3n en textos continuos y discontinuos, de estructura compleja, temas de diversos campos del saber y en los que predomina el vocabulario variado.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    107
+                  ],
+                  printedPages: [
+                    107
+                  ]
+                },
+                pdfPage: 107,
+                printedPage: 107
+              },
+              {
+                id: "LEE_DIVERSOS_TEXTOS_C2L_G1_02",
+                text: "Interpreta el sentido global del texto y el prop\xF3sito comunicativo relacionando las ideas del texto.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    107
+                  ],
+                  printedPages: [
+                    107
+                  ]
+                },
+                pdfPage: 107,
+                printedPage: 107
+              },
+              {
+                id: "LEE_DIVERSOS_TEXTOS_C2L_G1_03",
+                text: "Reflexiona sobre textos escritos opinando acerca de las ideas, hechos y personajes y los relaciona con su contexto sociocultural, explicando la utilidad de algunos elementos normativos b\xE1sicos de la lengua que favorecen la comprensi\xF3n.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    107
+                  ],
+                  printedPages: [
+                    107
+                  ]
+                },
+                pdfPage: 107,
+                printedPage: 107
+              }
+            ],
+            "2": [
+              {
+                id: "LEE_DIVERSOS_TEXTOS_C2L_G2_01",
+                text: "Relaciona informaci\xF3n en textos continuos y discontinuos, de estructura compleja, temas de diversos campos del saber y en los que predomina el vocabulario variado.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    107
+                  ],
+                  printedPages: [
+                    107
+                  ]
+                },
+                pdfPage: 107,
+                printedPage: 107
+              },
+              {
+                id: "LEE_DIVERSOS_TEXTOS_C2L_G2_02",
+                text: "Interpreta el sentido global del texto y el prop\xF3sito comunicativo relacionando las ideas de los p\xE1rrafos.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    107
+                  ],
+                  printedPages: [
+                    107
+                  ]
+                },
+                pdfPage: 107,
+                printedPage: 107
+              },
+              {
+                id: "LEE_DIVERSOS_TEXTOS_C2L_G2_03",
+                text: "Reflexiona sobre textos escritos opinando acerca de las ideas, hechos y personajes y los relaciona y contrasta con su contexto sociocultural, explicando la utilidad de algunos elementos normativos b\xE1sicos de la lengua que favorecen la comprensi\xF3n.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    107
+                  ],
+                  printedPages: [
+                    107
+                  ]
+                },
+                pdfPage: 107,
+                printedPage: 107
+              }
+            ],
+            "3": [
+              {
+                id: "LEE_DIVERSOS_TEXTOS_C2L_G3_01",
+                text: "Relaciona informaci\xF3n en textos continuos y discontinuos, de estructura compleja, en los que predomina el vocabulario variado y especializado.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    108
+                  ],
+                  printedPages: [
+                    108
+                  ]
+                },
+                pdfPage: 108,
+                printedPage: 108
+              },
+              {
+                id: "LEE_DIVERSOS_TEXTOS_C2L_G3_02",
+                text: "Interpreta el sentido global del texto y los diversos prop\xF3sitos comunicativos a partir de relacionar las ideas expl\xEDcitas e impl\xEDcitas del texto.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    108
+                  ],
+                  printedPages: [
+                    108
+                  ]
+                },
+                pdfPage: 108,
+                printedPage: 108
+              },
+              {
+                id: "LEE_DIVERSOS_TEXTOS_C2L_G3_03",
+                text: "Reflexiona cr\xEDticamente sobre textos escritos opinando acerca de las ideas, hechos, personajes, argumentando su posici\xF3n respecto del texto identificando el contexto social e hist\xF3rico donde se ha produci do. Explica la utilidad de algunos elementos normativos b\xE1sicos de la lengua que favorecen la comprensi\xF3n.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    108
+                  ],
+                  printedPages: [
+                    108
+                  ]
+                },
+                pdfPage: 108,
+                printedPage: 108
+              }
+            ],
+            "4": [
+              {
+                id: "LEE_DIVERSOS_TEXTOS_C2L_G4_01",
+                text: "Relaciona informaci\xF3n en textos continuos y discontinuos, de estructura compleja en los que predomina vocabulario variado y especializado.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    108
+                  ],
+                  printedPages: [
+                    108
+                  ]
+                },
+                pdfPage: 108,
+                printedPage: 108
+              },
+              {
+                id: "LEE_DIVERSOS_TEXTOS_C2L_G4_02",
+                text: "Interpreta el sentido global del texto y los diversos prop\xF3sitos comunicativos a partir de relacionar las ideas expl\xEDcitas e impl\xEDcitas del texto y las contrasta con otras fuentes de informaci\xF3n escritas a fin de plantear su propia posici\xF3n.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    108
+                  ],
+                  printedPages: [
+                    108
+                  ]
+                },
+                pdfPage: 108,
+                printedPage: 108
+              },
+              {
+                id: "LEE_DIVERSOS_TEXTOS_C2L_G4_03",
+                text: "Reflexiona cr\xEDticamente sobre textos escritos opinando acerca de las ideas, hechos, personajes, argumentando su posici\xF3n respecto del texto identificando el contexto social e hist\xF3rico donde se ha producido y los contrasta con otras opiniones. Explica la utilidad de algunos elementos normativos b\xE1sicos de la lengua que favorecen la comprensi\xF3n.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    108
+                  ],
+                  printedPages: [
+                    108
+                  ]
+                },
+                pdfPage: 108,
+                printedPage: 108
+              }
+            ],
+            "5": [
+              {
+                id: "LEE_DIVERSOS_TEXTOS_C2L_G5_01",
+                text: "Relaciona informaci\xF3n en textos continuos y discontinuos, de estructura compleja en los que predomina vocabulario variado y especializado de los diversos campos del saber.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    109
+                  ],
+                  printedPages: [
+                    109
+                  ]
+                },
+                pdfPage: 109,
+                printedPage: 109
+              },
+              {
+                id: "LEE_DIVERSOS_TEXTOS_C2L_G5_02",
+                text: "Interpreta el sentido global del texto y los diversos prop\xF3sitos comunicativos a partir de relacionar las ideas expl\xEDcitas e impl\xEDcitas del texto y las contrasta con otras fuentes de informaci\xF3n escritas a fin de plantear su propia posici\xF3n.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    109
+                  ],
+                  printedPages: [
+                    109
+                  ]
+                },
+                pdfPage: 109,
+                printedPage: 109
+              },
+              {
+                id: "LEE_DIVERSOS_TEXTOS_C2L_G5_03",
+                text: "Reflexiona cr\xEDticamente sobre textos escritos opinando acerca de las ideas, hechos, personajes, argumenta su posici\xF3n respecto del texto identificando el contexto social e hist\xF3rico donde se ha producido y contraargumenta otras opiniones. Explica la utilidad de algunos elementos normativos b\xE1sicos de la lengua que favorecen la comprensi\xF3n.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    109
+                  ],
+                  printedPages: [
+                    109
+                  ]
+                },
+                pdfPage: 109,
+                printedPage: 109
+              }
             ]
           },
-          verificationStatus: "label-extracted-pending-visual-audit",
-          extractionNotes: "Nombre normalizado en primera pasada OCR; capacidades, est\xE1ndares y desempe\xF1os pendientes de transcripci\xF3n y cotejo visual."
+          sourceRef: {
+            document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+            pdfPages: [
+              105,
+              106,
+              107,
+              108,
+              109
+            ],
+            printedPages: [
+              105,
+              106,
+              107,
+              108,
+              109
+            ]
+          },
+          verificationStatus: "extracted-from-draft-pdf-text-layer-pending-final-rm649-audit",
+          extractionNotes: "Extra\xEDdo de capa de texto digital del Documento de trabajo (217 pp.)."
         },
         {
           id: "ESCRIBE_DIVERSOS_TEXTOS_C2L",
@@ -48540,44 +55202,421 @@ var init_catalog2 = __esm({
             4,
             5
           ],
-          capacities: [],
+          capacities: [
+            {
+              id: "ESCRIBE_DIVERSOS_TEXTOS_C2L_CAP_01",
+              name: "Adec\xFAa el texto a la situaci\xF3n comunicativa",
+              description: "El estudiante considera el prop\xF3sito, destinatario, tipo de texto, g\xE9nero discursivo y registro que utilizar\xE1 al escribir los textos, as\xED como los contextos socioculturales que enmarcan la comunicaci\xF3n escrita.",
+              sourceRef: {
+                document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                pdfPages: [
+                  110
+                ],
+                printedPages: [
+                  110
+                ]
+              }
+            },
+            {
+              id: "ESCRIBE_DIVERSOS_TEXTOS_C2L_CAP_02",
+              name: "Organiza y desarrolla las ideas de forma coherente y coh esionada",
+              description: "El estudiante ordena l\xF3gicamente las ideas en torno a un tema, ampli\xE1ndolas y complement\xE1ndolas, estableciendo relaciones de cohesi\xF3n entre ellas y utilizando un vocabulario pertinente.",
+              sourceRef: {
+                document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                pdfPages: [
+                  110
+                ],
+                printedPages: [
+                  110
+                ]
+              }
+            },
+            {
+              id: "ESCRIBE_DIVERSOS_TEXTOS_C2L_CAP_03",
+              name: "Utiliza convenciones del lenguaje escrito de forma pertinente",
+              description: "El estudiante usa de forma apropiada recursos textuales para garantizar la claridad, el uso est\xE9tico del lenguaje y el sentido del texto escrito.",
+              sourceRef: {
+                document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                pdfPages: [
+                  110
+                ],
+                printedPages: [
+                  110
+                ]
+              }
+            },
+            {
+              id: "ESCRIBE_DIVERSOS_TEXTOS_C2L_CAP_04",
+              name: "Reflexiona y eval\xFAa la forma, el contenido y contexto del texto escrito",
+              description: "El estudiante se distancia del texto que ha escrito para revisar de manera permanente el contenido, la coherencia, cohesi\xF3n y adecuaci\xF3n a la situaci\xF3n comunicativa con la finalidad de mejorarlo. Tambi\xE9n implica analizar, comparar y contrastar las caracter\xEDsticas de los usos del lenguaje escrito y sus posibilidades, as\xED como su repercusi\xF3n en otras personas o su relaci\xF3n con otros textos seg\xFAn el contexto sociocultural.",
+              sourceRef: {
+                document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                pdfPages: [
+                  110
+                ],
+                printedPages: [
+                  110
+                ]
+              }
+            }
+          ],
           standardsByCycle: {
-            VI: null,
-            VII: null
+            VI: {
+              description: "Escribe diversos tipos de textos de forma reflexiva sobre temas variados. Adec\xFAa su texto al destinatario, prop\xF3sito y registro, utiliza diversas fuentes de informaci\xF3n complementaria y/o divergente entre s\xED, que provienen de diversos contextos socioculturales. Organiza y desarrolla sus ideas en p\xE1rrafos en torno a diversos temas y usa vocabulario variado y especializado. Relaciona ideas del texto mediante el uso de diversos referentes gramaticales, usando diferentes recursos ortogr\xE1ficos para darle claridad al texto. Reflexiona sobre el contenido del texto, la organizaci\xF3n y el contexto donde se desarrolla, y eval\xFAa comparando su texto con otros textos similares.",
+              sourceRef: {
+                document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                pdfPages: [
+                  111
+                ],
+                printedPages: [
+                  111
+                ]
+              },
+              verificationStatus: "extracted-from-pdf-text-layer-draft-documento-de-trabajo"
+            },
+            VII: {
+              description: "Escribe diversos tipos de textos de forma reflexiva sobre temas variados. Adec\xFAa su texto a su destinatario, prop\xF3sito y registro; utiliza diversas fuentes de informaci\xF3n complementaria y/o divergente entre s\xED, que provienen de diversos contextos socioculturales e hist\xF3ricos. Organiza y desarrolla sus ideas en torno al g\xE9nero discursivo y al tema, usando vocabulario variado y especializado. Relaciona ideas del texto a trav\xE9s del uso de recursos gramaticales y recursos ortogr\xE1ficos para darle claridad y sentido. Reflexiona sobre el contenido del texto, la organizaci\xF3n y el contexto donde se desarrolla, eval\xFAa los usos del lenguaje justificando su posici\xF3n.",
+              sourceRef: {
+                document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                pdfPages: [
+                  111
+                ],
+                printedPages: [
+                  111
+                ]
+              },
+              verificationStatus: "extracted-from-pdf-text-layer-draft-documento-de-trabajo"
+            }
           },
           performancesByGrade: {
-            "1": null,
-            "2": null,
-            "3": null,
-            "4": null,
-            "5": null
+            "1": [
+              {
+                id: "ESCRIBE_DIVERSOS_TEXTOS_C2L_G1_01",
+                text: "Escribe adecuando su texto al destinatario, registro formal e informal y prop\xF3sito comunicativo sobre temas variados, utilizando fuentes de informaci\xF3n opuesta oral o escrita.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    112
+                  ],
+                  printedPages: [
+                    112
+                  ]
+                },
+                pdfPage: 112,
+                printedPage: 112
+              },
+              {
+                id: "ESCRIBE_DIVERSOS_TEXTOS_C2L_G1_02",
+                text: "Desarrolla las ideas del texto mediante el uso de diferentes referentes gramaticales. Organiza su texto en p\xE1rrafos en torno a diversos temas presentando eventualmente alguna digresi\xF3n.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    112
+                  ],
+                  printedPages: [
+                    112
+                  ]
+                },
+                pdfPage: 112,
+                printedPage: 112
+              },
+              {
+                id: "ESCRIBE_DIVERSOS_TEXTOS_C2L_G1_03",
+                text: "Utiliza diferentes recursos ortogr\xE1ficos, expresiones formulaicas, y vocabulario variado para que su texto sea claro.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    112
+                  ],
+                  printedPages: [
+                    112
+                  ]
+                },
+                pdfPage: 112,
+                printedPage: 112
+              },
+              {
+                id: "ESCRIBE_DIVERSOS_TEXTOS_C2L_G1_04",
+                text: "Reflexiona y valora los textos que escribe, analizando el contenido, la organizaci\xF3n y el contexto. Eval\xFAa la efectividad de su texto compar\xE1ndolo con textos similares al suyo.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    112
+                  ],
+                  printedPages: [
+                    112
+                  ]
+                },
+                pdfPage: 112,
+                printedPage: 112
+              }
+            ],
+            "2": [
+              {
+                id: "ESCRIBE_DIVERSOS_TEXTOS_C2L_G2_01",
+                text: "Escribe adecuando su texto al destinatario, registro formal e informal y prop\xF3sito comunicativo sobre temas variados, utilizando fuentes de informaci\xF3n opuesta oral o escrita, que provienen de diversos contextos socioculturales.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    112
+                  ],
+                  printedPages: [
+                    112
+                  ]
+                },
+                pdfPage: 112,
+                printedPage: 112
+              },
+              {
+                id: "ESCRIBE_DIVERSOS_TEXTOS_C2L_G2_02",
+                text: "Desarrolla las ideas del texto mediante el uso de variados referentes gramaticales. Organiza su texto en p\xE1rrafos en torno a diversos temas.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    112
+                  ],
+                  printedPages: [
+                    112
+                  ]
+                },
+                pdfPage: 112,
+                printedPage: 112
+              },
+              {
+                id: "ESCRIBE_DIVERSOS_TEXTOS_C2L_G2_03",
+                text: "Utiliza diferentes recursos ortogr\xE1ficos, expresiones formulaicas, y vocabulario variado y especializado para que su texto sea claro.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    112
+                  ],
+                  printedPages: [
+                    112
+                  ]
+                },
+                pdfPage: 112,
+                printedPage: 112
+              },
+              {
+                id: "ESCRIBE_DIVERSOS_TEXTOS_C2L_G2_04",
+                text: "Reflexiona y valora los textos que escribe, analizando el contenido, la organizaci\xF3n y el contexto donde se desenvuelve. Eval\xFAa la efectividad de su texto compar\xE1ndolo con textos similares al suyo.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    112
+                  ],
+                  printedPages: [
+                    112
+                  ]
+                },
+                pdfPage: 112,
+                printedPage: 112
+              }
+            ],
+            "3": [
+              {
+                id: "ESCRIBE_DIVERSOS_TEXTOS_C2L_G3_01",
+                text: "Escribe adecuando su texto al destinatario, registro formal e informal y prop\xF3sito comunicativo sobre temas variados, utilizando diversas fuentes de informaci\xF3n opuesta tanto oral como escrita, que provienen de diversos contextos socioculturales.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    113
+                  ],
+                  printedPages: [
+                    113
+                  ]
+                },
+                pdfPage: 113,
+                printedPage: 113
+              },
+              {
+                id: "ESCRIBE_DIVERSOS_TEXTOS_C2L_G3_02",
+                text: "Desarrolla las ideas del texto en torno al g\xE9nero discursivo. Organiza su texto en p\xE1rrafos en torno a diversos temas.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    113
+                  ],
+                  printedPages: [
+                    113
+                  ]
+                },
+                pdfPage: 113,
+                printedPage: 113
+              },
+              {
+                id: "ESCRIBE_DIVERSOS_TEXTOS_C2L_G3_03",
+                text: "Utiliza diferentes recursos ortogr\xE1ficos y diversas expresiones formulaicas para que su texto sea claro.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    113
+                  ],
+                  printedPages: [
+                    113
+                  ]
+                },
+                pdfPage: 113,
+                printedPage: 113
+              },
+              {
+                id: "ESCRIBE_DIVERSOS_TEXTOS_C2L_G3_04",
+                text: "Reflexiona y valora los textos que escribe, analizando el contenido, la organizaci\xF3n y el contexto donde se desenvuelve. Eval\xFAa la efectividad de su texto compar\xE1ndolo con textos similares al suyo.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    113
+                  ],
+                  printedPages: [
+                    113
+                  ]
+                },
+                pdfPage: 113,
+                printedPage: 113
+              }
+            ],
+            "4": [
+              {
+                id: "ESCRIBE_DIVERSOS_TEXTOS_C2L_G4_01",
+                text: "Escribe adecuando su texto al destinatario, registro formal e informal y prop\xF3sito comunicativo sobre temas variados, utilizando estrat\xE9gicamen te diversas fuentes de informaci\xF3n opuesta tanto oral como escrita, que provienen de diversos contextos socioculturales.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    113
+                  ],
+                  printedPages: [
+                    113
+                  ]
+                },
+                pdfPage: 113,
+                printedPage: 113
+              },
+              {
+                id: "ESCRIBE_DIVERSOS_TEXTOS_C2L_G4_02",
+                text: "Desarrolla las ideas del texto en torno al g\xE9nero discursivo. Organiza su texto en p\xE1rrafos en torno a diversos temas.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    113
+                  ],
+                  printedPages: [
+                    113
+                  ]
+                },
+                pdfPage: 113,
+                printedPage: 113
+              },
+              {
+                id: "ESCRIBE_DIVERSOS_TEXTOS_C2L_G4_03",
+                text: "Utiliza diferen tes recursos ortogr\xE1ficos y diversas expresiones formulaicas para que su texto sea claro.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    113
+                  ],
+                  printedPages: [
+                    113
+                  ]
+                },
+                pdfPage: 113,
+                printedPage: 113
+              },
+              {
+                id: "ESCRIBE_DIVERSOS_TEXTOS_C2L_G4_04",
+                text: "Reflexiona y valora los textos que escribe, analizando el contenido, la organizaci\xF3n y el contexto donde se desenvuelve. Eval\xFAa los usos del lenguaje y explica su posici\xF3n de lo escrito.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    113
+                  ],
+                  printedPages: [
+                    113
+                  ]
+                },
+                pdfPage: 113,
+                printedPage: 113
+              }
+            ],
+            "5": [
+              {
+                id: "ESCRIBE_DIVERSOS_TEXTOS_C2L_G5_01",
+                text: "Escribe adecuando su texto al destinatario, registro formal e informal y prop\xF3sito comunicativo sobre temas variados, utilizando estrat\xE9gicamente diversas fuentes de informaci\xF3n opuesta tanto oral como escrita, que provienen de diversos contextos socioculturales e hist\xF3ricos.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    113
+                  ],
+                  printedPages: [
+                    113
+                  ]
+                },
+                pdfPage: 113,
+                printedPage: 113
+              },
+              {
+                id: "ESCRIBE_DIVERSOS_TEXTOS_C2L_G5_02",
+                text: "Desarrolla las ideas del texto en torno al tema y g\xE9nero discursivo. Organiza su texto en p\xE1rrafos en torno a diversos temas.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    113
+                  ],
+                  printedPages: [
+                    113
+                  ]
+                },
+                pdfPage: 113,
+                printedPage: 113
+              },
+              {
+                id: "ESCRIBE_DIVERSOS_TEXTOS_C2L_G5_03",
+                text: "Utiliza diferentes recursos gramaticales y ortogr\xE1ficos para darle claridad y sentido al texto que escribe.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    113
+                  ],
+                  printedPages: [
+                    113
+                  ]
+                },
+                pdfPage: 113,
+                printedPage: 113
+              },
+              {
+                id: "ESCRIBE_DIVERSOS_TEXTOS_C2L_G5_04",
+                text: "Reflexiona y valora los textos que escribe, analizando el contenido, la organizaci\xF3n y el contexto donde se desenvuelve. Eval\xFAa los usos del lenguaje y explica su posici\xF3n de lo escrito.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    113
+                  ],
+                  printedPages: [
+                    113
+                  ]
+                },
+                pdfPage: 113,
+                printedPage: 113
+              }
+            ]
           },
           sourceRef: {
-            document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU, 2016 (R.M. N.\xB0 649-2016-MINEDU)",
+            document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
             pdfPages: [
-              109,
               110,
               111,
               112,
-              113,
-              114,
-              115,
-              116,
-              117,
-              118,
-              119,
-              120,
-              121,
-              122,
-              123,
-              124,
-              125,
-              126,
-              127
+              113
+            ],
+            printedPages: [
+              110,
+              111,
+              112,
+              113
             ]
           },
-          verificationStatus: "label-extracted-pending-visual-audit",
-          extractionNotes: "Nombre normalizado en primera pasada OCR; capacidades, est\xE1ndares y desempe\xF1os pendientes de transcripci\xF3n y cotejo visual."
+          verificationStatus: "extracted-from-draft-pdf-text-layer-pending-final-rm649-audit",
+          extractionNotes: "Extra\xEDdo de capa de texto digital del Documento de trabajo (217 pp.)."
         },
         {
           id: "SE_COMUNICA_ORALMENTE_INGLES",
@@ -48592,44 +55631,613 @@ var init_catalog2 = __esm({
             4,
             5
           ],
-          capacities: [],
+          capacities: [
+            {
+              id: "SE_COMUNICA_ORALMENTE_INGLES_CAP_01",
+              name: "Obtiene informaci\xF3n del texto oral en ingl\xE9s",
+              description: "El estudiante recupera y extrae informaci\xF3n expl\xEDcita expresada por los interlocutores.",
+              sourceRef: {
+                document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                pdfPages: [
+                  119
+                ],
+                printedPages: [
+                  119
+                ]
+              }
+            },
+            {
+              id: "SE_COMUNICA_ORALMENTE_INGLES_CAP_02",
+              name: "Infiere e interpreta informaci\xF3n del texto oral en ingl\xE9s",
+              description: "El estudiante construye el sentido del texto. Para ello, infiere estableciendo diversas relaciones entre la informaci\xF3n expl\xEDcita e impl\xEDcita con el fin de deducir nueva informaci\xF3n y completar los vac\xEDos del texto oral. A partir de estas inferencias, el estudiante interpreta integrando la informaci\xF3n expl\xEDcita e impl\xEDcita, los recursos verbales, no verbales y paraverbales para construir el sentido global y profundo del texto oral, y explicar el prop\xF3sito, el uso est\xE9tico del lenguaje, las intenciones e ideolog\xEDas de los interlocutores, as\xED como su relaci\xF3n con el contexto sociocultural.",
+              sourceRef: {
+                document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                pdfPages: [
+                  119
+                ],
+                printedPages: [
+                  119
+                ]
+              }
+            },
+            {
+              id: "SE_COMUNICA_ORALMENTE_INGLES_CAP_03",
+              name: "Adec\xFAa, organiza y desarrolla el texto en ingl\xE9s de forma coherente y cohesionada",
+              description: "El estudiante expresa sus ideas adapt\xE1ndose al prop\xF3sito, destinatario, caracter\xEDsticas del tipo de texto, g\xE9nero discursivo y registro, considerando las normas y modos de cortes\xEDa, as\xED como los contextos socioculturales que enmarcan la comunicaci\xF3n. Asimismo, expresa las ideas en torno a un tema de forma l\xF3gica, relacion\xE1ndolas mediante diversos recursos cohesivos para construir el sentido de distintos tipos de textos y g\xE9neros discursivos.",
+              sourceRef: {
+                document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                pdfPages: [
+                  119
+                ],
+                printedPages: [
+                  119
+                ]
+              }
+            },
+            {
+              id: "SE_COMUNICA_ORALMENTE_INGLES_CAP_04",
+              name: "Utiliza recursos no verbales y paraverbales de forma estrat\xE9gica",
+              description: "El estudiante emplea variados recursos no verbales (como gestos o movimientos corporales) o paraverbales (como el tono de la voz o silencios) seg\xFAn la situaci\xF3n comunicativa para enfatizar o matizar significados y producir determinados efectos en los interlocutores.",
+              sourceRef: {
+                document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                pdfPages: [
+                  119
+                ],
+                printedPages: [
+                  119
+                ]
+              }
+            },
+            {
+              id: "SE_COMUNICA_ORALMENTE_INGLES_CAP_05",
+              name: "Interact\xFAa estrat\xE9gicamente en ingl\xE9s con distintos interlocutores",
+              description: "El estudiante intercambia los roles de hablante y oyente alternada y din\xE1micamente, participando de forma pertinente, oportuna y relevante para lograr su prop\xF3sito comunicativo.",
+              sourceRef: {
+                document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                pdfPages: [
+                  119
+                ],
+                printedPages: [
+                  119
+                ]
+              }
+            },
+            {
+              id: "SE_COMUNICA_ORALMENTE_INGLES_CAP_06",
+              name: "Reflexiona y eval\xFAa la forma, el contenido y contexto del texto oral en ingl\xE9s",
+              description: "Los procesos de reflexi\xF3n y evaluaci\xF3n est\xE1n relacionados porque ambos suponen que el estudiante se distancie de los textos orales en los que participa. Para ello, reflexiona como oyente y hablante, que supone distanciarse de los textos orales en que participa de forma presencial o a trav\xE9s de medios audiovisuales, comparando y contrastando aspectos formales y de contenido, con la experiencia, el contexto, el conocimiento formal y diversas fuentes de informaci\xF3n. Asimismo, eval\xFAa, que implica analizar y valorar los textos orales producidos para construir una opini\xF3n personal o un juicio cr\xEDtico sobre sus aspectos formales, contenidos e ideolog\xEDas, y su relaci\xF3n con el contexto sociocultural, considerando los efectos que producen en los interlocutores.",
+              sourceRef: {
+                document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                pdfPages: [
+                  119
+                ],
+                printedPages: [
+                  119
+                ]
+              }
+            }
+          ],
           standardsByCycle: {
-            VI: null,
-            VII: null
+            VI: {
+              description: "Se comunica oralmente media nte diversos tipos de textos en ingl\xE9s. Infiere el tema, prop\xF3sito, hechos y conclusiones a partir de informaci\xF3n expl\xEDcita e interpreta la intenci\xF3n del interlocutor. Se expresa adecuando el texto a situaciones comunicativas cotidianas usando pronunciaci\xF3 n y entonaci\xF3n adecuada 27; organiza y desarrolla ideas en torno a un tema central haciendo uso de algunos conectores coordinados y subordinados incluyendo vocabulario cotidiano y construcciones gramaticales determinadas y pertinentes. Utiliza recursos no verbales y para-verbales para dar \xE9nfasis a su texto. Opina sobre lo escuchado haciendo uso de sus conocimientos del tema. En un intercambio, participa formulando y respondiendo preguntas sobre actividades diarias, eventos pasados y temas de inter\xE9s personal.",
+              sourceRef: {
+                document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                pdfPages: [
+                  120
+                ],
+                printedPages: [
+                  120
+                ]
+              },
+              verificationStatus: "extracted-from-pdf-text-layer-draft-documento-de-trabajo",
+              note: "Pronunciaci\xF3n y entonaci\xF3n adecuadas seg\xFAn el nivel en que se encuentran. | Palabras y frases"
+            },
+            VII: {
+              description: "Se comunica oralmente mediante diversos tipos de textos en ingl\xE9s. Infiere el tema, prop\xF3sito, hechos y conclusiones a partir de informaci\xF3n impl\xEDcita y expl\xEDcita e interpreta la intenci\xF3n del interlocutor. Se expresa adecuando el texto a situaciones comunicativas formales e informales usando pronunciaci\xF3n y entonaci\xF3n inteligible; organiza y desarrolla ideas en torno a un tema y las relaciona haciendo uso de algunos recursos cohesivos, vocabulario variado y construcciones gramaticales determinadas y pertinentes. Utiliza recursos no verbales y para-verbales para garantizar la pertinencia del mensaje. Reflexiona y eval\xFAa sobre lo escuchado haciendo uso de sus conocimientos sobre el tema. En un intercambio, partici pa formulando y respondiendo preguntas sobre temas que le son conocidos o habituales y eval\xFAa las respuestas escuchadas para dar sus aportes tomando en cuenta los puntos de vista de otros.",
+              sourceRef: {
+                document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                pdfPages: [
+                  120
+                ],
+                printedPages: [
+                  120
+                ]
+              },
+              verificationStatus: "extracted-from-pdf-text-layer-draft-documento-de-trabajo",
+              note: "Pronunciaci\xF3n y entonaci\xF3n adecuadas seg\xFAn el nivel en que se encuentran. | Palabras y frases"
+            }
           },
           performancesByGrade: {
-            "1": null,
-            "2": null,
-            "3": null,
-            "4": null,
-            "5": null
-          },
-          sourceRef: {
-            document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU, 2016 (R.M. N.\xB0 649-2016-MINEDU)",
-            pdfPages: [
-              128,
-              129,
-              130,
-              131,
-              132,
-              133,
-              134,
-              135,
-              136,
-              137,
-              138,
-              139,
-              140,
-              141,
-              142,
-              143,
-              144,
-              145,
-              146
+            "1": [
+              {
+                id: "SE_COMUNICA_ORALMENTE_INGLES_G1_01",
+                text: "Obtiene informaci\xF3n expl\xEDcita y relevante en textos orales en ingl\xE9s, con vocabulario cotidiano reconociendo el prop\xF3sito comunicativo participando como oyente activo y apoy\xE1ndose en el contexto.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    121
+                  ],
+                  printedPages: [
+                    121
+                  ]
+                },
+                pdfPage: 121,
+                printedPage: 121
+              },
+              {
+                id: "SE_COMUNICA_ORALMENTE_INGLES_G1_02",
+                text: "Infiere informaci\xF3n en ingl\xE9s deduciendo caracter\xEDsticas de personas, animales, objetos, lugares y hechos, el significado de palabras, frases y expresiones dentro de un contexto, as\xED como relaciones l\xF3gicas (semejanza y diferencia) y jer\xE1rquicas (ideas principales y complementarias) en textos orales e interpreta el sentido del texto oral apoy\xE1ndose en recursos verbales, no verbales y para-verbales del emisor.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    121
+                  ],
+                  printedPages: [
+                    121
+                  ]
+                },
+                pdfPage: 121,
+                printedPage: 121
+              },
+              {
+                id: "SE_COMUNICA_ORALMENTE_INGLES_G1_03",
+                text: "Expresa oralmente sus ideas y opiniones en ingl\xE9s sobre seres, objetos, hechos, lugares, en textos orales acerca de informaci\xF3n personal, preferencias alimenticias, eventos presentes y futuros, adecu\xE1ndose a sus interlocutores y contexto utilizando recursos no verbales y para-verbales para enfatizar la informaci\xF3n y mantener el inter\xE9s.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    121
+                  ],
+                  printedPages: [
+                    121
+                  ]
+                },
+                pdfPage: 121,
+                printedPage: 121
+              },
+              {
+                id: "SE_COMUNICA_ORALMENTE_INGLES_G1_04",
+                text: "Desarrolla ideas en torno a un tema ampliando informaci\xF3n de forma pertinente. Organiza las ideas con coherencia, cohesi\xF3n y fluidez a su nivel, estableciendo relaciones l\xF3gicas entre ellas (en especial de adici\xF3n, contraste, secuencia, causa, consecuencia) a trav\xE9s de conectores e incorporando vocabulario cotidiano y construcciones gramaticales determinadas mediante el uso de oraciones de media na complejidad.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    121
+                  ],
+                  printedPages: [
+                    121
+                  ]
+                },
+                pdfPage: 121,
+                printedPage: 121
+              },
+              {
+                id: "SE_COMUNICA_ORALMENTE_INGLES_G1_05",
+                text: "Interact\xFAa en diversas situaciones orales con otras personas en ingl\xE9s formulando y respondiendo preguntas, haciendo algunos comentarios, explicando y complementando ideas adaptando sus respuestas a los puntos de vista del interlocutor utilizando vocabulario cotidiano y pronunciaci\xF3n y entonaci\xF3n adecuada.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    122
+                  ],
+                  printedPages: [
+                    122
+                  ]
+                },
+                pdfPage: 122,
+                printedPage: 122
+              },
+              {
+                id: "SE_COMUNICA_ORALMENTE_INGLES_G1_06",
+                text: "Reflexiona sobre el texto oral que escucha en ingl\xE9s, opinando sobre personas, animales, objetos, lugares, secuencias temporales, prop\xF3sito comunicativo y relaciones de semejanza, diferenc ia y conclusiones relacionando la informaci\xF3n con sus conocimientos del tema.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    122
+                  ],
+                  printedPages: [
+                    122
+                  ]
+                },
+                pdfPage: 122,
+                printedPage: 122
+              }
+            ],
+            "2": [
+              {
+                id: "SE_COMUNICA_ORALMENTE_INGLES_G2_01",
+                text: "Obtiene informaci\xF3n expl\xEDcita y relevante en textos orales en ingl\xE9s, con vocabulario cotidiano que incluye algunos sin\xF3nimos reconociendo el prop\xF3sito comunicativo, participando como oyente activo y apoy\xE1ndose en el contexto.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    121
+                  ],
+                  printedPages: [
+                    121
+                  ]
+                },
+                pdfPage: 121,
+                printedPage: 121
+              },
+              {
+                id: "SE_COMUNICA_ORALMENTE_INGLES_G2_02",
+                text: "Infiere informaci\xF3n en ingl\xE9s, deduciendo caracter\xEDsticas de personas, animales, objetos, lugares y hechos, el significado de palabras, frases y expresiones en contexto, as\xED como secuencias temporales, relaciones de semejanza - diferencia deduciendo el tema central y conclusiones en textos orales e interpreta el sentido del texto oral apoy\xE1ndose en recursos verbales, no verbales y para- verbales del emisor.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    121
+                  ],
+                  printedPages: [
+                    121
+                  ]
+                },
+                pdfPage: 121,
+                printedPage: 121
+              },
+              {
+                id: "SE_COMUNICA_ORALMENTE_INGLES_G2_03",
+                text: "Expresa oralmente sus ideas y opiniones en ingl\xE9s sobre informaci\xF3n personal instrucciones, h\xE1bitos alimenticios, obligaciones, planes e intereses, eventos pasados, eventos futuros, y comparaciones adecu\xE1ndose a sus interlocutores y contexto utilizando recursos no verbales y para-verbales para enfatizar la informaci\xF3n y mantener el inter\xE9s.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    121
+                  ],
+                  printedPages: [
+                    121
+                  ]
+                },
+                pdfPage: 121,
+                printedPage: 121
+              },
+              {
+                id: "SE_COMUNICA_ORALMENTE_INGLES_G2_04",
+                text: "Desarrolla ideas en torno a un tema ampliando informaci\xF3n de forma pertinente. Organiza y jerarquiza ideas con coherencia, cohesi\xF3n y fluidez a su nivel, estableciendo relaciones l\xF3gicas entre ellas (en especial de contraste, secuencia, causa, consecuencia, comparaci\xF3n) a trav\xE9s de conectores coordinados y subordinados e incorporando vocabulario cotidiano y construcciones gramaticales determinadas mediante el uso de oraciones de mediana complejidad.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    121,
+                    122
+                  ],
+                  printedPages: [
+                    121,
+                    122
+                  ]
+                },
+                pdfPage: 121,
+                printedPage: 121
+              },
+              {
+                id: "SE_COMUNICA_ORALMENTE_INGLES_G2_05",
+                text: "Interact\xFAa en diversas situaciones orales con otras personas en ingl\xE9s formulando y respondiendo preguntas, haciendo algunos comentarios, explicando y complementando ideas adaptando sus respuestas a los puntos de vista del interlocutor, aclarando y contrastando ideas utilizando vocabulario cotidiano y pronunciaci\xF3n y entonaci\xF3n adecuada.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    122
+                  ],
+                  printedPages: [
+                    122
+                  ]
+                },
+                pdfPage: 122,
+                printedPage: 122
+              },
+              {
+                id: "SE_COMUNICA_ORALMENTE_INGLES_G2_06",
+                text: "Reflexiona sobre el texto oral que escucha en ingl\xE9s, opinando sobre el tema central, caracter\xEDsticas de personas, animales, objetos, lugares, secuencias temporales, prop\xF3sito comunicativo y relaciones de semejanza, diferencia y conclusiones relacionando la informaci\xF3n con sus conocimientos del tema.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    122
+                  ],
+                  printedPages: [
+                    122
+                  ]
+                },
+                pdfPage: 122,
+                printedPage: 122
+              }
+            ],
+            "3": [
+              {
+                id: "SE_COMUNICA_ORALMENTE_INGLES_G3_01",
+                text: "Obtiene informaci\xF3n expl\xEDcita, relevante y contrapuesta en textos orales en ingl\xE9s, que presentan vocabulario variado que incluye sin\xF3nimos reconociendo el prop\xF3sito comunicativo participando como oyente activo y apoy \xE1ndose en el contexto.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    123
+                  ],
+                  printedPages: [
+                    123
+                  ]
+                },
+                pdfPage: 123,
+                printedPage: 123
+              },
+              {
+                id: "SE_COMUNICA_ORALMENTE_INGLES_G3_02",
+                text: "Infiere informaci\xF3n en ingl\xE9s deduciendo caracter\xEDsticas de personas, animales, objetos, lugares y hechos, el significado de palabras, frases y expresiones en contexto as\xED como secuencias temporales, relaciones de semejanza y diferencia, relaciones de causa-efecto deduciendo el tema central, ideas complementarias y conclusi\xF3n en textos orales e interpreta el sentido del texto oral apoy\xE1ndose en recursos verbales, no verbales y para-verbales del emisor.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    123
+                  ],
+                  printedPages: [
+                    123
+                  ]
+                },
+                pdfPage: 123,
+                printedPage: 123
+              },
+              {
+                id: "SE_COMUNICA_ORALMENTE_INGLES_G3_03",
+                text: "Expresa oralmente sus ideas y opiniones en ingl\xE9s sobre festividades, lugares tur\xEDsticos, intereses, comidas t\xEDpicas, rutinas, eventos pasados experiencias, planes, posibilidades, obligaciones, prohibiciones adecu\xE1ndose a sus interlocutores y contexto utilizando recursos no verbales y para- verbales para enfatizar la informaci\xF3n y mantener el inter\xE9s.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    123
+                  ],
+                  printedPages: [
+                    123
+                  ]
+                },
+                pdfPage: 123,
+                printedPage: 123
+              },
+              {
+                id: "SE_COMUNICA_ORALMENTE_INGLES_G3_04",
+                text: "Desarrolla ideas en torno a un tema ampliando informaci\xF3n de forma pertinente. Organiza y jerarquiza ideas con coherencia, cohesi\xF3n y fluidez a su nivel, estableciendo relaciones l\xF3gicas entre ellas (en especial de, contraste, secuencia, causa, consecuencia, comparaci\xF3n y disyunci\xF3n) a trav\xE9s de conectores coordinados, subordinados y otros referentes incorporando vocabulario variado y construcciones gramaticales determinadas y pertinentes me diante el uso de oraciones en su mayor\xEDa complejas.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    124
+                  ],
+                  printedPages: [
+                    124
+                  ]
+                },
+                pdfPage: 124,
+                printedPage: 124
+              },
+              {
+                id: "SE_COMUNICA_ORALMENTE_INGLES_G3_05",
+                text: "Interact\xFAa en diversas situaciones orales con otras personas en ingl\xE9s formulando y respondiendo preguntas, haciendo comentarios, explicando y complementando ideas adaptando sus respuestas a los puntos de vista y necesidades del interlocutor, aclarando y contrastando ideas utilizando vocabulario variado y pronunciaci\xF3n y entonaci\xF3n inteligible.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    124
+                  ],
+                  printedPages: [
+                    124
+                  ]
+                },
+                pdfPage: 124,
+                printedPage: 124
+              },
+              {
+                id: "SE_COMUNICA_ORALMENTE_INGLES_G3_06",
+                text: "Reflexiona sobre el texto oral que escucha en ingl\xE9s, opinando sobre el tema central, caracter\xEDsticas de personas , animales, objetos, lugares, secuencias temporales, prop\xF3sito comunicativo y relaciones de semejanza y diferencia, relaciones de causa-efecto y conclusiones relacionando la informaci\xF3n con sus conocimientos del tema.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    124
+                  ],
+                  printedPages: [
+                    124
+                  ]
+                },
+                pdfPage: 124,
+                printedPage: 124
+              }
+            ],
+            "4": [
+              {
+                id: "SE_COMUNICA_ORALMENTE_INGLES_G4_01",
+                text: "Obtiene informaci\xF3n expl\xEDcita, relevante y contrapuesta en textos orales en ingl\xE9s que presentan vocabulario variado reconociendo el prop\xF3sito comunicativo, hechos y opiniones, participando como oyente activo y apoy\xE1ndose en el contexto.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    123
+                  ],
+                  printedPages: [
+                    123
+                  ]
+                },
+                pdfPage: 123,
+                printedPage: 123
+              },
+              {
+                id: "SE_COMUNICA_ORALMENTE_INGLES_G4_02",
+                text: "Infiere informaci\xF3n en ingl\xE9s deduciendo caracter\xEDsticas de personas, animales, objetos, lugares y hechos, el significado de palabras, frases y expresiones en contexto as\xED como secuencias temporales, prop\xF3sito comunicativo, relaciones de semejanza y diferencia, relaciones de causa-efecto, el tema central, ideas complementarias y conclusiones en textos orales a partir de informaci\xF3n impl\xEDcita y expl\xEDcita e interpreta el sentido del texto oral apoy\xE1ndose en recursos verbales, no verbales y para- verbales del emisor.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    123
+                  ],
+                  printedPages: [
+                    123
+                  ]
+                },
+                pdfPage: 123,
+                printedPage: 123
+              },
+              {
+                id: "SE_COMUNICA_ORALMENTE_INGLES_G4_03",
+                text: "Expresa oralmente sus ideas y opiniones en ingl\xE9s para realizar una compra, orden, pedido e invitaci\xF3n; describir memorias, actividades pasadas, experiencias, situaciones irreales y reportes; brindar sugerencias, comparar eventos, adecuando su texto oral a sus interlocutores y contexto utilizando recursos no verbales y para-verbales para enfatizar la informaci\xF3n, mantener el inter\xE9s y producir diversos efectos.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    123,
+                    124
+                  ],
+                  printedPages: [
+                    123,
+                    124
+                  ]
+                },
+                pdfPage: 123,
+                printedPage: 123
+              },
+              {
+                id: "SE_COMUNICA_ORALMENTE_INGLES_G4_04",
+                text: "Desarrolla ideas en torno a un tema ampliando informaci\xF3n de forma pertinente. Organiza y jerarquiza ideas con coherencia, cohesi\xF3n y fluidez a su nivel, estableciendo relaciones l\xF3gicas entre ellas a trav\xE9s de diferentes conectores coordinados, subordinados y otros referentes incorporando vocabulario variado y construcciones gramaticales determinadas y pertinentes mediante el uso de diversos tipos de oraciones en su mayor\xEDa complejas y compuestas.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    124
+                  ],
+                  printedPages: [
+                    124
+                  ]
+                },
+                pdfPage: 124,
+                printedPage: 124
+              },
+              {
+                id: "SE_COMUNICA_ORALMENTE_INGLES_G4_05",
+                text: "Interact\xFAa en diversas situaciones orales con otras personas en ingl\xE9s formulando y respondiendo preguntas, haciendo comentarios, explicando y complementando ideas adaptando sus respuestas a los puntos de vista y necesidades del interlocutor, aclarando y contrastando ideas as\xED como decidiendo en que momento participar\xE1 en situaciones como di\xE1logos, debates, paneles y presentaciones utilizando vocabulario variado y pronunciaci\xF3n y entonaci\xF3n inteligible.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    124
+                  ],
+                  printedPages: [
+                    124
+                  ]
+                },
+                pdfPage: 124,
+                printedPage: 124
+              },
+              {
+                id: "SE_COMUNICA_ORALMENTE_INGLES_G4_06",
+                text: "Reflexiona sobre el texto oral que escucha en ingl\xE9s, opinando sobre el tema central, caracter\xEDsticas de personas, animales, objetos, lugares, secuencias temporales, prop\xF3sito comunicativo y relaciones de semejanza y diferencia, relaciones de causa-efecto y conclusiones, hechos y opiniones relacionando la informaci\xF3n con sus conocimientos del tema.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    124
+                  ],
+                  printedPages: [
+                    124
+                  ]
+                },
+                pdfPage: 124,
+                printedPage: 124
+              }
+            ],
+            "5": [
+              {
+                id: "SE_COMUNICA_ORALMENTE_INGLES_G5_01",
+                text: "Obtiene informaci\xF3n expl\xEDcita, relevante y contrapuesta en textos orales en ingl\xE9s, con vocabulario variado reconociendo el prop\xF3sito comunicativo, hechos, opiniones, y posturas del emisor, participando como oyente activo y apoy\xE1ndose en el contexto.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    125
+                  ],
+                  printedPages: [
+                    125
+                  ]
+                },
+                pdfPage: 125,
+                printedPage: 125
+              },
+              {
+                id: "SE_COMUNICA_ORALMENTE_INGLES_G5_02",
+                text: "Infiere informaci\xF3n en ingl\xE9s deduciendo caracter\xEDsticas de personas, animales, objetos, lugares y hechos, el significado de palabras, frases y expresiones en contexto as\xED como secuencias temporales, prop\xF3sito comunicativo, relaciones de semejanza y diferencia, relaciones de causa-efecto, el tema central, , ideas complementarias conclusiones, y posturas del emisor en textos orales a partir de informaci\xF3n impl\xEDcita y expl\xEDcita e interpreta el sentido del texto oral apoy\xE1ndose en recursos verbales, no verbales y para-verbales del emisor.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    125
+                  ],
+                  printedPages: [
+                    125
+                  ]
+                },
+                pdfPage: 125,
+                printedPage: 125
+              },
+              {
+                id: "SE_COMUNICA_ORALMENTE_INGLES_G5_03",
+                text: "Expresa oralmente sus ideas y opiniones en ingl\xE9s para describir s\xEDntomas, enfermedades, tratamientos m\xE9dicos, medio ambiente, vacaciones, inventos, planes, experiencias presentes, experiencias pasadas, planes futuros adecuando su texto oral a sus interlocutores y contexto utilizando recursos no verbales y para-verbales para enfatizar la informaci\xF3n, mantener el inter\xE9s y producir diversos efectos.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    125
+                  ],
+                  printedPages: [
+                    125
+                  ]
+                },
+                pdfPage: 125,
+                printedPage: 125
+              },
+              {
+                id: "SE_COMUNICA_ORALMENTE_INGLES_G5_04",
+                text: "Desarrolla ideas en torno a un tema ampliando informaci\xF3n de forma pertinente. Organiza sus ideas y las jerarquiza con coherencia, cohesi\xF3n y fluidez, estableciendo diferentes relaciones l\xF3gicas entre ellas a trav\xE9s de un variado uso de conectores coordinados, subordinados y otros referentes incorporando vocabulario variado y especializado y construcciones gramaticales determinadas y pertinentes mediante el uso de diversos tipos de oraciones en su mayor\xEDa complejas y compuestas.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    125
+                  ],
+                  printedPages: [
+                    125
+                  ]
+                },
+                pdfPage: 125,
+                printedPage: 125
+              },
+              {
+                id: "SE_COMUNICA_ORALMENTE_INGLES_G5_05",
+                text: "Interact\xFAa en diversas situaciones orales con otras personas en ingl\xE9s formulando y respondiendo preguntas, haciendo comentarios, explicando y complementando ideas adaptando sus respuestas a los puntos de vista y necesidades del interlocutor, aclarando y contrastando ideas as\xED como decidiendo en que momento participar\xE1 para persuadir y contra argumentar en situaciones como di\xE1logos, debates, paneles y presentaciones utilizando vocabulario variado y pronunciaci\xF3n y entonaci\xF3n inteligible.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    125
+                  ],
+                  printedPages: [
+                    125
+                  ]
+                },
+                pdfPage: 125,
+                printedPage: 125
+              },
+              {
+                id: "SE_COMUNICA_ORALMENTE_INGLES_G5_06",
+                text: "Reflexiona sobre el texto oral que escucha en ingl\xE9s, opinando sobre el tema central, caracter\xEDsticas de personas, animales, objetos, lugares, secuencias temporales, prop\xF3sito comunicativo y relaciones de semejanza y diferencia, relaciones de causa-efecto y conclusiones, hechos, opiniones y posturas del emisor relacionando la informaci\xF3n con sus conocimi entos del tema.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    126
+                  ],
+                  printedPages: [
+                    126
+                  ]
+                },
+                pdfPage: 126,
+                printedPage: 126
+              }
             ]
           },
-          verificationStatus: "label-extracted-pending-visual-audit",
-          extractionNotes: "Nombre normalizado en primera pasada OCR; capacidades, est\xE1ndares y desempe\xF1os pendientes de transcripci\xF3n y cotejo visual."
+          sourceRef: {
+            document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+            pdfPages: [
+              119,
+              120,
+              121,
+              122,
+              123,
+              124,
+              125,
+              126
+            ],
+            printedPages: [
+              119,
+              120,
+              121,
+              122,
+              123,
+              124,
+              125,
+              126
+            ]
+          },
+          verificationStatus: "extracted-from-draft-pdf-text-layer-pending-final-rm649-audit",
+          extractionNotes: "Extra\xEDdo de capa de texto digital del Documento de trabajo (217 pp.). Observaciones de fuente: El \xFAltimo desempe\xF1o de 5.\xBA grado contin\xFAa en p. 126."
         },
         {
           id: "LEE_DIVERSOS_TEXTOS_INGLES",
@@ -48644,44 +56252,409 @@ var init_catalog2 = __esm({
             4,
             5
           ],
-          capacities: [],
+          capacities: [
+            {
+              id: "LEE_DIVERSOS_TEXTOS_INGLES_CAP_01",
+              name: "Obtiene informaci\xF3n del texto escrito en ingl\xE9s",
+              description: "El estudiante localiza y selecciona informaci\xF3n expl\xEDcita en textos escritos con un prop\xF3sito espec\xEDfico.",
+              sourceRef: {
+                document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                pdfPages: [
+                  127
+                ],
+                printedPages: [
+                  127
+                ]
+              }
+            },
+            {
+              id: "LEE_DIVERSOS_TEXTOS_INGLES_CAP_02",
+              name: "Infiere e interpreta informaci\xF3n del texto escrito en ingl\xE9s",
+              description: "El estudiante construye el sentido del texto. Para ello, infiere estableciendo diversas relaciones entre la informaci\xF3n expl\xEDcita e impl\xEDcita con el fin de deducir nueva informaci\xF3n y completar los vac\xEDos del texto. A partir de estas inferencias, el estudiante interpreta integrando la informaci\xF3n expl\xEDcita e impl\xEDcita, as\xED como los recursos textuales, para construir el sentido global y profundo del texto, y explicar el prop\xF3sito, las intenciones del autor, as\xED como su relaci\xF3n con el contexto sociocultural del lector y del texto.",
+              sourceRef: {
+                document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                pdfPages: [
+                  127
+                ],
+                printedPages: [
+                  127
+                ]
+              }
+            },
+            {
+              id: "LEE_DIVERSOS_TEXTOS_INGLES_CAP_03",
+              name: "Reflexiona y eval\xFAa la forma, el contenido y contexto del texto escrito en ingl\xE9s",
+              description: "Los procesos de reflexi\xF3n y evaluaci\xF3n est\xE1n relacionados porque ambos suponen que el estudiante se distancie de los textos escritos situados en \xE9pocas y lugares distintos, y que son presentados en diferentes soportes y formatos. Reflexionar implica comparar y contrastar aspectos formales y de contenido del texto con la experiencia, el conocimiento formal del lector y diversas fuentes de informaci\xF3n. Evaluar implica analizar y valorar los textos escritos para construir una opini\xF3n personal o un juicio cr\xEDtico sobre aspectos formales, contenidos de los textos considerando los efectos que producen, la relaci\xF3n con otros textos, y el contexto sociocultural del texto y del lector.",
+              sourceRef: {
+                document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                pdfPages: [
+                  127
+                ],
+                printedPages: [
+                  127
+                ]
+              }
+            }
+          ],
           standardsByCycle: {
-            VI: null,
-            VII: null
+            VI: {
+              description: "Lee diversos tipos de texto en ingl\xE9s que presentan estructuras simples y algunos elementos complejos con vocabulario cotidiano. Obtiene informaci\xF3n e integra datos que est\xE1n en distintas partes del texto. Realiza inferencias locales partir de informaci\xF3n expl\xEDcita e impl\xEDcita e interpreta el texto seleccionando informaci\xF3n relevante y complementaria. Reflexiona sobre asp ectos variados del texto evaluando el uso del lenguaje y la intenci\xF3n de los recursos textuales m\xE1s comunes a partir de su conocimiento y experiencia.",
+              sourceRef: {
+                document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                pdfPages: [
+                  128
+                ],
+                printedPages: [
+                  128
+                ]
+              },
+              verificationStatus: "extracted-from-pdf-text-layer-draft-documento-de-trabajo"
+            },
+            VII: {
+              description: "Lee diversos tipos de texto en ingl\xE9s con algunas estructuras complejas y vocabulario variado y especializado. Integra informaci\xF3n contrapuesta ubicada en distintas partes del texto. Interpreta el texto integrando la idea principal con informaci\xF3n espec\xEDfica para construir su sentido global. Reflexiona sobre las formas y contenidos del texto. Eval\xFAa el uso del lenguaje y los recursos textuales as\xED como el efecto del texto en el lector a partir de su conocimiento y del contexto sociocultural.",
+              sourceRef: {
+                document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                pdfPages: [
+                  128
+                ],
+                printedPages: [
+                  128
+                ]
+              },
+              verificationStatus: "extracted-from-pdf-text-layer-draft-documento-de-trabajo"
+            }
           },
           performancesByGrade: {
-            "1": null,
-            "2": null,
-            "3": null,
-            "4": null,
-            "5": null
+            "1": [
+              {
+                id: "LEE_DIVERSOS_TEXTOS_INGLES_G1_01",
+                text: "Obtiene informaci\xF3n relevante y complementaria ubicada en distintas partes del texto en ingl\xE9s integrando datos que se encuentran dispersos con estructuras gramaticales simples y algunos elementos complejos y vocabulario cotidiano",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    129
+                  ],
+                  printedPages: [
+                    129
+                  ]
+                },
+                pdfPage: 129,
+                printedPage: 129
+              },
+              {
+                id: "LEE_DIVERSOS_TEXTOS_INGLES_G1_02",
+                text: "Infiere informaci\xF3n deduciendo caracter\xEDsticas de seres, objetos, hechos, lugares, en textos escritos en ingles acerca de informaci\xF3n personal, preferencias alimenticias, eventos presentes y futuros, el significado de palabras y expresiones cotidianas en contexto, as\xED como relaciones l\xF3gicas (causa-efecto) a partir de informaci\xF3n explicita e impl\xEDcita del texto.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    129
+                  ],
+                  printedPages: [
+                    129
+                  ]
+                },
+                pdfPage: 129,
+                printedPage: 129
+              },
+              {
+                id: "LEE_DIVERSOS_TEXTOS_INGLES_G1_03",
+                text: "Interpreta el sentido global del texto integrando informaci\xF3n expl\xEDcita e impl\xEDcita identificando el prop\xF3sito comunicativo e ideas principales.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    129
+                  ],
+                  printedPages: [
+                    129
+                  ]
+                },
+                pdfPage: 129,
+                printedPage: 129
+              },
+              {
+                id: "LEE_DIVERSOS_TEXTOS_INGLES_G1_04",
+                text: "Reflexiona y eval\xFAa los textos que lee opinando sobre el contenido, organizaci\xF3n textual y sentida de algunos recursos textuales a partir de su experiencia y contexto.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    129
+                  ],
+                  printedPages: [
+                    129
+                  ]
+                },
+                pdfPage: 129,
+                printedPage: 129
+              }
+            ],
+            "2": [
+              {
+                id: "LEE_DIVERSOS_TEXTOS_INGLES_G2_01",
+                text: "Obtiene informaci\xF3n relevante y complementaria distingui\xE9ndola de otra cercana y semejante; integra datos en diversos tipos de textos escritos en ingl\xE9s, con estructuras simples y algunos elementos complejos, con vocabulario cotidiano que incluye algunos sin\xF3nimos",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    129
+                  ],
+                  printedPages: [
+                    129
+                  ]
+                },
+                pdfPage: 129,
+                printedPage: 129
+              },
+              {
+                id: "LEE_DIVERSOS_TEXTOS_INGLES_G2_02",
+                text: "Infiere informaci\xF3n deduciendo caracter\xEDsticas de seres, objetos, hechos, lugares, en textos escritos en ingles acerca de informaci\xF3n personal, instrucciones, h\xE1bitos alimenticios obligaciones, planes e intereses, eventos pasados y futuros , el significado de palabras y expresiones cotidianas en contexto, as\xED como relaciones l\xF3gicas (causa-efecto), y jer\xE1rquicas (idea principal y complementarias), a partir de informaci\xF3n expl\xEDcita e impl\xEDcita del texto.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    129
+                  ],
+                  printedPages: [
+                    129
+                  ]
+                },
+                pdfPage: 129,
+                printedPage: 129
+              },
+              {
+                id: "LEE_DIVERSOS_TEXTOS_INGLES_G2_03",
+                text: "Interpreta el sentido global del texto integrando informaci\xF3n expl\xEDcita e impl\xEDcita identificando el prop\xF3sito comunicativo, ideas principales y caracter\xEDsticas",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    129
+                  ],
+                  printedPages: [
+                    129
+                  ]
+                },
+                pdfPage: 129,
+                printedPage: 129
+              },
+              {
+                id: "LEE_DIVERSOS_TEXTOS_INGLES_G2_04",
+                text: "Reflexiona sobre los textos escritos en ingl\xE9s que lee opinando sobre el contenido, organizaci\xF3n textual y sentido de algunos recursos textuales a partir de su experiencia y contexto.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    129
+                  ],
+                  printedPages: [
+                    129
+                  ]
+                },
+                pdfPage: 129,
+                printedPage: 129
+              }
+            ],
+            "3": [
+              {
+                id: "LEE_DIVERSOS_TEXTOS_INGLES_G3_01",
+                text: "Obtiene informaci\xF3n relevante y complementaria ubicada en distintas partes del texto en ingl\xE9s con estructuras gramaticales de mediana complejidad y vocabulario variado",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    130
+                  ],
+                  printedPages: [
+                    130
+                  ]
+                },
+                pdfPage: 130,
+                printedPage: 130
+              },
+              {
+                id: "LEE_DIVERSOS_TEXTOS_INGLES_G3_02",
+                text: "Infiere informaci\xF3n deduciendo El tema central, caracter\xEDsticas y secuencias temporales de textos escritos en ingl\xE9s acerca de festividades, lugares tur\xEDsticos, intereses, rutinas, eventos pasados experiencias, planes, posibilidades, obligaciones, prohibiciones , , vocabulario variado en contexto, as\xED como clasificando y sintetizando la informaci\xF3n, y elaborando conclusiones sobre el texto a partir de informaci\xF3n expl\xEDcita e impl\xEDcita del texto.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    130
+                  ],
+                  printedPages: [
+                    130
+                  ]
+                },
+                pdfPage: 130,
+                printedPage: 130
+              },
+              {
+                id: "LEE_DIVERSOS_TEXTOS_INGLES_G3_03",
+                text: "Interpreta el sentido global del texto integrando informaci\xF3n expl\xEDcita e impl\xEDcita identificando el prop\xF3sito comunicativo, ideas principales y caracter\xEDsticas",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    130
+                  ],
+                  printedPages: [
+                    130
+                  ]
+                },
+                pdfPage: 130,
+                printedPage: 130
+              },
+              {
+                id: "LEE_DIVERSOS_TEXTOS_INGLES_G3_04",
+                text: "Reflexiona y eval\xFAa los textos que lee en ingl\xE9s opinando acercas del contenido, organizaci\xF3n textual y sentido de diversos recursos textuales, explicando el efecto del texto en el lector a partir de su experiencia y contexto",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    130
+                  ],
+                  printedPages: [
+                    130
+                  ]
+                },
+                pdfPage: 130,
+                printedPage: 130
+              }
+            ],
+            "4": [
+              {
+                id: "LEE_DIVERSOS_TEXTOS_INGLES_G4_01",
+                text: "Obtiene e integra informaci\xF3n relevante, complementaria y contrapuesta ubicada en distintas partes del texto escrito en ingl\xE9s con estructuras gramaticales de mediana complejidad y algunas complejas as\xED como vocabulario variado y especializado",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    130
+                  ],
+                  printedPages: [
+                    130
+                  ]
+                },
+                pdfPage: 130,
+                printedPage: 130
+              },
+              {
+                id: "LEE_DIVERSOS_TEXTOS_INGLES_G4_02",
+                text: "Infiere informaci\xF3n deduciendo El tema central, caracter\xEDsticas, secuencias temporales de textos escritos en ingl\xE9s acerca de compras, ordenes, invitaciones; eventos pasados, experiencias, reportes; sugerencias, comparar eventos, expresar posibilidades futuras, obligaciones y prohibiciones, vocabulario variado en contexto, as\xED como clasificando y sintetizando la informaci\xF3n, y elaborando conclusiones sobre el texto a partir de informaci\xF3n expl\xEDcita e impl\xEDcita del texto.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    130
+                  ],
+                  printedPages: [
+                    130
+                  ]
+                },
+                pdfPage: 130,
+                printedPage: 130
+              },
+              {
+                id: "LEE_DIVERSOS_TEXTOS_INGLES_G4_03",
+                text: "Interpreta el sentido del texto relacionando informaci\xF3n relevante y espec\xEDfica elabora conclusiones sobre el texto",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    130
+                  ],
+                  printedPages: [
+                    130
+                  ]
+                },
+                pdfPage: 130,
+                printedPage: 130
+              },
+              {
+                id: "LEE_DIVERSOS_TEXTOS_INGLES_G4_04",
+                text: "Reflexiona y eval\xFAa los textos que lee en ingl\xE9s opinando acercas del contenido, organizaci\xF3n textual y sentido de diversos recursos textuales, explicando el efecto del texto en el lector a partir de su experiencia y contexto.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    130
+                  ],
+                  printedPages: [
+                    130
+                  ]
+                },
+                pdfPage: 130,
+                printedPage: 130
+              }
+            ],
+            "5": [
+              {
+                id: "LEE_DIVERSOS_TEXTOS_INGLES_G5_01",
+                text: "Obtiene e integra informaci\xF3n relevante, complementaria, contrapuesta ubicada en distintas partes del texto con estructuras gramaticales de mediana complejidad algunas complejas y vocabulario variado y especializado",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    131
+                  ],
+                  printedPages: [
+                    131
+                  ]
+                },
+                pdfPage: 131,
+                printedPage: 131
+              },
+              {
+                id: "LEE_DIVERSOS_TEXTOS_INGLES_G5_02",
+                text: "Infiere informaci\xF3n deduciendo el tema central, caracter\xEDsticas, secuencias temporales de textos escritos en ingl\xE9s acerca de enfermedades, tratamientos m\xE9dicos, medio ambiente, vacaciones, inventos, planes, experiencias presentes, experiencias pasadas, planes futuros; vocabulario variado en contexto, as\xED como clasificando y sintetizando la informaci\xF3n, y elaborando conclusiones sobre el texto a partir de informaci\xF3n expl\xEDcita e impl\xEDcita del texto.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    131
+                  ],
+                  printedPages: [
+                    131
+                  ]
+                },
+                pdfPage: 131,
+                printedPage: 131
+              },
+              {
+                id: "LEE_DIVERSOS_TEXTOS_INGLES_G5_03",
+                text: "Interpreta el sentido del texto relacionando informaci\xF3n relevante y espec\xEDfica y complementaria, elabora conclusiones sobre el texto",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    131
+                  ],
+                  printedPages: [
+                    131
+                  ]
+                },
+                pdfPage: 131,
+                printedPage: 131
+              },
+              {
+                id: "LEE_DIVERSOS_TEXTOS_INGLES_G5_04",
+                text: "Reflexiona y eval\xFAa los textos que lee en ingl\xE9s opinando acercas del contenido, organizaci\xF3n textual y sentido de diversos recursos textuales, la intenci\xF3n del autor, explicando el efecto del texto en el lector a partir de su experiencia y contexto.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    131
+                  ],
+                  printedPages: [
+                    131
+                  ]
+                },
+                pdfPage: 131,
+                printedPage: 131
+              }
+            ]
           },
           sourceRef: {
-            document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU, 2016 (R.M. N.\xB0 649-2016-MINEDU)",
+            document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
             pdfPages: [
+              127,
               128,
               129,
               130,
-              131,
-              132,
-              133,
-              134,
-              135,
-              136,
-              137,
-              138,
-              139,
-              140,
-              141,
-              142,
-              143,
-              144,
-              145,
-              146
+              131
+            ],
+            printedPages: [
+              127,
+              128,
+              129,
+              130,
+              131
             ]
           },
-          verificationStatus: "label-extracted-pending-visual-audit",
-          extractionNotes: "Nombre normalizado en primera pasada OCR; capacidades, est\xE1ndares y desempe\xF1os pendientes de transcripci\xF3n y cotejo visual."
+          verificationStatus: "extracted-from-draft-pdf-text-layer-pending-final-rm649-audit",
+          extractionNotes: "Extra\xEDdo de capa de texto digital del Documento de trabajo (217 pp.)."
         },
         {
           id: "ESCRIBE_DIVERSOS_TEXTOS_INGLES",
@@ -48696,44 +56669,423 @@ var init_catalog2 = __esm({
             4,
             5
           ],
-          capacities: [],
+          capacities: [
+            {
+              id: "ESCRIBE_DIVERSOS_TEXTOS_INGLES_CAP_01",
+              name: "Adec\xFAa el texto en ingl\xE9s a la situaci\xF3n comunicativa",
+              description: "El estudiante considera el prop\xF3sito, destinatario, tipo de texto, g\xE9nero discursivo y registro que utilizar\xE1 al escribir los textos, as\xED como los contextos socioculturales que enmarcan la comunicaci\xF3n escrita.",
+              sourceRef: {
+                document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                pdfPages: [
+                  132
+                ],
+                printedPages: [
+                  132
+                ]
+              }
+            },
+            {
+              id: "ESCRIBE_DIVERSOS_TEXTOS_INGLES_CAP_02",
+              name: "Organiza y desarrolla las ideas en ingl\xE9s de forma coherente y cohesionada",
+              description: "El estudiante ordena l\xF3gicamente las ideas en torno a un tema, ampli\xE1ndolas y complement\xE1ndolas, estableciendo relaciones de cohesi\xF3n entre ellas y utilizando un vocabulario pertinente.",
+              sourceRef: {
+                document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                pdfPages: [
+                  132
+                ],
+                printedPages: [
+                  132
+                ]
+              }
+            },
+            {
+              id: "ESCRIBE_DIVERSOS_TEXTOS_INGLES_CAP_03",
+              name: "Utiliza convenciones del lenguaje escrito en ingl\xE9s de forma pertinente",
+              description: "El estudiante usa de forma apropiada recursos textuales para garantizar la claridad, el uso est\xE9tico del lenguaje y el sentido del texto escrito.",
+              sourceRef: {
+                document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                pdfPages: [
+                  132
+                ],
+                printedPages: [
+                  132
+                ]
+              }
+            },
+            {
+              id: "ESCRIBE_DIVERSOS_TEXTOS_INGLES_CAP_04",
+              name: "Reflexiona y eval\xFAa la forma, el contenido y contexto del texto escrito en ingl\xE9s",
+              description: "El estudiante se distancia del texto que ha escrito para revisar de manera permanente el contenido, la coherencia, cohesi\xF3n y adecuaci\xF3n a la situaci\xF3n comunicativa con la finalidad de mejorarlo. Tambi\xE9n implica analizar, comparar y contrastar las caracter\xEDsticas de los usos del lenguaje escrito y sus posibilidades, as\xED como su repercusi\xF3n en otras personas o su relaci\xF3n con otros textos seg\xFAn el contexto sociocultural.",
+              sourceRef: {
+                document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                pdfPages: [
+                  132
+                ],
+                printedPages: [
+                  132
+                ]
+              }
+            }
+          ],
           standardsByCycle: {
-            VI: null,
-            VII: null
+            VI: {
+              description: "Escribe diversos tipos de textos de mediana extensi\xF3n en ingl\xE9s. Adec\xFAa su texto al destinatario, prop\xF3sito y registro a partir de su experiencia previa y fuentes de informaci\xF3n b\xE1sica. Organiza y desarrolla sus ideas en torno a un tema central y los estructura en uno o dos p\xE1rrafos. Relaciona sus ideas a trav\xE9s del uso de algunos recursos cohesivos (sin\xF3nimos, pronominalizaci\xF3n y conectores aditivos, adversativos, temporales y causales) con vocabulario cotidiano y pertinente y construcciones gramaticales simples y de mediana complejidad. Utiliza recursos ortogr\xE1ficos que permiten claridad en sus textos. Reflexiona sobre el contenido del texto y eval\xFAa el uso de algunos recursos formales.",
+              sourceRef: {
+                document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                pdfPages: [
+                  133
+                ],
+                printedPages: [
+                  133
+                ]
+              },
+              verificationStatus: "extracted-from-pdf-text-layer-draft-documento-de-trabajo"
+            },
+            VII: {
+              description: "Escribe diversos tipos de textos de amplia extensi\xF3n de forma reflexiva en ingl\xE9s. Adec\xFAa su texto al destinatario, prop\xF3sito y registro a partir de su experiencia previa y fuentes de informaci\xF3n variada. Organiza y desarrolla sus ideas alrededor de un tema central y las estructura en p\xE1rrafos y subt\xEDtulos. Relaciona sus ideas a trav\xE9s del uso de algunos recursos cohesivos (sin\xF3nimos, ant\xF3nimos, pronominalizaci\xF3n y conectores aditivos, adversativos, temporales, condicionales, disyuntivos y causales) con vocabulario variado y pertinente a la tem\xE1tica tratada y construcciones gramaticales de mediana complejidad. Utiliza recursos ortogr\xE1ficos que permiten claridad en sus textos. Reflexiona sobre el texto que escribe y eval\xFAa los usos del lenguaje con la finalidad de mejorar el texto que escribe en ingl\xE9s.",
+              sourceRef: {
+                document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                pdfPages: [
+                  133
+                ],
+                printedPages: [
+                  133
+                ]
+              },
+              verificationStatus: "extracted-from-pdf-text-layer-draft-documento-de-trabajo"
+            }
           },
           performancesByGrade: {
-            "1": null,
-            "2": null,
-            "3": null,
-            "4": null,
-            "5": null
+            "1": [
+              {
+                id: "ESCRIBE_DIVERSOS_TEXTOS_INGLES_G1_01",
+                text: "Escribe textos de mediana complejidad en ingl\xE9s de una extensi\xF3n de 90 a 100 palabras adecuando su texto al destinatario, prop\xF3sito comunicativo y tipo de texto, distinguiendo el registro formal e informal utilizando vocabulario cotidiano y pertinente.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    134
+                  ],
+                  printedPages: [
+                    134
+                  ]
+                },
+                pdfPage: 134,
+                printedPage: 134
+              },
+              {
+                id: "ESCRIBE_DIVERSOS_TEXTOS_INGLES_G1_02",
+                text: "Desarrolla sus ideas con coherencia en torno a un tema central ampliando la informaci\xF3n de acuerdo al prop\xF3sito comunicativo. Organiza y jerarquiza sus ideas en p\xE1rrafos cortos estableciendo relaciones l\xF3gicas entre \xE9stas en especial de adici\xF3n, contraste, secuencia, causa y consecuencia utilizando conectores apropiados y vocabula rio cotidiano y pertinente que contribuyen a dar sentido al texto.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    134
+                  ],
+                  printedPages: [
+                    134
+                  ]
+                },
+                pdfPage: 134,
+                printedPage: 134
+              },
+              {
+                id: "ESCRIBE_DIVERSOS_TEXTOS_INGLES_G1_03",
+                text: "Utiliza convenciones del lenguaje escrito tal como diversos recursos ortogr\xE1ficos as\xED como construcciones gramaticales determinadas en su mayor\xEDa estructuras de mediana complejidad.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    134
+                  ],
+                  printedPages: [
+                    134
+                  ]
+                },
+                pdfPage: 134,
+                printedPage: 134
+              },
+              {
+                id: "ESCRIBE_DIVERSOS_TEXTOS_INGLES_G1_04",
+                text: "Reflexiona sobre el texto que escribe en ingl\xE9s, revisando si se adec\xFAa al destinatario, prop\xF3sito y tema verificando la coherencia entre las ideas, el uso de algunos conectores, el vocabulario empleado, as\xED como los recursos ortogr\xE1ficos usados para mejorar y dar sentido al texto.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    134
+                  ],
+                  printedPages: [
+                    134
+                  ]
+                },
+                pdfPage: 134,
+                printedPage: 134
+              }
+            ],
+            "2": [
+              {
+                id: "ESCRIBE_DIVERSOS_TEXTOS_INGLES_G2_01",
+                text: "Escribe textos de mediana complejidad en ingl\xE9s de una extensi\xF3n de 90 a 100 palabras, adecuando su texto al destinatario, prop\xF3sito comunicativo y tipo de texto, distinguiendo el registro formal e informal incorporando vocabulario cotidiano y pertinente.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    134
+                  ],
+                  printedPages: [
+                    134
+                  ]
+                },
+                pdfPage: 134,
+                printedPage: 134
+              },
+              {
+                id: "ESCRIBE_DIVERSOS_TEXTOS_INGLES_G2_02",
+                text: "Desarrolla sus ideas con coherencia en torno a un tema central ampliando la informaci\xF3n de acuerdo al prop\xF3sito comunicativo de forma pertinente. Organiza y jerarquiza sus ideas en p\xE1rrafos cortos estableciendo relaciones l\xF3gicas entre \xE9stas en especial de contraste, secuencia, causa, consecuencia y comparaci\xF3n a trav\xE9s de conectores coordinados y subordinados e incorporando vocabulario cotidiano y pertinente que contribuyen a dar sentido al texto.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    134
+                  ],
+                  printedPages: [
+                    134
+                  ]
+                },
+                pdfPage: 134,
+                printedPage: 134
+              },
+              {
+                id: "ESCRIBE_DIVERSOS_TEXTOS_INGLES_G2_03",
+                text: "Utiliza convenciones del lenguaje escrito tal como diversos recursos ortogr\xE1ficos a s\xED como construcciones gramaticales determinadas en su mayor\xEDa estructuras de mediana complejidad con la finalidad contribuir a la claridad del texto.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    134
+                  ],
+                  printedPages: [
+                    134
+                  ]
+                },
+                pdfPage: 134,
+                printedPage: 134
+              },
+              {
+                id: "ESCRIBE_DIVERSOS_TEXTOS_INGLES_G2_04",
+                text: "Reflexiona sobre el texto que escribe en ingl\xE9s, revisando si se adec\xFAa al destinatario, prop\xF3sito, tema y registro verificando la coherencia entre las ideas, el uso de algunos conectores, el vocabulario adecuado, las estructuras usadas as\xED como los recursos ortogr\xE1ficos utilizados para mejorar y dar sentido al texto.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    134
+                  ],
+                  printedPages: [
+                    134
+                  ]
+                },
+                pdfPage: 134,
+                printedPage: 134
+              }
+            ],
+            "3": [
+              {
+                id: "ESCRIBE_DIVERSOS_TEXTOS_INGLES_G3_01",
+                text: "Escribe textos variados en ingl\xE9s de una extensi\xF3n de 100 a 140 palabras adecuando su texto al destinatario, prop\xF3sito comunicativo, registro formal e informal, tipo de texto, seleccionando el formato y soporte adecuados y utilizando vocabulario variado y pertinente.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    135
+                  ],
+                  printedPages: [
+                    135
+                  ]
+                },
+                pdfPage: 135,
+                printedPage: 135
+              },
+              {
+                id: "ESCRIBE_DIVERSOS_TEXTOS_INGLES_G3_02",
+                text: "Desarrolla sus ideas con coherencia en torno a un tema central ampliando la informaci\xF3n de acuerdo al prop\xF3sito comunicativo de forma pertinente. Or ganiza y jerarquiza sus ideas en p\xE1rrafos de mediana extensi\xF3n estableciendo relaciones l\xF3gicas entre \xE9stas en especial de contraste, secuencia, causa, consecuencia, comparaci\xF3n y disyunci\xF3n a trav\xE9s de conectores coordinados y subordinados e incorporando vocabulario variado y pertinente que contribuyen a dar sentido al texto.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    135
+                  ],
+                  printedPages: [
+                    135
+                  ]
+                },
+                pdfPage: 135,
+                printedPage: 135
+              },
+              {
+                id: "ESCRIBE_DIVERSOS_TEXTOS_INGLES_G3_03",
+                text: "Utiliza convenciones del lenguaje escrito tal como diversos recursos ortogr\xE1ficos as\xED como construcciones gramaticales determinadas y pertinentes en su mayor\xEDa estructuras de mediana complejidad y complejas con la finalidad contribuir a la claridad del texto.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    135
+                  ],
+                  printedPages: [
+                    135
+                  ]
+                },
+                pdfPage: 135,
+                printedPage: 135
+              },
+              {
+                id: "ESCRIBE_DIVERSOS_TEXTOS_INGLES_G3_04",
+                text: "Reflexiona y eval\xFAa el texto que escribe en ingl\xE9s, revisando si se adec\xFAa a la situaci\xF3n comunicativa verificando la coherencia entre las ideas, el uso apropiado de conectores, el vocabulario adecuado, las estructuras apropiadas usadas as\xED como los recursos ortogr\xE1ficos utilizados para mejorar y garantizar el sentido del texto.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    135
+                  ],
+                  printedPages: [
+                    135
+                  ]
+                },
+                pdfPage: 135,
+                printedPage: 135
+              }
+            ],
+            "4": [
+              {
+                id: "ESCRIBE_DIVERSOS_TEXTOS_INGLES_G4_01",
+                text: "Escribe textos variados en ingl\xE9s de una extensi\xF3n de 100 a 140 palabras adecuando su texto al destinatario, diferentes prop\xF3sitos comunicativos y tipos de texto, usando registros formales e informales seg\xFAn el contexto, seleccionando el formato y soporte adecuados y empleando vocabulario variado y pertinente que permiten claridad en sus textos.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    135
+                  ],
+                  printedPages: [
+                    135
+                  ]
+                },
+                pdfPage: 135,
+                printedPage: 135
+              },
+              {
+                id: "ESCRIBE_DIVERSOS_TEXTOS_INGLES_G4_02",
+                text: "Desarrolla sus ideas con coherencia en torno a un tema central ampliando la informaci\xF3n de acuerdo al prop\xF3sito comunicativo de forma pertinente. Organiza y jerarquiza sus ideas en p\xE1rrafos de mediana extensi\xF3n estableciendo relaciones l\xF3gicas entre \xE9stas a trav\xE9s de un conjunto de diferentes conectores coordinados, subordinados y otros referentes e incorporando vocabulario variado y pertinente que contribuyen a dar sentido al texto.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    135
+                  ],
+                  printedPages: [
+                    135
+                  ]
+                },
+                pdfPage: 135,
+                printedPage: 135
+              },
+              {
+                id: "ESCRIBE_DIVERSOS_TEXTOS_INGLES_G4_03",
+                text: "Utiliza diversas estrategias discursivas del lenguaje escrito tal como recursos ortogr\xE1ficos variados as\xED como construcciones gramaticales determinadas y pertinentes en su mayor\xEDa estructuras de mediana complejidad y complejas con la finalidad contribuir a la claridad del texto.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    135
+                  ],
+                  printedPages: [
+                    135
+                  ]
+                },
+                pdfPage: 135,
+                printedPage: 135
+              },
+              {
+                id: "ESCRIBE_DIVERSOS_TEXTOS_INGLES_G4_04",
+                text: "Reflexiona y eval\xFAa el texto que escribe en ingl\xE9s de forma permanente, revisando si se ade c\xFAa a la situaci\xF3n comunicativa verificando la coherencia entre las ideas, el uso apropiado de recursos cohesivos, el vocabulario adecuado, las estructuras apropiadas usadas as\xED como los recursos ortogr\xE1ficos utilizados para mejorar y garantizar el sentido del texto.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    135
+                  ],
+                  printedPages: [
+                    135
+                  ]
+                },
+                pdfPage: 135,
+                printedPage: 135
+              }
+            ],
+            "5": [
+              {
+                id: "ESCRIBE_DIVERSOS_TEXTOS_INGLES_G5_01",
+                text: "Escribe diversos tipos de textos en ingl\xE9s de una extensi\xF3n de 100 a 140 palabras, adecu\xE1ndose al destinatario, diferentes prop\xF3sitos comunicativos, tipos de textos, registros formales e informales seg\xFAn el contexto, seleccionando el formato y soporte adecuados y empleando vocabulario variado y pertinente de acuerdo a la tem\xE1tica tratada que permiten claridad en sus textos",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    136
+                  ],
+                  printedPages: [
+                    136
+                  ]
+                },
+                pdfPage: 136,
+                printedPage: 136
+              },
+              {
+                id: "ESCRIBE_DIVERSOS_TEXTOS_INGLES_G5_02",
+                text: "Desarrolla sus ideas con coherencia y cohesi\xF3n en torno a un tema central ampliando la informaci\xF3n de acuerdo al prop\xF3sito comunicativo de forma pertinente. Organiza y jerarquiza sus ideas en p\xE1rrafos de diversa extensi\xF3n estableciendo diferentes relaciones l\xF3gicas entre \xE9stas a trav\xE9s de un variado uso de diferentes conectores incorporando vocabulario variado y especializado que contribuyen a dar sentido al texto.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    136
+                  ],
+                  printedPages: [
+                    136
+                  ]
+                },
+                pdfPage: 136,
+                printedPage: 136
+              },
+              {
+                id: "ESCRIBE_DIVERSOS_TEXTOS_INGLES_G5_03",
+                text: "Utiliza diversas estrategias discursivas del lenguaje escrito tal como recursos ortogr\xE1ficos variados as\xED como construcciones gramaticales determinadas y pertinentes en su mayor\xEDa estructuras compuestas y complejas con la finalidad contribuir a la claridad del texto.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    136
+                  ],
+                  printedPages: [
+                    136
+                  ]
+                },
+                pdfPage: 136,
+                printedPage: 136
+              },
+              {
+                id: "ESCRIBE_DIVERSOS_TEXTOS_INGLES_G5_04",
+                text: "Reflexiona y eval\xFAa el texto que escribe en ingl\xE9s de forma permanente, revisando si se adec\xFAa a la situaci\xF3n comunicativa verificando la coherencia entre las ideas, el uso apropiado de recursos cohesivos, el vocabulario variado y adecuado, las diferentes estructuras usadas as\xED como los recursos ortogr\xE1ficos utilizados para mejorar y garantizar el sentido del texto.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    136
+                  ],
+                  printedPages: [
+                    136
+                  ]
+                },
+                pdfPage: 136,
+                printedPage: 136
+              }
+            ]
           },
           sourceRef: {
-            document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU, 2016 (R.M. N.\xB0 649-2016-MINEDU)",
+            document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
             pdfPages: [
-              128,
-              129,
-              130,
-              131,
               132,
               133,
               134,
               135,
-              136,
-              137,
-              138,
-              139,
-              140,
-              141,
-              142,
-              143,
-              144,
-              145,
-              146
+              136
+            ],
+            printedPages: [
+              132,
+              133,
+              134,
+              135,
+              136
             ]
           },
-          verificationStatus: "label-extracted-pending-visual-audit",
-          extractionNotes: "Nombre normalizado en primera pasada OCR; capacidades, est\xE1ndares y desempe\xF1os pendientes de transcripci\xF3n y cotejo visual."
+          verificationStatus: "extracted-from-draft-pdf-text-layer-pending-final-rm649-audit",
+          extractionNotes: "Extra\xEDdo de capa de texto digital del Documento de trabajo (217 pp.)."
         },
         {
           id: "RESUELVE_PROBLEMAS_CANTIDAD",
@@ -48748,55 +57100,431 @@ var init_catalog2 = __esm({
             4,
             5
           ],
-          capacities: [],
+          capacities: [
+            {
+              id: "RESUELVE_PROBLEMAS_CANTIDAD_CAP_01",
+              name: "Traduce cantidades a expresiones num\xE9ricas",
+              description: "Es transformar las relaciones entre los datos y condiciones de un problema, a una expresi\xF3n num\xE9rica (modelo) que reproduzca las relaciones entre estos; esta expresi\xF3n se comporta como un sistema compuesto por n\xFAmeros, operaciones y sus propiedades. Es plantear problemas a partir de una situaci\xF3n o una expresi\xF3n num\xE9rica dada. Tambi\xE9n implica evaluar si el resultado obtenido o la expresi\xF3n num\xE9rica formulada (modelo), cumplen las condiciones iniciales del problema.",
+              sourceRef: {
+                document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                pdfPages: [
+                  141
+                ],
+                printedPages: [
+                  141
+                ]
+              }
+            },
+            {
+              id: "RESUELVE_PROBLEMAS_CANTIDAD_CAP_02",
+              name: "Comunica su comprensi\xF3n sobre los n\xFAmeros y las operaciones",
+              description: "Es expresar la comprensi\xF3n de los conceptos num\xE9ricos, las operaciones y propiedades, las unidades de medida, las relaciones que establece entre ellos; usando lenguaje num\xE9rico y dive rsas representaciones; as\xED como leer sus representaciones e informaci\xF3n con contenido num\xE9rico.",
+              sourceRef: {
+                document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                pdfPages: [
+                  141
+                ],
+                printedPages: [
+                  141
+                ]
+              }
+            },
+            {
+              id: "RESUELVE_PROBLEMAS_CANTIDAD_CAP_03",
+              name: "Usa estrategias y procedimientos de estimaci\xF3n y c\xE1lculo",
+              description: "Es seleccionar, adaptar, combinar o crear una variedad de estrategias, procedimientos como el c\xE1lculo mental y escrito, la estimaci\xF3n, la aproximaci\xF3n y medici\xF3n, comparar cantidades; y emplear diversos recursos.",
+              sourceRef: {
+                document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                pdfPages: [
+                  141
+                ],
+                printedPages: [
+                  141
+                ]
+              }
+            },
+            {
+              id: "RESUELVE_PROBLEMAS_CANTIDAD_CAP_04",
+              name: "Argumenta afirmaciones sobre las relaciones num\xE9ricas y las operaciones",
+              description: "Es elaborar afirmaciones sobre las posibles relaciones entre n\xFAmeros naturales, enteros, racionales, reales, sus operaciones y propiedades; en base a comparaciones y experiencias en las que induce propiedades a partir de casos particulares; as\xED como explicarlas con analog\xEDas, justificarlas, validarlas o refutarlas con ejemplos y contraejemplos.",
+              sourceRef: {
+                document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                pdfPages: [
+                  141
+                ],
+                printedPages: [
+                  141
+                ]
+              }
+            }
+          ],
           standardsByCycle: {
-            VI: null,
-            VII: null
+            VI: {
+              description: "Resuelve problemas referidos a las relaciones entre cantidades o magnitudes , traduci\xE9ndolas a expresiones num\xE9ricas y operativas con n\xFAmeros naturales, enteros y racionales, y descuentos porcentuales sucesivos., verificando si estas expresiones cumplen con las condiciones iniciales del problema. Expresa su comprensi\xF3n d e la relaci\xF3n entre los \xF3rdenes del sistema de numeraci\xF3n decimal con las potencias de base diez, y entre las operaciones con n\xFAmeros enteros y racionales; y las usa para interpretar enunciados o textos diversos de contenido matem\xE1tico. Representa relaciones de equivalencia entre expresiones decimales, fraccionarias y porcentuales, entre unidades de masa, tiempo y monetarias; empleando lenguaje matem\xE1tico. Selecciona, emplea y combina recursos, estrategias, procedimientos, y propiedades de las operaciones y de los n\xFAmeros para estimar o calcular con enteros y racionales; y realizar conversiones entre unidades de masa, tiempo y temperatura; verificando su eficacia. Plantea afirmaciones sobre los n\xFAmeros enteros y racionales, sus propiedades y relaciones, y las justifica mediante ejemplos y sus conocimientos de las operaciones, e identifica errores o vac\xEDos en las argumentaciones propias o de otros y las corrige.",
+              sourceRef: {
+                document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                pdfPages: [
+                  142
+                ],
+                printedPages: [
+                  142
+                ]
+              },
+              verificationStatus: "extracted-from-pdf-text-layer-draft-documento-de-trabajo",
+              note: "29 10%, 25%, 50%, 75%, 100% | 30 Con denominadores 2, 4, 8, 3, 6, 5, y 10. | 31 En este documento del \xE1rea, entendemos que un problema est\xE1 enmarcado siempre en una situaci\xF3n fenomenol\xF3gica, tal y como se declara en el | enfoque del \xE1rea."
+            },
+            VII: {
+              description: "Resuelve problemas referidos a las relaciones entre cantidades muy grandes o muy peque\xF1as, magnitudes o intercambios financieros, traduci\xE9ndolas a expresiones num\xE9ricas y operativas con n\xFAmeros irracionales o racionales, notaci\xF3n cient\xEDfica, intervalos, y tasa de inter\xE9s simple y compuesto. Eval\xFAa si estas expresiones cumplen con las condiciones iniciales del problema. Expresa su comprensi\xF3n de los n\xFAmeros racionales e irracionales, de sus operaciones y propiedades, as\xED como de la notaci\xF3n cient\xEDfica; establece relaciones de equivalencia entre m\xFAltiplos y subm\xFAltiplos de unidades de masa, y tiempo, y entre escalas de temperatura , empleando lenguaje matem\xE1tico y diversas representaciones; en base a esto interpreta e integra informaci\xF3n contenida en varias fuentes de informaci\xF3n. Selecciona, combina y adapta variados recursos, estrategias y procedimientos matem\xE1ticos de c\xE1lculo y estimaci\xF3n para resolver problemas, los eval\xFAa y opta por aquellos m\xE1s id\xF3neos seg\xFAn las condiciones del problema. Plantea y compara afirmaciones sobre n\xFAmeros racionales y sus propiedades, formula enunciados opuestos o casos especiales que se cumplen entre expresiones num\xE9ricas; justifica, comprueba o descarta la validez de la afirmaci\xF3n mediante contraejemplos o propiedades matem\xE1ticas.",
+              sourceRef: {
+                document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                pdfPages: [
+                  142
+                ],
+                printedPages: [
+                  142
+                ]
+              },
+              verificationStatus: "extracted-from-pdf-text-layer-draft-documento-de-trabajo",
+              note: "29 10%, 25%, 50%, 75%, 100% | 30 Con denominadores 2, 4, 8, 3, 6, 5, y 10. | 31 En este documento del \xE1rea, entendemos que un problema est\xE1 enmarcado siempre en una situaci\xF3n fenomenol\xF3gica, tal y como se declara en el | enfoque del \xE1rea."
+            }
           },
           performancesByGrade: {
-            "1": null,
-            "2": null,
-            "3": null,
-            "4": null,
-            "5": null
-          },
-          sourceRef: {
-            document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU, 2016 (R.M. N.\xB0 649-2016-MINEDU)",
-            pdfPages: [
-              147,
-              148,
-              149,
-              150,
-              151,
-              152,
-              153,
-              154,
-              155,
-              156,
-              157,
-              158,
-              159,
-              160,
-              161,
-              162,
-              163,
-              164,
-              165,
-              166,
-              167,
-              168,
-              169,
-              170,
-              171,
-              172,
-              173,
-              174,
-              175,
-              176
+            "1": [
+              {
+                id: "RESUELVE_PROBLEMAS_CANTIDAD_G1_01",
+                text: "Traduce relaciones entre datos y acciones de comparar e igualar cantidades (unidades de masa, temperatura, monetarias y otros), de aumentos o descuentos porcentuales; a expresiones num\xE9ricas que incluyen operaciones con n\xFAmeros enteros, relaciones de proporcionalidad, y expresiones porcentuales, fraccionarias o decimales; al plantear y resolver problemas.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    143
+                  ],
+                  printedPages: [
+                    143
+                  ]
+                },
+                pdfPage: 143,
+                printedPage: 143
+              },
+              {
+                id: "RESUELVE_PROBLEMAS_CANTIDAD_G1_02",
+                text: "Expresa el significado del valor posicional de las cifras de un n\xFAmero, las unidades de medida (masa, temperatura y monetarias), porcentaje como fracci\xF3n, el descuento porcentual, y el significado del signo positivo y negativo en un n\xFAmero entero; el significado de la equivalencia entre expresiones fraccionarias, decimales y porcentuales; seg\xFAn el contexto de la situaci\xF3n. Usa lenguaje matem\xE1tico y diversas representaciones.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    143
+                  ],
+                  printedPages: [
+                    143
+                  ]
+                },
+                pdfPage: 143,
+                printedPage: 143
+              },
+              {
+                id: "RESUELVE_PROBLEMAS_CANTIDAD_G1_03",
+                text: "Selecciona y emplea estrategias de c\xE1lculo, estimaci\xF3n y procedimientos matem\xE1ticos p ara realizar operaciones con n\xFAmeros enteros, expresiones fraccionarias y decimales, y para simplificar expresiones num\xE9ricas. Selecciona y usa unidades e instrumentos de medici\xF3n pertinentes para medir o estimar la masa, el tiempo o la temperatura, y realizar conversiones entre unidades, de acuerdo a la situaci\xF3n planteada.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    143
+                  ],
+                  printedPages: [
+                    143
+                  ]
+                },
+                pdfPage: 143,
+                printedPage: 143
+              },
+              {
+                id: "RESUELVE_PROBLEMAS_CANTIDAD_G1_04",
+                text: "Plantea afirmaciones sobre los criterios de divisibilidad; las propiedades de las operaciones con n\xFAmeros enteros y expresiones decimales, as\xED como las relaciones inversas entre las operaciones. Justifica dichas afirmaciones con ejemplos, y propiedades de los n\xFAmeros y operaciones; e infiere relaciones entre estas. Reconoce errores en sus justificaciones y la de otros, y las corrige.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    143
+                  ],
+                  printedPages: [
+                    143
+                  ]
+                },
+                pdfPage: 143,
+                printedPage: 143
+              }
+            ],
+            "2": [
+              {
+                id: "RESUELVE_PROBLEMAS_CANTIDAD_G2_01",
+                text: "Traduce relaciones entre datos y acciones de comparar e igualar cantidades (unidades de masa, temperatura, monetarias), aumentos y descuen tos sucesivos; a expresiones num\xE9ricas que incluyen operaciones con n\xFAmeros enteros, expresiones fraccionarias, decimales o porcentuales, y potencias de base 10 y con exponente entero, la proporcionalidad directa o inversa; al plantear y resolver problemas.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    143
+                  ],
+                  printedPages: [
+                    143
+                  ]
+                },
+                pdfPage: 143,
+                printedPage: 143
+              },
+              {
+                id: "RESUELVE_PROBLEMAS_CANTIDAD_G2_02",
+                text: "Expresa el significado de la relaci\xF3n entre los \xF3rdenes del sistema de numeraci\xF3n decimal, de las relaciones de equivalencia entre n\xFAmeros racionales, las equivalencias entre m\xFAltiplos y sub m\xFAltiplos de las unidades de tiempo, masa, temperatura y mone tarias de diferentes pa\xEDses. As\xED como el significado del descuento o aumento porcentual sucesivo, el IGV y las propiedades de las potencias. De acuerdo al contexto de la situaci\xF3n, usando lenguaje matem\xE1tico y diversas representaciones.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    143
+                  ],
+                  printedPages: [
+                    143
+                  ]
+                },
+                pdfPage: 143,
+                printedPage: 143
+              },
+              {
+                id: "RESUELVE_PROBLEMAS_CANTIDAD_G2_03",
+                text: "Selecciona, emplea y combina estrategias y procedimientos matem\xE1ticos y propiedades de las operaciones para operar y simplificar expresiones num\xE9ricas con n\xFAmeros enteros y racionales, seg\xFAn sea m\xE1s conveniente a cada situaci\xF3n. Selecciona y usa unidades e instrumentos de me dici\xF3n pertinentes para estimar y medir el tiempo, la masa, la temperatura; y realizar conversiones entre unidades, de acuerdo a la situaci\xF3n planteada.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    143
+                  ],
+                  printedPages: [
+                    143
+                  ]
+                },
+                pdfPage: 143,
+                printedPage: 143
+              },
+              {
+                id: "RESUELVE_PROBLEMAS_CANTIDAD_G2_04",
+                text: "Plantea afirmaciones sobre relaciones entre las propiedades de la potenciaci\xF3n y la radicaci\xF3n e infiere relaciones propiedades; el orden entre dos n\xFAmeros racionales, equivalencias entre descuentos porcentuales sucesivos. Justifica dichas afirmaciones con base a ejemplos, propiedades de las operaciones. Reconoce errores o vac\xEDos en sus argumentaciones y las de otros, y las corrige.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    143
+                  ],
+                  printedPages: [
+                    143
+                  ]
+                },
+                pdfPage: 143,
+                printedPage: 143
+              }
+            ],
+            "3": [
+              {
+                id: "RESUELVE_PROBLEMAS_CANTIDAD_G3_01",
+                text: "Traduce relaciones entre cantidades, magnitudes y tasas de inter\xE9s simple; a expresiones num\xE9ricas con n\xFAmeros racionales y sus operaciones, notaci\xF3n exponencial y modelos financieros; al plantear y resolver problemas. Comprueba si dicha expresi\xF3n reproduce todas las condiciones de la situaci\xF3n.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    144
+                  ],
+                  printedPages: [
+                    144
+                  ]
+                },
+                pdfPage: 144,
+                printedPage: 144
+              },
+              {
+                id: "RESUELVE_PROBLEMAS_CANTIDAD_G3_02",
+                text: "Expresa el significado de los racionales como decimales peri\xF3dicos, las operaciones con racionales y sus propiedades, las expresiones con notaci\xF3n cient\xEDfica; y de t\xE9rminos asociados a modelos financieros de inter\xE9s simple (tasa mensual, tasa anual e impuesto a las transacciones financieras). De acuerdo al contexto de la situaci\xF3n, y usando lenguaje matem\xE1tico y representaciones simb\xF3licas.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    144
+                  ],
+                  printedPages: [
+                    144
+                  ]
+                },
+                pdfPage: 144,
+                printedPage: 144
+              },
+              {
+                id: "RESUELVE_PROBLEMAS_CANTIDAD_G3_03",
+                text: "Selecciona, emplea y combina estrategias, recursos, procedimientos matem\xE1ticos y propiedades de las operaciones con n\xFAmeros racionales para simplificar, calcular o estimar el resultado de operaciones, tasas de inter\xE9s y el valor de impuesto a las transacciones financieras, seg\xFAn las condiciones de la situaci\xF3n. Selecciona y usa unidades e instrumentos de medici\xF3n pertin entes para estimar y medir el tiempo, la masa, la temperatura; y realizar conversiones entre unidades y sub unidades, de acuerdo a la s condiciones de la situaci\xF3n planteada.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    144
+                  ],
+                  printedPages: [
+                    144
+                  ]
+                },
+                pdfPage: 144,
+                printedPage: 144
+              },
+              {
+                id: "RESUELVE_PROBLEMAS_CANTIDAD_G3_04",
+                text: "Plantea y compara afirmaciones sobre: relaciones entre las propiedades de las operaciones con n\xFAmeros racionales, la equivalencia entre tasas de inter\xE9s o de procedimientos para calcular el impuesto a la renta. Justifica dichas afirmaciones utilizando ejemplos y propiedades matem\xE1ticas. Comprueba la validez o falsedad de su afirmaci\xF3n usando ejemplos.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    144,
+                    145
+                  ],
+                  printedPages: [
+                    144,
+                    145
+                  ]
+                },
+                pdfPage: 144,
+                printedPage: 144
+              }
+            ],
+            "4": [
+              {
+                id: "RESUELVE_PROBLEMAS_CANTIDAD_G4_01",
+                text: "Traduce relaciones entre cantidades, entre magnitude s derivadas (velocidad), tasas de inter\xE9s simple y compuesto; a expresiones num\xE9ricas con n\xFAmeros racionales y ra\xEDces inexactas, notaci\xF3n exponencial y cient\xEDfica, o a modelos financieros; al plantear y resolver problemas. Eval\xFAa si la expresi\xF3n num\xE9rica u sada reprodujo todas las condiciones de la situaci\xF3n y le facilit\xF3 resolverla.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    144
+                  ],
+                  printedPages: [
+                    144
+                  ]
+                },
+                pdfPage: 144,
+                printedPage: 144
+              },
+              {
+                id: "RESUELVE_PROBLEMAS_CANTIDAD_G4_02",
+                text: "Expresa el significado de las relaciones de equivalencia entre n\xFAmeros racionales en su forma fraccionaria y los decimal peri\xF3dicos puro o mixto, la diferencia entre expresi\xF3n exponencial de base 10 y notaci\xF3n cient\xEDfica, las operaciones con ra\xEDces inexactas y sus propiedades, la noci\xF3n de densidad en los racionales, asoci\xE1ndolos a puntos de la recta num\xE9rica; as\xED como los t\xE9rminos asociados a modelos financieros (impuesto a la renta, tasa de inter\xE9s simple y compuesto, capitalizaci\xF3n); usando lenguaje matem\xE1tico y representaciones simb\xF3licas y formales.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    144
+                  ],
+                  printedPages: [
+                    144
+                  ]
+                },
+                pdfPage: 144,
+                printedPage: 144
+              },
+              {
+                id: "RESUELVE_PROBLEMAS_CANTIDAD_G4_03",
+                text: "Selecciona, combina y adapta estrategias, recursos, procedimientos matem\xE1ticos y propiedades de las operaciones con n\xFAmeros raci onales, ra\xEDces inexactas, expresiones con notaci\xF3n cient\xEDfica e intervalos, que le permitan simplificar, calcular o estimar el resultado de operaciones, o del uso de tasas de inter\xE9s compuesto; seg\xFAn las condiciones de la situaci\xF3n. Selecciona y usa unidades, sub unidades e instrumentos pertinentes para estimar y medir magnitudes derivadas (ve locidad y aceleraci\xF3n); seg\xFAn el nivel de exactitud exigido en la situaci\xF3n planteada.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    144,
+                    145
+                  ],
+                  printedPages: [
+                    144,
+                    145
+                  ]
+                },
+                pdfPage: 144,
+                printedPage: 144
+              },
+              {
+                id: "RESUELVE_PROBLEMAS_CANTIDAD_G4_04",
+                text: "Plantea y compara afirmaciones sobre: las relaciones entre las propiedades de las operaciones con n\xFAmeros racionales y ra\xEDces inexactas, la existencia de un numero racional entre otros dos, la equivalencia o comparaci\xF3n de tasas de inter\xE9s compuesto, o de intercambios financieros. Las justifica usando ejemplos, contraejemplos y propiedades matem\xE1ticas. Comprueba o descarta la validez de una afirmaci\xF3n mediante un contraejemplo el razonamiento inductivo o deductivo.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    145
+                  ],
+                  printedPages: [
+                    145
+                  ]
+                },
+                pdfPage: 145,
+                printedPage: 145
+              }
+            ],
+            "5": [
+              {
+                id: "RESUELVE_PROBLEMAS_CANTIDAD_G5_01",
+                text: "Traduce relaciones entre cantidades y entre magnitudes derivadas, tasas de inter\xE9s simple y compuesto; a expresiones num\xE9ricas con racionales y ra\xEDces inexactas, notaci\xF3n cient\xEDfica, o modelos financieros; al plantear y resolver problemas. Eval\xFAa si las expresiones reprodujeron las condiciones plateadas en la situaci\xF3n y si le facilitaron su soluci\xF3n.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    146
+                  ],
+                  printedPages: [
+                    146
+                  ]
+                },
+                pdfPage: 146,
+                printedPage: 146
+              },
+              {
+                id: "RESUELVE_PROBLEMAS_CANTIDAD_G5_02",
+                text: "Expresa el significado de la equivalencia entre n\xFAmeros expresados en notaci\xF3n cient\xEDfica y sus operaciones, las propiedades de las ra\xEDces inexactas o el significado de los n\xFAmeros (\u03C0, \u20AC, \u212E), as\xED como t\xE9rminos asociados a modelos financieros (capital, monto, inter\xE9s, tiempo, impuesto a la renta, \xEDndice per c\xE1pita); usando lenguaje matem\xE1tico, expresiones gr\xE1ficas, simb\xF3licas y formales.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    146
+                  ],
+                  printedPages: [
+                    146
+                  ]
+                },
+                pdfPage: 146,
+                printedPage: 146
+              },
+              {
+                id: "RESUELVE_PROBLEMAS_CANTIDAD_G5_03",
+                text: "Selecciona, combina y adapta estrategias, recursos, procedimientos matem\xE1ticos, propiedades de las operaciones con n\xFAmeros racionales y ra\xEDces inexactas aproximadas, expresiones con notaci\xF3n cient\xEDfica, operaciones con intervalos; optando por lo m\xE1s id\xF3neos para calcular o estimar tasas de inter\xE9s, operaciones con n\xFAmeros racionales o con n\xFAmeros expresados en notaci\xF3n cient\xEDfica. Selecciona y usa unidades y sub unidades para estimar o expresar el valor de una magnitud derivada (velocidad, aceleraci\xF3n); seg\xFAn nivel de exactitud exigido en la situaci\xF3n planteada.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    146
+                  ],
+                  printedPages: [
+                    146
+                  ]
+                },
+                pdfPage: 146,
+                printedPage: 146
+              },
+              {
+                id: "RESUELVE_PROBLEMAS_CANTIDAD_G5_04",
+                text: "Plantea y compara afirmaciones sobre relaciones entre n\xFAmeros, propiedades de las operaciones con ra\xEDces inexactas aproximadas; sobre la conveniencia o no de determinadas tasas o \xEDndices al re alizar intercambios financieros; las justifica utilizando ejemplos, contraejemplos, propiedades matem\xE1ticas y las relaciones entre estas. Comprueba o descarta la validez de una afirmaci\xF3n mediante un contraejemplo el razonamiento inductivo o deductivo.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    146
+                  ],
+                  printedPages: [
+                    146
+                  ]
+                },
+                pdfPage: 146,
+                printedPage: 146
+              }
             ]
           },
-          verificationStatus: "label-extracted-pending-visual-audit",
-          extractionNotes: "Nombre normalizado en primera pasada OCR; capacidades, est\xE1ndares y desempe\xF1os pendientes de transcripci\xF3n y cotejo visual."
+          sourceRef: {
+            document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+            pdfPages: [
+              141,
+              142,
+              143,
+              144,
+              145,
+              146
+            ],
+            printedPages: [
+              141,
+              142,
+              143,
+              144,
+              145,
+              146
+            ]
+          },
+          verificationStatus: "extracted-from-draft-pdf-text-layer-pending-final-rm649-audit",
+          extractionNotes: "Extra\xEDdo de capa de texto digital del Documento de trabajo (217 pp.)."
         },
         {
           id: "RESUELVE_PROBLEMAS_REGULARIDAD",
@@ -48811,20 +57539,487 @@ var init_catalog2 = __esm({
             4,
             5
           ],
-          capacities: [],
+          capacities: [
+            {
+              id: "RESUELVE_PROBLEMAS_REGULARIDAD_CAP_01",
+              name: "Traduce datos y condiciones a expresiones algebraicas",
+              description: "Es transformar los datos, valores desconocidos, variables y relaciones de un problema a una expresi\xF3n gr\xE1fica o algebraica (modelo) que generalice la interacci\xF3n entre estos. Implica tambi\xE9n evaluar el resultado o la expresi\xF3n formulada, con respecto a las condiciones de la situaci\xF3n; y formular preguntas o problemas a partir de una situaci\xF3n o una expresi\xF3n.",
+              sourceRef: {
+                document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                pdfPages: [
+                  147
+                ],
+                printedPages: [
+                  147
+                ]
+              }
+            },
+            {
+              id: "RESUELVE_PROBLEMAS_REGULARIDAD_CAP_02",
+              name: "Comunica su comprensi\xF3n sobre las relaciones algebraicas",
+              description: "Es expresar su comprensi\xF3n de la noci\xF3n, concepto o propiedades de los patrones, funciones, ecuaciones e inecuaciones estableciendo relaciones entre estas; usando lenguaje algebraico y diversas representaciones. As\xED como interpretar informaci\xF3n que presente contenido algebraico .",
+              sourceRef: {
+                document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                pdfPages: [
+                  147
+                ],
+                printedPages: [
+                  147
+                ]
+              }
+            },
+            {
+              id: "RESUELVE_PROBLEMAS_REGULARIDAD_CAP_03",
+              name: "Usa estrategias y proced imientos para encontrar reglas generales",
+              description: "Es seleccionar, adaptar, combinar o crear, procedimientos, estrategias y algunas propiedades para simplificar o transformar ecuaciones , inecuaciones y expresiones simb\xF3licas que le permitan resolver ecuaciones, determinar dominios y rangos, representar rectas, par\xE1bolas, y diversas funciones.",
+              sourceRef: {
+                document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                pdfPages: [
+                  147
+                ],
+                printedPages: [
+                  147
+                ]
+              }
+            },
+            {
+              id: "RESUELVE_PROBLEMAS_REGULARIDAD_CAP_04",
+              name: "Argumenta afirmaciones sobre rela ciones de cambio y equivalencia",
+              description: "Es elaborar afirmaciones sobre variables, reglas algebraicas y propiedades algebraicas, razonando de manera inductiva para generalizar una regla y de manera deductiva probando y comprobando propiedades y nuevas relaciones.",
+              sourceRef: {
+                document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                pdfPages: [
+                  147
+                ],
+                printedPages: [
+                  147
+                ]
+              }
+            }
+          ],
           standardsByCycle: {
-            VI: null,
-            VII: null
+            VI: {
+              description: "Resuelve problemas referidos a interpretar cambios constantes o regularidades entre magnitudes, valores o entre expresiones; traduci\xE9ndolas a patrones num\xE9ricos y gr\xE1ficos32, progresiones aritm\xE9ticas, ecuaciones e inecuaciones con una inc\xF3gnita, funciones lineales y af\xEDn, y relaciones de proporcionalidad directa e inversa. Comprueba si la expresi\xF3n alg\xE9brica usada expres\xF3 o reprodujo las condiciones del problema. Expresa su comprensi\xF3n de: la relaci\xF3n entre funci\xF3n lineal y proporcionalidad directa; las diferencias entre una ecuaci\xF3n e inecuaci\xF3n lineal y sus propiedades; la variable como un valor que cambia; el conjunto de valores que puede tomar un t\xE9rmino desconocido para verificar una inecuaci\xF3n; las usa para interpretar enunciados, expresiones algebraicas o textos diversos de contenido matem\xE1tico. Selecciona, emplea y combina recursos, estrategias, m\xE9todos gr\xE1ficos y procedimientos matem\xE1ticos para determinar el valor de t\xE9rminos desconocidos en una progresi\xF3n aritm\xE9tica, simplificar expresiones algebraicas y dar soluci\xF3n a ecuaciones e inecuaciones lineales, y evaluar funciones lineales. Plantea afirmaciones sobre propiedades de las progresiones aritm\xE9ticas, ecuaciones e inecuaciones as\xED como de una funci\xF3n lineal, lineal af\xEDn con base a sus experiencias, y las justifica mediante ejemplos y propiedades matem\xE1ticas; encuentra errores o vac\xEDos en las argumentaciones propias y las de otros y las corrige.",
+              sourceRef: {
+                document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                pdfPages: [
+                  148
+                ],
+                printedPages: [
+                  148
+                ]
+              },
+              verificationStatus: "extracted-from-pdf-text-layer-draft-documento-de-trabajo",
+              note: "32 Que se generan al aplicar reflexiones o giros | * En el caso de los ni\xF1os y las ni\xF1as de educaci\xF3n inicial, los niveles I y II de la competencia Resuelve problemas de cantidad es la base para | desarrollar la competencia de Resuelve problemas de regularidad, equivalencia y cambio de esta misma \xE1rea."
+            },
+            VII: {
+              description: "Resuelve problemas referidos a analizar cambios continuos o peri\xF3dicos, o regularidades entre magnitudes, valores, o expresiones; traduci\xE9ndolas a expresiones algebraicas que pueden contener la regla general de progresiones geom\xE9tricas, sistema de ecuaciones lineales, ecuaciones y funciones cuadr\xE1ticas y exponenciales, Eval\xFAa si la expresi\xF3n algebraica reproduce las condiciones del problema. Expresa su comprensi\xF3n de la regla de formaci\xF3n de sucesiones y progresiones geom\xE9tricas; la soluci\xF3n o conjunto soluci\xF3n de sistemas de ecuaciones lineales e inecuaciones; la diferencia entre una funci\xF3n lineal y una funci\xF3n cuadr\xE1tica y exponencial; y sus par\xE1metros; las usa para interpretar enunciados o textos o fuentes de informaci\xF3n usando lenguaje matem\xE1tico y gr\xE1ficos. Selecciona, combina y adapta variados recursos, estrategias y procedimientos matem\xE1ticos para determ inar t\xE9rminos desconocidos en progresiones geom\xE9tricas, solucionar ecuaciones lineales o cuadr\xE1ticas, simplificar expresiones usando identidades algebraicas; eval\xFAa y opta por aquellos m\xE1s id\xF3neos seg\xFAn las condiciones del problema. Plantea afirmaciones sobre enunciados opuestos o casos especiales que se cumplen entre expresiones algebraicas; as\xED como predecir el comportamiento de variables; comprueba o descarta la validez de la afirmaci\xF3n mediante contraejemplos, y propiedades matem\xE1ticas.",
+              sourceRef: {
+                document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                pdfPages: [
+                  148
+                ],
+                printedPages: [
+                  148
+                ]
+              },
+              verificationStatus: "extracted-from-pdf-text-layer-draft-documento-de-trabajo",
+              note: "32 Que se generan al aplicar reflexiones o giros | * En el caso de los ni\xF1os y las ni\xF1as de educaci\xF3n inicial, los niveles I y II de la competencia Resuelve problemas de cantidad es la base para | desarrollar la competencia de Resuelve problemas de regularidad, equivalencia y cambio de esta misma \xE1rea."
+            }
           },
           performancesByGrade: {
-            "1": null,
-            "2": null,
-            "3": null,
-            "4": null,
-            "5": null
+            "1": [
+              {
+                id: "RESUELVE_PROBLEMAS_REGULARIDAD_G1_01",
+                text: "Traduce datos, t\xE9rminos desconocidos, regularidades, relaciones de equivalencia o variaci\xF3n entre dos magnitudes; a la regla de formaci\xF3n de progresiones aritm\xE9ticas con soportegr\xE1fico, ecuaciones lineales (ax+b=c; a\u22600, a\u0454Z), desigualdades (x>a o x<b), funciones lineales, la proporcionalidad directa o a gr\xE1ficos cartesianos; al plantear y resolver problemas. Comprueba si la expresi\xF3n algebraica usada permiti\xF3 hallar el dato desconocido y si este valor cumple las condiciones del problema.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    149
+                  ],
+                  printedPages: [
+                    149
+                  ]
+                },
+                pdfPage: 149,
+                printedPage: 149
+              },
+              {
+                id: "RESUELVE_PROBLEMAS_REGULARIDAD_G1_02",
+                text: "Expresa el significado de: la regla de formaci\xF3n de un patr\xF3n gr\xE1fico o una progresi\xF3n aritm\xE9tica, de la soluci\xF3n de una ecuaci\xF3n lineal, del conjunto soluci\xF3n de una condici\xF3n de desigualdad; seg\xFAn el contexto de la situaci\xF3n. Usa lenguaje matem\xE1tico y diversas representaciones gr\xE1ficas, tabulares y simb\xF3licas; estableciendo relaciones entre representaciones.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    149
+                  ],
+                  printedPages: [
+                    149
+                  ]
+                },
+                pdfPage: 149,
+                printedPage: 149
+              },
+              {
+                id: "RESUELVE_PROBLEMAS_REGULARIDAD_G1_03",
+                text: "Expresa el significado de: la funci\xF3n lineal, su comportamiento gr\xE1fico, sus intercepto con los ejes, pendiente, dominio y rango, as\xED como de la relaci\xF3n entre la funci\xF3n lineal y la relaci\xF3n de proporcionalidad; en el contexto de la situaci\xF3n a resolver. Usa lenguaje algebraico y representaciones diversas para comunicar sus comprensiones y establece relaciones entre estas.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    149
+                  ],
+                  printedPages: [
+                    149
+                  ]
+                },
+                pdfPage: 149,
+                printedPage: 149
+              },
+              {
+                id: "RESUELVE_PROBLEMAS_REGULARIDAD_G1_04",
+                text: "Selecciona y emplea recursos, estrategias heur\xEDsticas y procedimientos pertinentes a las condiciones de la situaci\xF3n para determinar t\xE9rminos desconocidos en un patr\xF3n gr\xE1fico o progresi\xF3n aritm\xE9tica, simplificar expresiones algebraicas haciendo uso de propiedades de la igualdad, solucionar ecuaciones e inecuaciones lineales, y determinar el dominio y rango de una funci\xF3n lineal.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    150
+                  ],
+                  printedPages: [
+                    150
+                  ]
+                },
+                pdfPage: 150,
+                printedPage: 150
+              },
+              {
+                id: "RESUELVE_PROBLEMAS_REGULARIDAD_G1_05",
+                text: "Plantea afirmaciones sobre: las propiedades algebraicas u operativas que sustentan la simplificaci\xF3n de ambos miembros de una ecuaci\xF3n, las condiciones para que dos ecuaciones se an equivalentes, o tengan una soluci\xF3n posible, propiedades o elementos que caracterizan una funci\xF3n lineal; las justifica con ejemplos y sus conocimientos matem\xE1ticos. Reconoce errores en sus justificaciones o las de otros y las corrige.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    150
+                  ],
+                  printedPages: [
+                    150
+                  ]
+                },
+                pdfPage: 150,
+                printedPage: 150
+              }
+            ],
+            "2": [
+              {
+                id: "RESUELVE_PROBLEMAS_REGULARIDAD_G2_01",
+                text: "Traduce datos, valores desconocidos, regularidades, relaciones equivalencia o variaci\xF3n entre dos magnitudes; a secuencias gr\xE1ficas, la regla de formaci\xF3n de progresiones aritm\xE9ticas, ecuaciones (ax+b=c; a\u22600, a\u0454Z, a es decimal), desigualdades (ax >b o ax< b, \u2200 a\u22600.), funciones lineales y af\xEDn, la proporcionalidad inversa o a gr\xE1ficos cartesianos; al plantear y resolver problemas. Comprueba si la expresi\xF3n algebraica usada permiti\xF3 hallar el dato desconocido y si este valor cumple las condiciones del problema.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    149
+                  ],
+                  printedPages: [
+                    149
+                  ]
+                },
+                pdfPage: 149,
+                printedPage: 149
+              },
+              {
+                id: "RESUELVE_PROBLEMAS_REGULARIDAD_G2_02",
+                text: "Expresa el significado de: la regla de formaci\xF3n de progresiones aritm\xE9ticas y de la suma de sus t\xE9rminos, la soluci\xF3n de una ecuaci\xF3n lineal, el conjunto soluci\xF3n de una condici\xF3n de desigualdad; las interpreta y explica en el contexto de la situaci\xF3n, usando lenguaje algebraico y conectando representaciones gr\xE1ficas, tabulares y simb\xF3licas.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    149
+                  ],
+                  printedPages: [
+                    149
+                  ]
+                },
+                pdfPage: 149,
+                printedPage: 149
+              },
+              {
+                id: "RESUELVE_PROBLEMAS_REGULARIDAD_G2_03",
+                text: "Expresa el significado de la relaci\xF3n entre la constante de cambio de una funci\xF3n lineal y el valor de la pendiente, as\xED como la diferencia entre una proporcionalidad directa e inversa; usando lenguaje algebraico y conectando representaciones gr\xE1ficas, tabulares y simb\xF3licas.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    149
+                  ],
+                  printedPages: [
+                    149
+                  ]
+                },
+                pdfPage: 149,
+                printedPage: 149
+              },
+              {
+                id: "RESUELVE_PROBLEMAS_REGULARIDAD_G2_04",
+                text: "Selecciona y comb ina recursos, estrategias heur\xEDsticas y el procedimiento matem\xE1tico m\xE1s conveniente a la situaci\xF3n para, determinar t\xE9rminos desconocidos, la regla de formaci\xF3n y la suma de \u201Cn\u201D t\xE9rminos de una progresi\xF3n aritm\xE9tica, simplificar expresiones algebraicas usando factorizaci\xF3n y propiedades de las operaciones, solucionar ecuaciones e inecuaciones lineales, y evaluar el conjunto de valores de una funci\xF3n lineal.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    150
+                  ],
+                  printedPages: [
+                    150
+                  ]
+                },
+                pdfPage: 150,
+                printedPage: 150
+              },
+              {
+                id: "RESUELVE_PROBLEMAS_REGULARIDAD_G2_05",
+                text: "Plantea afirmaciones sobre la relaci\xF3n entre t\xE9rminos de una progresi\xF3n aritm\xE9tica y su regla de form aci\xF3n, las propiedades operativas que sustentan la transformaci\xF3n de expresiones algebraicas, la simplificaci\xF3n o soluci\xF3n de ecuaciones y desigualdades, las diferencias entre la funci\xF3n lineal y af\xEDn; y entre la proporcionalidad directa e inversa. Justifica la validez de sus afirmaciones mediante ejemplos y sus conocimientos matem\xE1ticos. Reconoce errores en sus justificaciones o las de otros y las corrige.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    150
+                  ],
+                  printedPages: [
+                    150
+                  ]
+                },
+                pdfPage: 150,
+                printedPage: 150
+              }
+            ],
+            "3": [
+              {
+                id: "RESUELVE_PROBLEMAS_REGULARIDAD_G3_01",
+                text: "Traduce datos, valores desconocidos, regularidades, condiciones de equivalencia o variaci\xF3n entre magnitudes; a la regla de formaci\xF3n de una progresi\xF3n geom\xE9tric a, a sistema de ecuaciones lineales con dos variables, inecuaciones (ax\xB1b<c, ax\xB1b>c ax\xB1b\u2264c y 2 ax\u2265b<c, \u2200 a \u22600), y ecuaciones cuadr\xE1ticas (ax=c) y 2 2 funciones cuadr\xE1tica (f(x)= x, f(x)= ax+c \u2200 a\u22600) con coeficientes enteros, y proporcionalidad compuesta; al plantear y resolver problemas. Eval\xFAa si la soluci\xF3n cumple con las condiciones iniciales del problema y si estas condiciones se reproducen en el modelo (expresi\xF3n algebraica).",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    151
+                  ],
+                  printedPages: [
+                    151
+                  ]
+                },
+                pdfPage: 151,
+                printedPage: 151
+              },
+              {
+                id: "RESUELVE_PROBLEMAS_REGULARIDAD_G3_02",
+                text: "Expresa el significado de: la regla de formaci\xF3n de una progresi\xF3n geom\xE9trica, d e las soluciones de un sistema de ecuaciones lineales, de la ecuaci\xF3n cuadr\xE1tica e inecuaci\xF3n lineal; las interpreta y explica en el contexto de la situaci\xF3n, usando lenguaje algebraico y haciendo uso de conexiones entre representaciones gr\xE1ficas, tabulares y simb\xF3licas.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    151
+                  ],
+                  printedPages: [
+                    151
+                  ]
+                },
+                pdfPage: 151,
+                printedPage: 151
+              },
+              {
+                id: "RESUELVE_PROBLEMAS_REGULARIDAD_G3_03",
+                text: "Interpreta el significado del comportamiento gr\xE1fico de una funci\xF3n cuadr\xE1tica al variar sus interceptos, sus valores m\xE1ximos y m\xEDnimos, el eje de simetr\xEDa, v\xE9rtice y orientaci\xF3n; en el contexto de la situaci\xF3n, usando mezcla, aleaci\xF3n lenguaje algebraico y conectando representaciones gr\xE1ficas, tabulares y simb\xF3licas.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    151,
+                    152
+                  ],
+                  printedPages: [
+                    151,
+                    152
+                  ]
+                },
+                pdfPage: 151,
+                printedPage: 151
+              },
+              {
+                id: "RESUELVE_PROBLEMAS_REGULARIDAD_G3_04",
+                text: "Selecciona y combina de manera apropiada estrategias heur\xEDsticas, m\xE9todos gr\xE1ficos, recursos y procedimientos matem\xE1ticos para determinar el valor de los t\xE9rminos desconocidos de una progresi\xF3n geom\xE9trica, simplificar expresiones algebraicas, sistema de ecuaciones lineales e inecuaciones; as\xED como, reconocer el conjunto de valores en una gr\xE1fica y la variaci\xF3n de los mismos cuando los coeficientes cambian en la funci\xF3n cuadr\xE1tica.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    152
+                  ],
+                  printedPages: [
+                    152
+                  ]
+                },
+                pdfPage: 152,
+                printedPage: 152
+              },
+              {
+                id: "RESUELVE_PROBLEMAS_REGULARIDAD_G3_05",
+                text: "Plantea afirmaciones sobre, la relaci\xF3n entre t\xE9rminos y valores posicionales de una progresi\xF3n geom\xE9trica, los puntos de intersecci\xF3n de dos funciones lineales que satisfacen dos ecuaciones simult\xE1neamente, la relaci\xF3n entre dos o m\xE1s sistemas de ecuaciones equivalentes, el cambio que produce el signo de coeficiente cuadr\xE1tico de una funci\xF3n en su gr\xE1fica; Comprueba la validez de sus afirmaciones mediante ejemplos, propiedades matem\xE1ticas o el razonamiento inductivo y deductivo.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    152
+                  ],
+                  printedPages: [
+                    152
+                  ]
+                },
+                pdfPage: 152,
+                printedPage: 152
+              }
+            ],
+            "4": [
+              {
+                id: "RESUELVE_PROBLEMAS_REGULARIDAD_G4_01",
+                text: "Traduce datos, valores desconocidos, regularidades, condiciones de equivalencia o variaci\xF3n entre magnitudes; a con la regla de formaci\xF3n de una progresi\xF3n geom\xE9trica, un sistema de ecuaciones lineales con dos inc\xF3gnitas, inecuaciones (ax+b<cx+d, ax+b\u2265cx+d, ax+b\u2264cx+d; \u2200 a y c\u22600), ecuaciones cuadr\xE1ticas (ax2 + bx + c = 0, a\u22600 y a\u0404Q), 2 y funciones cuadr\xE1ticas (f(x)= ax+bx+c \u2200 a\u22600 y a\u0404Q); 33 reparto proporcional ; al plantear y resolver problemas. Eval\xFAa si la soluci\xF3n cumple con las condiciones iniciales del problema y si otras expresiones algebraicas planteadas (modelos) reproducen mejor las condiciones del problema.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    151
+                  ],
+                  printedPages: [
+                    151
+                  ]
+                },
+                pdfPage: 151,
+                printedPage: 151
+              },
+              {
+                id: "RESUELVE_PROBLEMAS_REGULARIDAD_G4_02",
+                text: "Expresa el significado de: la regla de formaci\xF3n, la suma de t\xE9rminos y caracter\xEDsticas de una progresi\xF3n geom\xE9trica; o de la soluci\xF3n o soluciones de un sistema de ecuaciones lineales, la ecuaci\xF3n cuadr\xE1tica, e inecuaci\xF3n lineal; usando lenguaje algebraico y haciendo uso de conexiones entre representaciones gr\xE1ficas, tabulares y simb\xF3licas.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    151
+                  ],
+                  printedPages: [
+                    151
+                  ]
+                },
+                pdfPage: 151,
+                printedPage: 151
+              },
+              {
+                id: "RESUELVE_PROBLEMAS_REGULARIDAD_G4_03",
+                text: "Interpreta el significado del dominio y rango de una funci\xF3n cuadr\xE1tica, la relaci\xF3n entre la variaci\xF3n de sus coeficientes y su representaci\xF3n gr\xE1fica; en el contexto de las situaci\xF3n, usando lenguaje algebraico y haciendo uso de representaciones gr\xE1ficas, tabulares y simb\xF3licas, pasando de una a otra con facilidad.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    151,
+                    152
+                  ],
+                  printedPages: [
+                    151,
+                    152
+                  ]
+                },
+                pdfPage: 151,
+                printedPage: 151
+              },
+              {
+                id: "RESUELVE_PROBLEMAS_REGULARIDAD_G4_04",
+                text: "Combina y adapta estrategias heur\xEDsticas, recursos, m\xE9todos gr\xE1ficos, procedimientos y propiedades algebraicas, para determinar t\xE9rminos desconocidos y la suma de t\xE9rminos de una progresi\xF3n geom\xE9trica, simplificar expresiones algebraicas, la soluci\xF3n o soluciones de sistemas de ecuaciones lineales e inecuaciones.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    152
+                  ],
+                  printedPages: [
+                    152
+                  ]
+                },
+                pdfPage: 152,
+                printedPage: 152
+              },
+              {
+                id: "RESUELVE_PROBLEMAS_REGULARIDAD_G4_05",
+                text: "Plantea afirmaciones sobre las caracter\xEDsticas de una progresi\xF3n geom\xE9trica, las posibles soluciones a un sistema de ecuaciones lineales, respecto al valor y 2 atributo de \u201Cp\u201D en funciones de la forma f(x)=ax+p, 2 f(x)=ax+bx+p, \u2200 a\u22600; con base a observaci\xF3n de regularidades. Descarta la validez de afirmaciones mediante un contraejemplo; mediante propiedades matem\xE1ticas o el razonamiento inductivo y deductivo.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    152
+                  ],
+                  printedPages: [
+                    152
+                  ]
+                },
+                pdfPage: 152,
+                printedPage: 152
+              }
+            ],
+            "5": [
+              {
+                id: "RESUELVE_PROBLEMAS_REGULARIDAD_G5_01",
+                text: "Traduce datos, valores desconocidos, regularidades, y condiciones de equivalencia o de variaci\xF3n entre magnitudes; a sucesiones crecientes o decrecientes, sistemas de ecuaciones lineales con dos inc\xF3gnitas, inecuaciones y ecuaciones lineales de dos variables, funciones cuadr\xE1ticas con coeficientes racionales y funciones exponenciales ; al plantear y resolver problemas. Eval\xFAa si la soluci\xF3n cumple con las condiciones iniciales del problema, modifica o ajusta la expresi\xF3n algebraica (modelo) para que reproduzca mejor las condiciones del problema.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    153
+                  ],
+                  printedPages: [
+                    153
+                  ]
+                },
+                pdfPage: 153,
+                printedPage: 153
+              },
+              {
+                id: "RESUELVE_PROBLEMAS_REGULARIDAD_G5_02",
+                text: "Expresa el significado de: la regla de formaci\xF3n de una sucesi\xF3n creciente y decreciente, la soluci\xF3n o conjunto soluci\xF3n de un sistema de ecuaciones lineales, la ecuaci\xF3n cuadr\xE1tica y sus valores m\xE1ximos o m\xEDnimos; usando lenguaje algebraico y representaciones gr\xE1ficas, tabulares y simb\xF3licas.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    153
+                  ],
+                  printedPages: [
+                    153
+                  ]
+                },
+                pdfPage: 153,
+                printedPage: 153
+              },
+              {
+                id: "RESUELVE_PROBLEMAS_REGULARIDAD_G5_03",
+                text: "Expresa el significado de la dilataci\xF3n y contracci\xF3n de una funci\xF3n cuadr\xE1tica al variar sus coeficientes, y el crecimiento de la funci\xF3n exponencial; sus desplazamientos horizontales y verticales. Usa lenguaje algebraico y diversas representaciones.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    153
+                  ],
+                  printedPages: [
+                    153
+                  ]
+                },
+                pdfPage: 153,
+                printedPage: 153
+              },
+              {
+                id: "RESUELVE_PROBLEMAS_REGULARIDAD_G5_04",
+                text: "Combina y adapta estrategias heur\xEDsticas, recursos, m\xE9todos gr\xE1ficos o procedimientos para hallar t\xE9rminos desconocidos de una sucesi\xF3n creciente o decreciente, solucionar un sistema de ecuaciones lineales, una ecuaci\xF3n cuadr\xE1tica y exponencial ; as\xED como determinar los par\xE1metros de la funci\xF3n cuadr\xE1tica, analizar la gr\xE1fica y la variaci\xF3n de los mismos cuando los coeficientes var\xEDan.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    153
+                  ],
+                  printedPages: [
+                    153
+                  ]
+                },
+                pdfPage: 153,
+                printedPage: 153
+              },
+              {
+                id: "RESUELVE_PROBLEMAS_REGULARIDAD_G5_05",
+                text: "Plantea afirmaciones sobre caracter\xEDsticas de una sucesi\xF3n creciente y decreciente, la posibilidad o imposibilidad de soluci\xF3n de una ecuaci\xF3n cuadr\xE1tica en base al discriminante. Comprueba la validez de una afirmaci\xF3n opuesta a otra o de un caso especial, mediante ejemplos, contraejemplos, conocimientos geom\xE9tricos o el razonamiento inductivo y deductivo.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    153
+                  ],
+                  printedPages: [
+                    153
+                  ]
+                },
+                pdfPage: 153,
+                printedPage: 153
+              }
+            ]
           },
           sourceRef: {
-            document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU, 2016 (R.M. N.\xB0 649-2016-MINEDU)",
+            document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
             pdfPages: [
               147,
               148,
@@ -48832,34 +58027,20 @@ var init_catalog2 = __esm({
               150,
               151,
               152,
-              153,
-              154,
-              155,
-              156,
-              157,
-              158,
-              159,
-              160,
-              161,
-              162,
-              163,
-              164,
-              165,
-              166,
-              167,
-              168,
-              169,
-              170,
-              171,
-              172,
-              173,
-              174,
-              175,
-              176
+              153
+            ],
+            printedPages: [
+              147,
+              148,
+              149,
+              150,
+              151,
+              152,
+              153
             ]
           },
-          verificationStatus: "label-extracted-pending-visual-audit",
-          extractionNotes: "Nombre normalizado en primera pasada OCR; capacidades, est\xE1ndares y desempe\xF1os pendientes de transcripci\xF3n y cotejo visual."
+          verificationStatus: "extracted-from-draft-pdf-text-layer-pending-final-rm649-audit",
+          extractionNotes: 'Extra\xEDdo de capa de texto digital del Documento de trabajo (217 pp.). Observaciones de fuente: En pp. 149, 151 y 153 la l\xEDnea introductoria impresa repite por error "Resuelve problemas de cantidad".'
         },
         {
           id: "RESUELVE_PROBLEMAS_FORMA",
@@ -48874,55 +58055,507 @@ var init_catalog2 = __esm({
             4,
             5
           ],
-          capacities: [],
+          capacities: [
+            {
+              id: "RESUELVE_PROBLEMAS_FORMA_CAP_01",
+              name: "Modela objetos con formas geom \xE9tricas y sus transformaciones",
+              description: "Es construir un modelo que reproduzca las caracter\xEDsticas de los objetos, su localizaci\xF3n y movimiento, mediante formas geom\xE9tricas, sus elementos y propiedades; la ubicaci\xF3n y transformaciones en el plano. Es tambi\xE9n evaluar si el modelo cumple con las condiciones dadas en el problema.",
+              sourceRef: {
+                document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                pdfPages: [
+                  154
+                ],
+                printedPages: [
+                  154
+                ]
+              }
+            },
+            {
+              id: "RESUELVE_PROBLEMAS_FORMA_CAP_02",
+              name: "Comunica su comprensi\xF3n sobre las formas y relaciones geom\xE9tricas",
+              description: "Es comunicar s u comprensi\xF3n de las propiedades de las formas geom\xE9tricas, sus transformaciones y la ubicaci\xF3n en un sistema de referencia; es tambi\xE9n establecer relaciones entre estas formas, usando lenguaje geom\xE9trico y representaciones gr\xE1ficas o simb\xF3licas",
+              sourceRef: {
+                document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                pdfPages: [
+                  154
+                ],
+                printedPages: [
+                  154
+                ]
+              }
+            },
+            {
+              id: "RESUELVE_PROBLEMAS_FORMA_CAP_03",
+              name: "Usa estrategias y procedimientos para orientarse en el espacio",
+              description: "Es seleccionar, adaptar, combinar o crear, una variedad de estrategias, procedimientos y recursos para construir formas geom\xE9tricas, trazar rutas, medir o estimar distancias y superficies, y transformar las formas bidimensionales y tridimensionales.",
+              sourceRef: {
+                document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                pdfPages: [
+                  154
+                ],
+                printedPages: [
+                  154
+                ]
+              }
+            },
+            {
+              id: "RESUELVE_PROBLEMAS_FORMA_CAP_04",
+              name: "Argumenta afirmaciones sobre relaciones geom\xE9tricas",
+              description: "Es elaborar afirmaciones sobre las posibles relaciones entre los elementos y las propiedades de las formas geom\xE9tricas; en base a su exploraci\xF3n o visualizaci\xF3n. Asimismo, justificarlas, validarlas o refutarlas, en base a su experiencia, ejemplos o contraejemplos, y conocimientos sobre propiedades geom\xE9tricas; usando el razonamiento inductivo o deductivo.",
+              sourceRef: {
+                document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                pdfPages: [
+                  154
+                ],
+                printedPages: [
+                  154
+                ]
+              }
+            }
+          ],
           standardsByCycle: {
-            VI: null,
-            VII: null
+            VI: {
+              description: "Resuelve problemas en los que modela cara cter\xEDsticas de objetos mediante prismas, pir\xE1mides y pol\xEDgonos, sus elementos y propiedades, y la semejanza y congruencia de formas geom\xE9tricas; as\xED como la ubicaci\xF3n y movimiento mediante coordenadas en el plano cartesi ano, mapas y planos a escala; transformaciones. Expresa su comprensi\xF3n de las formas congruentes y semejantes, la relaci\xF3n entre una forma geom\xE9trica y sus diferentes perspectivas; usando dibujos y construcciones. Clasifica prismas, pir\xE1mides, pol\xEDgonos y c\xEDrculos, seg\xFAn sus propiedades. Selecciona y emplea estrategias, procedimientos y recursos para determinar la longitud, \xE1rea o volumen de formas geom\xE9tricas en unidades convencionales y para construir formas geom\xE9tricas escala.Plantea afirmaciones sobre la semejanza y congruencia de formas, entre relaciones entre \xE1reas de formas geom\xE9tricas; las justifica mediante ejemplos y propiedades geom\xE9tricas.",
+              sourceRef: {
+                document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                pdfPages: [
+                  155
+                ],
+                printedPages: [
+                  155
+                ]
+              },
+              verificationStatus: "extracted-from-pdf-text-layer-draft-documento-de-trabajo"
+            },
+            VII: {
+              description: "Resuelve problemas en los que modela caracter\xEDsticas de objetos con formas geom\xE9tricas compuestas, cuerpos de revoluci\xF3n, sus elemento s y propiedades, l\xEDneas, puntos notables, relaciones m\xE9tricas de tri\xE1ngulos, distancia entre dos puntos, ecuaci\xF3n de la recta, par\xE1bola y circunferencia; la ubicaci\xF3n, distancias inaccesibles, movimiento y trayectorias complejas de objetos mediante coordenadas cartesianas, razones trigonom\xE9tricas, mapas y planos a escala. Expresa su comprensi\xF3n de la relaci\xF3n entre las medidas de los lados de un tri\xE1ngulo y sus proyecciones, la distinci\xF3n entre trasformaciones geom\xE9tricas que conservan la forma de aquellas que conservan las medidas de los objetos, y de c\xF3mo se generan cuerpos de revoluci\xF3n, usando construcciones con regla y compas. Clasifica pol\xEDgonos y cuerpos geom\xE9tricos seg\xFAn sus propiedades, reconociendo la inclusi\xF3n de una clase en otra. Selecciona, combina y adapta variados estrategias, procedimientos y recursos para determinar la longitud, per\xEDmetro, \xE1rea o volumen de formas compuestas, as\xED como construir mapas a escala, homotecias e isometr\xEDas. Plantea y compara afirmaciones sobre enunciados opuestos o casos especiales de las propiedades de las formas geom\xE9tricas; justifica, comprueba o descarta la validez de la afirmaci\xF3n mediante contraejemplos o propiedades geom\xE9tricas.",
+              sourceRef: {
+                document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                pdfPages: [
+                  155
+                ],
+                printedPages: [
+                  155
+                ]
+              },
+              verificationStatus: "extracted-from-pdf-text-layer-draft-documento-de-trabajo"
+            }
           },
           performancesByGrade: {
-            "1": null,
-            "2": null,
-            "3": null,
-            "4": null,
-            "5": null
+            "1": [
+              {
+                id: "RESUELVE_PROBLEMAS_FORMA_G1_01",
+                text: "Modela las caracter\xEDsticas y atributos medibles de los objetos, con formas bidimensionales, elementos y propiedades, la semejanza de tri\xE1ngulos, prismas, pir\xE1mides regulares y el cubo; As\xED como la ubicaci\xF3n o movimientos de los objetos, mediante coordenadas cartesianas, planos o mapas a escala; y con transformaciones como la traslaci\xF3n rotaci\xF3n o reflexi\xF3n.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    156
+                  ],
+                  printedPages: [
+                    156
+                  ]
+                },
+                pdfPage: 156,
+                printedPage: 156
+              },
+              {
+                id: "RESUELVE_PROBLEMAS_FORMA_G1_02",
+                text: "Expresa el significado de elementos y las relaciones entre propiedades de prismas, cuadri l\xE1teros, tri\xE1ngulos, y c\xEDrculos, relaciones de paralelismo y perpendicularidad entre rectas, aun cuando estas cambian de posici\xF3n y vistas; interpreta y explica el significado de estas en el contexto del problema, haciendo uso de lenguaje geom\xE9trico, dibujos, construcciones con regla y comp\xE1s, y material concreto.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    156
+                  ],
+                  printedPages: [
+                    156
+                  ]
+                },
+                pdfPage: 156,
+                printedPage: 156
+              },
+              {
+                id: "RESUELVE_PROBLEMAS_FORMA_G1_03",
+                text: "Interpreta enunciados verbales y gr\xE1ficos que describen caracter\xEDsticas, elementos o propiedades de las formas geom\xE9tricas bi y tri dimensionales, las rectas paralelas y secantes, as\xED como la rotaci\xF3n, traslaci\xF3n, reflexi\xF3n de figuras.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    156
+                  ],
+                  printedPages: [
+                    156
+                  ]
+                },
+                pdfPage: 156,
+                printedPage: 156
+              },
+              {
+                id: "RESUELVE_PROBLEMAS_FORMA_G1_04",
+                text: "Selecciona y emplea estrategias heur\xEDsticas, recursos o procedimientos para determinar la longitud, el per\xEDmetro, \xE1rea o volumen de prismas, cuadril\xE1teros y tri\xE1ngulos; as\xED tambi\xE9n describir el movimiento, localizaci\xF3n o perspectivas (vistas) de los objetos, empleando unidades convencionales y no convencionales. Longitud, per\xEDmetro, \xE1rea, volumen.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    156
+                  ],
+                  printedPages: [
+                    156
+                  ]
+                },
+                pdfPage: 156,
+                printedPage: 156
+              },
+              {
+                id: "RESUELVE_PROBLEMAS_FORMA_G1_05",
+                text: "Plantea afirmaciones sobre relaciones y propiedades de las formas geom\xE9tricas; con base a simulaciones y la observaci\xF3n de casos. Las sustenta con ejemplos y sus conocimientos geom\xE9tricos. Reconoce errores en las justificaciones y las corrige.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    157
+                  ],
+                  printedPages: [
+                    157
+                  ]
+                },
+                pdfPage: 157,
+                printedPage: 157
+              }
+            ],
+            "2": [
+              {
+                id: "RESUELVE_PROBLEMAS_FORMA_G2_01",
+                text: "Modela las caracter\xEDsticas y atributos medibles de los objetos, con pol\xEDgonos regulares, c\xEDrculo, prismas y pir\xE1mides, sus elementos y propiedades; con la semejanza y congruencias de formas geom\xE9tricas, As\xED como la ubicaci\xF3n, movimientos y trayectoria de objetos, mediante coordenadas cartesianas, mapas y planos a escala, y transformaciones como la traslaci\xF3n, rotaci\xF3n, ampliaci\xF3n o reflexi\xF3n.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    156
+                  ],
+                  printedPages: [
+                    156
+                  ]
+                },
+                pdfPage: 156,
+                printedPage: 156
+              },
+              {
+                id: "RESUELVE_PROBLEMAS_FORMA_G2_02",
+                text: "Expresa el significado de elementos, atributos medibles y las relaciones entre las propiedades de prismas, pir\xE1mides, pol\xEDgonos, y la semejanza de tri\xE1ngulos o formas bidimensionales, aun cuando estas cambian de posici\xF3n y vistas; interpreta y explica el significado de estos en el contexto del problema, usando lenguaje geom\xE9trico, diversas representaciones, dibujos, construcciones con regla y comp\xE1s, y material concreto.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    156
+                  ],
+                  printedPages: [
+                    156
+                  ]
+                },
+                pdfPage: 156,
+                printedPage: 156
+              },
+              {
+                id: "RESUELVE_PROBLEMAS_FORMA_G2_03",
+                text: "Interpreta enunciados verbales y gr\xE1ficos que describen caracter\xEDsticas, elementos o propiedades de las formas geom\xE9tricas bi y tri dimensionales, las rectas paralelas y secantes, as\xED como la composici\xF3n de transformaciones de rotar, ampliar y reducir.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    156
+                  ],
+                  printedPages: [
+                    156
+                  ]
+                },
+                pdfPage: 156,
+                printedPage: 156
+              },
+              {
+                id: "RESUELVE_PROBLEMAS_FORMA_G2_04",
+                text: "Selecciona y emplea estrategias, recursos, y procedimientos para determinar la longitud, per\xEDmetro, \xE1rea o volumen de prismas, pir\xE1mides, pol\xEDgonos y c\xEDrculos, empleando unid ades convencionales (cuales); as\xED como describir el movimiento, la localizaci\xF3n o perspectivas (vistas) de objetos en planos a escala.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    156,
+                    157
+                  ],
+                  printedPages: [
+                    156,
+                    157
+                  ]
+                },
+                pdfPage: 156,
+                printedPage: 156
+              },
+              {
+                id: "RESUELVE_PROBLEMAS_FORMA_G2_05",
+                text: "Plantea afirmaciones sobre relaciones entre las propiedades de las formas geom\xE9tricas; en base a observaci\xF3n de casos o simulaciones. Las sustenta con ejemplos y sus conocimientos geom\xE9tricos. Reconoce errores en sus justificaciones y las de otros, y las corrige.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    157
+                  ],
+                  printedPages: [
+                    157
+                  ]
+                },
+                pdfPage: 157,
+                printedPage: 157
+              }
+            ],
+            "3": [
+              {
+                id: "RESUELVE_PROBLEMAS_FORMA_G3_01",
+                text: "Modela las caracter\xEDsticas y atributos medibles de los objetos, con formas geom\xE9tricas compuestas, sus elementos y propiedades, pol\xEDgonos, c\xEDrculos, prismas y pir\xE1mides; l\xEDneas, puntos notables y relaciones m\xE9tricas de tri\xE1ngulos. As\xED tambi\xE9n, la ubicaci\xF3n, distancia, movimiento y trayectoria de objetos, mediante la combinaci\xF3n de dos transformaciones en coordenadas cartesianas, la distancia entre dos puntos, mapas y planos a escala.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    158
+                  ],
+                  printedPages: [
+                    158
+                  ]
+                },
+                pdfPage: 158,
+                printedPage: 158
+              },
+              {
+                id: "RESUELVE_PROBLEMAS_FORMA_G3_02",
+                text: "Expresa el significado y relaci\xF3n entre propiedades de los pol\xEDgonos, prismas y el cilindro; as\xED como de la conservaci\xF3n o cambio de la forma o tama\xF1o al realizar ampliaciones, reducciones, o rotaciones en figuras planas; interpreta y explica el significado de estos en el contexto del problema, usando lenguaje geom\xE9trico y diversas representaciones y construcciones con regla y compas. Organiza las formas geom\xE9tricas planas y las agrupa y reagrupa por sus propiedades.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    158
+                  ],
+                  printedPages: [
+                    158
+                  ]
+                },
+                pdfPage: 158,
+                printedPage: 158
+              },
+              {
+                id: "RESUELVE_PROBLEMAS_FORMA_G3_03",
+                text: "Interpreta enunciados verbales, terminolog\xEDas y gr\xE1ficos que describen las propiedades, semejanza y congruencia entre tri\xE1ngulos, razones trigonom\xE9tricas, expresa su entendimiento mediante dibujos o construcciones con regla y comp\xE1s.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    158
+                  ],
+                  printedPages: [
+                    158
+                  ]
+                },
+                pdfPage: 158,
+                printedPage: 158
+              },
+              {
+                id: "RESUELVE_PROBLEMAS_FORMA_G3_04",
+                text: "Selecciona y adapta estrategias, recursos, y procedimientos para determinar la longitud, \xE1rea y volumen de prismas, pol\xEDgonos; as\xED como para representar las diferentes vistas de un forma tridimensional (frente, perfil y base) y reconstruirla en base a estas, relaciones m\xE9tricas empleando unidades convencionales, y coordenadas cartesianas.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    159
+                  ],
+                  printedPages: [
+                    159
+                  ]
+                },
+                pdfPage: 159,
+                printedPage: 159
+              },
+              {
+                id: "RESUELVE_PROBLEMAS_FORMA_G3_05",
+                text: "Plantea y contrasta afirmaciones sobre relaciones y propiedades que se pueden establecer entre formas geom\xE9tricas, en base a simulaciones y la observaci\xF3n de casos. Comprueba o descarta la validez de la afirmaci\xF3n mediante ejemplos, propiedades geom\xE9tricas, y razonamientos inductivo y deductivo.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    159
+                  ],
+                  printedPages: [
+                    159
+                  ]
+                },
+                pdfPage: 159,
+                printedPage: 159
+              }
+            ],
+            "4": [
+              {
+                id: "RESUELVE_PROBLEMAS_FORMA_G4_01",
+                text: "Modela las caracter\xEDsticas y atributos medibles de los objetos con cuerpos geom\xE9tricos compuestos que resultan de combinar poliedros, prismas, pir\xE1mides, conos, sus elementos y propiedades; l\xEDneas, puntos notables y relaciones m\xE9tricas de tri\xE1ngulos, y sus razones trigonom\xE9tricas. As\xED tambi\xE9n, la ubicaci\xF3n, distancias, alturas inaccesibles, y trayectorias complejas, con la ecuaci\xF3n de la recta, razones trigonom\xE9tricas, \xE1ngulos de elevaci\xF3n y depresi\xF3n, o varias transformaciones geom\xE9tricas sucesivas; mapas y planos de diferente escala.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    158
+                  ],
+                  printedPages: [
+                    158
+                  ]
+                },
+                pdfPage: 158,
+                printedPage: 158
+              },
+              {
+                id: "RESUELVE_PROBLEMAS_FORMA_G4_02",
+                text: "Expresa el significado y relaci\xF3n entre propiedades de poliedros, prismas, cuerpos de revoluci\xF3n, as\xED como de la conservaci\xF3n y cambio en la forma geom\xE9trica al realizar la ampliaci\xF3n, reducci\xF3n, rotaci\xF3n, u homotecia en figuras planas; interpreta y explica el significado de estos en el contexto del problema, usando lenguaje geom\xE9trico y diversas representaciones y construcciones con regla y compas. Organiza las formas geom\xE9tricas de acuerdo a la medida de sus lados o de sus \xE1ngulos u otras propiedades comunes.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    158
+                  ],
+                  printedPages: [
+                    158
+                  ]
+                },
+                pdfPage: 158,
+                printedPage: 158
+              },
+              {
+                id: "RESUELVE_PROBLEMAS_FORMA_G4_03",
+                text: "Interpreta enunciados verbales, terminolog\xEDas y gr\xE1ficos que describen propiedades, la semejanza y congruencia de formas bidimensionales y razones trigonom\xE9tricas; expresa su entendimiento mediante dibujos o construcciones con regla y comp\xE1s y lenguaje geom\xE9trico.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    158,
+                    159
+                  ],
+                  printedPages: [
+                    158,
+                    159
+                  ]
+                },
+                pdfPage: 158,
+                printedPage: 158
+              },
+              {
+                id: "RESUELVE_PROBLEMAS_FORMA_G4_04",
+                text: "Combina y adapta estrategias heur\xEDsticas, recursos y procedimientos m\xE1s convenientes para determinar la longitud, \xE1rea y volumen de poliedros, cuerpos compuestos; as\xED como distancias inaccesibles, empleando unidades convencionales.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    159
+                  ],
+                  printedPages: [
+                    159
+                  ]
+                },
+                pdfPage: 159,
+                printedPage: 159
+              },
+              {
+                id: "RESUELVE_PROBLEMAS_FORMA_G4_05",
+                text: "Plantea afirmaciones sobre relaciones y propiedades que se pueden establecer entre formas geom\xE9tricas, en base a experiencias directas o simulaciones. Comprueba o descarta la validez o invalidez de una afirmaci\xF3n mediante un contraejemplo, propiedades geom\xE9tricas, y razonamientos inductivo y deductivo.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    159
+                  ],
+                  printedPages: [
+                    159
+                  ]
+                },
+                pdfPage: 159,
+                printedPage: 159
+              }
+            ],
+            "5": [
+              {
+                id: "RESUELVE_PROBLEMAS_FORMA_G5_01",
+                text: "Modela las caracter\xEDsticas y atributos medibles de los objetos con formas geom\xE9tricas compuestas que resultan 35 de combinar formas geom\xE9tricas tridimensionales y cuerpos de revoluci\xF3n , relaciones m\xE9tricas de tri\xE1ngulos. As\xED tambi\xE9n, la ubicaci\xF3n, distancias, alturas inaccesibles, y trayectorias complejas; con razones trigonom\xE9tricas, mapas y planos de diferente escala, la ecuaci\xF3n de la par\xE1bola y circunferencia.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    160
+                  ],
+                  printedPages: [
+                    160
+                  ]
+                },
+                pdfPage: 160,
+                printedPage: 160,
+                example: "Modelar la forma de un l\xE1piz con la uni\xF3n de dos s\xF3lidos como el cilindro y un cono de la misma base. Esta nueva forma se denomina formas geom\xE9tricas compuestas ."
+              },
+              {
+                id: "RESUELVE_PROBLEMAS_FORMA_G5_02",
+                text: "Expresa el significado de las propiedades de los cuerpos de revoluci\xF3n o compuestos, as\xED como la conservaci\xF3n y los cambios en las medidas de las figura luego de una combinaci\xF3n de transformaciones geom\xE9tricas; usando lenguaje geom\xE9trico, diversas representaciones o construcciones con regla y comp\xE1s. Clasifica las formas geom\xE9tricas pro sus caracter\xEDsticas y propiedades comunes o distintivas.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    160
+                  ],
+                  printedPages: [
+                    160
+                  ]
+                },
+                pdfPage: 160,
+                printedPage: 160
+              },
+              {
+                id: "RESUELVE_PROBLEMAS_FORMA_G5_03",
+                text: "Interpreta enunciados verbales, terminolog\xEDas y gr\xE1ficos que describen las propiedades de los cuerpos de revoluci\xF3n, compuestos y truncados; expresa su entendimiento usando lenguaje geom\xE9trico, dibujos o construcciones con regla y compas.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    160
+                  ],
+                  printedPages: [
+                    160
+                  ]
+                },
+                pdfPage: 160,
+                printedPage: 160
+              },
+              {
+                id: "RESUELVE_PROBLEMAS_FORMA_G5_04",
+                text: "Combina y adapta estrategias, recursos y procedimientos para determinar la longitud, \xE1rea y volumen de cuerpos geom\xE9tricos compuestos y de revoluci\xF3n, y de \xE1reas irregulares con apoyo de mapas y planos; empleando unidades de medida convencionales.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    160
+                  ],
+                  printedPages: [
+                    160
+                  ]
+                },
+                pdfPage: 160,
+                printedPage: 160
+              },
+              {
+                id: "RESUELVE_PROBLEMAS_FORMA_G5_05",
+                text: "Plantea y contrasta afirmaciones sobre relaciones y propiedades de las formas geom\xE9tricas, a partir de experiencias directas o simulaciones. Comprueba, la validez de una afirmaci\xF3n opuesta a otra o de un caso especial, mediante contraejemplos, conocimientos geom\xE9tricos, y razonamientos inductivo y deductivo. Cilindro, esfera, cono.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    160
+                  ],
+                  printedPages: [
+                    160
+                  ]
+                },
+                pdfPage: 160,
+                printedPage: 160
+              }
+            ]
           },
           sourceRef: {
-            document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU, 2016 (R.M. N.\xB0 649-2016-MINEDU)",
+            document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
             pdfPages: [
-              147,
-              148,
-              149,
-              150,
-              151,
-              152,
-              153,
               154,
               155,
               156,
               157,
               158,
               159,
-              160,
-              161,
-              162,
-              163,
-              164,
-              165,
-              166,
-              167,
-              168,
-              169,
-              170,
-              171,
-              172,
-              173,
-              174,
-              175,
-              176
+              160
+            ],
+            printedPages: [
+              154,
+              155,
+              156,
+              157,
+              158,
+              159,
+              160
             ]
           },
-          verificationStatus: "label-extracted-pending-visual-audit",
-          extractionNotes: "Nombre normalizado en primera pasada OCR; capacidades, est\xE1ndares y desempe\xF1os pendientes de transcripci\xF3n y cotejo visual."
+          verificationStatus: "extracted-from-draft-pdf-text-layer-pending-final-rm649-audit",
+          extractionNotes: 'Extra\xEDdo de capa de texto digital del Documento de trabajo (217 pp.). Observaciones de fuente: En pp. 156, 158 y 160 la l\xEDnea introductoria impresa repite por error "Resuelve problemas de cantidad".'
         },
         {
           id: "RESUELVE_PROBLEMAS_DATOS",
@@ -48937,61 +58570,469 @@ var init_catalog2 = __esm({
             4,
             5
           ],
-          capacities: [],
+          capacities: [
+            {
+              id: "RESUELVE_PROBLEMAS_DATOS_CAP_01",
+              name: "Representa datos con gr\xE1ficos y medidas estad\xEDsticas o probabil\xEDsticas",
+              description: "Es representar el comportamiento de un conjunto de datos, seleccionando tablas o gr\xE1ficos estad\xEDsticos, medidas de tendencia central, de localizaci\xF3n o dispersi\xF3n. Reconocer variables de la poblaci\xF3n o la muestra al plantear un tema de estudio. As\xED tambi\xE9n implica el an\xE1lisis de situaciones aleatorias y representar la ocurrencia de sucesos mediante el valor de la probabilidad.",
+              sourceRef: {
+                document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                pdfPages: [
+                  161
+                ],
+                printedPages: [
+                  161
+                ]
+              }
+            },
+            {
+              id: "RESUELVE_PROBLEMAS_DATOS_CAP_02",
+              name: "Comunica la comprensi\xF3n de los conceptos estad\xEDsticos y probabil\xEDsticos",
+              description: "Es comunicar su comprensi\xF3n de conceptos estad\xEDsticos y probabil\xEDsticos en relaci\xF3n a la situaci\xF3n. Leer, describir e interpretar informaci\xF3n estad\xEDstica contenida en gr\xE1ficos o tablas provenientes de diferentes fuentes.",
+              sourceRef: {
+                document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                pdfPages: [
+                  161
+                ],
+                printedPages: [
+                  161
+                ]
+              }
+            },
+            {
+              id: "RESUELVE_PROBLEMAS_DATOS_CAP_03",
+              name: "Usa estrategias y procedimientos para recopilar y procesar datos",
+              description: "Es seleccionar, adaptar, combinar o crear una variedad de procedimientos, estrategias y recursos para recopilar, procesar y analizar datos, as\xED como el uso de t\xE9cnicas de muestreo y el c\xE1lculo de las medidas estad\xEDsticas y probabil\xEDsticas.",
+              sourceRef: {
+                document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                pdfPages: [
+                  161
+                ],
+                printedPages: [
+                  161
+                ]
+              }
+            },
+            {
+              id: "RESUELVE_PROBLEMAS_DATOS_CAP_04",
+              name: "Sustenta conclusiones o decisiones en base a informaci\xF3n obtenida",
+              description: "Es tomar decisiones, hacer predicciones o elaborar conclusiones, y sustentarlas en base a la informaci\xF3n obtenida del procesamiento y an\xE1lisis de datos, y de la revisi\xF3n o valoraci\xF3n de los procesos.",
+              sourceRef: {
+                document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                pdfPages: [
+                  161
+                ],
+                printedPages: [
+                  161
+                ]
+              }
+            }
+          ],
           standardsByCycle: {
-            VI: null,
-            VII: null
+            VI: {
+              description: "Resuelve problemas en los que plantea temas de estudio, identificando la poblaci\xF3n pertinente y las variables cuantitativas continuas, as\xED como cualitativas nominales y ordinales. Recolecta datos mediante encuestas y los registra en tablas de datos agrupados, as\xED tambi\xE9n determina la media aritm\xE9tica y mediana de datos discretos; representa su comportamiento en histogramas o pol\xEDgonos de frecuencia, tablas de frecuencia y medidas de tendencia central; usa el significado de las medidas de tendencia central para interpretar y comparar la informaci\xF3n contenida en estos. En base a esto, plantea y contrasta conclusiones, sobre las caracter\xEDsticas de una poblaci\xF3n. Expresa la probabilidad de un evento aleatorio como decimal o fracci\xF3n, as\xED como su espacio muestral; e interpreta que un suceso seguro, probable e imposible se asocia a los valores entre 0 y 1. Hace predicciones sobre la ocurrencia de eventos y las justifica.",
+              sourceRef: {
+                document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                pdfPages: [
+                  162
+                ],
+                printedPages: [
+                  162
+                ]
+              },
+              verificationStatus: "extracted-from-pdf-text-layer-draft-documento-de-trabajo"
+            },
+            VII: {
+              description: "Resuelve problemas en los que plantea temas de estudio, caracterizando la poblaci\xF3n y la muestra e identificando las variables a estudiar; empleando el muestreo aleatorio para determinar una muestra representativa. Recolecta datos mediante encuestas y los registra en tablas, determina terciles, cuartiles y quintiles; la desviaci\xF3n est\xE1ndar, y el rango de un conjunto de datos; representa el comportamiento de estos usando gr\xE1ficos y medidas estad\xEDsticas m\xE1s apropiadas a las variables en estudio. Interpreta la informaci\xF3n contenida en estos, o la informaci\xF3n relacionadas a su tema de estudio proveniente de diversas fuentes, haciendo uso del significado de la desviaci\xF3n est\xE1ndar, las medidas de localizaci\xF3n estudiadas y el lenguaje estad\xEDstico; en base a esto contrasta y justifica conclusiones sobre las caracter\xEDsticas de la poblaci\xF3n. Expresa la ocurrencia de sucesos dependientes, independientes, simples o compuestos de una situaci\xF3n aleatoria mediante la probabilidad, y determina su espacio muestral; interpreta las propiedades b\xE1sicas de la probabilidad de acuerdo a las condiciones de la situaci\xF3n; justifica sus predicciones con base a los resultados de su experimento o propiedades.",
+              sourceRef: {
+                document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                pdfPages: [
+                  162
+                ],
+                printedPages: [
+                  162
+                ]
+              },
+              verificationStatus: "extracted-from-pdf-text-layer-draft-documento-de-trabajo"
+            }
           },
           performancesByGrade: {
-            "1": null,
-            "2": null,
-            "3": null,
-            "4": null,
-            "5": null
+            "1": [
+              {
+                id: "RESUELVE_PROBLEMAS_DATOS_G1_01",
+                text: "Organiza y representa datos de una poblaci\xF3n en estudio, mediante variables cualitativas o cuantitativas, gr\xE1ficos de barras, gr\xE1ficos circulares o medidas de tendencia central. Organiza las condiciones de una situaci\xF3n aleatoria simple y expresa la ocurrencia de sucesos m\xE1s o menos probables mediante el valor de la probabilidad en su expresi\xF3n porcentual o decimal.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    163
+                  ],
+                  printedPages: [
+                    163
+                  ]
+                },
+                pdfPage: 163,
+                printedPage: 163
+              },
+              {
+                id: "RESUELVE_PROBLEMAS_DATOS_G1_02",
+                text: "Expresa el significado de: la mediana y moda, seg\xFAn el contexto de la poblaci\xF3n en estudio; y del valor de la probabilidad para caracterizar la ocurrencia de eventos de una situaci\xF3n aleatoria. Elabora, lee e interpreta informaci\xF3n contenida en tablas y gr\xE1ficos de barras o circulares, as\xED como en diversos textos que contengan valores de medida de tendencia central, o descripciones de situaciones aleatorias.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    163
+                  ],
+                  printedPages: [
+                    163
+                  ]
+                },
+                pdfPage: 163,
+                printedPage: 163
+              },
+              {
+                id: "RESUELVE_PROBLEMAS_DATOS_G1_03",
+                text: "Selecciona y emplea procedimientos para recopilar datos de variables (cualitativas o cuantitativas discretas) pertinentes al estudio en una poblaci\xF3n, mediante encuestas; y las organiza en tablas con el prop\xF3sito de producir informa ci\xF3n.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    163
+                  ],
+                  printedPages: [
+                    163
+                  ]
+                },
+                pdfPage: 163,
+                printedPage: 163
+              },
+              {
+                id: "RESUELVE_PROBLEMAS_DATOS_G1_04",
+                text: "Selecciona y emplea procedimientos para hallar la mediana y moda de datos no agrupados, la probabilidad de sucesos simples de una situaci\xF3n aleatoria mediante el uso de la regla de Laplace. Revisa sus procedimientos y resultados.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    163,
+                    164
+                  ],
+                  printedPages: [
+                    163,
+                    164
+                  ]
+                },
+                pdfPage: 163,
+                printedPage: 163
+              },
+              {
+                id: "RESUELVE_PROBLEMAS_DATOS_G1_05",
+                text: "Plantea afirmaciones o conclusiones sobre la informaci\xF3n cualitativa y cuantitativa (con datos discretos) de una poblaci\xF3n o la probabilidad de ocurrencia de eventos que suceden en estas; las justifica con base a la informaci\xF3n obtenida y sus conocimientos estad\xEDsticos. Reconoce errores en sus justificaciones y los corrige.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    164
+                  ],
+                  printedPages: [
+                    164
+                  ]
+                },
+                pdfPage: 164,
+                printedPage: 164
+              }
+            ],
+            "2": [
+              {
+                id: "RESUELVE_PROBLEMAS_DATOS_G2_01",
+                text: "Organiza y representa datos de una poblaci\xF3n en estudio mediante variables cualitativas nominales y ordinales o cuantitativas discretas y continuas; y su comportamiento a trav\xE9s de histogramas, pol\xEDgonos de frecuencia o medidas de tendencia central. Organiza y relaciona elementos del espacio muestral de una situaci\xF3n aleatoria; y expresa ocurrencia de sus sucesos seguros, probables o imposibles mediante el valor decimal o fraccionario de su probabilidad.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    163
+                  ],
+                  printedPages: [
+                    163
+                  ]
+                },
+                pdfPage: 163,
+                printedPage: 163
+              },
+              {
+                id: "RESUELVE_PROBLEMAS_DATOS_G2_02",
+                text: "Expresa el significado de la media, mediana o moda de datos no agrupados, seg\xFAn el contexto y poblaci\xF3n del estudio; y el significado de la probabilidad para interpretar la mayor o menor probabilidad de los sucesos de una situaci\xF3n aleatoria. Elabora, lee e interpreta informaci\xF3n de tablas, histogramas, pol\xEDgonos de frecuencia; as\xED como diversas fuentes de informaci\xF3n que contengan valores de las medidas de tendencia central y de la ocurrencia de eventos en situaciones aleatorias.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    163
+                  ],
+                  printedPages: [
+                    163
+                  ]
+                },
+                pdfPage: 163,
+                printedPage: 163
+              },
+              {
+                id: "RESUELVE_PROBLEMAS_DATOS_G2_03",
+                text: "Selecciona y combina procedimientos para recopilar datos de variables (cualitativas nominales u ordinales, y cuantitativas discretas o continuas) pertinentes al estudio en una poblaci\xF3n, mediante encuestas y los organiza agrup\xE1ndolos en tablas; con el prop\xF3sito de producir informaci\xF3n.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    163
+                  ],
+                  printedPages: [
+                    163
+                  ]
+                },
+                pdfPage: 163,
+                printedPage: 163
+              },
+              {
+                id: "RESUELVE_PROBLEMAS_DATOS_G2_04",
+                text: "Selecciona y emplea procedimientos para hallar medida s de tendencia central de datos no agrupados; as\xED como determinar la probabilidad de sucesos mediante el uso de la regla de Laplace; revisa sus procedimientos y resultados.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    163,
+                    164
+                  ],
+                  printedPages: [
+                    163,
+                    164
+                  ]
+                },
+                pdfPage: 163,
+                printedPage: 163
+              },
+              {
+                id: "RESUELVE_PROBLEMAS_DATOS_G2_05",
+                text: "Plantea afirmaciones, conclusiones e inferencias directas sobre las caracter\xEDsticas m\xE1s resaltantes o tendencias de los datos de una poblaci\xF3n o la probabilidad de ocurrencia de eventos; las justifica con base en la informaci\xF3n obtenida y sus conocimientos estad\xEDsticos. Reconoce errores en sus justificaciones y las de otros, y los corrige.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    164
+                  ],
+                  printedPages: [
+                    164
+                  ]
+                },
+                pdfPage: 164,
+                printedPage: 164
+              }
+            ],
+            "3": [
+              {
+                id: "RESUELVE_PROBLEMAS_DATOS_G3_01",
+                text: "Representa las caracter\xEDsticas de una poblaci\xF3n, seg\xFAn las variables pertinentes, a partir del estudio de una muestra; las asocia con tablas, gr\xE1ficos estad\xEDsticos, medidas de tendencia central y desviaci\xF3n est\xE1ndar seg\xFAn sea m\xE1s apropiado. Analiza y representa la ocurrencia de eventos independientes y los represen ta con la probabilidad en su valor decimal o fraccionario.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    165
+                  ],
+                  printedPages: [
+                    165
+                  ]
+                },
+                pdfPage: 165,
+                printedPage: 165
+              },
+              {
+                id: "RESUELVE_PROBLEMAS_DATOS_G3_02",
+                text: "Expresa el significado de la desviaci\xF3n est\xE1ndar en relaci\xF3n a la media para datos no agrupados, de acuerdo al contexto de la poblaci\xF3n; y la probabilidad de sucesos independientes de una situaci\xF3n aleatoria; usando diversas representaciones gr\xE1ficas. Elabora, interpreta e identifica informaci\xF3n contenida en textos, gr\xE1ficos, tablas, medidas de estad\xEDsticas, as\xED como la probabilidad de sucesos aleatorios.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    165
+                  ],
+                  printedPages: [
+                    165
+                  ]
+                },
+                pdfPage: 165,
+                printedPage: 165
+              },
+              {
+                id: "RESUELVE_PROBLEMAS_DATOS_G3_03",
+                text: "Selecciona, combina y adapta estrategias, m\xE9todos, recursos, y procedimientos para recopilar y organizar de manera adecuada datos de variables cualitativas y cuantitativas, en una muestra pertinente al objetivo del estudio y a la poblaci\xF3n estudiada. Selecciona, combina y adapta estrategias y proced imientos para hallar medidas de tendencia central y desviaci\xF3n est\xE1ndar; as\xED como la probabilidad de sucesos independientes usando sus propiedades. Revisa los procedimientos utilizados y los adecua a otros contextos de estudio.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    165
+                  ],
+                  printedPages: [
+                    165
+                  ]
+                },
+                pdfPage: 165,
+                printedPage: 165
+              },
+              {
+                id: "RESUELVE_PROBLEMAS_DATOS_G3_04",
+                text: "Plantea afirmaciones, conclusiones e inferencias sobre las caracter\xEDsticas o tendencias de la poblaci\xF3n estudiada o de eventos aleatorios que suceden en estas; a partir de sus observaciones o an\xE1lisis de datos; las justifica con ejemplos y con base a la informaci\xF3n obtenida en su investigaci\xF3n o sus conocimientos estad\xEDsticos y probabil\xEDsticos. Reconoce errores o vac\xEDos en sus justificaciones y las de otros, y las corrige.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    165,
+                    166
+                  ],
+                  printedPages: [
+                    165,
+                    166
+                  ]
+                },
+                pdfPage: 165,
+                printedPage: 165
+              }
+            ],
+            "4": [
+              {
+                id: "RESUELVE_PROBLEMAS_DATOS_G4_01",
+                text: "Representa las caracter\xEDsticas de una poblaci\xF3n, seg\xFAn las variables pertinentes, a partir del estudio de una muestra representativa; con medidas de tendencia central, desviaci\xF3n est\xE1ndar, o gr\xE1ficos estad\xEDsticos. Analiza y representa la ocurrencia de eventos independientes y dependientes, y los representa con la probabilidad como valor racional desde 0 a 1.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    165
+                  ],
+                  printedPages: [
+                    165
+                  ]
+                },
+                pdfPage: 165,
+                printedPage: 165
+              },
+              {
+                id: "RESUELVE_PROBLEMAS_DATOS_G4_02",
+                text: "Expresa el significado de la mediana o los terciles en una distribuci\xF3n de datos, as\xED como la relaci\xF3n entre media y desviaci\xF3n est\xE1ndar, para caracterizar una poblaci\xF3n; o la probabilidad de sucesos dependientes e independientes en base a las condiciones en que ocurren. Describe las caracter\xEDsticas m\xE1s representativas de una poblaci\xF3n, a partir de la comparaci\xF3n de distintas representaciones. Elabora, interpreta e infiere informaci\xF3n contenida en textos informativos, gr\xE1ficos y tablas, que contengan medidas de tendencia central, dispersi\xF3n y posici\xF3n, as\xED como la probabilidad de sucesos aleatorios.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    165
+                  ],
+                  printedPages: [
+                    165
+                  ]
+                },
+                pdfPage: 165,
+                printedPage: 165
+              },
+              {
+                id: "RESUELVE_PROBLEMAS_DATOS_G4_03",
+                text: "Combina y adapta recursos, m\xE9todos, instrumentos y procedimientos para recopilar, organizar y representar de manera adecuada datos de variables cualitativas o cuantitativas; y para determinar muestras simples ; seg\xFAn la poblaci\xF3n, y el objetivo del problema o estudio. Combina y adapta recursos y procedimientos para calcular medidas de tendencia central y de desviaci\xF3n est\xE1ndar, as\xED como la probabilidad de sucesos independientes y dependientes que suceden en la poblaci\xF3n estudiada. Revisa los procedimientos utilizados y los adecua a otros contextos de estudio.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    165
+                  ],
+                  printedPages: [
+                    165
+                  ]
+                },
+                pdfPage: 165,
+                printedPage: 165
+              },
+              {
+                id: "RESUELVE_PROBLEMAS_DATOS_G4_04",
+                text: "Plantea y contrasta afirmaciones sobre la caracter\xEDstica o la tendencia de una poblaci\xF3n, as\xED como de eventos aleatorios de una situaci\xF3n aleatoria; justifica sus predicciones con ejemplos y con base a la informaci\xF3n obtenida y sus conocimientos estad\xEDsticos. Reconoce errores o vac\xEDos en su conclusiones o las de otros estudios, y las corrige.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    166
+                  ],
+                  printedPages: [
+                    166
+                  ]
+                },
+                pdfPage: 166,
+                printedPage: 166
+              }
+            ],
+            "5": [
+              {
+                id: "RESUELVE_PROBLEMAS_DATOS_G5_01",
+                text: "Representa las caracter\xEDsticas de una poblaci\xF3n, considerando las variables pertinentes a estudiar y la muestra en estudio; con tablas, gr\xE1ficos estad\xEDsticos, medidas de tendencia central o dispersi\xF3n m\xE1s apropiados para explicar el comportamiento de los datos de la poblaci\xF3n. Analiza y representa la ocurrencia de sucesos aleatorios simples y compuestos, considerando las condiciones en el que ocurren, determina su espacio muestral, y calcula su probabilidad.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    167
+                  ],
+                  printedPages: [
+                    167
+                  ]
+                },
+                pdfPage: 167,
+                printedPage: 167
+              },
+              {
+                id: "RESUELVE_PROBLEMAS_DATOS_G5_02",
+                text: "Expresa el significado del valor de cuartiles y quintiles, medidas de tendencia central o de la desviaci\xF3n est\xE1ndar en una distribuci\xF3n de datos; as\xED como las propiedades de la probabilidad de sucesos simples y compuestos; de acuerdo al contexto de la situaci\xF3n. Interpreta, produce y explica informaci\xF3n de diversas fuentes de informaci\xF3n que contenga gr\xE1ficos, y tablas, o medidas estad\xEDsticas de una poblaci\xF3n y medidas probabil\xEDsticas en estudio.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    167
+                  ],
+                  printedPages: [
+                    167
+                  ]
+                },
+                pdfPage: 167,
+                printedPage: 167
+              },
+              {
+                id: "RESUELVE_PROBLEMAS_DATOS_G5_03",
+                text: "Combina, ada pta y crea procedimientos, m\xE9todos, instrumentos y recursos para recopilar, representar y analizar el comportamiento de datos cualitativos o cuantitativos de una poblaci\xF3n; para determinar muestras representativas mediante el muestreo simple; medidas de t endencia central, desviaci\xF3n est\xE1ndar, medidas de localizaci\xF3n en una distribuci\xF3n de datos; as\xED como la probabilidad de eventos simples o compuestos que suceden en la poblaci\xF3n.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    167
+                  ],
+                  printedPages: [
+                    167
+                  ]
+                },
+                pdfPage: 167,
+                printedPage: 167
+              },
+              {
+                id: "RESUELVE_PROBLEMAS_DATOS_G5_04",
+                text: "Plantea y contrasta afirmaciones o conclusiones sobre las caracter\xEDsticas o tendencias de una poblaci\xF3n o de eventos aleatorios; a partir de sus observaciones o an\xE1lisis de datos. Justifica sus conclusiones o predicciones con ejemplos y contraejemplos, o con base a la informaci\xF3n obtenida en su investigaci\xF3n, y sus conocimientos estad\xEDsticos. Reconoce errores o vac\xEDos en su conclusiones o las de otros estudios, y las corrige.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    167
+                  ],
+                  printedPages: [
+                    167
+                  ]
+                },
+                pdfPage: 167,
+                printedPage: 167
+              }
+            ]
           },
           sourceRef: {
-            document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU, 2016 (R.M. N.\xB0 649-2016-MINEDU)",
+            document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
             pdfPages: [
-              147,
-              148,
-              149,
-              150,
-              151,
-              152,
-              153,
-              154,
-              155,
-              156,
-              157,
-              158,
-              159,
-              160,
               161,
               162,
               163,
               164,
               165,
               166,
-              167,
-              168,
-              169,
-              170,
-              171,
-              172,
-              173,
-              174,
-              175,
-              176
+              167
+            ],
+            printedPages: [
+              161,
+              162,
+              163,
+              164,
+              165,
+              166,
+              167
             ]
           },
-          verificationStatus: "label-extracted-pending-visual-audit",
-          extractionNotes: "Nombre normalizado en primera pasada OCR; capacidades, est\xE1ndares y desempe\xF1os pendientes de transcripci\xF3n y cotejo visual."
+          verificationStatus: "extracted-from-draft-pdf-text-layer-pending-final-rm649-audit",
+          extractionNotes: 'Extra\xEDdo de capa de texto digital del Documento de trabajo (217 pp.). Observaciones de fuente: En pp. 163, 165 y 167 la l\xEDnea introductoria impresa repite por error "Resuelve problemas de cantidad". En p. 165 el recuadro impreso repite por error el est\xE1ndar del ciclo VI; se tom\xF3 el est\xE1ndar oficial del ciclo VII desde la tabla de p. 162.'
         },
         {
           id: "INDAGA_METODOS_CIENTIFICOS",
           areaId: "ciencia-y-tecnologia",
           areaName: "Ciencia y Tecnolog\xEDa",
-          name: "Indaga mediante m\xE9todos cient\xEDficos para construir conocimientos",
+          name: "Indaga mediante m\xE9todos cient\xEDficos para construir sus conocimientos",
           cycle: null,
           grades: [
             1,
@@ -49000,43 +59041,524 @@ var init_catalog2 = __esm({
             4,
             5
           ],
-          capacities: [],
+          capacities: [
+            {
+              id: "INDAGA_METODOS_CIENTIFICOS_CAP_01",
+              name: "Problematiza situaciones para hacer indagaci\xF3n",
+              description: "Es plantear preguntas sobre hechos y fen\xF3menos naturales, interpretar situaciones y formular hip\xF3tesis.",
+              sourceRef: {
+                document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                pdfPages: [
+                  172
+                ],
+                printedPages: [
+                  172
+                ]
+              }
+            },
+            {
+              id: "INDAGA_METODOS_CIENTIFICOS_CAP_02",
+              name: "Dise\xF1a estrategias para hacer indagaci\xF3n",
+              description: "Es proponer actividades que permitan construir un procedimiento, seleccionar materiales, instrumentos e informaci\xF3n para comprobar o refutar la hip\xF3tesis.",
+              sourceRef: {
+                document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                pdfPages: [
+                  172
+                ],
+                printedPages: [
+                  172
+                ]
+              }
+            },
+            {
+              id: "INDAGA_METODOS_CIENTIFICOS_CAP_03",
+              name: "Genera y registra datos o informaci\xF3n",
+              description: "Es obtener, organizar y registrar datos fiables en funci\xF3n de las variables, utilizando instrumentos y diversas t\xE9cnicas, que permitan comprobar o refutar la hip\xF3tesis.",
+              sourceRef: {
+                document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                pdfPages: [
+                  172
+                ],
+                printedPages: [
+                  172
+                ]
+              }
+            },
+            {
+              id: "INDAGA_METODOS_CIENTIFICOS_CAP_04",
+              name: "Analiza datos e informaci\xF3n",
+              description: "Es interpretar los datos obtenidos en la indagaci\xF3n, contrastarlos con las hip\xF3tesis e informaci\xF3n relacionada al problema para elaborar conclusiones, que comprueban o refutan la hip\xF3tesis.",
+              sourceRef: {
+                document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                pdfPages: [
+                  172
+                ],
+                printedPages: [
+                  172
+                ]
+              }
+            },
+            {
+              id: "INDAGA_METODOS_CIENTIFICOS_CAP_05",
+              name: "Eval\xFAa y comunica el proceso y resultados de su indagaci\xF3n",
+              description: "Es identificar y dar a conocer las dificultades t\xE9cnicas y los conocimientos logrados para cuestionar el grado de satisfacci\xF3n que la respuesta da a la pregunta de indagaci\xF3n.",
+              sourceRef: {
+                document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                pdfPages: [
+                  172
+                ],
+                printedPages: [
+                  172
+                ]
+              }
+            }
+          ],
           standardsByCycle: {
-            VI: null,
-            VII: null
+            VI: {
+              description: "Indaga a partir de preguntas e hip\xF3tesis que son verificables de forma experimental o descriptiva en base a su conocimiento cient\xEDfico para explicar las causas o describir el fen\xF3meno identificado. Dise\xF1a un plan de recojo de datos en base a observaciones 36 o experimentos. Colecta datos que contribuyan a comprobar o refutar la hip\xF3tesis. Analiza tendencias o relaciones en los datos, los interpreta tomando en cuenta el error y reproducibilidad, los interpreta en base a conocimientos cient\xEDficos y formula conclusiones. Eval\xFAa si sus conclusiones responden a la pregunta de indagaci\xF3n y las comunica. Eval\xFAa la fiabilidad de los m\xE9todos y las interpretaciones de los resultados de su indagaci\xF3n.",
+              sourceRef: {
+                document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                pdfPages: [
+                  173
+                ],
+                printedPages: [
+                  173
+                ]
+              },
+              verificationStatus: "extracted-from-pdf-text-layer-draft-documento-de-trabajo",
+              note: "36 De una situaci\xF3n o problema, selecciona una fracci\xF3n o muestra representativa, las variables a observar, los par\xE1metros que va medir | y las estrategias que va utilizar en la experimentaci\xF3n."
+            },
+            VII: {
+              description: "Indaga a partir de preguntas y plantea hip\xF3tesis en base a conocimientos cient\xEDficos y observaciones previas. Elabora el plan de observaciones o experimentos y los argumenta en base a principios cient\xEDficos y los objetivos planteados. Realiza mediciones y comparaciones sistem\xE1ticas que ev idencian la acci\xF3n de diversos tipos de variables. Analiza tendencias y relaciones en los datos tomando en cuenta el error y reproducibilidad, los interpreta en base a conocimientos cient\xEDficos y formula conclusiones, las argumenta apoy\xE1ndose en sus result ados e informaci\xF3n confiable. Eval\xFAa la fiabilidad de los m\xE9todos y las interpretaciones de los resultados de su indagaci\xF3n.",
+              sourceRef: {
+                document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                pdfPages: [
+                  173
+                ],
+                printedPages: [
+                  173
+                ]
+              },
+              verificationStatus: "extracted-from-pdf-text-layer-draft-documento-de-trabajo",
+              note: "36 De una situaci\xF3n o problema, selecciona una fracci\xF3n o muestra representativa, las variables a observar, los par\xE1metros que va medir | y las estrategias que va utilizar en la experimentaci\xF3n."
+            }
           },
           performancesByGrade: {
-            "1": null,
-            "2": null,
-            "3": null,
-            "4": null,
-            "5": null
-          },
-          sourceRef: {
-            document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU, 2016 (R.M. N.\xB0 649-2016-MINEDU)",
-            pdfPages: [
-              177,
-              178,
-              179,
-              180,
-              181,
-              182,
-              183,
-              184,
-              185,
-              186,
-              187,
-              188,
-              189,
-              190,
-              191,
-              192,
-              193,
-              194
+            "1": [
+              {
+                id: "INDAGA_METODOS_CIENTIFICOS_G1_01",
+                text: "Formula preguntas acerca de las caracter\xEDsticas o causas de un hecho, fen\xF3meno u objeto natural o tecnol\xF3gic o observado, selecciona aquella que puede ser indagada y plantea hip\xF3tesis en las que establece relaciones de causalidad entre las variables.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    174
+                  ],
+                  printedPages: [
+                    174
+                  ]
+                },
+                pdfPage: 174,
+                printedPage: 174,
+                note: "37 De una situaci\xF3n o problema, selecciona una fracci\xF3n o muestra representativa, las variables a observar, los par\xE1metros que va medir"
+              },
+              {
+                id: "INDAGA_METODOS_CIENTIFICOS_G1_02",
+                text: "Propone procedimientos para observar, manipular la variable independiente, medir la variable dependiente y controlar aspectos que pueden modificar la experimentaci\xF3n. Selecciona herramientas, materiales e instrumentos para recoger datos cualitativos/cuantitativos, que le permitan organizar su plan de acci\xF3n y confirmar o refutar su hip\xF3tesis, considerando medidas de seguridad personal y del espacio de trabajo y establece el cronograma de su indagaci\xF3n.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    174
+                  ],
+                  printedPages: [
+                    174
+                  ]
+                },
+                pdfPage: 174,
+                printedPage: 174,
+                note: "37 De una situaci\xF3n o problema, selecciona una fracci\xF3n o muestra representativa, las variables a observar, los par\xE1metros que va medir"
+              },
+              {
+                id: "INDAGA_METODOS_CIENTIFICOS_G1_03",
+                text: "Obtiene y organiza datos cualitativos/cuantitativos a partir de la observaci\xF3n y mediciones repetidas de la variable dependiente usando los instrumentos con propied ad y seguridad.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    174
+                  ],
+                  printedPages: [
+                    174
+                  ]
+                },
+                pdfPage: 174,
+                printedPage: 174,
+                note: "37 De una situaci\xF3n o problema, selecciona una fracci\xF3n o muestra representativa, las variables a observar, los par\xE1metros que va medir"
+              },
+              {
+                id: "INDAGA_METODOS_CIENTIFICOS_G1_04",
+                text: "Interpreta relaciones de causalidad entre las variables en base a c\xE1lculos de los valores obtenidos y confirma o refuta su hip\xF3tesis basado en evidencias, las compara con informaci\xF3n confiable y elabora conclusiones.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    174
+                  ],
+                  printedPages: [
+                    174
+                  ]
+                },
+                pdfPage: 174,
+                printedPage: 174,
+                note: "37 De una situaci\xF3n o problema, selecciona una fracci\xF3n o muestra representativa, las variables a observar, los par\xE1metros que va medir"
+              },
+              {
+                id: "INDAGA_METODOS_CIENTIFICOS_G1_05",
+                text: "Describe el proced imiento, logros, dificultades de su indagaci\xF3n, establece la causa de posibles errores en los resultados, propone mejoras a realizar y sustenta sus conclusiones utilizando conocimiento cient\xEDfico.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    174
+                  ],
+                  printedPages: [
+                    174
+                  ]
+                },
+                pdfPage: 174,
+                printedPage: 174,
+                note: "37 De una situaci\xF3n o problema, selecciona una fracci\xF3n o muestra representativa, las variables a observar, los par\xE1metros que va medir"
+              }
+            ],
+            "2": [
+              {
+                id: "INDAGA_METODOS_CIENTIFICOS_G2_01",
+                text: "Formula preguntas acerca de las caracter\xEDsticas o causas de un hecho, fen\xF3meno u objeto natural o tecnol\xF3 gico observado, selecciona aquella que puede ser indagada y plantea hip\xF3tesis en las que establece relaciones de causalidad entre las variables.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    174
+                  ],
+                  printedPages: [
+                    174
+                  ]
+                },
+                pdfPage: 174,
+                printedPage: 174,
+                note: "37 De una situaci\xF3n o problema, selecciona una fracci\xF3n o muestra representativa, las variables a observar, los par\xE1metros que va medir"
+              },
+              {
+                id: "INDAGA_METODOS_CIENTIFICOS_G2_02",
+                text: "Propone procedimientos para observar, manipular la variable independiente, medir la variable dependiente y controlar la variable interviniente. Selecciona herramientas, materiales e instrumentos para recoger datos cualitativos/cuantitativos, que le permitan organizar su plan de acci\xF3n y confirmar o refutar su hip\xF3tesis, considerando medidas de seguridad personal y del espacio de trabajo y establece el cronograma de su indagaci\xF3n.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    174
+                  ],
+                  printedPages: [
+                    174
+                  ]
+                },
+                pdfPage: 174,
+                printedPage: 174,
+                note: "37 De una situaci\xF3n o problema, selecciona una fracci\xF3n o muestra representativa, las variables a observar, los par\xE1metros que va medir"
+              },
+              {
+                id: "INDAGA_METODOS_CIENTIFICOS_G2_03",
+                text: "Obtiene y organiza datos cualitativos/cuantitativos a partir de la observaci\xF3n y mediciones repetidas de la variable dependiente usando los instrumentos con propiedad y seguridad. Realiza los ajustes necesarios para mejorar sus procedimientos.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    174
+                  ],
+                  printedPages: [
+                    174
+                  ]
+                },
+                pdfPage: 174,
+                printedPage: 174,
+                note: "37 De una situaci\xF3n o problema, selecciona una fracci\xF3n o muestra representativa, las variables a observar, los par\xE1metros que va medir"
+              },
+              {
+                id: "INDAGA_METODOS_CIENTIFICOS_G2_04",
+                text: "Interpreta relaciones de causalidad entre las variables a partir del c\xE1lculo de los valores obtenidos y utiliza medidas de tendencia central para analizarlos, gr\xE1fica e interpreta sus resultados en base a fuentes de informaci\xF3n confiables para confirmar o refutar las hip\xF3tesis y elabora conclusiones.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    174
+                  ],
+                  printedPages: [
+                    174
+                  ]
+                },
+                pdfPage: 174,
+                printedPage: 174,
+                note: "37 De una situaci\xF3n o problema, selecciona una fracci\xF3n o muestra representativa, las variables a observar, los par\xE1metros que va medir"
+              },
+              {
+                id: "INDAGA_METODOS_CIENTIFICOS_G2_05",
+                text: "Describe el procedimiento que realiz\xF3 en su indagaci\xF3n para demostrar la hip\xF3tesis planteada, explica las causas de posibles errores en los resultados y propone mejoras a realizar. Sustenta sus conclusiones, en base a sus resultados y conocimiento cient\xEDfico, a trav\xE9s de un informe cient\xEDfico.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    174
+                  ],
+                  printedPages: [
+                    174
+                  ]
+                },
+                pdfPage: 174,
+                printedPage: 174,
+                note: "37 De una situaci\xF3n o problema, selecciona una fracci\xF3n o muestra representativa, las variables a observar, los par\xE1metros que va medir"
+              }
+            ],
+            "3": [
+              {
+                id: "INDAGA_METODOS_CIENTIFICOS_G3_01",
+                text: "Formula el problema, al delimitarlo a trav\xE9s de preguntas sobre el objeto, hecho o fen\xF3meno donde observar\xE1 el com portamiento de las variables, plantea hip\xF3tesis, basadas en conocimientos cient\xEDficos, en las que establece relaciones de causalidad entre las variables que ser\xE1n investigadas, as\xED como las que ser\xE1n controladas.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    175
+                  ],
+                  printedPages: [
+                    175
+                  ]
+                },
+                pdfPage: 175,
+                printedPage: 175
+              },
+              {
+                id: "INDAGA_METODOS_CIENTIFICOS_G3_02",
+                text: "Propone y fundamenta m\xE9todos para medir par \xE1metros estandarizados, manipular las variables y confirmar o refutar las relaciones enunciadas en la hip\xF3tesis. Selecciona herramientas, materiales e instrumentos para recoger datos, as\xED como informaci\xF3n de fuentes confiables. Propone un cronograma para su indagaci\xF3n.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    175
+                  ],
+                  printedPages: [
+                    175
+                  ]
+                },
+                pdfPage: 175,
+                printedPage: 175
+              },
+              {
+                id: "INDAGA_METODOS_CIENTIFICOS_G3_03",
+                text: "Obtiene, organiza y representa de diversas formas datos cualitativos/cuantitativos fiables a partir de la manipulaci\xF3n y observaci\xF3n sistem\xE1tica de las variables dependientes e independientes, hace mediciones repetidas de las variables y ajustes en la t\xE9cnica para asegurar la precisi\xF3n de los datos. Considera las medidas de seguridad personal y del lugar de trabajo.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    175
+                  ],
+                  printedPages: [
+                    175
+                  ]
+                },
+                pdfPage: 175,
+                printedPage: 175
+              },
+              {
+                id: "INDAGA_METODOS_CIENTIFICOS_G3_04",
+                text: "Interpreta relaciones de causalidad entre las variables a partir de los datos obtenidos, calcula la precisi\xF3n de sus resultados y verifica la exactitud de los mismos. Interpreta sus resultados en base a fuentes de informaci\xF3n confiables para confirmar o refutar las hip\xF3tesis y elabora sus conclusiones. Predice el comportamiento de las variables a partir de sus datos y observac iones.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    175
+                  ],
+                  printedPages: [
+                    175
+                  ]
+                },
+                pdfPage: 175,
+                printedPage: 175
+              },
+              {
+                id: "INDAGA_METODOS_CIENTIFICOS_G3_05",
+                text: "Explica el fundamento, procedimiento, producto de la indagaci\xF3n y sustenta sus conclusiones utilizando conocimiento cient\xEDfico. Explica la fiabilidad de los m\xE9todos y resultados de su indagaci\xF3n, las causas de posibles errores en los resultados y propone mejoras a realizar, a trav\xE9s de un informe cient\xEDfico.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    175
+                  ],
+                  printedPages: [
+                    175
+                  ]
+                },
+                pdfPage: 175,
+                printedPage: 175
+              }
+            ],
+            "4": [
+              {
+                id: "INDAGA_METODOS_CIENTIFICOS_G4_01",
+                text: "Formula el problema, al delimitarlo a trav\xE9s de preguntas sobre el objeto, hecho o fen\xF3meno donde observar\xE1 el comportamiento de las variables, plantea hip\xF3tesis, basadas en conocimientos cient\xEDficos, en las que establece relaciones de causalidad entre las variables que ser\xE1n investigadas, as\xED como las que ser\xE1n controladas.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    175
+                  ],
+                  printedPages: [
+                    175
+                  ]
+                },
+                pdfPage: 175,
+                printedPage: 175
+              },
+              {
+                id: "INDAGA_METODOS_CIENTIFICOS_G4_02",
+                text: "Propone y fundamenta estrategias para observar, manipular y medir las variables y comprobar o refutar la hip\xF3tesis, adem\xE1s considera y argumenta la importancia de tener un grupo control. Determina el margen de error de sus mediciones y selecciona informaci\xF3n de fuentes confiables y herramientas, materiales, t\xE9cnicas e instrumentos para recoger datos, as\xED como establece el cronograma de su indagaci\xF3n.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    175
+                  ],
+                  printedPages: [
+                    175
+                  ]
+                },
+                pdfPage: 175,
+                printedPage: 175
+              },
+              {
+                id: "INDAGA_METODOS_CIENTIFICOS_G4_03",
+                text: "Obtiene, organiza y representa de diversas formas datos cualitativos/cuantitativos fiables a partir de la manipulaci\xF3n y observaci\xF3n sistem\xE1tica de las variables dependientes e independientes, hace mediciones repetidas de las variables y ajustes en la t\xE9cnica para asegurar la precisi\xF3n de los datos. Considera las medidas de seguridad personal y del lugar de trabajo.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    175
+                  ],
+                  printedPages: [
+                    175
+                  ]
+                },
+                pdfPage: 175,
+                printedPage: 175
+              },
+              {
+                id: "INDAGA_METODOS_CIENTIFICOS_G4_04",
+                text: "Explica relaciones de causalidad y correlaci\xF3n entre las variables a partir de los datos obtenidos. Calcula la precisi\xF3n de sus resultados, hace nuevas mediciones, cuando detecta inconsistencia en sus datos, los compara con las hip\xF3tesis, con fuentes de informaci\xF3n confiables y elabora conclusiones. Predice el comportamiento de las variables a partir de sus datos y observaciones.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    175
+                  ],
+                  printedPages: [
+                    175
+                  ]
+                },
+                pdfPage: 175,
+                printedPage: 175
+              },
+              {
+                id: "INDAGA_METODOS_CIENTIFICOS_G4_05",
+                text: "Explica el fundamento, procedimiento, producto de la indagaci\xF3n y sustenta sus conclusiones utilizando conocimiento cient\xEDfico. Explica la fiabilidad de los m\xE9todos y resultados de su indagaci\xF3n, las causas de posibles errores en los resultados y propone mejoras a realizar, a trav\xE9s de un informe cient\xEDfico.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    175
+                  ],
+                  printedPages: [
+                    175
+                  ]
+                },
+                pdfPage: 175,
+                printedPage: 175
+              }
+            ],
+            "5": [
+              {
+                id: "INDAGA_METODOS_CIENTIFICOS_G5_01",
+                text: "Formula un problema, al delimitarlo a trav\xE9s de preguntas sobre el objeto, hecho o fen\xF3meno donde observar\xE1 el comportamiento de las variables, plantea hip\xF3tesis alternativas y argumenta a favor o en contra de ellas, respald\xE1ndose en informaci\xF3n cient\xEDfica, en las que establece relaciones de causalidad entre las variables que ser\xE1n investigadas.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    176
+                  ],
+                  printedPages: [
+                    176
+                  ]
+                },
+                pdfPage: 176,
+                printedPage: 176
+              },
+              {
+                id: "INDAGA_METODOS_CIENTIFICOS_G5_02",
+                text: "Propone y discute alternativas de dise\xF1os de procesos y estrategias, fundamentadas en conocimientos cient\xEDficos y fuentes fiables, para observar, manipular y medir las variables con exactitud y precisi\xF3n y propone estrategias para evaluar la relaci\xF3n entre las variables expresadas en la hip\xF3tesis. Considera medidas de seguridad personal y del espacio de trabajo y establece el cronograma de su indagaci\xF3n.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    176
+                  ],
+                  printedPages: [
+                    176
+                  ]
+                },
+                pdfPage: 176,
+                printedPage: 176
+              },
+              {
+                id: "INDAGA_METODOS_CIENTIFICOS_G5_03",
+                text: "Obtiene, organiza y representa de diversas formas datos cualitativos/cuantitativos fiables a partir de la manipulaci\xF3n y observaci\xF3n sistem\xE1tica de las variables dependientes e independientes y el control de las intervinientes, hace mediciones repetidas de las variables que le permite evidenciar relaciones de causalidad o correlaci\xF3n y ajustes en la t\xE9cnica para asegurar la precisi\xF3n de los datos. Considera las medidas de seguridad personal y del lugar de trabajo.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    176
+                  ],
+                  printedPages: [
+                    176
+                  ]
+                },
+                pdfPage: 176,
+                printedPage: 176
+              },
+              {
+                id: "INDAGA_METODOS_CIENTIFICOS_G5_04",
+                text: "Interpreta relaciones entre las variables a partir de los datos obtenidos y de la interpretaci\xF3n de las medidas de tendencia central, dispersi\xF3n, el error y la confiabilidad de dichos datos. Predice el comportamiento de las variables a partir de sus observaciones, la extrapolaci\xF3n de los datos y elabora conclusiones compar\xE1ndolas con las de teor\xEDas cient\xEDficas.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    176
+                  ],
+                  printedPages: [
+                    176
+                  ]
+                },
+                pdfPage: 176,
+                printedPage: 176
+              },
+              {
+                id: "INDAGA_METODOS_CIENTIFICOS_G5_05",
+                text: "Explica el fundamento, procedimiento, producto de la indagaci\xF3n y sustenta sus conclusiones utilizando conocimiento cient\xEDfico, destacando e l grado en que los resultados satisfacen la pregunta de indagaci\xF3n y la posibilidad de aplicarlas a otros contextos. Explica la fiabilidad de los m\xE9todos y las interpretaciones de los resultados de su indagaci\xF3n, las causas de posibles errores en los resultados y propone mejoras a realizar.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    176
+                  ],
+                  printedPages: [
+                    176
+                  ]
+                },
+                pdfPage: 176,
+                printedPage: 176
+              }
             ]
           },
-          verificationStatus: "label-extracted-pending-visual-audit",
-          extractionNotes: "Nombre normalizado en primera pasada OCR; capacidades, est\xE1ndares y desempe\xF1os pendientes de transcripci\xF3n y cotejo visual."
+          sourceRef: {
+            document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+            pdfPages: [
+              172,
+              173,
+              174,
+              175,
+              176
+            ],
+            printedPages: [
+              172,
+              173,
+              174,
+              175,
+              176
+            ]
+          },
+          verificationStatus: "extracted-from-draft-pdf-text-layer-pending-final-rm649-audit",
+          extractionNotes: "Extra\xEDdo de capa de texto digital del Documento de trabajo (217 pp.)."
         },
         {
           id: "EXPLICA_MUNDO_FISICO",
@@ -49051,20 +59573,727 @@ var init_catalog2 = __esm({
             4,
             5
           ],
-          capacities: [],
+          capacities: [
+            {
+              id: "EXPLICA_MUNDO_FISICO_CAP_01",
+              name: "Comprende y usa conocimientos sobre los seres vivos, materia y energ\xEDa, biodiversidad, Tierra y universo",
+              description: "Cuando es capaz de tener desempe\xF1os flexibles, es decir, establece relaciones entre varios conceptos y los transfiere a nuevas situaciones. Esto le permite construir representaciones del mundo natural y artificial, que se evidencian cuando el estudiante explica, ejemplifica, aplica, justifica, compara, contextualiza y generaliza sus conocimientos.",
+              sourceRef: {
+                document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                pdfPages: [
+                  177
+                ],
+                printedPages: [
+                  177
+                ]
+              }
+            },
+            {
+              id: "EXPLICA_MUNDO_FISICO_CAP_02",
+              name: "Eval\xFAa las implicancias del saber y del quehacer cient\xEDfico y tecnol\xF3gico",
+              description: "Cuando identifica los cambios generados en la sociedad por el conocimiento cient\xEDfico o desarrollo tecnol\xF3gico, con el fin de asumir una postura cr\xEDtica o tomar decisiones, considerando saberes locales, evidencia emp\xEDrica y cient\xEDfica, con la finalidad de mejorar su calidad de vida y conservar el ambiente.",
+              sourceRef: {
+                document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                pdfPages: [
+                  177
+                ],
+                printedPages: [
+                  177
+                ]
+              }
+            }
+          ],
           standardsByCycle: {
-            VI: null,
-            VII: null
+            VI: {
+              description: "Explica, en base a evidencia con respaldo cient\xEDfico, las relaciones cualitativas y las cuantificables entre: el campo el\xE9ctrico con la estructura del \xE1tomo; la energ\xEDa con el trabajo o el movimiento; las funciones de la c\xE9lula con sus requerimientos de energ\xEDa y materia; la selecci\xF3n natural o artificial con el origen y evoluci\xF3n de especies; los flujos de materia y energ\xEDa en la Tierra o los fen\xF3menos meteorol\xF3gicos con el funcionamiento de la biosfera. Argumenta su posici\xF3n frente a las implicancias sociales y ambientales de situaciones sociocient\xEDficas o frente a cambios en la cosmovisi\xF3n suscitada por el desarrollo de la ciencia y tecnolog\xEDa.",
+              sourceRef: {
+                document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                pdfPages: [
+                  178
+                ],
+                printedPages: [
+                  178
+                ]
+              },
+              verificationStatus: "extracted-from-pdf-text-layer-draft-documento-de-trabajo"
+            },
+            VII: {
+              description: "Explica, en base a evidencias con respaldo cient\xEDfico, las relaciones cualitativas y las cuantificables entre: la estructura microsc\xF3pica de un material y su reactividad con otros materiales o con campos y ondas; la informaci\xF3n gen\xE9tica, las funciones de las c\xE9lulas con las funciones de los sistemas (homeostasis); el origen de la Tierra, su composici\xF3n, su evoluci\xF3n f\xEDsica, qu\xEDmica y biol\xF3gica con los registros f\xF3siles. Argumenta su posici\xF3n frente a las implicancias \xE9ticas, sociales y ambientales de situaciones sociocient\xEDficas o frente a cambios en la cosmovisi\xF3n suscitada por el desarrollo de la ciencia y tecnolog\xEDa.",
+              sourceRef: {
+                document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                pdfPages: [
+                  178
+                ],
+                printedPages: [
+                  178
+                ]
+              },
+              verificationStatus: "extracted-from-pdf-text-layer-draft-documento-de-trabajo"
+            }
           },
           performancesByGrade: {
-            "1": null,
-            "2": null,
-            "3": null,
-            "4": null,
-            "5": null
+            "1": [
+              {
+                id: "EXPLICA_MUNDO_FISICO_G1_01",
+                text: "Explica, en base a fuentes con respaldo cient\xEDfico, c\xF3mo las c\xE9lulas transforman la energ\xEDa que adquieren del exterior (fotos\xEDntesis) y producen sustancias complejas (carbohidratos, prote\xEDnas, l\xEDpidos) que a su vez pueden ser utilizadas como fuente de energ\xEDa y aplica estos conocimientos a situaciones cotidianas.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    179
+                  ],
+                  printedPages: [
+                    179
+                  ]
+                },
+                pdfPage: 179,
+                printedPage: 179
+              },
+              {
+                id: "EXPLICA_MUNDO_FISICO_G1_02",
+                text: "Explica, en base a fuentes con respaldo cient\xEDfico, c\xF3mo las caracter\xEDsticas de los organismos actuales se originaron en ancestros comunes extintos sometidos a selec ci\xF3n natural y aplica estos conocimientos a situaciones cotidianas.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    179
+                  ],
+                  printedPages: [
+                    179
+                  ]
+                },
+                pdfPage: 179,
+                printedPage: 179
+              },
+              {
+                id: "EXPLICA_MUNDO_FISICO_G1_03",
+                text: "Explica, en base a fuentes con respaldo cient\xEDfico, el rol de la carga el\xE9ctrica en la estructura de los \xE1tomos e iones y aplica estos conocimientos a situaciones cotidianas.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    179
+                  ],
+                  printedPages: [
+                    179
+                  ]
+                },
+                pdfPage: 179,
+                printedPage: 179,
+                example: "el estudiante explica el funcionamiento de los condensadores en un circuito el\xE9ctrico."
+              },
+              {
+                id: "EXPLICA_MUNDO_FISICO_G1_04",
+                text: "Describe cuantitativamente, en base a fuentes con respaldo cient\xEDfico, c\xF3mo las fuerzas producen movimiento por contacto o a distancia sobre un cuerpo y aplica estos conocimientos a situaciones cotidianas.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    179
+                  ],
+                  printedPages: [
+                    179
+                  ]
+                },
+                pdfPage: 179,
+                printedPage: 179,
+                example: "el estudiante describe a trav\xE9s de un modelo las fuerzas aplicadas al empujar una puerta o la atracci\xF3n de un im\xE1n sobre un objeto met\xE1lico."
+              },
+              {
+                id: "EXPLICA_MUNDO_FISICO_G1_05",
+                text: "Explica, en base a fuentes con respaldo cient\xEDfico, que la distribuci\xF3n de la energ\xEDa del Sol y la estructura y movimiento de la Tierra determinan el comportamiento de la atm\xF3sfera y aplica estos conocimientos a situaciones cotidianas.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    179
+                  ],
+                  printedPages: [
+                    179
+                  ]
+                },
+                pdfPage: 179,
+                printedPage: 179,
+                example: "el estudiante explica c\xF3mo la intensidad de la radiaci\xF3n solar sobre la Tierra, cambia a lo largo del a\xF1o generando diferentes climas."
+              },
+              {
+                id: "EXPLICA_MUNDO_FISICO_G1_06",
+                text: "Justifica, en base a fuentes con respaldo cient\xEDfico, que la biosfera es un sistema donde fluye materia y energ\xEDa que es aprovechada por los seres vivos y aplica estos conocimientos a situaciones cotidianas.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    180
+                  ],
+                  printedPages: [
+                    180
+                  ]
+                },
+                pdfPage: 180,
+                printedPage: 180
+              },
+              {
+                id: "EXPLICA_MUNDO_FISICO_G1_07",
+                text: "Eval\xFAa el impacto de las soluciones tecnol\xF3gicas en la comprensi\xF3n de los fen\xF3menos.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    180
+                  ],
+                  printedPages: [
+                    180
+                  ]
+                },
+                pdfPage: 180,
+                printedPage: 180,
+                example: "el estudiante explica porque las antenas de televisi\xF3n son necesarias para mejorar la calidad de la imagen y el sonido que se desplazan en forma de ondas electromagn\xE9ticas."
+              },
+              {
+                id: "EXPLICA_MUNDO_FISICO_G1_08",
+                text: "Da razones para defender su posici\xF3n respecto a cuestiones socio cient\xEDficas, teniendo en cuenta sus implicancias en la sociedad y el ambiente.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    180
+                  ],
+                  printedPages: [
+                    180
+                  ]
+                },
+                pdfPage: 180,
+                printedPage: 180,
+                example: "el estudiante defiende su posici\xF3n respecto al consumo de bebidas azucaradas en envases de pl\xE1stico."
+              }
+            ],
+            "2": [
+              {
+                id: "EXPLICA_MUNDO_FISICO_G2_01",
+                text: "Explica, en base a fuentes con respaldo cient\xEDfico, que la c\xE9lula contiene estructuras formadas por prote\xEDnas y l\xEDpidos que cumplen funciones especializadas para su supervivencia o del organismo del que forma parte y aplica estos conocimientos a situaciones cotidianas.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    179
+                  ],
+                  printedPages: [
+                    179
+                  ]
+                },
+                pdfPage: 179,
+                printedPage: 179
+              },
+              {
+                id: "EXPLICA_MUNDO_FISICO_G2_02",
+                text: "Explica, en base a fuentes con respaldo cient\xEDfico, el flujo de la materia y energ\xEDa en los seres vivos. y aplica estos conocimientos a situaciones cotidianas.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    179
+                  ],
+                  printedPages: [
+                    179
+                  ]
+                },
+                pdfPage: 179,
+                printedPage: 179,
+                example: "el estudiante explica que la energ\xEDa del Sol es usada para producir az\xFAcar - fotos\xEDntesis - y es transferida a la cadena tr\xF3fica de los productores a los consumidores y degradadores."
+              },
+              {
+                id: "EXPLICA_MUNDO_FISICO_G2_03",
+                text: "Explica, en base a fuentes con respaldo cient\xEDfico, que la selecci\xF3n natural o artificial y la diversidad dentro de cada especie permite la evoluci\xF3n y el origen de nuevas especies y aplica estos conocimientos a situaciones cotidianas.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    179
+                  ],
+                  printedPages: [
+                    179
+                  ]
+                },
+                pdfPage: 179,
+                printedPage: 179
+              },
+              {
+                id: "EXPLICA_MUNDO_FISICO_G2_04",
+                text: "Explica, en base a fuentes con respaldo cient\xEDfico, c\xF3mo las propiedades peri\xF3dicas de los elementos se relacionan con el campo el\xE9ctrico al interior del \xE1tomo y aplica estos conocimientos a situaciones cotidianas.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    179
+                  ],
+                  printedPages: [
+                    179
+                  ]
+                },
+                pdfPage: 179,
+                printedPage: 179
+              },
+              {
+                id: "EXPLICA_MUNDO_FISICO_G2_05",
+                text: "Describe, en base a fuentes con respaldo cient\xEDfico, cuantitativamente las relaciones entre energ\xEDa mec\xE1nica y trabajo en sistemas f\xEDsicos con disipaci\xF3n y aplica estos conocimientos a situaciones cotidianas.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    179
+                  ],
+                  printedPages: [
+                    179
+                  ]
+                },
+                pdfPage: 179,
+                printedPage: 179
+              },
+              {
+                id: "EXPLICA_MUNDO_FISICO_G2_06",
+                text: "Explica, en base a fuentes con respaldo cient\xEDfico, c\xF3mo influyen los agentes que generan los fen\xF3menos meteorol\xF3gicos y aplica estos conocimientos a situaciones cotidianas.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    179
+                  ],
+                  printedPages: [
+                    179
+                  ]
+                },
+                pdfPage: 179,
+                printedPage: 179
+              },
+              {
+                id: "EXPLICA_MUNDO_FISICO_G2_07",
+                text: "Explica las ideas que generaron los cambios paradigm\xE1ticos y sus efectos en el pensamiento humano.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    179,
+                    180
+                  ],
+                  printedPages: [
+                    179,
+                    180
+                  ]
+                },
+                pdfPage: 179,
+                printedPage: 179,
+                example: "el estudiante explica cu\xE1les fueron las ideas y la tecnolog\xEDa que ayudaron a los cient\xEDficos de la edad media a reconocer que la Tierra no era el centro del universo."
+              },
+              {
+                id: "EXPLICA_MUNDO_FISICO_G2_08",
+                text: "Presenta argumentos para defender su posici\xF3n respecto a la influencia de un cambio paradigm\xE1tico en el pensamiento humano, as\xED como sobre cuestiones sociocient\xEDficas y sus implicancias en la sociedad y el ambiente.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    180
+                  ],
+                  printedPages: [
+                    180
+                  ]
+                },
+                pdfPage: 180,
+                printedPage: 180,
+                example: "el estudiante defiende las razones por las que apoya o no la teor\xEDa de la evoluci\xF3n."
+              }
+            ],
+            "3": [
+              {
+                id: "EXPLICA_MUNDO_FISICO_G3_01",
+                text: "Explica, en base a fuentes con respaldo cient\xEDfico, la relaci\xF3n entre las propiedades peri\xF3dicas de los elementos con el campo el\xE9ctrico al interior del \xE1tomo y aplica estos conocimientos a situaciones cotidianas.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    181
+                  ],
+                  printedPages: [
+                    181
+                  ]
+                },
+                pdfPage: 181,
+                printedPage: 181
+              },
+              {
+                id: "EXPLICA_MUNDO_FISICO_G3_02",
+                text: "Describe, en base a fuentes con respaldo cient\xEDfico, c\xF3mo las fuerzas producen movimiento por contacto o a distancia sobre un cuerpo, represent\xE1ndolas a trav\xE9s de vectores y aplica estos conocimientos a situaciones cotidianas.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    181
+                  ],
+                  printedPages: [
+                    181
+                  ]
+                },
+                pdfPage: 181,
+                printedPage: 181
+              },
+              {
+                id: "EXPLICA_MUNDO_FISICO_G3_03",
+                text: "Describe cuantitativamente, en base a fuentes con respaldo cient\xEDfico las relaciones entre energ\xEDa mec\xE1nica y trabajo en sistemas f\xEDsicos con disipaci\xF3n y aplica estos conocimientos a situaciones cotidianas.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    181
+                  ],
+                  printedPages: [
+                    181
+                  ]
+                },
+                pdfPage: 181,
+                printedPage: 181,
+                example: "el estudiante describe c\xF3mo la energ\xEDa empleada para mover el motor de una gr\xFAa se convierte en trabajo y se disipa en forma de calor como resultado de la fricci\xF3n."
+              },
+              {
+                id: "EXPLICA_MUNDO_FISICO_G3_04",
+                text: "Explica, en base a fuentes con respaldo cient\xEDfico, la relaci\xF3n de parentesco entre especies actuales y f\xF3siles, en base a la morfolog\xEDa de ambas y la relaci\xF3n entre la evoluci\xF3n de las especies con los cambios ambientales ocurridos en el pasado y aplica estos conocimientos a situaciones cotidianas.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    181
+                  ],
+                  printedPages: [
+                    181
+                  ]
+                },
+                pdfPage: 181,
+                printedPage: 181
+              },
+              {
+                id: "EXPLICA_MUNDO_FISICO_G3_05",
+                text: "Explica, en base a fuentes con respaldo cient\xEDfico, que los genes son porciones de ADN que transmiten caracteres de progenitores a descendientes y aplica estos conocimientos a situaciones cotidianas.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    181
+                  ],
+                  printedPages: [
+                    181
+                  ]
+                },
+                pdfPage: 181,
+                printedPage: 181
+              },
+              {
+                id: "EXPLICA_MUNDO_FISICO_G3_06",
+                text: "Explica, en base a fuentes con respaldo cient\xEDfico, la relaci\xF3n entre la estructura de la Tierra y fen\xF3menos observables como la gravedad, magnetismo, vulcanismo, energ\xEDa geot\xE9rmica, movimientos convectivos, sismos y corrientes y aplica estos conocimientos a situaciones cotidianas.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    181,
+                    182
+                  ],
+                  printedPages: [
+                    181,
+                    182
+                  ]
+                },
+                pdfPage: 181,
+                printedPage: 181
+              },
+              {
+                id: "EXPLICA_MUNDO_FISICO_G3_07",
+                text: "Explica c\xF3mo un evento paradigm\xE1tico puede cambiar la cosmovisi\xF3n de las personas, as\xED como las cuestiones socio cient\xEDficas pueden cambiar las formas de vida en la sociedad.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    182
+                  ],
+                  printedPages: [
+                    182
+                  ]
+                },
+                pdfPage: 182,
+                printedPage: 182,
+                example: "el estudiante explica que las enfermedades son ocasion adas por microorganismos y no por causas m\xE1gicas, y que pueden ser tratadas con ayuda de antibi\xF3ticos."
+              },
+              {
+                id: "EXPLICA_MUNDO_FISICO_G3_08",
+                text: "Presenta argumentos para defender su posici\xF3n respecto a hechos paradigm\xE1ticos y cuestiones sociocient\xEDficas empleando evidencia cient\xEDfica y sus implicancias en la sociedad y el ambiente.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    182
+                  ],
+                  printedPages: [
+                    182
+                  ]
+                },
+                pdfPage: 182,
+                printedPage: 182
+              }
+            ],
+            "4": [
+              {
+                id: "EXPLICA_MUNDO_FISICO_G4_01",
+                text: "Fundamenta, en base a fuentes con respaldo cient\xEDfico, que la estructura qu\xEDmica de los \xE1cidos nucleicos les permite ser replicados y albergar un c\xF3digo, aplica estos conocimientos a situaciones cotidianas.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    181
+                  ],
+                  printedPages: [
+                    181
+                  ]
+                },
+                pdfPage: 181,
+                printedPage: 181
+              },
+              {
+                id: "EXPLICA_MUNDO_FISICO_G4_02",
+                text: "Fundamenta, en base a fuentes con respaldo cient\xEDfico, que los sistemas biol\xF3gicos dependen de la estructura de la membrana celular y la producci\xF3n de mol\xE9culas para conservar y defender la homeostasis del organismo.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    181
+                  ],
+                  printedPages: [
+                    181
+                  ]
+                },
+                pdfPage: 181,
+                printedPage: 181
+              },
+              {
+                id: "EXPLICA_MUNDO_FISICO_G4_03",
+                text: "Explica, en base a fuentes con respaldo cient\xEDfico, la trayectoria que sigue un cuerpo seg\xFAn las fuerzas que actuaron sobre \xE9l, represent\xE1ndolas a trav\xE9s de vectores y usando funciones trigonom\xE9tricas, aplica estos conocimientos a situaciones cotidianas.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    181
+                  ],
+                  printedPages: [
+                    181
+                  ]
+                },
+                pdfPage: 181,
+                printedPage: 181
+              },
+              {
+                id: "EXPLICA_MUNDO_FISICO_G4_04",
+                text: "Fundamenta, en base a fuentes con respaldo cient\xEDfico, que los \xE1tomos se enlazan entre s\xED cuando transfieren o comparten electrones, liberando o absorbiendo energ\xEDa y que la reactividad qu\xEDmica de las sustancias (elementos, iones, grupos reactivos, radicales, etc.) depende de su distribuci\xF3n electr\xF3nica, aplica estos conocimientos a situaciones cotidianas.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    181
+                  ],
+                  printedPages: [
+                    181
+                  ]
+                },
+                pdfPage: 181,
+                printedPage: 181
+              },
+              {
+                id: "EXPLICA_MUNDO_FISICO_G4_05",
+                text: "Explica, en base a fuentes con respaldo cient\xEDfico, que las propiedades f\xEDsicas de los materiales (punto de fusi\xF3n, dureza, elasticidad, etc.) est\xE1n influenciadas por la estructura y distribuci\xF3n espacial de sus mol\xE9culas, aplica estos conocimientos a situaciones cotidianas.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    181
+                  ],
+                  printedPages: [
+                    181
+                  ]
+                },
+                pdfPage: 181,
+                printedPage: 181
+              },
+              {
+                id: "EXPLICA_MUNDO_FISICO_G4_06",
+                text: "Explica, en base a fuentes con respaldo cient\xEDfico, que el metabolismo de los seres vivos y la descomposici\xF3n de los cuerpos influencian la composici\xF3n de la atm\xF3sfera, el suelo y oc\xE9ano, aplica estos conocimientos a situaciones cotidianas.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    181
+                  ],
+                  printedPages: [
+                    181
+                  ]
+                },
+                pdfPage: 181,
+                printedPage: 181
+              },
+              {
+                id: "EXPLICA_MUNDO_FISICO_G4_07",
+                text: "Analiza cuestiones socio cient\xEDficas en las que se pone en juego las intenciones de las demandas de la sociedad sobre el trabajo de los cient\xEDficos y los efectos de sus aplicaciones tecnol\xF3gicas en la sociedad y el ambiente.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    182
+                  ],
+                  printedPages: [
+                    182
+                  ]
+                },
+                pdfPage: 182,
+                printedPage: 182,
+                example: "el estudiante analiza las implicancias de la fabricaci\xF3n de nuevos medicamentos, considerando la satisfacci\xF3n de una necesidad y la experimentaci\xF3n en seres humanos para su validaci\xF3n"
+              },
+              {
+                id: "EXPLICA_MUNDO_FISICO_G4_08",
+                text: "Fundamenta su posici\xF3n \xE9tica empleando evidencia cient\xEDfica frente a hechos paradigm\xE1ticos y cuestiones sociocient\xEDficas.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    182
+                  ],
+                  printedPages: [
+                    182
+                  ]
+                },
+                pdfPage: 182,
+                printedPage: 182,
+                example: "el estudiante fundamenta su posici\xF3n con respecto a la introducci\xF3n de los alimentos transg\xE9nicos en el pa\xEDs."
+              }
+            ],
+            "5": [
+              {
+                id: "EXPLICA_MUNDO_FISICO_G5_01",
+                text: "Explica, en base a fuentes con respaldo cient\xEDfico, que la universalidad del c\xF3digo gen\xE9tico permite la transferencia de genes entre especies, aplica estos conocimientos a situaciones cotidianas.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    183
+                  ],
+                  printedPages: [
+                    183
+                  ]
+                },
+                pdfPage: 183,
+                printedPage: 183,
+                example: "el gen codificante de la insulina humana ha sido transferida a bacterias para la producci\xF3n de la hormona insulina."
+              },
+              {
+                id: "EXPLICA_MUNDO_FISICO_G5_02",
+                text: "Explica, en base a fuentes con respaldo cient\xEDfico, que la expresi\xF3n de genes puede ser regulada en respuesta a est\xEDmulos externos, aplica estos conocimientos a situaciones cotidianas.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    183
+                  ],
+                  printedPages: [
+                    183
+                  ]
+                },
+                pdfPage: 183,
+                printedPage: 183
+              },
+              {
+                id: "EXPLICA_MUNDO_FISICO_G5_03",
+                text: "Explica, en base a fuentes con respaldo cient\xEDfico, que la transcripci\xF3n y traducci\xF3n de los genes produce prote\xEDnas que cumplen funciones espec\xEDficas debido a su estructura, aplica estos conocimientos a situaciones cotidianas.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    183
+                  ],
+                  printedPages: [
+                    183
+                  ]
+                },
+                pdfPage: 183,
+                printedPage: 183
+              },
+              {
+                id: "EXPLICA_MUNDO_FISICO_G5_04",
+                text: "Explica, en base a fuentes con respaldo cient\xEDfico, que las reacciones qu\xEDmicas y bioqu\xEDmicas se ven afectadas por catalizadores o condiciones del medio (pH, temperatura) y aplica estos conocimientos a situaciones cotidianas.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    183
+                  ],
+                  printedPages: [
+                    183
+                  ]
+                },
+                pdfPage: 183,
+                printedPage: 183
+              },
+              {
+                id: "EXPLICA_MUNDO_FISICO_G5_05",
+                text: "Explica, en base a fuentes documentadas, que la estructura at\xF3mica o molecular determina el comportamiento de los materiales en fen\xF3menos en los que interviene el calor, la electricidad, el magnetismo, y el electromagnetismo y aplica estos conocimientos a situaciones cotidianas.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    183
+                  ],
+                  printedPages: [
+                    183
+                  ]
+                },
+                pdfPage: 183,
+                printedPage: 183
+              },
+              {
+                id: "EXPLICA_MUNDO_FISICO_G5_06",
+                text: "Explica, cuantitativa y cualitativamente, en base a fuentes documentadas que la energ\xEDa electromagn\xE9tica afecta a la materia en funci\xF3n de su longitud de onda (efecto fotoel\xE9ctrico, dualidad onda - part\xEDcula) y aplica estos conocimientos a situaciones cotidianas.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    183
+                  ],
+                  printedPages: [
+                    183
+                  ]
+                },
+                pdfPage: 183,
+                printedPage: 183
+              },
+              {
+                id: "EXPLICA_MUNDO_FISICO_G5_07",
+                text: "Establece, en base a fuentes con respaldo cient\xEDfico, relaciones de parentesco evolutivo en base a evidencia de cambios en el ADN y aplica estos conocimientos a situaciones cotidianas.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    183
+                  ],
+                  printedPages: [
+                    183
+                  ]
+                },
+                pdfPage: 183,
+                printedPage: 183,
+                example: "el estudiante explica que los mam\xEDferos proceden de los reptiles y que los reptiles y las aves proceden de un ancestro com\xFAn, considerando su estructura gen\xE9tica."
+              },
+              {
+                id: "EXPLICA_MUNDO_FISICO_G5_08",
+                text: "Explica, en base a fuentes documentadas, que el Sol est\xE1 compuesto principalmente de hidr\xF3geno y helio, que son los elementos m\xE1s abundantes del universo, mientras que otros \xE1tomos m\xE1s pesados presentes en la Tierra fueron formados en otras estrellas y aplica estos conocimientos a situaciones cotidianas.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    183
+                  ],
+                  printedPages: [
+                    183
+                  ]
+                },
+                pdfPage: 183,
+                printedPage: 183
+              },
+              {
+                id: "EXPLICA_MUNDO_FISICO_G5_09",
+                text: "Analiza las implicancias del conocimiento cient\xEDfico en la cosmovisi\xF3n y de las tecnolog\xEDas en la forma de vida de las personas desde diferentes puntos de vista.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    183
+                  ],
+                  printedPages: [
+                    183
+                  ]
+                },
+                pdfPage: 183,
+                printedPage: 183,
+                example: "el estudiante analiza la teor\xEDa de la evoluci\xF3n y explica el origen del ser humano como una secuencia de cambios en e species ancestrales, lo que se contrapone con el creacionismo."
+              },
+              {
+                id: "EXPLICA_MUNDO_FISICO_G5_10",
+                text: "Fundamenta una visi\xF3n de s\xED mismo, del ser humano y del mundo frente a hechos paradigm\xE1ticos, empleando evidencia hist\xF3rica.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    183
+                  ],
+                  printedPages: [
+                    183
+                  ]
+                },
+                pdfPage: 183,
+                printedPage: 183
+              }
+            ]
           },
           sourceRef: {
-            document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU, 2016 (R.M. N.\xB0 649-2016-MINEDU)",
+            document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
             pdfPages: [
               177,
               178,
@@ -49072,22 +60301,20 @@ var init_catalog2 = __esm({
               180,
               181,
               182,
-              183,
-              184,
-              185,
-              186,
-              187,
-              188,
-              189,
-              190,
-              191,
-              192,
-              193,
-              194
+              183
+            ],
+            printedPages: [
+              177,
+              178,
+              179,
+              180,
+              181,
+              182,
+              183
             ]
           },
-          verificationStatus: "label-extracted-pending-visual-audit",
-          extractionNotes: "Nombre normalizado en primera pasada OCR; capacidades, est\xE1ndares y desempe\xF1os pendientes de transcripci\xF3n y cotejo visual."
+          verificationStatus: "extracted-from-draft-pdf-text-layer-pending-final-rm649-audit",
+          extractionNotes: 'Extra\xEDdo de capa de texto digital del Documento de trabajo (217 pp.). Observaciones de fuente: En p. 179 el encabezado de 2.\xBA grado dice por error "SEGUNDO GRADO DE PRIMARIA"; corresponde a Secundaria.'
         },
         {
           id: "DISE\xD1A_SOLUCIONES_TECNOLOGICAS",
@@ -49102,43 +60329,429 @@ var init_catalog2 = __esm({
             4,
             5
           ],
-          capacities: [],
+          capacities: [
+            {
+              id: "DISE\xD1A_SOLUCIONES_TECNOLOGICAS_CAP_01",
+              name: "Determina una alternativa de soluci\xF3n tecnol\xF3gica",
+              description: "al detectar un problema y propone alternativas de soluci\xF3n creativas basadas en conocimientos cient\xEDfico, tecnol\xF3gico y pr\xE1cticas locales, evaluando su pertinencia para seleccionar una de ellas.",
+              sourceRef: {
+                document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                pdfPages: [
+                  184
+                ],
+                printedPages: [
+                  184
+                ]
+              }
+            },
+            {
+              id: "DISE\xD1A_SOLUCIONES_TECNOLOGICAS_CAP_02",
+              name: "Dise\xF1a la alternativa de soluci\xF3n tecnol\xF3gica",
+              description: "es representar de manera gr\xE1fica o esquem\xE1tica la estructur a y funcionamiento de la soluci\xF3n tecnol\xF3gica (especificaciones de dise\xF1o), usando conocimiento cient\xEDfico, tecnol\xF3gico y pr\xE1cticas locales, teniendo en cuenta los requerimientos del problema y los recursos disponibles.",
+              sourceRef: {
+                document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                pdfPages: [
+                  184
+                ],
+                printedPages: [
+                  184
+                ]
+              }
+            },
+            {
+              id: "DISE\xD1A_SOLUCIONES_TECNOLOGICAS_CAP_03",
+              name: "Implementa la alternativa de soluci\xF3n tecnol\xF3gica",
+              description: "es llevar a cabo la alternativa de soluci\xF3n, verificando y poniendo a prueba el cumplimiento de las especificaciones de dise\xF1o y el funcionamiento de sus partes o etapas.",
+              sourceRef: {
+                document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                pdfPages: [
+                  184
+                ],
+                printedPages: [
+                  184
+                ]
+              }
+            },
+            {
+              id: "DISE\xD1A_SOLUCIONES_TECNOLOGICAS_CAP_04",
+              name: "Eval\xFAa y comunica el funcionamiento de su alternativa de soluci\xF3n tecnol\xF3gica",
+              description: "es determinar qu\xE9 tan bien la soluci\xF3n tecnol\xF3gica logr\xF3 responder a los requerimientos del problema, comunicar su funcionamiento y analizar sus posibles impactos, en el ambiente y la sociedad, tanto en su proceso de elaboraci\xF3n como de uso.",
+              sourceRef: {
+                document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                pdfPages: [
+                  184
+                ],
+                printedPages: [
+                  184
+                ]
+              }
+            }
+          ],
           standardsByCycle: {
-            VI: null,
-            VII: null
+            VI: {
+              description: "Dise\xF1a y construye soluciones tecnol\xF3gicas al delimitar el alcance del problema tecnol\xF3gico y las causas que lo generan, y proponer alternativas de soluci\xF3n en base a conocimientos cient\xEDficos. Representa la alternativa de soluci\xF3n, a trav\xE9s de esquemas o dibujos incluyendo sus partes o etapas. Establece caracter\xEDsticas de forma, estructura, funci\xF3n y explica el procedimiento, los recursos para implementarlas, as\xED como las herramientas y materiales seleccionados, verifica el funcionamiento de la soluci\xF3n tecnol\xF3gica, considerando los requerimientos, detecta error en la selecci\xF3n de materiales, imprecisiones en las dimensiones, procedimientos y realiza ajustes. Explica el procedimiento, conocimiento cient\xEDfico aplicado, as\xED como las dificultades en el dise\xF1o e implementaci\xF3n, eval\xFAa el alcance de su funcionamiento a trav\xE9s de pruebas considerando los requerimientos establecidos y propone mejoras. Infiere impactos de la soluci\xF3n tecnol\xF3gica.",
+              sourceRef: {
+                document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                pdfPages: [
+                  185
+                ],
+                printedPages: [
+                  185
+                ]
+              },
+              verificationStatus: "extracted-from-pdf-text-layer-draft-documento-de-trabajo"
+            },
+            VII: {
+              description: "Dise\xF1a y construye soluciones tecnol\xF3gicas al justificar el alcance del problema tecnol\xF3gico, determinar la interrelaci\xF3n de los factores involucrados en \xE9l y justificar su alternativa de soluci\xF3n en base a conocimientos cient\xEDficos. Representa la alternativa de soluci\xF3n a trav\xE9s de esquemas o dibujos estructurados a escala, con vistas y perspectivas, incluyendo sus partes o etapas. Establece caracter\xEDsticas de forma, estructura, funci\xF3n y explica el procedimiento, los recursos para implementarlas, as\xED como las herramientas y materiales seleccionados. Verifica el funcionamiento de la soluci\xF3n tecnol\xF3gica considerando los requerimientos, detecta error en la selecci\xF3n de materiales, imprecisiones en las dimensiones y procedimientos y realiza ajustes o redise\xF1a su alternativa de soluci\xF3n. Explica el conocimiento cient\xEDfico y el procedimiento aplicado, as\xED como las dificultades del dise\xF1o y la implementaci\xF3n, eval\xFAa su funcionamiento, la eficiencia y propone estrategias para mejorarlo. Infiere impactos de la soluci\xF3n tecnol\xF3gica y elabora estrategias para reducir los posibles efectos negativos.",
+              sourceRef: {
+                document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                pdfPages: [
+                  185
+                ],
+                printedPages: [
+                  185
+                ]
+              },
+              verificationStatus: "extracted-from-pdf-text-layer-draft-documento-de-trabajo"
+            }
           },
           performancesByGrade: {
-            "1": null,
-            "2": null,
-            "3": null,
-            "4": null,
-            "5": null
+            "1": [
+              {
+                id: "DISE\xD1A_SOLUCIONES_TECNOLOGICAS_G1_01",
+                text: "Determina el alcance del problema tecnol\xF3gico, y las causas que lo generan, as\xED como su alternativa de soluci\xF3n en base a conocimientos cient\xEDficos o pr\xE1cticas locales, los requerimientos que debe cumplir y los recursos disponibles para construirlo.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    186
+                  ],
+                  printedPages: [
+                    186
+                  ]
+                },
+                pdfPage: 186,
+                printedPage: 186
+              },
+              {
+                id: "DISE\xD1A_SOLUCIONES_TECNOLOGICAS_G1_02",
+                text: "Representa gr\xE1ficamente su alternativa de soluci\xF3n con dibujos estructurados y textos, describiendo sus partes o etapas, la secuencia de pasos y caracter\xEDsticas de forma, estructura y funci\xF3n de la misma. Justifica la selecci\xF3n de los materiales por sus caracter\xEDsticas f\xEDsicas y qu\xEDmicas, y herramientas por su funcionamiento, incluye los recursos a utilizar, posibles costos y establece un cronograma de trabajo.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    186
+                  ],
+                  printedPages: [
+                    186
+                  ]
+                },
+                pdfPage: 186,
+                printedPage: 186
+              },
+              {
+                id: "DISE\xD1A_SOLUCIONES_TECNOLOGICAS_G1_03",
+                text: "Lleva a cabo su alternativa de soluci\xF3n, manipulando los materiales, instrumentos y herramientas seg\xFAn sus funciones, considerando los requerimientos establecidos, y normas de seguridad. Usa unidades medida convencionales y verifica el funcionamiento de cada parte o etapa de la soluci\xF3n tecnol\xF3gica, detecta imprecisiones en las dimensiones, procedimientos, error en la selecci\xF3n de materiales y realiza ajustes o cambios necesarios.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    186
+                  ],
+                  printedPages: [
+                    186
+                  ]
+                },
+                pdfPage: 186,
+                printedPage: 186
+              },
+              {
+                id: "DISE\xD1A_SOLUCIONES_TECNOLOGICAS_G1_04",
+                text: "Explica c\xF3mo construy\xF3 su soluci\xF3n tecnol\xF3gica, el conocimiento cient\xEDfico o las pr\xE1cticas locales aplicados, las dificultades en el dise\xF1o y proceso de implementaci\xF3n, y las mejoras realizadas para el funcionamiento de su alternativa de soluci\xF3n. Explica los efectos de la transformaci\xF3n de los materiales utilizados e infiere los efectos de la aplicaci\xF3n de la soluci\xF3n tecnol\xF3gica en el ambiente.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    186
+                  ],
+                  printedPages: [
+                    186
+                  ]
+                },
+                pdfPage: 186,
+                printedPage: 186
+              }
+            ],
+            "2": [
+              {
+                id: "DISE\xD1A_SOLUCIONES_TECNOLOGICAS_G2_01",
+                text: "Determina el alcance del problema tecnol\xF3gico, y las causas que lo generan, as\xED como su alternativa de soluci\xF3n en base a conocimientos cient\xEDficos o pr\xE1cticas locales, los requerimientos que debe cumplir y los recursos disponibles para construirlo. Explica los beneficios directos e indirectos de la soluci\xF3n tecnol\xF3gica usando informaci\xF3n confiable.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    186
+                  ],
+                  printedPages: [
+                    186
+                  ]
+                },
+                pdfPage: 186,
+                printedPage: 186
+              },
+              {
+                id: "DISE\xD1A_SOLUCIONES_TECNOLOGICAS_G2_02",
+                text: "Representa gr\xE1ficamente su alternativa de soluci\xF3n con dibujos estructurados y textos, describiendo sus partes o etapas, la secuencia de pasos y caracter\xEDsticas de forma, estructura y funci\xF3n de la misma. Justifica la selecci\xF3n de los materiales por sus caracter\xEDsticas f\xEDsicas y qu\xEDmicas, y herramientas por su funcionamiento, incluye los recursos a utilizar, posibles costos y establece un cronograma de trabajo.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    186
+                  ],
+                  printedPages: [
+                    186
+                  ]
+                },
+                pdfPage: 186,
+                printedPage: 186
+              },
+              {
+                id: "DISE\xD1A_SOLUCIONES_TECNOLOGICAS_G2_03",
+                text: "Lleva a cabo su alternativa de soluci\xF3n, manipulando los materiales, instrumentos y herramientas seg\xFAn sus funciones, considerando los requerimientos establecidos, y normas de seguridad. Usa unidades medida convencionales y verifica el funcionamiento de cada parte o etapa de la soluci\xF3n tecnol\xF3gica, detecta imprecisiones en las dimensiones, procedimiento s, error en la selecci\xF3n de materiales y realiza ajustes o cambios necesarios.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    186
+                  ],
+                  printedPages: [
+                    186
+                  ]
+                },
+                pdfPage: 186,
+                printedPage: 186
+              },
+              {
+                id: "DISE\xD1A_SOLUCIONES_TECNOLOGICAS_G2_04",
+                text: "Explica c\xF3mo construy\xF3 su soluci\xF3n tecnol\xF3gica, el conocimiento cient\xEDfico o las pr\xE1cticas locales aplicados, las dificultades en el dise\xF1o y proceso de implementaci\xF3n, y las mejoras realizadas para el funcionamiento de su alternativa de soluci\xF3n. Explica los efectos de la transformaci\xF3n de los materiales utilizados e infiere los efectos de la aplicaci\xF3n de la soluci\xF3n tecnol\xF3gica en el ambiente.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    186
+                  ],
+                  printedPages: [
+                    186
+                  ]
+                },
+                pdfPage: 186,
+                printedPage: 186
+              }
+            ],
+            "3": [
+              {
+                id: "DISE\xD1A_SOLUCIONES_TECNOLOGICAS_G3_01",
+                text: "Fundamenta el problema tecnol\xF3gico, identifica sus causas, as\xED como su alternativa de soluci\xF3n en base a conocimientos cient\xEDficos o pr\xE1cticas locales, los requerimientos que debe cumplir y los recursos disponibles para construirlo. Explica los posibles beneficios directos e indirectos usando informaci\xF3n confiable.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    187
+                  ],
+                  printedPages: [
+                    187
+                  ]
+                },
+                pdfPage: 187,
+                printedPage: 187
+              },
+              {
+                id: "DISE\xD1A_SOLUCIONES_TECNOLOGICAS_G3_02",
+                text: "Representa gr\xE1ficamente su alternativa de soluci\xF3n con dibujos estructurados y textos, describiendo sus partes o etapas, la secuencia de pasos y caracter\xEDsticas de forma, estructura, funci\xF3n y propone maneras de probar el funcionamiento de la soluci\xF3n tecnol\xF3gica. En base a fuentes de informaci\xF3n confiable, justifica la selecci\xF3n de los materiales por sus caracter\xEDsticas f\xEDsicas y qu\xEDmicas y herramientas por su funcionamiento, incluye los recursos a utilizar, posibles costos y establece un cronograma de trabajo.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    187
+                  ],
+                  printedPages: [
+                    187
+                  ]
+                },
+                pdfPage: 187,
+                printedPage: 187
+              },
+              {
+                id: "DISE\xD1A_SOLUCIONES_TECNOLOGICAS_G3_03",
+                text: "Lleva a cabo su alternativa de soluci\xF3n, manipulando los materiales, instrumentos y herramientas seg\xFAn sus funciones con cierto grado de precisi\xF3n, considerando los requerimientos establecidos y normas de seguridad. Usa unidades de medida convencionales y verifica el rango de funcionamiento de cada parte o etapa de la soluci\xF3n tecnol\xF3gica, detecta imprecisiones en las dimensiones, procedimientos, error en la selecci\xF3n de materiales y realiza ajustes o cambios necesarios.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    187
+                  ],
+                  printedPages: [
+                    187
+                  ]
+                },
+                pdfPage: 187,
+                printedPage: 187
+              },
+              {
+                id: "DISE\xD1A_SOLUCIONES_TECNOLOGICAS_G3_04",
+                text: "Realiza pruebas repetitivas para verificar el rango de funcionamiento de la soluci\xF3n tecnol\xF3gica y menciona las variables que influyen en su funcionamiento, explica c\xF3mo construy\xF3 su soluci\xF3n tecnol\xF3gica, el conocimiento cient\xEDfico o las pr\xE1cticas locales aplicadas, las dificultades en el dise\xF1o y en el proceso de implementaci\xF3n, fundamenta las mejoras realizadas y explica los efectos de la transformaci\xF3n de los materiales utilizados, as\xED como de la aplicaci\xF3n de la soluci\xF3n tecnol\xF3gica en el \xE1mbito social y ambiental.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    187,
+                    188
+                  ],
+                  printedPages: [
+                    187,
+                    188
+                  ]
+                },
+                pdfPage: 187,
+                printedPage: 187
+              }
+            ],
+            "4": [
+              {
+                id: "DISE\xD1A_SOLUCIONES_TECNOLOGICAS_G4_01",
+                text: "Fundamenta e l problema tecnol\xF3gico, identifica sus causas, as\xED como su alternativa de soluci\xF3n en base a conocimientos cient\xEDficos o pr\xE1cticas locales, los requerimientos que debe cumplir y los recursos disponibles para construirlo. Explica los posibles beneficios directos e indirectos usando informaci\xF3n confiable.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    187
+                  ],
+                  printedPages: [
+                    187
+                  ]
+                },
+                pdfPage: 187,
+                printedPage: 187
+              },
+              {
+                id: "DISE\xD1A_SOLUCIONES_TECNOLOGICAS_G4_02",
+                text: "Representa su alternativa de soluci\xF3n a escala, incluyendo vistas y perspectivas o diagramas de flujo, describe sus partes o etapas, la secuencia de pasos, selecciona materiales por sus propiedades f\xEDsicas y qu\xEDmicas y herramientas por su funcionamiento. En base a fuentes de informaci\xF3n confiable, establece caracter\xEDsticas de forma, estructura y funci\xF3n de la alternativa de soluci\xF3n, estima la incertidumbre en sus mediciones y propone maneras de probar su funcionamiento, incluye los recursos a utilizar, los posibles costos y establece un cronograma de trabajo.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    187
+                  ],
+                  printedPages: [
+                    187
+                  ]
+                },
+                pdfPage: 187,
+                printedPage: 187
+              },
+              {
+                id: "DISE\xD1A_SOLUCIONES_TECNOLOGICAS_G4_03",
+                text: "Lleva a cabo su alternativa de soluci\xF3n, manipulando los materiales, instrumentos y herramientas seg\xFAn sus funciones con cierto grado de precisi\xF3n, considerando los requerimientos establecidos y normas de seguridad. Usa unidades de medida convencionales y verifica el rango de funcionamiento de cada parte o etapa de la soluci\xF3n tecnol\xF3gica, detecta imprecisiones en las dimensiones, procedimientos, error en la selecci\xF3n de materiales y realiza ajustes o cambios necesarios.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    187
+                  ],
+                  printedPages: [
+                    187
+                  ]
+                },
+                pdfPage: 187,
+                printedPage: 187
+              },
+              {
+                id: "DISE\xD1A_SOLUCIONES_TECNOLOGICAS_G4_04",
+                text: "Realiza pruebas repetitivas para verificar el rango de funcionamiento de la soluci\xF3n tecnol\xF3gica y menciona las variables que influyen en su funcionamiento, explica c\xF3mo la construy\xF3, el conocimiento cient\xEDfico o las pr\xE1cticas locales aplicadas, las dificultades en el dise\xF1o y en el proceso de implementaci\xF3n, fundamenta las mejoras realizadas y explica los efectos de la transformaci\xF3n de los materiales utilizados e infiere los efectos de la aplicaci\xF3n de la soluci\xF3n tecnol\xF3gica en el \xE1mbito social, ambiental y \xE9tico, propone estrategias para reducir posibles impactos y propone un plan de mejora para incrementar su eficiencia.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    187,
+                    188
+                  ],
+                  printedPages: [
+                    187,
+                    188
+                  ]
+                },
+                pdfPage: 187,
+                printedPage: 187
+              }
+            ],
+            "5": [
+              {
+                id: "DISE\xD1A_SOLUCIONES_TECNOLOGICAS_G5_01",
+                text: "Explica el alcance del problema tecnol\xF3gico identificado, determina la interrelaci\xF3n de los factores involucrados en el problema, justifica su alternativa de soluci\xF3n en base a conocimientos cient\xEDficos, los requerimientos que debe cumplir y los posibles beneficios directos e indirectos, en comparaci\xF3n con soluciones tecnol\xF3gicas similares.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    189
+                  ],
+                  printedPages: [
+                    189
+                  ]
+                },
+                pdfPage: 189,
+                printedPage: 189
+              },
+              {
+                id: "DISE\xD1A_SOLUCIONES_TECNOLOGICAS_G5_02",
+                text: "Representa gr\xE1ficamente su alternativa de soluci\xF3n a escala, incluyendo vistas y perspectivas o diagramas de flujo, describe sus partes o etapas, la secuencia de pasos, selecciona materiales por sus propiedades f\xEDsicas y qu\xEDmicas y herramientas por su funcionamiento. En base a fuentes de informaci\xF3n confiable, establece caracter\xEDsticas de forma, estructura y funci\xF3n de la alternativa de soluci\xF3n, estima la incertidumbre en sus mediciones y propone maneras de probar su funcionamiento, incluye los recursos a utilizar, los posibles costos y establece un cronograma de trabajo.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    189
+                  ],
+                  printedPages: [
+                    189
+                  ]
+                },
+                pdfPage: 189,
+                printedPage: 189
+              },
+              {
+                id: "DISE\xD1A_SOLUCIONES_TECNOLOGICAS_G5_03",
+                text: "Lleva a cabo su alternativa de soluci\xF3n, manipulando los materiales, instrumentos y herramientas seg\xFAn sus funciones con cierto grado de precisi\xF3n, considerando los requerimientos establecidos y normas de seguridad. Usa un idades de medida convencionales y verifica el rango de funcionamiento de cada parte o etapa de la soluci\xF3n tecnol\xF3gica, detecta imprecisiones en las dimensiones, procedimientos, error en la selecci\xF3n de materiales y realiza ajustes o cambios necesarios. Elabora estrategias para medir la eficiencia y confiabilidad.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    189
+                  ],
+                  printedPages: [
+                    189
+                  ]
+                },
+                pdfPage: 189,
+                printedPage: 189
+              },
+              {
+                id: "DISE\xD1A_SOLUCIONES_TECNOLOGICAS_G5_04",
+                text: "Realiza pruebas repetitivas para verificar el rango de funcionamiento de la soluci\xF3n tecnol\xF3gica y menciona las variables que influyen en su funcionamiento, explica c\xF3mo la construy\xF3, el conoci miento cient\xEDfico o las pr\xE1cticas locales aplicadas, las dificultades en el dise\xF1o y en el proceso de implementaci\xF3n, fundamenta las mejoras realizadas y explica los efectos de la transformaci\xF3n de los materiales utilizados e infiere los efectos de la aplicaci\xF3n de la soluci\xF3n tecnol\xF3gica en el \xE1mbito social, ambiental y \xE9tico, propone estrategias para reducir posibles impactos y propone un plan de mejora para incrementar su eficiencia.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    189
+                  ],
+                  printedPages: [
+                    189
+                  ]
+                },
+                pdfPage: 189,
+                printedPage: 189
+              }
+            ]
           },
           sourceRef: {
-            document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU, 2016 (R.M. N.\xB0 649-2016-MINEDU)",
+            document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
             pdfPages: [
-              177,
-              178,
-              179,
-              180,
-              181,
-              182,
-              183,
               184,
               185,
               186,
               187,
               188,
-              189,
-              190,
-              191,
-              192,
-              193,
-              194
+              189
+            ],
+            printedPages: [
+              184,
+              185,
+              186,
+              187,
+              188,
+              189
             ]
           },
-          verificationStatus: "label-extracted-pending-visual-audit",
-          extractionNotes: "Nombre normalizado en primera pasada OCR; capacidades, est\xE1ndares y desempe\xF1os pendientes de transcripci\xF3n y cotejo visual."
+          verificationStatus: "extracted-from-draft-pdf-text-layer-pending-final-rm649-audit",
+          extractionNotes: "Extra\xEDdo de capa de texto digital del Documento de trabajo (217 pp.)."
         },
         {
           id: "GESTIONA_PROYECTOS_EMPRENDIMIENTO",
@@ -49153,32 +60766,577 @@ var init_catalog2 = __esm({
             4,
             5
           ],
-          capacities: [],
+          capacities: [
+            {
+              id: "GESTIONA_PROYECTOS_EMPRENDIMIENTO_CAP_01",
+              name: "Crea propuestas de valor",
+              description: "Genera alternativas de soluci\xF3n creativas e innovadoras a trav\xE9s de un bien o servicio que resuelva una necesidad no satisfecha o un problema social que investiga en su entorno; eval\xFAa la pertinencia de sus alternativas de soluci\xF3n validando sus ideas con las personas que busca beneficiar o impactar, y la viabilidad de las alternativas de soluci\xF3n en base a criterios para seleccionar una de ellas y dise\xF1a una estrategia que le permita poner en marcha su idea definiendo objetivos y metas y dimensionando los recursos y tareas.",
+              sourceRef: {
+                document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                pdfPages: [
+                  194
+                ],
+                printedPages: [
+                  194
+                ]
+              }
+            },
+            {
+              id: "GESTIONA_PROYECTOS_EMPRENDIMIENTO_CAP_02",
+              name: "Aplica habilidades t\xE9cnicas",
+              description: "Es operar herramientas, m\xE1quinas o programas de software, y desarrollar m\xE9todos y estrategias para ejecutar los procesos de producci\xF3n de un bien o la prestaci\xF3n de un servicio aplicando principios t\xE9cnicos; implica seleccionar o combinar aquellas herramientas, m\xE9todos o t\xE9cnicas en funci\xF3n de requerimientos espec\xEDficos aplicando criterios de calidad y eficiencia.",
+              sourceRef: {
+                document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                pdfPages: [
+                  194
+                ],
+                printedPages: [
+                  194
+                ]
+              }
+            },
+            {
+              id: "GESTIONA_PROYECTOS_EMPRENDIMIENTO_CAP_03",
+              name: "Trabaja cooperativamente para lograr objetivos y metas",
+              description: "Es integrar esfuerzos individuales para el logro de un objetivo en com\xFAn, organizar el trabajo en equipo en funci\xF3n de las habilidades diferentes que puede aportar cada miembro, asumir con responsabilidad su rol y las tareas que implica desempe\xF1\xE1ndose con eficacia y eficiencia. Es tambi\xE9n reflexionar sobre su experiencia de trabajo y la de los miembros del equipo para generar un clima favorable, mostrando tolerancia a la frustraci\xF3n, aceptando distintos puntos de vista y consensuando ideas.",
+              sourceRef: {
+                document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                pdfPages: [
+                  194
+                ],
+                printedPages: [
+                  194
+                ]
+              }
+            },
+            {
+              id: "GESTIONA_PROYECTOS_EMPRENDIMIENTO_CAP_04",
+              name: "Eval\xFAa los resultados del proyecto de emprendimiento",
+              description: "Es determinar en qu\xE9 medida los resultados parciales o finales generaron los cambios esperados en la atenci\xF3n del problema o necesidad identificada; emplea la informaci\xF3n para tomar decisiones e incorporar mejoras al dise\xF1o del proyecto. Es adem\xE1s analizar los posibles impactos en el ambiente y la sociedad, y formular estrategias que permitan la sostenibilidad del proyecto en el tiempo.",
+              sourceRef: {
+                document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                pdfPages: [
+                  194
+                ],
+                printedPages: [
+                  194
+                ]
+              }
+            }
+          ],
           standardsByCycle: {
-            VI: null,
-            VII: null
+            VI: {
+              description: "Gestiona proyectos de emprendimiento econ\xF3mico o social cuando se cuestiona sobre una situaci\xF3n que afecta a un grupo de usuarios y explora sus necesidades y expectativas para crear una alternativa de soluci\xF3n viable y reconoce aspectos \xE9ticos y culturales as\xED como los posibles resultados sociales y ambientales que implica. Implementa sus ideas empleando habilidades t\xE9cnicas, anticipa las acciones y recursos que necesitar\xE1 y trabaja cooperativamente cumpliendo sus roles y responsabilidades individuales para el logro de una meta com\xFAn, propone actividades y facilita a la iniciativa y perseverancia colectiva. Eval\xFAa el logro de resultados parciales relacionando la cantidad de insumos empleados con los beneficios sociales y ambientales generados; realiza mejoras considerando adem\xE1s las opiniones de los usuarios y las lecciones aprendidas.",
+              sourceRef: {
+                document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                pdfPages: [
+                  195
+                ],
+                printedPages: [
+                  195
+                ]
+              },
+              verificationStatus: "extracted-from-pdf-text-layer-draft-documento-de-trabajo"
+            },
+            VII: {
+              description: "Gestiona proyectos de emprendimiento e con\xF3mico o social cuando integra activamente informaci\xF3n sobre una situaci\xF3n que afecta a un grupo de usuarios, genera explicaciones y define patrones sobre sus necesidades y expectativas para crear una alternativa de soluci\xF3n viable que considera aspectos \xE9ticos y culturales y redefine sus ideas para generar resultados sociales y ambientales positivos. Implementa sus ideas combinando habilidades t\xE9cnicas, proyecta en funci\xF3n a escenarios las acciones y recursos que necesitar\xE1 y trabaja cooperativamente rec ombinado sus roles y responsabilidades individuales para el logro de una meta com\xFAn, coordina actividades y colabora a la iniciativa y perseverancia colectiva resolviendo los conflictos a trav\xE9s de m\xE9todos constructivos. Eval\xFAa los procesos y resultados parciales, analizando el equilibrio entre inversi\xF3n y beneficio, la satisfacci\xF3n de usuarios, y los beneficios sociales y ambientales generados. Incorpora mejoras en el proyecto para aumentar la calidad del producto o servicio y la eficiencia de procesos.",
+              sourceRef: {
+                document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                pdfPages: [
+                  195
+                ],
+                printedPages: [
+                  195
+                ]
+              },
+              verificationStatus: "extracted-from-pdf-text-layer-draft-documento-de-trabajo"
+            }
           },
           performancesByGrade: {
-            "1": null,
-            "2": null,
-            "3": null,
-            "4": null,
-            "5": null
+            "1": [
+              {
+                id: "GESTIONA_PROYECTOS_EMPRENDIMIENTO_G1_01",
+                text: "Explora en equipo una situaci\xF3n de su entorno mediante la observaci\xF3n y entrevistas individuales e identifica una necesidad o problema que le interesa mejorar o resolver y delimita un grupo de usuarios que se ve afectado por ello.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    196
+                  ],
+                  printedPages: [
+                    196
+                  ]
+                },
+                pdfPage: 196,
+                printedPage: 196
+              },
+              {
+                id: "GESTIONA_PROYECTOS_EMPRENDIMIENTO_G1_02",
+                text: "Imagina alternativas de soluci\xF3n creativas y las representa a trav\xE9s de prototipos, elige una en funci\xF3n de su viabilidad y potencial de resultados sociales y ambientales, y reconoce implicancias \xE9ticas y sociales.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    196
+                  ],
+                  printedPages: [
+                    196
+                  ]
+                },
+                pdfPage: 196,
+                printedPage: 196
+              },
+              {
+                id: "GESTIONA_PROYECTOS_EMPRENDIMIENTO_G1_03",
+                text: "Selecciona los materiales necesarios y reflexiona sobre las actividades que debe ejecutar para para elaborar la propuesta de valor considerando alternativas de soluci\xF3n ante situaciones imprevistas.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    196
+                  ],
+                  printedPages: [
+                    196
+                  ]
+                },
+                pdfPage: 196,
+                printedPage: 196
+              },
+              {
+                id: "GESTIONA_PROYECTOS_EMPRENDIMIENTO_G1_04",
+                text: "Emplea hab ilidades t\xE9cnicas para producir un bien o brindar servicios siendo responsable con el ambiente y aplicando normas de seguridad en el trabajo.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    196
+                  ],
+                  printedPages: [
+                    196
+                  ]
+                },
+                pdfPage: 196,
+                printedPage: 196
+              },
+              {
+                id: "GESTIONA_PROYECTOS_EMPRENDIMIENTO_G1_05",
+                text: "Propone actividades que debe realizar el equipo explicando sus puntos de vista y definiendo los roles asociados a sus propuestas, promueve el entusiasmo por lograr el objetivo com\xFAn y cumple con responsabilidad las tareas asignadas a su rol.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    196
+                  ],
+                  printedPages: [
+                    196
+                  ]
+                },
+                pdfPage: 196,
+                printedPage: 196
+              },
+              {
+                id: "GESTIONA_PROYECTOS_EMPRENDIMIENTO_G1_06",
+                text: "Formula preguntas para recoger informaci\xF3n que le permitan evaluar los procesos y resultados de su proyecto; organiza la informaci\xF3n que recoge para relacionar la cantidad de insumos empleados con los beneficios sociales y ambientales generados e incluye mejoras considerando las opiniones de los usuarios y las lecciones aprendidas.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    196
+                  ],
+                  printedPages: [
+                    196
+                  ]
+                },
+                pdfPage: 196,
+                printedPage: 196
+              }
+            ],
+            "2": [
+              {
+                id: "GESTIONA_PROYECTOS_EMPRENDIMIENTO_G2_01",
+                text: "Explora en equipo una necesidad o problema de su entorno que le interesa mejorar o resolver, indaga sobre los posibles factores que originan la situaci\xF3n mediante entrevistas individuales, y delimita un grupo de usuarios que se ve afectado por ello.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    196
+                  ],
+                  printedPages: [
+                    196
+                  ]
+                },
+                pdfPage: 196,
+                printedPage: 196
+              },
+              {
+                id: "GESTIONA_PROYECTOS_EMPRENDIMIENTO_G2_02",
+                text: "Imagina alternativas de soluci\xF3n creativas y las representa a trav\xE9s de prototipos, elige una en funci\xF3n de su viabilidad y potencial de resultados sociales y ambientales, y reconoce sus implicancias \xE9ticas y sociales.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    196
+                  ],
+                  printedPages: [
+                    196
+                  ]
+                },
+                pdfPage: 196,
+                printedPage: 196
+              },
+              {
+                id: "GESTIONA_PROYECTOS_EMPRENDIMIENTO_G2_03",
+                text: "Selecciona los materiales necesarios y reflexiona sobre las actividades que debe ejecutar para para elaborar la propuesta de valor considerando alternativas de soluci\xF3n ante situaciones imprevistas.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    196
+                  ],
+                  printedPages: [
+                    196
+                  ]
+                },
+                pdfPage: 196,
+                printedPage: 196
+              },
+              {
+                id: "GESTIONA_PROYECTOS_EMPRENDIMIENTO_G2_04",
+                text: "Emplea habilidades t\xE9cnicas para producir un bien o brindar servicios siendo responsable con el ambiente y aplicando normas de seguridad en el trabajo.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    196
+                  ],
+                  printedPages: [
+                    196
+                  ]
+                },
+                pdfPage: 196,
+                printedPage: 196
+              },
+              {
+                id: "GESTIONA_PROYECTOS_EMPRENDIMIENTO_G2_05",
+                text: "Propone actividades que d ebe realizar el equipo explicando c\xF3mo integra distintos puntos de vista y definiendo los roles asociados a sus propuestas; promueve el entusiasmo por lograr el objetivo com\xFAn y cumple con responsabilidad las tareas asignadas a su rol.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    196
+                  ],
+                  printedPages: [
+                    196
+                  ]
+                },
+                pdfPage: 196,
+                printedPage: 196
+              },
+              {
+                id: "GESTIONA_PROYECTOS_EMPRENDIMIENTO_G2_06",
+                text: "Formula preguntas p ara recoger informaci\xF3n que le permitan evaluar los procesos y resultados de su proyecto; organiza la informaci\xF3n que recoge para relacionar la cantidad de insumos empleados con los beneficios sociales y ambientales generados e incluye mejoras consider ando las opiniones de los usuarios y las lecciones aprendidas.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    196
+                  ],
+                  printedPages: [
+                    196
+                  ]
+                },
+                pdfPage: 196,
+                printedPage: 196
+              }
+            ],
+            "3": [
+              {
+                id: "GESTIONA_PROYECTOS_EMPRENDIMIENTO_G3_01",
+                text: "Selecciona en equipo una necesidad o problema de su entorno que le interesa mejorar o resolver, establece relaciones entre los factores que las originan empleando informaci\xF3n recogida mediante entrevistas grupales; y define un grupo de usuarios que se ve afectado por ello usando muestreo simple.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    197
+                  ],
+                  printedPages: [
+                    197
+                  ]
+                },
+                pdfPage: 197,
+                printedPage: 197
+              },
+              {
+                id: "GESTIONA_PROYECTOS_EMPRENDIMIENTO_G3_02",
+                text: "Dise\xF1a alternativas de soluci\xF3n, creativas e innovadoras que representa a trav\xE9s de prototipos y las cuestiona en funci\xF3n de la relaci\xF3n inversi\xF3n \u2013 beneficio e integrando comentarios de posibles usuarios; explica sus implicancias \xE9ticas y sociales,",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    197
+                  ],
+                  printedPages: [
+                    197
+                  ]
+                },
+                pdfPage: 197,
+                printedPage: 197
+              },
+              {
+                id: "GESTIONA_PROYECTOS_EMPRENDIMIENTO_G3_03",
+                text: "Determina los insumos y materiales que requiere para elaborar la propuesta de valor y programa las actividades que debe ejecutar para elaborar la propuesta de valor, integrando alternativas de soluci\xF3n ante escenarios complejos o situaciones imprevistas.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    197
+                  ],
+                  printedPages: [
+                    197
+                  ]
+                },
+                pdfPage: 197,
+                printedPage: 197
+              },
+              {
+                id: "GESTIONA_PROYECTOS_EMPRENDIMIENTO_G3_04",
+                text: "Selecciona las habilidades t\xE9cnicas m\xE1s pertinentes para producir un bien o brindar servicios siendo responsable con el ambiente y aplicando normas de seguridad en el trabajo.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    197
+                  ],
+                  printedPages: [
+                    197
+                  ]
+                },
+                pdfPage: 197,
+                printedPage: 197
+              },
+              {
+                id: "GESTIONA_PROYECTOS_EMPRENDIMIENTO_G3_05",
+                text: "Coordina la planificaci\xF3n de las actividades de su equipo influyendo sobre los miembros del equipo sin presionarlos; asume con responsabilidad su rol y colabora con las tareas de sus compa\xF1eros compartiendo informaci\xF3n, estrategias y recursos para el logro del objetivo com\xFAn.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    197
+                  ],
+                  printedPages: [
+                    197
+                  ]
+                },
+                pdfPage: 197,
+                printedPage: 197
+              },
+              {
+                id: "GESTIONA_PROYECTOS_EMPRENDIMIENTO_G3_06",
+                text: "Propone indicadores y elabora instrumentos de recojo de informaci\xF3n que le permitan evaluar los procesos y resultados de su proyecto; analiza la informaci\xF3n que recoge para cuantificar la relaci\xF3n entre inversi\xF3n y beneficio e incorpora mejoras para aumentar la calidad del producto o servicio y la eficiencia de procesos.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    197
+                  ],
+                  printedPages: [
+                    197
+                  ]
+                },
+                pdfPage: 197,
+                printedPage: 197
+              }
+            ],
+            "4": [
+              {
+                id: "GESTIONA_PROYECTOS_EMPRENDIMIENTO_G4_01",
+                text: "Investiga en equipo una necesidad o problema de su entorno que le interesa mejorar o resolver, genera conclusiones sobre los factores que las originan integrando informaci\xF3n recogida de entrevistas grupales y fuentes estad\xEDsticas y te\xF3ricas; y estructura un grupo de usuarios que se ve afectado por ello usando muestreo estratificado.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    197
+                  ],
+                  printedPages: [
+                    197
+                  ]
+                },
+                pdfPage: 197,
+                printedPage: 197
+              },
+              {
+                id: "GESTIONA_PROYECTOS_EMPRENDIMIENTO_G4_02",
+                text: "Dise\xF1a alternativas de soluci\xF3n, creativas e innovadoras, elige y redefine una de estas integrando comentarios de posibles usuarios y optimizando la relaci\xF3n inversi\xF3n- beneficio y maximi zando los resultados sociales y ambientales; y explica sus implicancias \xE9ticas y sociales.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    197
+                  ],
+                  printedPages: [
+                    197
+                  ]
+                },
+                pdfPage: 197,
+                printedPage: 197
+              },
+              {
+                id: "GESTIONA_PROYECTOS_EMPRENDIMIENTO_G4_03",
+                text: "Administra los insumos y materiales que requiere para elaborar la propuesta de valor y programa las actividades que debe ejecutar para elaborar la propuesta de valo r, integrando alternativas de soluci\xF3n ante escenarios complejos o situaciones imprevistas.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    197
+                  ],
+                  printedPages: [
+                    197
+                  ]
+                },
+                pdfPage: 197,
+                printedPage: 197
+              },
+              {
+                id: "GESTIONA_PROYECTOS_EMPRENDIMIENTO_G4_04",
+                text: "Combina las habilidades t\xE9cnicas m\xE1s pertinentes para producir un bien o brindar servicios siendo responsable con el ambiente y aplicando normas de seguridad en el trabajo.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    197
+                  ],
+                  printedPages: [
+                    197
+                  ]
+                },
+                pdfPage: 197,
+                printedPage: 197
+              },
+              {
+                id: "GESTIONA_PROYECTOS_EMPRENDIMIENTO_G4_05",
+                text: "Coordina las actividades de su equipo consiguiendo que las personas se pongan de acuerdo en sus prioridades y objetivos; gu\xEDa el desempe\xF1o de sus compa\xF1eros, asumiendo con responsabilidad distintos roles dentro del equipo y propone alternativas de soluci\xF3n a posibles conflictos.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    197
+                  ],
+                  printedPages: [
+                    197
+                  ]
+                },
+                pdfPage: 197,
+                printedPage: 197
+              },
+              {
+                id: "GESTIONA_PROYECTOS_EMPRENDIMIENTO_G4_06",
+                text: "Establece indicadores y elabora instrumentos de recojo de informaci\xF3n que le permitan evaluar los procesos y resultados de su proyecto; sistematiza la informaci\xF3n que recoge, analiza el equilibrio entre inversi\xF3n y beneficio, la satisfacci\xF3n de usuarios, y los beneficios sociales y ambientales generados; incorporando mejoras para aumentar la calidad del producto o servicio y la eficiencia de los procesos.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    197,
+                    198
+                  ],
+                  printedPages: [
+                    197,
+                    198
+                  ]
+                },
+                pdfPage: 197,
+                printedPage: 197
+              }
+            ],
+            "5": [
+              {
+                id: "GESTIONA_PROYECTOS_EMPRENDIMIENTO_G5_01",
+                text: "Investiga en equipo una necesidad o problema de su entorno que le interesa mejorar o resolver, reconoce patrones entre los factores que originan la necesidad o problema identificado, integrando informaci\xF3n recogida en entrevistas grupales y fuentes estad\xEDsticas y te\xF3ricas; a partir de esto estructura un grupo de usuarios que se ve afectado por ello usando muestreo estratificado.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    199
+                  ],
+                  printedPages: [
+                    199
+                  ]
+                },
+                pdfPage: 199,
+                printedPage: 199
+              },
+              {
+                id: "GESTIONA_PROYECTOS_EMPRENDIMIENTO_G5_02",
+                text: "Dise\xF1a alternativas de soluciones creativas e innovadoras, las representa a trav\xE9s de prototipos y las redefine integrando comentarios de posibles usuarios y optimizando la relaci\xF3n inversi\xF3n \u2013 beneficio y la maximizaci\xF3n de resultados sociales y ambientales; considerando aspectos \xE9ticos y sociales",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    199
+                  ],
+                  printedPages: [
+                    199
+                  ]
+                },
+                pdfPage: 199,
+                printedPage: 199
+              },
+              {
+                id: "GESTIONA_PROYECTOS_EMPRENDIMIENTO_G5_03",
+                text: "Administra los insumos y materiales que requiere para elaborar la propuesta de valor y programa las actividades que debe ejecutar para elaborar la propuesta de valor, integrando alternativas de soluci\xF3n ante escenarios complejos o situaciones imprevistas.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    199
+                  ],
+                  printedPages: [
+                    199
+                  ]
+                },
+                pdfPage: 199,
+                printedPage: 199
+              },
+              {
+                id: "GESTIONA_PROYECTOS_EMPRENDIMIENTO_G5_04",
+                text: "Combina las habilidades t\xE9cnicas m\xE1s pertinentes para producir un bien o brindar servicios siendo responsable con el ambiente y aplicando normas de seguridad en el trabajo.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    199
+                  ],
+                  printedPages: [
+                    199
+                  ]
+                },
+                pdfPage: 199,
+                printedPage: 199
+              },
+              {
+                id: "GESTIONA_PROYECTOS_EMPRENDIMIENTO_G5_05",
+                text: "Coordina las actividades de su equipo consiguiendo que las personas se pongan de acuerdo en sus prioridades y objetivos; acompa\xF1a y potencia el desempe\xF1o de sus compa\xF1eros, asumiendo con responsabilidad distintos roles dentro del equipo y propone alternativas de soluci\xF3n a conflictos inesperados.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    199
+                  ],
+                  printedPages: [
+                    199
+                  ]
+                },
+                pdfPage: 199,
+                printedPage: 199
+              },
+              {
+                id: "GESTIONA_PROYECTOS_EMPRENDIMIENTO_G5_06",
+                text: "Establece indicadores y elabora instrumentos de recojo de informaci\xF3n que le permitan evaluar los procesos y resultados de su proyecto; sistematiza la informaci\xF3n que recoge y analiza el equilibrio entre inversi\xF3n y beneficio, la satisfacci\xF3n de usuarios, y los beneficios sociales y ambientales generados e incorpora mejoras para aumentar la sostenibilidad de su proyecto en el tiempo.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    199
+                  ],
+                  printedPages: [
+                    199
+                  ]
+                },
+                pdfPage: 199,
+                printedPage: 199
+              }
+            ]
           },
           sourceRef: {
-            document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU, 2016 (R.M. N.\xB0 649-2016-MINEDU)",
+            document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
             pdfPages: [
+              194,
               195,
               196,
               197,
               198,
-              199,
-              200,
-              201
+              199
+            ],
+            printedPages: [
+              194,
+              195,
+              196,
+              197,
+              198,
+              199
             ]
           },
-          verificationStatus: "label-extracted-pending-visual-audit",
-          extractionNotes: "Nombre normalizado en primera pasada OCR; capacidades, est\xE1ndares y desempe\xF1os pendientes de transcripci\xF3n y cotejo visual."
+          verificationStatus: "extracted-from-draft-pdf-text-layer-pending-final-rm649-audit",
+          extractionNotes: "Extra\xEDdo de capa de texto digital del Documento de trabajo (217 pp.). Observaciones de fuente: Las dos \xFAltimas l\xEDneas del \xFAltimo desempe\xF1o de 4.\xBA grado contin\xFAan en p. 198."
         },
         {
           id: "CONSTRUYE_IDENTIDAD_PERSONA_HUMANA",
@@ -49206,24 +61364,16 @@ var init_catalog2 = __esm({
             "5": null
           },
           sourceRef: {
-            document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU, 2016 (R.M. N.\xB0 649-2016-MINEDU)",
+            document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
             pdfPages: [
-              202,
-              203,
-              204,
-              205,
-              206,
-              207,
-              208,
-              209,
-              210,
-              211,
-              212,
-              213
+              200
+            ],
+            printedPages: [
+              200
             ]
           },
-          verificationStatus: "label-extracted-pending-visual-audit",
-          extractionNotes: "Nombre normalizado en primera pasada OCR; capacidades, est\xE1ndares y desempe\xF1os pendientes de transcripci\xF3n y cotejo visual."
+          verificationStatus: "pending-ondec-adjustment-no-tables-in-source-pdf",
+          extractionNotes: 'En p. 200 del Documento de trabajo adjunto el \xE1rea indica literalmente "EN PROCESO DE AJUSTE POR LA ONDEC" y cita la Ley N.\xB0 29635 de Libertad Religiosa sobre exoneraci\xF3n. No se incluyen capacidades, est\xE1ndares ni desempe\xF1os; no se invent\xF3 contenido.'
         },
         {
           id: "ASUME_EXPERIENCIA_ENCUENTRO_DIOS",
@@ -49251,24 +61401,16 @@ var init_catalog2 = __esm({
             "5": null
           },
           sourceRef: {
-            document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU, 2016 (R.M. N.\xB0 649-2016-MINEDU)",
+            document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
             pdfPages: [
-              202,
-              203,
-              204,
-              205,
-              206,
-              207,
-              208,
-              209,
-              210,
-              211,
-              212,
-              213
+              200
+            ],
+            printedPages: [
+              200
             ]
           },
-          verificationStatus: "label-extracted-pending-visual-audit",
-          extractionNotes: "Nombre normalizado en primera pasada OCR; capacidades, est\xE1ndares y desempe\xF1os pendientes de transcripci\xF3n y cotejo visual."
+          verificationStatus: "pending-ondec-adjustment-no-tables-in-source-pdf",
+          extractionNotes: 'En p. 200 del Documento de trabajo adjunto el \xE1rea indica literalmente "EN PROCESO DE AJUSTE POR LA ONDEC" y cita la Ley N.\xB0 29635 de Libertad Religiosa sobre exoneraci\xF3n. No se incluyen capacidades, est\xE1ndares ni desempe\xF1os; no se invent\xF3 contenido.'
         }
       ],
       transversalCompetencies: [
@@ -49285,30 +61427,196 @@ var init_catalog2 = __esm({
             4,
             5
           ],
-          capacities: [],
+          capacities: [
+            {
+              id: "SE_DESENVUELVE_ENTORNOS_VIRTUALES_TIC_CAP_01",
+              name: "Personaliza entornos virtuales",
+              description: "Consiste en adecuar la apariencia y funcionalidad de los entornos virtuales de acuerdo con las actividades, valores, cultura y personalidad.",
+              sourceRef: {
+                document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                pdfPages: [
+                  205
+                ],
+                printedPages: [
+                  205
+                ]
+              }
+            },
+            {
+              id: "SE_DESENVUELVE_ENTORNOS_VIRTUALES_TIC_CAP_02",
+              name: "Gestiona informaci\xF3n del entorno virtual",
+              description: "Consiste en organizar y sistematizar la informaci\xF3n del entorno virtual de manera \xE9tica y pertinente tomando en cuenta sus tipos y niveles as\xED como la relevancia para sus actividades.",
+              sourceRef: {
+                document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                pdfPages: [
+                  205
+                ],
+                printedPages: [
+                  205
+                ]
+              }
+            },
+            {
+              id: "SE_DESENVUELVE_ENTORNOS_VIRTUALES_TIC_CAP_03",
+              name: "Interact\xFAa en entornos virtuales",
+              description: "Consiste en organizar e interpretar las interacciones con otros para realizar actividades en conjunto y construir v\xEDnculos coherentes seg\xFAn la edad, valores y contexto socio-cultural.",
+              sourceRef: {
+                document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                pdfPages: [
+                  205
+                ],
+                printedPages: [
+                  205
+                ]
+              }
+            },
+            {
+              id: "SE_DESENVUELVE_ENTORNOS_VIRTUALES_TIC_CAP_04",
+              name: "Crea objetos virtuales en diversos formatos",
+              description: "Es construir materiales digitales con diversos prop\xF3sitos. Es el resultado de un proceso de mejoras sucesivas y retroalimentaci\xF3n desde el contexto escolar y en su vida cotidiana.",
+              sourceRef: {
+                document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                pdfPages: [
+                  205
+                ],
+                printedPages: [
+                  205
+                ]
+              }
+            }
+          ],
           standardsByCycle: {
-            VI: null,
-            VII: null
+            VI: {
+              description: "Se desenvuelve en los entornos virtuales cuando interpreta e integra en su entorno virtual personal, consolidado como manifestaci\xF3n de su identidad en la comunidad virtual, distintas actividades, valores, actitudes y conocimientos de otros contextos socio-culturales a partir de criterios de actuaci\xF3n desarrollados y seleccionados por \xE9l mismo.",
+              sourceRef: {
+                document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                pdfPages: [
+                  206
+                ],
+                printedPages: [
+                  206
+                ]
+              },
+              verificationStatus: "extracted-from-pdf-text-layer-draft-documento-de-trabajo"
+            },
+            VII: {
+              description: "Se desenvuelve en los entornos virtuales cuando representa, interact\xFAa e influye en otros entornos virtuales personales de contextos socio-culturales distintos de manera consciente y sistem\xE1tica, a partir de la integralidad de su identidad manifestada en su entorno virtual personal.",
+              sourceRef: {
+                document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                pdfPages: [
+                  206
+                ],
+                printedPages: [
+                  206
+                ]
+              },
+              verificationStatus: "extracted-from-pdf-text-layer-draft-documento-de-trabajo"
+            }
           },
           performancesByGrade: {
-            "1": null,
-            "2": null,
-            "3": null,
-            "4": null,
-            "5": null
-          },
-          sourceRef: {
-            document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU, 2016 (R.M. N.\xB0 649-2016-MINEDU)",
-            pdfPages: [
-              214,
-              215,
-              216,
-              217,
-              218,
-              219
+            "1": [
+              {
+                id: "SE_DESENVUELVE_ENTORNOS_VIRTUALES_TIC_G1_01",
+                text: "Practica actividades de investigaci\xF3n, colaboraci\xF3n y elaboraci\xF3n de materiales digitales con responsabilidad y eficiencia para expresar su originalidad",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    207
+                  ],
+                  printedPages: [
+                    207
+                  ]
+                },
+                pdfPage: 207,
+                printedPage: 207
+              }
+            ],
+            "2": [
+              {
+                id: "SE_DESENVUELVE_ENTORNOS_VIRTUALES_TIC_G2_01",
+                text: "Realiza actividades de investigaci\xF3n, colaboraci\xF3n y elaboraci\xF3n de materiales digitales a partir de su perfil personal asegurando su privacidad, seguridad y eficacia.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    207
+                  ],
+                  printedPages: [
+                    207
+                  ]
+                },
+                pdfPage: 207,
+                printedPage: 207
+              }
+            ],
+            "3": [
+              {
+                id: "SE_DESENVUELVE_ENTORNOS_VIRTUALES_TIC_G3_01",
+                text: "Asume roles y funciones diversas en actividades de investigaci\xF3n, colaboraci\xF3n y elaboraci\xF3n de materiales digitales en entornos virtuales para comprender y evaluar dichas actividades.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    208
+                  ],
+                  printedPages: [
+                    208
+                  ]
+                },
+                pdfPage: 208,
+                printedPage: 208
+              }
+            ],
+            "4": [
+              {
+                id: "SE_DESENVUELVE_ENTORNOS_VIRTUALES_TIC_G4_01",
+                text: "Gestiona actividades de investigaci\xF3n, de colaboraci\xF3n y elaboraci\xF3n de materiales digitales programando sus interacciones o generando modelos interactivos desde su perfil personal",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    208
+                  ],
+                  printedPages: [
+                    208
+                  ]
+                },
+                pdfPage: 208,
+                printedPage: 208
+              }
+            ],
+            "5": [
+              {
+                id: "SE_DESENVUELVE_ENTORNOS_VIRTUALES_TIC_G5_01",
+                text: "Integra sus procesos de aprendizaje, su vida cotidiana y contexto socio-cultural configurando los entornos virtuales en que participa para generar actividades complejas y comprensivas",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    208
+                  ],
+                  printedPages: [
+                    208
+                  ]
+                },
+                pdfPage: 208,
+                printedPage: 208
+              }
             ]
           },
-          verificationStatus: "label-extracted-pending-visual-audit",
+          sourceRef: {
+            document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+            pdfPages: [
+              205,
+              206,
+              207,
+              208
+            ],
+            printedPages: [
+              205,
+              206,
+              207,
+              208
+            ]
+          },
+          verificationStatus: "extracted-from-draft-pdf-text-layer-pending-final-rm649-audit",
+          extractionNotes: 'Extra\xEDdo de capa de texto digital del Documento de trabajo (217 pp.). Observaciones de fuente: En pp. 207\u2013208 la fuente impresa repite por error las 5 capacidades de "Indaga mediante m\xE9todos cient\xEDficos"; se conservaron las 4 capacidades oficiales de TIC tomadas de p. 205. En p. 204 el t\xEDtulo agrega por error "Ciencias Sociales". Versi\xF3n Documento de trabajo: cada grado presenta 1 desempe\xF1o sint\xE9tico (pp. 207\u2013208).',
           isTransversal: true
         },
         {
@@ -49324,156 +61632,819 @@ var init_catalog2 = __esm({
             4,
             5
           ],
-          capacities: [],
+          capacities: [
+            {
+              id: "GESTIONA_APRENDIZAJE_AUTONOMA_CAP_01",
+              name: "Define metas de aprendizaje",
+              description: "es darse cuenta y comprender aquello que se necesita aprender para resolver una tarea dada. Es reconocer los saberes, las habilidades y los recursos que est\xE1n a su alcance y si estas le permitir\xE1n lograr la tarea, para que a partir de esto pueda plantear metas viables.",
+              sourceRef: {
+                document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                pdfPages: [
+                  213
+                ],
+                printedPages: [
+                  213
+                ]
+              }
+            },
+            {
+              id: "GESTIONA_APRENDIZAJE_AUTONOMA_CAP_02",
+              name: "Organiza acciones estrat\xE9gicas para alcanzar sus metas",
+              description: "implica que debe pensar y proyectarse en c\xF3mo organizarse mirando el todo y las partes de su organizaci\xF3n y determinar hasta d\xF3nde debe llegar para ser eficiente, as\xED como establecer qu\xE9 hacer para fijar los mecanismos que le permitan alcanzar sus temas de aprendizaje",
+              sourceRef: {
+                document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                pdfPages: [
+                  213
+                ],
+                printedPages: [
+                  213
+                ]
+              }
+            },
+            {
+              id: "GESTIONA_APRENDIZAJE_AUTONOMA_CAP_03",
+              name: "Monitorea y ajusta su desempe\xF1o durante el proceso de aprendizaje",
+              description: "es hacer seguimiento de su propio grado de avance con relaci\xF3n a las metas de aprendizaje que se ha propuesto, mostrando confianza en s\xED mismo y capacidad para autorregularse. Eval\xFAa si las acciones seleccionadas y la planificaci\xF3n de las mismas son las m\xE1s pertinentes para alcanzar sus metas de aprendizaje. Implica la disposici\xF3n e iniciativa para hacer ajustes oportunos a sus acciones con el fin de lograr los resultados previstos.",
+              sourceRef: {
+                document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                pdfPages: [
+                  213
+                ],
+                printedPages: [
+                  213
+                ]
+              }
+            }
+          ],
           standardsByCycle: {
-            VI: null,
-            VII: null
+            VI: {
+              description: "Gestiona su aprendizaje de manera aut\xF3noma al darse cuenta lo que debe aprender al distinguir lo sencillo o complejo de una tarea, y por ende define metas personales respald\xE1ndose en sus potencialidades. Comp rende que debe organizarse lo m\xE1s espec\xEDfico posible y que lo planteado incluya las mejores estrategias, procedimientos, recursos que le permitan realizar una tarea en base a sus experiencias. Monitorea de manera permanente sus avances respecto a las met as de aprendizaje previamente establecidas al evaluar el proceso de realizaci\xF3n de la tarea y realiza ajustes considerando los aportes de otros grupos de trabajo mostrando disposici\xF3n a los posibles cambios.",
+              sourceRef: {
+                document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                pdfPages: [
+                  214
+                ],
+                printedPages: [
+                  214
+                ]
+              },
+              verificationStatus: "extracted-from-pdf-text-layer-draft-documento-de-trabajo"
+            },
+            VII: {
+              description: "Gestiona su aprendizaje de manera aut\xF3noma al darse cuenta lo que debe aprender, al establecer prioridades en la realizaci\xF3n de una tarea tomando en cuenta su viabilidad, y por ende definir metas personales respald\xE1ndose en sus potencialidades y oportunidades de aprendizaje. Comprende que debe organizarse lo m\xE1s realista y espec\xEDfico posible y que lo planteado sea alcanzable, medible y considere las mejores estrategias, procedimientos, re cursos, escenarios en base a sus experiencias y previendo posibles cambios de cursos de acci\xF3n que le permitan alcanzar la meta. Monitorea de manera permanente sus avances respecto a las metas de aprendizaje previamente establecidas al evaluar el nivel de logro de sus resultados y la viabilidad de la meta respecto de sus acciones, si lo cree conveniente realiza ajustes a los planes en base al an\xE1lisis de sus avances y los aportes de los grupos de trabajo y el suyo propio mostrando disposici\xF3n a los posibles cambios.",
+              sourceRef: {
+                document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                pdfPages: [
+                  214
+                ],
+                printedPages: [
+                  214
+                ]
+              },
+              verificationStatus: "extracted-from-pdf-text-layer-draft-documento-de-trabajo"
+            }
           },
           performancesByGrade: {
-            "1": null,
-            "2": null,
-            "3": null,
-            "4": null,
-            "5": null
-          },
-          sourceRef: {
-            document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU, 2016 (R.M. N.\xB0 649-2016-MINEDU)",
-            pdfPages: [
-              220,
-              221,
-              222,
-              223,
-              224,
-              225,
-              226
+            "1": [
+              {
+                id: "GESTIONA_APRENDIZAJE_AUTONOMA_G1_01",
+                text: "Se da cuenta qu\xE9 debe aprender en relaci\xF3n a una tarea.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    215
+                  ],
+                  printedPages: [
+                    215
+                  ]
+                },
+                pdfPage: 215,
+                printedPage: 215
+              },
+              {
+                id: "GESTIONA_APRENDIZAJE_AUTONOMA_G1_02",
+                text: "Puede definirlas como met as personales.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    215
+                  ],
+                  printedPages: [
+                    215
+                  ]
+                },
+                pdfPage: 215,
+                printedPage: 215
+              },
+              {
+                id: "GESTIONA_APRENDIZAJE_AUTONOMA_G1_03",
+                text: "Entiende que la organizaci\xF3n tiene que incluir mejores estrategias.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    215
+                  ],
+                  printedPages: [
+                    215
+                  ]
+                },
+                pdfPage: 215,
+                printedPage: 215
+              },
+              {
+                id: "GESTIONA_APRENDIZAJE_AUTONOMA_G1_04",
+                text: "Comprende la importancia de los procedimientos que le permitan lograr una meta.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    215
+                  ],
+                  printedPages: [
+                    215
+                  ]
+                },
+                pdfPage: 215,
+                printedPage: 215
+              },
+              {
+                id: "GESTIONA_APRENDIZAJE_AUTONOMA_G1_05",
+                text: "Considera sus experiencias.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    215
+                  ],
+                  printedPages: [
+                    215
+                  ]
+                },
+                pdfPage: 215,
+                printedPage: 215
+              },
+              {
+                id: "GESTIONA_APRENDIZAJE_AUTONOMA_G1_06",
+                text: "Monitorea sus avances cuando eval\xFAa las acciones realizadas.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    215
+                  ],
+                  printedPages: [
+                    215
+                  ]
+                },
+                pdfPage: 215,
+                printedPage: 215
+              },
+              {
+                id: "GESTIONA_APRENDIZAJE_AUTONOMA_G1_07",
+                text: "Considera un comentario de otros.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    215
+                  ],
+                  printedPages: [
+                    215
+                  ]
+                },
+                pdfPage: 215,
+                printedPage: 215
+              },
+              {
+                id: "GESTIONA_APRENDIZAJE_AUTONOMA_G1_08",
+                text: "Muestra atenci\xF3n en realizar cambios necesarios.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    215
+                  ],
+                  printedPages: [
+                    215
+                  ]
+                },
+                pdfPage: 215,
+                printedPage: 215
+              }
+            ],
+            "2": [
+              {
+                id: "GESTIONA_APRENDIZAJE_AUTONOMA_G2_01",
+                text: "Distingue si la tarea es sencilla o compleja.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    215
+                  ],
+                  printedPages: [
+                    215
+                  ]
+                },
+                pdfPage: 215,
+                printedPage: 215
+              },
+              {
+                id: "GESTIONA_APRENDIZAJE_AUTONOMA_G2_02",
+                text: "Puede definir metas personales a trav\xE9s de las tareas.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    215
+                  ],
+                  printedPages: [
+                    215
+                  ]
+                },
+                pdfPage: 215,
+                printedPage: 215
+              },
+              {
+                id: "GESTIONA_APRENDIZAJE_AUTONOMA_G2_03",
+                text: "Considera sus potencialidades para establecer metas de aprendizaje.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    215
+                  ],
+                  printedPages: [
+                    215
+                  ]
+                },
+                pdfPage: 215,
+                printedPage: 215
+              },
+              {
+                id: "GESTIONA_APRENDIZAJE_AUTONOMA_G2_04",
+                text: "Entiende que la organizaci\xF3n tiene que ser espec\xEDfica.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    215
+                  ],
+                  printedPages: [
+                    215
+                  ]
+                },
+                pdfPage: 215,
+                printedPage: 215
+              },
+              {
+                id: "GESTIONA_APRENDIZAJE_AUTONOMA_G2_05",
+                text: "Comprende qu e la organizaci\xF3n debe incluir las mejores estrategias, procedimientos, recursos que le permitan lograr una meta.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    215
+                  ],
+                  printedPages: [
+                    215
+                  ]
+                },
+                pdfPage: 215,
+                printedPage: 215
+              },
+              {
+                id: "GESTIONA_APRENDIZAJE_AUTONOMA_G2_06",
+                text: "Considera como muy importante el usar su experiencia.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    215
+                  ],
+                  printedPages: [
+                    215
+                  ]
+                },
+                pdfPage: 215,
+                printedPage: 215
+              },
+              {
+                id: "GESTIONA_APRENDIZAJE_AUTONOMA_G2_07",
+                text: "Monitorea de manera permanente sus avances al evaluar el proceso de realizaci\xF3n de la tarea.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    215
+                  ],
+                  printedPages: [
+                    215
+                  ]
+                },
+                pdfPage: 215,
+                printedPage: 215
+              },
+              {
+                id: "GESTIONA_APRENDIZAJE_AUTONOMA_G2_08",
+                text: "Realiza ajustes d\xE1ndose cuenta de la importancia del aporte de otros grupos.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    215
+                  ],
+                  printedPages: [
+                    215
+                  ]
+                },
+                pdfPage: 215,
+                printedPage: 215
+              },
+              {
+                id: "GESTIONA_APRENDIZAJE_AUTONOMA_G2_09",
+                text: "Muestra disposici\xF3n a realizar cambios necesarios.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    215
+                  ],
+                  printedPages: [
+                    215
+                  ]
+                },
+                pdfPage: 215,
+                printedPage: 215
+              }
+            ],
+            "3": [
+              {
+                id: "GESTIONA_APRENDIZAJE_AUTONOMA_G3_01",
+                text: "Sabe qu\xE9 le falta aprender para realizar una tarea.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    216
+                  ],
+                  printedPages: [
+                    216
+                  ]
+                },
+                pdfPage: 216,
+                printedPage: 216
+              },
+              {
+                id: "GESTIONA_APRENDIZAJE_AUTONOMA_G3_02",
+                text: "Considera sus prioridades y potencialidades.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    216
+                  ],
+                  printedPages: [
+                    216
+                  ]
+                },
+                pdfPage: 216,
+                printedPage: 216
+              },
+              {
+                id: "GESTIONA_APRENDIZAJE_AUTONOMA_G3_03",
+                text: "Define y establece metas a partir de las tareas.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    216
+                  ],
+                  printedPages: [
+                    216
+                  ]
+                },
+                pdfPage: 216,
+                printedPage: 216
+              },
+              {
+                id: "GESTIONA_APRENDIZAJE_AUTONOMA_G3_04",
+                text: "Entiende y empieza a organizarse considerando ser espec\xEDfico.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    216
+                  ],
+                  printedPages: [
+                    216
+                  ]
+                },
+                pdfPage: 216,
+                printedPage: 216
+              },
+              {
+                id: "GESTIONA_APRENDIZAJE_AUTONOMA_G3_05",
+                text: "Es capaz de elegir la mejor estrategia, procedimientos y escenarios.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    216
+                  ],
+                  printedPages: [
+                    216
+                  ]
+                },
+                pdfPage: 216,
+                printedPage: 216
+              },
+              {
+                id: "GESTIONA_APRENDIZAJE_AUTONOMA_G3_06",
+                text: "Considera sus ex periencias la posibilidad de realizar un cambio estrat\xE9gico que le permita alcanzar la meta.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    216
+                  ],
+                  printedPages: [
+                    216
+                  ]
+                },
+                pdfPage: 216,
+                printedPage: 216
+              },
+              {
+                id: "GESTIONA_APRENDIZAJE_AUTONOMA_G3_07",
+                text: "Monitorea de manera permanente un avance.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    216
+                  ],
+                  printedPages: [
+                    216
+                  ]
+                },
+                pdfPage: 216,
+                printedPage: 216
+              },
+              {
+                id: "GESTIONA_APRENDIZAJE_AUTONOMA_G3_08",
+                text: "Compara los niveles de logro y con los aportes de otros tiene una primera conclusi\xF3n de lo realizado.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    216
+                  ],
+                  printedPages: [
+                    216
+                  ]
+                },
+                pdfPage: 216,
+                printedPage: 216
+              },
+              {
+                id: "GESTIONA_APRENDIZAJE_AUTONOMA_G3_09",
+                text: "Se presenta flexible a los cambios requeridos.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    216
+                  ],
+                  printedPages: [
+                    216
+                  ]
+                },
+                pdfPage: 216,
+                printedPage: 216
+              }
+            ],
+            "4": [
+              {
+                id: "GESTIONA_APRENDIZAJE_AUTONOMA_G4_01",
+                text: "Sabe, de manera aut\xF3n oma, qu\xE9 debe aprender en relaci\xF3n a una tarea.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    216
+                  ],
+                  printedPages: [
+                    216
+                  ]
+                },
+                pdfPage: 216,
+                printedPage: 216
+              },
+              {
+                id: "GESTIONA_APRENDIZAJE_AUTONOMA_G4_02",
+                text: "Considera prioridades potencialidades y oportunidades.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    216
+                  ],
+                  printedPages: [
+                    216
+                  ]
+                },
+                pdfPage: 216,
+                printedPage: 216
+              },
+              {
+                id: "GESTIONA_APRENDIZAJE_AUTONOMA_G4_03",
+                text: "Define y establece lo que debe aprender como meta de aprendizaje.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    216
+                  ],
+                  printedPages: [
+                    216
+                  ]
+                },
+                pdfPage: 216,
+                printedPage: 216
+              },
+              {
+                id: "GESTIONA_APRENDIZAJE_AUTONOMA_G4_04",
+                text: "Entiende y empieza a organizarse considerando ser espec\xEDfico y que lo organizado deb a ser alcanzable.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    216
+                  ],
+                  printedPages: [
+                    216
+                  ]
+                },
+                pdfPage: 216,
+                printedPage: 216
+              },
+              {
+                id: "GESTIONA_APRENDIZAJE_AUTONOMA_G4_05",
+                text: "Considera las mejores estrategias, procedimientos, escenarios en base a sus experiencias.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    216
+                  ],
+                  printedPages: [
+                    216
+                  ]
+                },
+                pdfPage: 216,
+                printedPage: 216
+              },
+              {
+                id: "GESTIONA_APRENDIZAJE_AUTONOMA_G4_06",
+                text: "Prev\xE9 posibles cambios de cursos de acci\xF3n que le permitan alcanzar la meta.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    216
+                  ],
+                  printedPages: [
+                    216
+                  ]
+                },
+                pdfPage: 216,
+                printedPage: 216
+              },
+              {
+                id: "GESTIONA_APRENDIZAJE_AUTONOMA_G4_07",
+                text: "Monitorea de manera permanente sus avances.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    216
+                  ],
+                  printedPages: [
+                    216
+                  ]
+                },
+                pdfPage: 216,
+                printedPage: 216
+              },
+              {
+                id: "GESTIONA_APRENDIZAJE_AUTONOMA_G4_08",
+                text: "Eval\xFAa el nivel de logro de sus resultados considerando las acciones ejecutadas le permite lo que le permite concluir si tiene que realizar ajustes a algunas de ellas.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    216
+                  ],
+                  printedPages: [
+                    216
+                  ]
+                },
+                pdfPage: 216,
+                printedPage: 216
+              },
+              {
+                id: "GESTIONA_APRENDIZAJE_AUTONOMA_G4_09",
+                text: "Es capaz de recibir aportes de otros mostrando disposici\xF3n a los posibles cambios.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    216
+                  ],
+                  printedPages: [
+                    216
+                  ]
+                },
+                pdfPage: 216,
+                printedPage: 216
+              }
+            ],
+            "5": [
+              {
+                id: "GESTIONA_APRENDIZAJE_AUTONOMA_G5_01",
+                text: "Sabe qu\xE9 debe aprender en relaci\xF3n a una tarea.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    217
+                  ],
+                  printedPages: [
+                    217
+                  ]
+                },
+                pdfPage: 217,
+                printedPage: 217
+              },
+              {
+                id: "GESTIONA_APRENDIZAJE_AUTONOMA_G5_02",
+                text: "Considera prioridades, la viabilidad, potencialidades y oportunidades.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    217
+                  ],
+                  printedPages: [
+                    217
+                  ]
+                },
+                pdfPage: 217,
+                printedPage: 217
+              },
+              {
+                id: "GESTIONA_APRENDIZAJE_AUTONOMA_G5_03",
+                text: "Define y establece con precisi\xF3n lo que debe aprender como meta de aprendizaje.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    217
+                  ],
+                  printedPages: [
+                    217
+                  ]
+                },
+                pdfPage: 217,
+                printedPage: 217
+              },
+              {
+                id: "GESTIONA_APRENDIZAJE_AUTONOMA_G5_04",
+                text: "Entiende y empieza a organizarse considerando s er realista y espec\xEDfico y que lo organizado deba ser alcanzable y medible.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    217
+                  ],
+                  printedPages: [
+                    217
+                  ]
+                },
+                pdfPage: 217,
+                printedPage: 217
+              },
+              {
+                id: "GESTIONA_APRENDIZAJE_AUTONOMA_G5_05",
+                text: "Considera las mejores estrategias, procedimientos, recursos y escenarios en base a sus experiencias.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    217
+                  ],
+                  printedPages: [
+                    217
+                  ]
+                },
+                pdfPage: 217,
+                printedPage: 217
+              },
+              {
+                id: "GESTIONA_APRENDIZAJE_AUTONOMA_G5_06",
+                text: "Prev\xE9 y se muestra atento a posibles cambios de cursos de acci\xF3n que le per mitan alcanzar la meta.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    217
+                  ],
+                  printedPages: [
+                    217
+                  ]
+                },
+                pdfPage: 217,
+                printedPage: 217
+              },
+              {
+                id: "GESTIONA_APRENDIZAJE_AUTONOMA_G5_07",
+                text: "Monitorea de manera permanente sus avances.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    217
+                  ],
+                  printedPages: [
+                    217
+                  ]
+                },
+                pdfPage: 217,
+                printedPage: 217
+              },
+              {
+                id: "GESTIONA_APRENDIZAJE_AUTONOMA_G5_08",
+                text: "Eval\xFAa el nivel de logro de sus resultados y si es viable la meta considerando las acciones ejecutadas.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    217
+                  ],
+                  printedPages: [
+                    217
+                  ]
+                },
+                pdfPage: 217,
+                printedPage: 217
+              },
+              {
+                id: "GESTIONA_APRENDIZAJE_AUTONOMA_G5_09",
+                text: "Considera realizar ajustes a los planes en base al an\xE1lisis de sus avances y los aportes de los grupos de trabajo y el suyo propio.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    217
+                  ],
+                  printedPages: [
+                    217
+                  ]
+                },
+                pdfPage: 217,
+                printedPage: 217
+              },
+              {
+                id: "GESTIONA_APRENDIZAJE_AUTONOMA_G5_10",
+                text: "Muestra confianza en s\xED mismo y una buena disposici\xF3n a los posibles cambios que mejoren la organizaci\xF3n.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+                  pdfPages: [
+                    217
+                  ],
+                  printedPages: [
+                    217
+                  ]
+                },
+                pdfPage: 217,
+                printedPage: 217
+              }
             ]
           },
-          verificationStatus: "label-extracted-pending-visual-audit",
+          sourceRef: {
+            document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+            pdfPages: [
+              213,
+              214,
+              215,
+              216,
+              217
+            ],
+            printedPages: [
+              213,
+              214,
+              215,
+              216,
+              217
+            ]
+          },
+          verificationStatus: "extracted-from-draft-pdf-text-layer-pending-final-rm649-audit",
+          extractionNotes: "Extra\xEDdo de capa de texto digital del Documento de trabajo (217 pp.).",
           isTransversal: true
         }
       ],
-      source: {
-        title: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU, 2016 (R.M. N.\xB0 649-2016-MINEDU)",
-        pdfFile: "programa-curricular-educacion-secundaria(1).pdf",
-        totalPages: 259,
-        cycles: {
-          VI: [
-            1,
-            2
-          ],
-          VII: [
-            3,
-            4,
-            5
-          ]
-        }
-      },
-      status: "pending-extraction",
-      isReady: false,
+      status: "extracted-from-draft-documento-de-trabajo-pending-ondec-and-rm649-audit",
       operationalStatus: "ready",
       documentaryAuditStatus: "pending-visual-audit",
-      generationEnabled: true
+      generationEnabled: true,
+      isReady: false
     };
   }
 });
 
 // src/lib/catalogs/secundaria/catalog.adapter.ts
-function normalizeTextKey(value) {
-  return value.trim().normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/\s+/g, " ");
+function normText(value) {
+  return value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
 }
-function normalizeCapacity(compId, cap, index) {
-  if (typeof cap === "string") {
-    return {
-      id: `${compId}_CAP_${String(index + 1).padStart(2, "0")}`,
-      name: cap.trim()
-    };
+function normalizeSecundariaGradeNumber(raw) {
+  if (typeof raw === "number" && [1, 2, 3, 4, 5].includes(raw)) {
+    return raw;
   }
-  return {
-    id: cap.id,
-    name: cap.name,
-    ...cap.description ? { description: cap.description } : {},
-    ...cap.sourceRef ? { sourceRef: cap.sourceRef } : {}
-  };
+  const s = String(raw ?? "").trim().toLowerCase();
+  if (!s) return null;
+  if (/primaria|inicial|cuna|jardin|jardín|años|anos|meses/.test(s)) return null;
+  if (/^[1-5]$/.test(s)) return Number(s);
+  if (/\b(1|primer[oa]?|1ro|1\.?°|1\.?º)\b/.test(s) && /secundaria|^1/.test(s)) return 1;
+  if (/\b(2|segund[oa]|2do|2\.?°|2\.?º)\b/.test(s) && /secundaria|^2/.test(s)) return 2;
+  if (/\b(3|tercer[oa]?|3ro|3\.?°|3\.?º)\b/.test(s) && /secundaria|^3/.test(s)) return 3;
+  if (/\b(4|cuart[oa]|4to|4\.?°|4\.?º)\b/.test(s) && /secundaria|^4/.test(s)) return 4;
+  if (/\b(5|quint[oa]|5to|5\.?°|5\.?º)\b/.test(s) && /secundaria|^5/.test(s)) return 5;
+  const digitMatch = s.match(/^([1-5])\s*[.°º]?/);
+  if (digitMatch) return Number(digitMatch[1]);
+  return null;
 }
-function normalizeStandard(value) {
-  if (!value) return null;
-  if (typeof value === "string") {
-    const trimmed = value.trim();
-    return trimmed ? { description: trimmed } : null;
-  }
-  const description = typeof value.description === "string" ? value.description.trim() : "";
-  if (!description) return null;
-  return {
-    description,
-    ...value.sourceRef ? { sourceRef: value.sourceRef } : {},
-    ...value.verificationStatus ? { verificationStatus: value.verificationStatus } : {}
-  };
-}
-function normalizePerformances(value) {
-  if (!value) return [];
-  if (typeof value === "string") {
-    const trimmed = value.trim();
-    return trimmed ? [{ text: trimmed }] : [];
-  }
-  if (!Array.isArray(value)) return [];
-  return value.map((item) => {
-    if (typeof item === "string") {
-      const text3 = item.trim();
-      return text3 ? { text: text3 } : null;
-    }
-    if (!item || typeof item !== "object") return null;
-    const text2 = typeof item.text === "string" ? item.text.trim() : "";
-    if (!text2) return null;
-    return {
-      ...item.id ? { id: item.id } : {},
-      text: text2,
-      ...item.example ? { example: item.example } : {},
-      ...Array.isArray(item.examples) && item.examples.length > 0 ? { examples: item.examples } : {},
-      ...item.note ? { note: item.note } : {},
-      ...item.sourceRef ? { sourceRef: item.sourceRef } : {},
-      ...typeof item.printedPage === "number" ? { printedPage: item.printedPage } : {},
-      ...typeof item.pdfPage === "number" ? { pdfPage: item.pdfPage } : {}
-    };
-  }).filter((item) => item !== null);
-}
-function normalizeCompetency(raw, isTransversalFallback) {
-  const perfMap = {};
-  for (const g of ["1", "2", "3", "4", "5"]) {
-    perfMap[g] = normalizePerformances(raw.performancesByGrade?.[g]);
-  }
-  return {
-    id: raw.id,
-    areaId: raw.areaId ?? null,
-    areaName: raw.areaName ?? null,
-    name: raw.name,
-    cycle: raw.cycle ?? null,
-    grades: Array.isArray(raw.grades) ? raw.grades.filter((g) => [1, 2, 3, 4, 5].includes(g)) : [1, 2, 3, 4, 5],
-    capacities: Array.isArray(raw.capacities) ? raw.capacities.map((cap, idx) => normalizeCapacity(raw.id, cap, idx)) : [],
-    standardsByCycle: {
-      VI: normalizeStandard(raw.standardsByCycle?.VI),
-      VII: normalizeStandard(raw.standardsByCycle?.VII)
-    },
-    performancesByGrade: perfMap,
-    sourceRef: raw.sourceRef,
-    verificationStatus: raw.verificationStatus,
-    ...raw.extractionNotes ? { extractionNotes: raw.extractionNotes } : {},
-    isTransversal: Boolean(raw.isTransversal ?? isTransversalFallback)
-  };
-}
-function normalizeSecundariaGradeNumber(input) {
-  if (typeof input === "number" && [1, 2, 3, 4, 5].includes(input)) {
-    return input;
-  }
-  const str3 = String(input ?? "").trim();
-  if (!str3) return null;
-  if (/primaria|inicial|cuna|jard[ií]n|6\.?[°º]?/i.test(str3)) return null;
-  const match = str3.match(/\b([1-5])(?:er|do|ro|to|vo|\.?[°º])?\b/i) || str3.match(/^([1-5])/);
-  if (!match) return null;
-  const num = Number(match[1]);
-  return [1, 2, 3, 4, 5].includes(num) ? num : null;
-}
-function normalizeSecundariaGradeLabel(input) {
-  const num = normalizeSecundariaGradeNumber(input);
+function normalizeSecundariaGradeLabel(raw) {
+  const num = normalizeSecundariaGradeNumber(raw);
   return num ? GRADE_LABEL_BY_NUM[num] : null;
 }
 function getSecundariaCycleForGrade(grade) {
@@ -49481,171 +62452,251 @@ function getSecundariaCycleForGrade(grade) {
   if (!num) return null;
   return num <= 2 ? "VI" : "VII";
 }
+function normalizeCapacity(compId, raw, index) {
+  if (typeof raw === "string") {
+    const clean = raw.trim();
+    if (!clean) return null;
+    return { id: `${compId}_CAP_${String(index + 1).padStart(2, "0")}`, name: clean, description: "" };
+  }
+  if (!raw || typeof raw !== "object") return null;
+  const obj = raw;
+  const name = typeof obj.name === "string" ? obj.name.trim() : "";
+  if (!name) return null;
+  return {
+    id: typeof obj.id === "string" && obj.id.trim() ? obj.id.trim() : `${compId}_CAP_${String(index + 1).padStart(2, "0")}`,
+    name,
+    description: typeof obj.description === "string" ? obj.description.trim() : "",
+    ...obj.sourceRef && typeof obj.sourceRef === "object" ? { sourceRef: obj.sourceRef } : {}
+  };
+}
+function normalizeStandard(raw) {
+  if (typeof raw === "string") {
+    const clean = raw.trim();
+    return clean ? { description: clean } : null;
+  }
+  if (!raw || typeof raw !== "object") return null;
+  const obj = raw;
+  const description = typeof obj.description === "string" ? obj.description.trim() : "";
+  if (!description) return null;
+  return {
+    description,
+    ...obj.sourceRef && typeof obj.sourceRef === "object" ? { sourceRef: obj.sourceRef } : {},
+    ...typeof obj.verificationStatus === "string" ? { verificationStatus: obj.verificationStatus } : {}
+  };
+}
+function normalizePerformanceItem(raw) {
+  if (typeof raw === "string") {
+    const clean = raw.trim();
+    return clean ? { text: clean } : null;
+  }
+  if (!raw || typeof raw !== "object") return null;
+  const obj = raw;
+  const text2 = typeof obj.text === "string" ? obj.text.trim() : "";
+  if (!text2) return null;
+  const examples = Array.isArray(obj.examples) ? obj.examples.map((e) => String(e).trim()).filter(Boolean) : void 0;
+  return {
+    ...typeof obj.id === "string" && obj.id.trim() ? { id: obj.id.trim() } : {},
+    text: text2,
+    ...typeof obj.example === "string" && obj.example.trim() ? { example: obj.example.trim() } : {},
+    ...examples && examples.length > 0 ? { examples } : {},
+    ...typeof obj.note === "string" && obj.note.trim() ? { note: obj.note.trim() } : {},
+    ...obj.sourceRef && typeof obj.sourceRef === "object" ? { sourceRef: obj.sourceRef } : {},
+    ...typeof obj.printedPage === "number" ? { printedPage: obj.printedPage } : {},
+    ...typeof obj.pdfPage === "number" ? { pdfPage: obj.pdfPage } : {}
+  };
+}
+function normalizeCompetency(raw, isTransversal = false) {
+  const id = String(raw.id || "").trim();
+  const rawCaps = Array.isArray(raw.capacities) ? raw.capacities : [];
+  const rawStds = raw.standardsByCycle && typeof raw.standardsByCycle === "object" ? raw.standardsByCycle : {};
+  const rawPerfs = raw.performancesByGrade && typeof raw.performancesByGrade === "object" ? raw.performancesByGrade : {};
+  const performancesByGrade = {};
+  for (const g of ["1", "2", "3", "4", "5"]) {
+    const val = rawPerfs[g];
+    if (Array.isArray(val)) {
+      performancesByGrade[g] = val.map((item) => normalizePerformanceItem(item)).filter((x) => x !== null);
+    } else if (typeof val === "string" && val.trim()) {
+      performancesByGrade[g] = [{ text: val.trim() }];
+    } else {
+      performancesByGrade[g] = [];
+    }
+  }
+  return {
+    id,
+    areaId: typeof raw.areaId === "string" ? raw.areaId : null,
+    areaName: typeof raw.areaName === "string" ? raw.areaName : null,
+    name: String(raw.name || "").trim(),
+    cycle: raw.cycle === "VI" || raw.cycle === "VII" ? raw.cycle : null,
+    grades: [1, 2, 3, 4, 5],
+    capacities: rawCaps.map((c, idx) => normalizeCapacity(id, c, idx)).filter((x) => x !== null),
+    standardsByCycle: {
+      VI: normalizeStandard(rawStds.VI),
+      VII: normalizeStandard(rawStds.VII)
+    },
+    performancesByGrade,
+    sourceRef: raw.sourceRef || {
+      document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU, 2016 (R.M. N.\xB0 649-2016-MINEDU)"
+    },
+    verificationStatus: String(raw.verificationStatus || "label-extracted-pending-visual-audit"),
+    ...typeof raw.extractionNotes === "string" ? { extractionNotes: raw.extractionNotes } : {},
+    ...isTransversal || raw.isTransversal === true ? { isTransversal: true } : {}
+  };
+}
 function getSecundariaCatalogRefMeta() {
-  const metaRecord = metadata_default2;
   return {
     catalogId: "CNEB-SECUNDARIA",
-    catalogVersion: String(metaRecord.version || "0.3.0-operational-integration"),
-    status: String(metaRecord.status || "pending-extraction"),
-    operationalStatus: metaRecord.operationalStatus === "ready" ? "ready" : "disabled",
-    documentaryAuditStatus: String(metaRecord.documentaryAuditStatus || "pending-visual-audit"),
-    generationEnabled: Boolean(metaRecord.generationEnabled),
-    documentaryIsReady: metaRecord.status === "verified",
-    normativa: "R.M. N.\xB0 649-2016-MINEDU"
+    catalogVersion: String(rawMeta.version || "0.3.0-operational-integration"),
+    normativa: "R.M. N.\xB0 649-2016-MINEDU",
+    status: String(rawMeta.status || "pending-extraction"),
+    operationalStatus: OPERATIONAL_STATUS,
+    documentaryAuditStatus: DOCUMENTARY_AUDIT_STATUS,
+    generationEnabled: GENERATION_ENABLED,
+    isReady: rawMeta.status === "verified" && DOCUMENTARY_AUDIT_STATUS === "visually-verified" && AREA_COMPETENCIES.length === 29 && TRANSVERSAL_COMPETENCIES.length === 2 && ALL_COMPETENCIES.every(
+      (c) => c.capacities.length > 0 && Boolean(c.standardsByCycle.VI?.description) && Boolean(c.standardsByCycle.VII?.description) && ["1", "2", "3", "4", "5"].every((g) => (c.performancesByGrade[g] || []).length > 0)
+    )
   };
 }
 function getSecundariaAreaByIdOrName(areaIdOrName) {
   const raw = String(areaIdOrName || "").trim();
   if (!raw) return null;
-  const direct = AREA_BY_ID.get(raw);
-  if (direct) return direct;
-  const key = normalizeTextKey(raw);
-  return ALL_AREAS.find((a) => normalizeTextKey(a.id) === key || normalizeTextKey(a.name) === key) || null;
+  const target = normText(raw);
+  return AREAS.find((a) => a.id === raw || normText(a.id) === target || normText(a.name) === target) || null;
 }
-function getSecundariaCompetencyById(id) {
-  return COMP_BY_ID.get(String(id || "").trim()) || null;
+function getSecundariaCompetencyById(competencyId) {
+  const id = String(competencyId || "").trim();
+  if (!id) return null;
+  return ALL_COMPETENCIES.find((c) => c.id === id) || null;
 }
 function getSecundariaPerformancesByGrade(competencyId, grade) {
   const comp = getSecundariaCompetencyById(competencyId);
-  const gradeNum = normalizeSecundariaGradeNumber(grade);
-  if (!comp || !gradeNum) return [];
-  return comp.performancesByGrade[String(gradeNum)] ?? [];
+  const num = normalizeSecundariaGradeNumber(grade);
+  if (!comp || !num) return [];
+  return comp.performancesByGrade[String(num)] || [];
 }
 function validateSecundariaSelection(input) {
   const errors = [];
   const warnings = [];
-  if (input.cycle !== "VI" && input.cycle !== "VII") {
-    errors.push("El ciclo de Educaci\xF3n Secundaria debe ser VI (1.\xB0 y 2.\xB0) o VII (3.\xB0, 4.\xB0 y 5.\xB0).");
-    return { valid: false, errors, warnings };
-  }
   const gradeNum = normalizeSecundariaGradeNumber(input.grade);
   if (!gradeNum) {
-    errors.push("Selecciona un grado v\xE1lido de Educaci\xF3n Secundaria (1.\xB0 a 5.\xB0).");
+    errors.push(`Grado inv\xE1lido para Educaci\xF3n Secundaria: "${String(input.grade)}".`);
   } else {
     const expectedCycle = getSecundariaCycleForGrade(gradeNum);
     if (expectedCycle !== input.cycle) {
       errors.push(
-        `El grado ${gradeNum}.\xB0 de Secundaria pertenece al Ciclo ${expectedCycle}, no al Ciclo ${input.cycle}.`
+        `Inconsistencia de ciclo: ${GRADE_LABEL_BY_NUM[gradeNum]} pertenece al Ciclo ${expectedCycle}, no al Ciclo ${input.cycle}.`
       );
     }
   }
   const area = getSecundariaAreaByIdOrName(input.areaIdOrName);
   if (!area) {
-    errors.push(`El \xE1rea "${input.areaIdOrName || "(vac\xEDa)"}" no pertenece al cat\xE1logo CNEB-SECUNDARIA.`);
+    errors.push(`El \xE1rea "${input.areaIdOrName}" no existe en CNEB-SECUNDARIA.`);
   }
   if (!Array.isArray(input.competencies) || input.competencies.length === 0) {
     errors.push("Selecciona al menos una competencia del \xE1rea curricular.");
   } else if (area) {
-    const seen = /* @__PURE__ */ new Set();
     for (const sel of input.competencies) {
-      const compId = String(sel?.competencyId || "").trim();
-      if (!compId) {
-        errors.push("Hay una competencia seleccionada sin identificador.");
-        continue;
-      }
-      if (seen.has(compId)) {
-        errors.push(`La competencia "${compId}" est\xE1 duplicada en la selecci\xF3n.`);
-        continue;
-      }
-      seen.add(compId);
-      const comp = getSecundariaCompetencyById(compId);
+      const comp = getSecundariaCompetencyById(sel.competencyId);
       if (!comp) {
-        errors.push(`La competencia "${compId}" no existe en el cat\xE1logo CNEB-SECUNDARIA.`);
+        errors.push(`Competencia desconocida en CNEB-SECUNDARIA: "${sel.competencyId}".`);
         continue;
       }
       if (comp.isTransversal) {
-        errors.push(`La competencia "${comp.name}" es transversal; incl\xFAyela en transversalCompetencyIds.`);
+        errors.push(`"${comp.name}" es competencia transversal y debe registrarse en transversalCompetencyIds.`);
         continue;
       }
       if (comp.areaId !== area.id) {
-        errors.push(`La competencia "${comp.name}" no pertenece al \xE1rea ${area.name}.`);
+        errors.push(`La competencia "${comp.name}" no pertenece al \xE1rea "${area.name}".`);
         continue;
       }
-      const requestedCaps = Array.isArray(sel.capacities) ? sel.capacities.map((x) => x.trim()).filter(Boolean) : [];
-      if (comp.capacities.length > 0 && requestedCaps.length > 0) {
-        for (const capReq of requestedCaps) {
-          const match = comp.capacities.find(
-            (cap) => cap.id === capReq || normalizeTextKey(cap.name) === normalizeTextKey(capReq)
+      if (sel.capacities && sel.capacities.length > 0 && comp.capacities.length > 0) {
+        for (const capInput of sel.capacities) {
+          const found = comp.capacities.some(
+            (cap) => cap.id === capInput || normText(cap.name) === normText(capInput)
           );
-          if (!match) {
-            errors.push(`La capacidad "${capReq}" no pertenece a la competencia "${comp.name}".`);
+          if (!found) {
+            errors.push(`La capacidad "${capInput}" no corresponde a "${comp.name}".`);
           }
         }
-      } else if (comp.capacities.length === 0) {
-        warnings.push(`Las capacidades oficiales de "${comp.name}" est\xE1n pendientes de carga documental.`);
       }
-      if (!comp.standardsByCycle[input.cycle]) {
-        warnings.push(`El est\xE1ndar del Ciclo ${input.cycle} para "${comp.name}" est\xE1 pendiente de carga documental.`);
+      if (!comp.standardsByCycle[input.cycle]?.description) {
+        warnings.push(`Est\xE1ndar del Ciclo ${input.cycle} pendiente de carga documental para "${comp.name}".`);
       }
-      if (gradeNum && (comp.performancesByGrade[String(gradeNum)]?.length ?? 0) === 0) {
-        warnings.push(`Los desempe\xF1os oficiales de ${gradeNum}.\xB0 de Secundaria para "${comp.name}" est\xE1n pendientes de carga documental.`);
+      if (gradeNum && (comp.performancesByGrade[String(gradeNum)] || []).length === 0) {
+        warnings.push(
+          `Desempe\xF1os de ${GRADE_LABEL_BY_NUM[gradeNum]} pendientes de carga documental para "${comp.name}".`
+        );
       }
     }
   }
-  for (const tId of input.transversalCompetencyIds || []) {
-    const comp = getSecundariaCompetencyById(tId);
-    if (!comp || !comp.isTransversal) {
-      errors.push(`La competencia transversal "${tId}" no existe en CNEB-SECUNDARIA.`);
+  if (Array.isArray(input.transversalCompetencyIds)) {
+    for (const tid of input.transversalCompetencyIds) {
+      const comp = getSecundariaCompetencyById(tid);
+      if (!comp || !comp.isTransversal) {
+        errors.push(`Competencia transversal inv\xE1lida en CNEB-SECUNDARIA: "${tid}".`);
+      }
     }
   }
   return { valid: errors.length === 0, errors, warnings };
 }
 function buildSecundariaContextoCurricular(input) {
   const validation = validateSecundariaSelection(input);
-  const warnings = [...validation.warnings];
-  const area = getSecundariaAreaByIdOrName(input.areaIdOrName);
   const gradeNum = normalizeSecundariaGradeNumber(input.grade);
   const gradeLabel = gradeNum ? GRADE_LABEL_BY_NUM[gradeNum] : String(input.grade);
-  const meta = getSecundariaCatalogRefMeta();
+  const area = getSecundariaAreaByIdOrName(input.areaIdOrName);
   const lines = [
-    `CAT\xC1LOGO NORMATIVO EXCLUSIVO: CNEB-SECUNDARIA v${meta.catalogVersion} (${meta.normativa})`,
+    `FUENTE CURRICULAR: CNEB-SECUNDARIA (R.M. N.\xB0 649-2016-MINEDU)`,
     `Nivel: Educaci\xF3n Secundaria | Ciclo: Ciclo ${input.cycle} | Grado: ${gradeLabel}`,
-    `\xC1rea curricular: ${area?.name || input.areaIdOrName}`,
-    "",
-    "COMPETENCIAS DE \xC1REA SELECCIONADAS:"
+    `\xC1rea curricular: ${area?.name || input.areaIdOrName}`
   ];
-  for (const sel of input.competencies) {
+  for (const sel of input.competencies || []) {
     const comp = getSecundariaCompetencyById(sel.competencyId);
     if (!comp) continue;
-    lines.push(`- ${comp.name} [${comp.id}]`);
-    const requestedCaps = (sel.capacities || []).map((x) => x.trim()).filter(Boolean);
-    const chosenCaps = comp.capacities.length > 0 ? requestedCaps.length > 0 ? comp.capacities.filter(
-      (c) => requestedCaps.includes(c.id) || requestedCaps.some((r) => normalizeTextKey(r) === normalizeTextKey(c.name))
+    lines.push(`
+COMPETENCIA: ${comp.name}`);
+    const caps = comp.capacities.length > 0 ? sel.capacities && sel.capacities.length > 0 ? comp.capacities.filter(
+      (cap) => sel.capacities.includes(cap.id) || sel.capacities.some((s) => normText(s) === normText(cap.name))
     ) : comp.capacities : [];
-    if (chosenCaps.length > 0) {
-      lines.push(`  Capacidades: ${chosenCaps.map((c) => c.name).join(" | ")}`);
+    if (caps.length > 0) {
+      lines.push(`Capacidades: ${caps.map((c) => c.name).join(" | ")}`);
     } else {
-      lines.push("  Capacidades: [Pendientes de carga documental \u2014 NO inventar texto oficial MINEDU]");
+      lines.push(`Capacidades: [Pendientes de carga documental oficial en CNEB-SECUNDARIA]`);
     }
     const std = comp.standardsByCycle[input.cycle];
-    if (std) {
-      lines.push(`  Est\xE1ndar Ciclo ${input.cycle}: ${std.description}`);
+    if (std?.description) {
+      lines.push(`Est\xE1ndar Ciclo ${input.cycle}: ${std.description}`);
     } else {
-      lines.push(`  Est\xE1ndar Ciclo ${input.cycle}: [Pendiente de carga documental \u2014 NO inventar ni copiar de Primaria]`);
+      lines.push(`Est\xE1ndar Ciclo ${input.cycle}: [Pendiente de carga documental oficial; no inventar texto normativo]`);
     }
     const perfs = gradeNum ? comp.performancesByGrade[String(gradeNum)] || [] : [];
     if (perfs.length > 0) {
-      lines.push(`  Desempe\xF1os ${gradeLabel}:`);
+      lines.push(`Desempe\xF1os (${gradeLabel}):`);
       for (const p of perfs) {
-        lines.push(`    * ${p.text}`);
-        if (p.example) lines.push(`      (Ejemplo fuente: ${p.example})`);
+        lines.push(`- ${p.text}`);
+        if (p.example) lines.push(`  [Ejemplo separado]: ${p.example}`);
+        if (p.examples && p.examples.length > 0) {
+          lines.push(`  [Ejemplos separados]: ${p.examples.join(" / ")}`);
+        }
       }
     } else {
-      lines.push(`  Desempe\xF1os ${gradeLabel}: [Pendientes de carga documental \u2014 marcar cualquier criterio sugerido como propuesta pedag\xF3gica docente]`);
+      lines.push(
+        `Desempe\xF1os (${gradeLabel}): [Pendientes de carga documental oficial; etiquetar cualquier sugerencia como propuesta pedag\xF3gica contextual]`
+      );
     }
   }
-  const transversals2 = (input.transversalCompetencyIds || []).map((id) => getSecundariaCompetencyById(id)).filter((c) => Boolean(c && c.isTransversal));
-  if (transversals2.length > 0) {
-    lines.push("", "COMPETENCIAS TRANSVERSALES SELECCIONADAS:");
-    for (const t of transversals2) {
-      lines.push(`- ${t.name} [${t.id}]`);
+  if (Array.isArray(input.transversalCompetencyIds) && input.transversalCompetencyIds.length > 0) {
+    lines.push(`
+COMPETENCIAS TRANSVERSALES:`);
+    for (const tid of input.transversalCompetencyIds) {
+      const t = getSecundariaCompetencyById(tid);
+      if (!t) continue;
+      lines.push(`- ${t.name}`);
       const std = t.standardsByCycle[input.cycle];
-      if (std) lines.push(`  Est\xE1ndar Ciclo ${input.cycle}: ${std.description}`);
+      if (std?.description) lines.push(`  Est\xE1ndar Ciclo ${input.cycle}: ${std.description}`);
     }
   }
-  return { contextText: lines.join("\n"), warnings };
+  return { contextText: lines.join("\n"), warnings: validation.warnings };
 }
-var GRADE_LABEL_BY_NUM, ALL_AREAS, ALL_AREA_COMPETENCIES, ALL_TRANSVERSAL_COMPETENCIES, ALL_COMPETENCIES, AREA_BY_ID, COMP_BY_ID;
+var GRADE_LABEL_BY_NUM, rawMeta, rawCatalog, AREAS, AREA_COMPETENCIES, TRANSVERSAL_COMPETENCIES, ALL_COMPETENCIES, OPERATIONAL_STATUS, DOCUMENTARY_AUDIT_STATUS, GENERATION_ENABLED;
 var init_catalog_adapter2 = __esm({
   "src/lib/catalogs/secundaria/catalog.adapter.ts"() {
     init_metadata2();
@@ -49657,15 +62708,15 @@ var init_catalog_adapter2 = __esm({
       4: "4.\xB0 de Secundaria",
       5: "5.\xB0 de Secundaria"
     };
-    ALL_AREAS = catalog_default2.areas || [];
-    ALL_AREA_COMPETENCIES = (catalog_default2.competencies || []).map((c) => normalizeCompetency(c, false));
-    ALL_TRANSVERSAL_COMPETENCIES = (catalog_default2.transversalCompetencies || []).map((c) => normalizeCompetency(c, true));
-    ALL_COMPETENCIES = [
-      ...ALL_AREA_COMPETENCIES,
-      ...ALL_TRANSVERSAL_COMPETENCIES
-    ];
-    AREA_BY_ID = new Map(ALL_AREAS.map((a) => [a.id, a]));
-    COMP_BY_ID = new Map(ALL_COMPETENCIES.map((c) => [c.id, c]));
+    rawMeta = metadata_default2;
+    rawCatalog = catalog_default2;
+    AREAS = Array.isArray(rawCatalog.areas) ? rawCatalog.areas : [];
+    AREA_COMPETENCIES = (Array.isArray(rawCatalog.competencies) ? rawCatalog.competencies : []).map((c) => normalizeCompetency(c, false));
+    TRANSVERSAL_COMPETENCIES = (Array.isArray(rawCatalog.transversalCompetencies) ? rawCatalog.transversalCompetencies : []).map((c) => normalizeCompetency(c, true));
+    ALL_COMPETENCIES = [...AREA_COMPETENCIES, ...TRANSVERSAL_COMPETENCIES];
+    OPERATIONAL_STATUS = rawMeta.operationalStatus === "ready" ? "ready" : "disabled";
+    DOCUMENTARY_AUDIT_STATUS = String(rawMeta.documentaryAuditStatus || "pending-visual-audit");
+    GENERATION_ENABLED = Boolean(rawMeta.generationEnabled && OPERATIONAL_STATUS === "ready");
   }
 });
 

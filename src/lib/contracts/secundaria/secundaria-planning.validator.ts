@@ -159,8 +159,8 @@ export function validateSecundariaPlanningPayload(body: unknown): SecundariaVali
 
     const std = comp.standardsByCycle[ciclo];
     const sourceAbsenceNote =
-      !std || perfs.length === 0
-        ? `Registros literales pendientes de carga documental verificada para ${comp.name} (${gradeLabel}, Ciclo ${ciclo}).`
+      comp.capacities.length === 0 || !std || perfs.length === 0
+        ? `Registros literales pendientes de carga documental verificada para ${comp.name} (${gradeLabel}, Ciclo ${ciclo})${comp.areaId === 'educacion-religiosa' ? ' — en proceso de ajuste por la ONDEC (p. 200 del Documento de trabajo)' : ''}.`
         : undefined;
 
     return {

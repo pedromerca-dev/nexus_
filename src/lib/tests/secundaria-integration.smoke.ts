@@ -12,7 +12,10 @@ import {
   exportarProyectoComoJson,
   importarProyectoDesdeJson,
 } from '../workspace-storage.ts';
-import { validarDocumentoSecundaria } from '../../app/api/generar-documento/route.ts';
+import {
+  normalizarResultadoSecundaria,
+  validarDocumentoSecundaria,
+} from '../../app/api/generar-documento/route.ts';
 
 // 1. Validación estricta: rechazar ciclo incompatible y referencias a Primaria
 const invalidCycle = validateSecundariaPlanningPayload({
@@ -137,7 +140,9 @@ const matDoc = construirContingenciaSecundaria(matVal.datos!);
 assert.equal(matDoc.datosInformativos.ciclo, 'Ciclo VII');
 assert.equal(matDoc.datosInformativos.gradoYSeccion, '4.° de Secundaria');
 assert.equal(matDoc.parentDocumentoId, undefined);
-assert.ok(matDoc.propositosAprendizaje[0].estandarCiclo.includes('pendiente de carga documental'));
+assert.ok(matDoc.propositosAprendizaje[0].estandarCiclo.length > 200);
+assert.equal(matDoc.propositosAprendizaje[0].estandarCiclo.includes('pendiente de carga documental'), false);
+assert.ok(matDoc.propositosAprendizaje[0].desempenosPrecisados.length >= 4);
 assert.equal(validarDocumentoSecundaria(matDoc).valido, true);
 
 // 5. Metadatos y nombres de archivo PDF para Secundaria
@@ -182,4 +187,92 @@ assert.equal(restoredSesion.seleccionCurricularSecundaria?.catalogId, 'CNEB-SECU
 assert.equal(restoredSesion.parentDocumentoId, unidadDoc.id);
 assert.equal(restoredSesion.pcaOrigenId, pcaDoc.id);
 
-console.log('SECUNDARIA INTEGRATION SMOKE: OK — validator, prompts, PCA→Unidad→Sesión, PDF metadata, and round-trip persistence.');
+// 7. Educación Religiosa (R.M. N.° 649-2016-MINEDU, sección 6.11 ONDEC pp. 202–213): datos oficiales completos sin advertencias pendientes
+const relVal = validateSecundariaPlanningPayload({
+  tipoDocumento: 'UNIDAD',
+  nivel: 'Secundaria',
+  ciclo: 'Ciclo VI',
+  grado: '1.° de Secundaria',
+  area: 'Educación Religiosa',
+  periodo: 'Bimestre I 2026',
+  contexto: 'Comunidad educativa secundaria con respeto a la libertad religiosa.',
+  necesidadesAprendizaje: 'Promover reflexión ética y diálogo respetuoso desde valores.',
+  seleccionCurricularSecundaria: {
+    catalogId: 'CNEB-SECUNDARIA',
+    competencies: [
+      { competencyId: 'CONSTRUYE_IDENTIDAD_PERSONA_HUMANA' },
+      { competencyId: 'ASUME_EXPERIENCIA_ENCUENTRO_DIOS' },
+    ],
+  },
+});
+assert.equal(relVal.valido, true, relVal.errores.join(' | '));
+assert.equal(relVal.advertencias.some((w) => /pendiente|ONDEC/i.test(w)), false);
+assert.equal(relVal.datos!.seleccionCurricularSecundaria.competencies[0].sourceAbsenceNote, undefined);
+const relDoc = construirContingenciaSecundaria(relVal.datos!);
+assert.equal(validarDocumentoSecundaria(relDoc).valido, true);
+assert.equal(relDoc.propositosAprendizaje[0].capacidades.length, 2);
+assert.equal(relDoc.propositosAprendizaje[1].capacidades.length, 2);
+assert.ok(relDoc.propositosAprendizaje[0].estandarCiclo.includes('Plan de Salvación'));
+assert.ok(relDoc.propositosAprendizaje[1].estandarCiclo.includes('mensaje bíblico'));
+assert.equal(relDoc.propositosAprendizaje[0].desempenosPrecisados.length, 5);
+assert.equal(relDoc.propositosAprendizaje[1].desempenosPrecisados.length, 4);
+
+// 7b. Educación Religiosa Ciclo VII (5.° grado): verificar inclusión del 5.º desempeño (impreso sin viñeta en p. 208)
+const relViiVal = validateSecundariaPlanningPayload({
+  tipoDocumento: 'SESION',
+  nivel: 'Secundaria',
+  ciclo: 'Ciclo VII',
+  grado: '5.° de Secundaria',
+  area: 'Educación Religiosa',
+  periodo: 'Bimestre IV 2026',
+  contexto: 'Estudiantes de quinto de secundaria reflexionan sobre problemas locales y globales.',
+  necesidadesAprendizaje: 'Consolidar discernimiento ético y diálogo entre fe, cultura y ciencia.',
+  seleccionCurricularSecundaria: {
+    catalogId: 'CNEB-SECUNDARIA',
+    competencies: [{ competencyId: 'CONSTRUYE_IDENTIDAD_PERSONA_HUMANA' }],
+  },
+});
+assert.equal(relViiVal.valido, true);
+const relViiDoc = construirContingenciaSecundaria(relViiVal.datos!);
+assert.equal(relViiDoc.propositosAprendizaje[0].desempenosPrecisados.length, 5);
+assert.ok(relViiDoc.propositosAprendizaje[0].estandarCiclo.includes('diálogo crítico con la cultura'));
+
+// 8. Guardia anti-invención del LLM para cualquier competencia futura sin fuente oficial completa
+const syntheticIncompleteInput = {
+  ...relVal.datos!,
+  seleccionCurricularSecundaria: {
+    ...relVal.datos!.seleccionCurricularSecundaria,
+    competencies: [
+      {
+        ...relVal.datos!.seleccionCurricularSecundaria.competencies[0],
+        capacities: [],
+        standardText: null,
+        performances: [],
+        sourceAbsenceNote: 'Fuente oficial pendiente de carga documental (simulación de prueba).',
+      },
+    ],
+  },
+};
+const syntheticBase = construirContingenciaSecundaria(syntheticIncompleteInput);
+const syntheticNormalized = normalizarResultadoSecundaria(
+  {
+    tituloDocumento: 'Prueba de guardia anti-invención',
+    propositosAprendizaje: [
+      {
+        competencia: 'Competencia sin fuente',
+        capacidades: ['Capacidad inventada por LLM'],
+        estandarCiclo: 'Estándar inventado por LLM.',
+        desempenosPrecisados: ['Desempeño inventado por LLM.'],
+      },
+    ],
+  },
+  syntheticIncompleteInput,
+  syntheticBase
+);
+assert.equal(syntheticNormalized.propositosAprendizaje[0].capacidades[0], syntheticBase.propositosAprendizaje[0].capacidades[0]);
+assert.equal(syntheticNormalized.propositosAprendizaje[0].estandarCiclo, syntheticBase.propositosAprendizaje[0].estandarCiclo);
+assert.equal(syntheticNormalized.propositosAprendizaje[0].desempenosPrecisados[0], syntheticBase.propositosAprendizaje[0].desempenosPrecisados[0]);
+assert.match(syntheticNormalized.propositosAprendizaje[0].estandarCiclo, /pendiente de carga documental/i);
+
+console.log('SECUNDARIA INTEGRATION SMOKE: OK — validator, prompts, PCA→Unidad→Sesión, Educación Religiosa (R.M. 649 pp. 202–213), anti-hallucination guard, PDF metadata, and round-trip persistence.');
+

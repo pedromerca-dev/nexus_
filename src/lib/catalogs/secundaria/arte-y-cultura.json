@@ -2,13 +2,17 @@
   "catalogId": "CNEB-SECUNDARIA",
   "areaId": "arte-y-cultura",
   "areaName": "Arte y Cultura",
-  "sourceSection": "6.4",
-  "status": "partial-extraction-not-production-ready",
+  "sourceSection": "2.4",
+  "status": "extracted-from-draft-documento-de-trabajo-pending-rm649-final-audit",
   "sourceRef": {
-    "document": "Programa Curricular de Educación Secundaria — MINEDU, 2016 (R.M. N.° 649-2016-MINEDU)",
+    "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
     "pdfPages": [
-      78,
-      89
+      57,
+      72
+    ],
+    "printedPages": [
+      57,
+      72
     ]
   },
   "competencies": [
@@ -25,37 +29,334 @@
         4,
         5
       ],
-      "capacities": [],
+      "capacities": [
+        {
+          "id": "APRECIA_MANIFESTACIONES_ARTISTICO_CULTURALES_CAP_01",
+          "name": "Percibe manifestaciones artístico-culturales",
+          "description": "Consiste en usar los sentidos para observar, escuchar, describir y analizar las cualidades visuales, táctiles, sonoras y kinestésicas de diversas manifestaciones artístico-culturales.",
+          "sourceRef": {
+            "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+            "pdfPages": [
+              63
+            ],
+            "printedPages": [
+              63
+            ]
+          }
+        },
+        {
+          "id": "APRECIA_MANIFESTACIONES_ARTISTICO_CULTURALES_CAP_02",
+          "name": "Contextualiza las manifestaciones culturales",
+          "description": "Es informarse acerca de la cultura en que se origina una manifestación artística para entender cómo el contexto social, cultural e histórico de esta influye en su creación y la manera en que transmite sus significados.",
+          "sourceRef": {
+            "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+            "pdfPages": [
+              63
+            ],
+            "printedPages": [
+              63
+            ]
+          }
+        },
+        {
+          "id": "APRECIA_MANIFESTACIONES_ARTISTICO_CULTURALES_CAP_03",
+          "name": "Reflexiona creativa y críticamente",
+          "description": "Supone interpretar las intenciones y significados de manifestaciones artístico-culturales que hayan visto o experimentado y emitir juicios de valor, entrelazando información obtenida a través de la percepción, el análisis y la comprensión de los contextos.",
+          "sourceRef": {
+            "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+            "pdfPages": [
+              63
+            ],
+            "printedPages": [
+              63
+            ]
+          }
+        }
+      ],
       "standardsByCycle": {
-        "VI": null,
-        "VII": null
+        "VI": {
+          "description": "Aprecia de manera crítica manifestaciones artístico-culturales cuando describe las características fundamentales de los diversos lenguajes del arte y las culturas que los producen, y las asocia a experiencias, mensajes, emociones e ideas, siendo consciente de que generan diferentes reacciones e interpretaciones en las personas. Investiga las creencias, cosmovisiones, tradiciones y la función social de manifestaciones artístico-culturales de diversos tiempos y lugares y distingue las diferentes maneras en que se usa el arte para representar y reflejar la identidad de un grupo de personas. Integra la información recogida para describir la complejidad y la riqueza de la obra, así como para generar hipótesis sobre el significado y la intención del artista. Evalúa la eficacia del uso de las técnicas utilizadas en relación a las intenciones específicas.",
+          "sourceRef": {
+            "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+            "pdfPages": [
+              64
+            ],
+            "printedPages": [
+              64
+            ]
+          },
+          "verificationStatus": "extracted-from-pdf-text-layer-draft-documento-de-trabajo"
+        },
+        "VII": {
+          "description": "Aprecia de manera crítica manifestaciones artístico-culturales cuando reconoce en estas la función comunicativa de los elementos y códigos de los lenguajes de las artes de diversas épocas y lugares; comprende que generan diferentes reacciones en las personas y que existen diferentes maneras de interpretarlas según los referentes socio-culturales de las personas que lo aprecian. Investiga el impacto de los medios de comunicación, los cambios sociales y tecnológicos en las manifestaciones artístico-culturales contemporáneas y compara las diversas funciones que ha cumplido el arte en una variedad de contextos sociales, culturales e históricos. Integra la información recogida y describe cómo una manifestación artístico-cultural nos reta a interpretar sus ideas y significados. Evalúa la eficacia del uso de las técnicas utilizadas en comparación con la intención de la obra, de otros trabajos y artistas afines y hace comentarios sobre los impactos que pued e tener una manifestación sobre aquellos que lo observan o experimentan.",
+          "sourceRef": {
+            "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+            "pdfPages": [
+              64
+            ],
+            "printedPages": [
+              64
+            ]
+          },
+          "verificationStatus": "extracted-from-pdf-text-layer-draft-documento-de-trabajo"
+        }
       },
       "performancesByGrade": {
-        "1": null,
-        "2": null,
-        "3": null,
-        "4": null,
-        "5": null
-      },
-      "sourceRef": {
-        "document": "Programa Curricular de Educación Secundaria — MINEDU, 2016 (R.M. N.° 649-2016-MINEDU)",
-        "pdfPages": [
-          78,
-          79,
-          80,
-          81,
-          82,
-          83,
-          84,
-          85,
-          86,
-          87,
-          88,
-          89
+        "1": [
+          {
+            "id": "APRECIA_MANIFESTACIONES_ARTISTICO_CULTURALES_G1_01",
+            "text": "Analiza e interpreta las cualidades estéticas de manifestaciones artístico -culturales diversas usando referentes personales y sociales. Describe las diferentes reacciones que las expresiones artístico-culturales generan (emociones, sensaciones e ideas) en él y en los otros, y reconoce que corresponden a diferentes maneras de interpretar la realidad.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                65
+              ],
+              "printedPages": [
+                65
+              ]
+            },
+            "pdfPage": 65,
+            "printedPage": 65
+          },
+          {
+            "id": "APRECIA_MANIFESTACIONES_ARTISTICO_CULTURALES_G1_02",
+            "text": "Analiza las características principales a través de las cuales se representan las cosmovisiones, intenciones y funciones de manifestaciones artístico -culturales de diversos contextos.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                65
+              ],
+              "printedPages": [
+                65
+              ]
+            },
+            "pdfPage": 65,
+            "printedPage": 65
+          },
+          {
+            "id": "APRECIA_MANIFESTACIONES_ARTISTICO_CULTURALES_G1_03",
+            "text": "Integra y analiza la información que obtiene para generar hipótesis sobre los posibles significados e intenciones. Evalúa la eficacia de las técnicas aplicadas en función del impacto que tienen en la audiencia.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                65
+              ],
+              "printedPages": [
+                65
+              ]
+            },
+            "pdfPage": 65,
+            "printedPage": 65
+          }
+        ],
+        "2": [
+          {
+            "id": "APRECIA_MANIFESTACIONES_ARTISTICO_CULTURALES_G2_01",
+            "text": "Interpreta las cualidades estéticas de las expresiones artístico-culturales de diversos entornos, empleando el lenguaje de las artes y sus referentes personales y sociales. Reconoce las características fundamentales del lenguaje de las artes (principios, elementos y códigos presentes y las vincula con los individuos, contextos y épocas en las que fueron producidas.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                65
+              ],
+              "printedPages": [
+                65
+              ]
+            },
+            "pdfPage": 65,
+            "printedPage": 65
+          },
+          {
+            "id": "APRECIA_MANIFESTACIONES_ARTISTICO_CULTURALES_G2_02",
+            "text": "Analiza e investiga las características principales de manifestaciones artístico-culturales de diversos contextos e identifica las reacciones que genera en su audiencia.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                65
+              ],
+              "printedPages": [
+                65
+              ]
+            },
+            "pdfPage": 65,
+            "printedPage": 65
+          },
+          {
+            "id": "APRECIA_MANIFESTACIONES_ARTISTICO_CULTURALES_G2_03",
+            "text": "Genera hipótesis sobre el significado a partir de la información recogida y explica la relación que existe entre los elementos que la componen y las ideas que comunica. Evalúa la eficacia de las técnicas aplicadas en función del impacto que tienen en la audiencia.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                65
+              ],
+              "printedPages": [
+                65
+              ]
+            },
+            "pdfPage": 65,
+            "printedPage": 65
+          }
+        ],
+        "3": [
+          {
+            "id": "APRECIA_MANIFESTACIONES_ARTISTICO_CULTURALES_G3_01",
+            "text": "Reconoce y describe el modo en que los elementos, principios, y códigos son utilizados para comunicar mensajes, ideas y sentimientos.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                66
+              ],
+              "printedPages": [
+                66
+              ]
+            },
+            "pdfPage": 66,
+            "printedPage": 66
+          },
+          {
+            "id": "APRECIA_MANIFESTACIONES_ARTISTICO_CULTURALES_G3_02",
+            "text": "Investiga el desarrollo de diversos estilos y modos de producción (tecnologías aplicadas) en las expresiones artístico- culturales a lo largo de la historia, para identificar y describir las transformaciones que han experimentado en diferentes contextos y épocas.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                66
+              ],
+              "printedPages": [
+                66
+              ]
+            },
+            "pdfPage": 66,
+            "printedPage": 66
+          },
+          {
+            "id": "APRECIA_MANIFESTACIONES_ARTISTICO_CULTURALES_G3_03",
+            "text": "Interpreta una expresión artístico-cultural a partir de criterios propios, e integra la información recabada para comparar y dar sentido a las expresiones con las que se vincula. Asume una postura a partir de la información que ha recogido en su investigación.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                66
+              ],
+              "printedPages": [
+                66
+              ]
+            },
+            "pdfPage": 66,
+            "printedPage": 66
+          }
+        ],
+        "4": [
+          {
+            "id": "APRECIA_MANIFESTACIONES_ARTISTICO_CULTURALES_G4_01",
+            "text": "Reconoce la función comu nicativa de los elementos, principios y códigos de manifestaciones artístico- culturales de diversas culturas, y se cuestiona sobre aquello que distingue las artes de otras expresiones y producciones del ser humano.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                66
+              ],
+              "printedPages": [
+                66
+              ]
+            },
+            "pdfPage": 66,
+            "printedPage": 66
+          },
+          {
+            "id": "APRECIA_MANIFESTACIONES_ARTISTICO_CULTURALES_G4_02",
+            "text": "Investiga las similitudes y diferencias en el estilo, los temas, las intenciones y las cualidades estéticas de manifestaciones artístico-culturales de diversos contextos y épocas. Discute sobre la contribución de las artes y los artistas a la sociedad.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                66
+              ],
+              "printedPages": [
+                66
+              ]
+            },
+            "pdfPage": 66,
+            "printedPage": 66
+          },
+          {
+            "id": "APRECIA_MANIFESTACIONES_ARTISTICO_CULTURALES_G4_03",
+            "text": "Interpreta el sentido de una expresión artístico-cultural y lo justifica utilizando el lenguaje propio de las artes. Contrasta su postura personal con las opiniones de sus pares.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                66
+              ],
+              "printedPages": [
+                66
+              ]
+            },
+            "pdfPage": 66,
+            "printedPage": 66
+          }
+        ],
+        "5": [
+          {
+            "id": "APRECIA_MANIFESTACIONES_ARTISTICO_CULTURALES_G5_01",
+            "text": "Reconoce la función comunicativa y las cualidades estéticas de los elementos, principios y códigos asociados a cada lenguaje del arte.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                67
+              ],
+              "printedPages": [
+                67
+              ]
+            },
+            "pdfPage": 67,
+            "printedPage": 67
+          },
+          {
+            "id": "APRECIA_MANIFESTACIONES_ARTISTICO_CULTURALES_G5_02",
+            "text": "Investiga el desarrollo de diversos estilos y modos de producción en las expresiones artístico- culturales a lo largo de la historia, para identificar y describir las transformaciones que han experimentado en diferentes contextos y épocas. Identifica la manera en que manifestaciones contemporáneas están influenciadas por el pasado.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                67
+              ],
+              "printedPages": [
+                67
+              ]
+            },
+            "pdfPage": 67,
+            "printedPage": 67
+          },
+          {
+            "id": "APRECIA_MANIFESTACIONES_ARTISTICO_CULTURALES_G5_03",
+            "text": "Integra la información recogida y evalúa la efectividad de una manifestación de acuerdo a la influencia que puede tener sobre las ideas, sentimientos y actitudes de un público específico. Interpreta las intenciones y los significados y lo justifica basándose en los elementos y principios que definen su riqueza y posible valor cultural.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                67
+              ],
+              "printedPages": [
+                67
+              ]
+            },
+            "pdfPage": 67,
+            "printedPage": 67
+          }
         ]
       },
-      "verificationStatus": "label-extracted-pending-curricular-extraction",
-      "extractionNotes": "Nombre normalizado en primera pasada OCR; capacidades, estándares y desempeños pendientes de transcripción y cotejo visual."
+      "sourceRef": {
+        "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+        "pdfPages": [
+          63,
+          64,
+          65,
+          66,
+          67
+        ],
+        "printedPages": [
+          63,
+          64,
+          65,
+          66,
+          67
+        ]
+      },
+      "verificationStatus": "extracted-from-draft-pdf-text-layer-pending-final-rm649-audit",
+      "extractionNotes": "Extraído de capa de texto digital del Documento de trabajo (217 pp.)."
     },
     {
       "id": "CREA_PROYECTOS_LENGUAJES_ARTISTICOS",
@@ -70,43 +371,338 @@
         4,
         5
       ],
-      "capacities": [],
+      "capacities": [
+        {
+          "id": "CREA_PROYECTOS_LENGUAJES_ARTISTICOS_CAP_01",
+          "name": "Explora y experimenta los lenguajes del arte",
+          "description": "Significa experimentar, improvisar y desarrollar habilidades en el uso de los medios, materiales, herramientas y técnicas de los diversos lenguajes del arte.",
+          "sourceRef": {
+            "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+            "pdfPages": [
+              68
+            ],
+            "printedPages": [
+              68
+            ]
+          }
+        },
+        {
+          "id": "CREA_PROYECTOS_LENGUAJES_ARTISTICOS_CAP_02",
+          "name": "Aplica procesos creativos",
+          "description": "Supone generar ideas, investigar, tomar decisiones y poner en práctica sus conocimientos para elaborar un proyecto artístico individual o colaborativo en relación a una intención específica.",
+          "sourceRef": {
+            "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+            "pdfPages": [
+              68
+            ],
+            "printedPages": [
+              68
+            ]
+          }
+        },
+        {
+          "id": "CREA_PROYECTOS_LENGUAJES_ARTISTICOS_CAP_03",
+          "name": "Evalúa y socializa sus procesos y proyectos",
+          "description": "Significa registrar sus experiencias, comunicar sus descubrimientos y compartir sus creaciones con otros, para profundizar en ellos y reflexionar sobre sus ideas y experiencias.",
+          "sourceRef": {
+            "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+            "pdfPages": [
+              68
+            ],
+            "printedPages": [
+              68
+            ]
+          }
+        }
+      ],
       "standardsByCycle": {
-        "VI": null,
-        "VII": null
+        "VI": {
+          "description": "Crea proyectos artísticos individuales o colaborativos que representan y comunican ideas e intenciones específicas. Selecciona, experimenta y usa los elementos del arte, los medios, materiales, herramientas, técnicas y procedimientos apropiados para sus necesidades de expresión y comunicación. Genera o desarrolla ideas investigando una serie de recursos asociados a conceptos, técnicas o problemas específicos personales o sociales. Planifica, diseña, improvisa y manipula elementos de los diversos lenguajes del arte para explorar el potencial de sus ideas e incorpora influencias de su propia cultura y de otras. Registra las etapas de sus procesos de creación y reflexiona sobre la efectividad de sus proyectos, modificándolos de manera continua para lograr sus intenciones. Establece estrategias de mejora para que sus proyectos tengan un mayor impacto a futuro. Planifica la presentación de sus proyectos considerando su intención y el público al que se dirige.",
+          "sourceRef": {
+            "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+            "pdfPages": [
+              69
+            ],
+            "printedPages": [
+              69
+            ]
+          },
+          "verificationStatus": "extracted-from-pdf-text-layer-draft-documento-de-trabajo"
+        },
+        "VII": {
+          "description": "Crea proyectos artísticos que comunican de man era efectiva ideas o asuntos pertinentes a su realidad y a audiencias en particular. Selecciona y prueba nuevas maneras de combinar elementos de los diversos lenguajes artísticos para lograr sus propósitos comunicativos y expresivos. Experimenta con medios convencionales y no-convencionales, materiales y técnicas de acuerdo a sus intenciones y muestra dominio en su uso y el desarrollo inicial de un estilo personal. Innova y toma riesgos para concretizar sus ideas y va modificando sus trabajos de acuerdo a descubrimientos que surgen en el proceso de creación artística. Genera ideas de manera interdisciplinaria y planifica proyectos artísticos de manera individual o colaborativa. Utiliza una variedad de referentes culturales, tomando en cuenta tanto prácticas tradicionales como nuevas tecnologías. Toma decisiones al combinar y manipular los elementos del arte para encontrar la manera más efectiva de comunicar mensajes, experiencias, ideas y sentimientos. Registra de manera visual y escrita los procesos usados en el desarrollo de sus propios trabajos. Planifica y adecúa sus presentaciones de acuerdo al público. Evalúa la efectividad de su proyecto, describiendo el impacto del proyecto para él mismo y para la comunidad.",
+          "sourceRef": {
+            "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+            "pdfPages": [
+              69
+            ],
+            "printedPages": [
+              69
+            ]
+          },
+          "verificationStatus": "extracted-from-pdf-text-layer-draft-documento-de-trabajo"
+        }
       },
       "performancesByGrade": {
-        "1": null,
-        "2": null,
-        "3": null,
-        "4": null,
-        "5": null
-      },
-      "sourceRef": {
-        "document": "Programa Curricular de Educación Secundaria — MINEDU, 2016 (R.M. N.° 649-2016-MINEDU)",
-        "pdfPages": [
-          78,
-          79,
-          80,
-          81,
-          82,
-          83,
-          84,
-          85,
-          86,
-          87,
-          88,
-          89
+        "1": [
+          {
+            "id": "CREA_PROYECTOS_LENGUAJES_ARTISTICOS_G1_01",
+            "text": "Reconoce y usa los elementos de los lenguajes del arte cuando explora libremente para ampliar sus recursos expresivos, y explora con distintas maneras de utilizar recursos y técnicas para ensayar su efecto en diversos tipos de composic iones artísticas.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                70
+              ],
+              "printedPages": [
+                70
+              ]
+            },
+            "pdfPage": 70,
+            "printedPage": 70
+          },
+          {
+            "id": "CREA_PROYECTOS_LENGUAJES_ARTISTICOS_G1_02",
+            "text": "Planifica trabajos de manera independiente o colaborativa, demostrando entender la intención de su trabajo e incorporando referencias de diversos contextos culturales e históricos (por ejemplo, cuando crea una escultura de una figura en movimiento). Mientras desarrolla sus trabajos, explora y manipula los elementos del arte para comunicar sus ideas con mayor claridad e incorpora recursos tecnológicos cuando cree necesario.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                70
+              ],
+              "printedPages": [
+                70
+              ]
+            },
+            "pdfPage": 70,
+            "printedPage": 70
+          },
+          {
+            "id": "CREA_PROYECTOS_LENGUAJES_ARTISTICOS_G1_03",
+            "text": "Documenta las fuentes de sus ideas y las razones por las cuales ha tomado decisiones en su proceso creativo. Reflexiona con sus pares y evalúa las cualidades estéticas y el manejo del lenguaje de las artes en sus creaciones y reconoce su rol en el proceso creativo.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                70
+              ],
+              "printedPages": [
+                70
+              ]
+            },
+            "pdfPage": 70,
+            "printedPage": 70
+          }
+        ],
+        "2": [
+          {
+            "id": "CREA_PROYECTOS_LENGUAJES_ARTISTICOS_G2_01",
+            "text": "Explora maneras en que los elementos del arte, los materiales, herramientas, técnicas y procedimientos pueden ser combinados y manipulados para ampliar sus posibilidades expresivas y lograr sus intenciones específicas.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                70
+              ],
+              "printedPages": [
+                70
+              ]
+            },
+            "pdfPage": 70,
+            "printedPage": 70
+          },
+          {
+            "id": "CREA_PROYECTOS_LENGUAJES_ARTISTICOS_G2_02",
+            "text": "Planifica trabajos de manera independiente o colaborativa demuestra una conciencia de la intención y basándose en diversos referentes culturales y tecnológicos. Desarrolla trabajos usando las artes de manera integrada para promocionar o comunicar asuntos de importancia social.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                70
+              ],
+              "printedPages": [
+                70
+              ]
+            },
+            "pdfPage": 70,
+            "printedPage": 70
+          },
+          {
+            "id": "CREA_PROYECTOS_LENGUAJES_ARTISTICOS_G2_03",
+            "text": "Documenta de manera visual y escrita las decisiones que ha ido tomando durante el proceso creativo. Reflexiona y evalúa las cualidades estéticas de sus creaciones, el manejo del lenguaje de las artes y el uso efectivo de los medios, materiales, herramientas y técnicas en relación a su intención. Reconoce su rol en la creación y las oportunidades de mejora para próximas presentacione s.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                70
+              ],
+              "printedPages": [
+                70
+              ]
+            },
+            "pdfPage": 70,
+            "printedPage": 70
+          }
+        ],
+        "3": [
+          {
+            "id": "CREA_PROYECTOS_LENGUAJES_ARTISTICOS_G3_01",
+            "text": "Prueba diferentes maneras de usar y combinar elementos del lenguaje de las artes para potenciar sus intenciones comunicativas o expresivas. Investiga las posibilidades expresivas de los medios, técnicas y tecnologías y practica con aquellos que no le son familiares, con el fin de dominarlos y aplicarlos en sus creaciones.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                71
+              ],
+              "printedPages": [
+                71
+              ]
+            },
+            "pdfPage": 71,
+            "printedPage": 71
+          },
+          {
+            "id": "CREA_PROYECTOS_LENGUAJES_ARTISTICOS_G3_02",
+            "text": "Planifica sus trabajos de manera individual o colaborativa, usando diversos referentes artístico-culturales con los que ha entrado en contacto y que le son significativos. Diseña soluciones en las que aplica medios tradicionales y no tradicionales que brinden soluciones a temas o asuntos de interés sobre los cuales desea comunicarse.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                71
+              ],
+              "printedPages": [
+                71
+              ]
+            },
+            "pdfPage": 71,
+            "printedPage": 71
+          },
+          {
+            "id": "CREA_PROYECTOS_LENGUAJES_ARTISTICOS_G3_03",
+            "text": "Documenta las diversas fuentes que ha usado para generar ideas y muestra imágenes o registros de cómo ha diseñado su trabajo de manera individual o colaborativa. Asume diversos roles en la presentación de sus proyectos y participa de algunas estrategias de difusión para convocar al público objetivo al que se dirige.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                71
+              ],
+              "printedPages": [
+                71
+              ]
+            },
+            "pdfPage": 71,
+            "printedPage": 71
+          }
+        ],
+        "4": [
+          {
+            "id": "CREA_PROYECTOS_LENGUAJES_ARTISTICOS_G4_01",
+            "text": "Investiga y combina elementos, medios y técnicas convencionales y no convencionales para enriquecer sus formas de representar, crear discursos o narrativas diversas así como para potenciar sus recursos expresivos.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                71
+              ],
+              "printedPages": [
+                71
+              ]
+            },
+            "pdfPage": 71,
+            "printedPage": 71
+          },
+          {
+            "id": "CREA_PROYECTOS_LENGUAJES_ARTISTICOS_G4_02",
+            "text": "Desarrolla y mejora sus ideas en para brindar soluciones innovadoras para resolver problemas planteados colectivamente, que respondan a indagaciones previas e información proveniente de diversas fuentes de información. Realiz a proyectos artísticos interdisciplinarios donde usa nuevas tecnologías que son propias de su entorno de aprendizaje.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                71
+              ],
+              "printedPages": [
+                71
+              ]
+            },
+            "pdfPage": 71,
+            "printedPage": 71
+          },
+          {
+            "id": "CREA_PROYECTOS_LENGUAJES_ARTISTICOS_G4_03",
+            "text": "Mantiene un registro visual o escrito de los procesos usados para crear sus proyectos. Asume diferentes roles en la organización y la presentación de su proyectos, tomando en cuenta sus propósitos, el público al que se dirige y el contexto, para potenciar el efecto que espera generar. Evalúa el impacto que tienen sus proyectos para él mismo y los demás.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                71
+              ],
+              "printedPages": [
+                71
+              ]
+            },
+            "pdfPage": 71,
+            "printedPage": 71
+          }
+        ],
+        "5": [
+          {
+            "id": "CREA_PROYECTOS_LENGUAJES_ARTISTICOS_G5_01",
+            "text": "Propone nuevas maneras de combinar elementos del arte, y practica con una variedad de medios, materiales y técnicas para seguir desarrollando y potenciando sus habilidades comunicativas y expresivas. Empieza a desarrollar un estilo personal.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                72
+              ],
+              "printedPages": [
+                72
+              ]
+            },
+            "pdfPage": 72,
+            "printedPage": 72
+          },
+          {
+            "id": "CREA_PROYECTOS_LENGUAJES_ARTISTICOS_G5_02",
+            "text": "Desarrolla ideas que reflejan conocimiento de los lenguajes artísticos que va utilizar y selecciona referentes artísticos y culturales particulares de acuerdo a sus intenciones. Realiza proyectos artísticos interdisciplinarios donde combina elementos y principios del arte para lograr sus intenciones y los va mejorando en respuesta a la auto-evaluación y retroalimentación que recibe durante el proceso de creación.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                72
+              ],
+              "printedPages": [
+                72
+              ]
+            },
+            "pdfPage": 72,
+            "printedPage": 72
+          },
+          {
+            "id": "CREA_PROYECTOS_LENGUAJES_ARTISTICOS_G5_03",
+            "text": "Documenta sus procesos de manera visual y escrita demostrando entender cómo ha seleccionado elementos, medios, materiales y t écnicas para desarrollar sus ideas. Selecciona los formatos de presentación de sus proyectos, tomando en cuenta sus propósitos, el público al que se dirige y el contexto, para potenciar el efecto que espera generar. Evalúa el impacto que tienen sus proyectos para él mismo y los demás y sistematiza lo aprendido para aplicarlo en nuevos emprendimientos.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                72
+              ],
+              "printedPages": [
+                72
+              ]
+            },
+            "pdfPage": 72,
+            "printedPage": 72
+          }
         ]
       },
-      "verificationStatus": "label-extracted-pending-curricular-extraction",
-      "extractionNotes": "Nombre normalizado en primera pasada OCR; capacidades, estándares y desempeños pendientes de transcripción y cotejo visual."
+      "sourceRef": {
+        "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+        "pdfPages": [
+          68,
+          69,
+          70,
+          71,
+          72
+        ],
+        "printedPages": [
+          68,
+          69,
+          70,
+          71,
+          72
+        ]
+      },
+      "verificationStatus": "extracted-from-draft-pdf-text-layer-pending-final-rm649-audit",
+      "extractionNotes": "Extraído de capa de texto digital del Documento de trabajo (217 pp.)."
     }
   ],
   "auditNotes": [
-    "Primera pasada OCR.",
-    "Capacidades, estándares y desempeños pendientes de extracción y cotejo visual.",
-    "Este archivo conserva las competencias identificadas, pero capacidades, estándares y desempeños permanecen pendientes.",
-    "No usar como catálogo completo ni habilitar generación documental curricular con estos registros hasta completar la extracción y auditoría visual."
+    "Extraído directamente de la capa de texto digital del PDF adjunto (Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)), páginas 57–72.",
+    "El PDF fuente corresponde a la versión \"Documento de trabajo\" (217 pp., marca de agua vectorial); mantiene pending-visual-audit respecto al PDF final escaneado R.M. N.° 649-2016-MINEDU (259 pp.)."
   ]
 }

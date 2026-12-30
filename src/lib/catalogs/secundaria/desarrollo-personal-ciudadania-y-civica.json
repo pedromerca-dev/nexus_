@@ -2,13 +2,17 @@
   "catalogId": "CNEB-SECUNDARIA",
   "areaId": "desarrollo-personal-ciudadania-y-civica",
   "areaName": "Desarrollo Personal, Ciudadanía y Cívica",
-  "sourceSection": "6.1",
-  "status": "partial-extraction-not-production-ready",
+  "sourceSection": "2.1",
+  "status": "extracted-from-draft-documento-de-trabajo-pending-rm649-final-audit",
   "sourceRef": {
-    "document": "Programa Curricular de Educación Secundaria — MINEDU, 2016 (R.M. N.° 649-2016-MINEDU)",
+    "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
     "pdfPages": [
-      31,
-      42
+      7,
+      20
+    ],
+    "printedPages": [
+      7,
+      20
     ]
   },
   "competencies": [
@@ -29,114 +33,667 @@
         {
           "id": "CONSTRUYE_SU_IDENTIDAD_CAP_01",
           "name": "Se valora a sí mismo",
-          "description": "El estudiante reconoce sus características, cualidades, limitaciones y potencialidades que lo hacen ser quien es, que le permiten aceptarse, sentirse bien consigo mismo y ser capaz de asumir retos y alcanzar sus metas. Además, se reconoce como integrante de una colectividad sociocultural específica y tiene sentido de pertenencia a su familia, escuela, comunidad, país y mundo.",
+          "description": "es decir, el estudiante reconoce sus características, cualidades, limitaciones y potencialidades que lo hacen ser quien es, que le permiten aceptarse, sentirse bien consigo mismo y ser capaz de asumir retos y alcanzar sus metas. Además, se reconoce como integrante de una colectividad sociocultural específica y tiene sentido de pertenencia a su familia, escuela, comunidad, país y mundo.",
           "sourceRef": {
-            "document": "Programa Curricular de Educación Secundaria — MINEDU, 2016",
+            "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
             "pdfPages": [
-              33
+              11
             ],
             "printedPages": [
-              33
+              11
             ]
           }
         },
         {
           "id": "CONSTRUYE_SU_IDENTIDAD_CAP_02",
           "name": "Autorregula sus emociones",
-          "description": "Significa que el estudiante reconoce y toma conciencia de sus emociones, a fin de poder expresarlas de manera adecuada según el contexto, los patrones culturales diversos y las consecuencias que estas tienen para sí mismo y para los demás. Ello le permite regular su comportamiento, en favor de su bienestar y el de los demás.",
+          "description": "es que el estudiante reconoce y toma conciencia de sus emociones, a fin de poder expresarlas de manera adecuada según el contexto, los patrones culturales diversos y las consecuencias que estas tienen para sí mismo y para los demás. Ello le permite regular su comportamiento, en favor de su bienestar y el de los demás.",
           "sourceRef": {
-            "document": "Programa Curricular de Educación Secundaria — MINEDU, 2016",
+            "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
             "pdfPages": [
-              33
+              11
             ],
             "printedPages": [
-              33
+              11
             ]
           }
         },
         {
           "id": "CONSTRUYE_SU_IDENTIDAD_CAP_03",
           "name": "Reflexiona y argumenta éticamente",
-          "description": "Significa que el estudiante analice situaciones cotidianas para identificar los valores que están presentes en ellas y asumir una posición sustentada en argumentos razonados y en principios éticos. Implica también tomar conciencia de las propias decisiones y acciones, a partir de reflexionar sobre si estas responden a los principios éticos asumidos, y cómo los resultados y consecuencias influyen en sí mismos y en los demás.",
+          "description": "es que el estudiante analice situaciones cotidianas para identificar los valores que están presentes en ellas y asumir una posición, sustentada en argumentos razonados y en principios éticos. Implica también tomar conciencia de las propias decisiones y acciones, a partir de reflexionar sobre si estas responden a los principios éticos asumidos, y cómo los resultados y consecuencias influyen en sí mismos y en los demás.",
           "sourceRef": {
-            "document": "Programa Curricular de Educación Secundaria — MINEDU, 2016",
+            "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
             "pdfPages": [
-              33
+              11
             ],
             "printedPages": [
-              33
+              11
             ]
           }
         },
         {
           "id": "CONSTRUYE_SU_IDENTIDAD_CAP_04",
           "name": "Vive su sexualidad de manera plena y responsable",
-          "description": "Es tomar conciencia de sí mismo como hombre o mujer, a partir del desarrollo de su imagen corporal, de su identidad sexual y de género, y mediante la exploración y valoración de su cuerpo. Supone establecer relaciones de igualdad entre mujeres y hombres, así como relaciones afectivas armoniosas y libres de violencia. También implica identificar y poner en práctica conductas de autocuidado frente a situaciones que ponen en riesgo su bienestar o que vulneran sus derechos sexuales y reproductivos.",
+          "description": "es tomar conciencia de sí mismo como hombre o mujer, a partir del desarrollo de su imagen corporal, de su identidad sexual y de género, y mediante la exploración y valoración de su cuerpo. Supone establecer relaciones de igualdad entre mujeres y hombres, así como relaciones afectivas armoniosas y libres de violencia. También implica identificar y poner en práctica conductas de autocuidado frente a situaciones que ponen en riesgo su bienestar o que vulneran sus derechos sexuales y reproductivos.",
           "sourceRef": {
-            "document": "Programa Curricular de Educación Secundaria — MINEDU, 2016",
+            "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
             "pdfPages": [
-              33
+              11
             ],
             "printedPages": [
-              33
+              11
             ]
           }
         }
       ],
       "standardsByCycle": {
         "VI": {
-          "description": "Construye su identidad al tomar conciencia de los aspectos que lo hacen único, cuando se reconoce a sí mismo a partir de sus características personales, culturales y sociales, y de sus logros, valorando el aporte de las familias en su formación personal. Se desenvuelve con agrado y confianza en diversos grupos. Selecciona y utiliza las estrategias más adecuadas para regular sus emociones y comportamiento, y comprende las razones de los comportamientos propios y de los otros. Argumenta su posición frente a situaciones de conflicto moral, considerando las intenciones de las personas involucradas, los principios éticos y las normas establecidas. Analiza las consecuencias de sus decisiones y se propone comportamientos en los que estén presentes criterios éticos.",
+          "description": "Construye su identidad al tomar conciencia de los aspectos que lo hacen único, cuando se reconoce a sí mismo a partir de sus características personales, culturales y sociales, y de sus logros, valorando el aporte de las familias en su formación personal. Se desenvuelve con agrado y confianza en diversos grupos. Selecciona y utiliza las estrategias más adecuadas para regular sus emociones y comportamiento, y comprende las razones de los comportamientos propios y de los otros. Argumenta su posición frente a situaciones de conflicto moral, considerando las intenciones de las personas involucradas, los principios éticos y las normas establecidas. Analiza las consecuencias de sus decisiones y se propone comportamientos en los que estén presentes criterios éticos. Se relaciona con igualdad o equidad y analiza críticamente situaciones de desigualdad de género en diferentes contextos. Demuestra respeto y cuidado por el otro en sus relaciones afectivas, y propone pautas para prevenir y protegerse de situaciones que afecten su integridad en relación a la salud sexual y reproductiva.",
           "sourceRef": {
-            "document": "Programa Curricular de Educación Secundaria — MINEDU, 2016 (R.M. N.° 649-2016-MINEDU)",
+            "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
             "pdfPages": [
-              34
+              12
             ],
             "printedPages": [
-              34
+              12
             ]
           },
-          "verificationStatus": "transcribed-from-source-OCR-pending-final-visual-proofread"
+          "verificationStatus": "extracted-from-pdf-text-layer-draft-documento-de-trabajo",
+          "note": "1 Entendemos metas éticas de vida como por ejemplo: ser justo, ser responsable, entre otros. | 2 Estas identidades son la familiar, cultural, religiosa, sexual, de género, étnica, política, entre otras."
         },
         "VII": {
-          "description": "Construye su identidad al tomar conciencia de los aspectos que lo hacen único, cuando se reconoce a sí mismo y valora sus identidades*, sus logros y los cambios que se dan en su desarrollo. Se reconoce como parte de un mundo globalizado. Manifiesta de manera regulada sus emociones, sentimientos, logros e ideas distinguiendo el contexto y las personas, y comprendiendo sus causas y consecuencias. Asume una postura ética frente a una situación de conflicto moral, integrando en su argumentación principios éticos, los derechos fundamentales, la dignidad de todas las personas. Reflexiona sobre las consecuencias de sus decisiones. Se plantea comportamientos que incluyen elementos éticos de respeto a los derechos de los demás y de búsqueda de justicia teniendo en cuenta la responsabilidad de cada quien por sus acciones. Se relaciona con los demás bajo un marco de derechos, sin discriminar por género u orientación sexual y sin violencia. Desarrolla relaciones afectivas, de amistad o de pareja, basadas en la reciprocidad y el respeto. Identifica situaciones que vulneran los derechos sexuales y reproductivos y propone pautas para prevenirlas y protegerse frente a ellas.",
+          "description": "Construye su identidad al tomar conciencia de los aspectos que lo hacen único, cuando se reconoce a sí mismo y valora sus identidades, sus logros y los cambios que se dan en su desarrollo. Se reconoce como parte de un mundo globalizado. Manifiesta sus emociones, sentimientos, logros e ideas distinguiendo el contexto y las personas, y comprendiendo sus causas y consecuencias. Asume una postura ética frente a una situación de conflicto moral, integrando en su argumentación principios éticos, los derechos fundamentales, la dignidad de todas las personas. Reflexiona sobre las consecuencias de sus decisiones. Se plantea comportamientos que incluyen elementos éticos de respeto a los derechos de los demás y de búsqueda de justicia teniendo en cuenta la responsabilidad de cada quien por sus acciones. Se relaciona con los demás bajo un marco de derechos, sin discriminar por género u orientación sexual y sin violencia. Desarrolla relaciones afectivas, de amistad o de pareja, basadas en la reciprocidad y el respeto. Identifica situaciones que vulneran los derechos sexuales y reproductivos y propone pautas para prevenirlas y protegerse frente a ellas.",
           "sourceRef": {
-            "document": "Programa Curricular de Educación Secundaria — MINEDU, 2016 (R.M. N.° 649-2016-MINEDU)",
+            "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
             "pdfPages": [
-              34
+              12
             ],
             "printedPages": [
-              34
+              12
             ]
           },
-          "verificationStatus": "transcribed-from-source-OCR-pending-final-visual-proofread"
+          "verificationStatus": "extracted-from-pdf-text-layer-draft-documento-de-trabajo",
+          "note": "1 Entendemos metas éticas de vida como por ejemplo: ser justo, ser responsable, entre otros. | 2 Estas identidades son la familiar, cultural, religiosa, sexual, de género, étnica, política, entre otras."
         }
       },
       "performancesByGrade": {
-        "1": null,
-        "2": null,
-        "3": null,
-        "4": null,
-        "5": null
-      },
-      "sourceRef": {
-        "document": "Programa Curricular de Educación Secundaria — MINEDU, 2016 (R.M. N.° 649-2016-MINEDU)",
-        "pdfPages": [
-          31,
-          32,
-          33,
-          34,
-          35,
-          36,
-          37,
-          38,
-          39,
-          40,
-          41,
-          42
+        "1": [
+          {
+            "id": "CONSTRUYE_SU_IDENTIDAD_G1_01",
+            "text": "Descubre los cambios propios de su etapa de desarrollo y valora sus características personales y culturales.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                13
+              ],
+              "printedPages": [
+                13
+              ]
+            },
+            "pdfPage": 13,
+            "printedPage": 13
+          },
+          {
+            "id": "CONSTRUYE_SU_IDENTIDAD_G1_02",
+            "text": "Establece semejanzas y diferencias entre su propia cultura y la de sus compañeros.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                13
+              ],
+              "printedPages": [
+                13
+              ]
+            },
+            "pdfPage": 13,
+            "printedPage": 13
+          },
+          {
+            "id": "CONSTRUYE_SU_IDENTIDAD_G1_03",
+            "text": "Analiza las causas y consecuencias de sus emociones y utiliza estrategias pertinentes para regularlas.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                13
+              ],
+              "printedPages": [
+                13
+              ]
+            },
+            "pdfPage": 13,
+            "printedPage": 13
+          },
+          {
+            "id": "CONSTRUYE_SU_IDENTIDAD_G1_04",
+            "text": "Asume una posición frente a un conflicto moral, tomando en cuenta principios éticos.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                13
+              ],
+              "printedPages": [
+                13
+              ]
+            },
+            "pdfPage": 13,
+            "printedPage": 13
+          },
+          {
+            "id": "CONSTRUYE_SU_IDENTIDAD_G1_05",
+            "text": "Manifiesta su deseo de ser una persona que no lastime a los otros.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                13
+              ],
+              "printedPages": [
+                13
+              ]
+            },
+            "pdfPage": 13,
+            "printedPage": 13
+          },
+          {
+            "id": "CONSTRUYE_SU_IDENTIDAD_G1_06",
+            "text": "Se relaciona con sus compañeros con equidad y reflexiona sobre los efectos de las normas sociales en la vida de mujeres y hombres, mostrando rechazo frente a aquellas que generan desigualdad.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                13
+              ],
+              "printedPages": [
+                13
+              ]
+            },
+            "pdfPage": 13,
+            "printedPage": 13
+          },
+          {
+            "id": "CONSTRUYE_SU_IDENTIDAD_G1_07",
+            "text": "Dialoga sobre la importancia del cuidado de sí mismo en relación a la salud sexual y reproductiva identificando situaciones que la ponen en riesgo.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                13
+              ],
+              "printedPages": [
+                13
+              ]
+            },
+            "pdfPage": 13,
+            "printedPage": 13
+          }
+        ],
+        "2": [
+          {
+            "id": "CONSTRUYE_SU_IDENTIDAD_G2_01",
+            "text": "Acepta sus características personales, culturales, sociales y sus logros y valora la participación de su familia en su formación.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                13
+              ],
+              "printedPages": [
+                13
+              ]
+            },
+            "pdfPage": 13,
+            "printedPage": 13
+          },
+          {
+            "id": "CONSTRUYE_SU_IDENTIDAD_G2_02",
+            "text": "Explica que una persona puede pertenecer a diferentes grupos culturales y sociales (religiosos, ambientalistas, animalistas, de género, organizaciones juveniles, etc.) y que eso enriquece su identidad.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                13
+              ],
+              "printedPages": [
+                13
+              ]
+            },
+            "pdfPage": 13,
+            "printedPage": 13
+          },
+          {
+            "id": "CONSTRUYE_SU_IDENTIDAD_G2_03",
+            "text": "Comprende las causas y consecuencias de sus emociones, sentimientos y comportamientos y el de los demás, utiliza estrategias de autorregulación de acuerdo a la situación que se presenta.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                13
+              ],
+              "printedPages": [
+                13
+              ]
+            },
+            "pdfPage": 13,
+            "printedPage": 13
+          },
+          {
+            "id": "CONSTRUYE_SU_IDENTIDAD_G2_04",
+            "text": "Argumenta las razones de su posición tomando en cuenta principios éticos sobre lo correcto o incorrecto de sus acciones y de las acciones de las personas.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                13
+              ],
+              "printedPages": [
+                13
+              ]
+            },
+            "pdfPage": 13,
+            "printedPage": 13
+          },
+          {
+            "id": "CONSTRUYE_SU_IDENTIDAD_G2_05",
+            "text": "Manifiesta su deseo de ser una persona que no lastime a los otros y rija su vida con una perspectiva ética.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                13
+              ],
+              "printedPages": [
+                13
+              ]
+            },
+            "pdfPage": 13,
+            "printedPage": 13
+          },
+          {
+            "id": "CONSTRUYE_SU_IDENTIDAD_G2_06",
+            "text": "Se relaciona con sus compañeros y compañeras con equidad o igualdad y analiza críticamente situaciones de desigualdad de género en diferentes contextos y promueve el cuidado del otro y la reciprocidad en las relaciones de amistad y pareja.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                13
+              ],
+              "printedPages": [
+                13
+              ]
+            },
+            "pdfPage": 13,
+            "printedPage": 13
+          },
+          {
+            "id": "CONSTRUYE_SU_IDENTIDAD_G2_07",
+            "text": "Propon e pautas para prevenir y protegerse de situaciones que afecten su integridad en relación a la salud sexual y reproductiva, reconociendo la importancia del autocuidado.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                13
+              ],
+              "printedPages": [
+                13
+              ]
+            },
+            "pdfPage": 13,
+            "printedPage": 13
+          }
+        ],
+        "3": [
+          {
+            "id": "CONSTRUYE_SU_IDENTIDAD_G3_01",
+            "text": "Valora sus características personales, culturales, sociales, sus logros y sus potencialidades, comprendiendo que cada uno tiene un proceso propio de desarrollo",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                14
+              ],
+              "printedPages": [
+                14
+              ]
+            },
+            "pdfPage": 14,
+            "printedPage": 14,
+            "note": "3 Estas identidades son la familiar, cultural, religiosa, sexual, de género, étnica, política, entre otras."
+          },
+          {
+            "id": "CONSTRUYE_SU_IDENTIDAD_G3_02",
+            "text": "Reflexiona sobre las prácticas culturales de su pueblo y muestra aprecio por su herencia cultural y la del país, sintiéndose parte de él.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                14
+              ],
+              "printedPages": [
+                14
+              ]
+            },
+            "pdfPage": 14,
+            "printedPage": 14,
+            "note": "3 Estas identidades son la familiar, cultural, religiosa, sexual, de género, étnica, política, entre otras."
+          },
+          {
+            "id": "CONSTRUYE_SU_IDENTIDAD_G3_03",
+            "text": "Manifiesta sus emociones y sentimientos de acuerdo a la situación que se presenta y utiliza estrategias para la autorregulación que le hacen sentir bien.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                14
+              ],
+              "printedPages": [
+                14
+              ]
+            },
+            "pdfPage": 14,
+            "printedPage": 14,
+            "note": "3 Estas identidades son la familiar, cultural, religiosa, sexual, de género, étnica, política, entre otras."
+          },
+          {
+            "id": "CONSTRUYE_SU_IDENTIDAD_G3_04",
+            "text": "Sustenta con argumentos razonados una postura ética ante una situación de conflicto moral que involucra los derechos humanos.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                14
+              ],
+              "printedPages": [
+                14
+              ]
+            },
+            "pdfPage": 14,
+            "printedPage": 14,
+            "note": "3 Estas identidades son la familiar, cultural, religiosa, sexual, de género, étnica, política, entre otras."
+          },
+          {
+            "id": "CONSTRUYE_SU_IDENTIDAD_G3_05",
+            "text": "Expresa su decisión de ser una persona que no lastime a los otros, colabore con el bien común y rija su vida con una perspectiva ética.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                14
+              ],
+              "printedPages": [
+                14
+              ]
+            },
+            "pdfPage": 14,
+            "printedPage": 14,
+            "note": "3 Estas identidades son la familiar, cultural, religiosa, sexual, de género, étnica, política, entre otras."
+          },
+          {
+            "id": "CONSTRUYE_SU_IDENTIDAD_G3_06",
+            "text": "Se relaciona con todas las personas con equidad, analiza críticamente estereotipos relacionados a la sexualidad y aquellos que son fuente de discriminación, reconoce conducta s violentas en las relaciones de amistad o pareja, mostrando rechazo frente a ellas, explica la importancia del respeto, el consentimiento, cuidado del otro y la reciprocidad.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                14
+              ],
+              "printedPages": [
+                14
+              ]
+            },
+            "pdfPage": 14,
+            "printedPage": 14,
+            "note": "3 Estas identidades son la familiar, cultural, religiosa, sexual, de género, étnica, política, entre otras."
+          },
+          {
+            "id": "CONSTRUYE_SU_IDENTIDAD_G3_07",
+            "text": "Identifica conductas de autocuidado frente a situaciones que vulneran sus derech os y salud sexual y reproductiva.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                14
+              ],
+              "printedPages": [
+                14
+              ]
+            },
+            "pdfPage": 14,
+            "printedPage": 14,
+            "note": "3 Estas identidades son la familiar, cultural, religiosa, sexual, de género, étnica, política, entre otras."
+          }
+        ],
+        "4": [
+          {
+            "id": "CONSTRUYE_SU_IDENTIDAD_G4_01",
+            "text": "Valora sus características personales, culturales, sociales, sus logros, sus potencialidades; evalúa sus limitaciones y muestra disposición para superarlas.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                14
+              ],
+              "printedPages": [
+                14
+              ]
+            },
+            "pdfPage": 14,
+            "printedPage": 14,
+            "note": "3 Estas identidades son la familiar, cultural, religiosa, sexual, de género, étnica, política, entre otras."
+          },
+          {
+            "id": "CONSTRUYE_SU_IDENTIDAD_G4_02",
+            "text": "Reflexiona sobre sus prácticas culturales del país, explica la importancia de identificarse con sus grupos sociales (familia, escuela, asociaciones religiosas, ambientalistas, ecologistas, etc.) que configuran su identidad y contribuyen a su desarrollo y el de los demás.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                14
+              ],
+              "printedPages": [
+                14
+              ]
+            },
+            "pdfPage": 14,
+            "printedPage": 14,
+            "note": "3 Estas identidades son la familiar, cultural, religiosa, sexual, de género, étnica, política, entre otras."
+          },
+          {
+            "id": "CONSTRUYE_SU_IDENTIDAD_G4_03",
+            "text": "Expresa sus emociones y sentimientos y utiliza estrategias de autorregulación que le permiten establecer relaciones justas, asertivas y empáticas para el bien con uno mismo y el de los demás.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                14
+              ],
+              "printedPages": [
+                14
+              ]
+            },
+            "pdfPage": 14,
+            "printedPage": 14,
+            "note": "3 Estas identidades son la familiar, cultural, religiosa, sexual, de género, étnica, política, entre otras."
+          },
+          {
+            "id": "CONSTRUYE_SU_IDENTIDAD_G4_04",
+            "text": "Sustenta con argumentos razonados una postura ética ante una situación de conflicto o dilema moral, considerando principios éticos, la dignidad de los seres humanos.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                14
+              ],
+              "printedPages": [
+                14
+              ]
+            },
+            "pdfPage": 14,
+            "printedPage": 14,
+            "note": "3 Estas identidades son la familiar, cultural, religiosa, sexual, de género, étnica, política, entre otras."
+          },
+          {
+            "id": "CONSTRUYE_SU_IDENTIDAD_G4_05",
+            "text": "Expresa su decisión de ser una persona que no lastime a los otros, se involucra en acciones para la búsqueda del bien común y rija su vida con una perspectiva ética.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                14
+              ],
+              "printedPages": [
+                14
+              ]
+            },
+            "pdfPage": 14,
+            "printedPage": 14,
+            "note": "3 Estas identidades son la familiar, cultural, religiosa, sexual, de género, étnica, política, entre otras."
+          },
+          {
+            "id": "CONSTRUYE_SU_IDENTIDAD_G4_06",
+            "text": "Se relaciona con mujeres y varones con equidad y respeto y explica la importancia de establecer vínculos afectivos positivos basados en la reciprocidad, el cuidado del otro y el consentimiento, rechazando toda forma de violencia.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                14
+              ],
+              "printedPages": [
+                14
+              ]
+            },
+            "pdfPage": 14,
+            "printedPage": 14,
+            "note": "3 Estas identidades son la familiar, cultural, religiosa, sexual, de género, étnica, política, entre otras."
+          },
+          {
+            "id": "CONSTRUYE_SU_IDENTIDAD_G4_07",
+            "text": "Realiza acciones para prevenir y protegerse de situaciones que afectan su integridad sexual y la de los demás.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                14
+              ],
+              "printedPages": [
+                14
+              ]
+            },
+            "pdfPage": 14,
+            "printedPage": 14,
+            "note": "3 Estas identidades son la familiar, cultural, religiosa, sexual, de género, étnica, política, entre otras."
+          }
+        ],
+        "5": [
+          {
+            "id": "CONSTRUYE_SU_IDENTIDAD_G5_01",
+            "text": "Valora sus características personales, culturales, sociales, éticas, sus potencialidades, logros y evalúa sus limitaciones planteando estrategias para superarlas.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                15
+              ],
+              "printedPages": [
+                15
+              ]
+            },
+            "pdfPage": 15,
+            "printedPage": 15,
+            "note": "4 Estas identidades son la familiar, cultural, sexual, de género, étnica, política, entre otras."
+          },
+          {
+            "id": "CONSTRUYE_SU_IDENTIDAD_G5_02",
+            "text": "Asume una postura crítica sobre sus prácticas culturales, del país y del mundo y explica cómo la pertenencia a diversos grupos (culturales religiosos, de género, étnicos, políticos, etc.) Influye en la construcción de su identidad.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                15
+              ],
+              "printedPages": [
+                15
+              ]
+            },
+            "pdfPage": 15,
+            "printedPage": 15,
+            "note": "4 Estas identidades son la familiar, cultural, sexual, de género, étnica, política, entre otras."
+          },
+          {
+            "id": "CONSTRUYE_SU_IDENTIDAD_G5_03",
+            "text": "Manifiesta sus emociones, sentimientos e ideas distinguiendo el contexto y las personas, utiliza estrategias para regularlas, con empatía y asertividad en diversos espacios para su bienestar y el de los demás.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                15
+              ],
+              "printedPages": [
+                15
+              ]
+            },
+            "pdfPage": 15,
+            "printedPage": 15,
+            "note": "4 Estas identidades son la familiar, cultural, sexual, de género, étnica, política, entre otras."
+          },
+          {
+            "id": "CONSTRUYE_SU_IDENTIDAD_G5_04",
+            "text": "Asume con argumentos su posición frente a situaciones de conflicto moral, considerando las intenciones de las personas involucradas, las consecuencias de sus posibles decisiones y las normas sociales establecidas.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                15
+              ],
+              "printedPages": [
+                15
+              ]
+            },
+            "pdfPage": 15,
+            "printedPage": 15,
+            "note": "4 Estas identidades son la familiar, cultural, sexual, de género, étnica, política, entre otras."
+          },
+          {
+            "id": "CONSTRUYE_SU_IDENTIDAD_G5_05",
+            "text": "Expresa su decisión de ser una persona que no lastime a los otros y rija su vida con una perspectiva ética y, cuando es posible, se involucra en acciones para la búsqueda de justicia y el bien común.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                15
+              ],
+              "printedPages": [
+                15
+              ]
+            },
+            "pdfPage": 15,
+            "printedPage": 15,
+            "note": "4 Estas identidades son la familiar, cultural, sexual, de género, étnica, política, entre otras."
+          },
+          {
+            "id": "CONSTRUYE_SU_IDENTIDAD_G5_06",
+            "text": "Se relaciona con mujeres y varones con equidad y respeto, explica la importancia de aceptar y comprender su sexualidad para su desarrollo personal y tomar decisiones responsables en la vivencia de la sexualidad en relación a su proyecto de vida. Distingue signos de violencia en las relaciones de amistad o pareja.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                15
+              ],
+              "printedPages": [
+                15
+              ]
+            },
+            "pdfPage": 15,
+            "printedPage": 15,
+            "note": "4 Estas identidades son la familiar, cultural, sexual, de género, étnica, política, entre otras."
+          },
+          {
+            "id": "CONSTRUYE_SU_IDENTIDAD_G5_07",
+            "text": "Realiza acciones para difundir situaciones que vulneran los derechos sexuales y reproductivos y propone pautas de prevención y protección en la escuela y comunidad.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                15
+              ],
+              "printedPages": [
+                15
+              ]
+            },
+            "pdfPage": 15,
+            "printedPage": 15,
+            "note": "4 Estas identidades son la familiar, cultural, sexual, de género, étnica, política, entre otras."
+          }
         ]
       },
-      "verificationStatus": "capacities-visually-verified; cycle-standards-transcribed; grade-performances-pending",
-      "extractionNotes": "Capacidades cotejadas visualmente. Estándares VI/VII transcritos desde OCR de las páginas fuente; requieren una última corrección tipográfica visual. Desempeños por grado aún pendientes."
+      "sourceRef": {
+        "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+        "pdfPages": [
+          11,
+          12,
+          13,
+          14,
+          15
+        ],
+        "printedPages": [
+          11,
+          12,
+          13,
+          14,
+          15
+        ]
+      },
+      "verificationStatus": "extracted-from-draft-pdf-text-layer-pending-final-rm649-audit",
+      "extractionNotes": "Extraído de capa de texto digital del Documento de trabajo (217 pp.). Observaciones de fuente: En p. 13 el encabezado derecho dice \"Desempeños SEGUNDO GRADO 2\"."
     },
     {
       "id": "CONVIVE_PARTICIPA_DEMOCRATICAMENTE",
@@ -155,136 +712,662 @@
         {
           "id": "CONVIVE_PARTICIPA_DEMOCRATICAMENTE_CAP_01",
           "name": "Interactúa con todas las personas",
-          "description": "Reconoce a todos como personas valiosas y con derechos, muestra preocupación por el otro, respeta las diferencias y se enriquece de ellas. Actúa frente a las distintas formas de discriminación (por género, fenotipo, origen étnico, lengua, discapacidad, orientación sexual, edad, nivel socioeconómico, entre otras) y reflexiona sobre las diversas situaciones que vulneran la convivencia democrática.",
+          "description": "es decir, reconoce a todos como personas valiosas y con derechos, muestra preocupación por el otro, respeta las diferencias y se enriquecerse de ellas. Actúa frente a las distintas formas de discriminación (por género, fenotipo, origen étnico, lengua, discapacidad, orientación sexual, edad, nivel socioeconómico, entre otras), y reflexiona sobre las diversas situaciones que vulneran la convivencia democrática.",
           "sourceRef": {
-            "document": "Programa Curricular de Educación Secundaria — MINEDU, 2016",
+            "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
             "pdfPages": [
-              38
+              16
             ],
             "printedPages": [
-              38
+              16
             ]
           }
         },
         {
           "id": "CONVIVE_PARTICIPA_DEMOCRATICAMENTE_CAP_02",
           "name": "Construye normas y asume acuerdos y leyes",
-          "description": "El estudiante participa en la construcción de normas, las respeta y evalúa en relación a los principios que las sustentan, así como cumple los acuerdos y las leyes, reconociendo la importancia de estas para la convivencia; para lo cual, maneja información y conceptos relacionados con la convivencia (como la equidad, el respeto y la libertad) y hace suyos los principios democráticos (la autofundación, la secularidad, la incertidumbre, la ética, la complejidad y lo público).",
+          "description": "es que el estudiante participe en la construcción de normas, las respete y evalúe en relación a los principios que las sustentan, así como, cumple con los acuerdos y las leyes, reconociendo la importancia de estas para la convivencia. Para lo cual, maneja información y conceptos relacionados con la convivencia (como la equidad, el respeto y la libertad) y hace suyo los principios democráticos (la autofundación, la secularidad, la incertidumbre, la ética, la complejidad y lo público).",
           "sourceRef": {
-            "document": "Programa Curricular de Educación Secundaria — MINEDU, 2016",
+            "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
             "pdfPages": [
-              38
+              16
             ],
             "printedPages": [
-              38
+              16
             ]
           }
         },
         {
           "id": "CONVIVE_PARTICIPA_DEMOCRATICAMENTE_CAP_03",
           "name": "Maneja conflictos de manera constructiva",
-          "description": "Es que el estudiante actúe con empatía y asertividad frente a ellos y ponga en práctica pautas y estrategias para resolverlos de manera pacífica y creativa, contribuyendo a construir comunidades democráticas; para lo cual parte de comprender el conflicto como inherente a las relaciones humanas, así como desarrollar criterios para evaluar situaciones en las que estos ocurren.",
+          "description": "es que actúe con empatía y asertividad frente a ellos, y ponga en práctica pautas y estrategias para resolverlos de manera pacífica y creativa, contribuyendo a construir comunidades democráticas. Para lo cual parte de comprender el conflicto como inherente a las relaciones humanas, así como desarrollar criterios para evaluar situaciones en las que estos ocurren.",
           "sourceRef": {
-            "document": "Programa Curricular de Educación Secundaria — MINEDU, 2016",
+            "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
             "pdfPages": [
-              38
+              16
             ],
             "printedPages": [
-              38
+              16
             ]
           }
         },
         {
           "id": "CONVIVE_PARTICIPA_DEMOCRATICAMENTE_CAP_04",
           "name": "Delibera sobre asuntos públicos",
-          "description": "Es que participe en un proceso de reflexión y diálogo sobre asuntos que involucran a todos, donde se plantean diversos puntos de vista y se busca llegar a consensos orientados al bien común. Supone construir una posición propia sobre dichos asuntos basándose en argumentos razonados, la institucionalidad, el Estado de derecho y los principios democráticos, así como valorar y contraponer las diversas posiciones.",
+          "description": "es que participe en un proceso de reflexión y diálogo sobre asuntos que involucran a todos, donde se plantean diversos puntos de vista y se busca llegar a consensos orientados al bien común. Supone construir una posición propia sobre dichos asuntos basándose en argumentos razonados, la institucionalidad, el Estado de derecho y los principios democráticos, así como valorar y contraponer las diversas posiciones.",
           "sourceRef": {
-            "document": "Programa Curricular de Educación Secundaria — MINEDU, 2016",
+            "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
             "pdfPages": [
-              38
+              16
             ],
             "printedPages": [
-              38
+              16
             ]
           }
         },
         {
           "id": "CONVIVE_PARTICIPA_DEMOCRATICAMENTE_CAP_05",
           "name": "Participa en acciones que promueven el bienestar común",
-          "description": "Es que proponga y gestione iniciativas vinculadas con el interés común y con la promoción y defensa de los derechos humanos, tanto en la escuela como en la comunidad. Para ello, se apropia y utiliza canales y mecanismos de participación democrática.",
+          "description": "es que proponga y gestione iniciativas vinculadas con el interés común y con la promoción y defensa de los derechos humanos, tanto en la escuela como en la comunidad. Para ello, se apropia y utiliza canales y mecanismos de participación democrática.",
           "sourceRef": {
-            "document": "Programa Curricular de Educación Secundaria — MINEDU, 2016",
+            "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
             "pdfPages": [
-              38
+              16
             ],
             "printedPages": [
-              38
+              16
             ]
           }
         }
       ],
       "standardsByCycle": {
         "VI": {
-          "description": "Convive y participa democráticamente cuando se relaciona con los demás, respetando las diferencias y los derechos de cada uno, cumpliendo sus deberes y buscando que otros también las cumplan. Se relaciona con personas de culturas distintas, respetando sus costumbres. Construye y evalúa de manera colectiva las normas de convivencia en el aula y en la escuela con base en principios democráticos. Ejerce el rol de mediador en su grupo haciendo uso de la negociación y el diálogo para el manejo de conflictos. Propone, planifica y ejecuta acciones de manera cooperativa, dirigidas a promover el bien común, la defensa de sus derechos y el cumplimiento de sus deberes como miembro de una comunidad. Delibera sobre asuntos públicos formulando preguntas sobre sus causas y consecuencias, analizando argumentos contrarios a los propios y argumentando su postura basándose en fuentes y en otras opiniones.",
+          "description": "Convive y participa democráticamente cuando se relaciona con los demás respetando las diferencias y los derechos de cada uno, cumpliendo sus responsabilidades y buscando que otros también las cumplan. Se relaciona con personas de culturas distintas, respetando sus costumbres. Construye y evalúa de manera colectiva las normas de convivencia en el aula y en la escuela en base a principios democráticos. Ejerce el rol de mediador en su grupo haciendo uso de la negociación y el diálogo para el manejo de conflictos. Propone, planifica y ejecuta acciones de manera cooperativa, dirigidas a promover el bien común, la defensa de sus derechos y el cumplimiento de sus responsabilidades como miembro de una comunidad. Delibera sobre asuntos públicos formulando preguntas sobre sus causas y consecuencias, analizando argumentos contrarios a los propios y argumentando su postura basándose en fuentes y en otras opiniones.",
           "sourceRef": {
-            "document": "Programa Curricular de Educación Secundaria — MINEDU, 2016 (R.M. N.° 649-2016-MINEDU)",
+            "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
             "pdfPages": [
-              39
+              17
             ],
             "printedPages": [
-              39
+              17
             ]
           },
-          "verificationStatus": "transcribed-from-source-OCR-pending-final-visual-proofread"
+          "verificationStatus": "extracted-from-pdf-text-layer-draft-documento-de-trabajo"
         },
         "VII": {
-          "description": "Convive y participa democráticamente, relacionándose con los demás, respetando las diferencias y promoviendo los derechos de todos, así como cumpliendo sus deberes y evaluando sus consecuencias. Se relaciona con personas de diferentes culturas respetando sus costumbres y creencias. Evalúa y propone normas para la convivencia social basadas en los principios democráticos y en la legislación vigente. Utiliza estrategias de negociación y diálogo para el manejo de conflictos. Asume deberes en la organización y ejecución de acciones colectivas para promover sus derechos y deberes frente a situaciones que involucran a su comunidad. Delibera sobre asuntos públicos con argumentos basados en fuentes confiables, los principios democráticos y la institucionalidad, y aporta a la construcción de consensos. Rechaza posiciones que legitiman la violencia o la vulneración de derechos.",
+          "description": "Convive y participa democráticamente, relacionándose con los dem ás, respetando las diferencias y promoviendo los derechos de todos, así como cumpliendo sus responsabilidades y evaluando sus consecuencias. Se relaciona con personas de diferentes culturas respetando sus costumbres y creencias. Evalúa y propone normas para la convivencia social basadas en los principios democráticos y en la legislación vigente. Utiliza estrategia de negociación y diálogo para el manejo de conflictos. Asume responsabilidades en la organización y ejecución de acciones colectivas para promover sus derechos y responsabilidades frente a situaciones que involucran a su comunidad. Delibera sobre asuntos públicos con argumentos basados en fuentes confiables, los principios democráticos y la institucionalidad, y aporta a la construcción de consensos. Rechaza posiciones que legitiman la violencia o la vulneración de derechos.",
           "sourceRef": {
-            "document": "Programa Curricular de Educación Secundaria — MINEDU, 2016 (R.M. N.° 649-2016-MINEDU)",
+            "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
             "pdfPages": [
-              39
+              17
             ],
             "printedPages": [
-              39
+              17
             ]
           },
-          "verificationStatus": "transcribed-from-source-OCR-pending-final-visual-proofread"
+          "verificationStatus": "extracted-from-pdf-text-layer-draft-documento-de-trabajo"
         }
       },
       "performancesByGrade": {
-        "1": null,
-        "2": null,
-        "3": null,
-        "4": null,
-        "5": null
-      },
-      "sourceRef": {
-        "document": "Programa Curricular de Educación Secundaria — MINEDU, 2016 (R.M. N.° 649-2016-MINEDU)",
-        "pdfPages": [
-          31,
-          32,
-          33,
-          34,
-          35,
-          36,
-          37,
-          38,
-          39,
-          40,
-          41,
-          42
+        "1": [
+          {
+            "id": "CONVIVE_PARTICIPA_DEMOCRATICAMENTE_G1_01",
+            "text": "Establece relaciones basadas en el respeto y el diálogo hacia sus compañeros y cuestiona los prejuicios y estereotipos más comunes que se dan en su entorno.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                18
+              ],
+              "printedPages": [
+                18
+              ]
+            },
+            "pdfPage": 18,
+            "printedPage": 18
+          },
+          {
+            "id": "CONVIVE_PARTICIPA_DEMOCRATICAMENTE_G1_02",
+            "text": "Explica como la diversidad de distintos pueblos y sus culturas enriquecen y complementan n uestra vida",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                18
+              ],
+              "printedPages": [
+                18
+              ]
+            },
+            "pdfPage": 18,
+            "printedPage": 18
+          },
+          {
+            "id": "CONVIVE_PARTICIPA_DEMOCRATICAMENTE_G1_03",
+            "text": "Explica la importancia del cumplimiento de las responsabilidades en relación a la mejora de la convivencia.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                18
+              ],
+              "printedPages": [
+                18
+              ]
+            },
+            "pdfPage": 18,
+            "printedPage": 18
+          },
+          {
+            "id": "CONVIVE_PARTICIPA_DEMOCRATICAMENTE_G1_04",
+            "text": "Analiza si las normas y los acuerdos que se toman en la escuela, se basan en los derechos del niño y del adolescente frente a ello propone normas que regulan la convivencia en la escuela.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                18
+              ],
+              "printedPages": [
+                18
+              ]
+            },
+            "pdfPage": 18,
+            "printedPage": 18
+          },
+          {
+            "id": "CONVIVE_PARTICIPA_DEMOCRATICAMENTE_G1_05",
+            "text": "Muestra disposición a intervenir como mediador ante conflictos cercanos a él, utilizando el diálogo y la negociación.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                18
+              ],
+              "printedPages": [
+                18
+              ]
+            },
+            "pdfPage": 18,
+            "printedPage": 18
+          },
+          {
+            "id": "CONVIVE_PARTICIPA_DEMOCRATICAMENTE_G1_06",
+            "text": "Delibera sobre asuntos públicos sustentando su posición en información de diversas fuentes y aportando a la construcción de consensos que contribuyan al bien común.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                18
+              ],
+              "printedPages": [
+                18
+              ]
+            },
+            "pdfPage": 18,
+            "printedPage": 18
+          },
+          {
+            "id": "CONVIVE_PARTICIPA_DEMOCRATICAMENTE_G1_07",
+            "text": "Propone acciones colectivas en la escuela en apoyo a grupos vulnerables en situación de desventaja social y económica, tomando como base los derechos del Niño.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                18
+              ],
+              "printedPages": [
+                18
+              ]
+            },
+            "pdfPage": 18,
+            "printedPage": 18
+          },
+          {
+            "id": "CONVIVE_PARTICIPA_DEMOCRATICAMENTE_G1_08",
+            "text": "Explica y utiliza mecanismos democráticos de fiscalización del poder en la escuela.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                18
+              ],
+              "printedPages": [
+                18
+              ]
+            },
+            "pdfPage": 18,
+            "printedPage": 18
+          }
+        ],
+        "2": [
+          {
+            "id": "CONVIVE_PARTICIPA_DEMOCRATICAMENTE_G2_01",
+            "text": "Demuest ra actitudes de respeto a sus compañeros, defiende sus derechos ante situaciones de vulneración y cuestiona los prejuicios y estereotipos por etnia, género o discapacidad más comunes de su entorno. Muestra disposición al intercambio de ideas y experiencias con miembros de otras culturas.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                18
+              ],
+              "printedPages": [
+                18
+              ]
+            },
+            "pdfPage": 18,
+            "printedPage": 18
+          },
+          {
+            "id": "CONVIVE_PARTICIPA_DEMOCRATICAMENTE_G2_02",
+            "text": "Explica la importancia del cuidado de los espacios públicos y que las personas cumplan con sus responsabilidades.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                18
+              ],
+              "printedPages": [
+                18
+              ]
+            },
+            "pdfPage": 18,
+            "printedPage": 18
+          },
+          {
+            "id": "CONVIVE_PARTICIPA_DEMOCRATICAMENTE_G2_03",
+            "text": "Propone normas que regulan la convivencia en la escuela, las evalúa críticamente a partir de los principios democráticos y las modifica cuando se contraponen con los derechos del niño y del adolescente.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                18
+              ],
+              "printedPages": [
+                18
+              ]
+            },
+            "pdfPage": 18,
+            "printedPage": 18
+          },
+          {
+            "id": "CONVIVE_PARTICIPA_DEMOCRATICAMENTE_G2_04",
+            "text": "Actúa como mediador en conflictos de sus compañeros haciendo uso de habilidades sociales, el diálogo y la negociación.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                18
+              ],
+              "printedPages": [
+                18
+              ]
+            },
+            "pdfPage": 18,
+            "printedPage": 18
+          },
+          {
+            "id": "CONVIVE_PARTICIPA_DEMOCRATICAMENTE_G2_05",
+            "text": "Delibera sobre asuntos públicos sustentando su posición a partir de otras las posturas y basándose en principios democráticos. Aporta a la construcción de consensos que contribuyan al bien común.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                18
+              ],
+              "printedPages": [
+                18
+              ]
+            },
+            "pdfPage": 18,
+            "printedPage": 18
+          },
+          {
+            "id": "CONVIVE_PARTICIPA_DEMOCRATICAMENTE_G2_06",
+            "text": "Participa cooperativamente en la planeación y ejecución de acciones en defensa de los derechos de la niñez, y la diversidad cultural, en base al análisis de los derechos y libertades fundamentales establecidas en la Constitución Política.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                18
+              ],
+              "printedPages": [
+                18
+              ]
+            },
+            "pdfPage": 18,
+            "printedPage": 18
+          },
+          {
+            "id": "CONVIVE_PARTICIPA_DEMOCRATICAMENTE_G2_07",
+            "text": "Utiliza los mecanismos de participación estudiantil para evaluar la gestión de sus autoridades escolares.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                18
+              ],
+              "printedPages": [
+                18
+              ]
+            },
+            "pdfPage": 18,
+            "printedPage": 18
+          }
+        ],
+        "3": [
+          {
+            "id": "CONVIVE_PARTICIPA_DEMOCRATICAMENTE_G3_01",
+            "text": "Promueve en el aula y la escuela la integración de todos los compañeros y cuestiona los prejuicios y estereotipos culturales más comunes entre adolescentes que se dan en los espacios públicos.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                19
+              ],
+              "printedPages": [
+                19
+              ]
+            },
+            "pdfPage": 19,
+            "printedPage": 19
+          },
+          {
+            "id": "CONVIVE_PARTICIPA_DEMOCRATICAMENTE_G3_02",
+            "text": "Cumple con sus responsabilidades frente a la preservación de los espacios públicos de su escuela y localidad.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                19
+              ],
+              "printedPages": [
+                19
+              ]
+            },
+            "pdfPage": 19,
+            "printedPage": 19
+          },
+          {
+            "id": "CONVIVE_PARTICIPA_DEMOCRATICAMENTE_G3_03",
+            "text": "Analiza las normas de convivencia y los acuerdos a partir del criterio de bien común y las asume.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                19
+              ],
+              "printedPages": [
+                19
+              ]
+            },
+            "pdfPage": 19,
+            "printedPage": 19
+          },
+          {
+            "id": "CONVIVE_PARTICIPA_DEMOCRATICAMENTE_G3_04",
+            "text": "Diferencia conflictos originados por la dinámica de las relaciones humanas de aquellos generados por su estancamiento. Utiliza estrategias diversas y creativas para prevenir y enfrentar conflictos.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                19
+              ],
+              "printedPages": [
+                19
+              ]
+            },
+            "pdfPage": 19,
+            "printedPage": 19
+          },
+          {
+            "id": "CONVIVE_PARTICIPA_DEMOCRATICAMENTE_G3_05",
+            "text": "Delibera sobre asuntos públicos sustentando su posición a partir de la contraposición de los puntos de vista distintos y del análisis de la postura y los posibles intereses, aportando ello a la construcción de consensos.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                19
+              ],
+              "printedPages": [
+                19
+              ]
+            },
+            "pdfPage": 19,
+            "printedPage": 19
+          },
+          {
+            "id": "CONVIVE_PARTICIPA_DEMOCRATICAMENTE_G3_06",
+            "text": "Participa en acciones colectivas orientadas al bien común y a la promoción y defensa de los derechos humanos (civiles, políticos, económicos, sociales, culturales, entre otros).",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                19
+              ],
+              "printedPages": [
+                19
+              ]
+            },
+            "pdfPage": 19,
+            "printedPage": 19
+          }
+        ],
+        "4": [
+          {
+            "id": "CONVIVE_PARTICIPA_DEMOCRATICAMENTE_G4_01",
+            "text": "Justifica la necesidad de rechazar conductas de violencia, marginación y explotación que afectan a determinados grupos vulnerables y personas de distinta cultura en nuestro país.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                19
+              ],
+              "printedPages": [
+                19
+              ]
+            },
+            "pdfPage": 19,
+            "printedPage": 19
+          },
+          {
+            "id": "CONVIVE_PARTICIPA_DEMOCRATICAMENTE_G4_02",
+            "text": "Argumenta la importancia y cumple con sus responsabilidades frente a la preservación de los espacios públicos de su localidad y región.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                19
+              ],
+              "printedPages": [
+                19
+              ]
+            },
+            "pdfPage": 19,
+            "printedPage": 19
+          },
+          {
+            "id": "CONVIVE_PARTICIPA_DEMOCRATICAMENTE_G4_03",
+            "text": "Evalúa y propone acuerdos y normas para una convivencia armónica en su región, en base a los principios democráticos y los derechos humanos.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                19
+              ],
+              "printedPages": [
+                19
+              ]
+            },
+            "pdfPage": 19,
+            "printedPage": 19
+          },
+          {
+            "id": "CONVIVE_PARTICIPA_DEMOCRATICAMENTE_G4_04",
+            "text": "Expresa argumentos sobre la importancia que tiene el Estado como institución que garantiza el cumplimiento de las leyes y la defensa nacional en el marco del Estado de derecho.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                19
+              ],
+              "printedPages": [
+                19
+              ]
+            },
+            "pdfPage": 19,
+            "printedPage": 19
+          },
+          {
+            "id": "CONVIVE_PARTICIPA_DEMOCRATICAMENTE_G4_05",
+            "text": "Explica las características de los diversos tipos de conflictos que se dan en la escuela y la comunidad y los procedimientos que se deben seguir para su manejo. Utiliza mecanismos como la mediación, la conciliación y el arbitraje",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                19
+              ],
+              "printedPages": [
+                19
+              ]
+            },
+            "pdfPage": 19,
+            "printedPage": 19
+          },
+          {
+            "id": "CONVIVE_PARTICIPA_DEMOCRATICAMENTE_G4_06",
+            "text": "Delibera sobre asuntos públicos que afectan el sistema democrático, la institucionalidad y el estado de derecho. Promueve la construcción de consensos orientados al bien común basándose en principios democráticos.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                19
+              ],
+              "printedPages": [
+                19
+              ]
+            },
+            "pdfPage": 19,
+            "printedPage": 19
+          },
+          {
+            "id": "CONVIVE_PARTICIPA_DEMOCRATICAMENTE_G4_07",
+            "text": "Participa en acciones colectivas orientadas al bien común, a través de la promoción de los derechos humanos y de los mecanismos de participación ciudadana. Sustenta la pertinencia de recurrir a instancias frente a casos de vulneración de los derechos.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                19
+              ],
+              "printedPages": [
+                19
+              ]
+            },
+            "pdfPage": 19,
+            "printedPage": 19
+          }
+        ],
+        "5": [
+          {
+            "id": "CONVIVE_PARTICIPA_DEMOCRATICAMENTE_G5_01",
+            "text": "Demuestra actitudes de respeto a las personas con necesidades educativas especiales y personas de distinta cultura, rechaza situaciones de discriminación que afectan los derechos de los grupos vulnerables.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                20
+              ],
+              "printedPages": [
+                20
+              ]
+            },
+            "pdfPage": 20,
+            "printedPage": 20
+          },
+          {
+            "id": "CONVIVE_PARTICIPA_DEMOCRATICAMENTE_G5_02",
+            "text": "Promueve acciones en bien de la preservación de espacios públicos y el cumplimiento de las responsabilidades a nivel de país.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                20
+              ],
+              "printedPages": [
+                20
+              ]
+            },
+            "pdfPage": 20,
+            "printedPage": 20
+          },
+          {
+            "id": "CONVIVE_PARTICIPA_DEMOCRATICAMENTE_G5_03",
+            "text": "Propone normas que regulan la convivencia que buscan evitar problemas de discriminación, basadas la normatividad vigentes.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                20
+              ],
+              "printedPages": [
+                20
+              ]
+            },
+            "pdfPage": 20,
+            "printedPage": 20
+          },
+          {
+            "id": "CONVIVE_PARTICIPA_DEMOCRATICAMENTE_G5_04",
+            "text": "Explica que el Estado, para garantizar la convivencia, debe administrar justicia y hacer uso de la fuerza, en el marco de la legalidad.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                20
+              ],
+              "printedPages": [
+                20
+              ]
+            },
+            "pdfPage": 20,
+            "printedPage": 20
+          },
+          {
+            "id": "CONVIVE_PARTICIPA_DEMOCRATICAMENTE_G5_05",
+            "text": "Explica cómo se desarrolla la dinámica del conflicto, señala las actitudes que son fuente de conflicto. Pone en práctica su rol mediador para el manejo de conflictos.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                20
+              ],
+              "printedPages": [
+                20
+              ]
+            },
+            "pdfPage": 20,
+            "printedPage": 20
+          },
+          {
+            "id": "CONVIVE_PARTICIPA_DEMOCRATICAMENTE_G5_06",
+            "text": "Delibera sobre asuntos públicos que afectan los derechos humanos, la seguridad ciudadana y la defensa nacional. Promueve la construcción de consensos orientados al bien común basándose en principios democráticos.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                20
+              ],
+              "printedPages": [
+                20
+              ]
+            },
+            "pdfPage": 20,
+            "printedPage": 20
+          },
+          {
+            "id": "CONVIVE_PARTICIPA_DEMOCRATICAMENTE_G5_07",
+            "text": "Gestiona acciones participativas para promover y defender los derechos humanos y la justicia social. Analiza las funciones de los organismos e instituciones que velan por los derechos humanos en el Perú y el mundo.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                20
+              ],
+              "printedPages": [
+                20
+              ]
+            },
+            "pdfPage": 20,
+            "printedPage": 20
+          }
         ]
       },
-      "verificationStatus": "capacities-visually-verified; cycle-standards-transcribed; grade-performances-pending",
-      "extractionNotes": "Capacidades cotejadas visualmente. Estándares VI/VII transcritos desde OCR de las páginas fuente; requieren una última corrección tipográfica visual. Desempeños por grado aún pendientes."
+      "sourceRef": {
+        "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+        "pdfPages": [
+          16,
+          17,
+          18,
+          19,
+          20
+        ],
+        "printedPages": [
+          16,
+          17,
+          18,
+          19,
+          20
+        ]
+      },
+      "verificationStatus": "extracted-from-draft-pdf-text-layer-pending-final-rm649-audit",
+      "extractionNotes": "Extraído de capa de texto digital del Documento de trabajo (217 pp.). Observaciones de fuente: En pp. 19–20 la línea introductoria impresa menciona por error \"construye su identidad\"; corresponde a Convive y participa democráticamente."
     }
   ],
   "auditNotes": [
-    "Primera pasada OCR.",
-    "Capacidades, estándares y desempeños pendientes de extracción y cotejo visual.",
-    "Estándares VI y VII de ambas competencias incorporados desde OCR de páginas 34 y 39; se mantienen pendientes de corrección tipográfica final contra imagen.",
-    "Desempeños de 1.º a 5.º aún no estructurados; no habilitar generación.",
-    "DPCC: 9 capacidades incorporadas y cotejadas en la fase previa; estándares VI/VII incorporados desde la revisión de páginas 34 y 39.",
-    "Desempeños por grado 1.º–5.º pendientes de estructuración y cotejo; no habilitar isReady."
+    "Extraído directamente de la capa de texto digital del PDF adjunto (Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)), páginas 7–20.",
+    "El PDF fuente corresponde a la versión \"Documento de trabajo\" (217 pp., marca de agua vectorial); mantiene pending-visual-audit respecto al PDF final escaneado R.M. N.° 649-2016-MINEDU (259 pp.)."
   ]
 }

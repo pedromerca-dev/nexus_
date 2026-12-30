@@ -3,10 +3,14 @@
   "areaId": "educacion-religiosa",
   "areaName": "Educación Religiosa",
   "sourceSection": "6.11",
-  "status": "partial-extraction-not-production-ready",
+  "status": "visually-verified-from-official-rm649-pdf",
   "sourceRef": {
-    "document": "Programa Curricular de Educación Secundaria — MINEDU, 2016 (R.M. N.° 649-2016-MINEDU)",
+    "document": "Programa Curricular de Educación Secundaria — MINEDU, 2016 (R.M. N.° 649-2016-MINEDU, 259 pp., programa-curricular-educacion-secundaria_3f4443dd.pdf)",
     "pdfPages": [
+      202,
+      213
+    ],
+    "printedPages": [
       202,
       213
     ]
@@ -25,37 +29,470 @@
         4,
         5
       ],
-      "capacities": [],
+      "capacities": [
+        {
+          "id": "CONSTRUYE_IDENTIDAD_PERSONA_HUMANA_CAP_01",
+          "name": "Conoce a Dios y asume su identidad religiosa y espiritual como persona digna, libre y trascendente",
+          "description": "El estudiante comprende las distintas manifestaciones de Dios en su vida a partir del encuentro con Él, basado en la tradición cristiana, para construir un plan de vida significativo y pleno.",
+          "sourceRef": {
+            "document": "Programa Curricular de Educación Secundaria — MINEDU, 2016 (R.M. N.° 649-2016-MINEDU, 259 pp., programa-curricular-educacion-secundaria_3f4443dd.pdf)",
+            "pdfPages": [
+              204
+            ],
+            "printedPages": [
+              204
+            ]
+          }
+        },
+        {
+          "id": "CONSTRUYE_IDENTIDAD_PERSONA_HUMANA_CAP_02",
+          "name": "Cultiva y valora las manifestaciones religiosas de su entorno argumentando su fe de manera comprensible y respetuosa",
+          "description": "El estudiante conoce, valora y celebra su fe participando de las diferentes manifestaciones religiosas presentes en su comunidad. Asimismo, difunde el patrimonio religioso y cultural dando razones de su fe, y respetando las diversas creencias y expresiones religiosas de los demás.",
+          "sourceRef": {
+            "document": "Programa Curricular de Educación Secundaria — MINEDU, 2016 (R.M. N.° 649-2016-MINEDU, 259 pp., programa-curricular-educacion-secundaria_3f4443dd.pdf)",
+            "pdfPages": [
+              204
+            ],
+            "printedPages": [
+              204
+            ]
+          }
+        }
+      ],
       "standardsByCycle": {
-        "VI": null,
-        "VII": null
+        "VI": {
+          "description": "Argumenta la presencia de Dios en la creación y su manifestación en el Plan de Salvación descritos en la Biblia, como alguien cercano al ser humano, que lo busca, interpela y acoge. Comprende el cumplimiento de la promesa de salvación y la plenitud de la revelación desde las enseñanzas del Evangelio. Propone acciones que favorecen el respeto por la vida humana y la práctica del bien común en la sociedad. Participa en las diferentes manifestaciones de fe propias de su comunidad en diálogo con otras creencias religiosas. Demuestra sensibilidad ante las necesidades del prójimo desde las enseñanzas del Evangelio y de la Iglesia.",
+          "sourceRef": {
+            "document": "Programa Curricular de Educación Secundaria — MINEDU, 2016 (R.M. N.° 649-2016-MINEDU, 259 pp., programa-curricular-educacion-secundaria_3f4443dd.pdf)",
+            "pdfPages": [
+              205
+            ],
+            "printedPages": [
+              205
+            ]
+          },
+          "verificationStatus": "visually-verified-from-official-rm649-pdf"
+        },
+        "VII": {
+          "description": "Fundamenta la presencia de Dios en la creación, en el Plan de Salvación y en la vida de la Iglesia. Asume a Jesucristo como Redentor y modelo de hombre que le enseña a vivir bajo la acción del Espíritu Santo, participando en la misión evangelizadora en coherencia con su creencia religiosa. Argumenta su fe en diálogo crítico con la cultura, la ciencia, otras manifestaciones religiosas y espirituales. Propone alternativas de solución a problemas y necesidades de su comunidad, del país y del mundo, que expresen los valores propios de su tradición cristiana y católica, el bien común, la promoción de la dignidad de la persona y el respeto a la vida humana. Interioriza el mensaje de Jesucristo y las enseñanzas de la Iglesia para actuar en coherencia con su fe.",
+          "sourceRef": {
+            "document": "Programa Curricular de Educación Secundaria — MINEDU, 2016 (R.M. N.° 649-2016-MINEDU, 259 pp., programa-curricular-educacion-secundaria_3f4443dd.pdf)",
+            "pdfPages": [
+              205
+            ],
+            "printedPages": [
+              205
+            ]
+          },
+          "verificationStatus": "visually-verified-from-official-rm649-pdf"
+        }
       },
       "performancesByGrade": {
-        "1": null,
-        "2": null,
-        "3": null,
-        "4": null,
-        "5": null
+        "1": [
+          {
+            "id": "CONSTRUYE_IDENTIDAD_PERSONA_HUMANA_G1_01",
+            "text": "Explica que Dios se revela en la Historia de la Salvación descrita en la Biblia comprendiendo que la dignidad de la persona humana reside en el conocimiento y amor a Dios, a sí mismo, a los demás y a la naturaleza.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU, 2016 (R.M. N.° 649-2016-MINEDU, 259 pp., programa-curricular-educacion-secundaria_3f4443dd.pdf)",
+              "pdfPages": [
+                206
+              ],
+              "printedPages": [
+                206
+              ]
+            },
+            "pdfPage": 206,
+            "printedPage": 206
+          },
+          {
+            "id": "CONSTRUYE_IDENTIDAD_PERSONA_HUMANA_G1_02",
+            "text": "Analiza en las enseñanzas de Jesucristo el cumplimiento de la promesa de salvación y la plenitud de la revelación.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU, 2016 (R.M. N.° 649-2016-MINEDU, 259 pp., programa-curricular-educacion-secundaria_3f4443dd.pdf)",
+              "pdfPages": [
+                206
+              ],
+              "printedPages": [
+                206
+              ]
+            },
+            "pdfPage": 206,
+            "printedPage": 206
+          },
+          {
+            "id": "CONSTRUYE_IDENTIDAD_PERSONA_HUMANA_G1_03",
+            "text": "Promueve la práctica de acciones que fomentan el respeto por la vida humana y el bien común.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU, 2016 (R.M. N.° 649-2016-MINEDU, 259 pp., programa-curricular-educacion-secundaria_3f4443dd.pdf)",
+              "pdfPages": [
+                206
+              ],
+              "printedPages": [
+                206
+              ]
+            },
+            "pdfPage": 206,
+            "printedPage": 206
+          },
+          {
+            "id": "CONSTRUYE_IDENTIDAD_PERSONA_HUMANA_G1_04",
+            "text": "Acoge expresiones de fe propias de su identidad cristiana y católica presentes en su comunidad y respetando las diversas creencias religiosas.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU, 2016 (R.M. N.° 649-2016-MINEDU, 259 pp., programa-curricular-educacion-secundaria_3f4443dd.pdf)",
+              "pdfPages": [
+                206
+              ],
+              "printedPages": [
+                206
+              ]
+            },
+            "pdfPage": 206,
+            "printedPage": 206
+          },
+          {
+            "id": "CONSTRUYE_IDENTIDAD_PERSONA_HUMANA_G1_05",
+            "text": "Toma conciencia de las necesidades del prójimo para actuar de acuerdo con las enseñanzas del Evangelio y de la Iglesia.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU, 2016 (R.M. N.° 649-2016-MINEDU, 259 pp., programa-curricular-educacion-secundaria_3f4443dd.pdf)",
+              "pdfPages": [
+                206
+              ],
+              "printedPages": [
+                206
+              ]
+            },
+            "pdfPage": 206,
+            "printedPage": 206
+          }
+        ],
+        "2": [
+          {
+            "id": "CONSTRUYE_IDENTIDAD_PERSONA_HUMANA_G2_01",
+            "text": "Argumenta que Dios se revela en la Historia de la Salvación descrita en la Biblia y en su historia personal comprendiendo que la dignidad de la persona humana reside en el conocimiento y amor a Dios, a sí mismo, a los demás y a la naturaleza.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU, 2016 (R.M. N.° 649-2016-MINEDU, 259 pp., programa-curricular-educacion-secundaria_3f4443dd.pdf)",
+              "pdfPages": [
+                206
+              ],
+              "printedPages": [
+                206
+              ]
+            },
+            "pdfPage": 206,
+            "printedPage": 206
+          },
+          {
+            "id": "CONSTRUYE_IDENTIDAD_PERSONA_HUMANA_G2_02",
+            "text": "Comprende que Jesucristo es la plenitud de la revelación y el cumplimiento de las promesas de salvación, a la luz del Evangelio.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU, 2016 (R.M. N.° 649-2016-MINEDU, 259 pp., programa-curricular-educacion-secundaria_3f4443dd.pdf)",
+              "pdfPages": [
+                206
+              ],
+              "printedPages": [
+                206
+              ]
+            },
+            "pdfPage": 206,
+            "printedPage": 206
+          },
+          {
+            "id": "CONSTRUYE_IDENTIDAD_PERSONA_HUMANA_G2_03",
+            "text": "Propone alternativas de solución a los diferentes problemas y necesidades que afectan la vida y el bien común.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU, 2016 (R.M. N.° 649-2016-MINEDU, 259 pp., programa-curricular-educacion-secundaria_3f4443dd.pdf)",
+              "pdfPages": [
+                206
+              ],
+              "printedPages": [
+                206
+              ]
+            },
+            "pdfPage": 206,
+            "printedPage": 206
+          },
+          {
+            "id": "CONSTRUYE_IDENTIDAD_PERSONA_HUMANA_G2_04",
+            "text": "Expresa su fe participando en las celebraciones propias de su comunidad con una actitud de diálogo y respeto mutuo entre las diversas creencias religiosas.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU, 2016 (R.M. N.° 649-2016-MINEDU, 259 pp., programa-curricular-educacion-secundaria_3f4443dd.pdf)",
+              "pdfPages": [
+                206
+              ],
+              "printedPages": [
+                206
+              ]
+            },
+            "pdfPage": 206,
+            "printedPage": 206
+          },
+          {
+            "id": "CONSTRUYE_IDENTIDAD_PERSONA_HUMANA_G2_05",
+            "text": "Actúa de acuerdo con las enseñanzas del Evangelio y de la Iglesia ante las necesidades del prójimo y de su entorno.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU, 2016 (R.M. N.° 649-2016-MINEDU, 259 pp., programa-curricular-educacion-secundaria_3f4443dd.pdf)",
+              "pdfPages": [
+                206
+              ],
+              "printedPages": [
+                206
+              ]
+            },
+            "pdfPage": 206,
+            "printedPage": 206
+          }
+        ],
+        "3": [
+          {
+            "id": "CONSTRUYE_IDENTIDAD_PERSONA_HUMANA_G3_01",
+            "text": "Analiza la intervención de Dios en el Plan de Salvación y en la historia de la Iglesia y su presencia en la creación con lo cual encuentra sentido a su vida y a la de la humanidad.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU, 2016 (R.M. N.° 649-2016-MINEDU, 259 pp., programa-curricular-educacion-secundaria_3f4443dd.pdf)",
+              "pdfPages": [
+                207
+              ],
+              "printedPages": [
+                207
+              ]
+            },
+            "pdfPage": 207,
+            "printedPage": 207
+          },
+          {
+            "id": "CONSTRUYE_IDENTIDAD_PERSONA_HUMANA_G3_02",
+            "text": "Reflexiona sobre el mensaje de Jesucristo y las enseñanzas de la Iglesia para un cambio de vida personal.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU, 2016 (R.M. N.° 649-2016-MINEDU, 259 pp., programa-curricular-educacion-secundaria_3f4443dd.pdf)",
+              "pdfPages": [
+                207
+              ],
+              "printedPages": [
+                207
+              ]
+            },
+            "pdfPage": 207,
+            "printedPage": 207
+          },
+          {
+            "id": "CONSTRUYE_IDENTIDAD_PERSONA_HUMANA_G3_03",
+            "text": "Acepta a Jesucristo como Redentor y modelo de hombre para vivir coherentemente con los principios cristianos.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU, 2016 (R.M. N.° 649-2016-MINEDU, 259 pp., programa-curricular-educacion-secundaria_3f4443dd.pdf)",
+              "pdfPages": [
+                207
+              ],
+              "printedPages": [
+                207
+              ]
+            },
+            "pdfPage": 207,
+            "printedPage": 207
+          },
+          {
+            "id": "CONSTRUYE_IDENTIDAD_PERSONA_HUMANA_G3_04",
+            "text": "Da razones de su fe con gestos y acciones que demuestran una convivencia crítica con la cultura, la ciencia y otras manifestaciones religiosas y espirituales.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU, 2016 (R.M. N.° 649-2016-MINEDU, 259 pp., programa-curricular-educacion-secundaria_3f4443dd.pdf)",
+              "pdfPages": [
+                207
+              ],
+              "printedPages": [
+                207
+              ]
+            },
+            "pdfPage": 207,
+            "printedPage": 207
+          },
+          {
+            "id": "CONSTRUYE_IDENTIDAD_PERSONA_HUMANA_G3_05",
+            "text": "Analiza la realidad de su entorno a la luz del mensaje del Evangelio que lo lleve a plantear alternativas de cambio coherentes con los valores propios de la tradición religiosa.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU, 2016 (R.M. N.° 649-2016-MINEDU, 259 pp., programa-curricular-educacion-secundaria_3f4443dd.pdf)",
+              "pdfPages": [
+                207
+              ],
+              "printedPages": [
+                207
+              ]
+            },
+            "pdfPage": 207,
+            "printedPage": 207
+          }
+        ],
+        "4": [
+          {
+            "id": "CONSTRUYE_IDENTIDAD_PERSONA_HUMANA_G4_01",
+            "text": "Argumenta la acción de Dios en la historia y en la vida de la Iglesia y de la humanidad confrontando hechos y acontecimientos presentes en su entorno que permitan su participación en la misión de la Iglesia.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU, 2016 (R.M. N.° 649-2016-MINEDU, 259 pp., programa-curricular-educacion-secundaria_3f4443dd.pdf)",
+              "pdfPages": [
+                207
+              ],
+              "printedPages": [
+                207
+              ]
+            },
+            "pdfPage": 207,
+            "printedPage": 207
+          },
+          {
+            "id": "CONSTRUYE_IDENTIDAD_PERSONA_HUMANA_G4_02",
+            "text": "Confronta el mensaje de Jesucristo y las enseñanzas de la Iglesia con sus vivencias personales y comunitarias demostrando una actitud de permanente conversión.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU, 2016 (R.M. N.° 649-2016-MINEDU, 259 pp., programa-curricular-educacion-secundaria_3f4443dd.pdf)",
+              "pdfPages": [
+                207
+              ],
+              "printedPages": [
+                207
+              ]
+            },
+            "pdfPage": 207,
+            "printedPage": 207
+          },
+          {
+            "id": "CONSTRUYE_IDENTIDAD_PERSONA_HUMANA_G4_03",
+            "text": "Acoge a Jesucristo como Redentor y modelo de hombre que enseña a vivir bajo la acción del Espíritu Santo, para expresar en su vida diaria los principios y las enseñanzas de la Iglesia.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU, 2016 (R.M. N.° 649-2016-MINEDU, 259 pp., programa-curricular-educacion-secundaria_3f4443dd.pdf)",
+              "pdfPages": [
+                207
+              ],
+              "printedPages": [
+                207
+              ]
+            },
+            "pdfPage": 207,
+            "printedPage": 207
+          },
+          {
+            "id": "CONSTRUYE_IDENTIDAD_PERSONA_HUMANA_G4_04",
+            "text": "Explica, con argumentos coherentes, su fe en relación armónica entre cultura y ciencia, y valorando las diversas manifestaciones religiosas más cercanas a su entorno.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU, 2016 (R.M. N.° 649-2016-MINEDU, 259 pp., programa-curricular-educacion-secundaria_3f4443dd.pdf)",
+              "pdfPages": [
+                207
+              ],
+              "printedPages": [
+                207
+              ]
+            },
+            "pdfPage": 207,
+            "printedPage": 207
+          },
+          {
+            "id": "CONSTRUYE_IDENTIDAD_PERSONA_HUMANA_G4_05",
+            "text": "Interpreta la realidad de su entorno local y nacional a la luz del mensaje del Evangelio y la Tradición de la Iglesia.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU, 2016 (R.M. N.° 649-2016-MINEDU, 259 pp., programa-curricular-educacion-secundaria_3f4443dd.pdf)",
+              "pdfPages": [
+                207
+              ],
+              "printedPages": [
+                207
+              ]
+            },
+            "pdfPage": 207,
+            "printedPage": 207
+          }
+        ],
+        "5": [
+          {
+            "id": "CONSTRUYE_IDENTIDAD_PERSONA_HUMANA_G5_01",
+            "text": "Fundamenta la presencia de Dios en la historia y vida de la Iglesia y de la humanidad para actuar con responsabilidad frente a todo lo creado.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU, 2016 (R.M. N.° 649-2016-MINEDU, 259 pp., programa-curricular-educacion-secundaria_3f4443dd.pdf)",
+              "pdfPages": [
+                208
+              ],
+              "printedPages": [
+                208
+              ]
+            },
+            "pdfPage": 208,
+            "printedPage": 208
+          },
+          {
+            "id": "CONSTRUYE_IDENTIDAD_PERSONA_HUMANA_G5_02",
+            "text": "Interioriza el mensaje de Jesucristo y las enseñanzas de la Iglesia con sus vivencias personales y comunitarias, actuando en coherencia con su fe.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU, 2016 (R.M. N.° 649-2016-MINEDU, 259 pp., programa-curricular-educacion-secundaria_3f4443dd.pdf)",
+              "pdfPages": [
+                208
+              ],
+              "printedPages": [
+                208
+              ]
+            },
+            "pdfPage": 208,
+            "printedPage": 208
+          },
+          {
+            "id": "CONSTRUYE_IDENTIDAD_PERSONA_HUMANA_G5_03",
+            "text": "Asume en su vida a Jesucristo como Redentor y modelo de hombre que enseña a vivir bajo la acción del Espíritu Santo en la misión evangelizadora.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU, 2016 (R.M. N.° 649-2016-MINEDU, 259 pp., programa-curricular-educacion-secundaria_3f4443dd.pdf)",
+              "pdfPages": [
+                208
+              ],
+              "printedPages": [
+                208
+              ]
+            },
+            "pdfPage": 208,
+            "printedPage": 208
+          },
+          {
+            "id": "CONSTRUYE_IDENTIDAD_PERSONA_HUMANA_G5_04",
+            "text": "Demuestra con convicción su fe en diálogo crítico entre cultura y ciencia frente a otras manifestaciones religiosas y espirituales.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU, 2016 (R.M. N.° 649-2016-MINEDU, 259 pp., programa-curricular-educacion-secundaria_3f4443dd.pdf)",
+              "pdfPages": [
+                208
+              ],
+              "printedPages": [
+                208
+              ]
+            },
+            "pdfPage": 208,
+            "printedPage": 208
+          },
+          {
+            "id": "CONSTRUYE_IDENTIDAD_PERSONA_HUMANA_G5_05",
+            "text": "Propone alternativas de solución a los problemas locales, nacionales y mundiales a la luz del mensaje del Evangelio y la Tradición de la Iglesia.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU, 2016 (R.M. N.° 649-2016-MINEDU, 259 pp., programa-curricular-educacion-secundaria_3f4443dd.pdf)",
+              "pdfPages": [
+                208
+              ],
+              "printedPages": [
+                208
+              ]
+            },
+            "pdfPage": 208,
+            "printedPage": 208
+          }
+        ]
       },
       "sourceRef": {
-        "document": "Programa Curricular de Educación Secundaria — MINEDU, 2016 (R.M. N.° 649-2016-MINEDU)",
+        "document": "Programa Curricular de Educación Secundaria — MINEDU, 2016 (R.M. N.° 649-2016-MINEDU, 259 pp., programa-curricular-educacion-secundaria_3f4443dd.pdf)",
         "pdfPages": [
-          202,
-          203,
           204,
           205,
           206,
           207,
-          208,
-          209,
-          210,
-          211,
-          212,
-          213
+          208
+        ],
+        "printedPages": [
+          204,
+          205,
+          206,
+          207,
+          208
         ]
       },
-      "verificationStatus": "label-extracted-pending-curricular-extraction",
-      "extractionNotes": "Nombre normalizado en primera pasada OCR; capacidades, estándares y desempeños pendientes de transcripción y cotejo visual."
+      "verificationStatus": "visually-verified-from-official-rm649-pdf",
+      "extractionNotes": "Transcrito visualmente del PDF oficial escaneado y visado R.M. N.° 649-2016-MINEDU (programa-curricular-educacion-secundaria_3f4443dd.pdf, 259 pp., sección 6.11 elaborada por la ONDEC, pp. 202–208). Observaciones editoriales del impreso: en p. 208 el 5.º desempeño de 5.º grado aparece impreso sin viñeta; en p. 206 (2.º grado, ítem 5) aparece \"de la iglesia\" en minúscula y se normalizó a \"de la Iglesia\" por coherencia ortográfica con el resto de la sección; en la tabla de desempeños pp. 206–208 el párrafo introductorio incluye \"más cercanas\"."
     },
     {
       "id": "ASUME_EXPERIENCIA_ENCUENTRO_DIOS",
@@ -70,28 +507,386 @@
         4,
         5
       ],
-      "capacities": [],
+      "capacities": [
+        {
+          "id": "ASUME_EXPERIENCIA_ENCUENTRO_DIOS_CAP_01",
+          "name": "Transforma su entorno desde el encuentro personal y comunitario con Dios y desde la fe que profesa",
+          "description": "El estudiante expresa su fe de manera espontánea y con gratuidad en la construcción de una sociedad justa, solidaria y fraterna, a partir de su proyecto de vida integrador y significativo que favorezca la vida armónica con los demás desde los valores del Evangelio.",
+          "sourceRef": {
+            "document": "Programa Curricular de Educación Secundaria — MINEDU, 2016 (R.M. N.° 649-2016-MINEDU, 259 pp., programa-curricular-educacion-secundaria_3f4443dd.pdf)",
+            "pdfPages": [
+              209
+            ],
+            "printedPages": [
+              209
+            ]
+          }
+        },
+        {
+          "id": "ASUME_EXPERIENCIA_ENCUENTRO_DIOS_CAP_02",
+          "name": "Actúa coherentemente en razón de su fe según los principios de su conciencia moral en situaciones concretas de la vida",
+          "description": "El estudiante actúa según los principios de la conciencia ética y moral cristiana en situaciones concretas de la convivencia humana. Toman decisiones razonables en coherencia con los principios evangélicos.",
+          "sourceRef": {
+            "document": "Programa Curricular de Educación Secundaria — MINEDU, 2016 (R.M. N.° 649-2016-MINEDU, 259 pp., programa-curricular-educacion-secundaria_3f4443dd.pdf)",
+            "pdfPages": [
+              209
+            ],
+            "printedPages": [
+              209
+            ]
+          }
+        }
+      ],
       "standardsByCycle": {
-        "VI": null,
-        "VII": null
+        "VI": {
+          "description": "Expresa coherencia entre lo que cree, dice y hace en su proyecto de vida personal, a la luz del mensaje bíblico. Comprende su dimensión espiritual y religiosa que le permita cooperar en la transformación de sí mismo y de su entorno a la luz del Evangelio. Reflexiona el encuentro personal y comunitario con Dios en diversos contextos, con acciones orientadas a la construcción de una comunidad de fe guiada por las enseñanzas de Jesucristo. Asume las enseñanzas de Jesucristo y de la Iglesia desempeñando su rol protagónico en la transformación de la sociedad.",
+          "sourceRef": {
+            "document": "Programa Curricular de Educación Secundaria — MINEDU, 2016 (R.M. N.° 649-2016-MINEDU, 259 pp., programa-curricular-educacion-secundaria_3f4443dd.pdf)",
+            "pdfPages": [
+              210
+            ],
+            "printedPages": [
+              210
+            ]
+          },
+          "verificationStatus": "visually-verified-from-official-rm649-pdf"
+        },
+        "VII": {
+          "description": "Demuestra coherencia entre lo que cree, dice y hace en su proyecto de vida personal, a la luz del mensaje bíblico y los documentos del Magisterio de la Iglesia. Vivencia su dimensión religiosa, espiritual y trascendente, que le permita cooperar en la transformación de sí mismo y de su entorno a la luz del Evangelio buscando soluciones a los desafíos actuales. Promueve el encuentro personal y comunitario con Dios en diversos contextos desde un discernimiento espiritual, con acciones orientadas a la construcción de una comunidad de fe guiada por las enseñanzas de Jesucristo y de la Iglesia. Asume su rol protagónico en la transformación de la sociedad a partir de las enseñanzas de Jesucristo en un marco ético y moral cristiano.",
+          "sourceRef": {
+            "document": "Programa Curricular de Educación Secundaria — MINEDU, 2016 (R.M. N.° 649-2016-MINEDU, 259 pp., programa-curricular-educacion-secundaria_3f4443dd.pdf)",
+            "pdfPages": [
+              210
+            ],
+            "printedPages": [
+              210
+            ]
+          },
+          "verificationStatus": "visually-verified-from-official-rm649-pdf"
+        }
       },
       "performancesByGrade": {
-        "1": null,
-        "2": null,
-        "3": null,
-        "4": null,
-        "5": null
+        "1": [
+          {
+            "id": "ASUME_EXPERIENCIA_ENCUENTRO_DIOS_G1_01",
+            "text": "Plantea un proyecto de vida personal y comunitario de acuerdo al plan de Dios.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU, 2016 (R.M. N.° 649-2016-MINEDU, 259 pp., programa-curricular-educacion-secundaria_3f4443dd.pdf)",
+              "pdfPages": [
+                211
+              ],
+              "printedPages": [
+                211
+              ]
+            },
+            "pdfPage": 211,
+            "printedPage": 211
+          },
+          {
+            "id": "ASUME_EXPERIENCIA_ENCUENTRO_DIOS_G1_02",
+            "text": "Reconoce su dimensión espiritual y religiosa que le permita cooperar en la transformación personal, de su familia y de su escuela a la luz del Evangelio.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU, 2016 (R.M. N.° 649-2016-MINEDU, 259 pp., programa-curricular-educacion-secundaria_3f4443dd.pdf)",
+              "pdfPages": [
+                211
+              ],
+              "printedPages": [
+                211
+              ]
+            },
+            "pdfPage": 211,
+            "printedPage": 211
+          },
+          {
+            "id": "ASUME_EXPERIENCIA_ENCUENTRO_DIOS_G1_03",
+            "text": "Cultiva el encuentro personal y comunitario con Dios valorando momentos de oración y celebraciones propias de su Iglesia y comunidad de fe.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU, 2016 (R.M. N.° 649-2016-MINEDU, 259 pp., programa-curricular-educacion-secundaria_3f4443dd.pdf)",
+              "pdfPages": [
+                211
+              ],
+              "printedPages": [
+                211
+              ]
+            },
+            "pdfPage": 211,
+            "printedPage": 211
+          },
+          {
+            "id": "ASUME_EXPERIENCIA_ENCUENTRO_DIOS_G1_04",
+            "text": "Actúa de manera coherente con la fe según las enseñanzas de Jesucristo para la transformación de la sociedad.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU, 2016 (R.M. N.° 649-2016-MINEDU, 259 pp., programa-curricular-educacion-secundaria_3f4443dd.pdf)",
+              "pdfPages": [
+                211
+              ],
+              "printedPages": [
+                211
+              ]
+            },
+            "pdfPage": 211,
+            "printedPage": 211
+          }
+        ],
+        "2": [
+          {
+            "id": "ASUME_EXPERIENCIA_ENCUENTRO_DIOS_G2_01",
+            "text": "Expresa en su proyecto de vida personal y comunitaria coherencia entre lo que cree, dice y hace a la luz del mensaje bíblico.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU, 2016 (R.M. N.° 649-2016-MINEDU, 259 pp., programa-curricular-educacion-secundaria_3f4443dd.pdf)",
+              "pdfPages": [
+                211
+              ],
+              "printedPages": [
+                211
+              ]
+            },
+            "pdfPage": 211,
+            "printedPage": 211
+          },
+          {
+            "id": "ASUME_EXPERIENCIA_ENCUENTRO_DIOS_G2_02",
+            "text": "Comprende su dimensión espiritual y religiosa que le permita cooperar en la transformación personal, de su familia, de su escuela y de su comunidad a la luz del Evangelio.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU, 2016 (R.M. N.° 649-2016-MINEDU, 259 pp., programa-curricular-educacion-secundaria_3f4443dd.pdf)",
+              "pdfPages": [
+                211
+              ],
+              "printedPages": [
+                211
+              ]
+            },
+            "pdfPage": 211,
+            "printedPage": 211
+          },
+          {
+            "id": "ASUME_EXPERIENCIA_ENCUENTRO_DIOS_G2_03",
+            "text": "Interioriza el encuentro personal y comunitario con Dios valorando momentos de silencio, oración y celebraciones propias de su Iglesia y comunidad de fe.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU, 2016 (R.M. N.° 649-2016-MINEDU, 259 pp., programa-curricular-educacion-secundaria_3f4443dd.pdf)",
+              "pdfPages": [
+                211
+              ],
+              "printedPages": [
+                211
+              ]
+            },
+            "pdfPage": 211,
+            "printedPage": 211
+          },
+          {
+            "id": "ASUME_EXPERIENCIA_ENCUENTRO_DIOS_G2_04",
+            "text": "Asume su rol protagónico en la transformación de la sociedad según las enseñanzas de Jesucristo y de la Iglesia.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU, 2016 (R.M. N.° 649-2016-MINEDU, 259 pp., programa-curricular-educacion-secundaria_3f4443dd.pdf)",
+              "pdfPages": [
+                211
+              ],
+              "printedPages": [
+                211
+              ]
+            },
+            "pdfPage": 211,
+            "printedPage": 211
+          }
+        ],
+        "3": [
+          {
+            "id": "ASUME_EXPERIENCIA_ENCUENTRO_DIOS_G3_01",
+            "text": "Expresa en su proyecto de vida personal coherencia entre lo que cree, dice y hace a la luz del mensaje bíblico y los documentos del Magisterio de la Iglesia.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU, 2016 (R.M. N.° 649-2016-MINEDU, 259 pp., programa-curricular-educacion-secundaria_3f4443dd.pdf)",
+              "pdfPages": [
+                212
+              ],
+              "printedPages": [
+                212
+              ]
+            },
+            "pdfPage": 212,
+            "printedPage": 212
+          },
+          {
+            "id": "ASUME_EXPERIENCIA_ENCUENTRO_DIOS_G3_02",
+            "text": "Cultiva su dimensión religiosa, espiritual y trascendente que le permita cooperar en la transformación de sí mismo y de su entorno a la luz del Evangelio.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU, 2016 (R.M. N.° 649-2016-MINEDU, 259 pp., programa-curricular-educacion-secundaria_3f4443dd.pdf)",
+              "pdfPages": [
+                212
+              ],
+              "printedPages": [
+                212
+              ]
+            },
+            "pdfPage": 212,
+            "printedPage": 212
+          },
+          {
+            "id": "ASUME_EXPERIENCIA_ENCUENTRO_DIOS_G3_03",
+            "text": "Discierne los acontecimientos de la vida desde el encuentro personal con Dios en su familia y en su escuela, con acciones orientadas a la construcción de una comunidad de fe, inspirada en Jesucristo.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU, 2016 (R.M. N.° 649-2016-MINEDU, 259 pp., programa-curricular-educacion-secundaria_3f4443dd.pdf)",
+              "pdfPages": [
+                212
+              ],
+              "printedPages": [
+                212
+              ]
+            },
+            "pdfPage": 212,
+            "printedPage": 212
+          },
+          {
+            "id": "ASUME_EXPERIENCIA_ENCUENTRO_DIOS_G3_04",
+            "text": "Acepta su rol en la transformación de la sociedad a partir de las enseñanzas de Jesucristo.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU, 2016 (R.M. N.° 649-2016-MINEDU, 259 pp., programa-curricular-educacion-secundaria_3f4443dd.pdf)",
+              "pdfPages": [
+                212
+              ],
+              "printedPages": [
+                212
+              ]
+            },
+            "pdfPage": 212,
+            "printedPage": 212
+          }
+        ],
+        "4": [
+          {
+            "id": "ASUME_EXPERIENCIA_ENCUENTRO_DIOS_G4_01",
+            "text": "Expresa en su proyecto de vida personal y comunitario coherencia entre lo que cree, dice y hace, contrastándolo con la realidad a la luz del mensaje bíblico y los documentos del Magisterio de la Iglesia.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU, 2016 (R.M. N.° 649-2016-MINEDU, 259 pp., programa-curricular-educacion-secundaria_3f4443dd.pdf)",
+              "pdfPages": [
+                212
+              ],
+              "printedPages": [
+                212
+              ]
+            },
+            "pdfPage": 212,
+            "printedPage": 212
+          },
+          {
+            "id": "ASUME_EXPERIENCIA_ENCUENTRO_DIOS_G4_02",
+            "text": "Cultiva su dimensión religiosa, espiritual y trascendente a partir de la celebración de su fe, que le permita cooperar en la transformación de sí mismo y de su entorno a la luz del Evangelio buscando soluciones a los desafíos actuales.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU, 2016 (R.M. N.° 649-2016-MINEDU, 259 pp., programa-curricular-educacion-secundaria_3f4443dd.pdf)",
+              "pdfPages": [
+                212
+              ],
+              "printedPages": [
+                212
+              ]
+            },
+            "pdfPage": 212,
+            "printedPage": 212
+          },
+          {
+            "id": "ASUME_EXPERIENCIA_ENCUENTRO_DIOS_G4_03",
+            "text": "Propone situaciones de encuentro personal con Dios, en su familia, en su escuela y en su comunidad desde un discernimiento espiritual, con acciones orientadas a la construcción de una comunidad de fe guiada por las enseñanzas de Jesucristo y de la Iglesia.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU, 2016 (R.M. N.° 649-2016-MINEDU, 259 pp., programa-curricular-educacion-secundaria_3f4443dd.pdf)",
+              "pdfPages": [
+                212
+              ],
+              "printedPages": [
+                212
+              ]
+            },
+            "pdfPage": 212,
+            "printedPage": 212
+          },
+          {
+            "id": "ASUME_EXPERIENCIA_ENCUENTRO_DIOS_G4_04",
+            "text": "Ejerce, desde la ética y la moral cristiana, su rol protagónico en la transformación de la sociedad a partir de las enseñanzas de Jesucristo y de la Iglesia.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU, 2016 (R.M. N.° 649-2016-MINEDU, 259 pp., programa-curricular-educacion-secundaria_3f4443dd.pdf)",
+              "pdfPages": [
+                212
+              ],
+              "printedPages": [
+                212
+              ]
+            },
+            "pdfPage": 212,
+            "printedPage": 212
+          }
+        ],
+        "5": [
+          {
+            "id": "ASUME_EXPERIENCIA_ENCUENTRO_DIOS_G5_01",
+            "text": "Demuestra coherencia entre lo que cree, dice y hace en su proyecto de vida personal y comunitario, respondiendo a los desafíos de la realidad a la luz del mensaje bíblico y los documentos del Magisterio de la Iglesia.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU, 2016 (R.M. N.° 649-2016-MINEDU, 259 pp., programa-curricular-educacion-secundaria_3f4443dd.pdf)",
+              "pdfPages": [
+                213
+              ],
+              "printedPages": [
+                213
+              ]
+            },
+            "pdfPage": 213,
+            "printedPage": 213
+          },
+          {
+            "id": "ASUME_EXPERIENCIA_ENCUENTRO_DIOS_G5_02",
+            "text": "Vive su dimensión religiosa, espiritual y trascendente a partir de la celebración comunitaria de su fe, que le permita cooperar en la transformación de sí mismo y de su entorno a la luz del Evangelio y de las enseñanzas de la Iglesia proponiendo soluciones a los desafíos actuales.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU, 2016 (R.M. N.° 649-2016-MINEDU, 259 pp., programa-curricular-educacion-secundaria_3f4443dd.pdf)",
+              "pdfPages": [
+                213
+              ],
+              "printedPages": [
+                213
+              ]
+            },
+            "pdfPage": 213,
+            "printedPage": 213
+          },
+          {
+            "id": "ASUME_EXPERIENCIA_ENCUENTRO_DIOS_G5_03",
+            "text": "Promueve el encuentro personal y comunitario con Dios en diversos contextos desde un discernimiento espiritual, con acciones orientadas a la construcción de una comunidad de fe guiada por las enseñanzas de Jesucristo y de la Iglesia.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU, 2016 (R.M. N.° 649-2016-MINEDU, 259 pp., programa-curricular-educacion-secundaria_3f4443dd.pdf)",
+              "pdfPages": [
+                213
+              ],
+              "printedPages": [
+                213
+              ]
+            },
+            "pdfPage": 213,
+            "printedPage": 213
+          },
+          {
+            "id": "ASUME_EXPERIENCIA_ENCUENTRO_DIOS_G5_04",
+            "text": "Asume su rol protagónico comprometiéndose ética y moralmente en la transformación de una sociedad pacífica, justa, fraterna y solidaria, a partir de las enseñanzas de Jesucristo y de la Iglesia.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU, 2016 (R.M. N.° 649-2016-MINEDU, 259 pp., programa-curricular-educacion-secundaria_3f4443dd.pdf)",
+              "pdfPages": [
+                213
+              ],
+              "printedPages": [
+                213
+              ]
+            },
+            "pdfPage": 213,
+            "printedPage": 213
+          }
+        ]
       },
       "sourceRef": {
-        "document": "Programa Curricular de Educación Secundaria — MINEDU, 2016 (R.M. N.° 649-2016-MINEDU)",
+        "document": "Programa Curricular de Educación Secundaria — MINEDU, 2016 (R.M. N.° 649-2016-MINEDU, 259 pp., programa-curricular-educacion-secundaria_3f4443dd.pdf)",
         "pdfPages": [
-          202,
-          203,
-          204,
-          205,
-          206,
-          207,
-          208,
+          209,
+          210,
+          211,
+          212,
+          213
+        ],
+        "printedPages": [
           209,
           210,
           211,
@@ -99,14 +894,12 @@
           213
         ]
       },
-      "verificationStatus": "label-extracted-pending-curricular-extraction",
-      "extractionNotes": "Nombre normalizado en primera pasada OCR; capacidades, estándares y desempeños pendientes de transcripción y cotejo visual."
+      "verificationStatus": "visually-verified-from-official-rm649-pdf",
+      "extractionNotes": "Transcrito visualmente del PDF oficial escaneado y visado R.M. N.° 649-2016-MINEDU (programa-curricular-educacion-secundaria_3f4443dd.pdf, 259 pp., sección 6.11 elaborada por la ONDEC, pp. 202–203 y 209–213). Observaciones editoriales del impreso: en p. 209 la 2.ª capacidad dice literalmente \"Toman decisiones razonables...\" (se preservó verbatim); en p. 210 (estándar Ciclo VI) y p. 211 (cabecera Ciclo VI) figura \"Reflexiona el encuentro personal y comunitario con Dios...\" (preservado verbatim); en p. 212 (4.º grado, ítem 1) aparece \"de la iglesia\" en minúscula y se normalizó a \"de la Iglesia\" por coherencia ortográfica."
     }
   ],
   "auditNotes": [
-    "Primera pasada OCR.",
-    "Capacidades, estándares y desempeños pendientes de extracción y cotejo visual.",
-    "Este archivo conserva las competencias identificadas, pero capacidades, estándares y desempeños permanecen pendientes.",
-    "No usar como catálogo completo ni habilitar generación documental curricular con estos registros hasta completar la extracción y auditoría visual."
+    "Reemplaza la referencia preliminar de p. 200 del Documento de trabajo (217 pp., donde indicaba \"EN PROCESO DE AJUSTE POR LA ONDEC\") con el contenido oficial definitivo elaborado por la ONDEC y visado en el Programa Curricular de Educación Secundaria — MINEDU, 2016 (R.M. N.° 649-2016-MINEDU, 259 pp., programa-curricular-educacion-secundaria_3f4443dd.pdf), sección 6.11, pp. físicas e impresas 202–213.",
+    "Nota al pie 47 (p. 202): en concordancia con el Reglamento de la Ley General de Educación (art. 42) y la Ley de Libertades Religiosas (art. 8), se respeta el derecho de los estudiantes a exonerarse de la enseñanza en materia de religión."
   ]
 }

@@ -2,13 +2,17 @@
   "catalogId": "CNEB-SECUNDARIA",
   "areaId": "educacion-fisica",
   "areaName": "Educación Física",
-  "sourceSection": "6.3",
-  "status": "partial-extraction-not-production-ready",
+  "sourceSection": "2.3",
+  "status": "extracted-from-draft-documento-de-trabajo-pending-rm649-final-audit",
   "sourceRef": {
-    "document": "Programa Curricular de Educación Secundaria — MINEDU, 2016 (R.M. N.° 649-2016-MINEDU)",
+    "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
     "pdfPages": [
-      61,
-      77
+      40,
+      56
+    ],
+    "printedPages": [
+      40,
+      56
     ]
   },
   "competencies": [
@@ -25,42 +29,380 @@
         4,
         5
       ],
-      "capacities": [],
+      "capacities": [
+        {
+          "id": "SE_DESENVUELVE_MOTRICIDAD_CAP_01",
+          "name": "Comprende su cuerpo",
+          "description": "es decir interioriza su cuerpo en estado estático o en movimiento en relación al espacio, el tiempo, los objetos y demás personas de su entorno, representando mentalmente su cuerpo y desarrollando su identidad.",
+          "sourceRef": {
+            "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+            "pdfPages": [
+              45
+            ],
+            "printedPages": [
+              45
+            ]
+          }
+        },
+        {
+          "id": "SE_DESENVUELVE_MOTRICIDAD_CAP_02",
+          "name": "Se expresa corporalmente",
+          "description": "usa el lenguaje corporal para comunicar emociones, sentimientos y pensamientos. Implica utilizar el tono, los gestos, mímicas, posturas y movimientos para expresarse, desarrollando la creatividad al usar todos los recursos que ofrece el cuerpo y el movimiento.",
+          "sourceRef": {
+            "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+            "pdfPages": [
+              45
+            ],
+            "printedPages": [
+              45
+            ]
+          }
+        }
+      ],
       "standardsByCycle": {
-        "VI": null,
-        "VII": null
+        "VI": {
+          "description": "Se desenvuelve de manera autónoma a través de su motricidad cuando relaciona cómo su imagen corporal y la aceptación de los otros influyen en el concepto de sí mismo. Realiza habilidades motrices específicas, regulando su tono, postura, equilibrio y tomando como referencia la trayectoria de objetos, los otros y sus propios desplazamientos. Produce secuencias de movimientos y gestos corporales para manifestar sus emociones con base en el ritmo y la música y utilizando diferentes materiales.",
+          "sourceRef": {
+            "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+            "pdfPages": [
+              46
+            ],
+            "printedPages": [
+              46
+            ]
+          },
+          "verificationStatus": "extracted-from-pdf-text-layer-draft-documento-de-trabajo",
+          "note": "Entendemos por diálogos corporales a las secuencias rítmicas de movimiento, gestos, coreografías, | imágenes, etc. | Dichos movimientos pueden expresar ideas, emoc iones, sentimientos, pensamientos, etc. | Pueden ser momentos de cuidado, exploración y/o juego."
+        },
+        "VII": {
+          "description": "Se desenvuelve de manera autónoma a través de su motricidad cuando tom a conciencia de cómo su imagen corporal contribuye a la construcción de su identidad y autoestima. Organiza su cuerpo en relación a las acciones y habilidades motrices según la práctica de actividad física que quiere realizar. 6 Produce con sus compañeros d iálogos corporales que combinan movimientos en las que expresan emociones, sentimientos y pensamientos sobre temas de su interés en un determinado contexto.",
+          "sourceRef": {
+            "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+            "pdfPages": [
+              46
+            ],
+            "printedPages": [
+              46
+            ]
+          },
+          "verificationStatus": "extracted-from-pdf-text-layer-draft-documento-de-trabajo",
+          "note": "Entendemos por diálogos corporales a las secuencias rítmicas de movimiento, gestos, coreografías, | imágenes, etc. | Dichos movimientos pueden expresar ideas, emoc iones, sentimientos, pensamientos, etc. | Pueden ser momentos de cuidado, exploración y/o juego."
+        }
       },
       "performancesByGrade": {
-        "1": null,
-        "2": null,
-        "3": null,
-        "4": null,
-        "5": null
-      },
-      "sourceRef": {
-        "document": "Programa Curricular de Educación Secundaria — MINEDU, 2016 (R.M. N.° 649-2016-MINEDU)",
-        "pdfPages": [
-          61,
-          62,
-          63,
-          64,
-          65,
-          66,
-          67,
-          68,
-          69,
-          70,
-          71,
-          72,
-          73,
-          74,
-          75,
-          76,
-          77
+        "1": [
+          {
+            "id": "SE_DESENVUELVE_MOTRICIDAD_G1_01",
+            "text": "Afianza habilidades motrices específicas para mejorar la calidad de respuesta en diferentes acciones, demostrando coordinaci ón en sus movimientos (ajuste del cuerpo, fluidez y armonía en los movimientos, entre otros) al realizar actividades lúdicas y predeportivas.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                47
+              ],
+              "printedPages": [
+                47
+              ]
+            },
+            "pdfPage": 47,
+            "printedPage": 47
+          },
+          {
+            "id": "SE_DESENVUELVE_MOTRICIDAD_G1_02",
+            "text": "Resuelve situaciones motrices a través del dominio y alternancia de sus lados, de su orientación en un espacio, tiempo, los objetos y los demás, tomando conciencia de su cuerpo en la acción.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                47
+              ],
+              "printedPages": [
+                47
+              ]
+            },
+            "pdfPage": 47,
+            "printedPage": 47
+          },
+          {
+            "id": "SE_DESENVUELVE_MOTRICIDAD_G1_03",
+            "text": "Realiza técnicas de expresión motriz (mímica, gestual, postural) para la manifestación de sus emociones en situaciones de juego y actividad física y representa secuencias de mov imiento y gestos corporales propios de las manifestaciones culturales de su región.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                47
+              ],
+              "printedPages": [
+                47
+              ]
+            },
+            "pdfPage": 47,
+            "printedPage": 47
+          },
+          {
+            "id": "SE_DESENVUELVE_MOTRICIDAD_G1_04",
+            "text": "Expresa emociones, ideas y sentimientos a través de su cuerpo y el movimiento con diferentes materiales (cintas, balones, bastones, cuerdas) para encontrarse consigo mismo y con los demás.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                47
+              ],
+              "printedPages": [
+                47
+              ]
+            },
+            "pdfPage": 47,
+            "printedPage": 47
+          }
+        ],
+        "2": [
+          {
+            "id": "SE_DESENVUELVE_MOTRICIDAD_G2_01",
+            "text": "Adapta su cuerpo en la realización de habilidades motrices específicas regulando su tono muscular, postura y equilibrio teniendo como referencia la trayectoria de objetos, los otros y sus propios desplazamientos en situaciones predeportivas y deportivas.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                47
+              ],
+              "printedPages": [
+                47
+              ]
+            },
+            "pdfPage": 47,
+            "printedPage": 47
+          },
+          {
+            "id": "SE_DESENVUELVE_MOTRICIDAD_G2_02",
+            "text": "Demuestra coordinación con segurid ad y confianza al realizar diversos movimientos en diferentes situaciones y entornos.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                47
+              ],
+              "printedPages": [
+                47
+              ]
+            },
+            "pdfPage": 47,
+            "printedPage": 47
+          },
+          {
+            "id": "SE_DESENVUELVE_MOTRICIDAD_G2_03",
+            "text": "Adapta su cuerpo al reproducir secuencias de movimientos y gestos corporales para manifestar sus emociones con base en el ritmo y la música de su región.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                47
+              ],
+              "printedPages": [
+                47
+              ]
+            },
+            "pdfPage": 47,
+            "printedPage": 47
+          },
+          {
+            "id": "SE_DESENVUELVE_MOTRICIDAD_G2_04",
+            "text": "Crea acciones motrices utilizando diferentes materiales (cintas, balones, bastones, cuerdas) expresándose a través de su cuerpo y el movimiento, para encontrarse consigo mismo y con los demás.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                47
+              ],
+              "printedPages": [
+                47
+              ]
+            },
+            "pdfPage": 47,
+            "printedPage": 47
+          }
+        ],
+        "3": [
+          {
+            "id": "SE_DESENVUELVE_MOTRICIDAD_G3_01",
+            "text": "Regula su cuerpo al combinar con eficacia las habilidades motrices específicas teniendo como referencia la trayectoria de objetos y los demás, en situaciones predeportivas y deportivas.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                48
+              ],
+              "printedPages": [
+                48
+              ]
+            },
+            "pdfPage": 48,
+            "printedPage": 48
+          },
+          {
+            "id": "SE_DESENVUELVE_MOTRICIDAD_G3_02",
+            "text": "Se adapta a los cambios que experimenta su cuerpo en relación a su imagen corporal durante la práctica de actividades físicas.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                48
+              ],
+              "printedPages": [
+                48
+              ]
+            },
+            "pdfPage": 48,
+            "printedPage": 48
+          },
+          {
+            "id": "SE_DESENVUELVE_MOTRICIDAD_G3_03",
+            "text": "Elabora secuenc ias rítmicas individuales comunicando sus ideas y emociones, aceptando y valorando sus aportes y el de sus compañeros.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                48
+              ],
+              "printedPages": [
+                48
+              ]
+            },
+            "pdfPage": 48,
+            "printedPage": 48
+          },
+          {
+            "id": "SE_DESENVUELVE_MOTRICIDAD_G3_04",
+            "text": "Crea rutinas de movimientos colectivos (drilles, coreografías) incorporando diferentes materiales (cintas, balones, bastones, cuerdas, etc.). Entendemos por diálogos corporales a las secuencias rítmicas de movimiento, gestos, coreografías, imágenes, etc.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                48
+              ],
+              "printedPages": [
+                48
+              ]
+            },
+            "pdfPage": 48,
+            "printedPage": 48
+          }
+        ],
+        "4": [
+          {
+            "id": "SE_DESENVUELVE_MOTRICIDAD_G4_01",
+            "text": "Demuestra autonomía, precisión y coordinación en acciones motrices de su preferencia para lograr un objetivo determinado y actúa en función de sus posibilidades y limitaciones.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                48
+              ],
+              "printedPages": [
+                48
+              ]
+            },
+            "pdfPage": 48,
+            "printedPage": 48
+          },
+          {
+            "id": "SE_DESENVUELVE_MOTRICIDAD_G4_02",
+            "text": "Analiza el control y ejecución de sus habilidades motrices específicas para mejorarlas durante la práctica de diferentes actividades físicas.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                48
+              ],
+              "printedPages": [
+                48
+              ]
+            },
+            "pdfPage": 48,
+            "printedPage": 48
+          },
+          {
+            "id": "SE_DESENVUELVE_MOTRICIDAD_G4_03",
+            "text": "Crea prácticas corporales - expresivas para la producción de secuencias coreográficas individuales, relacionadas con historias, mitos, leyendas, cuentos autóctonos, etc.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                48
+              ],
+              "printedPages": [
+                48
+              ]
+            },
+            "pdfPage": 48,
+            "printedPage": 48
+          },
+          {
+            "id": "SE_DESENVUELVE_MOTRICIDAD_G4_04",
+            "text": "Crea con sus pares secuencias rítmicas, musicales, lúdicas y deportivas propias de su región, de otras regiones y de otras partes del mundo, como medio de comunicación de ideas y emociones.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                48
+              ],
+              "printedPages": [
+                48
+              ]
+            },
+            "pdfPage": 48,
+            "printedPage": 48
+          }
+        ],
+        "5": [
+          {
+            "id": "SE_DESENVUELVE_MOTRICIDAD_G5_01",
+            "text": "Reorganiza sus acciones lúdicas y deportivas, adaptando su cuerpo a los cambios que se dan en su imagen corporal.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                48
+              ],
+              "printedPages": [
+                48
+              ]
+            },
+            "pdfPage": 48,
+            "printedPage": 48
+          },
+          {
+            "id": "SE_DESENVUELVE_MOTRICIDAD_G5_02",
+            "text": "Regula su cuerpo y da respuestas motrices eficaces durante la práctica de actividad física, monitoreando las mejoras en el control de su cuerpo en donde se aplique la comprensión de las fases de movimiento, la preparación y ejecución de las acciones motrices, con seguridad y confianza.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                48
+              ],
+              "printedPages": [
+                48
+              ]
+            },
+            "pdfPage": 48,
+            "printedPage": 48
+          },
+          {
+            "id": "SE_DESENVUELVE_MOTRICIDAD_G5_03",
+            "text": "Elabora con sus compañ eros con seguridad y confianza, diálogos corporales (secuencias rítmicas de movimiento, gestos, coreografías, imágenes, figuras corporales expresivas, etc.) que combinen movimiento y representación de expresiones emocionales y afectivas, en un determinado contexto histórico y cultural.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                48
+              ],
+              "printedPages": [
+                48
+              ]
+            },
+            "pdfPage": 48,
+            "printedPage": 48
+          }
         ]
       },
-      "verificationStatus": "label-extracted-pending-curricular-extraction",
-      "extractionNotes": "Nombre normalizado en primera pasada OCR; capacidades, estándares y desempeños pendientes de transcripción y cotejo visual."
+      "sourceRef": {
+        "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+        "pdfPages": [
+          45,
+          46,
+          47,
+          48
+        ],
+        "printedPages": [
+          45,
+          46,
+          47,
+          48
+        ]
+      },
+      "verificationStatus": "extracted-from-draft-pdf-text-layer-pending-final-rm649-audit",
+      "extractionNotes": "Extraído de capa de texto digital del Documento de trabajo (217 pp.)."
     },
     {
       "id": "ASUME_VIDA_SALUDABLE",
@@ -75,42 +417,380 @@
         4,
         5
       ],
-      "capacities": [],
+      "capacities": [
+        {
+          "id": "ASUME_VIDA_SALUDABLE_CAP_01",
+          "name": "Comprende las relaciones entre la actividad física, alimentación, postura e higiene corporal y la salud",
+          "description": "es analizar y comprender los procesos vinculados con la alimentación, la postura, la higiene corporal y la práctica de actividad física y cómo estos influyen en las diferentes actividades físicas o de la vida cotidiana, para el logro de un estado de bienestar integral (físico, psicológico y emocional), según sus recursos y entorno.",
+          "sourceRef": {
+            "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+            "pdfPages": [
+              49
+            ],
+            "printedPages": [
+              49
+            ]
+          }
+        },
+        {
+          "id": "ASUME_VIDA_SALUDABLE_CAP_02",
+          "name": "Incorpora prácticas que mejoran su calidad de vida",
+          "description": "es asumir una actitud crítica sobre la importancia de hábitos saludables y sus beneficios vinculados con la mejora de la calidad de vida. Esto supone la planificación de rutinas, dietas o planes que pongan en práctica sus conocimientos sobre alimentación, higiene corporal, posturas y actividad física para la salud según sus propias necesidades, recursos y entorno.",
+          "sourceRef": {
+            "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+            "pdfPages": [
+              49
+            ],
+            "printedPages": [
+              49
+            ]
+          }
+        }
+      ],
       "standardsByCycle": {
-        "VI": null,
-        "VII": null
+        "VI": {
+          "description": "Asume una vida saludable cuando comprende los beneficios que la práctica de actividad física produce sobre su 4 salud , para mejorar su aptitud física y calidad de vida. Conoce su estado nutricional e identifica los beneficios nutritivos en los alimentos de su región, analiza la proporción adecuada de ingesta para mejorar su rendimiento físico y mental y analiza los hábitos perjudiciales para su organismo como el consumo de comida rápida, alcohol, tabaco, drogas, entre otros. Adopta posturas adecuadas en desplazamientos, saltos y lanzamientos para evitar lesiones y accidentes en la práctica de actividad física y en la vida cotidiana. Realiza prácticas que ayuden a mejorar sus capacidades físicas con las que regula su esfuerzo controlando su frecuencia cardiaca y respiratoria, al participar en sesiones de actividad física de diferente intensidad.",
+          "sourceRef": {
+            "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+            "pdfPages": [
+              50
+            ],
+            "printedPages": [
+              50
+            ]
+          },
+          "verificationStatus": "extracted-from-pdf-text-layer-draft-documento-de-trabajo",
+          "note": "La salud entendida a nivel físico, psicológico y emocional. | Prácticas relacionadas con el calentamiento y la disposición de atención, concentración y motivación para | la acción que va a realizar."
+        },
+        "VII": {
+          "description": "Asume una vida saludable cuando evalúa sus necesidades calóricas y toma en cuenta su gasto calórico diario, los alimentos que consume y las características de la actividad física que practica, y elabora un programa de actividad física para mantener y/o mejorar su bienestar, interpretando los resultados de las pruebas de aptitud física. Participa regularmente en sesiones de actividad física de diferente intensidad y promueve campañas donde se 10 promocione la salud integrada al bienestar colectivo.",
+          "sourceRef": {
+            "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+            "pdfPages": [
+              50
+            ],
+            "printedPages": [
+              50
+            ]
+          },
+          "verificationStatus": "extracted-from-pdf-text-layer-draft-documento-de-trabajo",
+          "note": "La salud entendida a nivel físico, psicológico y emocional. | Prácticas relacionadas con el calentamiento y la disposición de atención, concentración y motivación para | la acción que va a realizar."
+        }
       },
       "performancesByGrade": {
-        "1": null,
-        "2": null,
-        "3": null,
-        "4": null,
-        "5": null
-      },
-      "sourceRef": {
-        "document": "Programa Curricular de Educación Secundaria — MINEDU, 2016 (R.M. N.° 649-2016-MINEDU)",
-        "pdfPages": [
-          61,
-          62,
-          63,
-          64,
-          65,
-          66,
-          67,
-          68,
-          69,
-          70,
-          71,
-          72,
-          73,
-          74,
-          75,
-          76,
-          77
+        "1": [
+          {
+            "id": "ASUME_VIDA_SALUDABLE_G1_01",
+            "text": "Explica acerca del bienestar (predisposición , disponibilidad, motivación) que produce la actividad física en relación a la salud (física, emocional, psicológica, etc.) antes, durante y después de la práctica.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                51
+              ],
+              "printedPages": [
+                51
+              ]
+            },
+            "pdfPage": 51,
+            "printedPage": 51
+          },
+          {
+            "id": "ASUME_VIDA_SALUDABLE_G1_02",
+            "text": "Analiza la importancia de realizar ejercicios y movimientos específicos para la activación y relajación explicando su utilidad antes, durante y después de la práctica de actividad física y establece relaciones entre los principales trastornos posturales (escoliosis, cifosis y lordosis), de desplazamiento (mala pisada, caída, cruce de piernas) y alimenticios (bulimia, anorexia, obesidad) para prevenirlos.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                51
+              ],
+              "printedPages": [
+                51
+              ]
+            },
+            "pdfPage": 51,
+            "printedPage": 51
+          },
+          {
+            "id": "ASUME_VIDA_SALUDABLE_G1_03",
+            "text": "Realiza ejercicios y movimientos que no dañen su salud en la práctica de actividad física e interpreta los resultados obtenidos en las pruebas que evalúan la aptitud física para mejorar la calidad de vida y en relación a sus características personales.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                51
+              ],
+              "printedPages": [
+                51
+              ]
+            },
+            "pdfPage": 51,
+            "printedPage": 51
+          },
+          {
+            "id": "ASUME_VIDA_SALUDABLE_G1_04",
+            "text": "Incorpora nuevas prácticas de higiene personal al tomar conciencia de los cambios (físicos, orgánicos, psicológicos) que experimenta su cuerpo en la práctica de actividad física y en la vida cotidiana.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                51
+              ],
+              "printedPages": [
+                51
+              ]
+            },
+            "pdfPage": 51,
+            "printedPage": 51
+          }
+        ],
+        "2": [
+          {
+            "id": "ASUME_VIDA_SALUDABLE_G2_01",
+            "text": "Comprende los beneficios que la práctica de actividad física produce sobre su salud (física, emocional, psicológica, etc.), para mejorar su aptitud física y calidad de vida en actividades deportivas de su preferencia.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                51
+              ],
+              "printedPages": [
+                51
+              ]
+            },
+            "pdfPage": 51,
+            "printedPage": 51
+          },
+          {
+            "id": "ASUME_VIDA_SALUDABLE_G2_02",
+            "text": "Analiza la cantidad de carbohidratos, proteínas, grasas, vitaminas y minerales que son necesarios para la práctica de actividad física y que ayudan a la mejora del rendimiento físico y mental y evita hábitos perjudiciales para su organismo como el consumo de comida rápida, alcohol, tabaco, drogas, desórdenes alimenticios, entre otros.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                51
+              ],
+              "printedPages": [
+                51
+              ]
+            },
+            "pdfPage": 51,
+            "printedPage": 51
+          },
+          {
+            "id": "ASUME_VIDA_SALUDABLE_G2_03",
+            "text": "Adopta posturas adecuadas en desplaz amientos, saltos y lanzamientos para evitar lesiones y accidentes en la actividad física y en su vida cotidiana.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                51
+              ],
+              "printedPages": [
+                51
+              ]
+            },
+            "pdfPage": 51,
+            "printedPage": 51
+          },
+          {
+            "id": "ASUME_VIDA_SALUDABLE_G2_04",
+            "text": "Realiza actividades para mejorar sus capacidades físicas (fuerza, resistencia, velocidad, flexibildad) controlando su frecuencia cardiaca y respiratoria y realiza ejercicios y movimientos específicos para la activación y relajación explicando su utilidad e identificando la intensidad del esfuerzo antes, durante y después de la práctica de actividad física.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                51
+              ],
+              "printedPages": [
+                51
+              ]
+            },
+            "pdfPage": 51,
+            "printedPage": 51
+          }
+        ],
+        "3": [
+          {
+            "id": "ASUME_VIDA_SALUDABLE_G3_01",
+            "text": "Evalúa sus necesidades calóricas diarias en función al gasto energético que le demanda la práctica de actividad física y conoce las consecuencias que el sedentarismo produce sobre su salud.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                52
+              ],
+              "printedPages": [
+                52
+              ]
+            },
+            "pdfPage": 52,
+            "printedPage": 52
+          },
+          {
+            "id": "ASUME_VIDA_SALUDABLE_G3_02",
+            "text": "Comprende la repercusión que tiene la práctica de actividad física sobre su estado de ánimo y sus emociones, dosifica su esfuerzo y aprende a observarlo en sus compañeros al participar en actividades predeportivas y deportivas.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                52
+              ],
+              "printedPages": [
+                52
+              ]
+            },
+            "pdfPage": 52,
+            "printedPage": 52
+          },
+          {
+            "id": "ASUME_VIDA_SALUDABLE_G3_03",
+            "text": "Realiza actividades para mejorar sus capacidades físicas y condicionales, que contribuyan al mejoramiento de su rendimiento y su salud, según su aptitud física y ejecuta de manera autónoma ejercicios y movimientos específicos para la activación y relajación explicando su utilidad e identificando la intensidad del esfuerzo antes, durante y después de la práctica de actividad física.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                52
+              ],
+              "printedPages": [
+                52
+              ]
+            },
+            "pdfPage": 52,
+            "printedPage": 52
+          },
+          {
+            "id": "ASUME_VIDA_SALUDABLE_G3_04",
+            "text": "Promueve actividades para el cuidado de la salud evitando hábitos perjudiciales para su organismo como el consumo de comida rápida, alcohol, tabaco, drogas, entre otros. La salud entendida a nivel",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                52
+              ],
+              "printedPages": [
+                52
+              ]
+            },
+            "pdfPage": 52,
+            "printedPage": 52
+          }
+        ],
+        "4": [
+          {
+            "id": "ASUME_VIDA_SALUDABLE_G4_01",
+            "text": "Determina el volumen y la intensidad de la actividad física y selecciona lo que mejor se adecúa a sus posibilidades para mantener y/o mejorar su aptitud física y calidad de vida.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                52
+              ],
+              "printedPages": [
+                52
+              ]
+            },
+            "pdfPage": 52,
+            "printedPage": 52
+          },
+          {
+            "id": "ASUME_VIDA_SALUDABLE_G4_02",
+            "text": "Comprende los efectos negativos que produce el abuso de la actividad física y el uso de sustancias utilizadas para evitar el cansancio e incrementar el rendimiento físico, evitando su consumo.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                52
+              ],
+              "printedPages": [
+                52
+              ]
+            },
+            "pdfPage": 52,
+            "printedPage": 52
+          },
+          {
+            "id": "ASUME_VIDA_SALUDABLE_G4_03",
+            "text": "Incorpora prácticas saludables en su tiempo libre (actividades en la naturaleza, actividades recreativas, deportivas, etc.), evitando el uso excesivo de las tecnologías y el sendentarismo, elaborando en equipo un plan de actividades para la promoción de la salud.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                52
+              ],
+              "printedPages": [
+                52
+              ]
+            },
+            "pdfPage": 52,
+            "printedPage": 52
+          },
+          {
+            "id": "ASUME_VIDA_SALUDABLE_G4_04",
+            "text": "Participa en actividades físicas de diferente intensidad de acuerdo a sus intereses personales, capacidades físicas y condicionales, ejecutando de manera autónoma actividades de activ ación y relajación. físico, psicológico y emocional.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                52
+              ],
+              "printedPages": [
+                52
+              ]
+            },
+            "pdfPage": 52,
+            "printedPage": 52
+          }
+        ],
+        "5": [
+          {
+            "id": "ASUME_VIDA_SALUDABLE_G5_01",
+            "text": "Interpreta las necesidades de actividad física que debe practicar según las características individuales para la mejora de su calidad de vida.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                52
+              ],
+              "printedPages": [
+                52
+              ]
+            },
+            "pdfPage": 52,
+            "printedPage": 52
+          },
+          {
+            "id": "ASUME_VIDA_SALUDABLE_G5_02",
+            "text": "Promueve campañas en donde se promocione la salud (física, psicológica y emocional) integrada al bienestar colectivo y participa regularmente en sesiones de actividad física que vayan de acuerdo a sus necesidades e intereses.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                52
+              ],
+              "printedPages": [
+                52
+              ]
+            },
+            "pdfPage": 52,
+            "printedPage": 52
+          },
+          {
+            "id": "ASUME_VIDA_SALUDABLE_G5_03",
+            "text": "Elabora un plan de actividades para mantener o mejorar su bienestar (físico, psicológico y emocional) tomando en cuenta su gasto calórico diario, los alimentos que consume y las características de la actividad física que practica e interpretando los resultados de las pruebas que miden su aptitud física.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                52
+              ],
+              "printedPages": [
+                52
+              ]
+            },
+            "pdfPage": 52,
+            "printedPage": 52
+          }
         ]
       },
-      "verificationStatus": "label-extracted-pending-curricular-extraction",
-      "extractionNotes": "Nombre normalizado en primera pasada OCR; capacidades, estándares y desempeños pendientes de transcripción y cotejo visual."
+      "sourceRef": {
+        "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+        "pdfPages": [
+          49,
+          50,
+          51,
+          52
+        ],
+        "printedPages": [
+          49,
+          50,
+          51,
+          52
+        ]
+      },
+      "verificationStatus": "extracted-from-draft-pdf-text-layer-pending-final-rm649-audit",
+      "extractionNotes": "Extraído de capa de texto digital del Documento de trabajo (217 pp.)."
     },
     {
       "id": "INTERACTUA_HABILIDADES_SOCIOMOTRICES",
@@ -125,48 +805,322 @@
         4,
         5
       ],
-      "capacities": [],
+      "capacities": [
+        {
+          "id": "INTERACTUA_HABILIDADES_SOCIOMOTRICES_CAP_01",
+          "name": "Se relaciona utilizando sus habilidades sociomotrices",
+          "description": "supone interactuar de manera asertiva con los demás en la práctica lúdica y deportiva experimentando el placer y disfrute que ella representa. Por otro lado desarrolla habilidades como el respeto a las normas de juego, liderazgo, tolerancia, actitud proactiva, la resolución de conflictos interpersonales, la pertenencia positiva a un grupo, entre otras.",
+          "sourceRef": {
+            "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+            "pdfPages": [
+              53
+            ],
+            "printedPages": [
+              53
+            ]
+          }
+        },
+        {
+          "id": "INTERACTUA_HABILIDADES_SOCIOMOTRICES_CAP_02",
+          "name": "Crea y aplica estrategias y tácticas de juego",
+          "description": "supone emplear los recursos personales y las potencialidades de cada miembro del equipo para el logro de un objetivo común, desarrollando y aplicando reglas y soluciones tácticas de juego en actividades físicas de colaboración, cooperación y oposición.",
+          "sourceRef": {
+            "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+            "pdfPages": [
+              53
+            ],
+            "printedPages": [
+              53
+            ]
+          }
+        }
+      ],
       "standardsByCycle": {
-        "VI": null,
-        "VII": null
+        "VI": {
+          "description": "Interactúa a través de sus habilidades sociomotrices con autonomía en situaciones que no le son favorables y asume con una actitud de liderazgo los desafíos propios de la práctica de actividades físicas, experimentando el placer y disfrute que ellas representan. Formula y aplica estrategias para solucionar problemas individuales colectivos, incorporando elementos técnicos y tácticos pertinentes y adecuándose a los cambios que se dan en la práctica. Analiza los posibles aciertos y dificultades ocurridos durante la práctica para mejorar la estrategia de juego.",
+          "sourceRef": {
+            "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+            "pdfPages": [
+              54
+            ],
+            "printedPages": [
+              54
+            ]
+          },
+          "verificationStatus": "extracted-from-pdf-text-layer-draft-documento-de-trabajo"
+        },
+        "VII": {
+          "description": "Interactúa a través de sus habilidades sociomotrices integrando a todas las personas de la comunidad educativa en eventos lúdico - deportivos y promoviendo la práctica de actividad física basada en el disfrute, la tolerancia, equidad de género, inclusión y respeto, asumiendo su responsabilidad durante todo el proceso. Propone sistemas tácticos de juego en la resolución de problemas y los adecúa según las necesidades del entorno, asumiendo y adjudicando roles y funciones bajo un sistema de juego que vincula las habilidades y capacidades de cada uno de los integrantes del equipo en la práctica de diferentes actividades físicas.",
+          "sourceRef": {
+            "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+            "pdfPages": [
+              54
+            ],
+            "printedPages": [
+              54
+            ]
+          },
+          "verificationStatus": "extracted-from-pdf-text-layer-draft-documento-de-trabajo"
+        }
       },
       "performancesByGrade": {
-        "1": null,
-        "2": null,
-        "3": null,
-        "4": null,
-        "5": null
-      },
-      "sourceRef": {
-        "document": "Programa Curricular de Educación Secundaria — MINEDU, 2016 (R.M. N.° 649-2016-MINEDU)",
-        "pdfPages": [
-          61,
-          62,
-          63,
-          64,
-          65,
-          66,
-          67,
-          68,
-          69,
-          70,
-          71,
-          72,
-          73,
-          74,
-          75,
-          76,
-          77
+        "1": [
+          {
+            "id": "INTERACTUA_HABILIDADES_SOCIOMOTRICES_G1_01",
+            "text": "Interactúa con sus compañeros en diversos entornos, y se relaciona asertivamente valorando el juego como manifestación social y cultural de los pueblos y evitando la discriminación en la práctica de actividades lúdicas y deportivas.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                55
+              ],
+              "printedPages": [
+                55
+              ]
+            },
+            "pdfPage": 55,
+            "printedPage": 55
+          },
+          {
+            "id": "INTERACTUA_HABILIDADES_SOCIOMOTRICES_G1_02",
+            "text": "Muestra actitudes de responsabilidad, solidaridad, respeto, cuidado de sí mismo y de los otros teniendo en cuenta la no discriminación en las diferentes actividades lúdicas y deportivas y promoviendo la integración de sus pares de distinto género y con desarrollo diferente.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                55
+              ],
+              "printedPages": [
+                55
+              ]
+            },
+            "pdfPage": 55,
+            "printedPage": 55
+          },
+          {
+            "id": "INTERACTUA_HABILIDADES_SOCIOMOTRICES_G1_03",
+            "text": "Aplica estrategias ofensivas y defensivas colectivas utilizando los fundamentos en juegos predeportivos y deportivos, adecuándose a las variaciones del entorno, las reglas y la incorporación de habilidades motrices específicas propias de los deportes.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                55
+              ],
+              "printedPages": [
+                55
+              ]
+            },
+            "pdfPage": 55,
+            "printedPage": 55
+          }
+        ],
+        "2": [
+          {
+            "id": "INTERACTUA_HABILIDADES_SOCIOMOTRICES_G2_01",
+            "text": "Responde a situaciones motrices que no le son favorables, asumiendo las dificultades y desafíos, así mismo participa con entusiasmo en los juegos tradicionales y/o populares, deportivos y en la organización y realización de actividades físicas en la naturaleza mostrando una actitud de cuidado hacia el medio ambien te desde su propia iniciativa.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                55
+              ],
+              "printedPages": [
+                55
+              ]
+            },
+            "pdfPage": 55,
+            "printedPage": 55
+          },
+          {
+            "id": "INTERACTUA_HABILIDADES_SOCIOMOTRICES_G2_02",
+            "text": "Construye juegos y actividades que se adecúen a las necesidades y posibilidades del grupo y a la lógica del juego deportivo, integrando a pares de distinto género y a compañeros con desarrollo diferente, con una actitud crítica ante todo tipo de discriminación durante la práctica de actividades lúdicas y deportivas, dentro y fuera de la IIEE.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                55
+              ],
+              "printedPages": [
+                55
+              ]
+            },
+            "pdfPage": 55,
+            "printedPage": 55
+          },
+          {
+            "id": "INTERACTUA_HABILIDADES_SOCIOMOTRICES_G2_03",
+            "text": "Establece junto a sus pares soluciones estratégicas incorporando elementos técnicos y tácticos, adecuándose a los cambios que se dan e n el entorno y las reglas de juego propuestas, evaluando el desempeño del grupo a través de posibles aciertos y dificultades que le sirvan para ofrecer alternativas de solución y mejora de su desempeño.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                55
+              ],
+              "printedPages": [
+                55
+              ]
+            },
+            "pdfPage": 55,
+            "printedPage": 55
+          }
+        ],
+        "3": [
+          {
+            "id": "INTERACTUA_HABILIDADES_SOCIOMOTRICES_G3_01",
+            "text": "Participa activa y placenteramente en los juegos tradicionales y/o populares, predeportivos y deportivos, mostrando una actitud positiva e integradora al trabajar en equipo, conciliando distintos intereses entre sus compañeros, compartiendo con sus pares de distinto género e incluyendo a compañeros con desarrollo diferente en la práctica de diferentes actividades físicas.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                56
+              ],
+              "printedPages": [
+                56
+              ]
+            },
+            "pdfPage": 56,
+            "printedPage": 56
+          },
+          {
+            "id": "INTERACTUA_HABILIDADES_SOCIOMOTRICES_G3_02",
+            "text": "Analiza la importancia de los acuerdos grupales en actividades lúdicas y deportivas para la elaboración y construcción de normas democráticas mostrando una actitud crítica ante todo tipo de discriminación por género, etnia, capacidades diferentes, condición social y religión, durante la práctica de actividades lúdicas, predeportivas y deportivas, dentro y fuera de la IIEE.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                56
+              ],
+              "printedPages": [
+                56
+              ]
+            },
+            "pdfPage": 56,
+            "printedPage": 56
+          },
+          {
+            "id": "INTERACTUA_HABILIDADES_SOCIOMOTRICES_G3_03",
+            "text": "Establece soluciones a situaciones lúdicas y deportivas al utilizar elementos técnicos y tácticos como elementos propios de una estrategia de juego que le permiten mayor eficacia en la práctica deportiva tomando en cuenta las características de cada integrante del equipo y mejoren su sentido de pertenencia e identidad al grupo.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                56
+              ],
+              "printedPages": [
+                56
+              ]
+            },
+            "pdfPage": 56,
+            "printedPage": 56
+          }
+        ],
+        "4": [
+          {
+            "id": "INTERACTUA_HABILIDADES_SOCIOMOTRICES_G4_01",
+            "text": "Promueve una actitud de respeto al trabajar en equipo basada en la integración de sus compañeros, compartiendo con sus pares de distinto género e incluyendo a compañeros con desarrollo diferente, asumiendo su responsabilidad durante todo el proceso al practicar diferentes actividades físicas.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                56
+              ],
+              "printedPages": [
+                56
+              ]
+            },
+            "pdfPage": 56,
+            "printedPage": 56
+          },
+          {
+            "id": "INTERACTUA_HABILIDADES_SOCIOMOTRICES_G4_02",
+            "text": "Se vincula con su comunidad al participar activamente en juegos deportivos, tradicion ales y/o populares, en la naturaleza, entre otros, evitando todo tipo de discriminación por género, etnia, capacidades diferentes, condición social y religión, dentro y fuera de la IIEE.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                56
+              ],
+              "printedPages": [
+                56
+              ]
+            },
+            "pdfPage": 56,
+            "printedPage": 56
+          },
+          {
+            "id": "INTERACTUA_HABILIDADES_SOCIOMOTRICES_G4_03",
+            "text": "Distribuye roles y funciones en el equipo para aprovechar las fortalezas y características personales de cada uno y mejorar la estrategia de juego del grupo estableciendo soluciones a situaciones lúdicas deportivas al utilizar y tomar en cuenta las características de cada integrante del equipo.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                56
+              ],
+              "printedPages": [
+                56
+              ]
+            },
+            "pdfPage": 56,
+            "printedPage": 56
+          }
+        ],
+        "5": [
+          {
+            "id": "INTERACTUA_HABILIDADES_SOCIOMOTRICES_G5_01",
+            "text": "Organiza eventos deportivos integrando a todas las personas de la comunidad educati va y promueve la práctica de actividad física basada en el disfrute del juego, la tolerancia y el respeto, asumiendo su responsabilidad durante todo el proceso, compartiendo con sus pares de distinto género e incluyendo a compañeros con desarrollo diferente",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                56
+              ],
+              "printedPages": [
+                56
+              ]
+            },
+            "pdfPage": 56,
+            "printedPage": 56
+          },
+          {
+            "id": "INTERACTUA_HABILIDADES_SOCIOMOTRICES_G5_02",
+            "text": "Promueve el rechazo a todo tipo de discriminación por género, etnia, capacidades diferentes, condición social y religión, durante la práctica de actividades lúdicas y deportivas, dentro y fuera de la IIEE.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                56
+              ],
+              "printedPages": [
+                56
+              ]
+            },
+            "pdfPage": 56,
+            "printedPage": 56
+          },
+          {
+            "id": "INTERACTUA_HABILIDADES_SOCIOMOTRICES_G5_03",
+            "text": "Aplica su pensamiento estratégico en acciones tácticas en los juegos y actividades deportivas de interés colectivo en actividades deportivas asumiendo roles y funciones bajo un sistema de juego que vincula las habilidades y capacidades de cada uno de los integrantes del equipo.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                56
+              ],
+              "printedPages": [
+                56
+              ]
+            },
+            "pdfPage": 56,
+            "printedPage": 56
+          }
         ]
       },
-      "verificationStatus": "label-extracted-pending-curricular-extraction",
-      "extractionNotes": "Nombre normalizado en primera pasada OCR; capacidades, estándares y desempeños pendientes de transcripción y cotejo visual."
+      "sourceRef": {
+        "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+        "pdfPages": [
+          53,
+          54,
+          55,
+          56
+        ],
+        "printedPages": [
+          53,
+          54,
+          55,
+          56
+        ]
+      },
+      "verificationStatus": "extracted-from-draft-pdf-text-layer-pending-final-rm649-audit",
+      "extractionNotes": "Extraído de capa de texto digital del Documento de trabajo (217 pp.)."
     }
   ],
   "auditNotes": [
-    "Primera pasada OCR.",
-    "Capacidades, estándares y desempeños pendientes de extracción y cotejo visual.",
-    "Este archivo conserva las competencias identificadas, pero capacidades, estándares y desempeños permanecen pendientes.",
-    "No usar como catálogo completo ni habilitar generación documental curricular con estos registros hasta completar la extracción y auditoría visual."
+    "Extraído directamente de la capa de texto digital del PDF adjunto (Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)), páginas 40–56.",
+    "El PDF fuente corresponde a la versión \"Documento de trabajo\" (217 pp., marca de agua vectorial); mantiene pending-visual-audit respecto al PDF final escaneado R.M. N.° 649-2016-MINEDU (259 pp.)."
   ]
 }

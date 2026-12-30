@@ -2,13 +2,17 @@
   "catalogId": "CNEB-SECUNDARIA",
   "areaId": "castellano-como-segunda-lengua",
   "areaName": "Castellano como Segunda Lengua",
-  "sourceSection": "6.6",
-  "status": "partial-extraction-not-production-ready",
+  "sourceSection": "2.6",
+  "status": "extracted-from-draft-documento-de-trabajo-pending-rm649-final-audit",
   "sourceRef": {
-    "document": "Programa Curricular de Educación Secundaria — MINEDU, 2016 (R.M. N.° 649-2016-MINEDU)",
+    "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
     "pdfPages": [
-      109,
-      127
+      95,
+      113
+    ],
+    "printedPages": [
+      95,
+      113
     ]
   },
   "competencies": [
@@ -25,44 +29,678 @@
         4,
         5
       ],
-      "capacities": [],
+      "capacities": [
+        {
+          "id": "SE_COMUNICA_ORALMENTE_C2L_CAP_01",
+          "name": "Obtiene información del texto oral",
+          "description": "El estudiante recupera y extrae información explícita expresada por los interlocutores.",
+          "sourceRef": {
+            "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+            "pdfPages": [
+              100
+            ],
+            "printedPages": [
+              100
+            ]
+          }
+        },
+        {
+          "id": "SE_COMUNICA_ORALMENTE_C2L_CAP_02",
+          "name": "Infiere e interpreta información del texto oral",
+          "description": "El estudiante construye el sentido del texto. Para ello, infiere estableciendo diversas relaciones entre la información explícita e implícita con el fin de deducir nueva información y completar los vacíos del texto oral. A partir de estas inferencias, el estudiante interpreta integrando la información explícita e implícita, los recursos verbales, no verbales y paraverbales para construir el sentido global y profundo del texto oral, y explicar el propósito, el uso estético del lenguaje, las intenciones e ideologías de los interlocutores, así como su relación con el contexto sociocultural.",
+          "sourceRef": {
+            "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+            "pdfPages": [
+              100
+            ],
+            "printedPages": [
+              100
+            ]
+          }
+        },
+        {
+          "id": "SE_COMUNICA_ORALMENTE_C2L_CAP_03",
+          "name": "Adecúa, organiza y desarrolla el texto de forma coherente y cohesionada",
+          "description": "El estudiante expresa sus ideas adaptándose al propósito, destinatario, características del tipo de texto, género discursivo y registro, considerando las normas y modos de cortesía, así como los contextos socioculturales que enmarcan la comunicación. Asimismo, expresa las ideas en torno a un tema de forma lógica, relacionándolas mediante diversos recursos cohesivos para construir el sentido de distintos tipos de textos y géneros discursivos.",
+          "sourceRef": {
+            "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+            "pdfPages": [
+              100
+            ],
+            "printedPages": [
+              100
+            ]
+          }
+        },
+        {
+          "id": "SE_COMUNICA_ORALMENTE_C2L_CAP_04",
+          "name": "Utiliza recursos no verbales y paraverbales de forma estratégica",
+          "description": "El estudiante emplea variados recursos no verbales (como gestos o movimientos corporales) o paraverbales (como el tono de la voz o silencios) según la situación comunicativa para enfatizar o matizar significados y producir determinados efectos en los interlocutores.",
+          "sourceRef": {
+            "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+            "pdfPages": [
+              100
+            ],
+            "printedPages": [
+              100
+            ]
+          }
+        },
+        {
+          "id": "SE_COMUNICA_ORALMENTE_C2L_CAP_05",
+          "name": "Interactúa estratégicamente con distintos interlocutores",
+          "description": "El estudiante intercambia los roles de hablante y oyente alternada y dinámicamente, participando de forma pertinente, oportuna y relevante para lograr su propósito comunicativo.",
+          "sourceRef": {
+            "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+            "pdfPages": [
+              100
+            ],
+            "printedPages": [
+              100
+            ]
+          }
+        },
+        {
+          "id": "SE_COMUNICA_ORALMENTE_C2L_CAP_06",
+          "name": "Reflexiona y evalúa la forma, el contenido y c ontexto del texto oral",
+          "description": "Los procesos de reflexión y evaluación están relacionados porque ambos suponen que el estudiante se distancie de los textos orales en los que participa. Para ello, reflexiona como oyente y hablante, que supone distanciarse de los textos orales en que participa de forma presencial o a través de medios audiovisuales, comparando y contrastando aspectos formales y de contenido, con la experiencia, el contexto, el conocimiento formal y diversas fuentes de información. Asimismo, evalúa, que implica analizar y valorar los textos orales producidos para construir una opinión personal o un juicio crítico sobre sus aspectos formales, contenidos e ideologías, y su relación con el contexto sociocultural, considerando los efectos que producen en los interlocutores.",
+          "sourceRef": {
+            "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+            "pdfPages": [
+              100
+            ],
+            "printedPages": [
+              100
+            ]
+          }
+        }
+      ],
       "standardsByCycle": {
-        "VI": null,
-        "VII": null
+        "VI": {
+          "description": "Se comunica oralmente mediante diverso s tipos de textos. Infiere el tema e interpreta el propósito reconociendo la intención comunicativa del interlocutor. Se expresa adecuando su texto oral a situaciones comunicativas formales e informales; usa vocabulario variado. Organiza y desarrolla sus ideas en torno a un tema incorporando diversas fuentes de información. Utiliza recursos no verbales y paraverbales en diferentes contextos. Evalúa y opina sobre un texto justificando su posición. En un intercambio, participa espontáneamente para contribuir eficazmente al tema.",
+          "sourceRef": {
+            "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+            "pdfPages": [
+              101
+            ],
+            "printedPages": [
+              101
+            ]
+          },
+          "verificationStatus": "extracted-from-pdf-text-layer-draft-documento-de-trabajo",
+          "note": "26 Se consideró a los niveles de dominio de la lengua como insumo para la elaboración de los estándares de aprendizaje."
+        },
+        "VII": {
+          "description": "Se comunica oralmente mediante diversos tipos de textos. Interpreta las intenciones del interlocutor. Se expresa adecuándose al propósito, a su interlocutor, al género discursivo y a los registros; usa vocabulario especializado. Organiza y desarrolla ideas en torno a un tema y las relaciona mediante recursos cohesivos. Utiliza recursos no verbales y paraverbales para producir efecto en el interlocutor. Reflexiona y evalúa sobre lo que escucha de acuerdo a sus conocimientos del tema y del contexto sociocultural. En un intercambio, participa sustentando sus ideas.",
+          "sourceRef": {
+            "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+            "pdfPages": [
+              101
+            ],
+            "printedPages": [
+              101
+            ]
+          },
+          "verificationStatus": "extracted-from-pdf-text-layer-draft-documento-de-trabajo",
+          "note": "26 Se consideró a los niveles de dominio de la lengua como insumo para la elaboración de los estándares de aprendizaje."
+        }
       },
       "performancesByGrade": {
-        "1": null,
-        "2": null,
-        "3": null,
-        "4": null,
-        "5": null
-      },
-      "sourceRef": {
-        "document": "Programa Curricular de Educación Secundaria — MINEDU, 2016 (R.M. N.° 649-2016-MINEDU)",
-        "pdfPages": [
-          109,
-          110,
-          111,
-          112,
-          113,
-          114,
-          115,
-          116,
-          117,
-          118,
-          119,
-          120,
-          121,
-          122,
-          123,
-          124,
-          125,
-          126,
-          127
+        "1": [
+          {
+            "id": "SE_COMUNICA_ORALMENTE_C2L_G1_01",
+            "text": "Obtiene información relevante, el tema central y los subtemas a partir de reconocer secuencias temporales lineales, relaciones de semejanza y diferencia, causa-efecto.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                102
+              ],
+              "printedPages": [
+                102
+              ]
+            },
+            "pdfPage": 102,
+            "printedPage": 102
+          },
+          {
+            "id": "SE_COMUNICA_ORALMENTE_C2L_G1_02",
+            "text": "Infiere información deduciendo características de personas, personajes, animales, objetos, hechos, lugares, relaciones de causa-efecto, propósito, tema, tema central y temas secundarios, conclusiones.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                102
+              ],
+              "printedPages": [
+                102
+              ]
+            },
+            "pdfPage": 102,
+            "printedPage": 102
+          },
+          {
+            "id": "SE_COMUNICA_ORALMENTE_C2L_G1_03",
+            "text": "Interpreta el sentido y el propósito comunicativo del texto oral a partir de su contexto sociocultural considerando los recursos verbales, no verbales y paraverbales.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                102
+              ],
+              "printedPages": [
+                102
+              ]
+            },
+            "pdfPage": 102,
+            "printedPage": 102
+          },
+          {
+            "id": "SE_COMUNICA_ORALMENTE_C2L_G1_04",
+            "text": "Reflexiona sobre el texto oral, presentando su posición sobre las ideas, propósito del texto y la postura de su interlocutor, a partir de su experiencia y los contextos socioculturales de los interlocutores",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                102
+              ],
+              "printedPages": [
+                102
+              ]
+            },
+            "pdfPage": 102,
+            "printedPage": 102
+          },
+          {
+            "id": "SE_COMUNICA_ORALMENTE_C2L_G1_05",
+            "text": "Expresa oralmente sus ideas a través de textos orales adecuándose a su propósito, comunicativo e interlocutores. Incluye en su producción oral diversas fuentes de información, usando un registro formal o informal.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                102
+              ],
+              "printedPages": [
+                102
+              ]
+            },
+            "pdfPage": 102,
+            "printedPage": 102
+          },
+          {
+            "id": "SE_COMUNICA_ORALMENTE_C2L_G1_06",
+            "text": "Organiza sus ideas según el tipo y género textual, manteniéndose dentro del tema, y relacionándolas mediante diversos recursos cohesivos (conectores, referentes y marcadore s textuales).",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                102
+              ],
+              "printedPages": [
+                102
+              ]
+            },
+            "pdfPage": 102,
+            "printedPage": 102
+          },
+          {
+            "id": "SE_COMUNICA_ORALMENTE_C2L_G1_07",
+            "text": "Interactúa con hablantes nativos de castellano respetando sus puntos de vista y necesidades, los turnos de conversación, agregando información pertinente y relevante al tema.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                102
+              ],
+              "printedPages": [
+                102
+              ]
+            },
+            "pdfPage": 102,
+            "printedPage": 102
+          }
+        ],
+        "2": [
+          {
+            "id": "SE_COMUNICA_ORALMENTE_C2L_G2_01",
+            "text": "Obtiene información relevante, el tema central y los subtemas a partir de reconocer secuencias temporales lineales, relaciones de semejanza y diferencia, causa-efecto.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                102
+              ],
+              "printedPages": [
+                102
+              ]
+            },
+            "pdfPage": 102,
+            "printedPage": 102
+          },
+          {
+            "id": "SE_COMUNICA_ORALMENTE_C2L_G2_02",
+            "text": "Infiere información deduciendo características de personas, personajes, animales, objetos, hechos, lugares, relaciones de causa-efecto, propósito, tema, tema central y temas secundarios, conclusiones.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                102
+              ],
+              "printedPages": [
+                102
+              ]
+            },
+            "pdfPage": 102,
+            "printedPage": 102
+          },
+          {
+            "id": "SE_COMUNICA_ORALMENTE_C2L_G2_03",
+            "text": "Interpreta el sentido y el propósito comunicativo del texto oral a partir de su contexto sociocultural considerando los recursos verbales, no verbales y paraverbales.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                102
+              ],
+              "printedPages": [
+                102
+              ]
+            },
+            "pdfPage": 102,
+            "printedPage": 102
+          },
+          {
+            "id": "SE_COMUNICA_ORALMENTE_C2L_G2_04",
+            "text": "Reflexiona sobre el texto oral, presentando su posición sobre las ideas, propósito del texto y la postura de su interlocutor, a partir de su experiencia y los contextos socioculturales de los interlocutores",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                102
+              ],
+              "printedPages": [
+                102
+              ]
+            },
+            "pdfPage": 102,
+            "printedPage": 102
+          },
+          {
+            "id": "SE_COMUNICA_ORALMENTE_C2L_G2_05",
+            "text": "Expresa oralmente sus ideas a través de textos orales adecuándose a su propósito, comunicativo e interlocutores. Incluye en su producción or al diversas fuentes de información, usando un registro formal o informal.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                102
+              ],
+              "printedPages": [
+                102
+              ]
+            },
+            "pdfPage": 102,
+            "printedPage": 102
+          },
+          {
+            "id": "SE_COMUNICA_ORALMENTE_C2L_G2_06",
+            "text": "Organiza sus ideas según el tipo y género textual, manteniéndose dentro del tema, y relacionándolas mediante diversos recursos cohesivos (conectores, referentes y marcadores textuales).",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                102
+              ],
+              "printedPages": [
+                102
+              ]
+            },
+            "pdfPage": 102,
+            "printedPage": 102
+          },
+          {
+            "id": "SE_COMUNICA_ORALMENTE_C2L_G2_07",
+            "text": "Interactúa con hablantes nativos de castellano respetando sus puntos de vista y necesidades, los turnos de conversación, agregando información pertinente y relevante al tema.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                102
+              ],
+              "printedPages": [
+                102
+              ]
+            },
+            "pdfPage": 102,
+            "printedPage": 102
+          }
+        ],
+        "3": [
+          {
+            "id": "SE_COMUNICA_ORALMENTE_C2L_G3_01",
+            "text": "Obtiene información relevante, complementaria y divergente de un texto oral con vocabulario especializado, reconociendo secuencias temporales lineales y no lineales, relaciones de semejanza y diferencia, de causa-efecto e intención, argumentos y contraargumentos.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                103
+              ],
+              "printedPages": [
+                103
+              ]
+            },
+            "pdfPage": 103,
+            "printedPage": 103
+          },
+          {
+            "id": "SE_COMUNICA_ORALMENTE_C2L_G3_02",
+            "text": "Infiere información deduciendo características de personas, personajes, animales, objetos, hechos, lugares, relaciones de causa -efecto, implicaturas, propósito, tema, ideas principales y secundarias, conclusiones.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                103
+              ],
+              "printedPages": [
+                103
+              ]
+            },
+            "pdfPage": 103,
+            "printedPage": 103
+          },
+          {
+            "id": "SE_COMUNICA_ORALMENTE_C2L_G3_03",
+            "text": "Interpreta el sentido y el propósito comunicativo del texto oral a partir de su contexto sociocultural considerando los recursos verbales, no verbales y paraverbales.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                103
+              ],
+              "printedPages": [
+                103
+              ]
+            },
+            "pdfPage": 103,
+            "printedPage": 103
+          },
+          {
+            "id": "SE_COMUNICA_ORALMENTE_C2L_G3_04",
+            "text": "Reflexiona sobre el texto oral, opinando sobre las ideas, propósito del texto, la postura de su interlocutor, evaluando la fiabilidad de la información, las estrategias discursivas, los recursos verbales, (significado de palabras y diversas figuras retóricas), no verbales (gestos y expresión corporal) y paraverbales (ritmo, entonación, volumen de voz, pausas), la adecuación del texto a la situación comunicativa, a partir de su experiencia, de la relación con otros textos y los contextos socioculturales",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                103
+              ],
+              "printedPages": [
+                103
+              ]
+            },
+            "pdfPage": 103,
+            "printedPage": 103
+          },
+          {
+            "id": "SE_COMUNICA_ORALMENTE_C2L_G3_05",
+            "text": "Expresa oralmente sus ideas a través de textos orales adecuándose a su propósito, comunicativo e interlocutores. Incluye en su producción oral diversas fuentes de información, usando un registro formal o informal.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                103
+              ],
+              "printedPages": [
+                103
+              ]
+            },
+            "pdfPage": 103,
+            "printedPage": 103
+          },
+          {
+            "id": "SE_COMUNICA_ORALMENTE_C2L_G3_06",
+            "text": "Organiza sus ideas según el tipo y género textual, manteniéndose dentro del tema, y relacionán dolas mediante diversos recursos cohesivos (conectores, referentes y marcadores textuales), utilizando estrategias discursivas de acuerdo al efecto y propósito comunicativo.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                103
+              ],
+              "printedPages": [
+                103
+              ]
+            },
+            "pdfPage": 103,
+            "printedPage": 103
+          },
+          {
+            "id": "SE_COMUNICA_ORALMENTE_C2L_G3_07",
+            "text": "Interactúa con diversos interlocutores en debates y conversaciones aportando infor mación relevante y oportuna, las cuales son desarrolladas en el texto oral. Respeta los puntos de vista y las necesidades de su interlocutor. Respeta los turnos de la conversación.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                103
+              ],
+              "printedPages": [
+                103
+              ]
+            },
+            "pdfPage": 103,
+            "printedPage": 103
+          }
+        ],
+        "4": [
+          {
+            "id": "SE_COMUNICA_ORALMENTE_C2L_G4_01",
+            "text": "Obtiene información relevante, complementaria y divergente de un texto oral con vocabulario especializado, reconociendo secuencias temporales lineales y no lineales, relaciones de semejanza y diferencia, de causa-efecto e intención, argumentos y contraargumentos.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                103
+              ],
+              "printedPages": [
+                103
+              ]
+            },
+            "pdfPage": 103,
+            "printedPage": 103
+          },
+          {
+            "id": "SE_COMUNICA_ORALMENTE_C2L_G4_02",
+            "text": "Infiere información deduciendo características de personas, personajes, animales, objetos, hechos, lugares, relaciones de causa-efecto, implicaturas, propósito, tema, ideas principales y secundarias, conclusiones.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                103
+              ],
+              "printedPages": [
+                103
+              ]
+            },
+            "pdfPage": 103,
+            "printedPage": 103
+          },
+          {
+            "id": "SE_COMUNICA_ORALMENTE_C2L_G4_03",
+            "text": "Interpreta el sentido y el propósito comunicativo del texto oral a partir de su contexto sociocultural considerando los recursos verbales, no verbales y paraverbales.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                103
+              ],
+              "printedPages": [
+                103
+              ]
+            },
+            "pdfPage": 103,
+            "printedPage": 103
+          },
+          {
+            "id": "SE_COMUNICA_ORALMENTE_C2L_G4_04",
+            "text": "Reflexiona sobre el texto oral, opinando sobre las ideas, propósito del texto, la postura de su interlocutor, evaluando la fiabilidad de la información, las estrategias discursivas, los recursos verbales, (significado de palabras y diversas figuras retóricas), no verbales (gestos y expresión corporal) y paraverbales (ritmo, entonación, volumen de voz, pausas), la adecuación del texto a la situación comunicativa, a partir de su experiencia, de la relación con otros textos y los contextos socioculturales",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                103
+              ],
+              "printedPages": [
+                103
+              ]
+            },
+            "pdfPage": 103,
+            "printedPage": 103
+          },
+          {
+            "id": "SE_COMUNICA_ORALMENTE_C2L_G4_05",
+            "text": "Expresa oralmente sus ideas a través de textos orales adecuándose a su propósito, comunicativo e interlocutores. Incluye en su producción oral diversas fuentes de información, usando un registro formal o informal.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                103
+              ],
+              "printedPages": [
+                103
+              ]
+            },
+            "pdfPage": 103,
+            "printedPage": 103
+          },
+          {
+            "id": "SE_COMUNICA_ORALMENTE_C2L_G4_06",
+            "text": "Organiza sus ideas según el tipo y género textual, manteniéndose dentro del tema, y relacionándolas mediante diversos recursos cohesivos (conectores, referentes y marcadores textuales), utilizando estrategias discursivas de acuerdo al efecto y propósito comunicativo.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                103
+              ],
+              "printedPages": [
+                103
+              ]
+            },
+            "pdfPage": 103,
+            "printedPage": 103
+          },
+          {
+            "id": "SE_COMUNICA_ORALMENTE_C2L_G4_07",
+            "text": "Interactúa con diversos interlocutores en debates y conversaciones aportando información relevante y oportuna, las cuales son desarrolladas en el texto oral. Respeta los puntos de vista y las necesidades de su interlocutor. Respeta los turnos de la conversación para presentar oportunamente su posición.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                103
+              ],
+              "printedPages": [
+                103
+              ]
+            },
+            "pdfPage": 103,
+            "printedPage": 103
+          }
+        ],
+        "5": [
+          {
+            "id": "SE_COMUNICA_ORALMENTE_C2L_G5_01",
+            "text": "Obtiene información relevante, complementaria y divergente de un texto oral con vocabulario especializado, reconociendo secuencias temporales lineales y no lineales, relaciones de semejanza y diferencia, de causa-efecto e intención-fin, la postura, tesis, argumentos y contraargumentos.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                104
+              ],
+              "printedPages": [
+                104
+              ]
+            },
+            "pdfPage": 104,
+            "printedPage": 104
+          },
+          {
+            "id": "SE_COMUNICA_ORALMENTE_C2L_G5_02",
+            "text": "Infiere información deduciendo características de personas, personajes, animales, objetos, hechos, lugares, relaciones de causa-efecto, intención-fin, implicaturas, propósito, tema, ideas principales y secundarias, conclusiones.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                104
+              ],
+              "printedPages": [
+                104
+              ]
+            },
+            "pdfPage": 104,
+            "printedPage": 104
+          },
+          {
+            "id": "SE_COMUNICA_ORALMENTE_C2L_G5_03",
+            "text": "Interpreta el sentido y el propósito comunicativo del texto oral a partir de su contexto sociocultural considerando los recursos verbales, no verbales y paraverbales.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                104
+              ],
+              "printedPages": [
+                104
+              ]
+            },
+            "pdfPage": 104,
+            "printedPage": 104
+          },
+          {
+            "id": "SE_COMUNICA_ORALMENTE_C2L_G5_04",
+            "text": "Reflexiona sobre el texto oral, opinando sobre las ideas, propósito del texto, la postura de su interlocutor, evaluando la fiabilidad de la información, las estrategias discursivas, los recursos verbales, (significado de palabras y diversas figuras retóricas), no verbales (gestos y expresión corporal) y paraverbales (ritmo, entonación, volumen de voz, pausas), la adecuación del texto a la situación comun icativa, a partir de su experiencia, de la relación con otros textos y los contextos socioculturales para asumir y justificar una posición frente a ideologías y relaciones de poder presentes en el texto.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                104
+              ],
+              "printedPages": [
+                104
+              ]
+            },
+            "pdfPage": 104,
+            "printedPage": 104
+          },
+          {
+            "id": "SE_COMUNICA_ORALMENTE_C2L_G5_05",
+            "text": "Expresa oralmente sus ideas a través de textos orales adecuándose a su propósito, comunicativo e interlocutores. Incluye en su producción oral diversas fuentes de información, usando un registro formal o informal.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                104
+              ],
+              "printedPages": [
+                104
+              ]
+            },
+            "pdfPage": 104,
+            "printedPage": 104
+          },
+          {
+            "id": "SE_COMUNICA_ORALMENTE_C2L_G5_06",
+            "text": "Organiza sus ideas según el tipo y género textual, manteniéndose dentro del tema, y relacionándolas mediante diversos recursos cohesivos (conectores, referentes y marcadores textuales), utilizando estrategias discursivas de acuerdo al efecto y propósito comunicativo.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                104
+              ],
+              "printedPages": [
+                104
+              ]
+            },
+            "pdfPage": 104,
+            "printedPage": 104
+          },
+          {
+            "id": "SE_COMUNICA_ORALMENTE_C2L_G5_07",
+            "text": "Interactúa con diversos interlocutores en debates y conversaciones aportando información relevante y oportuna, las cuales son desarrolladas en el texto oral. Respeta los puntos de vista y las necesidades de su interlocutor. Respeta los turnos de la conversación para contraargumentar la posición de sus interlocutores.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                104
+              ],
+              "printedPages": [
+                104
+              ]
+            },
+            "pdfPage": 104,
+            "printedPage": 104
+          }
         ]
       },
-      "verificationStatus": "label-extracted-pending-curricular-extraction",
-      "extractionNotes": "Nombre normalizado en primera pasada OCR; capacidades, estándares y desempeños pendientes de transcripción y cotejo visual."
+      "sourceRef": {
+        "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+        "pdfPages": [
+          100,
+          101,
+          102,
+          103,
+          104
+        ],
+        "printedPages": [
+          100,
+          101,
+          102,
+          103,
+          104
+        ]
+      },
+      "verificationStatus": "extracted-from-draft-pdf-text-layer-pending-final-rm649-audit",
+      "extractionNotes": "Extraído de capa de texto digital del Documento de trabajo (217 pp.). Observaciones de fuente: En p. 102 (2.º grado) la línea impresa dice por error \"ciclo V\" en lugar de \"ciclo VI\". En este PDF Documento de trabajo, los desempeños impresos de 1.º y 2.º grado (p. 102) son prácticamente idénticos tal como figuran en la fuente."
     },
     {
       "id": "LEE_DIVERSOS_TEXTOS_C2L",
@@ -77,44 +715,334 @@
         4,
         5
       ],
-      "capacities": [],
+      "capacities": [
+        {
+          "id": "LEE_DIVERSOS_TEXTOS_C2L_CAP_01",
+          "name": "Obtiene información del texto escrito",
+          "description": "El estudiante localiza y selecciona información explícita en textos escritos con un propósito específico.",
+          "sourceRef": {
+            "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+            "pdfPages": [
+              105
+            ],
+            "printedPages": [
+              105
+            ]
+          }
+        },
+        {
+          "id": "LEE_DIVERSOS_TEXTOS_C2L_CAP_02",
+          "name": "Infiere e interpreta información del texto",
+          "description": "El estudiante construye el sentido del texto. Para ello, infiere estableciendo diversas relaciones entre la información explícita e implícita con el fin de deducir nueva información y completar los vacíos del texto. A partir de estas inferencias, el estudiante interpreta integrando la información explícita e implícita, así como los recursos textuales, para construir el sentido global y profundo del texto, y explicar el propósito, el uso estético del lenguaje, las intenciones del autor, las ideologías de los textos así como su relación con el contexto sociocultural del lector y del texto.",
+          "sourceRef": {
+            "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+            "pdfPages": [
+              105
+            ],
+            "printedPages": [
+              105
+            ]
+          }
+        },
+        {
+          "id": "LEE_DIVERSOS_TEXTOS_C2L_CAP_03",
+          "name": "Reflexiona y evalúa la forma, el contenido y contexto del texto",
+          "description": "Los procesos de reflexión y evaluación están relacionados porque ambos suponen que el estudiante se distancie de los textos escritos situados en épocas y lugares distintos, y que son presentados en diferentes soportes y formatos. Reflexionar implica comparar y contrastar aspectos formales y de contenido del texto con la experiencia, el conocimiento formal del lector y diversas fuentes de información. Evaluar implica analizar y valorar los textos escritos para construir una opinión personal o un juicio crítico sobre aspectos formales, estéticos, contenidos e ideologías de los textos considerando los efectos que producen, la relación con otros textos, y el contexto sociocultural del texto y del lector.",
+          "sourceRef": {
+            "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+            "pdfPages": [
+              105
+            ],
+            "printedPages": [
+              105
+            ]
+          }
+        }
+      ],
       "standardsByCycle": {
-        "VI": null,
-        "VII": null
+        "VI": {
+          "description": "Lee textos complejos que tienen vocabulario variado. Relaciona información ubicada en distintas partes del texto, infiere el propósito comunicativo, el tema central y las ideas principales. Interpreta integrando información para construir el sentido de un texto relacionándolo con otros textos y su contexto sociocultural. Explica la intención de elementos formales del texto. Opina sobre sucesos e ideas del texto, y lo relaciona con el contexto sociocultural en el que fue escrito.",
+          "sourceRef": {
+            "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+            "pdfPages": [
+              106
+            ],
+            "printedPages": [
+              106
+            ]
+          },
+          "verificationStatus": "extracted-from-pdf-text-layer-draft-documento-de-trabajo"
+        },
+        "VII": {
+          "description": "Lee textos complejos que tienen vocabulario var iado y especializado. Interpreta integrando información para construir el sentido global de un texto contrastándolo con otros textos que presentan ideas diferentes y su contexto sociocultural. Evalúa la efectividad del contenido del texto y explica la intención de diversos elementos formales. Reflexiona sobre distintos sucesos e ideas del texto, y lo relaciona con el contexto sociocultural e ideológico en el que fue escrito.",
+          "sourceRef": {
+            "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+            "pdfPages": [
+              106
+            ],
+            "printedPages": [
+              106
+            ]
+          },
+          "verificationStatus": "extracted-from-pdf-text-layer-draft-documento-de-trabajo"
+        }
       },
       "performancesByGrade": {
-        "1": null,
-        "2": null,
-        "3": null,
-        "4": null,
-        "5": null
-      },
-      "sourceRef": {
-        "document": "Programa Curricular de Educación Secundaria — MINEDU, 2016 (R.M. N.° 649-2016-MINEDU)",
-        "pdfPages": [
-          109,
-          110,
-          111,
-          112,
-          113,
-          114,
-          115,
-          116,
-          117,
-          118,
-          119,
-          120,
-          121,
-          122,
-          123,
-          124,
-          125,
-          126,
-          127
+        "1": [
+          {
+            "id": "LEE_DIVERSOS_TEXTOS_C2L_G1_01",
+            "text": "Relaciona información en textos continuos y discontinuos, de estructura compleja, temas de diversos campos del saber y en los que predomina el vocabulario variado.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                107
+              ],
+              "printedPages": [
+                107
+              ]
+            },
+            "pdfPage": 107,
+            "printedPage": 107
+          },
+          {
+            "id": "LEE_DIVERSOS_TEXTOS_C2L_G1_02",
+            "text": "Interpreta el sentido global del texto y el propósito comunicativo relacionando las ideas del texto.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                107
+              ],
+              "printedPages": [
+                107
+              ]
+            },
+            "pdfPage": 107,
+            "printedPage": 107
+          },
+          {
+            "id": "LEE_DIVERSOS_TEXTOS_C2L_G1_03",
+            "text": "Reflexiona sobre textos escritos opinando acerca de las ideas, hechos y personajes y los relaciona con su contexto sociocultural, explicando la utilidad de algunos elementos normativos básicos de la lengua que favorecen la comprensión.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                107
+              ],
+              "printedPages": [
+                107
+              ]
+            },
+            "pdfPage": 107,
+            "printedPage": 107
+          }
+        ],
+        "2": [
+          {
+            "id": "LEE_DIVERSOS_TEXTOS_C2L_G2_01",
+            "text": "Relaciona información en textos continuos y discontinuos, de estructura compleja, temas de diversos campos del saber y en los que predomina el vocabulario variado.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                107
+              ],
+              "printedPages": [
+                107
+              ]
+            },
+            "pdfPage": 107,
+            "printedPage": 107
+          },
+          {
+            "id": "LEE_DIVERSOS_TEXTOS_C2L_G2_02",
+            "text": "Interpreta el sentido global del texto y el propósito comunicativo relacionando las ideas de los párrafos.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                107
+              ],
+              "printedPages": [
+                107
+              ]
+            },
+            "pdfPage": 107,
+            "printedPage": 107
+          },
+          {
+            "id": "LEE_DIVERSOS_TEXTOS_C2L_G2_03",
+            "text": "Reflexiona sobre textos escritos opinando acerca de las ideas, hechos y personajes y los relaciona y contrasta con su contexto sociocultural, explicando la utilidad de algunos elementos normativos básicos de la lengua que favorecen la comprensión.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                107
+              ],
+              "printedPages": [
+                107
+              ]
+            },
+            "pdfPage": 107,
+            "printedPage": 107
+          }
+        ],
+        "3": [
+          {
+            "id": "LEE_DIVERSOS_TEXTOS_C2L_G3_01",
+            "text": "Relaciona información en textos continuos y discontinuos, de estructura compleja, en los que predomina el vocabulario variado y especializado.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                108
+              ],
+              "printedPages": [
+                108
+              ]
+            },
+            "pdfPage": 108,
+            "printedPage": 108
+          },
+          {
+            "id": "LEE_DIVERSOS_TEXTOS_C2L_G3_02",
+            "text": "Interpreta el sentido global del texto y los diversos propósitos comunicativos a partir de relacionar las ideas explícitas e implícitas del texto.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                108
+              ],
+              "printedPages": [
+                108
+              ]
+            },
+            "pdfPage": 108,
+            "printedPage": 108
+          },
+          {
+            "id": "LEE_DIVERSOS_TEXTOS_C2L_G3_03",
+            "text": "Reflexiona críticamente sobre textos escritos opinando acerca de las ideas, hechos, personajes, argumentando su posición respecto del texto identificando el contexto social e histórico donde se ha produci do. Explica la utilidad de algunos elementos normativos básicos de la lengua que favorecen la comprensión.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                108
+              ],
+              "printedPages": [
+                108
+              ]
+            },
+            "pdfPage": 108,
+            "printedPage": 108
+          }
+        ],
+        "4": [
+          {
+            "id": "LEE_DIVERSOS_TEXTOS_C2L_G4_01",
+            "text": "Relaciona información en textos continuos y discontinuos, de estructura compleja en los que predomina vocabulario variado y especializado.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                108
+              ],
+              "printedPages": [
+                108
+              ]
+            },
+            "pdfPage": 108,
+            "printedPage": 108
+          },
+          {
+            "id": "LEE_DIVERSOS_TEXTOS_C2L_G4_02",
+            "text": "Interpreta el sentido global del texto y los diversos propósitos comunicativos a partir de relacionar las ideas explícitas e implícitas del texto y las contrasta con otras fuentes de información escritas a fin de plantear su propia posición.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                108
+              ],
+              "printedPages": [
+                108
+              ]
+            },
+            "pdfPage": 108,
+            "printedPage": 108
+          },
+          {
+            "id": "LEE_DIVERSOS_TEXTOS_C2L_G4_03",
+            "text": "Reflexiona críticamente sobre textos escritos opinando acerca de las ideas, hechos, personajes, argumentando su posición respecto del texto identificando el contexto social e histórico donde se ha producido y los contrasta con otras opiniones. Explica la utilidad de algunos elementos normativos básicos de la lengua que favorecen la comprensión.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                108
+              ],
+              "printedPages": [
+                108
+              ]
+            },
+            "pdfPage": 108,
+            "printedPage": 108
+          }
+        ],
+        "5": [
+          {
+            "id": "LEE_DIVERSOS_TEXTOS_C2L_G5_01",
+            "text": "Relaciona información en textos continuos y discontinuos, de estructura compleja en los que predomina vocabulario variado y especializado de los diversos campos del saber.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                109
+              ],
+              "printedPages": [
+                109
+              ]
+            },
+            "pdfPage": 109,
+            "printedPage": 109
+          },
+          {
+            "id": "LEE_DIVERSOS_TEXTOS_C2L_G5_02",
+            "text": "Interpreta el sentido global del texto y los diversos propósitos comunicativos a partir de relacionar las ideas explícitas e implícitas del texto y las contrasta con otras fuentes de información escritas a fin de plantear su propia posición.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                109
+              ],
+              "printedPages": [
+                109
+              ]
+            },
+            "pdfPage": 109,
+            "printedPage": 109
+          },
+          {
+            "id": "LEE_DIVERSOS_TEXTOS_C2L_G5_03",
+            "text": "Reflexiona críticamente sobre textos escritos opinando acerca de las ideas, hechos, personajes, argumenta su posición respecto del texto identificando el contexto social e histórico donde se ha producido y contraargumenta otras opiniones. Explica la utilidad de algunos elementos normativos básicos de la lengua que favorecen la comprensión.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                109
+              ],
+              "printedPages": [
+                109
+              ]
+            },
+            "pdfPage": 109,
+            "printedPage": 109
+          }
         ]
       },
-      "verificationStatus": "label-extracted-pending-curricular-extraction",
-      "extractionNotes": "Nombre normalizado en primera pasada OCR; capacidades, estándares y desempeños pendientes de transcripción y cotejo visual."
+      "sourceRef": {
+        "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+        "pdfPages": [
+          105,
+          106,
+          107,
+          108,
+          109
+        ],
+        "printedPages": [
+          105,
+          106,
+          107,
+          108,
+          109
+        ]
+      },
+      "verificationStatus": "extracted-from-draft-pdf-text-layer-pending-final-rm649-audit",
+      "extractionNotes": "Extraído de capa de texto digital del Documento de trabajo (217 pp.)."
     },
     {
       "id": "ESCRIBE_DIVERSOS_TEXTOS_C2L",
@@ -129,50 +1057,425 @@
         4,
         5
       ],
-      "capacities": [],
+      "capacities": [
+        {
+          "id": "ESCRIBE_DIVERSOS_TEXTOS_C2L_CAP_01",
+          "name": "Adecúa el texto a la situación comunicativa",
+          "description": "El estudiante considera el propósito, destinatario, tipo de texto, género discursivo y registro que utilizará al escribir los textos, así como los contextos socioculturales que enmarcan la comunicación escrita.",
+          "sourceRef": {
+            "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+            "pdfPages": [
+              110
+            ],
+            "printedPages": [
+              110
+            ]
+          }
+        },
+        {
+          "id": "ESCRIBE_DIVERSOS_TEXTOS_C2L_CAP_02",
+          "name": "Organiza y desarrolla las ideas de forma coherente y coh esionada",
+          "description": "El estudiante ordena lógicamente las ideas en torno a un tema, ampliándolas y complementándolas, estableciendo relaciones de cohesión entre ellas y utilizando un vocabulario pertinente.",
+          "sourceRef": {
+            "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+            "pdfPages": [
+              110
+            ],
+            "printedPages": [
+              110
+            ]
+          }
+        },
+        {
+          "id": "ESCRIBE_DIVERSOS_TEXTOS_C2L_CAP_03",
+          "name": "Utiliza convenciones del lenguaje escrito de forma pertinente",
+          "description": "El estudiante usa de forma apropiada recursos textuales para garantizar la claridad, el uso estético del lenguaje y el sentido del texto escrito.",
+          "sourceRef": {
+            "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+            "pdfPages": [
+              110
+            ],
+            "printedPages": [
+              110
+            ]
+          }
+        },
+        {
+          "id": "ESCRIBE_DIVERSOS_TEXTOS_C2L_CAP_04",
+          "name": "Reflexiona y evalúa la forma, el contenido y contexto del texto escrito",
+          "description": "El estudiante se distancia del texto que ha escrito para revisar de manera permanente el contenido, la coherencia, cohesión y adecuación a la situación comunicativa con la finalidad de mejorarlo. También implica analizar, comparar y contrastar las características de los usos del lenguaje escrito y sus posibilidades, así como su repercusión en otras personas o su relación con otros textos según el contexto sociocultural.",
+          "sourceRef": {
+            "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+            "pdfPages": [
+              110
+            ],
+            "printedPages": [
+              110
+            ]
+          }
+        }
+      ],
       "standardsByCycle": {
-        "VI": null,
-        "VII": null
+        "VI": {
+          "description": "Escribe diversos tipos de textos de forma reflexiva sobre temas variados. Adecúa su texto al destinatario, propósito y registro, utiliza diversas fuentes de información complementaria y/o divergente entre sí, que provienen de diversos contextos socioculturales. Organiza y desarrolla sus ideas en párrafos en torno a diversos temas y usa vocabulario variado y especializado. Relaciona ideas del texto mediante el uso de diversos referentes gramaticales, usando diferentes recursos ortográficos para darle claridad al texto. Reflexiona sobre el contenido del texto, la organización y el contexto donde se desarrolla, y evalúa comparando su texto con otros textos similares.",
+          "sourceRef": {
+            "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+            "pdfPages": [
+              111
+            ],
+            "printedPages": [
+              111
+            ]
+          },
+          "verificationStatus": "extracted-from-pdf-text-layer-draft-documento-de-trabajo"
+        },
+        "VII": {
+          "description": "Escribe diversos tipos de textos de forma reflexiva sobre temas variados. Adecúa su texto a su destinatario, propósito y registro; utiliza diversas fuentes de información complementaria y/o divergente entre sí, que provienen de diversos contextos socioculturales e históricos. Organiza y desarrolla sus ideas en torno al género discursivo y al tema, usando vocabulario variado y especializado. Relaciona ideas del texto a través del uso de recursos gramaticales y recursos ortográficos para darle claridad y sentido. Reflexiona sobre el contenido del texto, la organización y el contexto donde se desarrolla, evalúa los usos del lenguaje justificando su posición.",
+          "sourceRef": {
+            "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+            "pdfPages": [
+              111
+            ],
+            "printedPages": [
+              111
+            ]
+          },
+          "verificationStatus": "extracted-from-pdf-text-layer-draft-documento-de-trabajo"
+        }
       },
       "performancesByGrade": {
-        "1": null,
-        "2": null,
-        "3": null,
-        "4": null,
-        "5": null
+        "1": [
+          {
+            "id": "ESCRIBE_DIVERSOS_TEXTOS_C2L_G1_01",
+            "text": "Escribe adecuando su texto al destinatario, registro formal e informal y propósito comunicativo sobre temas variados, utilizando fuentes de información opuesta oral o escrita.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                112
+              ],
+              "printedPages": [
+                112
+              ]
+            },
+            "pdfPage": 112,
+            "printedPage": 112
+          },
+          {
+            "id": "ESCRIBE_DIVERSOS_TEXTOS_C2L_G1_02",
+            "text": "Desarrolla las ideas del texto mediante el uso de diferentes referentes gramaticales. Organiza su texto en párrafos en torno a diversos temas presentando eventualmente alguna digresión.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                112
+              ],
+              "printedPages": [
+                112
+              ]
+            },
+            "pdfPage": 112,
+            "printedPage": 112
+          },
+          {
+            "id": "ESCRIBE_DIVERSOS_TEXTOS_C2L_G1_03",
+            "text": "Utiliza diferentes recursos ortográficos, expresiones formulaicas, y vocabulario variado para que su texto sea claro.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                112
+              ],
+              "printedPages": [
+                112
+              ]
+            },
+            "pdfPage": 112,
+            "printedPage": 112
+          },
+          {
+            "id": "ESCRIBE_DIVERSOS_TEXTOS_C2L_G1_04",
+            "text": "Reflexiona y valora los textos que escribe, analizando el contenido, la organización y el contexto. Evalúa la efectividad de su texto comparándolo con textos similares al suyo.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                112
+              ],
+              "printedPages": [
+                112
+              ]
+            },
+            "pdfPage": 112,
+            "printedPage": 112
+          }
+        ],
+        "2": [
+          {
+            "id": "ESCRIBE_DIVERSOS_TEXTOS_C2L_G2_01",
+            "text": "Escribe adecuando su texto al destinatario, registro formal e informal y propósito comunicativo sobre temas variados, utilizando fuentes de información opuesta oral o escrita, que provienen de diversos contextos socioculturales.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                112
+              ],
+              "printedPages": [
+                112
+              ]
+            },
+            "pdfPage": 112,
+            "printedPage": 112
+          },
+          {
+            "id": "ESCRIBE_DIVERSOS_TEXTOS_C2L_G2_02",
+            "text": "Desarrolla las ideas del texto mediante el uso de variados referentes gramaticales. Organiza su texto en párrafos en torno a diversos temas.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                112
+              ],
+              "printedPages": [
+                112
+              ]
+            },
+            "pdfPage": 112,
+            "printedPage": 112
+          },
+          {
+            "id": "ESCRIBE_DIVERSOS_TEXTOS_C2L_G2_03",
+            "text": "Utiliza diferentes recursos ortográficos, expresiones formulaicas, y vocabulario variado y especializado para que su texto sea claro.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                112
+              ],
+              "printedPages": [
+                112
+              ]
+            },
+            "pdfPage": 112,
+            "printedPage": 112
+          },
+          {
+            "id": "ESCRIBE_DIVERSOS_TEXTOS_C2L_G2_04",
+            "text": "Reflexiona y valora los textos que escribe, analizando el contenido, la organización y el contexto donde se desenvuelve. Evalúa la efectividad de su texto comparándolo con textos similares al suyo.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                112
+              ],
+              "printedPages": [
+                112
+              ]
+            },
+            "pdfPage": 112,
+            "printedPage": 112
+          }
+        ],
+        "3": [
+          {
+            "id": "ESCRIBE_DIVERSOS_TEXTOS_C2L_G3_01",
+            "text": "Escribe adecuando su texto al destinatario, registro formal e informal y propósito comunicativo sobre temas variados, utilizando diversas fuentes de información opuesta tanto oral como escrita, que provienen de diversos contextos socioculturales.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                113
+              ],
+              "printedPages": [
+                113
+              ]
+            },
+            "pdfPage": 113,
+            "printedPage": 113
+          },
+          {
+            "id": "ESCRIBE_DIVERSOS_TEXTOS_C2L_G3_02",
+            "text": "Desarrolla las ideas del texto en torno al género discursivo. Organiza su texto en párrafos en torno a diversos temas.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                113
+              ],
+              "printedPages": [
+                113
+              ]
+            },
+            "pdfPage": 113,
+            "printedPage": 113
+          },
+          {
+            "id": "ESCRIBE_DIVERSOS_TEXTOS_C2L_G3_03",
+            "text": "Utiliza diferentes recursos ortográficos y diversas expresiones formulaicas para que su texto sea claro.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                113
+              ],
+              "printedPages": [
+                113
+              ]
+            },
+            "pdfPage": 113,
+            "printedPage": 113
+          },
+          {
+            "id": "ESCRIBE_DIVERSOS_TEXTOS_C2L_G3_04",
+            "text": "Reflexiona y valora los textos que escribe, analizando el contenido, la organización y el contexto donde se desenvuelve. Evalúa la efectividad de su texto comparándolo con textos similares al suyo.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                113
+              ],
+              "printedPages": [
+                113
+              ]
+            },
+            "pdfPage": 113,
+            "printedPage": 113
+          }
+        ],
+        "4": [
+          {
+            "id": "ESCRIBE_DIVERSOS_TEXTOS_C2L_G4_01",
+            "text": "Escribe adecuando su texto al destinatario, registro formal e informal y propósito comunicativo sobre temas variados, utilizando estratégicamen te diversas fuentes de información opuesta tanto oral como escrita, que provienen de diversos contextos socioculturales.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                113
+              ],
+              "printedPages": [
+                113
+              ]
+            },
+            "pdfPage": 113,
+            "printedPage": 113
+          },
+          {
+            "id": "ESCRIBE_DIVERSOS_TEXTOS_C2L_G4_02",
+            "text": "Desarrolla las ideas del texto en torno al género discursivo. Organiza su texto en párrafos en torno a diversos temas.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                113
+              ],
+              "printedPages": [
+                113
+              ]
+            },
+            "pdfPage": 113,
+            "printedPage": 113
+          },
+          {
+            "id": "ESCRIBE_DIVERSOS_TEXTOS_C2L_G4_03",
+            "text": "Utiliza diferentes recursos ortográficos y diversas expresiones formulaicas para que su texto sea claro.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                113
+              ],
+              "printedPages": [
+                113
+              ]
+            },
+            "pdfPage": 113,
+            "printedPage": 113
+          },
+          {
+            "id": "ESCRIBE_DIVERSOS_TEXTOS_C2L_G4_04",
+            "text": "Reflexiona y valora los textos que escribe, analizando el contenido, la organización y el contexto donde se desenvuelve. Evalúa los usos del lenguaje y explica su posición de lo escrito.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                113
+              ],
+              "printedPages": [
+                113
+              ]
+            },
+            "pdfPage": 113,
+            "printedPage": 113
+          }
+        ],
+        "5": [
+          {
+            "id": "ESCRIBE_DIVERSOS_TEXTOS_C2L_G5_01",
+            "text": "Escribe adecuando su texto al destinatario, registro formal e informal y propósito comunicativo sobre temas variados, utilizando estratégicamente diversas fuentes de información opuesta tanto oral como escrita, que provienen de diversos contextos socioculturales e históricos.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                113
+              ],
+              "printedPages": [
+                113
+              ]
+            },
+            "pdfPage": 113,
+            "printedPage": 113
+          },
+          {
+            "id": "ESCRIBE_DIVERSOS_TEXTOS_C2L_G5_02",
+            "text": "Desarrolla las ideas del texto en torno al tema y género discursivo. Organiza su texto en párrafos en torno a diversos temas.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                113
+              ],
+              "printedPages": [
+                113
+              ]
+            },
+            "pdfPage": 113,
+            "printedPage": 113
+          },
+          {
+            "id": "ESCRIBE_DIVERSOS_TEXTOS_C2L_G5_03",
+            "text": "Utiliza diferentes recursos gramaticales y ortográficos para darle claridad y sentido al texto que escribe.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                113
+              ],
+              "printedPages": [
+                113
+              ]
+            },
+            "pdfPage": 113,
+            "printedPage": 113
+          },
+          {
+            "id": "ESCRIBE_DIVERSOS_TEXTOS_C2L_G5_04",
+            "text": "Reflexiona y valora los textos que escribe, analizando el contenido, la organización y el contexto donde se desenvuelve. Evalúa los usos del lenguaje y explica su posición de lo escrito.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                113
+              ],
+              "printedPages": [
+                113
+              ]
+            },
+            "pdfPage": 113,
+            "printedPage": 113
+          }
+        ]
       },
       "sourceRef": {
-        "document": "Programa Curricular de Educación Secundaria — MINEDU, 2016 (R.M. N.° 649-2016-MINEDU)",
+        "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
         "pdfPages": [
-          109,
           110,
           111,
           112,
-          113,
-          114,
-          115,
-          116,
-          117,
-          118,
-          119,
-          120,
-          121,
-          122,
-          123,
-          124,
-          125,
-          126,
-          127
+          113
+        ],
+        "printedPages": [
+          110,
+          111,
+          112,
+          113
         ]
       },
-      "verificationStatus": "label-extracted-pending-curricular-extraction",
-      "extractionNotes": "Nombre normalizado en primera pasada OCR; capacidades, estándares y desempeños pendientes de transcripción y cotejo visual."
+      "verificationStatus": "extracted-from-draft-pdf-text-layer-pending-final-rm649-audit",
+      "extractionNotes": "Extraído de capa de texto digital del Documento de trabajo (217 pp.)."
     }
   ],
   "auditNotes": [
-    "Primera pasada OCR.",
-    "Capacidades, estándares y desempeños pendientes de extracción y cotejo visual.",
-    "Este archivo conserva las competencias identificadas, pero capacidades, estándares y desempeños permanecen pendientes.",
-    "No usar como catálogo completo ni habilitar generación documental curricular con estos registros hasta completar la extracción y auditoría visual."
+    "Extraído directamente de la capa de texto digital del PDF adjunto (Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)), páginas 95–113.",
+    "El PDF fuente corresponde a la versión \"Documento de trabajo\" (217 pp., marca de agua vectorial); mantiene pending-visual-audit respecto al PDF final escaneado R.M. N.° 649-2016-MINEDU (259 pp.)."
   ]
 }

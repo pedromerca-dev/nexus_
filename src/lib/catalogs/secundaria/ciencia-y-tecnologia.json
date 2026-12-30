@@ -2,13 +2,17 @@
   "catalogId": "CNEB-SECUNDARIA",
   "areaId": "ciencia-y-tecnologia",
   "areaName": "Ciencia y Tecnología",
-  "sourceSection": "6.9",
-  "status": "partial-extraction-not-production-ready",
+  "sourceSection": "2.9",
+  "status": "extracted-from-draft-documento-de-trabajo-pending-rm649-final-audit",
   "sourceRef": {
-    "document": "Programa Curricular de Educación Secundaria — MINEDU, 2016 (R.M. N.° 649-2016-MINEDU)",
+    "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
     "pdfPages": [
-      177,
-      194
+      168,
+      189
+    ],
+    "printedPages": [
+      168,
+      189
     ]
   },
   "competencies": [
@@ -16,7 +20,7 @@
       "id": "INDAGA_METODOS_CIENTIFICOS",
       "areaId": "ciencia-y-tecnologia",
       "areaName": "Ciencia y Tecnología",
-      "name": "Indaga mediante métodos científicos para construir conocimientos",
+      "name": "Indaga mediante métodos científicos para construir sus conocimientos",
       "cycle": null,
       "grades": [
         1,
@@ -25,43 +29,524 @@
         4,
         5
       ],
-      "capacities": [],
+      "capacities": [
+        {
+          "id": "INDAGA_METODOS_CIENTIFICOS_CAP_01",
+          "name": "Problematiza situaciones para hacer indagación",
+          "description": "Es plantear preguntas sobre hechos y fenómenos naturales, interpretar situaciones y formular hipótesis.",
+          "sourceRef": {
+            "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+            "pdfPages": [
+              172
+            ],
+            "printedPages": [
+              172
+            ]
+          }
+        },
+        {
+          "id": "INDAGA_METODOS_CIENTIFICOS_CAP_02",
+          "name": "Diseña estrategias para hacer indagación",
+          "description": "Es proponer actividades que permitan construir un procedimiento, seleccionar materiales, instrumentos e información para comprobar o refutar la hipótesis.",
+          "sourceRef": {
+            "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+            "pdfPages": [
+              172
+            ],
+            "printedPages": [
+              172
+            ]
+          }
+        },
+        {
+          "id": "INDAGA_METODOS_CIENTIFICOS_CAP_03",
+          "name": "Genera y registra datos o información",
+          "description": "Es obtener, organizar y registrar datos fiables en función de las variables, utilizando instrumentos y diversas técnicas, que permitan comprobar o refutar la hipótesis.",
+          "sourceRef": {
+            "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+            "pdfPages": [
+              172
+            ],
+            "printedPages": [
+              172
+            ]
+          }
+        },
+        {
+          "id": "INDAGA_METODOS_CIENTIFICOS_CAP_04",
+          "name": "Analiza datos e información",
+          "description": "Es interpretar los datos obtenidos en la indagación, contrastarlos con las hipótesis e información relacionada al problema para elaborar conclusiones, que comprueban o refutan la hipótesis.",
+          "sourceRef": {
+            "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+            "pdfPages": [
+              172
+            ],
+            "printedPages": [
+              172
+            ]
+          }
+        },
+        {
+          "id": "INDAGA_METODOS_CIENTIFICOS_CAP_05",
+          "name": "Evalúa y comunica el proceso y resultados de su indagación",
+          "description": "Es identificar y dar a conocer las dificultades técnicas y los conocimientos logrados para cuestionar el grado de satisfacción que la respuesta da a la pregunta de indagación.",
+          "sourceRef": {
+            "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+            "pdfPages": [
+              172
+            ],
+            "printedPages": [
+              172
+            ]
+          }
+        }
+      ],
       "standardsByCycle": {
-        "VI": null,
-        "VII": null
+        "VI": {
+          "description": "Indaga a partir de preguntas e hipótesis que son verificables de forma experimental o descriptiva en base a su conocimiento científico para explicar las causas o describir el fenómeno identificado. Diseña un plan de recojo de datos en base a observaciones 36 o experimentos. Colecta datos que contribuyan a comprobar o refutar la hipótesis. Analiza tendencias o relaciones en los datos, los interpreta tomando en cuenta el error y reproducibilidad, los interpreta en base a conocimientos científicos y formula conclusiones. Evalúa si sus conclusiones responden a la pregunta de indagación y las comunica. Evalúa la fiabilidad de los métodos y las interpretaciones de los resultados de su indagación.",
+          "sourceRef": {
+            "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+            "pdfPages": [
+              173
+            ],
+            "printedPages": [
+              173
+            ]
+          },
+          "verificationStatus": "extracted-from-pdf-text-layer-draft-documento-de-trabajo",
+          "note": "36 De una situación o problema, selecciona una fracción o muestra representativa, las variables a observar, los parámetros que va medir | y las estrategias que va utilizar en la experimentación."
+        },
+        "VII": {
+          "description": "Indaga a partir de preguntas y plantea hipótesis en base a conocimientos científicos y observaciones previas. Elabora el plan de observaciones o experimentos y los argumenta en base a principios científicos y los objetivos planteados. Realiza mediciones y comparaciones sistemáticas que ev idencian la acción de diversos tipos de variables. Analiza tendencias y relaciones en los datos tomando en cuenta el error y reproducibilidad, los interpreta en base a conocimientos científicos y formula conclusiones, las argumenta apoyándose en sus result ados e información confiable. Evalúa la fiabilidad de los métodos y las interpretaciones de los resultados de su indagación.",
+          "sourceRef": {
+            "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+            "pdfPages": [
+              173
+            ],
+            "printedPages": [
+              173
+            ]
+          },
+          "verificationStatus": "extracted-from-pdf-text-layer-draft-documento-de-trabajo",
+          "note": "36 De una situación o problema, selecciona una fracción o muestra representativa, las variables a observar, los parámetros que va medir | y las estrategias que va utilizar en la experimentación."
+        }
       },
       "performancesByGrade": {
-        "1": null,
-        "2": null,
-        "3": null,
-        "4": null,
-        "5": null
-      },
-      "sourceRef": {
-        "document": "Programa Curricular de Educación Secundaria — MINEDU, 2016 (R.M. N.° 649-2016-MINEDU)",
-        "pdfPages": [
-          177,
-          178,
-          179,
-          180,
-          181,
-          182,
-          183,
-          184,
-          185,
-          186,
-          187,
-          188,
-          189,
-          190,
-          191,
-          192,
-          193,
-          194
+        "1": [
+          {
+            "id": "INDAGA_METODOS_CIENTIFICOS_G1_01",
+            "text": "Formula preguntas acerca de las características o causas de un hecho, fenómeno u objeto natural o tecnológic o observado, selecciona aquella que puede ser indagada y plantea hipótesis en las que establece relaciones de causalidad entre las variables.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                174
+              ],
+              "printedPages": [
+                174
+              ]
+            },
+            "pdfPage": 174,
+            "printedPage": 174,
+            "note": "37 De una situación o problema, selecciona una fracción o muestra representativa, las variables a observar, los parámetros que va medir"
+          },
+          {
+            "id": "INDAGA_METODOS_CIENTIFICOS_G1_02",
+            "text": "Propone procedimientos para observar, manipular la variable independiente, medir la variable dependiente y controlar aspectos que pueden modificar la experimentación. Selecciona herramientas, materiales e instrumentos para recoger datos cualitativos/cuantitativos, que le permitan organizar su plan de acción y confirmar o refutar su hipótesis, considerando medidas de seguridad personal y del espacio de trabajo y establece el cronograma de su indagación.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                174
+              ],
+              "printedPages": [
+                174
+              ]
+            },
+            "pdfPage": 174,
+            "printedPage": 174,
+            "note": "37 De una situación o problema, selecciona una fracción o muestra representativa, las variables a observar, los parámetros que va medir"
+          },
+          {
+            "id": "INDAGA_METODOS_CIENTIFICOS_G1_03",
+            "text": "Obtiene y organiza datos cualitativos/cuantitativos a partir de la observación y mediciones repetidas de la variable dependiente usando los instrumentos con propied ad y seguridad.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                174
+              ],
+              "printedPages": [
+                174
+              ]
+            },
+            "pdfPage": 174,
+            "printedPage": 174,
+            "note": "37 De una situación o problema, selecciona una fracción o muestra representativa, las variables a observar, los parámetros que va medir"
+          },
+          {
+            "id": "INDAGA_METODOS_CIENTIFICOS_G1_04",
+            "text": "Interpreta relaciones de causalidad entre las variables en base a cálculos de los valores obtenidos y confirma o refuta su hipótesis basado en evidencias, las compara con información confiable y elabora conclusiones.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                174
+              ],
+              "printedPages": [
+                174
+              ]
+            },
+            "pdfPage": 174,
+            "printedPage": 174,
+            "note": "37 De una situación o problema, selecciona una fracción o muestra representativa, las variables a observar, los parámetros que va medir"
+          },
+          {
+            "id": "INDAGA_METODOS_CIENTIFICOS_G1_05",
+            "text": "Describe el proced imiento, logros, dificultades de su indagación, establece la causa de posibles errores en los resultados, propone mejoras a realizar y sustenta sus conclusiones utilizando conocimiento científico.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                174
+              ],
+              "printedPages": [
+                174
+              ]
+            },
+            "pdfPage": 174,
+            "printedPage": 174,
+            "note": "37 De una situación o problema, selecciona una fracción o muestra representativa, las variables a observar, los parámetros que va medir"
+          }
+        ],
+        "2": [
+          {
+            "id": "INDAGA_METODOS_CIENTIFICOS_G2_01",
+            "text": "Formula preguntas acerca de las características o causas de un hecho, fenómeno u objeto natural o tecnoló gico observado, selecciona aquella que puede ser indagada y plantea hipótesis en las que establece relaciones de causalidad entre las variables.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                174
+              ],
+              "printedPages": [
+                174
+              ]
+            },
+            "pdfPage": 174,
+            "printedPage": 174,
+            "note": "37 De una situación o problema, selecciona una fracción o muestra representativa, las variables a observar, los parámetros que va medir"
+          },
+          {
+            "id": "INDAGA_METODOS_CIENTIFICOS_G2_02",
+            "text": "Propone procedimientos para observar, manipular la variable independiente, medir la variable dependiente y controlar la variable interviniente. Selecciona herramientas, materiales e instrumentos para recoger datos cualitativos/cuantitativos, que le permitan organizar su plan de acción y confirmar o refutar su hipótesis, considerando medidas de seguridad personal y del espacio de trabajo y establece el cronograma de su indagación.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                174
+              ],
+              "printedPages": [
+                174
+              ]
+            },
+            "pdfPage": 174,
+            "printedPage": 174,
+            "note": "37 De una situación o problema, selecciona una fracción o muestra representativa, las variables a observar, los parámetros que va medir"
+          },
+          {
+            "id": "INDAGA_METODOS_CIENTIFICOS_G2_03",
+            "text": "Obtiene y organiza datos cualitativos/cuantitativos a partir de la observación y mediciones repetidas de la variable dependiente usando los instrumentos con propiedad y seguridad. Realiza los ajustes necesarios para mejorar sus procedimientos.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                174
+              ],
+              "printedPages": [
+                174
+              ]
+            },
+            "pdfPage": 174,
+            "printedPage": 174,
+            "note": "37 De una situación o problema, selecciona una fracción o muestra representativa, las variables a observar, los parámetros que va medir"
+          },
+          {
+            "id": "INDAGA_METODOS_CIENTIFICOS_G2_04",
+            "text": "Interpreta relaciones de causalidad entre las variables a partir del cálculo de los valores obtenidos y utiliza medidas de tendencia central para analizarlos, gráfica e interpreta sus resultados en base a fuentes de información confiables para confirmar o refutar las hipótesis y elabora conclusiones.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                174
+              ],
+              "printedPages": [
+                174
+              ]
+            },
+            "pdfPage": 174,
+            "printedPage": 174,
+            "note": "37 De una situación o problema, selecciona una fracción o muestra representativa, las variables a observar, los parámetros que va medir"
+          },
+          {
+            "id": "INDAGA_METODOS_CIENTIFICOS_G2_05",
+            "text": "Describe el procedimiento que realizó en su indagación para demostrar la hipótesis planteada, explica las causas de posibles errores en los resultados y propone mejoras a realizar. Sustenta sus conclusiones, en base a sus resultados y conocimiento científico, a través de un informe científico.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                174
+              ],
+              "printedPages": [
+                174
+              ]
+            },
+            "pdfPage": 174,
+            "printedPage": 174,
+            "note": "37 De una situación o problema, selecciona una fracción o muestra representativa, las variables a observar, los parámetros que va medir"
+          }
+        ],
+        "3": [
+          {
+            "id": "INDAGA_METODOS_CIENTIFICOS_G3_01",
+            "text": "Formula el problema, al delimitarlo a través de preguntas sobre el objeto, hecho o fenómeno donde observará el com portamiento de las variables, plantea hipótesis, basadas en conocimientos científicos, en las que establece relaciones de causalidad entre las variables que serán investigadas, así como las que serán controladas.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                175
+              ],
+              "printedPages": [
+                175
+              ]
+            },
+            "pdfPage": 175,
+            "printedPage": 175
+          },
+          {
+            "id": "INDAGA_METODOS_CIENTIFICOS_G3_02",
+            "text": "Propone y fundamenta métodos para medir par ámetros estandarizados, manipular las variables y confirmar o refutar las relaciones enunciadas en la hipótesis. Selecciona herramientas, materiales e instrumentos para recoger datos, así como información de fuentes confiables. Propone un cronograma para su indagación.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                175
+              ],
+              "printedPages": [
+                175
+              ]
+            },
+            "pdfPage": 175,
+            "printedPage": 175
+          },
+          {
+            "id": "INDAGA_METODOS_CIENTIFICOS_G3_03",
+            "text": "Obtiene, organiza y representa de diversas formas datos cualitativos/cuantitativos fiables a partir de la manipulación y observación sistemática de las variables dependientes e independientes, hace mediciones repetidas de las variables y ajustes en la técnica para asegurar la precisión de los datos. Considera las medidas de seguridad personal y del lugar de trabajo.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                175
+              ],
+              "printedPages": [
+                175
+              ]
+            },
+            "pdfPage": 175,
+            "printedPage": 175
+          },
+          {
+            "id": "INDAGA_METODOS_CIENTIFICOS_G3_04",
+            "text": "Interpreta relaciones de causalidad entre las variables a partir de los datos obtenidos, calcula la precisión de sus resultados y verifica la exactitud de los mismos. Interpreta sus resultados en base a fuentes de información confiables para confirmar o refutar las hipótesis y elabora sus conclusiones. Predice el comportamiento de las variables a partir de sus datos y observac iones.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                175
+              ],
+              "printedPages": [
+                175
+              ]
+            },
+            "pdfPage": 175,
+            "printedPage": 175
+          },
+          {
+            "id": "INDAGA_METODOS_CIENTIFICOS_G3_05",
+            "text": "Explica el fundamento, procedimiento, producto de la indagación y sustenta sus conclusiones utilizando conocimiento científico. Explica la fiabilidad de los métodos y resultados de su indagación, las causas de posibles errores en los resultados y propone mejoras a realizar, a través de un informe científico.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                175
+              ],
+              "printedPages": [
+                175
+              ]
+            },
+            "pdfPage": 175,
+            "printedPage": 175
+          }
+        ],
+        "4": [
+          {
+            "id": "INDAGA_METODOS_CIENTIFICOS_G4_01",
+            "text": "Formula el problema, al delimitarlo a través de preguntas sobre el objeto, hecho o fenómeno donde observará el comportamiento de las variables, plantea hipótesis, basadas en conocimientos científicos, en las que establece relaciones de causalidad entre las variables que serán investigadas, así como las que serán controladas.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                175
+              ],
+              "printedPages": [
+                175
+              ]
+            },
+            "pdfPage": 175,
+            "printedPage": 175
+          },
+          {
+            "id": "INDAGA_METODOS_CIENTIFICOS_G4_02",
+            "text": "Propone y fundamenta estrategias para observar, manipular y medir las variables y comprobar o refutar la hipótesis, además considera y argumenta la importancia de tener un grupo control. Determina el margen de error de sus mediciones y selecciona información de fuentes confiables y herramientas, materiales, técnicas e instrumentos para recoger datos, así como establece el cronograma de su indagación.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                175
+              ],
+              "printedPages": [
+                175
+              ]
+            },
+            "pdfPage": 175,
+            "printedPage": 175
+          },
+          {
+            "id": "INDAGA_METODOS_CIENTIFICOS_G4_03",
+            "text": "Obtiene, organiza y representa de diversas formas datos cualitativos/cuantitativos fiables a partir de la manipulación y observación sistemática de las variables dependientes e independientes, hace mediciones repetidas de las variables y ajustes en la técnica para asegurar la precisión de los datos. Considera las medidas de seguridad personal y del lugar de trabajo.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                175
+              ],
+              "printedPages": [
+                175
+              ]
+            },
+            "pdfPage": 175,
+            "printedPage": 175
+          },
+          {
+            "id": "INDAGA_METODOS_CIENTIFICOS_G4_04",
+            "text": "Explica relaciones de causalidad y correlación entre las variables a partir de los datos obtenidos. Calcula la precisión de sus resultados, hace nuevas mediciones, cuando detecta inconsistencia en sus datos, los compara con las hipótesis, con fuentes de información confiables y elabora conclusiones. Predice el comportamiento de las variables a partir de sus datos y observaciones.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                175
+              ],
+              "printedPages": [
+                175
+              ]
+            },
+            "pdfPage": 175,
+            "printedPage": 175
+          },
+          {
+            "id": "INDAGA_METODOS_CIENTIFICOS_G4_05",
+            "text": "Explica el fundamento, procedimiento, producto de la indagación y sustenta sus conclusiones utilizando conocimiento científico. Explica la fiabilidad de los métodos y resultados de su indagación, las causas de posibles errores en los resultados y propone mejoras a realizar, a través de un informe científico.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                175
+              ],
+              "printedPages": [
+                175
+              ]
+            },
+            "pdfPage": 175,
+            "printedPage": 175
+          }
+        ],
+        "5": [
+          {
+            "id": "INDAGA_METODOS_CIENTIFICOS_G5_01",
+            "text": "Formula un problema, al delimitarlo a través de preguntas sobre el objeto, hecho o fenómeno donde observará el comportamiento de las variables, plantea hipótesis alternativas y argumenta a favor o en contra de ellas, respaldándose en información científica, en las que establece relaciones de causalidad entre las variables que serán investigadas.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                176
+              ],
+              "printedPages": [
+                176
+              ]
+            },
+            "pdfPage": 176,
+            "printedPage": 176
+          },
+          {
+            "id": "INDAGA_METODOS_CIENTIFICOS_G5_02",
+            "text": "Propone y discute alternativas de diseños de procesos y estrategias, fundamentadas en conocimientos científicos y fuentes fiables, para observar, manipular y medir las variables con exactitud y precisión y propone estrategias para evaluar la relación entre las variables expresadas en la hipótesis. Considera medidas de seguridad personal y del espacio de trabajo y establece el cronograma de su indagación.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                176
+              ],
+              "printedPages": [
+                176
+              ]
+            },
+            "pdfPage": 176,
+            "printedPage": 176
+          },
+          {
+            "id": "INDAGA_METODOS_CIENTIFICOS_G5_03",
+            "text": "Obtiene, organiza y representa de diversas formas datos cualitativos/cuantitativos fiables a partir de la manipulación y observación sistemática de las variables dependientes e independientes y el control de las intervinientes, hace mediciones repetidas de las variables que le permite evidenciar relaciones de causalidad o correlación y ajustes en la técnica para asegurar la precisión de los datos. Considera las medidas de seguridad personal y del lugar de trabajo.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                176
+              ],
+              "printedPages": [
+                176
+              ]
+            },
+            "pdfPage": 176,
+            "printedPage": 176
+          },
+          {
+            "id": "INDAGA_METODOS_CIENTIFICOS_G5_04",
+            "text": "Interpreta relaciones entre las variables a partir de los datos obtenidos y de la interpretación de las medidas de tendencia central, dispersión, el error y la confiabilidad de dichos datos. Predice el comportamiento de las variables a partir de sus observaciones, la extrapolación de los datos y elabora conclusiones comparándolas con las de teorías científicas.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                176
+              ],
+              "printedPages": [
+                176
+              ]
+            },
+            "pdfPage": 176,
+            "printedPage": 176
+          },
+          {
+            "id": "INDAGA_METODOS_CIENTIFICOS_G5_05",
+            "text": "Explica el fundamento, procedimiento, producto de la indagación y sustenta sus conclusiones utilizando conocimiento científico, destacando e l grado en que los resultados satisfacen la pregunta de indagación y la posibilidad de aplicarlas a otros contextos. Explica la fiabilidad de los métodos y las interpretaciones de los resultados de su indagación, las causas de posibles errores en los resultados y propone mejoras a realizar.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                176
+              ],
+              "printedPages": [
+                176
+              ]
+            },
+            "pdfPage": 176,
+            "printedPage": 176
+          }
         ]
       },
-      "verificationStatus": "label-extracted-pending-curricular-extraction",
-      "extractionNotes": "Nombre normalizado en primera pasada OCR; capacidades, estándares y desempeños pendientes de transcripción y cotejo visual."
+      "sourceRef": {
+        "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+        "pdfPages": [
+          172,
+          173,
+          174,
+          175,
+          176
+        ],
+        "printedPages": [
+          172,
+          173,
+          174,
+          175,
+          176
+        ]
+      },
+      "verificationStatus": "extracted-from-draft-pdf-text-layer-pending-final-rm649-audit",
+      "extractionNotes": "Extraído de capa de texto digital del Documento de trabajo (217 pp.)."
     },
     {
       "id": "EXPLICA_MUNDO_FISICO",
@@ -76,20 +561,727 @@
         4,
         5
       ],
-      "capacities": [],
+      "capacities": [
+        {
+          "id": "EXPLICA_MUNDO_FISICO_CAP_01",
+          "name": "Comprende y usa conocimientos sobre los seres vivos, materia y energía, biodiversidad, Tierra y universo",
+          "description": "Cuando es capaz de tener desempeños flexibles, es decir, establece relaciones entre varios conceptos y los transfiere a nuevas situaciones. Esto le permite construir representaciones del mundo natural y artificial, que se evidencian cuando el estudiante explica, ejemplifica, aplica, justifica, compara, contextualiza y generaliza sus conocimientos.",
+          "sourceRef": {
+            "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+            "pdfPages": [
+              177
+            ],
+            "printedPages": [
+              177
+            ]
+          }
+        },
+        {
+          "id": "EXPLICA_MUNDO_FISICO_CAP_02",
+          "name": "Evalúa las implicancias del saber y del quehacer científico y tecnológico",
+          "description": "Cuando identifica los cambios generados en la sociedad por el conocimiento científico o desarrollo tecnológico, con el fin de asumir una postura crítica o tomar decisiones, considerando saberes locales, evidencia empírica y científica, con la finalidad de mejorar su calidad de vida y conservar el ambiente.",
+          "sourceRef": {
+            "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+            "pdfPages": [
+              177
+            ],
+            "printedPages": [
+              177
+            ]
+          }
+        }
+      ],
       "standardsByCycle": {
-        "VI": null,
-        "VII": null
+        "VI": {
+          "description": "Explica, en base a evidencia con respaldo científico, las relaciones cualitativas y las cuantificables entre: el campo eléctrico con la estructura del átomo; la energía con el trabajo o el movimiento; las funciones de la célula con sus requerimientos de energía y materia; la selección natural o artificial con el origen y evolución de especies; los flujos de materia y energía en la Tierra o los fenómenos meteorológicos con el funcionamiento de la biosfera. Argumenta su posición frente a las implicancias sociales y ambientales de situaciones sociocientíficas o frente a cambios en la cosmovisión suscitada por el desarrollo de la ciencia y tecnología.",
+          "sourceRef": {
+            "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+            "pdfPages": [
+              178
+            ],
+            "printedPages": [
+              178
+            ]
+          },
+          "verificationStatus": "extracted-from-pdf-text-layer-draft-documento-de-trabajo"
+        },
+        "VII": {
+          "description": "Explica, en base a evidencias con respaldo científico, las relaciones cualitativas y las cuantificables entre: la estructura microscópica de un material y su reactividad con otros materiales o con campos y ondas; la información genética, las funciones de las células con las funciones de los sistemas (homeostasis); el origen de la Tierra, su composición, su evolución física, química y biológica con los registros fósiles. Argumenta su posición frente a las implicancias éticas, sociales y ambientales de situaciones sociocientíficas o frente a cambios en la cosmovisión suscitada por el desarrollo de la ciencia y tecnología.",
+          "sourceRef": {
+            "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+            "pdfPages": [
+              178
+            ],
+            "printedPages": [
+              178
+            ]
+          },
+          "verificationStatus": "extracted-from-pdf-text-layer-draft-documento-de-trabajo"
+        }
       },
       "performancesByGrade": {
-        "1": null,
-        "2": null,
-        "3": null,
-        "4": null,
-        "5": null
+        "1": [
+          {
+            "id": "EXPLICA_MUNDO_FISICO_G1_01",
+            "text": "Explica, en base a fuentes con respaldo científico, cómo las células transforman la energía que adquieren del exterior (fotosíntesis) y producen sustancias complejas (carbohidratos, proteínas, lípidos) que a su vez pueden ser utilizadas como fuente de energía y aplica estos conocimientos a situaciones cotidianas.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                179
+              ],
+              "printedPages": [
+                179
+              ]
+            },
+            "pdfPage": 179,
+            "printedPage": 179
+          },
+          {
+            "id": "EXPLICA_MUNDO_FISICO_G1_02",
+            "text": "Explica, en base a fuentes con respaldo científico, cómo las características de los organismos actuales se originaron en ancestros comunes extintos sometidos a selec ción natural y aplica estos conocimientos a situaciones cotidianas.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                179
+              ],
+              "printedPages": [
+                179
+              ]
+            },
+            "pdfPage": 179,
+            "printedPage": 179
+          },
+          {
+            "id": "EXPLICA_MUNDO_FISICO_G1_03",
+            "text": "Explica, en base a fuentes con respaldo científico, el rol de la carga eléctrica en la estructura de los átomos e iones y aplica estos conocimientos a situaciones cotidianas.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                179
+              ],
+              "printedPages": [
+                179
+              ]
+            },
+            "pdfPage": 179,
+            "printedPage": 179,
+            "example": "el estudiante explica el funcionamiento de los condensadores en un circuito eléctrico."
+          },
+          {
+            "id": "EXPLICA_MUNDO_FISICO_G1_04",
+            "text": "Describe cuantitativamente, en base a fuentes con respaldo científico, cómo las fuerzas producen movimiento por contacto o a distancia sobre un cuerpo y aplica estos conocimientos a situaciones cotidianas.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                179
+              ],
+              "printedPages": [
+                179
+              ]
+            },
+            "pdfPage": 179,
+            "printedPage": 179,
+            "example": "el estudiante describe a través de un modelo las fuerzas aplicadas al empujar una puerta o la atracción de un imán sobre un objeto metálico."
+          },
+          {
+            "id": "EXPLICA_MUNDO_FISICO_G1_05",
+            "text": "Explica, en base a fuentes con respaldo científico, que la distribución de la energía del Sol y la estructura y movimiento de la Tierra determinan el comportamiento de la atmósfera y aplica estos conocimientos a situaciones cotidianas.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                179
+              ],
+              "printedPages": [
+                179
+              ]
+            },
+            "pdfPage": 179,
+            "printedPage": 179,
+            "example": "el estudiante explica cómo la intensidad de la radiación solar sobre la Tierra, cambia a lo largo del año generando diferentes climas."
+          },
+          {
+            "id": "EXPLICA_MUNDO_FISICO_G1_06",
+            "text": "Justifica, en base a fuentes con respaldo científico, que la biosfera es un sistema donde fluye materia y energía que es aprovechada por los seres vivos y aplica estos conocimientos a situaciones cotidianas.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                180
+              ],
+              "printedPages": [
+                180
+              ]
+            },
+            "pdfPage": 180,
+            "printedPage": 180
+          },
+          {
+            "id": "EXPLICA_MUNDO_FISICO_G1_07",
+            "text": "Evalúa el impacto de las soluciones tecnológicas en la comprensión de los fenómenos.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                180
+              ],
+              "printedPages": [
+                180
+              ]
+            },
+            "pdfPage": 180,
+            "printedPage": 180,
+            "example": "el estudiante explica porque las antenas de televisión son necesarias para mejorar la calidad de la imagen y el sonido que se desplazan en forma de ondas electromagnéticas."
+          },
+          {
+            "id": "EXPLICA_MUNDO_FISICO_G1_08",
+            "text": "Da razones para defender su posición respecto a cuestiones socio científicas, teniendo en cuenta sus implicancias en la sociedad y el ambiente.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                180
+              ],
+              "printedPages": [
+                180
+              ]
+            },
+            "pdfPage": 180,
+            "printedPage": 180,
+            "example": "el estudiante defiende su posición respecto al consumo de bebidas azucaradas en envases de plástico."
+          }
+        ],
+        "2": [
+          {
+            "id": "EXPLICA_MUNDO_FISICO_G2_01",
+            "text": "Explica, en base a fuentes con respaldo científico, que la célula contiene estructuras formadas por proteínas y lípidos que cumplen funciones especializadas para su supervivencia o del organismo del que forma parte y aplica estos conocimientos a situaciones cotidianas.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                179
+              ],
+              "printedPages": [
+                179
+              ]
+            },
+            "pdfPage": 179,
+            "printedPage": 179
+          },
+          {
+            "id": "EXPLICA_MUNDO_FISICO_G2_02",
+            "text": "Explica, en base a fuentes con respaldo científico, el flujo de la materia y energía en los seres vivos. y aplica estos conocimientos a situaciones cotidianas.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                179
+              ],
+              "printedPages": [
+                179
+              ]
+            },
+            "pdfPage": 179,
+            "printedPage": 179,
+            "example": "el estudiante explica que la energía del Sol es usada para producir azúcar - fotosíntesis - y es transferida a la cadena trófica de los productores a los consumidores y degradadores."
+          },
+          {
+            "id": "EXPLICA_MUNDO_FISICO_G2_03",
+            "text": "Explica, en base a fuentes con respaldo científico, que la selección natural o artificial y la diversidad dentro de cada especie permite la evolución y el origen de nuevas especies y aplica estos conocimientos a situaciones cotidianas.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                179
+              ],
+              "printedPages": [
+                179
+              ]
+            },
+            "pdfPage": 179,
+            "printedPage": 179
+          },
+          {
+            "id": "EXPLICA_MUNDO_FISICO_G2_04",
+            "text": "Explica, en base a fuentes con respaldo científico, cómo las propiedades periódicas de los elementos se relacionan con el campo eléctrico al interior del átomo y aplica estos conocimientos a situaciones cotidianas.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                179
+              ],
+              "printedPages": [
+                179
+              ]
+            },
+            "pdfPage": 179,
+            "printedPage": 179
+          },
+          {
+            "id": "EXPLICA_MUNDO_FISICO_G2_05",
+            "text": "Describe, en base a fuentes con respaldo científico, cuantitativamente las relaciones entre energía mecánica y trabajo en sistemas físicos con disipación y aplica estos conocimientos a situaciones cotidianas.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                179
+              ],
+              "printedPages": [
+                179
+              ]
+            },
+            "pdfPage": 179,
+            "printedPage": 179
+          },
+          {
+            "id": "EXPLICA_MUNDO_FISICO_G2_06",
+            "text": "Explica, en base a fuentes con respaldo científico, cómo influyen los agentes que generan los fenómenos meteorológicos y aplica estos conocimientos a situaciones cotidianas.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                179
+              ],
+              "printedPages": [
+                179
+              ]
+            },
+            "pdfPage": 179,
+            "printedPage": 179
+          },
+          {
+            "id": "EXPLICA_MUNDO_FISICO_G2_07",
+            "text": "Explica las ideas que generaron los cambios paradigmáticos y sus efectos en el pensamiento humano.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                179,
+                180
+              ],
+              "printedPages": [
+                179,
+                180
+              ]
+            },
+            "pdfPage": 179,
+            "printedPage": 179,
+            "example": "el estudiante explica cuáles fueron las ideas y la tecnología que ayudaron a los científicos de la edad media a reconocer que la Tierra no era el centro del universo."
+          },
+          {
+            "id": "EXPLICA_MUNDO_FISICO_G2_08",
+            "text": "Presenta argumentos para defender su posición respecto a la influencia de un cambio paradigmático en el pensamiento humano, así como sobre cuestiones sociocientíficas y sus implicancias en la sociedad y el ambiente.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                180
+              ],
+              "printedPages": [
+                180
+              ]
+            },
+            "pdfPage": 180,
+            "printedPage": 180,
+            "example": "el estudiante defiende las razones por las que apoya o no la teoría de la evolución."
+          }
+        ],
+        "3": [
+          {
+            "id": "EXPLICA_MUNDO_FISICO_G3_01",
+            "text": "Explica, en base a fuentes con respaldo científico, la relación entre las propiedades periódicas de los elementos con el campo eléctrico al interior del átomo y aplica estos conocimientos a situaciones cotidianas.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                181
+              ],
+              "printedPages": [
+                181
+              ]
+            },
+            "pdfPage": 181,
+            "printedPage": 181
+          },
+          {
+            "id": "EXPLICA_MUNDO_FISICO_G3_02",
+            "text": "Describe, en base a fuentes con respaldo científico, cómo las fuerzas producen movimiento por contacto o a distancia sobre un cuerpo, representándolas a través de vectores y aplica estos conocimientos a situaciones cotidianas.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                181
+              ],
+              "printedPages": [
+                181
+              ]
+            },
+            "pdfPage": 181,
+            "printedPage": 181
+          },
+          {
+            "id": "EXPLICA_MUNDO_FISICO_G3_03",
+            "text": "Describe cuantitativamente, en base a fuentes con respaldo científico las relaciones entre energía mecánica y trabajo en sistemas físicos con disipación y aplica estos conocimientos a situaciones cotidianas.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                181
+              ],
+              "printedPages": [
+                181
+              ]
+            },
+            "pdfPage": 181,
+            "printedPage": 181,
+            "example": "el estudiante describe cómo la energía empleada para mover el motor de una grúa se convierte en trabajo y se disipa en forma de calor como resultado de la fricción."
+          },
+          {
+            "id": "EXPLICA_MUNDO_FISICO_G3_04",
+            "text": "Explica, en base a fuentes con respaldo científico, la relación de parentesco entre especies actuales y fósiles, en base a la morfología de ambas y la relación entre la evolución de las especies con los cambios ambientales ocurridos en el pasado y aplica estos conocimientos a situaciones cotidianas.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                181
+              ],
+              "printedPages": [
+                181
+              ]
+            },
+            "pdfPage": 181,
+            "printedPage": 181
+          },
+          {
+            "id": "EXPLICA_MUNDO_FISICO_G3_05",
+            "text": "Explica, en base a fuentes con respaldo científico, que los genes son porciones de ADN que transmiten caracteres de progenitores a descendientes y aplica estos conocimientos a situaciones cotidianas.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                181
+              ],
+              "printedPages": [
+                181
+              ]
+            },
+            "pdfPage": 181,
+            "printedPage": 181
+          },
+          {
+            "id": "EXPLICA_MUNDO_FISICO_G3_06",
+            "text": "Explica, en base a fuentes con respaldo científico, la relación entre la estructura de la Tierra y fenómenos observables como la gravedad, magnetismo, vulcanismo, energía geotérmica, movimientos convectivos, sismos y corrientes y aplica estos conocimientos a situaciones cotidianas.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                181,
+                182
+              ],
+              "printedPages": [
+                181,
+                182
+              ]
+            },
+            "pdfPage": 181,
+            "printedPage": 181
+          },
+          {
+            "id": "EXPLICA_MUNDO_FISICO_G3_07",
+            "text": "Explica cómo un evento paradigmático puede cambiar la cosmovisión de las personas, así como las cuestiones socio científicas pueden cambiar las formas de vida en la sociedad.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                182
+              ],
+              "printedPages": [
+                182
+              ]
+            },
+            "pdfPage": 182,
+            "printedPage": 182,
+            "example": "el estudiante explica que las enfermedades son ocasion adas por microorganismos y no por causas mágicas, y que pueden ser tratadas con ayuda de antibióticos."
+          },
+          {
+            "id": "EXPLICA_MUNDO_FISICO_G3_08",
+            "text": "Presenta argumentos para defender su posición respecto a hechos paradigmáticos y cuestiones sociocientíficas empleando evidencia científica y sus implicancias en la sociedad y el ambiente.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                182
+              ],
+              "printedPages": [
+                182
+              ]
+            },
+            "pdfPage": 182,
+            "printedPage": 182
+          }
+        ],
+        "4": [
+          {
+            "id": "EXPLICA_MUNDO_FISICO_G4_01",
+            "text": "Fundamenta, en base a fuentes con respaldo científico, que la estructura química de los ácidos nucleicos les permite ser replicados y albergar un código, aplica estos conocimientos a situaciones cotidianas.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                181
+              ],
+              "printedPages": [
+                181
+              ]
+            },
+            "pdfPage": 181,
+            "printedPage": 181
+          },
+          {
+            "id": "EXPLICA_MUNDO_FISICO_G4_02",
+            "text": "Fundamenta, en base a fuentes con respaldo científico, que los sistemas biológicos dependen de la estructura de la membrana celular y la producción de moléculas para conservar y defender la homeostasis del organismo.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                181
+              ],
+              "printedPages": [
+                181
+              ]
+            },
+            "pdfPage": 181,
+            "printedPage": 181
+          },
+          {
+            "id": "EXPLICA_MUNDO_FISICO_G4_03",
+            "text": "Explica, en base a fuentes con respaldo científico, la trayectoria que sigue un cuerpo según las fuerzas que actuaron sobre él, representándolas a través de vectores y usando funciones trigonométricas, aplica estos conocimientos a situaciones cotidianas.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                181
+              ],
+              "printedPages": [
+                181
+              ]
+            },
+            "pdfPage": 181,
+            "printedPage": 181
+          },
+          {
+            "id": "EXPLICA_MUNDO_FISICO_G4_04",
+            "text": "Fundamenta, en base a fuentes con respaldo científico, que los átomos se enlazan entre sí cuando transfieren o comparten electrones, liberando o absorbiendo energía y que la reactividad química de las sustancias (elementos, iones, grupos reactivos, radicales, etc.) depende de su distribución electrónica, aplica estos conocimientos a situaciones cotidianas.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                181
+              ],
+              "printedPages": [
+                181
+              ]
+            },
+            "pdfPage": 181,
+            "printedPage": 181
+          },
+          {
+            "id": "EXPLICA_MUNDO_FISICO_G4_05",
+            "text": "Explica, en base a fuentes con respaldo científico, que las propiedades físicas de los materiales (punto de fusión, dureza, elasticidad, etc.) están influenciadas por la estructura y distribución espacial de sus moléculas, aplica estos conocimientos a situaciones cotidianas.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                181
+              ],
+              "printedPages": [
+                181
+              ]
+            },
+            "pdfPage": 181,
+            "printedPage": 181
+          },
+          {
+            "id": "EXPLICA_MUNDO_FISICO_G4_06",
+            "text": "Explica, en base a fuentes con respaldo científico, que el metabolismo de los seres vivos y la descomposición de los cuerpos influencian la composición de la atmósfera, el suelo y océano, aplica estos conocimientos a situaciones cotidianas.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                181
+              ],
+              "printedPages": [
+                181
+              ]
+            },
+            "pdfPage": 181,
+            "printedPage": 181
+          },
+          {
+            "id": "EXPLICA_MUNDO_FISICO_G4_07",
+            "text": "Analiza cuestiones socio científicas en las que se pone en juego las intenciones de las demandas de la sociedad sobre el trabajo de los científicos y los efectos de sus aplicaciones tecnológicas en la sociedad y el ambiente.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                182
+              ],
+              "printedPages": [
+                182
+              ]
+            },
+            "pdfPage": 182,
+            "printedPage": 182,
+            "example": "el estudiante analiza las implicancias de la fabricación de nuevos medicamentos, considerando la satisfacción de una necesidad y la experimentación en seres humanos para su validación"
+          },
+          {
+            "id": "EXPLICA_MUNDO_FISICO_G4_08",
+            "text": "Fundamenta su posición ética empleando evidencia científica frente a hechos paradigmáticos y cuestiones sociocientíficas.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                182
+              ],
+              "printedPages": [
+                182
+              ]
+            },
+            "pdfPage": 182,
+            "printedPage": 182,
+            "example": "el estudiante fundamenta su posición con respecto a la introducción de los alimentos transgénicos en el país."
+          }
+        ],
+        "5": [
+          {
+            "id": "EXPLICA_MUNDO_FISICO_G5_01",
+            "text": "Explica, en base a fuentes con respaldo científico, que la universalidad del código genético permite la transferencia de genes entre especies, aplica estos conocimientos a situaciones cotidianas.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                183
+              ],
+              "printedPages": [
+                183
+              ]
+            },
+            "pdfPage": 183,
+            "printedPage": 183,
+            "example": "el gen codificante de la insulina humana ha sido transferida a bacterias para la producción de la hormona insulina."
+          },
+          {
+            "id": "EXPLICA_MUNDO_FISICO_G5_02",
+            "text": "Explica, en base a fuentes con respaldo científico, que la expresión de genes puede ser regulada en respuesta a estímulos externos, aplica estos conocimientos a situaciones cotidianas.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                183
+              ],
+              "printedPages": [
+                183
+              ]
+            },
+            "pdfPage": 183,
+            "printedPage": 183
+          },
+          {
+            "id": "EXPLICA_MUNDO_FISICO_G5_03",
+            "text": "Explica, en base a fuentes con respaldo científico, que la transcripción y traducción de los genes produce proteínas que cumplen funciones específicas debido a su estructura, aplica estos conocimientos a situaciones cotidianas.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                183
+              ],
+              "printedPages": [
+                183
+              ]
+            },
+            "pdfPage": 183,
+            "printedPage": 183
+          },
+          {
+            "id": "EXPLICA_MUNDO_FISICO_G5_04",
+            "text": "Explica, en base a fuentes con respaldo científico, que las reacciones químicas y bioquímicas se ven afectadas por catalizadores o condiciones del medio (pH, temperatura) y aplica estos conocimientos a situaciones cotidianas.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                183
+              ],
+              "printedPages": [
+                183
+              ]
+            },
+            "pdfPage": 183,
+            "printedPage": 183
+          },
+          {
+            "id": "EXPLICA_MUNDO_FISICO_G5_05",
+            "text": "Explica, en base a fuentes documentadas, que la estructura atómica o molecular determina el comportamiento de los materiales en fenómenos en los que interviene el calor, la electricidad, el magnetismo, y el electromagnetismo y aplica estos conocimientos a situaciones cotidianas.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                183
+              ],
+              "printedPages": [
+                183
+              ]
+            },
+            "pdfPage": 183,
+            "printedPage": 183
+          },
+          {
+            "id": "EXPLICA_MUNDO_FISICO_G5_06",
+            "text": "Explica, cuantitativa y cualitativamente, en base a fuentes documentadas que la energía electromagnética afecta a la materia en función de su longitud de onda (efecto fotoeléctrico, dualidad onda - partícula) y aplica estos conocimientos a situaciones cotidianas.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                183
+              ],
+              "printedPages": [
+                183
+              ]
+            },
+            "pdfPage": 183,
+            "printedPage": 183
+          },
+          {
+            "id": "EXPLICA_MUNDO_FISICO_G5_07",
+            "text": "Establece, en base a fuentes con respaldo científico, relaciones de parentesco evolutivo en base a evidencia de cambios en el ADN y aplica estos conocimientos a situaciones cotidianas.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                183
+              ],
+              "printedPages": [
+                183
+              ]
+            },
+            "pdfPage": 183,
+            "printedPage": 183,
+            "example": "el estudiante explica que los mamíferos proceden de los reptiles y que los reptiles y las aves proceden de un ancestro común, considerando su estructura genética."
+          },
+          {
+            "id": "EXPLICA_MUNDO_FISICO_G5_08",
+            "text": "Explica, en base a fuentes documentadas, que el Sol está compuesto principalmente de hidrógeno y helio, que son los elementos más abundantes del universo, mientras que otros átomos más pesados presentes en la Tierra fueron formados en otras estrellas y aplica estos conocimientos a situaciones cotidianas.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                183
+              ],
+              "printedPages": [
+                183
+              ]
+            },
+            "pdfPage": 183,
+            "printedPage": 183
+          },
+          {
+            "id": "EXPLICA_MUNDO_FISICO_G5_09",
+            "text": "Analiza las implicancias del conocimiento científico en la cosmovisión y de las tecnologías en la forma de vida de las personas desde diferentes puntos de vista.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                183
+              ],
+              "printedPages": [
+                183
+              ]
+            },
+            "pdfPage": 183,
+            "printedPage": 183,
+            "example": "el estudiante analiza la teoría de la evolución y explica el origen del ser humano como una secuencia de cambios en e species ancestrales, lo que se contrapone con el creacionismo."
+          },
+          {
+            "id": "EXPLICA_MUNDO_FISICO_G5_10",
+            "text": "Fundamenta una visión de sí mismo, del ser humano y del mundo frente a hechos paradigmáticos, empleando evidencia histórica.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                183
+              ],
+              "printedPages": [
+                183
+              ]
+            },
+            "pdfPage": 183,
+            "printedPage": 183
+          }
+        ]
       },
       "sourceRef": {
-        "document": "Programa Curricular de Educación Secundaria — MINEDU, 2016 (R.M. N.° 649-2016-MINEDU)",
+        "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
         "pdfPages": [
           177,
           178,
@@ -97,22 +1289,20 @@
           180,
           181,
           182,
-          183,
-          184,
-          185,
-          186,
-          187,
-          188,
-          189,
-          190,
-          191,
-          192,
-          193,
-          194
+          183
+        ],
+        "printedPages": [
+          177,
+          178,
+          179,
+          180,
+          181,
+          182,
+          183
         ]
       },
-      "verificationStatus": "label-extracted-pending-curricular-extraction",
-      "extractionNotes": "Nombre normalizado en primera pasada OCR; capacidades, estándares y desempeños pendientes de transcripción y cotejo visual."
+      "verificationStatus": "extracted-from-draft-pdf-text-layer-pending-final-rm649-audit",
+      "extractionNotes": "Extraído de capa de texto digital del Documento de trabajo (217 pp.). Observaciones de fuente: En p. 179 el encabezado de 2.º grado dice por error \"SEGUNDO GRADO DE PRIMARIA\"; corresponde a Secundaria."
     },
     {
       "id": "DISEÑA_SOLUCIONES_TECNOLOGICAS",
@@ -127,49 +1317,433 @@
         4,
         5
       ],
-      "capacities": [],
+      "capacities": [
+        {
+          "id": "DISEÑA_SOLUCIONES_TECNOLOGICAS_CAP_01",
+          "name": "Determina una alternativa de solución tecnológica",
+          "description": "al detectar un problema y propone alternativas de solución creativas basadas en conocimientos científico, tecnológico y prácticas locales, evaluando su pertinencia para seleccionar una de ellas.",
+          "sourceRef": {
+            "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+            "pdfPages": [
+              184
+            ],
+            "printedPages": [
+              184
+            ]
+          }
+        },
+        {
+          "id": "DISEÑA_SOLUCIONES_TECNOLOGICAS_CAP_02",
+          "name": "Diseña la alternativa de solución tecnológica",
+          "description": "es representar de manera gráfica o esquemática la estructur a y funcionamiento de la solución tecnológica (especificaciones de diseño), usando conocimiento científico, tecnológico y prácticas locales, teniendo en cuenta los requerimientos del problema y los recursos disponibles.",
+          "sourceRef": {
+            "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+            "pdfPages": [
+              184
+            ],
+            "printedPages": [
+              184
+            ]
+          }
+        },
+        {
+          "id": "DISEÑA_SOLUCIONES_TECNOLOGICAS_CAP_03",
+          "name": "Implementa la alternativa de solución tecnológica",
+          "description": "es llevar a cabo la alternativa de solución, verificando y poniendo a prueba el cumplimiento de las especificaciones de diseño y el funcionamiento de sus partes o etapas.",
+          "sourceRef": {
+            "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+            "pdfPages": [
+              184
+            ],
+            "printedPages": [
+              184
+            ]
+          }
+        },
+        {
+          "id": "DISEÑA_SOLUCIONES_TECNOLOGICAS_CAP_04",
+          "name": "Evalúa y comunica el funcionamiento de su alternativa de solución tecnológica",
+          "description": "es determinar qué tan bien la solución tecnológica logró responder a los requerimientos del problema, comunicar su funcionamiento y analizar sus posibles impactos, en el ambiente y la sociedad, tanto en su proceso de elaboración como de uso.",
+          "sourceRef": {
+            "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+            "pdfPages": [
+              184
+            ],
+            "printedPages": [
+              184
+            ]
+          }
+        }
+      ],
       "standardsByCycle": {
-        "VI": null,
-        "VII": null
+        "VI": {
+          "description": "Diseña y construye soluciones tecnológicas al delimitar el alcance del problema tecnológico y las causas que lo generan, y proponer alternativas de solución en base a conocimientos científicos. Representa la alternativa de solución, a través de esquemas o dibujos incluyendo sus partes o etapas. Establece características de forma, estructura, función y explica el procedimiento, los recursos para implementarlas, así como las herramientas y materiales seleccionados, verifica el funcionamiento de la solución tecnológica, considerando los requerimientos, detecta error en la selección de materiales, imprecisiones en las dimensiones, procedimientos y realiza ajustes. Explica el procedimiento, conocimiento científico aplicado, así como las dificultades en el diseño e implementación, evalúa el alcance de su funcionamiento a través de pruebas considerando los requerimientos establecidos y propone mejoras. Infiere impactos de la solución tecnológica.",
+          "sourceRef": {
+            "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+            "pdfPages": [
+              185
+            ],
+            "printedPages": [
+              185
+            ]
+          },
+          "verificationStatus": "extracted-from-pdf-text-layer-draft-documento-de-trabajo"
+        },
+        "VII": {
+          "description": "Diseña y construye soluciones tecnológicas al justificar el alcance del problema tecnológico, determinar la interrelación de los factores involucrados en él y justificar su alternativa de solución en base a conocimientos científicos. Representa la alternativa de solución a través de esquemas o dibujos estructurados a escala, con vistas y perspectivas, incluyendo sus partes o etapas. Establece características de forma, estructura, función y explica el procedimiento, los recursos para implementarlas, así como las herramientas y materiales seleccionados. Verifica el funcionamiento de la solución tecnológica considerando los requerimientos, detecta error en la selección de materiales, imprecisiones en las dimensiones y procedimientos y realiza ajustes o rediseña su alternativa de solución. Explica el conocimiento científico y el procedimiento aplicado, así como las dificultades del diseño y la implementación, evalúa su funcionamiento, la eficiencia y propone estrategias para mejorarlo. Infiere impactos de la solución tecnológica y elabora estrategias para reducir los posibles efectos negativos.",
+          "sourceRef": {
+            "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+            "pdfPages": [
+              185
+            ],
+            "printedPages": [
+              185
+            ]
+          },
+          "verificationStatus": "extracted-from-pdf-text-layer-draft-documento-de-trabajo"
+        }
       },
       "performancesByGrade": {
-        "1": null,
-        "2": null,
-        "3": null,
-        "4": null,
-        "5": null
+        "1": [
+          {
+            "id": "DISEÑA_SOLUCIONES_TECNOLOGICAS_G1_01",
+            "text": "Determina el alcance del problema tecnológico, y las causas que lo generan, así como su alternativa de solución en base a conocimientos científicos o prácticas locales, los requerimientos que debe cumplir y los recursos disponibles para construirlo.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                186
+              ],
+              "printedPages": [
+                186
+              ]
+            },
+            "pdfPage": 186,
+            "printedPage": 186
+          },
+          {
+            "id": "DISEÑA_SOLUCIONES_TECNOLOGICAS_G1_02",
+            "text": "Representa gráficamente su alternativa de solución con dibujos estructurados y textos, describiendo sus partes o etapas, la secuencia de pasos y características de forma, estructura y función de la misma. Justifica la selección de los materiales por sus características físicas y químicas, y herramientas por su funcionamiento, incluye los recursos a utilizar, posibles costos y establece un cronograma de trabajo.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                186
+              ],
+              "printedPages": [
+                186
+              ]
+            },
+            "pdfPage": 186,
+            "printedPage": 186
+          },
+          {
+            "id": "DISEÑA_SOLUCIONES_TECNOLOGICAS_G1_03",
+            "text": "Lleva a cabo su alternativa de solución, manipulando los materiales, instrumentos y herramientas según sus funciones, considerando los requerimientos establecidos, y normas de seguridad. Usa unidades medida convencionales y verifica el funcionamiento de cada parte o etapa de la solución tecnológica, detecta imprecisiones en las dimensiones, procedimientos, error en la selección de materiales y realiza ajustes o cambios necesarios.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                186
+              ],
+              "printedPages": [
+                186
+              ]
+            },
+            "pdfPage": 186,
+            "printedPage": 186
+          },
+          {
+            "id": "DISEÑA_SOLUCIONES_TECNOLOGICAS_G1_04",
+            "text": "Explica cómo construyó su solución tecnológica, el conocimiento científico o las prácticas locales aplicados, las dificultades en el diseño y proceso de implementación, y las mejoras realizadas para el funcionamiento de su alternativa de solución. Explica los efectos de la transformación de los materiales utilizados e infiere los efectos de la aplicación de la solución tecnológica en el ambiente.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                186
+              ],
+              "printedPages": [
+                186
+              ]
+            },
+            "pdfPage": 186,
+            "printedPage": 186
+          }
+        ],
+        "2": [
+          {
+            "id": "DISEÑA_SOLUCIONES_TECNOLOGICAS_G2_01",
+            "text": "Determina el alcance del problema tecnológico, y las causas que lo generan, así como su alternativa de solución en base a conocimientos científicos o prácticas locales, los requerimientos que debe cumplir y los recursos disponibles para construirlo. Explica los beneficios directos e indirectos de la solución tecnológica usando información confiable.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                186
+              ],
+              "printedPages": [
+                186
+              ]
+            },
+            "pdfPage": 186,
+            "printedPage": 186
+          },
+          {
+            "id": "DISEÑA_SOLUCIONES_TECNOLOGICAS_G2_02",
+            "text": "Representa gráficamente su alternativa de solución con dibujos estructurados y textos, describiendo sus partes o etapas, la secuencia de pasos y características de forma, estructura y función de la misma. Justifica la selección de los materiales por sus características físicas y químicas, y herramientas por su funcionamiento, incluye los recursos a utilizar, posibles costos y establece un cronograma de trabajo.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                186
+              ],
+              "printedPages": [
+                186
+              ]
+            },
+            "pdfPage": 186,
+            "printedPage": 186
+          },
+          {
+            "id": "DISEÑA_SOLUCIONES_TECNOLOGICAS_G2_03",
+            "text": "Lleva a cabo su alternativa de solución, manipulando los materiales, instrumentos y herramientas según sus funciones, considerando los requerimientos establecidos, y normas de seguridad. Usa unidades medida convencionales y verifica el funcionamiento de cada parte o etapa de la solución tecnológica, detecta imprecisiones en las dimensiones, procedimiento s, error en la selección de materiales y realiza ajustes o cambios necesarios.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                186
+              ],
+              "printedPages": [
+                186
+              ]
+            },
+            "pdfPage": 186,
+            "printedPage": 186
+          },
+          {
+            "id": "DISEÑA_SOLUCIONES_TECNOLOGICAS_G2_04",
+            "text": "Explica cómo construyó su solución tecnológica, el conocimiento científico o las prácticas locales aplicados, las dificultades en el diseño y proceso de implementación, y las mejoras realizadas para el funcionamiento de su alternativa de solución. Explica los efectos de la transformación de los materiales utilizados e infiere los efectos de la aplicación de la solución tecnológica en el ambiente.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                186
+              ],
+              "printedPages": [
+                186
+              ]
+            },
+            "pdfPage": 186,
+            "printedPage": 186
+          }
+        ],
+        "3": [
+          {
+            "id": "DISEÑA_SOLUCIONES_TECNOLOGICAS_G3_01",
+            "text": "Fundamenta el problema tecnológico, identifica sus causas, así como su alternativa de solución en base a conocimientos científicos o prácticas locales, los requerimientos que debe cumplir y los recursos disponibles para construirlo. Explica los posibles beneficios directos e indirectos usando información confiable.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                187
+              ],
+              "printedPages": [
+                187
+              ]
+            },
+            "pdfPage": 187,
+            "printedPage": 187
+          },
+          {
+            "id": "DISEÑA_SOLUCIONES_TECNOLOGICAS_G3_02",
+            "text": "Representa gráficamente su alternativa de solución con dibujos estructurados y textos, describiendo sus partes o etapas, la secuencia de pasos y características de forma, estructura, función y propone maneras de probar el funcionamiento de la solución tecnológica. En base a fuentes de información confiable, justifica la selección de los materiales por sus características físicas y químicas y herramientas por su funcionamiento, incluye los recursos a utilizar, posibles costos y establece un cronograma de trabajo.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                187
+              ],
+              "printedPages": [
+                187
+              ]
+            },
+            "pdfPage": 187,
+            "printedPage": 187
+          },
+          {
+            "id": "DISEÑA_SOLUCIONES_TECNOLOGICAS_G3_03",
+            "text": "Lleva a cabo su alternativa de solución, manipulando los materiales, instrumentos y herramientas según sus funciones con cierto grado de precisión, considerando los requerimientos establecidos y normas de seguridad. Usa unidades de medida convencionales y verifica el rango de funcionamiento de cada parte o etapa de la solución tecnológica, detecta imprecisiones en las dimensiones, procedimientos, error en la selección de materiales y realiza ajustes o cambios necesarios.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                187
+              ],
+              "printedPages": [
+                187
+              ]
+            },
+            "pdfPage": 187,
+            "printedPage": 187
+          },
+          {
+            "id": "DISEÑA_SOLUCIONES_TECNOLOGICAS_G3_04",
+            "text": "Realiza pruebas repetitivas para verificar el rango de funcionamiento de la solución tecnológica y menciona las variables que influyen en su funcionamiento, explica cómo construyó su solución tecnológica, el conocimiento científico o las prácticas locales aplicadas, las dificultades en el diseño y en el proceso de implementación, fundamenta las mejoras realizadas y explica los efectos de la transformación de los materiales utilizados, así como de la aplicación de la solución tecnológica en el ámbito social y ambiental.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                187,
+                188
+              ],
+              "printedPages": [
+                187,
+                188
+              ]
+            },
+            "pdfPage": 187,
+            "printedPage": 187
+          }
+        ],
+        "4": [
+          {
+            "id": "DISEÑA_SOLUCIONES_TECNOLOGICAS_G4_01",
+            "text": "Fundamenta e l problema tecnológico, identifica sus causas, así como su alternativa de solución en base a conocimientos científicos o prácticas locales, los requerimientos que debe cumplir y los recursos disponibles para construirlo. Explica los posibles beneficios directos e indirectos usando información confiable.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                187
+              ],
+              "printedPages": [
+                187
+              ]
+            },
+            "pdfPage": 187,
+            "printedPage": 187
+          },
+          {
+            "id": "DISEÑA_SOLUCIONES_TECNOLOGICAS_G4_02",
+            "text": "Representa su alternativa de solución a escala, incluyendo vistas y perspectivas o diagramas de flujo, describe sus partes o etapas, la secuencia de pasos, selecciona materiales por sus propiedades físicas y químicas y herramientas por su funcionamiento. En base a fuentes de información confiable, establece características de forma, estructura y función de la alternativa de solución, estima la incertidumbre en sus mediciones y propone maneras de probar su funcionamiento, incluye los recursos a utilizar, los posibles costos y establece un cronograma de trabajo.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                187
+              ],
+              "printedPages": [
+                187
+              ]
+            },
+            "pdfPage": 187,
+            "printedPage": 187
+          },
+          {
+            "id": "DISEÑA_SOLUCIONES_TECNOLOGICAS_G4_03",
+            "text": "Lleva a cabo su alternativa de solución, manipulando los materiales, instrumentos y herramientas según sus funciones con cierto grado de precisión, considerando los requerimientos establecidos y normas de seguridad. Usa unidades de medida convencionales y verifica el rango de funcionamiento de cada parte o etapa de la solución tecnológica, detecta imprecisiones en las dimensiones, procedimientos, error en la selección de materiales y realiza ajustes o cambios necesarios.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                187
+              ],
+              "printedPages": [
+                187
+              ]
+            },
+            "pdfPage": 187,
+            "printedPage": 187
+          },
+          {
+            "id": "DISEÑA_SOLUCIONES_TECNOLOGICAS_G4_04",
+            "text": "Realiza pruebas repetitivas para verificar el rango de funcionamiento de la solución tecnológica y menciona las variables que influyen en su funcionamiento, explica cómo la construyó, el conocimiento científico o las prácticas locales aplicadas, las dificultades en el diseño y en el proceso de implementación, fundamenta las mejoras realizadas y explica los efectos de la transformación de los materiales utilizados e infiere los efectos de la aplicación de la solución tecnológica en el ámbito social, ambiental y ético, propone estrategias para reducir posibles impactos y propone un plan de mejora para incrementar su eficiencia.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                187,
+                188
+              ],
+              "printedPages": [
+                187,
+                188
+              ]
+            },
+            "pdfPage": 187,
+            "printedPage": 187
+          }
+        ],
+        "5": [
+          {
+            "id": "DISEÑA_SOLUCIONES_TECNOLOGICAS_G5_01",
+            "text": "Explica el alcance del problema tecnológico identificado, determina la interrelación de los factores involucrados en el problema, justifica su alternativa de solución en base a conocimientos científicos, los requerimientos que debe cumplir y los posibles beneficios directos e indirectos, en comparación con soluciones tecnológicas similares.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                189
+              ],
+              "printedPages": [
+                189
+              ]
+            },
+            "pdfPage": 189,
+            "printedPage": 189
+          },
+          {
+            "id": "DISEÑA_SOLUCIONES_TECNOLOGICAS_G5_02",
+            "text": "Representa gráficamente su alternativa de solución a escala, incluyendo vistas y perspectivas o diagramas de flujo, describe sus partes o etapas, la secuencia de pasos, selecciona materiales por sus propiedades físicas y químicas y herramientas por su funcionamiento. En base a fuentes de información confiable, establece características de forma, estructura y función de la alternativa de solución, estima la incertidumbre en sus mediciones y propone maneras de probar su funcionamiento, incluye los recursos a utilizar, los posibles costos y establece un cronograma de trabajo.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                189
+              ],
+              "printedPages": [
+                189
+              ]
+            },
+            "pdfPage": 189,
+            "printedPage": 189
+          },
+          {
+            "id": "DISEÑA_SOLUCIONES_TECNOLOGICAS_G5_03",
+            "text": "Lleva a cabo su alternativa de solución, manipulando los materiales, instrumentos y herramientas según sus funciones con cierto grado de precisión, considerando los requerimientos establecidos y normas de seguridad. Usa un idades de medida convencionales y verifica el rango de funcionamiento de cada parte o etapa de la solución tecnológica, detecta imprecisiones en las dimensiones, procedimientos, error en la selección de materiales y realiza ajustes o cambios necesarios. Elabora estrategias para medir la eficiencia y confiabilidad.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                189
+              ],
+              "printedPages": [
+                189
+              ]
+            },
+            "pdfPage": 189,
+            "printedPage": 189
+          },
+          {
+            "id": "DISEÑA_SOLUCIONES_TECNOLOGICAS_G5_04",
+            "text": "Realiza pruebas repetitivas para verificar el rango de funcionamiento de la solución tecnológica y menciona las variables que influyen en su funcionamiento, explica cómo la construyó, el conoci miento científico o las prácticas locales aplicadas, las dificultades en el diseño y en el proceso de implementación, fundamenta las mejoras realizadas y explica los efectos de la transformación de los materiales utilizados e infiere los efectos de la aplicación de la solución tecnológica en el ámbito social, ambiental y ético, propone estrategias para reducir posibles impactos y propone un plan de mejora para incrementar su eficiencia.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                189
+              ],
+              "printedPages": [
+                189
+              ]
+            },
+            "pdfPage": 189,
+            "printedPage": 189
+          }
+        ]
       },
       "sourceRef": {
-        "document": "Programa Curricular de Educación Secundaria — MINEDU, 2016 (R.M. N.° 649-2016-MINEDU)",
+        "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
         "pdfPages": [
-          177,
-          178,
-          179,
-          180,
-          181,
-          182,
-          183,
           184,
           185,
           186,
           187,
           188,
-          189,
-          190,
-          191,
-          192,
-          193,
-          194
+          189
+        ],
+        "printedPages": [
+          184,
+          185,
+          186,
+          187,
+          188,
+          189
         ]
       },
-      "verificationStatus": "label-extracted-pending-curricular-extraction",
-      "extractionNotes": "Nombre normalizado en primera pasada OCR; capacidades, estándares y desempeños pendientes de transcripción y cotejo visual."
+      "verificationStatus": "extracted-from-draft-pdf-text-layer-pending-final-rm649-audit",
+      "extractionNotes": "Extraído de capa de texto digital del Documento de trabajo (217 pp.)."
     }
   ],
   "auditNotes": [
-    "Primera pasada OCR.",
-    "Capacidades, estándares y desempeños pendientes de extracción y cotejo visual.",
-    "Este archivo conserva las competencias identificadas, pero capacidades, estándares y desempeños permanecen pendientes.",
-    "No usar como catálogo completo ni habilitar generación documental curricular con estos registros hasta completar la extracción y auditoría visual."
+    "Extraído directamente de la capa de texto digital del PDF adjunto (Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)), páginas 168–189.",
+    "El PDF fuente corresponde a la versión \"Documento de trabajo\" (217 pp., marca de agua vectorial); mantiene pending-visual-audit respecto al PDF final escaneado R.M. N.° 649-2016-MINEDU (259 pp.)."
   ]
 }

@@ -2866,7 +2866,7 @@ function esSolicitudSecundaria(body: unknown): boolean {
   return nivel === 'secundaria' || Boolean(raw.seleccionCurricularSecundaria);
 }
 
-function normalizarResultadoSecundaria(
+export function normalizarResultadoSecundaria(
   parsed: unknown,
   input: SecundariaPlanningInputV1,
   base: DocumentoCurricularCNEB
@@ -2898,6 +2898,48 @@ function normalizarResultadoSecundaria(
     return base;
   }
 
+  // Bloquear vacíos o invención de contenido normativo oficial en competencias incompletas (p. ej. Educación Religiosa — ONDEC)
+  const rawPropositos = safeArr(p.propositosAprendizaje, base.propositosAprendizaje);
+  const propositosAprendizaje = base.propositosAprendizaje.map((baseItem, idx) => {
+    const selComp = input.seleccionCurricularSecundaria.competencies[idx];
+    const candidate = rawPropositos[idx] && typeof rawPropositos[idx] === 'object'
+      ? (rawPropositos[idx] as unknown as Record<string, unknown>)
+      : {};
+    const capsValidas = Array.isArray(candidate.capacidades)
+      ? candidate.capacidades.filter((x): x is string => typeof x === 'string' && x.trim().length > 0).map((x) => x.trim())
+      : [];
+    const desValidas = Array.isArray(candidate.desempenosPrecisados)
+      ? candidate.desempenosPrecisados.filter((x): x is string => typeof x === 'string' && x.trim().length > 0).map((x) => x.trim())
+      : [];
+    const critValidas = Array.isArray(candidate.criteriosEvaluacion)
+      ? candidate.criteriosEvaluacion.filter((x): x is string => typeof x === 'string' && x.trim().length > 0).map((x) => x.trim())
+      : [];
+
+    const missingCaps = !selComp || selComp.capacities.length === 0;
+    const missingStd = !selComp || !selComp.standardText;
+    const missingPerfs = !selComp || selComp.performances.length === 0;
+
+    return {
+      competencia: baseItem.competencia,
+      capacidades: missingCaps
+        ? baseItem.capacidades
+        : capsValidas.length > 0
+          ? capsValidas
+          : baseItem.capacidades,
+      estandarCiclo: missingStd
+        ? baseItem.estandarCiclo
+        : safeStr(candidate.estandarCiclo, baseItem.estandarCiclo),
+      desempenosPrecisados: missingPerfs
+        ? baseItem.desempenosPrecisados
+        : desValidas.length > 0
+          ? desValidas
+          : baseItem.desempenosPrecisados,
+      criteriosEvaluacion: critValidas.length > 0 ? critValidas : baseItem.criteriosEvaluacion,
+      evidenciaAprendizaje: safeStr(candidate.evidenciaAprendizaje, baseItem.evidenciaAprendizaje),
+      instrumentoEvaluacion: safeStr(candidate.instrumentoEvaluacion, baseItem.instrumentoEvaluacion),
+    };
+  });
+
   return {
     ...base,
     tituloDocumento: safeStr(p.tituloDocumento, base.tituloDocumento),
@@ -2926,7 +2968,7 @@ function normalizarResultadoSecundaria(
       retoPedagogico: safeStr(sitRaw.retoPedagogico, base.situacionSignificativa.retoPedagogico),
       productoIntegrador: safeStr(sitRaw.productoIntegrador, base.situacionSignificativa.productoIntegrador),
     },
-    propositosAprendizaje: safeArr(p.propositosAprendizaje, base.propositosAprendizaje),
+    propositosAprendizaje,
     competenciasTransversales: safeArr(p.competenciasTransversales, base.competenciasTransversales),
     enfoquesTransversales: safeArr(p.enfoquesTransversales, base.enfoquesTransversales),
     secuenciaDidactica: safeArr(p.secuenciaDidactica, base.secuenciaDidactica),

@@ -1,93 +1,182 @@
 {
-  "document": "Programa Curricular de Educación Secundaria — MINEDU, 2016 (R.M. N.° 649-2016-MINEDU)",
-  "physicalPageCount": 259,
+  "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+  "physicalPageCount": 217,
+  "alternateOfficialScannedPdf": {
+    "document": "Programa Curricular de Educación Secundaria — MINEDU, 2016 (R.M. N.° 649-2016-MINEDU)",
+    "file": "programa-curricular-educacion-secundaria_3f4443dd.pdf",
+    "physicalPageCount": 259,
+    "verifiedSummaryPages": [
+      2,
+      3,
+      29,
+      30
+    ]
+  },
   "areas": [
     {
       "areaId": "desarrollo-personal-ciudadania-y-civica",
-      "section": "6.1",
+      "section": "2.1",
       "pdfPages": [
-        31,
-        42
+        7,
+        20
+      ],
+      "printedPages": [
+        7,
+        20
       ]
     },
     {
       "areaId": "ciencias-sociales",
-      "section": "6.2",
+      "section": "2.2",
       "pdfPages": [
-        43,
-        60
+        21,
+        39
+      ],
+      "printedPages": [
+        21,
+        39
       ]
     },
     {
       "areaId": "educacion-fisica",
-      "section": "6.3",
+      "section": "2.3",
       "pdfPages": [
-        61,
-        77
+        40,
+        56
+      ],
+      "printedPages": [
+        40,
+        56
       ]
     },
     {
       "areaId": "arte-y-cultura",
-      "section": "6.4",
+      "section": "2.4",
       "pdfPages": [
-        78,
-        89
+        57,
+        72
+      ],
+      "printedPages": [
+        57,
+        72
       ]
     },
     {
       "areaId": "comunicacion",
-      "section": "6.5",
+      "section": "2.5",
       "pdfPages": [
-        90,
-        108
+        73,
+        94
+      ],
+      "printedPages": [
+        73,
+        94
       ]
     },
     {
       "areaId": "castellano-como-segunda-lengua",
-      "section": "6.6",
+      "section": "2.6",
       "pdfPages": [
-        109,
-        127
+        95,
+        113
+      ],
+      "printedPages": [
+        95,
+        113
       ]
     },
     {
       "areaId": "ingles-como-lengua-extranjera",
-      "section": "6.7",
+      "section": "2.7",
       "pdfPages": [
-        128,
-        146
+        114,
+        136
+      ],
+      "printedPages": [
+        114,
+        136
       ]
     },
     {
       "areaId": "matematica",
-      "section": "6.8",
+      "section": "2.8",
       "pdfPages": [
-        147,
-        176
+        137,
+        167
+      ],
+      "printedPages": [
+        137,
+        167
       ]
     },
     {
       "areaId": "ciencia-y-tecnologia",
-      "section": "6.9",
+      "section": "2.9",
       "pdfPages": [
-        177,
-        194
+        168,
+        189
+      ],
+      "printedPages": [
+        168,
+        189
       ]
     },
     {
       "areaId": "educacion-para-el-trabajo",
-      "section": "6.10",
+      "section": "2.10",
       "pdfPages": [
-        195,
-        201
+        190,
+        199
+      ],
+      "printedPages": [
+        190,
+        199
       ]
     },
     {
       "areaId": "educacion-religiosa",
       "section": "6.11",
+      "sourceDocument": "Programa Curricular de Educación Secundaria — MINEDU, 2016 (R.M. N.° 649-2016-MINEDU, 259 pp., programa-curricular-educacion-secundaria_3f4443dd.pdf)",
       "pdfPages": [
         202,
         213
+      ],
+      "printedPages": [
+        202,
+        213
+      ],
+      "draftPdfPlaceholderPages": [
+        200
+      ],
+      "competencyPageMap": [
+        {
+          "id": "CONSTRUYE_IDENTIDAD_PERSONA_HUMANA",
+          "capacitiesPages": [
+            204
+          ],
+          "standardsPages": [
+            205
+          ],
+          "performancesPages": [
+            206,
+            207,
+            208
+          ]
+        },
+        {
+          "id": "ASUME_EXPERIENCIA_ENCUENTRO_DIOS",
+          "capacitiesPages": [
+            209
+          ],
+          "standardsPages": [
+            210
+          ],
+          "performancesPages": [
+            211,
+            212,
+            213
+          ]
+        }
       ]
     }
   ],
@@ -95,17 +184,25 @@
     {
       "id": "SE_DESENVUELVE_ENTORNOS_VIRTUALES_TIC",
       "pdfPages": [
-        214,
-        219
+        205,
+        208
+      ],
+      "printedPages": [
+        205,
+        208
       ]
     },
     {
       "id": "GESTIONA_APRENDIZAJE_AUTONOMA",
       "pdfPages": [
-        220,
-        226
+        213,
+        217
+      ],
+      "printedPages": [
+        213,
+        217
       ]
     }
   ],
-  "note": "Rangos físicos preliminares obtenidos por OCR; no equivalen a páginas impresas MINEDU. Cotejo visual pendiente."
+  "note": "En el PDF digital Documento de trabajo (217 pp.), la numeración impresa coincide 1:1 con la página física en pp. 2–217. Para Educación Religiosa, la p. 200 del borrador fue sustituida por la sección 6.11 del PDF oficial escaneado R.M. N.° 649-2016-MINEDU (259 pp.), donde las páginas físicas e impresas también coinciden 1:1 en pp. 202–213 (y VII. Competencias Transversales inicia en p. 214)."
 }

@@ -2,13 +2,17 @@
   "catalogId": "CNEB-SECUNDARIA",
   "areaId": "comunicacion",
   "areaName": "Comunicación",
-  "sourceSection": "6.5",
-  "status": "partial-extraction-not-production-ready",
+  "sourceSection": "2.5",
+  "status": "extracted-from-draft-documento-de-trabajo-pending-rm649-final-audit",
   "sourceRef": {
-    "document": "Programa Curricular de Educación Secundaria — MINEDU, 2016 (R.M. N.° 649-2016-MINEDU)",
+    "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
     "pdfPages": [
-      90,
-      108
+      73,
+      94
+    ],
+    "printedPages": [
+      73,
+      94
     ]
   },
   "competencies": [
@@ -16,7 +20,7 @@
       "id": "SE_COMUNICA_ORALMENTE",
       "areaId": "comunicacion",
       "areaName": "Comunicación",
-      "name": "Se comunica oralmente",
+      "name": "Se comunica oralmente en lengua materna",
       "cycle": null,
       "grades": [
         1,
@@ -25,50 +29,844 @@
         4,
         5
       ],
-      "capacities": [],
+      "capacities": [
+        {
+          "id": "SE_COMUNICA_ORALMENTE_CAP_01",
+          "name": "Obtiene información del texto oral",
+          "description": "El estudiante recupera y extrae información explícita expresada por los interlocutores.",
+          "sourceRef": {
+            "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+            "pdfPages": [
+              88
+            ],
+            "printedPages": [
+              88
+            ]
+          }
+        },
+        {
+          "id": "SE_COMUNICA_ORALMENTE_CAP_02",
+          "name": "Infiere e interpreta información del texto oral",
+          "description": "El estudiante construye el sentido del texto. Para ello, infiere estableciendo diversas relaciones entre la información explícita e implícita con el fin de deducir nueva información y completar los vacíos del texto oral. A partir de estas inferencias, el estudiante interpreta integrando la información explícita e implícita, los recursos verbales, no verbales y paraverbales para construir el sentido global y profundo del texto oral, y explicar el propósito, el uso estético del lenguaje, las intenciones e ideologías de los interlocutores, así como su relación con el contexto sociocultural.",
+          "sourceRef": {
+            "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+            "pdfPages": [
+              88
+            ],
+            "printedPages": [
+              88
+            ]
+          }
+        },
+        {
+          "id": "SE_COMUNICA_ORALMENTE_CAP_03",
+          "name": "Adecúa, organiza y desarrolla las ideas de forma coherente y cohesionada",
+          "description": "El estudiante expresa sus ideas adaptándose al propósito, destinatario, características del tipo de texto, género discursivo y registro, considerando las normas y modos de cortesía, así como los contextos socioculturales que enmarcan la comunicación. Asimismo, expresa las ideas en torno a un tema de forma lógica, relacionándolas mediante diversos recursos cohesivos para construir el sentido de distintos tipos de textos y géneros discursivos.",
+          "sourceRef": {
+            "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+            "pdfPages": [
+              88
+            ],
+            "printedPages": [
+              88
+            ]
+          }
+        },
+        {
+          "id": "SE_COMUNICA_ORALMENTE_CAP_04",
+          "name": "Utiliza recursos no verbales y paraverbales de forma estratégica",
+          "description": "El estudiante emplea variados recursos no verbales (como gestos o movimientos corporales) o paraverbales (como el tono de la voz o silencios) según la situación comunicativa para enfatizar o matizar significados y producir determinados efectos en los interlocutores.",
+          "sourceRef": {
+            "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+            "pdfPages": [
+              88
+            ],
+            "printedPages": [
+              88
+            ]
+          }
+        },
+        {
+          "id": "SE_COMUNICA_ORALMENTE_CAP_05",
+          "name": "Interactúa estratégicamente con distintos interlocutores",
+          "description": "El estudiante intercambia los roles de hablante y oyente alternada y dinámicamente, participando de forma pertinente, oportuna y relevante para lograr su propósito comunicativo.",
+          "sourceRef": {
+            "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+            "pdfPages": [
+              88
+            ],
+            "printedPages": [
+              88
+            ]
+          }
+        },
+        {
+          "id": "SE_COMUNICA_ORALMENTE_CAP_06",
+          "name": "Reflexiona y evalúa la forma, el contenido y contexto del texto oral",
+          "description": "Los procesos de reflexión y evaluación están relacionados porque ambos suponen que el estudiante se distancie de los textos orales en los que participa. Para ello, reflexiona como oyente y hablante, que supone distanciarse de los textos orales en que participa de forma presencial o a través de medios audiovisuales, comparando y contrastando aspectos formales y de contenido, con la experiencia, el contexto, el conocimiento formal y diversas fuentes de información. Asimismo, evalúa, que implica analizar y valorar los textos orales producidos para construir una opinión personal o un juicio crítico sobre sus aspectos formales, contenidos e ideologías, y su relación con el contexto sociocultural, considerando los efectos que producen en los interlocutores.",
+          "sourceRef": {
+            "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+            "pdfPages": [
+              88
+            ],
+            "printedPages": [
+              88
+            ]
+          }
+        }
+      ],
       "standardsByCycle": {
-        "VI": null,
-        "VII": null
+        "VI": {
+          "description": "Se comunica oralmente mediante diversos tipos de t extos; infiere el tema, propósito, hechos y conclusiones a partir de información explícita e implícita, e interpreta la intención del interlocutor en discursos que contienen ironías y sesgos. Organiza y desarrolla sus ideas en torno a un tema y las relaciona mediante el uso de diversos conectores y referentes, así como de un vocabulario variado y pertinente. Enfatiza significados mediante el uso de recursos no verbales y paraverbales. Reflexiona sobre el texto y evalúa su fiabilidad de acuerdo a sus conocimientos y al contexto sociocultural. Se expresa adecuándose a situaciones comunicativas formales e informales. En un intercambio, hace preguntas y utiliza las respuestas escuchadas para desarrollar sus ideas, y sus contribuciones tomando en cuenta los puntos de vista de otros.",
+          "sourceRef": {
+            "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+            "pdfPages": [
+              89
+            ],
+            "printedPages": [
+              89
+            ]
+          },
+          "verificationStatus": "extracted-from-pdf-text-layer-draft-documento-de-trabajo",
+          "note": "23 Se refiere a los términos utilizados en los textos académico-científicos que pertenecen a una disciplina determinada; asimismo, incluye el | conocimiento de los expertos sobre temas específicos. | 24 La adecuación de la pronunciación y entonación considera la variedad dialectal del estudiante; es decir, se debe respetar su variedad sea de la | costa, sierra o selva. | 25 Este vocabulario corresponde a las palabras que utiliza el niño de manera cotidiana en su entorno familiar, escolar y local, de acuerdo a su | variedad dialectal."
+        },
+        "VII": {
+          "description": "Se comun ica oralmente mediante diversos tipos de textos; infiere información relevante y conclusiones e interpreta la intención del interlocutor y las relaciones de poder en discursos que contienen sesgos, falacias y ambigüedades. Se expresa adecuándose a situaciones comunicativas formales e informales y a los géneros discursivos orales en que participa. Organiza y desarrolla sus ideas en torno a un tema y las relaciona mediante el uso de diversos recursos cohesivos; incorpora un vocabulario especializado y enfatiza los significados mediante el uso de recursos no verbales y paraverbales. Reflexiona sobre el texto y evalúa la validez de la información y su efecto en los interlocutores, de acuerdo a sus conocimientos, fuentes de información y al contexto sociocultural. En un intercambio, hace contribuciones relevantes y evalúa las ideas de los otros para contraargumentar, eligiendo estratégicamente cómo y en qué momento participa.",
+          "sourceRef": {
+            "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+            "pdfPages": [
+              89
+            ],
+            "printedPages": [
+              89
+            ]
+          },
+          "verificationStatus": "extracted-from-pdf-text-layer-draft-documento-de-trabajo",
+          "note": "23 Se refiere a los términos utilizados en los textos académico-científicos que pertenecen a una disciplina determinada; asimismo, incluye el | conocimiento de los expertos sobre temas específicos. | 24 La adecuación de la pronunciación y entonación considera la variedad dialectal del estudiante; es decir, se debe respetar su variedad sea de la | costa, sierra o selva. | 25 Este vocabulario corresponde a las palabras que utiliza el niño de manera cotidiana en su entorno familiar, escolar y local, de acuerdo a su | variedad dialectal."
+        }
       },
       "performancesByGrade": {
-        "1": null,
-        "2": null,
-        "3": null,
-        "4": null,
-        "5": null
+        "1": [
+          {
+            "id": "SE_COMUNICA_ORALMENTE_G1_01",
+            "text": "Expresa oralmente ideas y emociones, adecuando su texto oral a sus interlocutores, contexto, tipo textual y a algunas características del género discursivo, de acuerdo al propósito comunicativo, usando un registro formal o informal de modo pertinente, así como recursos no verbales y paraverbales para mantener el interés, conmover al público o producir diversos efectos.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                90
+              ],
+              "printedPages": [
+                90
+              ]
+            },
+            "pdfPage": 90,
+            "printedPage": 90
+          },
+          {
+            "id": "SE_COMUNICA_ORALMENTE_G1_02",
+            "text": "Desarrolla ideas en torno a un tema, ampliando información de forma pertinente . Organiza y jerarquiza las ideas, estableciendo relaciones lógicas entre ellas (en especial, de comparación, simultaneidad y disyunción) a través de diversos referentes y conectores, e incorporando un vocabulario pertinente que incluye sinónimos y término s propios de los campos del saber.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                90
+              ],
+              "printedPages": [
+                90
+              ]
+            },
+            "pdfPage": 90,
+            "printedPage": 90
+          },
+          {
+            "id": "SE_COMUNICA_ORALMENTE_G1_03",
+            "text": "Interactúa en diversas situaciones orales, adaptando lo que dice a los puntos de vista y necesidades de sus interlocutores, para argumentar, aclarar y contrastar ideas, utilizando un vocabulario pertinente que incluye sinónimos y algunos términos propios de los campos del saber, y recurriendo a normas y modos de cortesía según el contexto sociocultural.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                90
+              ],
+              "printedPages": [
+                90
+              ]
+            },
+            "pdfPage": 90,
+            "printedPage": 90
+          },
+          {
+            "id": "SE_COMUNICA_ORALMENTE_G1_04",
+            "text": "Obtiene información explícita, relevante y complementaria, compara información contrapuesta en textos orales que presentan expresiones con sentido figurado, y vocabulario que incluye sinónimos y términos propios de los campos del saber.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                90
+              ],
+              "printedPages": [
+                90
+              ]
+            },
+            "pdfPage": 90,
+            "printedPage": 90
+          },
+          {
+            "id": "SE_COMUNICA_ORALMENTE_G1_05",
+            "text": "Infiere información deduciendo características de seres, objetos, hechos y lugares, el significado de palabras en contexto y expresiones con sentido figurado, así como diversas relaciones lógicas y jerárquicas a partir de información explícita y presuposiciones del texto oral.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                90
+              ],
+              "printedPages": [
+                90
+              ]
+            },
+            "pdfPage": 90,
+            "printedPage": 90
+          },
+          {
+            "id": "SE_COMUNICA_ORALMENTE_G1_06",
+            "text": "Interpreta el sentido del texto oral según modos culturales diversos, relacionando recursos verbales, no verbales y paraverbales, explicando el tema y propósito, clasificando y sintetizando la información, y elaborando conclusiones sobre lo escuchado.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                90,
+                91
+              ],
+              "printedPages": [
+                90,
+                91
+              ]
+            },
+            "pdfPage": 90,
+            "printedPage": 90
+          },
+          {
+            "id": "SE_COMUNICA_ORALMENTE_G1_07",
+            "text": "Explica diferentes puntos de vista, contradicciones, motivaciones de personas, personajes, algunas figuras retóricas (como hipérboles, epítetos, antítesis), la trama y los estereotipos, así como las intenciones de sus interlocutores, en relación al sentido global del texto, vinculándolo con su experiencia y el contexto sociocultural.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                91
+              ],
+              "printedPages": [
+                91
+              ]
+            },
+            "pdfPage": 91,
+            "printedPage": 91
+          },
+          {
+            "id": "SE_COMUNICA_ORALMENTE_G1_08",
+            "text": "Reflexiona y evalúa como hablante y oyen te textos orales del ámbito escolar, social y de medios de comunicación, opinando sobre la adecuación del texto a la situación comunicativa, la pertinencia de recursos verbales, no verbales y paraverbales, la coherencia y la cohesión entre las ideas, considerando las diferentes variedades lingüísticas del país para valorar su diversidad a partir de su experiencia y de los contextos socioculturales en que se desenvuelve.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                91
+              ],
+              "printedPages": [
+                91
+              ]
+            },
+            "pdfPage": 91,
+            "printedPage": 91
+          },
+          {
+            "id": "SE_COMUNICA_ORALMENTE_G1_09",
+            "text": "Justifica su posición sobre el contenido del texto, el propósito comunicativo, las inten ciones de los interlocutores y el efecto de lo dicho, emitiendo un juicio sobre estereotipos y valores presentes en los textos orales en que participa.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                91
+              ],
+              "printedPages": [
+                91
+              ]
+            },
+            "pdfPage": 91,
+            "printedPage": 91
+          }
+        ],
+        "2": [
+          {
+            "id": "SE_COMUNICA_ORALMENTE_G2_01",
+            "text": "Expresa oralmente ideas y emociones, adecuando su texto oral a sus interlocutores, contexto, tipo textual y a algunas características del género discursivo, de acuerdo al propósito comunicativo, usando un registro formal o informal de modo pertinente, así como recursos no verbales y paraverbales para mantener el interés, conmover al público o producir diversos efectos.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                90
+              ],
+              "printedPages": [
+                90
+              ]
+            },
+            "pdfPage": 90,
+            "printedPage": 90
+          },
+          {
+            "id": "SE_COMUNICA_ORALMENTE_G2_02",
+            "text": "Desarrolla ideas en torno a un tema, ampliando información de forma pertinente. Organiza y jerarquiza las ideas, estableciendo relaciones lógicas entre ellas (en especial, de comparación, simultaneidad y disyunción) a través de diversos referentes y conectores, e incorporando un vocabulario pertinente que incluye sinónimos y términos propios de los campos del saber.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                90
+              ],
+              "printedPages": [
+                90
+              ]
+            },
+            "pdfPage": 90,
+            "printedPage": 90
+          },
+          {
+            "id": "SE_COMUNICA_ORALMENTE_G2_03",
+            "text": "Interactúa en diversas situaciones orales, utilizando algunas estrategias discursivas y adaptando lo que dice a los puntos de vista y necesidades de sus interlocutores, para argumentar, aclarar y contrast ar ideas, utilizando un vocabulario pertinente que incluye sinónimos y términos propios de los campos del saber y recurriendo a normas y modos de cortesía según el contexto sociocultural.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                90
+              ],
+              "printedPages": [
+                90
+              ]
+            },
+            "pdfPage": 90,
+            "printedPage": 90
+          },
+          {
+            "id": "SE_COMUNICA_ORALMENTE_G2_04",
+            "text": "Obtiene información explícita, relevante y complementaria, compara información contrapuesta en textos orales que presentan sesgos y expresiones con sentido figurado, diversos registros y vocabulario que incluye sinónimos y términos propios de los campos del saber.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                90
+              ],
+              "printedPages": [
+                90
+              ]
+            },
+            "pdfPage": 90,
+            "printedPage": 90
+          },
+          {
+            "id": "SE_COMUNICA_ORALMENTE_G2_05",
+            "text": "Infiere información deduciendo características de seres, objetos, hechos y lugares, el significado de palabras en contexto y expresiones con sentido figurado, así como diversas relaciones lógicas y jerárquicas a partir de información contrapuesta, presuposiciones y sesgos del texto oral.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                90
+              ],
+              "printedPages": [
+                90
+              ]
+            },
+            "pdfPage": 90,
+            "printedPage": 90
+          },
+          {
+            "id": "SE_COMUNICA_ORALMENTE_G2_06",
+            "text": "Interpreta el sentido del texto oral según modos culturales diversos, relacionando recursos verbales, no verbales y paraverbales, considerando algunas estrategias discursivas utilizadas, explicando el tema y propósito, clasificando y sintetizando la información, y elaborando conclusiones sobre lo escuchado.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                90,
+                91
+              ],
+              "printedPages": [
+                90,
+                91
+              ]
+            },
+            "pdfPage": 90,
+            "printedPage": 90
+          },
+          {
+            "id": "SE_COMUNICA_ORALMENTE_G2_07",
+            "text": "Explica diferentes puntos de vista, contradicciones, sesgos, algunas figuras retóricas (como símil, metáfora, aliteraciones), la trama, motivaciones y evolución personajes, los diferentes roles sociales y estereotipos, así como las intenciones de sus interlocutores, en relación al sentido global del texto, vinculándolo con su experiencia y el contexto sociocultural.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                91
+              ],
+              "printedPages": [
+                91
+              ]
+            },
+            "pdfPage": 91,
+            "printedPage": 91
+          },
+          {
+            "id": "SE_COMUNICA_ORALMENTE_G2_08",
+            "text": "Reflexiona y evalúa como hablante y oyente textos orales del ámbito escolar, social y de medios de comunicación, opinando sobre la adecuación del texto a la situación comunicativa, la pertinencia de recursos verbales, no verbales y paraverbales, la coherencia y la cohesión entre las ideas, contrastando las diferentes variedades lingüísticas del país para valorar su diversidad a partir de su experiencia y de los contextos socioculturales en que se desenvuelve",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                91
+              ],
+              "printedPages": [
+                91
+              ]
+            },
+            "pdfPage": 91,
+            "printedPage": 91
+          },
+          {
+            "id": "SE_COMUNICA_ORALMENTE_G2_09",
+            "text": "Justifica su posición sobre el contenido del texto, la confiabilidad de la información, el propósito comunicativo, algunas estrategias discursivas, las intenciones de los interlocutores y el efecto de lo dicho, emitiendo un juicio sobre los estereotipos, creencias, valores presentes en los textos orales en que participa.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                91
+              ],
+              "printedPages": [
+                91
+              ]
+            },
+            "pdfPage": 91,
+            "printedPage": 91
+          }
+        ],
+        "3": [
+          {
+            "id": "SE_COMUNICA_ORALMENTE_G3_01",
+            "text": "Expresa oralmente ideas y emociones, adecuando su texto oral a sus interlocutores, contexto, tipo textual y género discursivo, de acuerdo al propósito comunicativo, usando el registro formal e informal de modo pertinente así como recursos no verbales y paraverbales para mantener el interés, conmover al público o producir diversos efectos.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                92
+              ],
+              "printedPages": [
+                92
+              ]
+            },
+            "pdfPage": 92,
+            "printedPage": 92
+          },
+          {
+            "id": "SE_COMUNICA_ORALMENTE_G3_02",
+            "text": "Desarrolla ideas en torno a un tema, ampliando información de forma pertinente. Organiza y jerarquiza las ideas, estableciendo diversas relaciones lógicas entre ellas a través de un variado conjunto de referentes, conectores y otros marcadores textuales, e incorporando un vocabulario pertinente que incluye sinónimos y algunos términos especializados.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                92
+              ],
+              "printedPages": [
+                92
+              ]
+            },
+            "pdfPage": 92,
+            "printedPage": 92
+          },
+          {
+            "id": "SE_COMUNICA_ORALMENTE_G3_03",
+            "text": "Interactúa en diversas situaciones orales, utilizando estrategias discursivas y decidiendo estratégicamente cómo y en qué momento participar para aclarar, persuadir y consensuar, utilizando un vocabulario preciso que incluye sinónimos y términos propios de los campos del saber y recurriendo a normas y modos de cortesía según el contexto sociocultural.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                92
+              ],
+              "printedPages": [
+                92
+              ]
+            },
+            "pdfPage": 92,
+            "printedPage": 92
+          },
+          {
+            "id": "SE_COMUNICA_ORALMENTE_G3_04",
+            "text": "Obtiene inf ormación explícita, relevante y complementaria, compara información contrapuesta en textos orales que presentan sesgos, ambigüedades, expresiones con sentido figurado, diversos registros y vocabulario que incluye sinónimos y términos propios de los campos del saber.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                92
+              ],
+              "printedPages": [
+                92
+              ]
+            },
+            "pdfPage": 92,
+            "printedPage": 92
+          },
+          {
+            "id": "SE_COMUNICA_ORALMENTE_G3_05",
+            "text": "Infiere información deduciendo diversas y múltiples relaciones lógicas y jerárquicas en el texto oral, así como características de seres, objetos, hechos y lugares, el significado de palabras en contexto y expresiones con sentido figurado, a partir información contrapuesta e implicada, presuposiciones y sesgos del texto oral.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                92
+              ],
+              "printedPages": [
+                92
+              ]
+            },
+            "pdfPage": 92,
+            "printedPage": 92
+          },
+          {
+            "id": "SE_COMUNICA_ORALMENTE_G3_06",
+            "text": "Interpreta el sentido del texto oral según modos culturales diversos, relacionando recursos verbales, no verbales y paraverbales, considerando algunas estrategias discursivas utilizadas, explicando el tema y propósito, clasificando y sintetizando la información, y elaborando conclusiones sobre lo escuchado.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                93
+              ],
+              "printedPages": [
+                93
+              ]
+            },
+            "pdfPage": 93,
+            "printedPage": 93
+          },
+          {
+            "id": "SE_COMUNICA_ORALMENTE_G3_07",
+            "text": "Explica diferentes puntos de vista, contradicciones, sesgos, falacias, algunas figuras retóricas (como sinestesia, metáfora, antítesis), la trama, motivaciones y evolución de personajes, los diferentes roles sociales y los estereotipos, así como las intenciones de sus interlocutores, en relación al sentido global del texto, vinculándolo con su experiencia y el contexto sociocultural.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                93
+              ],
+              "printedPages": [
+                93
+              ]
+            },
+            "pdfPage": 93,
+            "printedPage": 93
+          },
+          {
+            "id": "SE_COMUNICA_ORALMENTE_G3_08",
+            "text": "Reflexiona y evalúa como hablante y oyente textos orales del ámbito escolar, social y de medios de comunicación, opinando sobre la adecuación del texto a la situación comunicativa, la eficacia de recursos verbales, no verbales y paraverbales, la coherencia y la cohesión entre las ideas, contrastando las diferentes variedades lingüísticas del país para valorar su diversidad a partir de su experiencia y de los contextos socioculturales en que se desenvuelve",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                93
+              ],
+              "printedPages": [
+                93
+              ]
+            },
+            "pdfPage": 93,
+            "printedPage": 93
+          },
+          {
+            "id": "SE_COMUNICA_ORALMENTE_G3_09",
+            "text": "Justifica su posición sobre el contenido del texto, la confiabilidad de la información, el propósito comunicativo, las estrategias discursivas, las presentes en los textos, las intenciones de los interlocutores y el efecto de lo dicho, emitiendo un juicio sobre los estereotipos, creencias, valores y relaciones de poder presentes en los textos orales en que participa.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                93
+              ],
+              "printedPages": [
+                93
+              ]
+            },
+            "pdfPage": 93,
+            "printedPage": 93
+          }
+        ],
+        "4": [
+          {
+            "id": "SE_COMUNICA_ORALMENTE_G4_01",
+            "text": "Expresa oralmente ideas y emociones, adecuando su texto oral a sus interlocutores, contexto, tipo textual y género discursivo, de acuerdo al propósito comunicativo, usando estratégicamente el registro formal e informal, así como recursos no verbales y paraverbales para mantener el interés, conmover al público o producir diversos efectos.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                92
+              ],
+              "printedPages": [
+                92
+              ]
+            },
+            "pdfPage": 92,
+            "printedPage": 92
+          },
+          {
+            "id": "SE_COMUNICA_ORALMENTE_G4_02",
+            "text": "Desarrolla ideas en torno a un tema, ampliando información de forma pertinente. Organiza y jerarquiza las ideas, estableciendo diversas relaciones lógicas entre ellas a través de un variado conjunto de referentes, conectores y otros marcadores textuales, incorporando un vocabulario pertinente y preciso que incluye sinónimos y términos especializados.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                92
+              ],
+              "printedPages": [
+                92
+              ]
+            },
+            "pdfPage": 92,
+            "printedPage": 92
+          },
+          {
+            "id": "SE_COMUNICA_ORALMENTE_G4_03",
+            "text": "Interactúa en diversas situaciones orales, utilizando estrategias discursivas y, decidiendo estratégicamente cómo y en qué momento participar para persuadir, contraargumentar y consensuar, utilizando un vocabulario preciso o especializado, y recurriendo a normas y modos de cortesía según el contexto sociocultural.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                92
+              ],
+              "printedPages": [
+                92
+              ]
+            },
+            "pdfPage": 92,
+            "printedPage": 92
+          },
+          {
+            "id": "SE_COMUNICA_ORALMENTE_G4_04",
+            "text": "Obtiene información explícita, relevante y complementaria, compara información contrapuesta en textos orales que presentan falacias, paradojas, sesgos, ambigüedades, expresiones con sentido figurado, diversos registros y vocabulario preciso y especializado.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                92
+              ],
+              "printedPages": [
+                92
+              ]
+            },
+            "pdfPage": 92,
+            "printedPage": 92
+          },
+          {
+            "id": "SE_COMUNICA_ORALMENTE_G4_05",
+            "text": "Infiere información deduciendo diversas y múltiples relaciones lógicas y jerárquicas en el texto oral, así como características de seres, objetos, hechos y lugares, el significado de palabras en contexto y expresiones con sentido figurado, a partir de información implicada, ambigua y contrapuesta, presuposiciones y sesgos del texto oral.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                92
+              ],
+              "printedPages": [
+                92
+              ]
+            },
+            "pdfPage": 92,
+            "printedPage": 92
+          },
+          {
+            "id": "SE_COMUNICA_ORALMENTE_G4_06",
+            "text": "Interpreta el sentido del texto oral según modos culturales diversos, relacionando recursos verbales, no verbales y paraverbales, considerando diversas estrategias discursivas utilizadas, explicando el tema y propósito, clasificando y sintetizando la información, y elaborando conclusiones sobre lo escuchado.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                92,
+                93
+              ],
+              "printedPages": [
+                92,
+                93
+              ]
+            },
+            "pdfPage": 92,
+            "printedPage": 92
+          },
+          {
+            "id": "SE_COMUNICA_ORALMENTE_G4_07",
+            "text": "Explica diferentes puntos de vista, falacias, ambigüedades, contraargumentos, diversas figuras retóricas, la trama y evolución de personajes, así como representaciones sociales, y las intenciones de sus interlocutores, en relación al sentido global del texto, vinculándolo con su experiencia y el contexto sociocultural.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                93
+              ],
+              "printedPages": [
+                93
+              ]
+            },
+            "pdfPage": 93,
+            "printedPage": 93
+          },
+          {
+            "id": "SE_COMUNICA_ORALMENTE_G4_08",
+            "text": "Reflexiona y evalúa como hablante y oyente t extos orales del ámbito escolar, social y de medios de comunicación, opinando sobre la adecuación del texto a la situación comunicativa, la eficacia de recursos verbales, no verbales y paraverbales, la coherencia y la cohesión entre las ideas, contrastando las diferentes variedades lingüísticas del país para valorar su diversidad a partir de su experiencia y de los contextos socioculturales en que se desenvuelve.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                93
+              ],
+              "printedPages": [
+                93
+              ]
+            },
+            "pdfPage": 93,
+            "printedPage": 93
+          },
+          {
+            "id": "SE_COMUNICA_ORALMENTE_G4_09",
+            "text": "Justifica su posición sobre el contenido del texto, la validez de la información, el propósito comunicativo, las estrategias discursivas, las intenciones de los interlocutores y el efecto de lo dicho, emitiendo un juicio crítico sobre las representaciones sociales, las relaciones de poder e ideologías presentes en los textos.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                93
+              ],
+              "printedPages": [
+                93
+              ]
+            },
+            "pdfPage": 93,
+            "printedPage": 93
+          }
+        ],
+        "5": [
+          {
+            "id": "SE_COMUNICA_ORALMENTE_G5_01",
+            "text": "Expresa oralmente ideas y emociones, adecuando su texto oral a sus interlocutores, contexto, tipo textual y género discursivo, de acuerdo al propósito comunicativo, usando estratégicamente el registro formal e informal, así como recursos no verbales y paraverbales para mantener el interés, conmover al público o producir diversos efectos.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                94
+              ],
+              "printedPages": [
+                94
+              ]
+            },
+            "pdfPage": 94,
+            "printedPage": 94
+          },
+          {
+            "id": "SE_COMUNICA_ORALMENTE_G5_02",
+            "text": "Desarrolla ideas en torno a un tema, ampliando información de forma pertinente. Organiza y jerarquiza las ideas, estableciendo diversas relaciones lógicas entre ellas a través de un variado conjunto de referentes, conectores y otros marcadores textuales, incorporando un vocabulario pertinente y preciso que incluye sinónimos y términos especializados.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                94
+              ],
+              "printedPages": [
+                94
+              ]
+            },
+            "pdfPage": 94,
+            "printedPage": 94
+          },
+          {
+            "id": "SE_COMUNICA_ORALMENTE_G5_03",
+            "text": "Interactúa en diversas situaciones orales, utilizando estrategias discursivas y decidiendo estratégicamente cómo y en qué momento participar para persuadir, contraargumentar y consensuar, utilizando un vocabulario preciso o especializado y recurriendo a normas y modos de cortesía según el contexto sociocultural.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                94
+              ],
+              "printedPages": [
+                94
+              ]
+            },
+            "pdfPage": 94,
+            "printedPage": 94
+          },
+          {
+            "id": "SE_COMUNICA_ORALMENTE_G5_04",
+            "text": "Obtiene información explícita, relevante y complementaria, compara información contrapuesta en textos orales que presentan falacias, paradojas, sesgos, ambigüedades, matices, expresiones con sentido figurado, diversos registros y vocabulario preciso y especializado.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                94
+              ],
+              "printedPages": [
+                94
+              ]
+            },
+            "pdfPage": 94,
+            "printedPage": 94
+          },
+          {
+            "id": "SE_COMUNICA_ORALMENTE_G5_05",
+            "text": "Infiere información deduciendo diversas y múltiples relaciones lógicas y jerárquicas en el texto oral, así como características de seres, objetos, hechos y lugares, el significado de palabras en contexto y expresiones con sentido figurado, a partir de información implicada, ambigua y contrapuesta, presuposiciones y sesgos del texto oral.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                94
+              ],
+              "printedPages": [
+                94
+              ]
+            },
+            "pdfPage": 94,
+            "printedPage": 94
+          },
+          {
+            "id": "SE_COMUNICA_ORALMENTE_G5_06",
+            "text": "Interpreta el sentido del texto oral según modos culturales diversos, relacionando recursos verbales, no verbales y paraverbales, considerando diversas estrategias discursivas utilizadas, explicando el tema y propósito, clasificando y sintetizando la información, y elaborando conclusiones sobre lo escuchado.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                94
+              ],
+              "printedPages": [
+                94
+              ]
+            },
+            "pdfPage": 94,
+            "printedPage": 94
+          },
+          {
+            "id": "SE_COMUNICA_ORALMENTE_G5_07",
+            "text": "Explica diferentes puntos de vista, falacias, ambigüedades, paradojas y matices, contraargumentos, diversas figuras retóricas, la trama y evolución personajes, los niveles de significado (alegorías y simbolismos), así como representaciones sociales, y las intenciones de sus interlocutores, en relación al sentido global del texto, vinculándolo con su experiencia y el contexto sociocultural.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                94
+              ],
+              "printedPages": [
+                94
+              ]
+            },
+            "pdfPage": 94,
+            "printedPage": 94
+          },
+          {
+            "id": "SE_COMUNICA_ORALMENTE_G5_08",
+            "text": "Reflexiona y evalúa como hablante y oyente textos orales del ámbito escolar, social y de medios de comunicación, opinando sobre la adecuación del texto a la situación comunicativa, la eficacia de recursos verbales, no verbales y paraverbales, la coherencia y la cohesión entre las ideas, contrastando las diferentes variedades lingüísticas del país para valorar su diversidad a partir de su experiencia y de los contextos socioculturales en que se desenvuelve.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                94
+              ],
+              "printedPages": [
+                94
+              ]
+            },
+            "pdfPage": 94,
+            "printedPage": 94
+          },
+          {
+            "id": "SE_COMUNICA_ORALMENTE_G5_09",
+            "text": "Justifica su posición sobre el contenido del texto, la validez de la información, el propósito comunicativo, las estrategias discursivas, los estilos de los hablantes, las representaciones sociales, las intenciones de los interlocutores y el efecto de lo dicho, emitiendo un juicio crítico sobre las relaciones de poder e ideologías presentes en los textos.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                94
+              ],
+              "printedPages": [
+                94
+              ]
+            },
+            "pdfPage": 94,
+            "printedPage": 94
+          }
+        ]
       },
       "sourceRef": {
-        "document": "Programa Curricular de Educación Secundaria — MINEDU, 2016 (R.M. N.° 649-2016-MINEDU)",
+        "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
         "pdfPages": [
+          88,
+          89,
           90,
           91,
           92,
           93,
-          94,
-          95,
-          96,
-          97,
-          98,
-          99,
-          100,
-          101,
-          102,
-          103,
-          104,
-          105,
-          106,
-          107,
-          108
+          94
+        ],
+        "printedPages": [
+          88,
+          89,
+          90,
+          91,
+          92,
+          93,
+          94
         ]
       },
-      "verificationStatus": "label-extracted-pending-curricular-extraction",
-      "extractionNotes": "Nombre normalizado en primera pasada OCR; capacidades, estándares y desempeños pendientes de transcripción y cotejo visual."
+      "verificationStatus": "extracted-from-draft-pdf-text-layer-pending-final-rm649-audit",
+      "extractionNotes": "Extraído de capa de texto digital del Documento de trabajo (217 pp.). Observaciones de fuente: En este PDF Documento de trabajo, Comunicación aparece en orden Lee (pp. 78–82), Escribe (pp. 83–87) y Se comunica oralmente (pp. 88–94)."
     },
     {
       "id": "LEE_DIVERSOS_TEXTOS",
       "areaId": "comunicacion",
       "areaName": "Comunicación",
-      "name": "Lee diversos tipos de textos escritos",
+      "name": "Lee diversos tipos de textos escritos en lengua materna",
       "cycle": null,
       "grades": [
         1,
@@ -77,50 +875,567 @@
         4,
         5
       ],
-      "capacities": [],
+      "capacities": [
+        {
+          "id": "LEE_DIVERSOS_TEXTOS_CAP_01",
+          "name": "Obtiene información del texto escrito",
+          "description": "El estudiante localiza y selecciona información explícita en textos escritos con un propósito específico.",
+          "sourceRef": {
+            "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+            "pdfPages": [
+              78
+            ],
+            "printedPages": [
+              78
+            ]
+          }
+        },
+        {
+          "id": "LEE_DIVERSOS_TEXTOS_CAP_02",
+          "name": "Infiere e interpreta información del texto",
+          "description": "El estudiante construye el sentido del texto. Para ello, infiere estableciendo diversas relaciones entre la información explícita e implícita con el fin de deducir nueva información y completar los vacíos del texto. A partir de estas inferencias, el estudiante interpreta integrando la información explícita e implícita, así como los recursos textuales, para construir el sentido global y profundo del texto, y explicar el propósito, el uso estético del lenguaje, las intenciones del autor, las ideologías de los textos así como su relación con el contexto sociocultural del lector y del texto.",
+          "sourceRef": {
+            "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+            "pdfPages": [
+              78
+            ],
+            "printedPages": [
+              78
+            ]
+          }
+        },
+        {
+          "id": "LEE_DIVERSOS_TEXTOS_CAP_03",
+          "name": "Reflexiona y evalúa la forma, el contenido y contexto del texto",
+          "description": "Los procesos de reflexión y evaluación están relacionados porque ambos suponen que el estudiante se distancie de los textos escritos situados en épocas y lugares distintos, y que son presentados en diferentes soportes y formatos. Reflexionar implica comparar y contrastar aspectos formales y de contenido del texto con la experiencia, el conocimiento formal del lector y diversas fuentes de información. Evaluar implica analizar y valorar los textos escritos para construir una opinión personal o un juicio crítico sobre aspectos formales, estéticos, contenidos e ideologías de los textos considerando los efectos que producen, la relación con otros textos, y el contexto sociocultural del texto y del lector.",
+          "sourceRef": {
+            "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+            "pdfPages": [
+              78
+            ],
+            "printedPages": [
+              78
+            ]
+          }
+        }
+      ],
       "standardsByCycle": {
-        "VI": null,
-        "VII": null
+        "VI": {
+          "description": "Lee diversos tipos de texto con estructuras complejas y vocabulario variado. Integra información contrapuesta que está en distintas partes del texto. Interpreta el texto considerando información relevante y complementaria para construir su sentido global, valiéndose de otros textos. Reflexiona sobre formas y contenidos del texto a partir de su conocimiento y experiencia. Evalúa el uso del lenguaje, la intención de los recursos textuales y el efecto del texto en el lector a partir de su conocimiento y del contexto sociocultural.",
+          "sourceRef": {
+            "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+            "pdfPages": [
+              79
+            ],
+            "printedPages": [
+              79
+            ]
+          },
+          "verificationStatus": "extracted-from-pdf-text-layer-draft-documento-de-trabajo",
+          "note": "14 Leer, en este nivel, se refiere a la lectura no convencional -la lectura que realizan los niños sin haber adquirido el sistema de | escritura alfabética-. Es decir, los niños que leen “sin saber leer”. Ello es posible dado que los niños y las niñas leen textos por sí | mismos a partir de elaborar diversas hipótesis sobre lo que dicen los textos, relacionando sus conocimientos previos con los | elementos que reconocen en los textos: imágenes, indicios, palabras, letras, entre otros."
+        },
+        "VII": {
+          "description": "Lee diversos tipos de textos con estructuras complejas, vocabulario variado y especializado. Integra información contrapuesta y ambigua que está en distintas partes del texto. Interpreta el texto considerando información relevante y de detalle para construir su sentido global, valiéndose de otros textos y reconociendo distintas posturas y sentidos. Reflexiona sobre formas y contenidos del texto y asume una posición sobre las relaciones de poder que este presenta. Evalúa el uso del lenguaje, la validez de la información, el estilo del texto, la intención de estrategias discursivas y recursos textuales. Explica el efecto del texto en el lector a partir de su conocimiento y del contexto sociocultural en el que fue escrito.",
+          "sourceRef": {
+            "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+            "pdfPages": [
+              79
+            ],
+            "printedPages": [
+              79
+            ]
+          },
+          "verificationStatus": "extracted-from-pdf-text-layer-draft-documento-de-trabajo",
+          "note": "14 Leer, en este nivel, se refiere a la lectura no convencional -la lectura que realizan los niños sin haber adquirido el sistema de | escritura alfabética-. Es decir, los niños que leen “sin saber leer”. Ello es posible dado que los niños y las niñas leen textos por sí | mismos a partir de elaborar diversas hipótesis sobre lo que dicen los textos, relacionando sus conocimientos previos con los | elementos que reconocen en los textos: imágenes, indicios, palabras, letras, entre otros."
+        }
       },
       "performancesByGrade": {
-        "1": null,
-        "2": null,
-        "3": null,
-        "4": null,
-        "5": null
-      },
-      "sourceRef": {
-        "document": "Programa Curricular de Educación Secundaria — MINEDU, 2016 (R.M. N.° 649-2016-MINEDU)",
-        "pdfPages": [
-          90,
-          91,
-          92,
-          93,
-          94,
-          95,
-          96,
-          97,
-          98,
-          99,
-          100,
-          101,
-          102,
-          103,
-          104,
-          105,
-          106,
-          107,
-          108
+        "1": [
+          {
+            "id": "LEE_DIVERSOS_TEXTOS_G1_01",
+            "text": "Obtiene información explícita, relevante y complementaria, distinguiéndola de otra cercana y semejante, e integra datos que se encuentran en distintas partes del texto, o mediante una lectura intertextual, en diversos tipos de texto de estructura compleja y vocabulario variado.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                80
+              ],
+              "printedPages": [
+                80
+              ]
+            },
+            "pdfPage": 80,
+            "printedPage": 80
+          },
+          {
+            "id": "LEE_DIVERSOS_TEXTOS_G1_02",
+            "text": "Infiere información deduciendo características de seres, objetos, hechos y lugares, el significado de palabras en contexto y expresiones con sentido figurado, así como diversas relaciones lógicas y jerárquicas a partir de información contrapuesta del texto, o mediante una lectura intertextual.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                80
+              ],
+              "printedPages": [
+                80
+              ]
+            },
+            "pdfPage": 80,
+            "printedPage": 80
+          },
+          {
+            "id": "LEE_DIVERSOS_TEXTOS_G1_03",
+            "text": "Interpreta el sentido global del texto, explicando el tema, subtemas y propósito, el diseño y la composición visual considerando las características de los tipos y géneros textuales, clasificando y sintetizando la información, y elaborando conclusiones sobre el texto.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                80
+              ],
+              "printedPages": [
+                80
+              ]
+            },
+            "pdfPage": 80,
+            "printedPage": 80
+          },
+          {
+            "id": "LEE_DIVERSOS_TEXTOS_G1_04",
+            "text": "Explica diferentes puntos de vista, motivaciones de personas, personajes, algunas figuras retóricas (hipérboles, epítetos, antítesis, entre otras), la trama y los estereotipos, en relación al sentido global del texto, vinculándolo con su experiencia, sus conocimientos y otros textos leídos.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                80
+              ],
+              "printedPages": [
+                80
+              ]
+            },
+            "pdfPage": 80,
+            "printedPage": 80
+          },
+          {
+            "id": "LEE_DIVERSOS_TEXTOS_G1_05",
+            "text": "Reflexiona y evalúa los textos que lee, opinando acerca del contenido, la organización textual, el sentido de diversos recursos textuales y la intención del autor, y explicando el efecto del texto en los lectores a partir de su experiencia y de los contextos en que se desenvuelve.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                80
+              ],
+              "printedPages": [
+                80
+              ]
+            },
+            "pdfPage": 80,
+            "printedPage": 80
+          },
+          {
+            "id": "LEE_DIVERSOS_TEXTOS_G1_06",
+            "text": "Justifica la elección o recomendación de textos de su preferencia, sustentando su posición sobre estereotipos y valores presentes en los textos cuando los comparte con otros, y comparando textos entre sí para sistematizar características comunes de tipos textuales y géneros discursivos.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                80
+              ],
+              "printedPages": [
+                80
+              ]
+            },
+            "pdfPage": 80,
+            "printedPage": 80
+          }
+        ],
+        "2": [
+          {
+            "id": "LEE_DIVERSOS_TEXTOS_G2_01",
+            "text": "Obtiene e integra información contrapuesta que se encuentra en distintas partes del texto, o mediante una lectura intertextual, en diversos tipos de texto de estructura compleja y vocabulario variado.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                80
+              ],
+              "printedPages": [
+                80
+              ]
+            },
+            "pdfPage": 80,
+            "printedPage": 80
+          },
+          {
+            "id": "LEE_DIVERSOS_TEXTOS_G2_02",
+            "text": "Infiere información deduciendo características de seres, objetos, hechos y lugares, el significado de palabras en contexto y expresiones con sentido figurado, así como diversas relaciones lógicas y jerárquicas a partir de información contrapuesta del texto, o mediante una lectura intertextual.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                80
+              ],
+              "printedPages": [
+                80
+              ]
+            },
+            "pdfPage": 80,
+            "printedPage": 80
+          },
+          {
+            "id": "LEE_DIVERSOS_TEXTOS_G2_03",
+            "text": "Interpreta el sentido global del texto, explicando el tema, subtemas y propósito, el diseño y la composición visual, considerando las características de los tipos y géneros textuales, clasificando y sintetizando la información, y elaborando conclusiones sobre el texto.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                80
+              ],
+              "printedPages": [
+                80
+              ]
+            },
+            "pdfPage": 80,
+            "printedPage": 80
+          },
+          {
+            "id": "LEE_DIVERSOS_TEXTOS_G2_04",
+            "text": "Explica diferentes puntos de vista, contradicciones, algunas figuras retóricas (símil, metáfora, aliteraciones, entre otras), la trama, motivaciones y evolución personajes, así como los estereotipos, en relación al sentido global del texto, vinculándolos con su experiencia, sus conocimientos y otros textos leídos.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                80
+              ],
+              "printedPages": [
+                80
+              ]
+            },
+            "pdfPage": 80,
+            "printedPage": 80
+          },
+          {
+            "id": "LEE_DIVERSOS_TEXTOS_G2_05",
+            "text": "Reflexiona y evalúa los textos que lee, opinando acerca del contenido, la organización textual, el sentido de diversos recursos textuales y la intención del autor, explicando los efectos del texto en los lectores a partir de su experiencia y de los contextos en que se desenvuelve.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                80
+              ],
+              "printedPages": [
+                80
+              ]
+            },
+            "pdfPage": 80,
+            "printedPage": 80
+          },
+          {
+            "id": "LEE_DIVERSOS_TEXTOS_G2_06",
+            "text": "Justifica la elección o recomendación de textos de su preferencia, sustentando su posición sobre estereotipos, creencias, valores presentes en los textos cuando los comparte con otros, y comparando textos entre sí para sistematizar características de tipos textuales y géneros discursivos.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                80
+              ],
+              "printedPages": [
+                80
+              ]
+            },
+            "pdfPage": 80,
+            "printedPage": 80
+          }
+        ],
+        "3": [
+          {
+            "id": "LEE_DIVERSOS_TEXTOS_G3_01",
+            "text": "Obtiene e integra información contrapuesta que se encue ntra en distintas partes del texto, o mediante una lectura intertextual, en diversos tipos de texto de estructura compleja y vocabulario variado y especializado.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                81
+              ],
+              "printedPages": [
+                81
+              ]
+            },
+            "pdfPage": 81,
+            "printedPage": 81
+          },
+          {
+            "id": "LEE_DIVERSOS_TEXTOS_G3_02",
+            "text": "Infiere información deduciendo diversas y múltiples relaciones lógicas y jerárquicas en el texto, así como características de seres, objetos, hechos y lugares, el significado de palabras en contexto y expresiones con sentido figurado, a partir de información contrapuesta, o mediante una lectura intertextual.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                81
+              ],
+              "printedPages": [
+                81
+              ]
+            },
+            "pdfPage": 81,
+            "printedPage": 81
+          },
+          {
+            "id": "LEE_DIVERSOS_TEXTOS_G3_03",
+            "text": "Interpreta el sentido global del texto, explicando el tema, subtemas, propósito y estrategias discursivas (retórica, diseño y composición, paratextos), considerando las características de los tipos y géneros textuales, clasificando y sintetizando la información, y elaborando conclusiones sobre el texto.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                81
+              ],
+              "printedPages": [
+                81
+              ]
+            },
+            "pdfPage": 81,
+            "printedPage": 81
+          },
+          {
+            "id": "LEE_DIVERSOS_TEXTOS_G3_04",
+            "text": "Explica diferentes puntos de vista, contradicciones, sesgos, algunas figuras retóricas (sinestesia, metáfora, antítesis, entre otras), la trama, motivaciones y evolución de personajes, estereotipos, así como el uso de la información estadística, en relación al sentido global del texto, vinculándolo con su experiencia, otros textos, lenguajes y contextos.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                81
+              ],
+              "printedPages": [
+                81
+              ]
+            },
+            "pdfPage": 81,
+            "printedPage": 81
+          },
+          {
+            "id": "LEE_DIVERSOS_TEXTOS_G3_05",
+            "text": "Reflexiona y evalúa los textos que lee, opinando acerca del contenido, la organización textual, las estrategias discursivas y la intención del autor, explicando la eficacia de la información y los efectos del texto en los lectores a partir de su experiencia y de los contextos socioculturales",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                81
+              ],
+              "printedPages": [
+                81
+              ]
+            },
+            "pdfPage": 81,
+            "printedPage": 81
+          },
+          {
+            "id": "LEE_DIVERSOS_TEXTOS_G3_06",
+            "text": "Justifica la elección o recomendación de textos de su preferencia, sustentando su posición sobre estereotipos, creencias, valores y relaciones de poder presentes en los textos cuando los comparte con otros, y comparando textos entre sí para sistematizar características de tipos textuales y géneros discursivos.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                81
+              ],
+              "printedPages": [
+                81
+              ]
+            },
+            "pdfPage": 81,
+            "printedPage": 81
+          }
+        ],
+        "4": [
+          {
+            "id": "LEE_DIVERSOS_TEXTOS_G4_01",
+            "text": "Obtiene e integra información contrapuesta o ambigua que se encuentra en distintas partes del texto, o mediante una lectura intertextual, de diversos tipos de texto de estructura compleja que contienen sesgos y contradicciones, así como vocabulario variado y especializado.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                81
+              ],
+              "printedPages": [
+                81
+              ]
+            },
+            "pdfPage": 81,
+            "printedPage": 81
+          },
+          {
+            "id": "LEE_DIVERSOS_TEXTOS_G4_02",
+            "text": "Infiere información deduciendo diversas y múltiples relaciones lógicas y jerárquicas en el texto, así como características de seres, objetos, hechos y lugares, el significado de palabras en contexto y expresiones con sentido figurado, a partir de información contrapuesta o de detalle, o mediante una lectura intertextual.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                81
+              ],
+              "printedPages": [
+                81
+              ]
+            },
+            "pdfPage": 81,
+            "printedPage": 81
+          },
+          {
+            "id": "LEE_DIVERSOS_TEXTOS_G4_03",
+            "text": "Interpreta el sentido global del texto, explicando el tema, subtemas, propósito y estrategias discursivas (retórica, diseño y composición, paratextos), considerando las características de los tipos y géneros textuales, clasificando y sintetizando la información, y elaborando conclusiones sobre el texto.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                81
+              ],
+              "printedPages": [
+                81
+              ]
+            },
+            "pdfPage": 81,
+            "printedPage": 81
+          },
+          {
+            "id": "LEE_DIVERSOS_TEXTOS_G4_04",
+            "text": "Explica diferentes puntos de vista, sesgos, falacias, ambigüedades, contraargumentos, diversas figuras retóricas, la trama y evolución de personajes, el uso de la información estadística, las representaciones sociales y la intención del autor, en relación al sentido global del texto, vinculándolo con su experiencia, otros textos, lenguajes y contextos.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                81
+              ],
+              "printedPages": [
+                81
+              ]
+            },
+            "pdfPage": 81,
+            "printedPage": 81
+          },
+          {
+            "id": "LEE_DIVERSOS_TEXTOS_G4_05",
+            "text": "Reflexiona y evalúa los textos que lee, opinando acerca del contenido, la organización textual, las estrategias discursivas, las representaciones sociales y la intención del autor, emitiendo un juicio crítico sobre la eficacia de la información y el estilo del autor, así como los efectos del texto en los lectores a partir de su experiencia y de los contextos socioculturales,",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                81
+              ],
+              "printedPages": [
+                81
+              ]
+            },
+            "pdfPage": 81,
+            "printedPage": 81
+          },
+          {
+            "id": "LEE_DIVERSOS_TEXTOS_G4_06",
+            "text": "Justifica la elección o recomendación de textos de su preferencia, sustentando su posición sobre las relaciones de poder e ideologías de los textos cuando los comparte con otros, y comparando textos entre sí para sistematizar características de tipos textuales y géneros discursivos o de movimientos literarios.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                81
+              ],
+              "printedPages": [
+                81
+              ]
+            },
+            "pdfPage": 81,
+            "printedPage": 81
+          }
+        ],
+        "5": [
+          {
+            "id": "LEE_DIVERSOS_TEXTOS_G5_01",
+            "text": "Obtiene e integra información contrapuesta o ambigua que se encuentra en distintas partes del texto, o mediante una lectura intertextual, de diversos tipos de texto de estructura compleja que contienen falacias, paradojas, matices, así como vocabulario variado y especializado.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                82
+              ],
+              "printedPages": [
+                82
+              ]
+            },
+            "pdfPage": 82,
+            "printedPage": 82
+          },
+          {
+            "id": "LEE_DIVERSOS_TEXTOS_G5_02",
+            "text": "Infiere información deduciendo diversas y múltiples relaciones lógicas y jerárquicas en el texto, así como características de seres, objetos, hechos y lugares, el significado de palabras en contexto y expresiones con sentido figurado, a partir de información contrapuesta, ambigua y de detalle del texto, o mediante una lectura intertextual.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                82
+              ],
+              "printedPages": [
+                82
+              ]
+            },
+            "pdfPage": 82,
+            "printedPage": 82
+          },
+          {
+            "id": "LEE_DIVERSOS_TEXTOS_G5_03",
+            "text": "Interpreta el sentido global del texto, explicando el tema, subtemas, propósito y estrategias discursivas (retórica, diseño y composición, paratextos), considerando las características de los tipos y géneros textuales, clasificando y sintetizando la información, y elaborando conclusiones sobre el texto.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                82
+              ],
+              "printedPages": [
+                82
+              ]
+            },
+            "pdfPage": 82,
+            "printedPage": 82
+          },
+          {
+            "id": "LEE_DIVERSOS_TEXTOS_G5_04",
+            "text": "Explica diferentes puntos de vista, sesgos, falacias, ambigüedades, paradojas, matices, contraargumentos, diversas figuras retóricas, la trama y evolución de personajes, los niveles de significado (alegorías y simbolismos), el uso de la información estadística, las representaciones sociales y la intención del autor, en relación al sentido global del texto, vinculándolo con su experiencia, otros textos, lenguajes y contextos.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                82
+              ],
+              "printedPages": [
+                82
+              ]
+            },
+            "pdfPage": 82,
+            "printedPage": 82
+          },
+          {
+            "id": "LEE_DIVERSOS_TEXTOS_G5_05",
+            "text": "Reflexiona sobre los textos, opinando acerca del contenido, la organización textual, las estrategias discursivas, las representaciones sociales y la intención del autor, emitiendo un juicio crítico sobre la eficacia y validez de la información, el estilo del autor, así como los efectos del texto en los lectores a partir de su experiencia y de los contextos socioculturales.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                82
+              ],
+              "printedPages": [
+                82
+              ]
+            },
+            "pdfPage": 82,
+            "printedPage": 82
+          },
+          {
+            "id": "LEE_DIVERSOS_TEXTOS_G5_06",
+            "text": "Justifica la elección o recomendación de textos de su preferencia, sustentando su posición sobre las relaciones de poder e ideologías de los textos cuando los comparte con otros, comparando textos entre sí para sistematizar características de tipos textuales y géneros discursivo o de movimientos literarios.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                82
+              ],
+              "printedPages": [
+                82
+              ]
+            },
+            "pdfPage": 82,
+            "printedPage": 82
+          }
         ]
       },
-      "verificationStatus": "label-extracted-pending-curricular-extraction",
-      "extractionNotes": "Nombre normalizado en primera pasada OCR; capacidades, estándares y desempeños pendientes de transcripción y cotejo visual."
+      "sourceRef": {
+        "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+        "pdfPages": [
+          78,
+          79,
+          80,
+          81,
+          82
+        ],
+        "printedPages": [
+          78,
+          79,
+          80,
+          81,
+          82
+        ]
+      },
+      "verificationStatus": "extracted-from-draft-pdf-text-layer-pending-final-rm649-audit",
+      "extractionNotes": "Extraído de capa de texto digital del Documento de trabajo (217 pp.)."
     },
     {
       "id": "ESCRIBE_DIVERSOS_TEXTOS",
       "areaId": "comunicacion",
       "areaName": "Comunicación",
-      "name": "Escribe diversos tipos de textos",
+      "name": "Escribe diversos tipos de textos en lengua materna",
       "cycle": null,
       "grades": [
         1,
@@ -129,50 +1444,504 @@
         4,
         5
       ],
-      "capacities": [],
+      "capacities": [
+        {
+          "id": "ESCRIBE_DIVERSOS_TEXTOS_CAP_01",
+          "name": "Adecúa el texto a la situación comunicativa",
+          "description": "El estudiante considera el propósito, destinatario, tipo de texto, género discursivo y registro que utilizará al escribir los textos, así como los contextos socioculturales que enmarcan la comunicación escrita.",
+          "sourceRef": {
+            "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+            "pdfPages": [
+              83
+            ],
+            "printedPages": [
+              83
+            ]
+          }
+        },
+        {
+          "id": "ESCRIBE_DIVERSOS_TEXTOS_CAP_02",
+          "name": "Organiza y desarrolla las ideas de forma coherente y cohesionada",
+          "description": "El estudiante ordena lógicamente las ideas en torno a un tema, ampliándolas y complementándolas, estableciendo relaciones de cohesión entre ellas y utilizando un vocabulario pertinente.",
+          "sourceRef": {
+            "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+            "pdfPages": [
+              83
+            ],
+            "printedPages": [
+              83
+            ]
+          }
+        },
+        {
+          "id": "ESCRIBE_DIVERSOS_TEXTOS_CAP_03",
+          "name": "Utiliza convenciones del lenguaje escrito de forma pertinente",
+          "description": "El estudiante usa de forma apropiada recursos textuales para garantizar la claridad, el uso estético del lenguaje y el sentido del texto escrito.",
+          "sourceRef": {
+            "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+            "pdfPages": [
+              83
+            ],
+            "printedPages": [
+              83
+            ]
+          }
+        },
+        {
+          "id": "ESCRIBE_DIVERSOS_TEXTOS_CAP_04",
+          "name": "Reflexiona y evalúa la forma, el contenido y contexto del texto escrito",
+          "description": "El estudiante se distancia del texto que ha escrito para revisar de manera permanente el contenido, la coherencia, cohesión y adecuación a la situación comunicativa con la finalidad de mejorarlo. También implica analizar, comparar y contrastar las características de los usos del lenguaje escrito y sus posibilidades, así como su repercusión en otras personas o su relación con otros textos según el contexto sociocultural.",
+          "sourceRef": {
+            "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+            "pdfPages": [
+              83
+            ],
+            "printedPages": [
+              83
+            ]
+          }
+        }
+      ],
       "standardsByCycle": {
-        "VI": null,
-        "VII": null
+        "VI": {
+          "description": "Escribe diversos tipos de textos de forma reflexiva. Adecúa su texto al destinatario, propósito y el registro a partir de su experiencia previa y de fuentes de información complementarias. Organiza y desarrolla lógicamente las ideas en torno a un tema, y las estructura en párrafos y subtítulos de acuerdo a algunos géneros discursivos. Establece relaciones entre ideas a través del uso adecuado de varios tipos de conectores, referentes y emplea vocabulario variado. Utiliza recursos ortográficos y textuales para separar y aclarar expresiones e ideas, así como diferenciar el significado de las palabras con la intención de darle claridad y sentido a su texto. Reflexiona y evalúa de manera permanente la coherencia y cohesión de las ideas en el texto que escribe, así como el uso del lenguaje para argumentar, reforzar o sugerir sentidos y producir diversos efectos en el lector según la situación comunicativa.",
+          "sourceRef": {
+            "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+            "pdfPages": [
+              84
+            ],
+            "printedPages": [
+              84
+            ]
+          },
+          "verificationStatus": "extracted-from-pdf-text-layer-draft-documento-de-trabajo",
+          "note": "15 Para evaluarla coherencia de un texto, en todos los niveles del mapa, se consideran algunos criterios relacionados a los vicios que los escritores deben evitar: saltos | inesperados de información, digresiones (añadir información no relevante), repetición y contradicción de ideas, así como vacíos de información. | 16 La habilidad “estructura en párrafos” alude a la distribución de ideas en textos, como, por ejemplo, cuentos, novelas, ensayos, descripciones, entre otros. Las demás | habilidades descritas en el mapa aluden también a la producción de otros tipos de textos, como, por ejemplo, afiches, avisos, organizadores de información, entre otros. | 17 Se refiere al uso del punto y seguido para expresar expresiones e ideas, y el punto aparte para separar párrafos. | 18 Para evaluar la coherencia de un texto, en todos los niveles del mapa, se consideran algunos criterios relacionados a los vicios que los criterios deben evitar: saltos | inesperados de información, digresiones (añadir información no relevante), reiteración y contradicción de ideas, así como vacíos de información. | 19 Escribir, a partir de este nivel, se refiere a la escritura convencional. Se espera que los estudiantes se inicien en esta escritura en el primer grado y la consoliden en el | segundo grado de primaria. | 20 En las capacidades descritas por grado se especifican, algunas de las relaciones entre las ideas que establecen los estudiantes y los conectores que usan al escribir. | 21 Los recursos ortográficos básicos considerados para este mapa son: mayúsculas en nombres de personas y al inicio de un texto, punto final, dos puntos, comas, viñetas | o guiones en enumeraciones, y signos de interrogación y admiración (en el III Ciclo se consideran solo los subrayados). | 22 Escribir en este nivel se refiere a la escritura no convencional; es decir, los estudiantes producen textos en los que ponen en juego sus hipótesis de escritura: hipótesis | de cantidad (“hace falta un cierto número de caracteres cuando se trata de escribir algo”), hipótesis de variedad (“para poder leer cosas diferentes debe haber una diferencia | objetiva en las escrituras”), hipótesis silábica (“cada letra vale por una sílaba”), hipótesis silábico–alfabética (“descubre que la sílaba está compuesta por varios elementos | menores: a veces escribe las letras correspondientes a la sílaba y a veces continúa escribiendo una letra por sílaba”) e hipótesis alfabética (“comprende que cada uno de | los caracteres de la escritura corresponden a valores sonoros menores de la sílaba, y realiza sistemáticamente un análisis sonoro de los fonemas de las palabras que va a | escribir”) (Ferreiro y Teberosky, 2005)."
+        },
+        "VII": {
+          "description": "Escribe diversos tipos de textos de forma reflexiva. Adecúa su texto al destinatario, propósito y el registro a partir de su experiencia previa, de fuentes de información complementarias y divergentes, y de su conocimiento del contexto histórico y sociocultural. Organiza y desarrolla lógicamente las ideas en torno a un tema, y las estructura en párrafos, capítulos o apartados de acuerdo a distintos géneros discursivos. Establece relaciones entre ideas a través del uso preciso de diversos recursos cohesivos. Emplea vocabulario variado, especializado y preciso, así como una variedad de recursos ortográficos y textuales para darle claridad y sentido a su texto. Reflexiona y evalúa de manera permanente la validez de la información, la coherencia y cohesión de las ideas en el texto que escribe; controla el lenguaje para contraargumentar, reforzar o sugerir sentidos y producir diversos efectos en el lector según la situación comunicativa.",
+          "sourceRef": {
+            "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+            "pdfPages": [
+              84
+            ],
+            "printedPages": [
+              84
+            ]
+          },
+          "verificationStatus": "extracted-from-pdf-text-layer-draft-documento-de-trabajo",
+          "note": "15 Para evaluarla coherencia de un texto, en todos los niveles del mapa, se consideran algunos criterios relacionados a los vicios que los escritores deben evitar: saltos | inesperados de información, digresiones (añadir información no relevante), repetición y contradicción de ideas, así como vacíos de información. | 16 La habilidad “estructura en párrafos” alude a la distribución de ideas en textos, como, por ejemplo, cuentos, novelas, ensayos, descripciones, entre otros. Las demás | habilidades descritas en el mapa aluden también a la producción de otros tipos de textos, como, por ejemplo, afiches, avisos, organizadores de información, entre otros. | 17 Se refiere al uso del punto y seguido para expresar expresiones e ideas, y el punto aparte para separar párrafos. | 18 Para evaluar la coherencia de un texto, en todos los niveles del mapa, se consideran algunos criterios relacionados a los vicios que los criterios deben evitar: saltos | inesperados de información, digresiones (añadir información no relevante), reiteración y contradicción de ideas, así como vacíos de información. | 19 Escribir, a partir de este nivel, se refiere a la escritura convencional. Se espera que los estudiantes se inicien en esta escritura en el primer grado y la consoliden en el | segundo grado de primaria. | 20 En las capacidades descritas por grado se especifican, algunas de las relaciones entre las ideas que establecen los estudiantes y los conectores que usan al escribir. | 21 Los recursos ortográficos básicos considerados para este mapa son: mayúsculas en nombres de personas y al inicio de un texto, punto final, dos puntos, comas, viñetas | o guiones en enumeraciones, y signos de interrogación y admiración (en el III Ciclo se consideran solo los subrayados). | 22 Escribir en este nivel se refiere a la escritura no convencional; es decir, los estudiantes producen textos en los que ponen en juego sus hipótesis de escritura: hipótesis | de cantidad (“hace falta un cierto número de caracteres cuando se trata de escribir algo”), hipótesis de variedad (“para poder leer cosas diferentes debe haber una diferencia | objetiva en las escrituras”), hipótesis silábica (“cada letra vale por una sílaba”), hipótesis silábico–alfabética (“descubre que la sílaba está compuesta por varios elementos | menores: a veces escribe las letras correspondientes a la sílaba y a veces continúa escribiendo una letra por sílaba”) e hipótesis alfabética (“comprende que cada uno de | los caracteres de la escritura corresponden a valores sonoros menores de la sílaba, y realiza sistemáticamente un análisis sonoro de los fonemas de las palabras que va a | escribir”) (Ferreiro y Teberosky, 2005)."
+        }
       },
       "performancesByGrade": {
-        "1": null,
-        "2": null,
-        "3": null,
-        "4": null,
-        "5": null
-      },
-      "sourceRef": {
-        "document": "Programa Curricular de Educación Secundaria — MINEDU, 2016 (R.M. N.° 649-2016-MINEDU)",
-        "pdfPages": [
-          90,
-          91,
-          92,
-          93,
-          94,
-          95,
-          96,
-          97,
-          98,
-          99,
-          100,
-          101,
-          102,
-          103,
-          104,
-          105,
-          106,
-          107,
-          108
+        "1": [
+          {
+            "id": "ESCRIBE_DIVERSOS_TEXTOS_G1_01",
+            "text": "Escribe diversos tipos de textos, adecuándose al destinatario tipo textual y a algunas características del género discursivo, de acuerdo al propósito comunicativo, distinguiendo el registro formal e informal, seleccionando el formato y soporte, e incorporando un vocabulario pertinente que incluye sinónimos y diversos términos propios de los campos del saber.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                85
+              ],
+              "printedPages": [
+                85
+              ]
+            },
+            "pdfPage": 85,
+            "printedPage": 85
+          },
+          {
+            "id": "ESCRIBE_DIVERSOS_TEXTOS_G1_02",
+            "text": "Desarrolla sus ideas en torno a un tema de acuerdo al propósito comunicativo , ampliando la información de forma pertinente. Organiza y jerarquiza las ideas en párrafos y subtemas, estableciendo relaciones lógicas (en especial, de consecuencia, contraste y comparación) a través de algunos referentes y conectores, y utilizando recursos gramaticales y ortográficos (como la tildación diacrítica) que contribuyen al sentido de su texto.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                85
+              ],
+              "printedPages": [
+                85
+              ]
+            },
+            "pdfPage": 85,
+            "printedPage": 85
+          },
+          {
+            "id": "ESCRIBE_DIVERSOS_TEXTOS_G1_03",
+            "text": "Emplea recursos textuales y figuras retóricas (comparaciones e hipérboles, entre otras) con distintos propósitos, como aclarar ideas (ejemplificaciones), reforzar o sugerir sentidos en el texto, así como para caracterizar personas, personajes y escenarios, o para elaborar patrones rítmicos y versos libres, con el fin de producir efectos en el lector (como el entretenimiento o el suspenso).",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                85
+              ],
+              "printedPages": [
+                85
+              ]
+            },
+            "pdfPage": 85,
+            "printedPage": 85
+          },
+          {
+            "id": "ESCRIBE_DIVERSOS_TEXTOS_G1_04",
+            "text": "Reflexiona y evalúa de manera permanente el texto que escribe, revisando si se adecúa a la situación comunicativa, si las ideas son coherentes entre sí o se presentan vacíos de información, así como el uso pertinente de conectores, referentes y vocabulario, además de los recursos ortográficos empleados para mejorar y garantizar el sentido de su texto.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                85
+              ],
+              "printedPages": [
+                85
+              ]
+            },
+            "pdfPage": 85,
+            "printedPage": 85
+          },
+          {
+            "id": "ESCRIBE_DIVERSOS_TEXTOS_G1_05",
+            "text": "Emite un juicio sobre el sentido de los recursos formales utilizados y el efecto de su texto en los lectores, sistematizando aspectos gramaticales y ortográficos, características de tipos textuales y géneros discursivos, así como otras convenciones vinculadas con el lenguaje escrito.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                85
+              ],
+              "printedPages": [
+                85
+              ]
+            },
+            "pdfPage": 85,
+            "printedPage": 85
+          }
+        ],
+        "2": [
+          {
+            "id": "ESCRIBE_DIVERSOS_TEXTOS_G2_01",
+            "text": "Escribe diversos tipos de textos, adecuándose al destinatario, registro formal e informal, tipo textual y a algunas características del género discursivo, de acuerdo al propósito comunicativo, distinguiendo el registro formal e informal, seleccionando el formato y soporte, e incorporando un vocabulario pertinente que incluye sinónimos y diversos términos propios de los campos del saber.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                85
+              ],
+              "printedPages": [
+                85
+              ]
+            },
+            "pdfPage": 85,
+            "printedPage": 85
+          },
+          {
+            "id": "ESCRIBE_DIVERSOS_TEXTOS_G2_02",
+            "text": "Desarrolla sus ideas en torno a un tema de acuerdo al propósito comunicativo, ampliando l a información de forma pertinente. Organiza y jerarquiza las ideas en párrafos, subtemas o secciones, estableciendo relaciones lógicas (en especial, de comparación, simultaneidad y disyunción) a través de diversos referentes y conectores, y utilizando recursos gramaticales y ortográficos (como la tildación diacrítica) que contribuyen al sentido de su texto.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                85
+              ],
+              "printedPages": [
+                85
+              ]
+            },
+            "pdfPage": 85,
+            "printedPage": 85
+          },
+          {
+            "id": "ESCRIBE_DIVERSOS_TEXTOS_G2_03",
+            "text": "Emplea algunas estrategias discursivas, recursos textuales y figuras retóricas (símiles, epítetos e hipérboles, entre otras) con distintos propósitos, c omo aclarar ideas (ejemplificaciones), reforzar o sugerir sentidos en el texto, así como para caracterizar personas, personajes y escenarios, o para elaborar patrones rítmicos y versos libres, con el fin de producir efectos (como el entretenimiento, el suspenso o la persuasión).",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                85
+              ],
+              "printedPages": [
+                85
+              ]
+            },
+            "pdfPage": 85,
+            "printedPage": 85
+          },
+          {
+            "id": "ESCRIBE_DIVERSOS_TEXTOS_G2_04",
+            "text": "Reflexiona y evalúa de manera permanente el texto que escribe, revisando si se adecúa a la situación comunicativa, si las ideas son coherentes entre sí o se presentan vacíos de información, así como el uso pertinente de conectores, referentes y vocabulario, además de los recursos ortográficos empleados para mejorar y garantizar el sentido de su texto.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                85
+              ],
+              "printedPages": [
+                85
+              ]
+            },
+            "pdfPage": 85,
+            "printedPage": 85
+          },
+          {
+            "id": "ESCRIBE_DIVERSOS_TEXTOS_G2_05",
+            "text": "Emite un juicio sobre el sentido de los recursos formales utilizados y el efecto de su texto en los lectores, sistematizando aspectos gramaticales y ortográficos, características de diversos tipos textuales y géneros discursivos, así como otras convenciones vinculadas con el lenguaje escrito.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                85
+              ],
+              "printedPages": [
+                85
+              ]
+            },
+            "pdfPage": 85,
+            "printedPage": 85
+          }
+        ],
+        "3": [
+          {
+            "id": "ESCRIBE_DIVERSOS_TEXTOS_G3_01",
+            "text": "Escribe diversos tipos de textos, adecuándose al destinatario, tipo textual y a algunas características del género discursivo, de acuerdo al propósito comunicativo, usando estratégicamente el registro formal e informal, seleccionando el formato y soporte, incorporando un vocabulario pertinente que incluye sinónimos y algunos términos especializados.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                86
+              ],
+              "printedPages": [
+                86
+              ]
+            },
+            "pdfPage": 86,
+            "printedPage": 86
+          },
+          {
+            "id": "ESCRIBE_DIVERSOS_TEXTOS_G3_02",
+            "text": "Desarrolla sus ideas en torno a un tema de acuerdo al propósito comunicativo, ampliando la información de forma pertinente. Organiza y jerarquiza en párrafos, subtemas, secciones, estableciendo relaciones lógicas (en especial, de comparación, simultaneidad y disyunción) a través de diversos referentes, conectores y otros marcadores textuales, y utilizando recursos gramaticales y ortográficos (como la tildación diacrítica) que contribuyen al sentido de su texto.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                86
+              ],
+              "printedPages": [
+                86
+              ]
+            },
+            "pdfPage": 86,
+            "printedPage": 86
+          },
+          {
+            "id": "ESCRIBE_DIVERSOS_TEXTOS_G3_03",
+            "text": "Emplea algunas estrategias discursivas, recursos textuales y figuras retóricas (metáforas, antítesis, sinestesia, entre otras) con distintos propósitos, como aclarar ideas (ejemplificaciones), reforzar o sugerir sentidos en el texto, así como para caracterizar personas, personajes y escenarios, o para elaborar patrones rítmicos y versos libres, con el fin de producir efectos en el lector (como el suspenso y la persuasión).",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                86
+              ],
+              "printedPages": [
+                86
+              ]
+            },
+            "pdfPage": 86,
+            "printedPage": 86
+          },
+          {
+            "id": "ESCRIBE_DIVERSOS_TEXTOS_G3_04",
+            "text": "Reflexiona y evalúa de manera permanente el texto que escribe, revisando si se adecúa a la situación comunicativa, si las ideas son coherentes y se relacionan entre sí, así como el uso preciso de recursos cohesivos y vocabulario especializado, además de los recursos ortográficos empleados para mejorar y garantizar el sentido de su texto.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                86
+              ],
+              "printedPages": [
+                86
+              ]
+            },
+            "pdfPage": 86,
+            "printedPage": 86
+          },
+          {
+            "id": "ESCRIBE_DIVERSOS_TEXTOS_G3_05",
+            "text": "Emite un juicio sobre el modo en que el lenguaje refuerza o sugiere sentidos en su texto y produce efectos en los lectores, sistematizando aspectos formales, gramaticales y ortográficos, características de tipos textuales y géneros discursivos, así como otras convenciones vinculadas con el lenguaje escrito.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                86
+              ],
+              "printedPages": [
+                86
+              ]
+            },
+            "pdfPage": 86,
+            "printedPage": 86
+          }
+        ],
+        "4": [
+          {
+            "id": "ESCRIBE_DIVERSOS_TEXTOS_G4_01",
+            "text": "Escribe diversos tipos de textos, adecuándose al destinatario, tipo textual y a diversas características del género discursivo, de acuerdo al propósito comunicativo, usando estratégicamente el registro formal e informal, seleccionando el formato y soporte, y un vocabulario pertinente y preciso que incluye sinónimos y términos especializados.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                86
+              ],
+              "printedPages": [
+                86
+              ]
+            },
+            "pdfPage": 86,
+            "printedPage": 86
+          },
+          {
+            "id": "ESCRIBE_DIVERSOS_TEXTOS_G4_02",
+            "text": "Desarrolla sus ideas en torno a un tema de acuerdo al propósito comunicativo, ampliando la información de forma pertinente. Organiza y jerarquiza en párrafos, capítulos, secciones, y estableciendo diversas relaciones lógicas a través de un conjunto variado de referentes, conectores y otros marcadores textuales, y utilizando recursos gramaticales y ortográficos (como la tildación diacrítica y los tiempos verbales) que contribuyen al sentido de su texto.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                86
+              ],
+              "printedPages": [
+                86
+              ]
+            },
+            "pdfPage": 86,
+            "printedPage": 86
+          },
+          {
+            "id": "ESCRIBE_DIVERSOS_TEXTOS_G4_03",
+            "text": "Emplea diversas estrategias discursivas y figuras retóricas con distintos propósitos, como contraargumentar, reforzar o sugerir sentidos en el texto, así como para caracterizar personas, personajes y escenarios, o para elaborar patrones rítmicos y versos libres, con el fin de producir efectos en el lector (como el suspenso y la persuasión).",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                86
+              ],
+              "printedPages": [
+                86
+              ]
+            },
+            "pdfPage": 86,
+            "printedPage": 86
+          },
+          {
+            "id": "ESCRIBE_DIVERSOS_TEXTOS_G4_04",
+            "text": "Reflexiona y evalúa de manera permanente el texto que escribe, revisando si se adecúa a la situación comunicativa, si las ideas son coherentes y se relacionan entre sí, así como el uso preciso de recursos cohesivos y vocabulario especializado, además de los recursos ortográficos empleados para mejorar y garantizar el sentido de su texto.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                86
+              ],
+              "printedPages": [
+                86
+              ]
+            },
+            "pdfPage": 86,
+            "printedPage": 86
+          },
+          {
+            "id": "ESCRIBE_DIVERSOS_TEXTOS_G4_05",
+            "text": "Emite un juicio crítico sobre el modo en que el lenguaje refuerza o sugiere sentidos en el texto que escribe y produce efectos en los lectores, explicando y sistematizando aspectos formales, gramaticales y ortográficos, características de tipos textuales y géneros discursivos, así como otras convenciones vinculadas con el lenguaje escrito.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                86
+              ],
+              "printedPages": [
+                86
+              ]
+            },
+            "pdfPage": 86,
+            "printedPage": 86
+          }
+        ],
+        "5": [
+          {
+            "id": "ESCRIBE_DIVERSOS_TEXTOS_G5_01",
+            "text": "Escribe diversos tipos de textos, adecuándose al destinatario, tipo textual y a diversas características del género discursivo de acuerdo al propósito comunicativo, usando estratégicamente el registro formal e informal, seleccionando el formato y soporte, y un vocabulario pertinente y preciso que incluye sinónimos y términos especializados.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                87
+              ],
+              "printedPages": [
+                87
+              ]
+            },
+            "pdfPage": 87,
+            "printedPage": 87
+          },
+          {
+            "id": "ESCRIBE_DIVERSOS_TEXTOS_G5_02",
+            "text": "Desarrolla sus ideas en torno a un tema de acuerdo al propósito comunicativo, ampliando la información de forma pertinente. Organiza y jerarquiza en párrafos, capítulos, secciones, y estableciendo diversas relaciones lógicas a través de un conjunto variado de referentes, conectores y otros marcadores textuales, y utilizando recursos gramaticales y ortográficos (como la tildación diacrítica y los tiempos verbales) que contribuyen al sentido de su texto.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                87
+              ],
+              "printedPages": [
+                87
+              ]
+            },
+            "pdfPage": 87,
+            "printedPage": 87
+          },
+          {
+            "id": "ESCRIBE_DIVERSOS_TEXTOS_G5_03",
+            "text": "Emplea diversas estrategias discursivas y figuras retóricas con distintos propósitos, como persuadir, contraargumentar, reforzar o sugerir sentidos en el texto, así como para caracterizar personas, personajes y escenarios, o para elaborar patrones rítmicos y versos libres, con el fin de producir efectos en el lector (como el suspenso y la verosimilitud).",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                87
+              ],
+              "printedPages": [
+                87
+              ]
+            },
+            "pdfPage": 87,
+            "printedPage": 87
+          },
+          {
+            "id": "ESCRIBE_DIVERSOS_TEXTOS_G5_04",
+            "text": "Reflexiona y evalúa de manera permanente el texto que escribe, revisando si se adecúa a la situación comunicativa, si las ideas son coherentes y se relacionan entre sí, así como el uso preciso de recursos cohesivos y vocabulario especializado, además de los recursos ortográficos empleados para mejorar y garantizar el sentido de su texto.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                87
+              ],
+              "printedPages": [
+                87
+              ]
+            },
+            "pdfPage": 87,
+            "printedPage": 87
+          },
+          {
+            "id": "ESCRIBE_DIVERSOS_TEXTOS_G5_05",
+            "text": "Emite un juicio crítico sobre el modo en que el lenguaje refuerza o sugiere sentidos en el texto que escribe y produce efectos en los lectores, explicando y sistematizando aspectos formales, gramaticales y ortográficos, características de tipos textuales y géneros discursivos, así como otras convenciones vinculadas con el lenguaje escrito.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                87
+              ],
+              "printedPages": [
+                87
+              ]
+            },
+            "pdfPage": 87,
+            "printedPage": 87
+          }
         ]
       },
-      "verificationStatus": "label-extracted-pending-curricular-extraction",
-      "extractionNotes": "Nombre normalizado en primera pasada OCR; capacidades, estándares y desempeños pendientes de transcripción y cotejo visual."
+      "sourceRef": {
+        "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+        "pdfPages": [
+          83,
+          84,
+          85,
+          86,
+          87
+        ],
+        "printedPages": [
+          83,
+          84,
+          85,
+          86,
+          87
+        ]
+      },
+      "verificationStatus": "extracted-from-draft-pdf-text-layer-pending-final-rm649-audit",
+      "extractionNotes": "Extraído de capa de texto digital del Documento de trabajo (217 pp.)."
     }
   ],
   "auditNotes": [
-    "Primera pasada OCR.",
-    "Capacidades, estándares y desempeños pendientes de extracción y cotejo visual.",
-    "Este archivo conserva las competencias identificadas, pero capacidades, estándares y desempeños permanecen pendientes.",
-    "No usar como catálogo completo ni habilitar generación documental curricular con estos registros hasta completar la extracción y auditoría visual."
+    "Extraído directamente de la capa de texto digital del PDF adjunto (Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)), páginas 73–94.",
+    "El PDF fuente corresponde a la versión \"Documento de trabajo\" (217 pp., marca de agua vectorial); mantiene pending-visual-audit respecto al PDF final escaneado R.M. N.° 649-2016-MINEDU (259 pp.)."
   ]
 }

@@ -1,7 +1,18 @@
 {
   "catalogId": "CNEB-SECUNDARIA",
-  "sourceSection": "VII",
-  "status": "partial-extraction-not-production-ready",
+  "sourceSection": "III",
+  "status": "extracted-from-draft-documento-de-trabajo-pending-rm649-final-audit",
+  "sourceRef": {
+    "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+    "pdfPages": [
+      201,
+      217
+    ],
+    "printedPages": [
+      201,
+      217
+    ]
+  },
   "competencies": [
     {
       "id": "SE_DESENVUELVE_ENTORNOS_VIRTUALES_TIC",
@@ -16,30 +27,196 @@
         4,
         5
       ],
-      "capacities": [],
+      "capacities": [
+        {
+          "id": "SE_DESENVUELVE_ENTORNOS_VIRTUALES_TIC_CAP_01",
+          "name": "Personaliza entornos virtuales",
+          "description": "Consiste en adecuar la apariencia y funcionalidad de los entornos virtuales de acuerdo con las actividades, valores, cultura y personalidad.",
+          "sourceRef": {
+            "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+            "pdfPages": [
+              205
+            ],
+            "printedPages": [
+              205
+            ]
+          }
+        },
+        {
+          "id": "SE_DESENVUELVE_ENTORNOS_VIRTUALES_TIC_CAP_02",
+          "name": "Gestiona información del entorno virtual",
+          "description": "Consiste en organizar y sistematizar la información del entorno virtual de manera ética y pertinente tomando en cuenta sus tipos y niveles así como la relevancia para sus actividades.",
+          "sourceRef": {
+            "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+            "pdfPages": [
+              205
+            ],
+            "printedPages": [
+              205
+            ]
+          }
+        },
+        {
+          "id": "SE_DESENVUELVE_ENTORNOS_VIRTUALES_TIC_CAP_03",
+          "name": "Interactúa en entornos virtuales",
+          "description": "Consiste en organizar e interpretar las interacciones con otros para realizar actividades en conjunto y construir vínculos coherentes según la edad, valores y contexto socio-cultural.",
+          "sourceRef": {
+            "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+            "pdfPages": [
+              205
+            ],
+            "printedPages": [
+              205
+            ]
+          }
+        },
+        {
+          "id": "SE_DESENVUELVE_ENTORNOS_VIRTUALES_TIC_CAP_04",
+          "name": "Crea objetos virtuales en diversos formatos",
+          "description": "Es construir materiales digitales con diversos propósitos. Es el resultado de un proceso de mejoras sucesivas y retroalimentación desde el contexto escolar y en su vida cotidiana.",
+          "sourceRef": {
+            "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+            "pdfPages": [
+              205
+            ],
+            "printedPages": [
+              205
+            ]
+          }
+        }
+      ],
       "standardsByCycle": {
-        "VI": null,
-        "VII": null
+        "VI": {
+          "description": "Se desenvuelve en los entornos virtuales cuando interpreta e integra en su entorno virtual personal, consolidado como manifestación de su identidad en la comunidad virtual, distintas actividades, valores, actitudes y conocimientos de otros contextos socio-culturales a partir de criterios de actuación desarrollados y seleccionados por él mismo.",
+          "sourceRef": {
+            "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+            "pdfPages": [
+              206
+            ],
+            "printedPages": [
+              206
+            ]
+          },
+          "verificationStatus": "extracted-from-pdf-text-layer-draft-documento-de-trabajo"
+        },
+        "VII": {
+          "description": "Se desenvuelve en los entornos virtuales cuando representa, interactúa e influye en otros entornos virtuales personales de contextos socio-culturales distintos de manera consciente y sistemática, a partir de la integralidad de su identidad manifestada en su entorno virtual personal.",
+          "sourceRef": {
+            "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+            "pdfPages": [
+              206
+            ],
+            "printedPages": [
+              206
+            ]
+          },
+          "verificationStatus": "extracted-from-pdf-text-layer-draft-documento-de-trabajo"
+        }
       },
       "performancesByGrade": {
-        "1": null,
-        "2": null,
-        "3": null,
-        "4": null,
-        "5": null
-      },
-      "sourceRef": {
-        "document": "Programa Curricular de Educación Secundaria — MINEDU, 2016 (R.M. N.° 649-2016-MINEDU)",
-        "pdfPages": [
-          214,
-          215,
-          216,
-          217,
-          218,
-          219
+        "1": [
+          {
+            "id": "SE_DESENVUELVE_ENTORNOS_VIRTUALES_TIC_G1_01",
+            "text": "Practica actividades de investigación, colaboración y elaboración de materiales digitales con responsabilidad y eficiencia para expresar su originalidad",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                207
+              ],
+              "printedPages": [
+                207
+              ]
+            },
+            "pdfPage": 207,
+            "printedPage": 207
+          }
+        ],
+        "2": [
+          {
+            "id": "SE_DESENVUELVE_ENTORNOS_VIRTUALES_TIC_G2_01",
+            "text": "Realiza actividades de investigación, colaboración y elaboración de materiales digitales a partir de su perfil personal asegurando su privacidad, seguridad y eficacia.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                207
+              ],
+              "printedPages": [
+                207
+              ]
+            },
+            "pdfPage": 207,
+            "printedPage": 207
+          }
+        ],
+        "3": [
+          {
+            "id": "SE_DESENVUELVE_ENTORNOS_VIRTUALES_TIC_G3_01",
+            "text": "Asume roles y funciones diversas en actividades de investigación, colaboración y elaboración de materiales digitales en entornos virtuales para comprender y evaluar dichas actividades.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                208
+              ],
+              "printedPages": [
+                208
+              ]
+            },
+            "pdfPage": 208,
+            "printedPage": 208
+          }
+        ],
+        "4": [
+          {
+            "id": "SE_DESENVUELVE_ENTORNOS_VIRTUALES_TIC_G4_01",
+            "text": "Gestiona actividades de investigación, de colaboración y elaboración de materiales digitales programando sus interacciones o generando modelos interactivos desde su perfil personal",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                208
+              ],
+              "printedPages": [
+                208
+              ]
+            },
+            "pdfPage": 208,
+            "printedPage": 208
+          }
+        ],
+        "5": [
+          {
+            "id": "SE_DESENVUELVE_ENTORNOS_VIRTUALES_TIC_G5_01",
+            "text": "Integra sus procesos de aprendizaje, su vida cotidiana y contexto socio-cultural configurando los entornos virtuales en que participa para generar actividades complejas y comprensivas",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                208
+              ],
+              "printedPages": [
+                208
+              ]
+            },
+            "pdfPage": 208,
+            "printedPage": 208
+          }
         ]
       },
-      "verificationStatus": "label-extracted-pending-curricular-extraction",
+      "sourceRef": {
+        "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+        "pdfPages": [
+          205,
+          206,
+          207,
+          208
+        ],
+        "printedPages": [
+          205,
+          206,
+          207,
+          208
+        ]
+      },
+      "verificationStatus": "extracted-from-draft-pdf-text-layer-pending-final-rm649-audit",
+      "extractionNotes": "Extraído de capa de texto digital del Documento de trabajo (217 pp.). Observaciones de fuente: En pp. 207–208 la fuente impresa repite por error las 5 capacidades de \"Indaga mediante métodos científicos\"; se conservaron las 4 capacidades oficiales de TIC tomadas de p. 205. En p. 204 el título agrega por error \"Ciencias Sociales\". Versión Documento de trabajo: cada grado presenta 1 desempeño sintético (pp. 207–208).",
       "isTransversal": true
     },
     {
@@ -55,37 +232,789 @@
         4,
         5
       ],
-      "capacities": [],
+      "capacities": [
+        {
+          "id": "GESTIONA_APRENDIZAJE_AUTONOMA_CAP_01",
+          "name": "Define metas de aprendizaje",
+          "description": "es darse cuenta y comprender aquello que se necesita aprender para resolver una tarea dada. Es reconocer los saberes, las habilidades y los recursos que están a su alcance y si estas le permitirán lograr la tarea, para que a partir de esto pueda plantear metas viables.",
+          "sourceRef": {
+            "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+            "pdfPages": [
+              213
+            ],
+            "printedPages": [
+              213
+            ]
+          }
+        },
+        {
+          "id": "GESTIONA_APRENDIZAJE_AUTONOMA_CAP_02",
+          "name": "Organiza acciones estratégicas para alcanzar sus metas",
+          "description": "implica que debe pensar y proyectarse en cómo organizarse mirando el todo y las partes de su organización y determinar hasta dónde debe llegar para ser eficiente, así como establecer qué hacer para fijar los mecanismos que le permitan alcanzar sus temas de aprendizaje",
+          "sourceRef": {
+            "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+            "pdfPages": [
+              213
+            ],
+            "printedPages": [
+              213
+            ]
+          }
+        },
+        {
+          "id": "GESTIONA_APRENDIZAJE_AUTONOMA_CAP_03",
+          "name": "Monitorea y ajusta su desempeño durante el proceso de aprendizaje",
+          "description": "es hacer seguimiento de su propio grado de avance con relación a las metas de aprendizaje que se ha propuesto, mostrando confianza en sí mismo y capacidad para autorregularse. Evalúa si las acciones seleccionadas y la planificación de las mismas son las más pertinentes para alcanzar sus metas de aprendizaje. Implica la disposición e iniciativa para hacer ajustes oportunos a sus acciones con el fin de lograr los resultados previstos.",
+          "sourceRef": {
+            "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+            "pdfPages": [
+              213
+            ],
+            "printedPages": [
+              213
+            ]
+          }
+        }
+      ],
       "standardsByCycle": {
-        "VI": null,
-        "VII": null
+        "VI": {
+          "description": "Gestiona su aprendizaje de manera autónoma al darse cuenta lo que debe aprender al distinguir lo sencillo o complejo de una tarea, y por ende define metas personales respaldándose en sus potencialidades. Comp rende que debe organizarse lo más específico posible y que lo planteado incluya las mejores estrategias, procedimientos, recursos que le permitan realizar una tarea en base a sus experiencias. Monitorea de manera permanente sus avances respecto a las met as de aprendizaje previamente establecidas al evaluar el proceso de realización de la tarea y realiza ajustes considerando los aportes de otros grupos de trabajo mostrando disposición a los posibles cambios.",
+          "sourceRef": {
+            "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+            "pdfPages": [
+              214
+            ],
+            "printedPages": [
+              214
+            ]
+          },
+          "verificationStatus": "extracted-from-pdf-text-layer-draft-documento-de-trabajo"
+        },
+        "VII": {
+          "description": "Gestiona su aprendizaje de manera autónoma al darse cuenta lo que debe aprender, al establecer prioridades en la realización de una tarea tomando en cuenta su viabilidad, y por ende definir metas personales respaldándose en sus potencialidades y oportunidades de aprendizaje. Comprende que debe organizarse lo más realista y específico posible y que lo planteado sea alcanzable, medible y considere las mejores estrategias, procedimientos, re cursos, escenarios en base a sus experiencias y previendo posibles cambios de cursos de acción que le permitan alcanzar la meta. Monitorea de manera permanente sus avances respecto a las metas de aprendizaje previamente establecidas al evaluar el nivel de logro de sus resultados y la viabilidad de la meta respecto de sus acciones, si lo cree conveniente realiza ajustes a los planes en base al análisis de sus avances y los aportes de los grupos de trabajo y el suyo propio mostrando disposición a los posibles cambios.",
+          "sourceRef": {
+            "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+            "pdfPages": [
+              214
+            ],
+            "printedPages": [
+              214
+            ]
+          },
+          "verificationStatus": "extracted-from-pdf-text-layer-draft-documento-de-trabajo"
+        }
       },
       "performancesByGrade": {
-        "1": null,
-        "2": null,
-        "3": null,
-        "4": null,
-        "5": null
-      },
-      "sourceRef": {
-        "document": "Programa Curricular de Educación Secundaria — MINEDU, 2016 (R.M. N.° 649-2016-MINEDU)",
-        "pdfPages": [
-          220,
-          221,
-          222,
-          223,
-          224,
-          225,
-          226
+        "1": [
+          {
+            "id": "GESTIONA_APRENDIZAJE_AUTONOMA_G1_01",
+            "text": "Se da cuenta qué debe aprender en relación a una tarea.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                215
+              ],
+              "printedPages": [
+                215
+              ]
+            },
+            "pdfPage": 215,
+            "printedPage": 215
+          },
+          {
+            "id": "GESTIONA_APRENDIZAJE_AUTONOMA_G1_02",
+            "text": "Puede definirlas como met as personales.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                215
+              ],
+              "printedPages": [
+                215
+              ]
+            },
+            "pdfPage": 215,
+            "printedPage": 215
+          },
+          {
+            "id": "GESTIONA_APRENDIZAJE_AUTONOMA_G1_03",
+            "text": "Entiende que la organización tiene que incluir mejores estrategias.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                215
+              ],
+              "printedPages": [
+                215
+              ]
+            },
+            "pdfPage": 215,
+            "printedPage": 215
+          },
+          {
+            "id": "GESTIONA_APRENDIZAJE_AUTONOMA_G1_04",
+            "text": "Comprende la importancia de los procedimientos que le permitan lograr una meta.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                215
+              ],
+              "printedPages": [
+                215
+              ]
+            },
+            "pdfPage": 215,
+            "printedPage": 215
+          },
+          {
+            "id": "GESTIONA_APRENDIZAJE_AUTONOMA_G1_05",
+            "text": "Considera sus experiencias.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                215
+              ],
+              "printedPages": [
+                215
+              ]
+            },
+            "pdfPage": 215,
+            "printedPage": 215
+          },
+          {
+            "id": "GESTIONA_APRENDIZAJE_AUTONOMA_G1_06",
+            "text": "Monitorea sus avances cuando evalúa las acciones realizadas.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                215
+              ],
+              "printedPages": [
+                215
+              ]
+            },
+            "pdfPage": 215,
+            "printedPage": 215
+          },
+          {
+            "id": "GESTIONA_APRENDIZAJE_AUTONOMA_G1_07",
+            "text": "Considera un comentario de otros.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                215
+              ],
+              "printedPages": [
+                215
+              ]
+            },
+            "pdfPage": 215,
+            "printedPage": 215
+          },
+          {
+            "id": "GESTIONA_APRENDIZAJE_AUTONOMA_G1_08",
+            "text": "Muestra atención en realizar cambios necesarios.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                215
+              ],
+              "printedPages": [
+                215
+              ]
+            },
+            "pdfPage": 215,
+            "printedPage": 215
+          }
+        ],
+        "2": [
+          {
+            "id": "GESTIONA_APRENDIZAJE_AUTONOMA_G2_01",
+            "text": "Distingue si la tarea es sencilla o compleja.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                215
+              ],
+              "printedPages": [
+                215
+              ]
+            },
+            "pdfPage": 215,
+            "printedPage": 215
+          },
+          {
+            "id": "GESTIONA_APRENDIZAJE_AUTONOMA_G2_02",
+            "text": "Puede definir metas personales a través de las tareas.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                215
+              ],
+              "printedPages": [
+                215
+              ]
+            },
+            "pdfPage": 215,
+            "printedPage": 215
+          },
+          {
+            "id": "GESTIONA_APRENDIZAJE_AUTONOMA_G2_03",
+            "text": "Considera sus potencialidades para establecer metas de aprendizaje.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                215
+              ],
+              "printedPages": [
+                215
+              ]
+            },
+            "pdfPage": 215,
+            "printedPage": 215
+          },
+          {
+            "id": "GESTIONA_APRENDIZAJE_AUTONOMA_G2_04",
+            "text": "Entiende que la organización tiene que ser específica.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                215
+              ],
+              "printedPages": [
+                215
+              ]
+            },
+            "pdfPage": 215,
+            "printedPage": 215
+          },
+          {
+            "id": "GESTIONA_APRENDIZAJE_AUTONOMA_G2_05",
+            "text": "Comprende qu e la organización debe incluir las mejores estrategias, procedimientos, recursos que le permitan lograr una meta.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                215
+              ],
+              "printedPages": [
+                215
+              ]
+            },
+            "pdfPage": 215,
+            "printedPage": 215
+          },
+          {
+            "id": "GESTIONA_APRENDIZAJE_AUTONOMA_G2_06",
+            "text": "Considera como muy importante el usar su experiencia.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                215
+              ],
+              "printedPages": [
+                215
+              ]
+            },
+            "pdfPage": 215,
+            "printedPage": 215
+          },
+          {
+            "id": "GESTIONA_APRENDIZAJE_AUTONOMA_G2_07",
+            "text": "Monitorea de manera permanente sus avances al evaluar el proceso de realización de la tarea.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                215
+              ],
+              "printedPages": [
+                215
+              ]
+            },
+            "pdfPage": 215,
+            "printedPage": 215
+          },
+          {
+            "id": "GESTIONA_APRENDIZAJE_AUTONOMA_G2_08",
+            "text": "Realiza ajustes dándose cuenta de la importancia del aporte de otros grupos.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                215
+              ],
+              "printedPages": [
+                215
+              ]
+            },
+            "pdfPage": 215,
+            "printedPage": 215
+          },
+          {
+            "id": "GESTIONA_APRENDIZAJE_AUTONOMA_G2_09",
+            "text": "Muestra disposición a realizar cambios necesarios.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                215
+              ],
+              "printedPages": [
+                215
+              ]
+            },
+            "pdfPage": 215,
+            "printedPage": 215
+          }
+        ],
+        "3": [
+          {
+            "id": "GESTIONA_APRENDIZAJE_AUTONOMA_G3_01",
+            "text": "Sabe qué le falta aprender para realizar una tarea.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                216
+              ],
+              "printedPages": [
+                216
+              ]
+            },
+            "pdfPage": 216,
+            "printedPage": 216
+          },
+          {
+            "id": "GESTIONA_APRENDIZAJE_AUTONOMA_G3_02",
+            "text": "Considera sus prioridades y potencialidades.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                216
+              ],
+              "printedPages": [
+                216
+              ]
+            },
+            "pdfPage": 216,
+            "printedPage": 216
+          },
+          {
+            "id": "GESTIONA_APRENDIZAJE_AUTONOMA_G3_03",
+            "text": "Define y establece metas a partir de las tareas.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                216
+              ],
+              "printedPages": [
+                216
+              ]
+            },
+            "pdfPage": 216,
+            "printedPage": 216
+          },
+          {
+            "id": "GESTIONA_APRENDIZAJE_AUTONOMA_G3_04",
+            "text": "Entiende y empieza a organizarse considerando ser específico.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                216
+              ],
+              "printedPages": [
+                216
+              ]
+            },
+            "pdfPage": 216,
+            "printedPage": 216
+          },
+          {
+            "id": "GESTIONA_APRENDIZAJE_AUTONOMA_G3_05",
+            "text": "Es capaz de elegir la mejor estrategia, procedimientos y escenarios.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                216
+              ],
+              "printedPages": [
+                216
+              ]
+            },
+            "pdfPage": 216,
+            "printedPage": 216
+          },
+          {
+            "id": "GESTIONA_APRENDIZAJE_AUTONOMA_G3_06",
+            "text": "Considera sus ex periencias la posibilidad de realizar un cambio estratégico que le permita alcanzar la meta.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                216
+              ],
+              "printedPages": [
+                216
+              ]
+            },
+            "pdfPage": 216,
+            "printedPage": 216
+          },
+          {
+            "id": "GESTIONA_APRENDIZAJE_AUTONOMA_G3_07",
+            "text": "Monitorea de manera permanente un avance.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                216
+              ],
+              "printedPages": [
+                216
+              ]
+            },
+            "pdfPage": 216,
+            "printedPage": 216
+          },
+          {
+            "id": "GESTIONA_APRENDIZAJE_AUTONOMA_G3_08",
+            "text": "Compara los niveles de logro y con los aportes de otros tiene una primera conclusión de lo realizado.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                216
+              ],
+              "printedPages": [
+                216
+              ]
+            },
+            "pdfPage": 216,
+            "printedPage": 216
+          },
+          {
+            "id": "GESTIONA_APRENDIZAJE_AUTONOMA_G3_09",
+            "text": "Se presenta flexible a los cambios requeridos.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                216
+              ],
+              "printedPages": [
+                216
+              ]
+            },
+            "pdfPage": 216,
+            "printedPage": 216
+          }
+        ],
+        "4": [
+          {
+            "id": "GESTIONA_APRENDIZAJE_AUTONOMA_G4_01",
+            "text": "Sabe, de manera autón oma, qué debe aprender en relación a una tarea.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                216
+              ],
+              "printedPages": [
+                216
+              ]
+            },
+            "pdfPage": 216,
+            "printedPage": 216
+          },
+          {
+            "id": "GESTIONA_APRENDIZAJE_AUTONOMA_G4_02",
+            "text": "Considera prioridades potencialidades y oportunidades.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                216
+              ],
+              "printedPages": [
+                216
+              ]
+            },
+            "pdfPage": 216,
+            "printedPage": 216
+          },
+          {
+            "id": "GESTIONA_APRENDIZAJE_AUTONOMA_G4_03",
+            "text": "Define y establece lo que debe aprender como meta de aprendizaje.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                216
+              ],
+              "printedPages": [
+                216
+              ]
+            },
+            "pdfPage": 216,
+            "printedPage": 216
+          },
+          {
+            "id": "GESTIONA_APRENDIZAJE_AUTONOMA_G4_04",
+            "text": "Entiende y empieza a organizarse considerando ser específico y que lo organizado deb a ser alcanzable.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                216
+              ],
+              "printedPages": [
+                216
+              ]
+            },
+            "pdfPage": 216,
+            "printedPage": 216
+          },
+          {
+            "id": "GESTIONA_APRENDIZAJE_AUTONOMA_G4_05",
+            "text": "Considera las mejores estrategias, procedimientos, escenarios en base a sus experiencias.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                216
+              ],
+              "printedPages": [
+                216
+              ]
+            },
+            "pdfPage": 216,
+            "printedPage": 216
+          },
+          {
+            "id": "GESTIONA_APRENDIZAJE_AUTONOMA_G4_06",
+            "text": "Prevé posibles cambios de cursos de acción que le permitan alcanzar la meta.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                216
+              ],
+              "printedPages": [
+                216
+              ]
+            },
+            "pdfPage": 216,
+            "printedPage": 216
+          },
+          {
+            "id": "GESTIONA_APRENDIZAJE_AUTONOMA_G4_07",
+            "text": "Monitorea de manera permanente sus avances.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                216
+              ],
+              "printedPages": [
+                216
+              ]
+            },
+            "pdfPage": 216,
+            "printedPage": 216
+          },
+          {
+            "id": "GESTIONA_APRENDIZAJE_AUTONOMA_G4_08",
+            "text": "Evalúa el nivel de logro de sus resultados considerando las acciones ejecutadas le permite lo que le permite concluir si tiene que realizar ajustes a algunas de ellas.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                216
+              ],
+              "printedPages": [
+                216
+              ]
+            },
+            "pdfPage": 216,
+            "printedPage": 216
+          },
+          {
+            "id": "GESTIONA_APRENDIZAJE_AUTONOMA_G4_09",
+            "text": "Es capaz de recibir aportes de otros mostrando disposición a los posibles cambios.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                216
+              ],
+              "printedPages": [
+                216
+              ]
+            },
+            "pdfPage": 216,
+            "printedPage": 216
+          }
+        ],
+        "5": [
+          {
+            "id": "GESTIONA_APRENDIZAJE_AUTONOMA_G5_01",
+            "text": "Sabe qué debe aprender en relación a una tarea.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                217
+              ],
+              "printedPages": [
+                217
+              ]
+            },
+            "pdfPage": 217,
+            "printedPage": 217
+          },
+          {
+            "id": "GESTIONA_APRENDIZAJE_AUTONOMA_G5_02",
+            "text": "Considera prioridades, la viabilidad, potencialidades y oportunidades.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                217
+              ],
+              "printedPages": [
+                217
+              ]
+            },
+            "pdfPage": 217,
+            "printedPage": 217
+          },
+          {
+            "id": "GESTIONA_APRENDIZAJE_AUTONOMA_G5_03",
+            "text": "Define y establece con precisión lo que debe aprender como meta de aprendizaje.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                217
+              ],
+              "printedPages": [
+                217
+              ]
+            },
+            "pdfPage": 217,
+            "printedPage": 217
+          },
+          {
+            "id": "GESTIONA_APRENDIZAJE_AUTONOMA_G5_04",
+            "text": "Entiende y empieza a organizarse considerando s er realista y específico y que lo organizado deba ser alcanzable y medible.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                217
+              ],
+              "printedPages": [
+                217
+              ]
+            },
+            "pdfPage": 217,
+            "printedPage": 217
+          },
+          {
+            "id": "GESTIONA_APRENDIZAJE_AUTONOMA_G5_05",
+            "text": "Considera las mejores estrategias, procedimientos, recursos y escenarios en base a sus experiencias.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                217
+              ],
+              "printedPages": [
+                217
+              ]
+            },
+            "pdfPage": 217,
+            "printedPage": 217
+          },
+          {
+            "id": "GESTIONA_APRENDIZAJE_AUTONOMA_G5_06",
+            "text": "Prevé y se muestra atento a posibles cambios de cursos de acción que le per mitan alcanzar la meta.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                217
+              ],
+              "printedPages": [
+                217
+              ]
+            },
+            "pdfPage": 217,
+            "printedPage": 217
+          },
+          {
+            "id": "GESTIONA_APRENDIZAJE_AUTONOMA_G5_07",
+            "text": "Monitorea de manera permanente sus avances.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                217
+              ],
+              "printedPages": [
+                217
+              ]
+            },
+            "pdfPage": 217,
+            "printedPage": 217
+          },
+          {
+            "id": "GESTIONA_APRENDIZAJE_AUTONOMA_G5_08",
+            "text": "Evalúa el nivel de logro de sus resultados y si es viable la meta considerando las acciones ejecutadas.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                217
+              ],
+              "printedPages": [
+                217
+              ]
+            },
+            "pdfPage": 217,
+            "printedPage": 217
+          },
+          {
+            "id": "GESTIONA_APRENDIZAJE_AUTONOMA_G5_09",
+            "text": "Considera realizar ajustes a los planes en base al análisis de sus avances y los aportes de los grupos de trabajo y el suyo propio.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                217
+              ],
+              "printedPages": [
+                217
+              ]
+            },
+            "pdfPage": 217,
+            "printedPage": 217
+          },
+          {
+            "id": "GESTIONA_APRENDIZAJE_AUTONOMA_G5_10",
+            "text": "Muestra confianza en sí mismo y una buena disposición a los posibles cambios que mejoren la organización.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                217
+              ],
+              "printedPages": [
+                217
+              ]
+            },
+            "pdfPage": 217,
+            "printedPage": 217
+          }
         ]
       },
-      "verificationStatus": "label-extracted-pending-curricular-extraction",
+      "sourceRef": {
+        "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+        "pdfPages": [
+          213,
+          214,
+          215,
+          216,
+          217
+        ],
+        "printedPages": [
+          213,
+          214,
+          215,
+          216,
+          217
+        ]
+      },
+      "verificationStatus": "extracted-from-draft-pdf-text-layer-pending-final-rm649-audit",
+      "extractionNotes": "Extraído de capa de texto digital del Documento de trabajo (217 pp.).",
       "isTransversal": true
     }
   ],
-  "warning": "Capacidades, estándares y desempeños pendientes.",
   "auditNotes": [
-    "Este archivo conserva las competencias identificadas, pero capacidades, estándares y desempeños permanecen pendientes.",
-    "No usar como catálogo completo ni habilitar generación documental curricular con estos registros hasta completar la extracción y auditoría visual."
+    "Extraído directamente de la capa de texto digital del PDF adjunto (Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)), páginas 201–217.",
+    "El PDF fuente corresponde a la versión \"Documento de trabajo\" (217 pp., marca de agua vectorial); mantiene pending-visual-audit respecto al PDF final escaneado R.M. N.° 649-2016-MINEDU (259 pp.)."
   ]
 }

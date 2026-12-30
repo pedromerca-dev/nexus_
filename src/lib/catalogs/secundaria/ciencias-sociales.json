@@ -2,13 +2,17 @@
   "catalogId": "CNEB-SECUNDARIA",
   "areaId": "ciencias-sociales",
   "areaName": "Ciencias Sociales",
-  "sourceSection": "6.2",
-  "status": "partial-extraction-not-production-ready",
+  "sourceSection": "2.2",
+  "status": "extracted-from-draft-documento-de-trabajo-pending-rm649-final-audit",
   "sourceRef": {
-    "document": "Programa Curricular de Educación Secundaria — MINEDU, 2016 (R.M. N.° 649-2016-MINEDU)",
+    "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
     "pdfPages": [
-      43,
-      60
+      21,
+      39
+    ],
+    "printedPages": [
+      21,
+      39
     ]
   },
   "competencies": [
@@ -25,43 +29,499 @@
         4,
         5
       ],
-      "capacities": [],
+      "capacities": [
+        {
+          "id": "CONSTRUYE_INTERPRETACIONES_HISTORICAS_CAP_01",
+          "name": "Interpreta críticamente fuentes diversas",
+          "description": "Es reconocer la diversidad de fuentes y su diferente utilidad para abordar un hecho o proceso histórico. Supone ubicarlas en su contexto y comprender, de manera crítica, que estas reflejan una perspectiva particular y tienen diferentes grados de fiabilidad. También implica recurrir a múltiples fuentes.",
+          "sourceRef": {
+            "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+            "pdfPages": [
+              25
+            ],
+            "printedPages": [
+              25
+            ]
+          }
+        },
+        {
+          "id": "CONSTRUYE_INTERPRETACIONES_HISTORICAS_CAP_02",
+          "name": "Comprende el tiempo histórico",
+          "description": "Es usar las nociones relativas al tiempo de manera pertinente, reconociendo que los sistemas de medición temporal son convenciones que dependen de distintas tradiciones culturales y que el tiempo histórico tiene diferentes duraciones. Asimismo, implica ordenar los hechos y procesos históricos cronológicamente y explicar los cambios y permanencias que se dan en ellos.",
+          "sourceRef": {
+            "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+            "pdfPages": [
+              25
+            ],
+            "printedPages": [
+              25
+            ]
+          }
+        },
+        {
+          "id": "CONSTRUYE_INTERPRETACIONES_HISTORICAS_CAP_03",
+          "name": "Elabora explicaciones sobre procesos históricos",
+          "description": "Es jerarquizar las causas de los procesos históricos relacionando las motivaciones de sus protagonistas con su cosmovisión y la época en la que vivieron. También es establecer las múltiples consecuencias de los procesos del pasado y sus implicancias en el presente, así como reconocer que este va construyendo nuestro futuro.",
+          "sourceRef": {
+            "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+            "pdfPages": [
+              25
+            ],
+            "printedPages": [
+              25
+            ]
+          }
+        }
+      ],
       "standardsByCycle": {
-        "VI": null,
-        "VII": null
+        "VI": {
+          "description": "Construye interpretaciones históricas sobre hechos o procesos del Perú y el mundo, en los que explica hechos o procesos históricos, a partir de la clasificación de las causas y consecuencias, reconociendo sus cambios y permanencias, y usando términos históricos. Explica su relevancia a partir de los cambios y permanencias que generan en el tiempo, empleando distintos referentes y convenciones temporales, así como conceptos relacionados a instituciones sociopolíticas y la economía. Compara e integra información de diversas fuentes, estableciendo diferencias entre las narraciones de los hechos y las interpretaciones de los autores de las fuentes.",
+          "sourceRef": {
+            "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+            "pdfPages": [
+              26
+            ],
+            "printedPages": [
+              26
+            ]
+          },
+          "verificationStatus": "extracted-from-pdf-text-layer-draft-documento-de-trabajo"
+        },
+        "VII": {
+          "description": "Construye interpretaciones históricas sobre la base de los problemas históricos del Perú y el mundo en relación a los grandes cambios y permanencias a lo largo de la historia, empleando conceptos sociales, políticos y económicos abstractos y complejos. Jerarquiza múltiples causas y consecuencias de los hechos o procesos históricos. Establece relaciones entre esos procesos históricos y situaciones o procesos actuales. Explica cómo, las acciones humanas, individuales o grupales, van configurando el pasado y el presente y pueden configurar el futuro. Explica la perspectiva de los protagonistas, relacionando sus acciones con sus motivaciones. Contrasta diversas interpretaciones del pasado, a partir de distintas fuentes evaluadas en su contexto y perspectiva. Reconoce la validez de las fuentes para comprender variados puntos de vista.",
+          "sourceRef": {
+            "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+            "pdfPages": [
+              26
+            ],
+            "printedPages": [
+              26
+            ]
+          },
+          "verificationStatus": "extracted-from-pdf-text-layer-draft-documento-de-trabajo"
+        }
       },
       "performancesByGrade": {
-        "1": null,
-        "2": null,
-        "3": null,
-        "4": null,
-        "5": null
-      },
-      "sourceRef": {
-        "document": "Programa Curricular de Educación Secundaria — MINEDU, 2016 (R.M. N.° 649-2016-MINEDU)",
-        "pdfPages": [
-          43,
-          44,
-          45,
-          46,
-          47,
-          48,
-          49,
-          50,
-          51,
-          52,
-          53,
-          54,
-          55,
-          56,
-          57,
-          58,
-          59,
-          60
+        "1": [
+          {
+            "id": "CONSTRUYE_INTERPRETACIONES_HISTORICAS_G1_01",
+            "text": "Obtiene informació n de diversas fuentes sobre un hecho o proceso histórico, distinguiendo entre los hechos y las interpretaciones del pasado. Explica que no hay interpretaciones correctas o incorrectas del pasado, sino que todas reflejan diversos puntos de vista.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                27
+              ],
+              "printedPages": [
+                27
+              ]
+            },
+            "pdfPage": 27,
+            "printedPage": 27
+          },
+          {
+            "id": "CONSTRUYE_INTERPRETACIONES_HISTORICAS_G1_02",
+            "text": "Sitúa en sucesión distintos hechos o procesos de la historia local, regional y nacional, y establece la distancia temporal que hay entre ellos y la actualidad utilizando convenciones temporales, así como períodos o subperíodos de la historia nacional y mundial.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                27
+              ],
+              "printedPages": [
+                27
+              ]
+            },
+            "pdfPage": 27,
+            "printedPage": 27
+          },
+          {
+            "id": "CONSTRUYE_INTERPRETACIONES_HISTORICAS_G1_03",
+            "text": "Elabora explicaciones sobre un hecho o proceso histórico basadas en sus causas y consecuencias.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                27
+              ],
+              "printedPages": [
+                27
+              ]
+            },
+            "pdfPage": 27,
+            "printedPage": 27
+          },
+          {
+            "id": "CONSTRUYE_INTERPRETACIONES_HISTORICAS_G1_04",
+            "text": "Explica las ideas, creencias, valores y actitudes de personajes históricos o grupos sociales según el contexto en el que vivieron.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                27
+              ],
+              "printedPages": [
+                27
+              ]
+            },
+            "pdfPage": 27,
+            "printedPage": 27
+          }
+        ],
+        "2": [
+          {
+            "id": "CONSTRUYE_INTERPRETACIONES_HISTORICAS_G2_01",
+            "text": "Utiliza diversas fuentes para indagar sobre un determinado hecho o proceso histórico, identificando el contexto histórico (características de la época) en el que fueron producidas y complementando una con otra.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                27
+              ],
+              "printedPages": [
+                27
+              ]
+            },
+            "pdfPage": 27,
+            "printedPage": 27
+          },
+          {
+            "id": "CONSTRUYE_INTERPRETACIONES_HISTORICAS_G2_02",
+            "text": "Sitúa en sucesión distintos hechos o procesos de la historia local, regional y nacional, y los relaciona con hechos o procesos históricos más generales. Identifica cómo, en distintas épocas, hay algunos aspectos que cambian y otros que permanecen igual.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                27
+              ],
+              "printedPages": [
+                27
+              ]
+            },
+            "pdfPage": 27,
+            "printedPage": 27
+          },
+          {
+            "id": "CONSTRUYE_INTERPRETACIONES_HISTORICAS_G2_03",
+            "text": "Elabora explicaciones sobre hechos o procesos históricos a partir de la clasificación de sus causas y consecuencias, reconociendo la simultaneidad en algunos de ellos y utilizando términos históricos.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                27
+              ],
+              "printedPages": [
+                27
+              ]
+            },
+            "pdfPage": 27,
+            "printedPage": 27
+          },
+          {
+            "id": "CONSTRUYE_INTERPRETACIONES_HISTORICAS_G2_04",
+            "text": "Explica la importancia de los hechos o procesos históricos y menciona las razones por las que todas las personas son actores de la historia.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                27
+              ],
+              "printedPages": [
+                27
+              ]
+            },
+            "pdfPage": 27,
+            "printedPage": 27
+          }
+        ],
+        "3": [
+          {
+            "id": "CONSTRUYE_INTERPRETACIONES_HISTORICAS_G3_01",
+            "text": "Analiza distintas fuentes históricas siguiendo distintas pautas para identificar sus características, fiabilidad y finalidad.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                28
+              ],
+              "printedPages": [
+                28
+              ]
+            },
+            "pdfPage": 28,
+            "printedPage": 28
+          },
+          {
+            "id": "CONSTRUYE_INTERPRETACIONES_HISTORICAS_G3_02",
+            "text": "Identifica coincidencias y contradicciones entre ellas, y complementa la información que brindan sobre un mismo aspecto.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                28
+              ],
+              "printedPages": [
+                28
+              ]
+            },
+            "pdfPage": 28,
+            "printedPage": 28
+          },
+          {
+            "id": "CONSTRUYE_INTERPRETACIONES_HISTORICAS_G3_03",
+            "text": "Relaciona distintos hechos de la historia regional con hechos de la historia nacional y mundial y distingue diversos tipos de duraciones históricas: de acontecimientos de corto , mediano y largo plazo.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                28
+              ],
+              "printedPages": [
+                28
+              ]
+            },
+            "pdfPage": 28,
+            "printedPage": 28
+          },
+          {
+            "id": "CONSTRUYE_INTERPRETACIONES_HISTORICAS_G3_04",
+            "text": "Elabora explicaciones históricas sobre hechos, procesos o problemas históricos a partir de la formulación de preguntas y utilizando términos históricos.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                28
+              ],
+              "printedPages": [
+                28
+              ]
+            },
+            "pdfPage": 28,
+            "printedPage": 28
+          },
+          {
+            "id": "CONSTRUYE_INTERPRETACIONES_HISTORICAS_G3_05",
+            "text": "Señala las semejanzas entre algunos aspectos de la forma de vida actual con algunos hechos o procesos históricos relevantes.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                28
+              ],
+              "printedPages": [
+                28
+              ]
+            },
+            "pdfPage": 28,
+            "printedPage": 28
+          }
+        ],
+        "4": [
+          {
+            "id": "CONSTRUYE_INTERPRETACIONES_HISTORICAS_G4_01",
+            "text": "Contrasta las interpretaciones del pasado que se presentan en diversas fuentes y explica que estas tienen distinta utilidad de acuerdo al aspecto que estén indagando.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                28
+              ],
+              "printedPages": [
+                28
+              ]
+            },
+            "pdfPage": 28,
+            "printedPage": 28
+          },
+          {
+            "id": "CONSTRUYE_INTERPRETACIONES_HISTORICAS_G4_02",
+            "text": "Explica que las divisiones entre un periodo histórico y otro se usan para diferenciar épocas que tienen un conjunto de características que denotan una gran transformación de las sociedades.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                28
+              ],
+              "printedPages": [
+                28
+              ]
+            },
+            "pdfPage": 28,
+            "printedPage": 28
+          },
+          {
+            "id": "CONSTRUYE_INTERPRETACIONES_HISTORICAS_G4_03",
+            "text": "Explica que existen hechos que cambian radicalmente algunos aspectos de la forma de vida de las personas pero que otros permanecen igual.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                28
+              ],
+              "printedPages": [
+                28
+              ]
+            },
+            "pdfPage": 28,
+            "printedPage": 28
+          },
+          {
+            "id": "CONSTRUYE_INTERPRETACIONES_HISTORICAS_G4_04",
+            "text": "Elabora explicaciones histó ricas sobre problemas históricos a partir de evidencias diversas y el planteamiento de hipótesis, y utilizando términos históricos.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                28
+              ],
+              "printedPages": [
+                28
+              ]
+            },
+            "pdfPage": 28,
+            "printedPage": 28
+          },
+          {
+            "id": "CONSTRUYE_INTERPRETACIONES_HISTORICAS_G4_05",
+            "text": "Menciona ejemplos de cómo se relacionan las causas de un hecho con sus consecuencias.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                28
+              ],
+              "printedPages": [
+                28
+              ]
+            },
+            "pdfPage": 28,
+            "printedPage": 28
+          },
+          {
+            "id": "CONSTRUYE_INTERPRETACIONES_HISTORICAS_G4_06",
+            "text": "Reconoce que algunos procesos del pasado permiten explicar las situaciones del presente.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                28
+              ],
+              "printedPages": [
+                28
+              ]
+            },
+            "pdfPage": 28,
+            "printedPage": 28
+          }
+        ],
+        "5": [
+          {
+            "id": "CONSTRUYE_INTERPRETACIONES_HISTORICAS_G5_01",
+            "text": "Produce fuentes orales a partir del procesamiento de información obtenida de entrevistas, testimonios, etc.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                29
+              ],
+              "printedPages": [
+                29
+              ]
+            },
+            "pdfPage": 29,
+            "printedPage": 29
+          },
+          {
+            "id": "CONSTRUYE_INTERPRETACIONES_HISTORICAS_G5_02",
+            "text": "Utiliza constantemente todo tipo de fuentes para indagar sobre un hecho o proceso histórico y evalúa la utilidad de estas.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                29
+              ],
+              "printedPages": [
+                29
+              ]
+            },
+            "pdfPage": 29,
+            "printedPage": 29
+          },
+          {
+            "id": "CONSTRUYE_INTERPRETACIONES_HISTORICAS_G5_03",
+            "text": "Explica que las interpretaciones del pasado se enriquecen cuando se usa variedad de fuentes.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                29
+              ],
+              "printedPages": [
+                29
+              ]
+            },
+            "pdfPage": 29,
+            "printedPage": 29
+          },
+          {
+            "id": "CONSTRUYE_INTERPRETACIONES_HISTORICAS_G5_04",
+            "text": "Relaciona distintos hechos o procesos históricos a diversas escalas, explica los cambios y permanencias que se derivan de ellos.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                29
+              ],
+              "printedPages": [
+                29
+              ]
+            },
+            "pdfPage": 29,
+            "printedPage": 29
+          },
+          {
+            "id": "CONSTRUYE_INTERPRETACIONES_HISTORICAS_G5_05",
+            "text": "Analiza como los cambios se producen a ritmos rápidos o lentos en diferentes momentos y explica que dichos cambios no necesariamente conllevan progreso.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                29
+              ],
+              "printedPages": [
+                29
+              ]
+            },
+            "pdfPage": 29,
+            "printedPage": 29
+          },
+          {
+            "id": "CONSTRUYE_INTERPRETACIONES_HISTORICAS_G5_06",
+            "text": "Elabora explicaciones históricas sobre hechos, procesos o problemas históricos, estableciendo jerarquías entre las múltiples causas y evaluando sus consecuencias en hechos posteriores o en la actualidad. Explica las perspectivas de los protagonistas de la historia",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                29
+              ],
+              "printedPages": [
+                29
+              ]
+            },
+            "pdfPage": 29,
+            "printedPage": 29
+          },
+          {
+            "id": "CONSTRUYE_INTERPRETACIONES_HISTORICAS_G5_07",
+            "text": "Explica cómo las acciones u omisiones de las personas han configurado el presente e intervienen en la construcción del futuro",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                29
+              ],
+              "printedPages": [
+                29
+              ]
+            },
+            "pdfPage": 29,
+            "printedPage": 29
+          }
         ]
       },
-      "verificationStatus": "label-extracted-pending-curricular-extraction",
-      "extractionNotes": "Nombre normalizado en primera pasada OCR; capacidades, estándares y desempeños pendientes de transcripción y cotejo visual."
+      "sourceRef": {
+        "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+        "pdfPages": [
+          25,
+          26,
+          27,
+          28,
+          29
+        ],
+        "printedPages": [
+          25,
+          26,
+          27,
+          28,
+          29
+        ]
+      },
+      "verificationStatus": "extracted-from-draft-pdf-text-layer-pending-final-rm649-audit",
+      "extractionNotes": "Extraído de capa de texto digital del Documento de trabajo (217 pp.). Observaciones de fuente: En p. 27 la línea introductoria impresa menciona por error \"construye su identidad\"; corresponde a Construye interpretaciones históricas."
     },
     {
       "id": "GESTIONA_ESPACIO_AMBIENTE",
@@ -76,43 +536,499 @@
         4,
         5
       ],
-      "capacities": [],
+      "capacities": [
+        {
+          "id": "GESTIONA_ESPACIO_AMBIENTE_CAP_01",
+          "name": "Comprende las relaciones entre los elementos naturales y sociales",
+          "description": "Es explicar las dinámicas y transformaciones del espacio geográfico, a partir del reconocimiento de sus elementos naturales y sociales que los componen, así como de las interacciones que se dan entre ambos a escala local, nacional o global.",
+          "sourceRef": {
+            "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+            "pdfPages": [
+              30
+            ],
+            "printedPages": [
+              30
+            ]
+          }
+        },
+        {
+          "id": "GESTIONA_ESPACIO_AMBIENTE_CAP_02",
+          "name": "Maneja fuentes de información para comprender el espacio geográfico",
+          "description": "Es usar distintas fuentes: cartográficas, fotográficas e imágenes diversas, cuadros y gráficos estadísticos, entre otros, para analizar el espacio geográfico, orientarse y desplazarse en él.",
+          "sourceRef": {
+            "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+            "pdfPages": [
+              30
+            ],
+            "printedPages": [
+              30
+            ]
+          }
+        },
+        {
+          "id": "GESTIONA_ESPACIO_AMBIENTE_CAP_03",
+          "name": "Genera acciones para preservar el ambiente",
+          "description": "Es proponer y poner en práctica acciones orientadas al cuidado del ambiente y a contribuir a la prevención de situaciones de riesgo de desastre. Esto supone analizar el impacto de las problemáticas ambientales y territoriales en la vida de las personas.",
+          "sourceRef": {
+            "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+            "pdfPages": [
+              30
+            ],
+            "printedPages": [
+              30
+            ]
+          }
+        }
+      ],
       "standardsByCycle": {
-        "VI": null,
-        "VII": null
+        "VI": {
+          "description": "Gestiona responsablemente el espacio y ambiente al realizar actividades orientadas al cuidado de su localidad. Compara las causas y consecuencias de diversas situaciones de riesgo a diversas escalas para proponer medidas de prevención. Explica cambios y permanencias en el espacio geográfico a diferentes escalas. Explica conflictos socioambientales y territoriales reconociendo sus múltiples dimensiones. Utiliza información y diversas herramientas cartográficas para ubicar y orientar distintos elementos del espacio geográfico, incluyéndose él.",
+          "sourceRef": {
+            "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+            "pdfPages": [
+              31
+            ],
+            "printedPages": [
+              31
+            ]
+          },
+          "verificationStatus": "extracted-from-pdf-text-layer-draft-documento-de-trabajo"
+        },
+        "VII": {
+          "description": "Gestiona responsablemente el espacio y ambiente al proponer alternativas y promover la sostenibilidad del ambiente y la prevención de riesgo de desastre considerando las múltiples dimensiones. Explica las diferentes formas en las que se organiza el espacio geográfico como resultado de las decisiones (acciones o intervención) de los actores sociales. Utiliza fuentes de información geográfica y herramientas digitales para representar e interpretar el espacio geográfico.",
+          "sourceRef": {
+            "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+            "pdfPages": [
+              31
+            ],
+            "printedPages": [
+              31
+            ]
+          },
+          "verificationStatus": "extracted-from-pdf-text-layer-draft-documento-de-trabajo"
+        }
       },
       "performancesByGrade": {
-        "1": null,
-        "2": null,
-        "3": null,
-        "4": null,
-        "5": null
-      },
-      "sourceRef": {
-        "document": "Programa Curricular de Educación Secundaria — MINEDU, 2016 (R.M. N.° 649-2016-MINEDU)",
-        "pdfPages": [
-          43,
-          44,
-          45,
-          46,
-          47,
-          48,
-          49,
-          50,
-          51,
-          52,
-          53,
-          54,
-          55,
-          56,
-          57,
-          58,
-          59,
-          60
+        "1": [
+          {
+            "id": "GESTIONA_ESPACIO_AMBIENTE_G1_01",
+            "text": "Describe las características de un espacio geográfico de acuerdo a las acciones realizadas por los actores sociales.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                32
+              ],
+              "printedPages": [
+                32
+              ]
+            },
+            "pdfPage": 32,
+            "printedPage": 32
+          },
+          {
+            "id": "GESTIONA_ESPACIO_AMBIENTE_G1_02",
+            "text": "Utiliza fuentes cartográficas para abordar diversos temas.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                32
+              ],
+              "printedPages": [
+                32
+              ]
+            },
+            "pdfPage": 32,
+            "printedPage": 32
+          },
+          {
+            "id": "GESTIONA_ESPACIO_AMBIENTE_G1_03",
+            "text": "Utiliza herramientas cartográficas y referencias para ubicarse y ubicar diversos elementos en el espacio geográfico.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                32
+              ],
+              "printedPages": [
+                32
+              ]
+            },
+            "pdfPage": 32,
+            "printedPage": 32
+          },
+          {
+            "id": "GESTIONA_ESPACIO_AMBIENTE_G1_04",
+            "text": "Describe el rol de los diversos actores sociales en las problemáticas ambientale s y territoriales, así como ante situaciones de riesgo; y planifica y ejecuta acciones para el cuidado de su ambiente escolar.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                32
+              ],
+              "printedPages": [
+                32
+              ]
+            },
+            "pdfPage": 32,
+            "printedPage": 32
+          }
+        ],
+        "2": [
+          {
+            "id": "GESTIONA_ESPACIO_AMBIENTE_G2_01",
+            "text": "Describe el espacio geográfico a diferentes escalas, explicando sus cambios y permanencias.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                32
+              ],
+              "printedPages": [
+                32
+              ]
+            },
+            "pdfPage": 32,
+            "printedPage": 32
+          },
+          {
+            "id": "GESTIONA_ESPACIO_AMBIENTE_G2_02",
+            "text": "Elabora fuentes cuantitativas (estadísticas) y cualitativas (entrevistas, fotos, etc.) para obtener información vinculada a las temáticas de estudio.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                32
+              ],
+              "printedPages": [
+                32
+              ]
+            },
+            "pdfPage": 32,
+            "printedPage": 32
+          },
+          {
+            "id": "GESTIONA_ESPACIO_AMBIENTE_G2_03",
+            "text": "Utiliza fuentes cartográficas para abordar diversos temas y emplea la información obtenida en estas fuentes, así como referencias para ubicarse y ubicar diversos elementos en el espacio.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                32
+              ],
+              "printedPages": [
+                32
+              ]
+            },
+            "pdfPage": 32,
+            "printedPage": 32
+          },
+          {
+            "id": "GESTIONA_ESPACIO_AMBIENTE_G2_04",
+            "text": "Explica las diferentes dimensiones de las problemáticas ambientales o territoriales.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                32
+              ],
+              "printedPages": [
+                32
+              ]
+            },
+            "pdfPage": 32,
+            "printedPage": 32
+          },
+          {
+            "id": "GESTIONA_ESPACIO_AMBIENTE_G2_05",
+            "text": "Compara las causas y consecuencias de diversas situaciones de desastre de origen natural o inducido ocurridas en distintos espacios.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                32
+              ],
+              "printedPages": [
+                32
+              ]
+            },
+            "pdfPage": 32,
+            "printedPage": 32
+          },
+          {
+            "id": "GESTIONA_ESPACIO_AMBIENTE_G2_06",
+            "text": "Elabora propuestas para prevenir daños ante riesgo de desastre en su localidad.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                32
+              ],
+              "printedPages": [
+                32
+              ]
+            },
+            "pdfPage": 32,
+            "printedPage": 32
+          }
+        ],
+        "3": [
+          {
+            "id": "GESTIONA_ESPACIO_AMBIENTE_G3_01",
+            "text": "Explica la influencia de los elementos naturales y sociales en las condiciones de vida de la población.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                33
+              ],
+              "printedPages": [
+                33
+              ]
+            },
+            "pdfPage": 33,
+            "printedPage": 33
+          },
+          {
+            "id": "GESTIONA_ESPACIO_AMBIENTE_G3_02",
+            "text": "Utiliza cuadros y gráficos estadísticos para explicar los resultados de sus indagaciones.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                33
+              ],
+              "printedPages": [
+                33
+              ]
+            },
+            "pdfPage": 33,
+            "printedPage": 33
+          },
+          {
+            "id": "GESTIONA_ESPACIO_AMBIENTE_G3_03",
+            "text": "Utiliza diversas herramientas cartográficas para representar un determinado espacio geográfico.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                33
+              ],
+              "printedPages": [
+                33
+              ]
+            },
+            "pdfPage": 33,
+            "printedPage": 33
+          },
+          {
+            "id": "GESTIONA_ESPACIO_AMBIENTE_G3_04",
+            "text": "Explica cómo una problemática ambiental o territorial puede derivar en un conflicto.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                33
+              ],
+              "printedPages": [
+                33
+              ]
+            },
+            "pdfPage": 33,
+            "printedPage": 33
+          },
+          {
+            "id": "GESTIONA_ESPACIO_AMBIENTE_G3_05",
+            "text": "Describe las acciones u omisiones de los actores sociales ante situaciones de riesgo de desastres y problemáticas ambientales y/o territoriales. Explica que la gestión sostenible del ambiente permitirá mejorar la calidad de vida de las personas.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                33
+              ],
+              "printedPages": [
+                33
+              ]
+            },
+            "pdfPage": 33,
+            "printedPage": 33
+          }
+        ],
+        "4": [
+          {
+            "id": "GESTIONA_ESPACIO_AMBIENTE_G4_01",
+            "text": "Explica cómo intervienen los actores sociales en la configuración del espacio geográfico y señala las potencialidades que este ofrece.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                33
+              ],
+              "printedPages": [
+                33
+              ]
+            },
+            "pdfPage": 33,
+            "printedPage": 33
+          },
+          {
+            "id": "GESTIONA_ESPACIO_AMBIENTE_G4_02",
+            "text": "Elabora mapas temáticos simples y de síntesis a diferentes escalas, así como otras representaciones, a partir de diversas fuentes y los utiliza para interpretar el espacio geográfico.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                33
+              ],
+              "printedPages": [
+                33
+              ]
+            },
+            "pdfPage": 33,
+            "printedPage": 33
+          },
+          {
+            "id": "GESTIONA_ESPACIO_AMBIENTE_G4_03",
+            "text": "Analiza un conflicto ambiental y territorial, y reconoce la importancia de la normatividad para prevenirlo.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                33
+              ],
+              "printedPages": [
+                33
+              ]
+            },
+            "pdfPage": 33,
+            "printedPage": 33
+          },
+          {
+            "id": "GESTIONA_ESPACIO_AMBIENTE_G4_04",
+            "text": "Analiza situaciones de riesgo de desastre considerando las diferentes escalas y plantea acciones a realizar frente al cambio climático.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                33
+              ],
+              "printedPages": [
+                33
+              ]
+            },
+            "pdfPage": 33,
+            "printedPage": 33
+          },
+          {
+            "id": "GESTIONA_ESPACIO_AMBIENTE_G4_05",
+            "text": "Realiza acciones para el aprovechamiento sostenible de diversos recursos naturales.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                33
+              ],
+              "printedPages": [
+                33
+              ]
+            },
+            "pdfPage": 33,
+            "printedPage": 33
+          }
+        ],
+        "5": [
+          {
+            "id": "GESTIONA_ESPACIO_AMBIENTE_G5_01",
+            "text": "Explica las razones por las que se elige un espacio o área geográfica para realizar una actividad, un servicio o ubicar un asentamiento poblacional tomando en cuenta sus elementos naturales y sociales.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                34
+              ],
+              "printedPages": [
+                34
+              ]
+            },
+            "pdfPage": 34,
+            "printedPage": 34
+          },
+          {
+            "id": "GESTIONA_ESPACIO_AMBIENTE_G5_02",
+            "text": "Evalúa las formas de utilizar el espacio geográfico a diversas escalas en base a las acciones realizadas por los actores sociales y al impacto en las condiciones de vida de la población.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                34
+              ],
+              "printedPages": [
+                34
+              ]
+            },
+            "pdfPage": 34,
+            "printedPage": 34
+          },
+          {
+            "id": "GESTIONA_ESPACIO_AMBIENTE_G5_03",
+            "text": "Emplea mapas, instrumentos y/o herramientas digitales para trazar rutas y describir desplazamientos a diversas escalas.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                34
+              ],
+              "printedPages": [
+                34
+              ]
+            },
+            "pdfPage": 34,
+            "printedPage": 34
+          },
+          {
+            "id": "GESTIONA_ESPACIO_AMBIENTE_G5_04",
+            "text": "Elabora diversas fuentes y utiliza herramientas cartográficas para representar e interpretar el espacio geográfico a distintas escalas.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                34
+              ],
+              "printedPages": [
+                34
+              ]
+            },
+            "pdfPage": 34,
+            "printedPage": 34
+          },
+          {
+            "id": "GESTIONA_ESPACIO_AMBIENTE_G5_05",
+            "text": "Explica las razones por las que una problemática ambiental o territorial es compleja, en distintas escalas y dimensiones, reconociendo los conflictos reales o potenciales; y propone acciones para prevenirlas.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                34
+              ],
+              "printedPages": [
+                34
+              ]
+            },
+            "pdfPage": 34,
+            "printedPage": 34
+          },
+          {
+            "id": "GESTIONA_ESPACIO_AMBIENTE_G5_06",
+            "text": "Plantea estrategias para reducir la vulnerabilidad frente a posibles desastres y para adaptarse al cambio climático considerando la participación de distintos actores sociales.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                34
+              ],
+              "printedPages": [
+                34
+              ]
+            },
+            "pdfPage": 34,
+            "printedPage": 34
+          }
         ]
       },
-      "verificationStatus": "label-extracted-pending-curricular-extraction",
-      "extractionNotes": "Nombre normalizado en primera pasada OCR; capacidades, estándares y desempeños pendientes de transcripción y cotejo visual."
+      "sourceRef": {
+        "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+        "pdfPages": [
+          30,
+          31,
+          32,
+          33,
+          34
+        ],
+        "printedPages": [
+          30,
+          31,
+          32,
+          33,
+          34
+        ]
+      },
+      "verificationStatus": "extracted-from-draft-pdf-text-layer-pending-final-rm649-audit",
+      "extractionNotes": "Extraído de capa de texto digital del Documento de trabajo (217 pp.). Observaciones de fuente: En p. 33 (4.º grado) existe una viñeta vacía residual que fue omitida."
     },
     {
       "id": "GESTIONA_RECURSOS_ECONOMICOS",
@@ -127,49 +1043,401 @@
         4,
         5
       ],
-      "capacities": [],
+      "capacities": [
+        {
+          "id": "GESTIONA_RECURSOS_ECONOMICOS_CAP_01",
+          "name": "Comprende el funcionam iento del sistema económico y financiero",
+          "description": "Supone identificar los roles de los diversos agentes que intervienen en el sistema, analizar las interacciones entre ellos y comprender el rol del Estado en dichas interrelaciones.",
+          "sourceRef": {
+            "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+            "pdfPages": [
+              35
+            ],
+            "printedPages": [
+              35
+            ]
+          }
+        },
+        {
+          "id": "GESTIONA_RECURSOS_ECONOMICOS_CAP_02",
+          "name": "Toma decisiones económicas y financieras",
+          "description": "Supone planificar el uso de sus recursos económicos de manera sostenible, en función a sus necesidades y posibilidades. También implica asumir una posición crítica frente a los sistemas de producción y de consumo, así como ejercer sus derechos y responsabilidades como consumidor informado.",
+          "sourceRef": {
+            "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+            "pdfPages": [
+              35
+            ],
+            "printedPages": [
+              35
+            ]
+          }
+        }
+      ],
       "standardsByCycle": {
-        "VI": null,
-        "VII": null
+        "VI": {
+          "description": "Gestiona responsablemente los recursos económicos al promover el ahorro y la inver sión de los recursos. Promueve el consumo informado frente a los recursos económicos y los productos y servicios financieros, asumiendo una posición crítica respecto a la publicidad y rechazando toda actividad financiera informal e 5 ilegal. Explica las interrelaciones entre los agentes del sistema económico y financiero nacional teniendo como referencia el mercado. Explica el rol del Estado en el financiamiento del presupuesto nacional.",
+          "sourceRef": {
+            "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+            "pdfPages": [
+              36
+            ],
+            "printedPages": [
+              36
+            ]
+          },
+          "verificationStatus": "extracted-from-pdf-text-layer-draft-documento-de-trabajo",
+          "note": "familia, empresa, Estado"
+        },
+        "VII": {
+          "description": "Gestiona responsablemente los recurso s económicos al promover el ahorro y la inversión de los recursos considerando sus objetivos, riesgos y oportunidades. Asume una posición crítica frente a las actividades económicas y financieras ilícitas e informales, prácticas de producción y consumo que deterioran el ambiente y afectan los derechos humanos, el incumplimiento de responsabilidades tributarias y de las decisiones financieras que no consideran un fin previsional. Analiza las interrelaciones entre los agentes del sistema económico y financiero global teniendo en cuenta el mercado y el comercio mundial. Explica el rol del Estado como agente supervisor del sistema financiero.",
+          "sourceRef": {
+            "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+            "pdfPages": [
+              36
+            ],
+            "printedPages": [
+              36
+            ]
+          },
+          "verificationStatus": "extracted-from-pdf-text-layer-draft-documento-de-trabajo",
+          "note": "familia, empresa, Estado"
+        }
       },
       "performancesByGrade": {
-        "1": null,
-        "2": null,
-        "3": null,
-        "4": null,
-        "5": null
-      },
-      "sourceRef": {
-        "document": "Programa Curricular de Educación Secundaria — MINEDU, 2016 (R.M. N.° 649-2016-MINEDU)",
-        "pdfPages": [
-          43,
-          44,
-          45,
-          46,
-          47,
-          48,
-          49,
-          50,
-          51,
-          52,
-          53,
-          54,
-          55,
-          56,
-          57,
-          58,
-          59,
-          60
+        "1": [
+          {
+            "id": "GESTIONA_RECURSOS_ECONOMICOS_G1_01",
+            "text": "Explica que los recursos económicos son limitados y que por ello se debe tomar decisiones sobre cómo utilizarlos.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                37
+              ],
+              "printedPages": [
+                37
+              ]
+            },
+            "pdfPage": 37,
+            "printedPage": 37
+          },
+          {
+            "id": "GESTIONA_RECURSOS_ECONOMICOS_G1_02",
+            "text": "Explica los roles que desempeñan la familia, las empresas y el Estado en el sistema económico y financiero y que cada uno tiene un rol frente a los procesos económicos en el mercado ( producción, distribución, consumo).",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                37
+              ],
+              "printedPages": [
+                37
+              ]
+            },
+            "pdfPage": 37,
+            "printedPage": 37
+          },
+          {
+            "id": "GESTIONA_RECURSOS_ECONOMICOS_G1_03",
+            "text": "Promueve el ahorro y la inversión de los recursos económicos y financieros a fin de mejorar su bienestar y el de su familia.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                37
+              ],
+              "printedPages": [
+                37
+              ]
+            },
+            "pdfPage": 37,
+            "printedPage": 37
+          },
+          {
+            "id": "GESTIONA_RECURSOS_ECONOMICOS_G1_04",
+            "text": "Analiza de manera reflexiva cómo la publicidad busca influir en sus consumos, proponiendo frente a ello formas de vivir económicamente responsable.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                37
+              ],
+              "printedPages": [
+                37
+              ]
+            },
+            "pdfPage": 37,
+            "printedPage": 37
+          }
+        ],
+        "2": [
+          {
+            "id": "GESTIONA_RECURSOS_ECONOMICOS_G2_01",
+            "text": "Explica los roles que desempeñan la familia, las empresas y el Estado en el sistema económic o y financiero, considerando que uno de los roles del Estado es garantizar el bien común de las personas y que para ello debe asegurar un presupuesto nacional a través de los impuestos.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                37
+              ],
+              "printedPages": [
+                37
+              ]
+            },
+            "pdfPage": 37,
+            "printedPage": 37
+          },
+          {
+            "id": "GESTIONA_RECURSOS_ECONOMICOS_G2_02",
+            "text": "Explica cómo la escasez de los recursos influye en las decisiones de que toma cada agente económico y que frente a ello se dan interacciones entre compradores (demanda) y vendedores (oferta).",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                37
+              ],
+              "printedPages": [
+                37
+              ]
+            },
+            "pdfPage": 37,
+            "printedPage": 37
+          },
+          {
+            "id": "GESTIONA_RECURSOS_ECONOMICOS_G2_03",
+            "text": "Promueve el ahorro y la inversión de los recursos económicos y financieros a fin de mejorar su bienestar y el de su familia, frente a ello propone la formulación de presupuestos personales con los ingresos y egresos individuales o del hogar. Asimismo, explica el riesgo que supone para él y la sociedad optar por la informalidad al momento de tomar decisiones financieras.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                37
+              ],
+              "printedPages": [
+                37
+              ]
+            },
+            "pdfPage": 37,
+            "printedPage": 37
+          },
+          {
+            "id": "GESTIONA_RECURSOS_ECONOMICOS_G2_04",
+            "text": "Ejerce sus derechos y responsabilidades como consumidor informado al tomar decisiones financieras, reconociendo que cada elección implica renunciar a otras necesidades que tienen que ser cubiertas con los mismos recursos.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                37
+              ],
+              "printedPages": [
+                37
+              ]
+            },
+            "pdfPage": 37,
+            "printedPage": 37
+          }
+        ],
+        "3": [
+          {
+            "id": "GESTIONA_RECURSOS_ECONOMICOS_G3_01",
+            "text": "Explica cómo las empresas y las familias toman de cisiones económicas y financieras considerando los indicadores económicos, y los factores que influyen en la oferta y la demanda.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                38
+              ],
+              "printedPages": [
+                38
+              ]
+            },
+            "pdfPage": 38,
+            "printedPage": 38
+          },
+          {
+            "id": "GESTIONA_RECURSOS_ECONOMICOS_G3_02",
+            "text": "Explica que el Estado toma medidas de política económica que permiten la sostenibilidad y el desarrollo económico del país, y que el Estado tiene un rol frente a los delitos económicos y financieros.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                38
+              ],
+              "printedPages": [
+                38
+              ]
+            },
+            "pdfPage": 38,
+            "printedPage": 38
+          },
+          {
+            "id": "GESTIONA_RECURSOS_ECONOMICOS_G3_03",
+            "text": "Formula presupuestos considerando necesidades, deudas y futuros proyectos de ahorro e inversión.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                38
+              ],
+              "printedPages": [
+                38
+              ]
+            },
+            "pdfPage": 38,
+            "printedPage": 38
+          },
+          {
+            "id": "GESTIONA_RECURSOS_ECONOMICOS_G3_04",
+            "text": "Argumenta la importancia del Código de Protección y Defensa del Consumidor para hacer respetar los derechos de consumidor.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                38
+              ],
+              "printedPages": [
+                38
+              ]
+            },
+            "pdfPage": 38,
+            "printedPage": 38
+          }
+        ],
+        "4": [
+          {
+            "id": "GESTIONA_RECURSOS_ECONOMICOS_G4_01",
+            "text": "Explica cómo el Estado cumple un rol supervisor dentro sistema financiero nacional y define la política fiscal y monetaria del país.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                38
+              ],
+              "printedPages": [
+                38
+              ]
+            },
+            "pdfPage": 38,
+            "printedPage": 38
+          },
+          {
+            "id": "GESTIONA_RECURSOS_ECONOMICOS_G4_02",
+            "text": "Explica la importancia de optar por un fondo previsional y reflexiona sobre las consecuencias negativas que trae el incumplimiento de obligaciones tributarias y crediticias.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                38
+              ],
+              "printedPages": [
+                38
+              ]
+            },
+            "pdfPage": 38,
+            "printedPage": 38
+          },
+          {
+            "id": "GESTIONA_RECURSOS_ECONOMICOS_G4_03",
+            "text": "Decide de forma razonada la elección de productos y servicios que ofrece el mercado financiero peruano a través de los intermediación financiera directa e indirecta.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                38
+              ],
+              "printedPages": [
+                38
+              ]
+            },
+            "pdfPage": 38,
+            "printedPage": 38
+          },
+          {
+            "id": "GESTIONA_RECURSOS_ECONOMICOS_G4_04",
+            "text": "Reflexiona sobre los riesgos que suponen optar por el consumo de productos y bienes que afectan al ambiente y los derechos humanos.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                38
+              ],
+              "printedPages": [
+                38
+              ]
+            },
+            "pdfPage": 38,
+            "printedPage": 38
+          }
+        ],
+        "5": [
+          {
+            "id": "GESTIONA_RECURSOS_ECONOMICOS_G5_01",
+            "text": "Analiza las interrelaciones entre los agentes del sistema económico y financiero nacional y global y reflexiona sobre el impacto de la globalización en su vida y en la de los demás.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                39
+              ],
+              "printedPages": [
+                39
+              ]
+            },
+            "pdfPage": 39,
+            "printedPage": 39
+          },
+          {
+            "id": "GESTIONA_RECURSOS_ECONOMICOS_G5_02",
+            "text": "Explica la dinámica de los bloques económicos mundiales y el papel de los organismos financieros internacionales. Expresa la importancia que tienen los tratados y convenios económicos, el mercado de capitales internacionales y el comercio internacional para el desarrollo del país.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                39
+              ],
+              "printedPages": [
+                39
+              ]
+            },
+            "pdfPage": 39,
+            "printedPage": 39
+          },
+          {
+            "id": "GESTIONA_RECURSOS_ECONOMICOS_G5_03",
+            "text": "Propone alternativas para el uso responsable de los recursos económicos y financieros del país teniendo en cuenta los riesgos y oportunidades que ofrece el contexto económico global.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                39
+              ],
+              "printedPages": [
+                39
+              ]
+            },
+            "pdfPage": 39,
+            "printedPage": 39
+          },
+          {
+            "id": "GESTIONA_RECURSOS_ECONOMICOS_G5_04",
+            "text": "Utiliza las normas que protegen los derechos de los consumidores en sus decisiones económicas y financieras.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                39
+              ],
+              "printedPages": [
+                39
+              ]
+            },
+            "pdfPage": 39,
+            "printedPage": 39
+          }
         ]
       },
-      "verificationStatus": "label-extracted-pending-curricular-extraction",
-      "extractionNotes": "Nombre normalizado en primera pasada OCR; capacidades, estándares y desempeños pendientes de transcripción y cotejo visual."
+      "sourceRef": {
+        "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+        "pdfPages": [
+          35,
+          36,
+          37,
+          38,
+          39
+        ],
+        "printedPages": [
+          35,
+          36,
+          37,
+          38,
+          39
+        ]
+      },
+      "verificationStatus": "extracted-from-draft-pdf-text-layer-pending-final-rm649-audit",
+      "extractionNotes": "Extraído de capa de texto digital del Documento de trabajo (217 pp.)."
     }
   ],
   "auditNotes": [
-    "Primera pasada OCR.",
-    "Capacidades, estándares y desempeños pendientes de extracción y cotejo visual.",
-    "Este archivo conserva las competencias identificadas, pero capacidades, estándares y desempeños permanecen pendientes.",
-    "No usar como catálogo completo ni habilitar generación documental curricular con estos registros hasta completar la extracción y auditoría visual."
+    "Extraído directamente de la capa de texto digital del PDF adjunto (Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)), páginas 21–39.",
+    "El PDF fuente corresponde a la versión \"Documento de trabajo\" (217 pp., marca de agua vectorial); mantiene pending-visual-audit respecto al PDF final escaneado R.M. N.° 649-2016-MINEDU (259 pp.)."
   ]
 }

@@ -1,61 +1,88 @@
 {
   "catalogId": "CNEB-SECUNDARIA",
-  "version": "0.3.0-operational-integration",
-  "overallStatus": "incomplete-not-production-verified",
+  "version": "0.5.0-complete-with-religion-rm649",
+  "overallStatus": "complete-31-of-31-pending-visual-audit-of-29-draft-competencies",
   "operationalStatus": "ready",
   "documentaryAuditStatus": "pending-visual-audit",
+  "generationEnabled": true,
   "sourceDocumentVerified": true,
-  "sourcePageCount": 259,
+  "sourcePageCount": 217,
+  "sourcePdf": "programa-nivel-secundaria-ebr__1__f654c79a.pdf",
+  "officialScannedPdfForReligion": {
+    "file": "programa-curricular-educacion-secundaria_3f4443dd.pdf",
+    "normativeReference": "R.M. N.° 649-2016-MINEDU",
+    "totalPages": 259,
+    "verifiedPages": [
+      2,
+      3,
+      4,
+      29,
+      30,
+      202,
+      203,
+      204,
+      205,
+      206,
+      207,
+      208,
+      209,
+      210,
+      211,
+      212,
+      213,
+      214
+    ]
+  },
   "checks": [
     {
       "id": "source-identity",
       "status": "verified-at-document-level",
-      "evidence": "PDF suministrado: Programa Curricular de Educación Secundaria, MINEDU, R.M. N.° 649-2016-MINEDU; 259 páginas físicas (numeración impresa 1:1 en pp. 2–259)."
+      "evidence": "10 áreas + 2 transversales extraídas del Documento de trabajo digital (217 pp.); Educación Religiosa (2 competencias) y tabla oficial de áreas/competencias (p. 29) verificadas visualmente en el PDF oficial escaneado R.M. N.° 649-2016-MINEDU (259 pp.)."
     },
     {
       "id": "grade-cycle-structure",
       "status": "verified-at-structure-level",
-      "evidence": "Cinco grados; ciclo VI (1.° y 2.°), ciclo VII (3.°, 4.° y 5.°)."
+      "evidence": "Cinco grados; ciclo VI (1.º y 2.º), ciclo VII (3.º, 4.º y 5.º)."
     },
     {
       "id": "area-count",
-      "status": "verified-at-structure-level",
-      "evidence": "11 áreas curriculares oficiales sincronizadas en catalog.json."
+      "status": "verified-against-official-rm649-p29",
+      "evidence": "11 áreas curriculares oficiales confirmadas en R.M. N.° 649-2016-MINEDU p. 29 e índice p. 3."
     },
     {
       "id": "competency-labels",
-      "status": "verified-at-structure-level",
-      "evidence": "29 competencias de área y 2 transversales (31 en total) con IDs normalizados (incluyendo ASUME_EXPERIENCIA_ENCUENTRO_DIOS)."
+      "status": "verified-against-official-rm649-p29",
+      "evidence": "Cuadro oficial R.M. N.° 649-2016-MINEDU p. 29 confirma exactamente 31 competencias (29 de área + 2 transversales). No faltan competencias adicionales. Nota: DPCC figura como \"Convive y participa democráticamente en la búsqueda del bien común.\" en p. 29 (cotejo pendiente)."
     },
     {
       "id": "capacities",
-      "status": "partial",
-      "evidence": "DPCC: 9 capacidades verificadas e incorporadas en catalog.json. Restantes 10 áreas y 2 transversales pendientes de importación documental."
+      "status": "complete-31-of-31",
+      "evidence": "31/31 competencias con 110 capacidades y descripciones completas (106 del Documento de trabajo + 4 de Educación Religiosa transcritas visualmente de R.M. N.° 649-2016-MINEDU pp. 204 y 209)."
     },
     {
       "id": "cycle-standards",
-      "status": "partial",
-      "evidence": "DPCC: estándares VI y VII transcritos e incorporados en catalog.json. Restantes 10 áreas y 2 transversales pendientes de importación documental."
+      "status": "complete-62-of-62",
+      "evidence": "62/62 estándares (VI: 31/31, VII: 31/31): 58 del Documento de trabajo + 4 de Educación Religiosa transcritos visualmente de R.M. N.° 649-2016-MINEDU pp. 205 y 210."
     },
     {
       "id": "grade-performances",
-      "status": "pending-extraction",
-      "evidence": "Desempeños de 1.° a 5.° pendientes de carga documental verificada; nunca se infieren a partir de estándares de ciclo ni se copian entre grados."
+      "status": "complete-155-of-155-blocks",
+      "evidence": "31/31 competencias (155/155 bloques de grado) con 769 desempeños específicos de 1.º a 5.º (724 del Documento de trabajo + 45 de Educación Religiosa: 25 de CONSTRUYE_IDENTIDAD_PERSONA_HUMANA pp. 206–208 y 20 de ASUME_EXPERIENCIA_ENCUENTRO_DIOS pp. 211–213)."
     },
     {
       "id": "examples",
-      "status": "pending-extraction",
-      "evidence": "Ejemplos no importados aún; el contrato y adaptador ya contemplan separación explícita de desempeños y ejemplos."
+      "status": "extracted-from-draft-pdf",
+      "evidence": "16 ejemplos explícitos (\"Ejemplo:\") separados en el campo example de cada desempeño. Educación Religiosa (pp. 202–213) no presenta ejemplos explícitos separados."
     },
     {
       "id": "source-page-traceability",
-      "status": "partial",
-      "evidence": "source-map.json actualizado con rango corregido pp. 220–226 para GESTIONA_APRENDIZAJE_AUTONOMA; falta página exacta por desempeño individual."
+      "status": "verified",
+      "evidence": "Cada capacidad, estándar y desempeño incluye pdfPages, printedPages y sourceRef.document apuntando exactamente al PDF origen correspondiente (217 pp. borrador o 259 pp. R.M. N.° 649-2016-MINEDU)."
     },
     {
       "id": "visual-audit",
-      "status": "pending",
-      "evidence": "PDF escaneado sin capa de texto incrustada ni OCR local en el entorno; la transcripción masiva literal desde salida del modelo fue bloqueada por filtros de contenido."
+      "status": "partial-religion-done-29-pending",
+      "evidence": "Educación Religiosa (2/31 competencias, pp. 202–213) y cuadro oficial (p. 29) verificados visualmente en R.M. N.° 649-2016-MINEDU (259 pp.). Pendiente cotejo visual de las otras 29 competencias frente al PDF oficial escaneado de 259 pp."
     },
     {
       "id": "primary-fallback",
@@ -65,17 +92,11 @@
     {
       "id": "operational-pipeline",
       "status": "ready",
-      "evidence": "Adaptador, contratos, validador, prompt, ruta API con aislamiento Ciclo VI/VII, configurador guiado y metadatos PDF integrados."
+      "evidence": "Adaptador, contratos, validador, prompt, ruta API con aislamiento Ciclo VI/VII, configurador guiado y metadatos PDF integrados. Educación Religiosa ya entrega capacidades, estándares y desempeños oficiales completos."
     }
   ],
   "releaseGate": [
-    "Importar mediante dataset estructurado verificado las capacidades oficiales restantes (29 competencias sin capacidades).",
-    "Importar estándares de aprendizaje de ciclos VI y VII para las 29 competencias restantes.",
-    "Importar desempeños oficiales por grado (1.° a 5.°) sin derivarlos de estándares de ciclo.",
-    "Separar ejemplos, notas y precisiones de los desempeños.",
-    "Completar página impresa y página física por registro individual.",
-    "Ejecutar cotejo visual final contra el PDF MINEDU y actualizar isReady documental."
-  ],
-  "dpccPhase2": "capacities and VI/VII cycle standards synced into catalog.json; grade performances pending",
-  "generationEnabled": true
+    "Cotejar visualmente las 29 competencias restantes (10 áreas + 2 transversales) frente al PDF oficial escaneado R.M. N.° 649-2016-MINEDU (259 pp.), incluyendo diferencias editoriales en DPCC (nombre de \"Convive y participa democráticamente en la búsqueda del bien común\"), Matemática, CyT y TIC.",
+    "Actualizar isReady documental a true únicamente tras completar el cotejo visual de las 31 competencias contra R.M. N.° 649-2016-MINEDU."
+  ]
 }

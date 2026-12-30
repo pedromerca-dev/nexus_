@@ -2,13 +2,17 @@
   "catalogId": "CNEB-SECUNDARIA",
   "areaId": "educacion-para-el-trabajo",
   "areaName": "Educación para el Trabajo",
-  "sourceSection": "6.10",
-  "status": "partial-extraction-not-production-ready",
+  "sourceSection": "2.10",
+  "status": "extracted-from-draft-documento-de-trabajo-pending-rm649-final-audit",
   "sourceRef": {
-    "document": "Programa Curricular de Educación Secundaria — MINEDU, 2016 (R.M. N.° 649-2016-MINEDU)",
+    "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
     "pdfPages": [
-      195,
-      201
+      190,
+      199
+    ],
+    "printedPages": [
+      190,
+      199
     ]
   },
   "competencies": [
@@ -25,38 +29,581 @@
         4,
         5
       ],
-      "capacities": [],
+      "capacities": [
+        {
+          "id": "GESTIONA_PROYECTOS_EMPRENDIMIENTO_CAP_01",
+          "name": "Crea propuestas de valor",
+          "description": "Genera alternativas de solución creativas e innovadoras a través de un bien o servicio que resuelva una necesidad no satisfecha o un problema social que investiga en su entorno; evalúa la pertinencia de sus alternativas de solución validando sus ideas con las personas que busca beneficiar o impactar, y la viabilidad de las alternativas de solución en base a criterios para seleccionar una de ellas y diseña una estrategia que le permita poner en marcha su idea definiendo objetivos y metas y dimensionando los recursos y tareas.",
+          "sourceRef": {
+            "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+            "pdfPages": [
+              194
+            ],
+            "printedPages": [
+              194
+            ]
+          }
+        },
+        {
+          "id": "GESTIONA_PROYECTOS_EMPRENDIMIENTO_CAP_02",
+          "name": "Aplica habilidades técnicas",
+          "description": "Es operar herramientas, máquinas o programas de software, y desarrollar métodos y estrategias para ejecutar los procesos de producción de un bien o la prestación de un servicio aplicando principios técnicos; implica seleccionar o combinar aquellas herramientas, métodos o técnicas en función de requerimientos específicos aplicando criterios de calidad y eficiencia.",
+          "sourceRef": {
+            "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+            "pdfPages": [
+              194
+            ],
+            "printedPages": [
+              194
+            ]
+          }
+        },
+        {
+          "id": "GESTIONA_PROYECTOS_EMPRENDIMIENTO_CAP_03",
+          "name": "Trabaja cooperativamente para lograr objetivos y metas",
+          "description": "Es integrar esfuerzos individuales para el logro de un objetivo en común, organizar el trabajo en equipo en función de las habilidades diferentes que puede aportar cada miembro, asumir con responsabilidad su rol y las tareas que implica desempeñándose con eficacia y eficiencia. Es también reflexionar sobre su experiencia de trabajo y la de los miembros del equipo para generar un clima favorable, mostrando tolerancia a la frustración, aceptando distintos puntos de vista y consensuando ideas.",
+          "sourceRef": {
+            "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+            "pdfPages": [
+              194
+            ],
+            "printedPages": [
+              194
+            ]
+          }
+        },
+        {
+          "id": "GESTIONA_PROYECTOS_EMPRENDIMIENTO_CAP_04",
+          "name": "Evalúa los resultados del proyecto de emprendimiento",
+          "description": "Es determinar en qué medida los resultados parciales o finales generaron los cambios esperados en la atención del problema o necesidad identificada; emplea la información para tomar decisiones e incorporar mejoras al diseño del proyecto. Es además analizar los posibles impactos en el ambiente y la sociedad, y formular estrategias que permitan la sostenibilidad del proyecto en el tiempo.",
+          "sourceRef": {
+            "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+            "pdfPages": [
+              194
+            ],
+            "printedPages": [
+              194
+            ]
+          }
+        }
+      ],
       "standardsByCycle": {
-        "VI": null,
-        "VII": null
+        "VI": {
+          "description": "Gestiona proyectos de emprendimiento económico o social cuando se cuestiona sobre una situación que afecta a un grupo de usuarios y explora sus necesidades y expectativas para crear una alternativa de solución viable y reconoce aspectos éticos y culturales así como los posibles resultados sociales y ambientales que implica. Implementa sus ideas empleando habilidades técnicas, anticipa las acciones y recursos que necesitará y trabaja cooperativamente cumpliendo sus roles y responsabilidades individuales para el logro de una meta común, propone actividades y facilita a la iniciativa y perseverancia colectiva. Evalúa el logro de resultados parciales relacionando la cantidad de insumos empleados con los beneficios sociales y ambientales generados; realiza mejoras considerando además las opiniones de los usuarios y las lecciones aprendidas.",
+          "sourceRef": {
+            "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+            "pdfPages": [
+              195
+            ],
+            "printedPages": [
+              195
+            ]
+          },
+          "verificationStatus": "extracted-from-pdf-text-layer-draft-documento-de-trabajo"
+        },
+        "VII": {
+          "description": "Gestiona proyectos de emprendimiento e conómico o social cuando integra activamente información sobre una situación que afecta a un grupo de usuarios, genera explicaciones y define patrones sobre sus necesidades y expectativas para crear una alternativa de solución viable que considera aspectos éticos y culturales y redefine sus ideas para generar resultados sociales y ambientales positivos. Implementa sus ideas combinando habilidades técnicas, proyecta en función a escenarios las acciones y recursos que necesitará y trabaja cooperativamente rec ombinado sus roles y responsabilidades individuales para el logro de una meta común, coordina actividades y colabora a la iniciativa y perseverancia colectiva resolviendo los conflictos a través de métodos constructivos. Evalúa los procesos y resultados parciales, analizando el equilibrio entre inversión y beneficio, la satisfacción de usuarios, y los beneficios sociales y ambientales generados. Incorpora mejoras en el proyecto para aumentar la calidad del producto o servicio y la eficiencia de procesos.",
+          "sourceRef": {
+            "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+            "pdfPages": [
+              195
+            ],
+            "printedPages": [
+              195
+            ]
+          },
+          "verificationStatus": "extracted-from-pdf-text-layer-draft-documento-de-trabajo"
+        }
       },
       "performancesByGrade": {
-        "1": null,
-        "2": null,
-        "3": null,
-        "4": null,
-        "5": null
+        "1": [
+          {
+            "id": "GESTIONA_PROYECTOS_EMPRENDIMIENTO_G1_01",
+            "text": "Explora en equipo una situación de su entorno mediante la observación y entrevistas individuales e identifica una necesidad o problema que le interesa mejorar o resolver y delimita un grupo de usuarios que se ve afectado por ello.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                196
+              ],
+              "printedPages": [
+                196
+              ]
+            },
+            "pdfPage": 196,
+            "printedPage": 196
+          },
+          {
+            "id": "GESTIONA_PROYECTOS_EMPRENDIMIENTO_G1_02",
+            "text": "Imagina alternativas de solución creativas y las representa a través de prototipos, elige una en función de su viabilidad y potencial de resultados sociales y ambientales, y reconoce implicancias éticas y sociales.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                196
+              ],
+              "printedPages": [
+                196
+              ]
+            },
+            "pdfPage": 196,
+            "printedPage": 196
+          },
+          {
+            "id": "GESTIONA_PROYECTOS_EMPRENDIMIENTO_G1_03",
+            "text": "Selecciona los materiales necesarios y reflexiona sobre las actividades que debe ejecutar para para elaborar la propuesta de valor considerando alternativas de solución ante situaciones imprevistas.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                196
+              ],
+              "printedPages": [
+                196
+              ]
+            },
+            "pdfPage": 196,
+            "printedPage": 196
+          },
+          {
+            "id": "GESTIONA_PROYECTOS_EMPRENDIMIENTO_G1_04",
+            "text": "Emplea hab ilidades técnicas para producir un bien o brindar servicios siendo responsable con el ambiente y aplicando normas de seguridad en el trabajo.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                196
+              ],
+              "printedPages": [
+                196
+              ]
+            },
+            "pdfPage": 196,
+            "printedPage": 196
+          },
+          {
+            "id": "GESTIONA_PROYECTOS_EMPRENDIMIENTO_G1_05",
+            "text": "Propone actividades que debe realizar el equipo explicando sus puntos de vista y definiendo los roles asociados a sus propuestas, promueve el entusiasmo por lograr el objetivo común y cumple con responsabilidad las tareas asignadas a su rol.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                196
+              ],
+              "printedPages": [
+                196
+              ]
+            },
+            "pdfPage": 196,
+            "printedPage": 196
+          },
+          {
+            "id": "GESTIONA_PROYECTOS_EMPRENDIMIENTO_G1_06",
+            "text": "Formula preguntas para recoger información que le permitan evaluar los procesos y resultados de su proyecto; organiza la información que recoge para relacionar la cantidad de insumos empleados con los beneficios sociales y ambientales generados e incluye mejoras considerando las opiniones de los usuarios y las lecciones aprendidas.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                196
+              ],
+              "printedPages": [
+                196
+              ]
+            },
+            "pdfPage": 196,
+            "printedPage": 196
+          }
+        ],
+        "2": [
+          {
+            "id": "GESTIONA_PROYECTOS_EMPRENDIMIENTO_G2_01",
+            "text": "Explora en equipo una necesidad o problema de su entorno que le interesa mejorar o resolver, indaga sobre los posibles factores que originan la situación mediante entrevistas individuales, y delimita un grupo de usuarios que se ve afectado por ello.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                196
+              ],
+              "printedPages": [
+                196
+              ]
+            },
+            "pdfPage": 196,
+            "printedPage": 196
+          },
+          {
+            "id": "GESTIONA_PROYECTOS_EMPRENDIMIENTO_G2_02",
+            "text": "Imagina alternativas de solución creativas y las representa a través de prototipos, elige una en función de su viabilidad y potencial de resultados sociales y ambientales, y reconoce sus implicancias éticas y sociales.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                196
+              ],
+              "printedPages": [
+                196
+              ]
+            },
+            "pdfPage": 196,
+            "printedPage": 196
+          },
+          {
+            "id": "GESTIONA_PROYECTOS_EMPRENDIMIENTO_G2_03",
+            "text": "Selecciona los materiales necesarios y reflexiona sobre las actividades que debe ejecutar para para elaborar la propuesta de valor considerando alternativas de solución ante situaciones imprevistas.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                196
+              ],
+              "printedPages": [
+                196
+              ]
+            },
+            "pdfPage": 196,
+            "printedPage": 196
+          },
+          {
+            "id": "GESTIONA_PROYECTOS_EMPRENDIMIENTO_G2_04",
+            "text": "Emplea habilidades técnicas para producir un bien o brindar servicios siendo responsable con el ambiente y aplicando normas de seguridad en el trabajo.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                196
+              ],
+              "printedPages": [
+                196
+              ]
+            },
+            "pdfPage": 196,
+            "printedPage": 196
+          },
+          {
+            "id": "GESTIONA_PROYECTOS_EMPRENDIMIENTO_G2_05",
+            "text": "Propone actividades que d ebe realizar el equipo explicando cómo integra distintos puntos de vista y definiendo los roles asociados a sus propuestas; promueve el entusiasmo por lograr el objetivo común y cumple con responsabilidad las tareas asignadas a su rol.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                196
+              ],
+              "printedPages": [
+                196
+              ]
+            },
+            "pdfPage": 196,
+            "printedPage": 196
+          },
+          {
+            "id": "GESTIONA_PROYECTOS_EMPRENDIMIENTO_G2_06",
+            "text": "Formula preguntas p ara recoger información que le permitan evaluar los procesos y resultados de su proyecto; organiza la información que recoge para relacionar la cantidad de insumos empleados con los beneficios sociales y ambientales generados e incluye mejoras consider ando las opiniones de los usuarios y las lecciones aprendidas.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                196
+              ],
+              "printedPages": [
+                196
+              ]
+            },
+            "pdfPage": 196,
+            "printedPage": 196
+          }
+        ],
+        "3": [
+          {
+            "id": "GESTIONA_PROYECTOS_EMPRENDIMIENTO_G3_01",
+            "text": "Selecciona en equipo una necesidad o problema de su entorno que le interesa mejorar o resolver, establece relaciones entre los factores que las originan empleando información recogida mediante entrevistas grupales; y define un grupo de usuarios que se ve afectado por ello usando muestreo simple.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                197
+              ],
+              "printedPages": [
+                197
+              ]
+            },
+            "pdfPage": 197,
+            "printedPage": 197
+          },
+          {
+            "id": "GESTIONA_PROYECTOS_EMPRENDIMIENTO_G3_02",
+            "text": "Diseña alternativas de solución, creativas e innovadoras que representa a través de prototipos y las cuestiona en función de la relación inversión – beneficio e integrando comentarios de posibles usuarios; explica sus implicancias éticas y sociales,",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                197
+              ],
+              "printedPages": [
+                197
+              ]
+            },
+            "pdfPage": 197,
+            "printedPage": 197
+          },
+          {
+            "id": "GESTIONA_PROYECTOS_EMPRENDIMIENTO_G3_03",
+            "text": "Determina los insumos y materiales que requiere para elaborar la propuesta de valor y programa las actividades que debe ejecutar para elaborar la propuesta de valor, integrando alternativas de solución ante escenarios complejos o situaciones imprevistas.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                197
+              ],
+              "printedPages": [
+                197
+              ]
+            },
+            "pdfPage": 197,
+            "printedPage": 197
+          },
+          {
+            "id": "GESTIONA_PROYECTOS_EMPRENDIMIENTO_G3_04",
+            "text": "Selecciona las habilidades técnicas más pertinentes para producir un bien o brindar servicios siendo responsable con el ambiente y aplicando normas de seguridad en el trabajo.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                197
+              ],
+              "printedPages": [
+                197
+              ]
+            },
+            "pdfPage": 197,
+            "printedPage": 197
+          },
+          {
+            "id": "GESTIONA_PROYECTOS_EMPRENDIMIENTO_G3_05",
+            "text": "Coordina la planificación de las actividades de su equipo influyendo sobre los miembros del equipo sin presionarlos; asume con responsabilidad su rol y colabora con las tareas de sus compañeros compartiendo información, estrategias y recursos para el logro del objetivo común.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                197
+              ],
+              "printedPages": [
+                197
+              ]
+            },
+            "pdfPage": 197,
+            "printedPage": 197
+          },
+          {
+            "id": "GESTIONA_PROYECTOS_EMPRENDIMIENTO_G3_06",
+            "text": "Propone indicadores y elabora instrumentos de recojo de información que le permitan evaluar los procesos y resultados de su proyecto; analiza la información que recoge para cuantificar la relación entre inversión y beneficio e incorpora mejoras para aumentar la calidad del producto o servicio y la eficiencia de procesos.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                197
+              ],
+              "printedPages": [
+                197
+              ]
+            },
+            "pdfPage": 197,
+            "printedPage": 197
+          }
+        ],
+        "4": [
+          {
+            "id": "GESTIONA_PROYECTOS_EMPRENDIMIENTO_G4_01",
+            "text": "Investiga en equipo una necesidad o problema de su entorno que le interesa mejorar o resolver, genera conclusiones sobre los factores que las originan integrando información recogida de entrevistas grupales y fuentes estadísticas y teóricas; y estructura un grupo de usuarios que se ve afectado por ello usando muestreo estratificado.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                197
+              ],
+              "printedPages": [
+                197
+              ]
+            },
+            "pdfPage": 197,
+            "printedPage": 197
+          },
+          {
+            "id": "GESTIONA_PROYECTOS_EMPRENDIMIENTO_G4_02",
+            "text": "Diseña alternativas de solución, creativas e innovadoras, elige y redefine una de estas integrando comentarios de posibles usuarios y optimizando la relación inversión- beneficio y maximi zando los resultados sociales y ambientales; y explica sus implicancias éticas y sociales.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                197
+              ],
+              "printedPages": [
+                197
+              ]
+            },
+            "pdfPage": 197,
+            "printedPage": 197
+          },
+          {
+            "id": "GESTIONA_PROYECTOS_EMPRENDIMIENTO_G4_03",
+            "text": "Administra los insumos y materiales que requiere para elaborar la propuesta de valor y programa las actividades que debe ejecutar para elaborar la propuesta de valo r, integrando alternativas de solución ante escenarios complejos o situaciones imprevistas.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                197
+              ],
+              "printedPages": [
+                197
+              ]
+            },
+            "pdfPage": 197,
+            "printedPage": 197
+          },
+          {
+            "id": "GESTIONA_PROYECTOS_EMPRENDIMIENTO_G4_04",
+            "text": "Combina las habilidades técnicas más pertinentes para producir un bien o brindar servicios siendo responsable con el ambiente y aplicando normas de seguridad en el trabajo.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                197
+              ],
+              "printedPages": [
+                197
+              ]
+            },
+            "pdfPage": 197,
+            "printedPage": 197
+          },
+          {
+            "id": "GESTIONA_PROYECTOS_EMPRENDIMIENTO_G4_05",
+            "text": "Coordina las actividades de su equipo consiguiendo que las personas se pongan de acuerdo en sus prioridades y objetivos; guía el desempeño de sus compañeros, asumiendo con responsabilidad distintos roles dentro del equipo y propone alternativas de solución a posibles conflictos.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                197
+              ],
+              "printedPages": [
+                197
+              ]
+            },
+            "pdfPage": 197,
+            "printedPage": 197
+          },
+          {
+            "id": "GESTIONA_PROYECTOS_EMPRENDIMIENTO_G4_06",
+            "text": "Establece indicadores y elabora instrumentos de recojo de información que le permitan evaluar los procesos y resultados de su proyecto; sistematiza la información que recoge, analiza el equilibrio entre inversión y beneficio, la satisfacción de usuarios, y los beneficios sociales y ambientales generados; incorporando mejoras para aumentar la calidad del producto o servicio y la eficiencia de los procesos.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                197,
+                198
+              ],
+              "printedPages": [
+                197,
+                198
+              ]
+            },
+            "pdfPage": 197,
+            "printedPage": 197
+          }
+        ],
+        "5": [
+          {
+            "id": "GESTIONA_PROYECTOS_EMPRENDIMIENTO_G5_01",
+            "text": "Investiga en equipo una necesidad o problema de su entorno que le interesa mejorar o resolver, reconoce patrones entre los factores que originan la necesidad o problema identificado, integrando información recogida en entrevistas grupales y fuentes estadísticas y teóricas; a partir de esto estructura un grupo de usuarios que se ve afectado por ello usando muestreo estratificado.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                199
+              ],
+              "printedPages": [
+                199
+              ]
+            },
+            "pdfPage": 199,
+            "printedPage": 199
+          },
+          {
+            "id": "GESTIONA_PROYECTOS_EMPRENDIMIENTO_G5_02",
+            "text": "Diseña alternativas de soluciones creativas e innovadoras, las representa a través de prototipos y las redefine integrando comentarios de posibles usuarios y optimizando la relación inversión – beneficio y la maximización de resultados sociales y ambientales; considerando aspectos éticos y sociales",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                199
+              ],
+              "printedPages": [
+                199
+              ]
+            },
+            "pdfPage": 199,
+            "printedPage": 199
+          },
+          {
+            "id": "GESTIONA_PROYECTOS_EMPRENDIMIENTO_G5_03",
+            "text": "Administra los insumos y materiales que requiere para elaborar la propuesta de valor y programa las actividades que debe ejecutar para elaborar la propuesta de valor, integrando alternativas de solución ante escenarios complejos o situaciones imprevistas.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                199
+              ],
+              "printedPages": [
+                199
+              ]
+            },
+            "pdfPage": 199,
+            "printedPage": 199
+          },
+          {
+            "id": "GESTIONA_PROYECTOS_EMPRENDIMIENTO_G5_04",
+            "text": "Combina las habilidades técnicas más pertinentes para producir un bien o brindar servicios siendo responsable con el ambiente y aplicando normas de seguridad en el trabajo.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                199
+              ],
+              "printedPages": [
+                199
+              ]
+            },
+            "pdfPage": 199,
+            "printedPage": 199
+          },
+          {
+            "id": "GESTIONA_PROYECTOS_EMPRENDIMIENTO_G5_05",
+            "text": "Coordina las actividades de su equipo consiguiendo que las personas se pongan de acuerdo en sus prioridades y objetivos; acompaña y potencia el desempeño de sus compañeros, asumiendo con responsabilidad distintos roles dentro del equipo y propone alternativas de solución a conflictos inesperados.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                199
+              ],
+              "printedPages": [
+                199
+              ]
+            },
+            "pdfPage": 199,
+            "printedPage": 199
+          },
+          {
+            "id": "GESTIONA_PROYECTOS_EMPRENDIMIENTO_G5_06",
+            "text": "Establece indicadores y elabora instrumentos de recojo de información que le permitan evaluar los procesos y resultados de su proyecto; sistematiza la información que recoge y analiza el equilibrio entre inversión y beneficio, la satisfacción de usuarios, y los beneficios sociales y ambientales generados e incorpora mejoras para aumentar la sostenibilidad de su proyecto en el tiempo.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                199
+              ],
+              "printedPages": [
+                199
+              ]
+            },
+            "pdfPage": 199,
+            "printedPage": 199
+          }
+        ]
       },
       "sourceRef": {
-        "document": "Programa Curricular de Educación Secundaria — MINEDU, 2016 (R.M. N.° 649-2016-MINEDU)",
+        "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
         "pdfPages": [
+          194,
           195,
           196,
           197,
           198,
-          199,
-          200,
-          201
+          199
+        ],
+        "printedPages": [
+          194,
+          195,
+          196,
+          197,
+          198,
+          199
         ]
       },
-      "verificationStatus": "label-extracted-pending-curricular-extraction",
-      "extractionNotes": "Nombre normalizado en primera pasada OCR; capacidades, estándares y desempeños pendientes de transcripción y cotejo visual."
+      "verificationStatus": "extracted-from-draft-pdf-text-layer-pending-final-rm649-audit",
+      "extractionNotes": "Extraído de capa de texto digital del Documento de trabajo (217 pp.). Observaciones de fuente: Las dos últimas líneas del último desempeño de 4.º grado continúan en p. 198."
     }
   ],
   "auditNotes": [
-    "Primera pasada OCR.",
-    "Capacidades, estándares y desempeños pendientes de extracción y cotejo visual.",
-    "Este archivo conserva las competencias identificadas, pero capacidades, estándares y desempeños permanecen pendientes.",
-    "No usar como catálogo completo ni habilitar generación documental curricular con estos registros hasta completar la extracción y auditoría visual."
+    "Extraído directamente de la capa de texto digital del PDF adjunto (Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)), páginas 190–199.",
+    "El PDF fuente corresponde a la versión \"Documento de trabajo\" (217 pp., marca de agua vectorial); mantiene pending-visual-audit respecto al PDF final escaneado R.M. N.° 649-2016-MINEDU (259 pp.)."
   ]
 }

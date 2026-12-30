@@ -2,13 +2,17 @@
   "catalogId": "CNEB-SECUNDARIA",
   "areaId": "ingles-como-lengua-extranjera",
   "areaName": "Inglés como Lengua Extranjera",
-  "sourceSection": "6.7",
-  "status": "partial-extraction-not-production-ready",
+  "sourceSection": "2.7",
+  "status": "extracted-from-draft-documento-de-trabajo-pending-rm649-final-audit",
   "sourceRef": {
-    "document": "Programa Curricular de Educación Secundaria — MINEDU, 2016 (R.M. N.° 649-2016-MINEDU)",
+    "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
     "pdfPages": [
-      128,
-      146
+      114,
+      136
+    ],
+    "printedPages": [
+      114,
+      136
     ]
   },
   "competencies": [
@@ -25,44 +29,613 @@
         4,
         5
       ],
-      "capacities": [],
+      "capacities": [
+        {
+          "id": "SE_COMUNICA_ORALMENTE_INGLES_CAP_01",
+          "name": "Obtiene información del texto oral en inglés",
+          "description": "El estudiante recupera y extrae información explícita expresada por los interlocutores.",
+          "sourceRef": {
+            "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+            "pdfPages": [
+              119
+            ],
+            "printedPages": [
+              119
+            ]
+          }
+        },
+        {
+          "id": "SE_COMUNICA_ORALMENTE_INGLES_CAP_02",
+          "name": "Infiere e interpreta información del texto oral en inglés",
+          "description": "El estudiante construye el sentido del texto. Para ello, infiere estableciendo diversas relaciones entre la información explícita e implícita con el fin de deducir nueva información y completar los vacíos del texto oral. A partir de estas inferencias, el estudiante interpreta integrando la información explícita e implícita, los recursos verbales, no verbales y paraverbales para construir el sentido global y profundo del texto oral, y explicar el propósito, el uso estético del lenguaje, las intenciones e ideologías de los interlocutores, así como su relación con el contexto sociocultural.",
+          "sourceRef": {
+            "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+            "pdfPages": [
+              119
+            ],
+            "printedPages": [
+              119
+            ]
+          }
+        },
+        {
+          "id": "SE_COMUNICA_ORALMENTE_INGLES_CAP_03",
+          "name": "Adecúa, organiza y desarrolla el texto en inglés de forma coherente y cohesionada",
+          "description": "El estudiante expresa sus ideas adaptándose al propósito, destinatario, características del tipo de texto, género discursivo y registro, considerando las normas y modos de cortesía, así como los contextos socioculturales que enmarcan la comunicación. Asimismo, expresa las ideas en torno a un tema de forma lógica, relacionándolas mediante diversos recursos cohesivos para construir el sentido de distintos tipos de textos y géneros discursivos.",
+          "sourceRef": {
+            "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+            "pdfPages": [
+              119
+            ],
+            "printedPages": [
+              119
+            ]
+          }
+        },
+        {
+          "id": "SE_COMUNICA_ORALMENTE_INGLES_CAP_04",
+          "name": "Utiliza recursos no verbales y paraverbales de forma estratégica",
+          "description": "El estudiante emplea variados recursos no verbales (como gestos o movimientos corporales) o paraverbales (como el tono de la voz o silencios) según la situación comunicativa para enfatizar o matizar significados y producir determinados efectos en los interlocutores.",
+          "sourceRef": {
+            "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+            "pdfPages": [
+              119
+            ],
+            "printedPages": [
+              119
+            ]
+          }
+        },
+        {
+          "id": "SE_COMUNICA_ORALMENTE_INGLES_CAP_05",
+          "name": "Interactúa estratégicamente en inglés con distintos interlocutores",
+          "description": "El estudiante intercambia los roles de hablante y oyente alternada y dinámicamente, participando de forma pertinente, oportuna y relevante para lograr su propósito comunicativo.",
+          "sourceRef": {
+            "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+            "pdfPages": [
+              119
+            ],
+            "printedPages": [
+              119
+            ]
+          }
+        },
+        {
+          "id": "SE_COMUNICA_ORALMENTE_INGLES_CAP_06",
+          "name": "Reflexiona y evalúa la forma, el contenido y contexto del texto oral en inglés",
+          "description": "Los procesos de reflexión y evaluación están relacionados porque ambos suponen que el estudiante se distancie de los textos orales en los que participa. Para ello, reflexiona como oyente y hablante, que supone distanciarse de los textos orales en que participa de forma presencial o a través de medios audiovisuales, comparando y contrastando aspectos formales y de contenido, con la experiencia, el contexto, el conocimiento formal y diversas fuentes de información. Asimismo, evalúa, que implica analizar y valorar los textos orales producidos para construir una opinión personal o un juicio crítico sobre sus aspectos formales, contenidos e ideologías, y su relación con el contexto sociocultural, considerando los efectos que producen en los interlocutores.",
+          "sourceRef": {
+            "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+            "pdfPages": [
+              119
+            ],
+            "printedPages": [
+              119
+            ]
+          }
+        }
+      ],
       "standardsByCycle": {
-        "VI": null,
-        "VII": null
+        "VI": {
+          "description": "Se comunica oralmente media nte diversos tipos de textos en inglés. Infiere el tema, propósito, hechos y conclusiones a partir de información explícita e interpreta la intención del interlocutor. Se expresa adecuando el texto a situaciones comunicativas cotidianas usando pronunciació n y entonación adecuada 27; organiza y desarrolla ideas en torno a un tema central haciendo uso de algunos conectores coordinados y subordinados incluyendo vocabulario cotidiano y construcciones gramaticales determinadas y pertinentes. Utiliza recursos no verbales y para-verbales para dar énfasis a su texto. Opina sobre lo escuchado haciendo uso de sus conocimientos del tema. En un intercambio, participa formulando y respondiendo preguntas sobre actividades diarias, eventos pasados y temas de interés personal.",
+          "sourceRef": {
+            "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+            "pdfPages": [
+              120
+            ],
+            "printedPages": [
+              120
+            ]
+          },
+          "verificationStatus": "extracted-from-pdf-text-layer-draft-documento-de-trabajo",
+          "note": "Pronunciación y entonación adecuadas según el nivel en que se encuentran. | Palabras y frases"
+        },
+        "VII": {
+          "description": "Se comunica oralmente mediante diversos tipos de textos en inglés. Infiere el tema, propósito, hechos y conclusiones a partir de información implícita y explícita e interpreta la intención del interlocutor. Se expresa adecuando el texto a situaciones comunicativas formales e informales usando pronunciación y entonación inteligible; organiza y desarrolla ideas en torno a un tema y las relaciona haciendo uso de algunos recursos cohesivos, vocabulario variado y construcciones gramaticales determinadas y pertinentes. Utiliza recursos no verbales y para-verbales para garantizar la pertinencia del mensaje. Reflexiona y evalúa sobre lo escuchado haciendo uso de sus conocimientos sobre el tema. En un intercambio, partici pa formulando y respondiendo preguntas sobre temas que le son conocidos o habituales y evalúa las respuestas escuchadas para dar sus aportes tomando en cuenta los puntos de vista de otros.",
+          "sourceRef": {
+            "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+            "pdfPages": [
+              120
+            ],
+            "printedPages": [
+              120
+            ]
+          },
+          "verificationStatus": "extracted-from-pdf-text-layer-draft-documento-de-trabajo",
+          "note": "Pronunciación y entonación adecuadas según el nivel en que se encuentran. | Palabras y frases"
+        }
       },
       "performancesByGrade": {
-        "1": null,
-        "2": null,
-        "3": null,
-        "4": null,
-        "5": null
-      },
-      "sourceRef": {
-        "document": "Programa Curricular de Educación Secundaria — MINEDU, 2016 (R.M. N.° 649-2016-MINEDU)",
-        "pdfPages": [
-          128,
-          129,
-          130,
-          131,
-          132,
-          133,
-          134,
-          135,
-          136,
-          137,
-          138,
-          139,
-          140,
-          141,
-          142,
-          143,
-          144,
-          145,
-          146
+        "1": [
+          {
+            "id": "SE_COMUNICA_ORALMENTE_INGLES_G1_01",
+            "text": "Obtiene información explícita y relevante en textos orales en inglés, con vocabulario cotidiano reconociendo el propósito comunicativo participando como oyente activo y apoyándose en el contexto.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                121
+              ],
+              "printedPages": [
+                121
+              ]
+            },
+            "pdfPage": 121,
+            "printedPage": 121
+          },
+          {
+            "id": "SE_COMUNICA_ORALMENTE_INGLES_G1_02",
+            "text": "Infiere información en inglés deduciendo características de personas, animales, objetos, lugares y hechos, el significado de palabras, frases y expresiones dentro de un contexto, así como relaciones lógicas (semejanza y diferencia) y jerárquicas (ideas principales y complementarias) en textos orales e interpreta el sentido del texto oral apoyándose en recursos verbales, no verbales y para-verbales del emisor.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                121
+              ],
+              "printedPages": [
+                121
+              ]
+            },
+            "pdfPage": 121,
+            "printedPage": 121
+          },
+          {
+            "id": "SE_COMUNICA_ORALMENTE_INGLES_G1_03",
+            "text": "Expresa oralmente sus ideas y opiniones en inglés sobre seres, objetos, hechos, lugares, en textos orales acerca de información personal, preferencias alimenticias, eventos presentes y futuros, adecuándose a sus interlocutores y contexto utilizando recursos no verbales y para-verbales para enfatizar la información y mantener el interés.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                121
+              ],
+              "printedPages": [
+                121
+              ]
+            },
+            "pdfPage": 121,
+            "printedPage": 121
+          },
+          {
+            "id": "SE_COMUNICA_ORALMENTE_INGLES_G1_04",
+            "text": "Desarrolla ideas en torno a un tema ampliando información de forma pertinente. Organiza las ideas con coherencia, cohesión y fluidez a su nivel, estableciendo relaciones lógicas entre ellas (en especial de adición, contraste, secuencia, causa, consecuencia) a través de conectores e incorporando vocabulario cotidiano y construcciones gramaticales determinadas mediante el uso de oraciones de media na complejidad.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                121
+              ],
+              "printedPages": [
+                121
+              ]
+            },
+            "pdfPage": 121,
+            "printedPage": 121
+          },
+          {
+            "id": "SE_COMUNICA_ORALMENTE_INGLES_G1_05",
+            "text": "Interactúa en diversas situaciones orales con otras personas en inglés formulando y respondiendo preguntas, haciendo algunos comentarios, explicando y complementando ideas adaptando sus respuestas a los puntos de vista del interlocutor utilizando vocabulario cotidiano y pronunciación y entonación adecuada.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                122
+              ],
+              "printedPages": [
+                122
+              ]
+            },
+            "pdfPage": 122,
+            "printedPage": 122
+          },
+          {
+            "id": "SE_COMUNICA_ORALMENTE_INGLES_G1_06",
+            "text": "Reflexiona sobre el texto oral que escucha en inglés, opinando sobre personas, animales, objetos, lugares, secuencias temporales, propósito comunicativo y relaciones de semejanza, diferenc ia y conclusiones relacionando la información con sus conocimientos del tema.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                122
+              ],
+              "printedPages": [
+                122
+              ]
+            },
+            "pdfPage": 122,
+            "printedPage": 122
+          }
+        ],
+        "2": [
+          {
+            "id": "SE_COMUNICA_ORALMENTE_INGLES_G2_01",
+            "text": "Obtiene información explícita y relevante en textos orales en inglés, con vocabulario cotidiano que incluye algunos sinónimos reconociendo el propósito comunicativo, participando como oyente activo y apoyándose en el contexto.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                121
+              ],
+              "printedPages": [
+                121
+              ]
+            },
+            "pdfPage": 121,
+            "printedPage": 121
+          },
+          {
+            "id": "SE_COMUNICA_ORALMENTE_INGLES_G2_02",
+            "text": "Infiere información en inglés, deduciendo características de personas, animales, objetos, lugares y hechos, el significado de palabras, frases y expresiones en contexto, así como secuencias temporales, relaciones de semejanza - diferencia deduciendo el tema central y conclusiones en textos orales e interpreta el sentido del texto oral apoyándose en recursos verbales, no verbales y para- verbales del emisor.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                121
+              ],
+              "printedPages": [
+                121
+              ]
+            },
+            "pdfPage": 121,
+            "printedPage": 121
+          },
+          {
+            "id": "SE_COMUNICA_ORALMENTE_INGLES_G2_03",
+            "text": "Expresa oralmente sus ideas y opiniones en inglés sobre información personal instrucciones, hábitos alimenticios, obligaciones, planes e intereses, eventos pasados, eventos futuros, y comparaciones adecuándose a sus interlocutores y contexto utilizando recursos no verbales y para-verbales para enfatizar la información y mantener el interés.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                121
+              ],
+              "printedPages": [
+                121
+              ]
+            },
+            "pdfPage": 121,
+            "printedPage": 121
+          },
+          {
+            "id": "SE_COMUNICA_ORALMENTE_INGLES_G2_04",
+            "text": "Desarrolla ideas en torno a un tema ampliando información de forma pertinente. Organiza y jerarquiza ideas con coherencia, cohesión y fluidez a su nivel, estableciendo relaciones lógicas entre ellas (en especial de contraste, secuencia, causa, consecuencia, comparación) a través de conectores coordinados y subordinados e incorporando vocabulario cotidiano y construcciones gramaticales determinadas mediante el uso de oraciones de mediana complejidad.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                121,
+                122
+              ],
+              "printedPages": [
+                121,
+                122
+              ]
+            },
+            "pdfPage": 121,
+            "printedPage": 121
+          },
+          {
+            "id": "SE_COMUNICA_ORALMENTE_INGLES_G2_05",
+            "text": "Interactúa en diversas situaciones orales con otras personas en inglés formulando y respondiendo preguntas, haciendo algunos comentarios, explicando y complementando ideas adaptando sus respuestas a los puntos de vista del interlocutor, aclarando y contrastando ideas utilizando vocabulario cotidiano y pronunciación y entonación adecuada.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                122
+              ],
+              "printedPages": [
+                122
+              ]
+            },
+            "pdfPage": 122,
+            "printedPage": 122
+          },
+          {
+            "id": "SE_COMUNICA_ORALMENTE_INGLES_G2_06",
+            "text": "Reflexiona sobre el texto oral que escucha en inglés, opinando sobre el tema central, características de personas, animales, objetos, lugares, secuencias temporales, propósito comunicativo y relaciones de semejanza, diferencia y conclusiones relacionando la información con sus conocimientos del tema.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                122
+              ],
+              "printedPages": [
+                122
+              ]
+            },
+            "pdfPage": 122,
+            "printedPage": 122
+          }
+        ],
+        "3": [
+          {
+            "id": "SE_COMUNICA_ORALMENTE_INGLES_G3_01",
+            "text": "Obtiene información explícita, relevante y contrapuesta en textos orales en inglés, que presentan vocabulario variado que incluye sinónimos reconociendo el propósito comunicativo participando como oyente activo y apoy ándose en el contexto.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                123
+              ],
+              "printedPages": [
+                123
+              ]
+            },
+            "pdfPage": 123,
+            "printedPage": 123
+          },
+          {
+            "id": "SE_COMUNICA_ORALMENTE_INGLES_G3_02",
+            "text": "Infiere información en inglés deduciendo características de personas, animales, objetos, lugares y hechos, el significado de palabras, frases y expresiones en contexto así como secuencias temporales, relaciones de semejanza y diferencia, relaciones de causa-efecto deduciendo el tema central, ideas complementarias y conclusión en textos orales e interpreta el sentido del texto oral apoyándose en recursos verbales, no verbales y para-verbales del emisor.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                123
+              ],
+              "printedPages": [
+                123
+              ]
+            },
+            "pdfPage": 123,
+            "printedPage": 123
+          },
+          {
+            "id": "SE_COMUNICA_ORALMENTE_INGLES_G3_03",
+            "text": "Expresa oralmente sus ideas y opiniones en inglés sobre festividades, lugares turísticos, intereses, comidas típicas, rutinas, eventos pasados experiencias, planes, posibilidades, obligaciones, prohibiciones adecuándose a sus interlocutores y contexto utilizando recursos no verbales y para- verbales para enfatizar la información y mantener el interés.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                123
+              ],
+              "printedPages": [
+                123
+              ]
+            },
+            "pdfPage": 123,
+            "printedPage": 123
+          },
+          {
+            "id": "SE_COMUNICA_ORALMENTE_INGLES_G3_04",
+            "text": "Desarrolla ideas en torno a un tema ampliando información de forma pertinente. Organiza y jerarquiza ideas con coherencia, cohesión y fluidez a su nivel, estableciendo relaciones lógicas entre ellas (en especial de, contraste, secuencia, causa, consecuencia, comparación y disyunción) a través de conectores coordinados, subordinados y otros referentes incorporando vocabulario variado y construcciones gramaticales determinadas y pertinentes me diante el uso de oraciones en su mayoría complejas.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                124
+              ],
+              "printedPages": [
+                124
+              ]
+            },
+            "pdfPage": 124,
+            "printedPage": 124
+          },
+          {
+            "id": "SE_COMUNICA_ORALMENTE_INGLES_G3_05",
+            "text": "Interactúa en diversas situaciones orales con otras personas en inglés formulando y respondiendo preguntas, haciendo comentarios, explicando y complementando ideas adaptando sus respuestas a los puntos de vista y necesidades del interlocutor, aclarando y contrastando ideas utilizando vocabulario variado y pronunciación y entonación inteligible.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                124
+              ],
+              "printedPages": [
+                124
+              ]
+            },
+            "pdfPage": 124,
+            "printedPage": 124
+          },
+          {
+            "id": "SE_COMUNICA_ORALMENTE_INGLES_G3_06",
+            "text": "Reflexiona sobre el texto oral que escucha en inglés, opinando sobre el tema central, características de personas , animales, objetos, lugares, secuencias temporales, propósito comunicativo y relaciones de semejanza y diferencia, relaciones de causa-efecto y conclusiones relacionando la información con sus conocimientos del tema.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                124
+              ],
+              "printedPages": [
+                124
+              ]
+            },
+            "pdfPage": 124,
+            "printedPage": 124
+          }
+        ],
+        "4": [
+          {
+            "id": "SE_COMUNICA_ORALMENTE_INGLES_G4_01",
+            "text": "Obtiene información explícita, relevante y contrapuesta en textos orales en inglés que presentan vocabulario variado reconociendo el propósito comunicativo, hechos y opiniones, participando como oyente activo y apoyándose en el contexto.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                123
+              ],
+              "printedPages": [
+                123
+              ]
+            },
+            "pdfPage": 123,
+            "printedPage": 123
+          },
+          {
+            "id": "SE_COMUNICA_ORALMENTE_INGLES_G4_02",
+            "text": "Infiere información en inglés deduciendo características de personas, animales, objetos, lugares y hechos, el significado de palabras, frases y expresiones en contexto así como secuencias temporales, propósito comunicativo, relaciones de semejanza y diferencia, relaciones de causa-efecto, el tema central, ideas complementarias y conclusiones en textos orales a partir de información implícita y explícita e interpreta el sentido del texto oral apoyándose en recursos verbales, no verbales y para- verbales del emisor.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                123
+              ],
+              "printedPages": [
+                123
+              ]
+            },
+            "pdfPage": 123,
+            "printedPage": 123
+          },
+          {
+            "id": "SE_COMUNICA_ORALMENTE_INGLES_G4_03",
+            "text": "Expresa oralmente sus ideas y opiniones en inglés para realizar una compra, orden, pedido e invitación; describir memorias, actividades pasadas, experiencias, situaciones irreales y reportes; brindar sugerencias, comparar eventos, adecuando su texto oral a sus interlocutores y contexto utilizando recursos no verbales y para-verbales para enfatizar la información, mantener el interés y producir diversos efectos.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                123,
+                124
+              ],
+              "printedPages": [
+                123,
+                124
+              ]
+            },
+            "pdfPage": 123,
+            "printedPage": 123
+          },
+          {
+            "id": "SE_COMUNICA_ORALMENTE_INGLES_G4_04",
+            "text": "Desarrolla ideas en torno a un tema ampliando información de forma pertinente. Organiza y jerarquiza ideas con coherencia, cohesión y fluidez a su nivel, estableciendo relaciones lógicas entre ellas a través de diferentes conectores coordinados, subordinados y otros referentes incorporando vocabulario variado y construcciones gramaticales determinadas y pertinentes mediante el uso de diversos tipos de oraciones en su mayoría complejas y compuestas.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                124
+              ],
+              "printedPages": [
+                124
+              ]
+            },
+            "pdfPage": 124,
+            "printedPage": 124
+          },
+          {
+            "id": "SE_COMUNICA_ORALMENTE_INGLES_G4_05",
+            "text": "Interactúa en diversas situaciones orales con otras personas en inglés formulando y respondiendo preguntas, haciendo comentarios, explicando y complementando ideas adaptando sus respuestas a los puntos de vista y necesidades del interlocutor, aclarando y contrastando ideas así como decidiendo en que momento participará en situaciones como diálogos, debates, paneles y presentaciones utilizando vocabulario variado y pronunciación y entonación inteligible.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                124
+              ],
+              "printedPages": [
+                124
+              ]
+            },
+            "pdfPage": 124,
+            "printedPage": 124
+          },
+          {
+            "id": "SE_COMUNICA_ORALMENTE_INGLES_G4_06",
+            "text": "Reflexiona sobre el texto oral que escucha en inglés, opinando sobre el tema central, características de personas, animales, objetos, lugares, secuencias temporales, propósito comunicativo y relaciones de semejanza y diferencia, relaciones de causa-efecto y conclusiones, hechos y opiniones relacionando la información con sus conocimientos del tema.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                124
+              ],
+              "printedPages": [
+                124
+              ]
+            },
+            "pdfPage": 124,
+            "printedPage": 124
+          }
+        ],
+        "5": [
+          {
+            "id": "SE_COMUNICA_ORALMENTE_INGLES_G5_01",
+            "text": "Obtiene información explícita, relevante y contrapuesta en textos orales en inglés, con vocabulario variado reconociendo el propósito comunicativo, hechos, opiniones, y posturas del emisor, participando como oyente activo y apoyándose en el contexto.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                125
+              ],
+              "printedPages": [
+                125
+              ]
+            },
+            "pdfPage": 125,
+            "printedPage": 125
+          },
+          {
+            "id": "SE_COMUNICA_ORALMENTE_INGLES_G5_02",
+            "text": "Infiere información en inglés deduciendo características de personas, animales, objetos, lugares y hechos, el significado de palabras, frases y expresiones en contexto así como secuencias temporales, propósito comunicativo, relaciones de semejanza y diferencia, relaciones de causa-efecto, el tema central, , ideas complementarias conclusiones, y posturas del emisor en textos orales a partir de información implícita y explícita e interpreta el sentido del texto oral apoyándose en recursos verbales, no verbales y para-verbales del emisor.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                125
+              ],
+              "printedPages": [
+                125
+              ]
+            },
+            "pdfPage": 125,
+            "printedPage": 125
+          },
+          {
+            "id": "SE_COMUNICA_ORALMENTE_INGLES_G5_03",
+            "text": "Expresa oralmente sus ideas y opiniones en inglés para describir síntomas, enfermedades, tratamientos médicos, medio ambiente, vacaciones, inventos, planes, experiencias presentes, experiencias pasadas, planes futuros adecuando su texto oral a sus interlocutores y contexto utilizando recursos no verbales y para-verbales para enfatizar la información, mantener el interés y producir diversos efectos.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                125
+              ],
+              "printedPages": [
+                125
+              ]
+            },
+            "pdfPage": 125,
+            "printedPage": 125
+          },
+          {
+            "id": "SE_COMUNICA_ORALMENTE_INGLES_G5_04",
+            "text": "Desarrolla ideas en torno a un tema ampliando información de forma pertinente. Organiza sus ideas y las jerarquiza con coherencia, cohesión y fluidez, estableciendo diferentes relaciones lógicas entre ellas a través de un variado uso de conectores coordinados, subordinados y otros referentes incorporando vocabulario variado y especializado y construcciones gramaticales determinadas y pertinentes mediante el uso de diversos tipos de oraciones en su mayoría complejas y compuestas.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                125
+              ],
+              "printedPages": [
+                125
+              ]
+            },
+            "pdfPage": 125,
+            "printedPage": 125
+          },
+          {
+            "id": "SE_COMUNICA_ORALMENTE_INGLES_G5_05",
+            "text": "Interactúa en diversas situaciones orales con otras personas en inglés formulando y respondiendo preguntas, haciendo comentarios, explicando y complementando ideas adaptando sus respuestas a los puntos de vista y necesidades del interlocutor, aclarando y contrastando ideas así como decidiendo en que momento participará para persuadir y contra argumentar en situaciones como diálogos, debates, paneles y presentaciones utilizando vocabulario variado y pronunciación y entonación inteligible.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                125
+              ],
+              "printedPages": [
+                125
+              ]
+            },
+            "pdfPage": 125,
+            "printedPage": 125
+          },
+          {
+            "id": "SE_COMUNICA_ORALMENTE_INGLES_G5_06",
+            "text": "Reflexiona sobre el texto oral que escucha en inglés, opinando sobre el tema central, características de personas, animales, objetos, lugares, secuencias temporales, propósito comunicativo y relaciones de semejanza y diferencia, relaciones de causa-efecto y conclusiones, hechos, opiniones y posturas del emisor relacionando la información con sus conocimientos del tema.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                126
+              ],
+              "printedPages": [
+                126
+              ]
+            },
+            "pdfPage": 126,
+            "printedPage": 126
+          }
         ]
       },
-      "verificationStatus": "label-extracted-pending-curricular-extraction",
-      "extractionNotes": "Nombre normalizado en primera pasada OCR; capacidades, estándares y desempeños pendientes de transcripción y cotejo visual."
+      "sourceRef": {
+        "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+        "pdfPages": [
+          119,
+          120,
+          121,
+          122,
+          123,
+          124,
+          125,
+          126
+        ],
+        "printedPages": [
+          119,
+          120,
+          121,
+          122,
+          123,
+          124,
+          125,
+          126
+        ]
+      },
+      "verificationStatus": "extracted-from-draft-pdf-text-layer-pending-final-rm649-audit",
+      "extractionNotes": "Extraído de capa de texto digital del Documento de trabajo (217 pp.). Observaciones de fuente: El último desempeño de 5.º grado continúa en p. 126."
     },
     {
       "id": "LEE_DIVERSOS_TEXTOS_INGLES",
@@ -77,44 +650,409 @@
         4,
         5
       ],
-      "capacities": [],
+      "capacities": [
+        {
+          "id": "LEE_DIVERSOS_TEXTOS_INGLES_CAP_01",
+          "name": "Obtiene información del texto escrito en inglés",
+          "description": "El estudiante localiza y selecciona información explícita en textos escritos con un propósito específico.",
+          "sourceRef": {
+            "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+            "pdfPages": [
+              127
+            ],
+            "printedPages": [
+              127
+            ]
+          }
+        },
+        {
+          "id": "LEE_DIVERSOS_TEXTOS_INGLES_CAP_02",
+          "name": "Infiere e interpreta información del texto escrito en inglés",
+          "description": "El estudiante construye el sentido del texto. Para ello, infiere estableciendo diversas relaciones entre la información explícita e implícita con el fin de deducir nueva información y completar los vacíos del texto. A partir de estas inferencias, el estudiante interpreta integrando la información explícita e implícita, así como los recursos textuales, para construir el sentido global y profundo del texto, y explicar el propósito, las intenciones del autor, así como su relación con el contexto sociocultural del lector y del texto.",
+          "sourceRef": {
+            "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+            "pdfPages": [
+              127
+            ],
+            "printedPages": [
+              127
+            ]
+          }
+        },
+        {
+          "id": "LEE_DIVERSOS_TEXTOS_INGLES_CAP_03",
+          "name": "Reflexiona y evalúa la forma, el contenido y contexto del texto escrito en inglés",
+          "description": "Los procesos de reflexión y evaluación están relacionados porque ambos suponen que el estudiante se distancie de los textos escritos situados en épocas y lugares distintos, y que son presentados en diferentes soportes y formatos. Reflexionar implica comparar y contrastar aspectos formales y de contenido del texto con la experiencia, el conocimiento formal del lector y diversas fuentes de información. Evaluar implica analizar y valorar los textos escritos para construir una opinión personal o un juicio crítico sobre aspectos formales, contenidos de los textos considerando los efectos que producen, la relación con otros textos, y el contexto sociocultural del texto y del lector.",
+          "sourceRef": {
+            "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+            "pdfPages": [
+              127
+            ],
+            "printedPages": [
+              127
+            ]
+          }
+        }
+      ],
       "standardsByCycle": {
-        "VI": null,
-        "VII": null
+        "VI": {
+          "description": "Lee diversos tipos de texto en inglés que presentan estructuras simples y algunos elementos complejos con vocabulario cotidiano. Obtiene información e integra datos que están en distintas partes del texto. Realiza inferencias locales partir de información explícita e implícita e interpreta el texto seleccionando información relevante y complementaria. Reflexiona sobre asp ectos variados del texto evaluando el uso del lenguaje y la intención de los recursos textuales más comunes a partir de su conocimiento y experiencia.",
+          "sourceRef": {
+            "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+            "pdfPages": [
+              128
+            ],
+            "printedPages": [
+              128
+            ]
+          },
+          "verificationStatus": "extracted-from-pdf-text-layer-draft-documento-de-trabajo"
+        },
+        "VII": {
+          "description": "Lee diversos tipos de texto en inglés con algunas estructuras complejas y vocabulario variado y especializado. Integra información contrapuesta ubicada en distintas partes del texto. Interpreta el texto integrando la idea principal con información específica para construir su sentido global. Reflexiona sobre las formas y contenidos del texto. Evalúa el uso del lenguaje y los recursos textuales así como el efecto del texto en el lector a partir de su conocimiento y del contexto sociocultural.",
+          "sourceRef": {
+            "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+            "pdfPages": [
+              128
+            ],
+            "printedPages": [
+              128
+            ]
+          },
+          "verificationStatus": "extracted-from-pdf-text-layer-draft-documento-de-trabajo"
+        }
       },
       "performancesByGrade": {
-        "1": null,
-        "2": null,
-        "3": null,
-        "4": null,
-        "5": null
+        "1": [
+          {
+            "id": "LEE_DIVERSOS_TEXTOS_INGLES_G1_01",
+            "text": "Obtiene información relevante y complementaria ubicada en distintas partes del texto en inglés integrando datos que se encuentran dispersos con estructuras gramaticales simples y algunos elementos complejos y vocabulario cotidiano",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                129
+              ],
+              "printedPages": [
+                129
+              ]
+            },
+            "pdfPage": 129,
+            "printedPage": 129
+          },
+          {
+            "id": "LEE_DIVERSOS_TEXTOS_INGLES_G1_02",
+            "text": "Infiere información deduciendo características de seres, objetos, hechos, lugares, en textos escritos en ingles acerca de información personal, preferencias alimenticias, eventos presentes y futuros, el significado de palabras y expresiones cotidianas en contexto, así como relaciones lógicas (causa-efecto) a partir de información explicita e implícita del texto.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                129
+              ],
+              "printedPages": [
+                129
+              ]
+            },
+            "pdfPage": 129,
+            "printedPage": 129
+          },
+          {
+            "id": "LEE_DIVERSOS_TEXTOS_INGLES_G1_03",
+            "text": "Interpreta el sentido global del texto integrando información explícita e implícita identificando el propósito comunicativo e ideas principales.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                129
+              ],
+              "printedPages": [
+                129
+              ]
+            },
+            "pdfPage": 129,
+            "printedPage": 129
+          },
+          {
+            "id": "LEE_DIVERSOS_TEXTOS_INGLES_G1_04",
+            "text": "Reflexiona y evalúa los textos que lee opinando sobre el contenido, organización textual y sentida de algunos recursos textuales a partir de su experiencia y contexto.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                129
+              ],
+              "printedPages": [
+                129
+              ]
+            },
+            "pdfPage": 129,
+            "printedPage": 129
+          }
+        ],
+        "2": [
+          {
+            "id": "LEE_DIVERSOS_TEXTOS_INGLES_G2_01",
+            "text": "Obtiene información relevante y complementaria distinguiéndola de otra cercana y semejante; integra datos en diversos tipos de textos escritos en inglés, con estructuras simples y algunos elementos complejos, con vocabulario cotidiano que incluye algunos sinónimos",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                129
+              ],
+              "printedPages": [
+                129
+              ]
+            },
+            "pdfPage": 129,
+            "printedPage": 129
+          },
+          {
+            "id": "LEE_DIVERSOS_TEXTOS_INGLES_G2_02",
+            "text": "Infiere información deduciendo características de seres, objetos, hechos, lugares, en textos escritos en ingles acerca de información personal, instrucciones, hábitos alimenticios obligaciones, planes e intereses, eventos pasados y futuros , el significado de palabras y expresiones cotidianas en contexto, así como relaciones lógicas (causa-efecto), y jerárquicas (idea principal y complementarias), a partir de información explícita e implícita del texto.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                129
+              ],
+              "printedPages": [
+                129
+              ]
+            },
+            "pdfPage": 129,
+            "printedPage": 129
+          },
+          {
+            "id": "LEE_DIVERSOS_TEXTOS_INGLES_G2_03",
+            "text": "Interpreta el sentido global del texto integrando información explícita e implícita identificando el propósito comunicativo, ideas principales y características",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                129
+              ],
+              "printedPages": [
+                129
+              ]
+            },
+            "pdfPage": 129,
+            "printedPage": 129
+          },
+          {
+            "id": "LEE_DIVERSOS_TEXTOS_INGLES_G2_04",
+            "text": "Reflexiona sobre los textos escritos en inglés que lee opinando sobre el contenido, organización textual y sentido de algunos recursos textuales a partir de su experiencia y contexto.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                129
+              ],
+              "printedPages": [
+                129
+              ]
+            },
+            "pdfPage": 129,
+            "printedPage": 129
+          }
+        ],
+        "3": [
+          {
+            "id": "LEE_DIVERSOS_TEXTOS_INGLES_G3_01",
+            "text": "Obtiene información relevante y complementaria ubicada en distintas partes del texto en inglés con estructuras gramaticales de mediana complejidad y vocabulario variado",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                130
+              ],
+              "printedPages": [
+                130
+              ]
+            },
+            "pdfPage": 130,
+            "printedPage": 130
+          },
+          {
+            "id": "LEE_DIVERSOS_TEXTOS_INGLES_G3_02",
+            "text": "Infiere información deduciendo El tema central, características y secuencias temporales de textos escritos en inglés acerca de festividades, lugares turísticos, intereses, rutinas, eventos pasados experiencias, planes, posibilidades, obligaciones, prohibiciones , , vocabulario variado en contexto, así como clasificando y sintetizando la información, y elaborando conclusiones sobre el texto a partir de información explícita e implícita del texto.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                130
+              ],
+              "printedPages": [
+                130
+              ]
+            },
+            "pdfPage": 130,
+            "printedPage": 130
+          },
+          {
+            "id": "LEE_DIVERSOS_TEXTOS_INGLES_G3_03",
+            "text": "Interpreta el sentido global del texto integrando información explícita e implícita identificando el propósito comunicativo, ideas principales y características",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                130
+              ],
+              "printedPages": [
+                130
+              ]
+            },
+            "pdfPage": 130,
+            "printedPage": 130
+          },
+          {
+            "id": "LEE_DIVERSOS_TEXTOS_INGLES_G3_04",
+            "text": "Reflexiona y evalúa los textos que lee en inglés opinando acercas del contenido, organización textual y sentido de diversos recursos textuales, explicando el efecto del texto en el lector a partir de su experiencia y contexto",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                130
+              ],
+              "printedPages": [
+                130
+              ]
+            },
+            "pdfPage": 130,
+            "printedPage": 130
+          }
+        ],
+        "4": [
+          {
+            "id": "LEE_DIVERSOS_TEXTOS_INGLES_G4_01",
+            "text": "Obtiene e integra información relevante, complementaria y contrapuesta ubicada en distintas partes del texto escrito en inglés con estructuras gramaticales de mediana complejidad y algunas complejas así como vocabulario variado y especializado",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                130
+              ],
+              "printedPages": [
+                130
+              ]
+            },
+            "pdfPage": 130,
+            "printedPage": 130
+          },
+          {
+            "id": "LEE_DIVERSOS_TEXTOS_INGLES_G4_02",
+            "text": "Infiere información deduciendo El tema central, características, secuencias temporales de textos escritos en inglés acerca de compras, ordenes, invitaciones; eventos pasados, experiencias, reportes; sugerencias, comparar eventos, expresar posibilidades futuras, obligaciones y prohibiciones, vocabulario variado en contexto, así como clasificando y sintetizando la información, y elaborando conclusiones sobre el texto a partir de información explícita e implícita del texto.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                130
+              ],
+              "printedPages": [
+                130
+              ]
+            },
+            "pdfPage": 130,
+            "printedPage": 130
+          },
+          {
+            "id": "LEE_DIVERSOS_TEXTOS_INGLES_G4_03",
+            "text": "Interpreta el sentido del texto relacionando información relevante y específica elabora conclusiones sobre el texto",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                130
+              ],
+              "printedPages": [
+                130
+              ]
+            },
+            "pdfPage": 130,
+            "printedPage": 130
+          },
+          {
+            "id": "LEE_DIVERSOS_TEXTOS_INGLES_G4_04",
+            "text": "Reflexiona y evalúa los textos que lee en inglés opinando acercas del contenido, organización textual y sentido de diversos recursos textuales, explicando el efecto del texto en el lector a partir de su experiencia y contexto.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                130
+              ],
+              "printedPages": [
+                130
+              ]
+            },
+            "pdfPage": 130,
+            "printedPage": 130
+          }
+        ],
+        "5": [
+          {
+            "id": "LEE_DIVERSOS_TEXTOS_INGLES_G5_01",
+            "text": "Obtiene e integra información relevante, complementaria, contrapuesta ubicada en distintas partes del texto con estructuras gramaticales de mediana complejidad algunas complejas y vocabulario variado y especializado",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                131
+              ],
+              "printedPages": [
+                131
+              ]
+            },
+            "pdfPage": 131,
+            "printedPage": 131
+          },
+          {
+            "id": "LEE_DIVERSOS_TEXTOS_INGLES_G5_02",
+            "text": "Infiere información deduciendo el tema central, características, secuencias temporales de textos escritos en inglés acerca de enfermedades, tratamientos médicos, medio ambiente, vacaciones, inventos, planes, experiencias presentes, experiencias pasadas, planes futuros; vocabulario variado en contexto, así como clasificando y sintetizando la información, y elaborando conclusiones sobre el texto a partir de información explícita e implícita del texto.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                131
+              ],
+              "printedPages": [
+                131
+              ]
+            },
+            "pdfPage": 131,
+            "printedPage": 131
+          },
+          {
+            "id": "LEE_DIVERSOS_TEXTOS_INGLES_G5_03",
+            "text": "Interpreta el sentido del texto relacionando información relevante y específica y complementaria, elabora conclusiones sobre el texto",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                131
+              ],
+              "printedPages": [
+                131
+              ]
+            },
+            "pdfPage": 131,
+            "printedPage": 131
+          },
+          {
+            "id": "LEE_DIVERSOS_TEXTOS_INGLES_G5_04",
+            "text": "Reflexiona y evalúa los textos que lee en inglés opinando acercas del contenido, organización textual y sentido de diversos recursos textuales, la intención del autor, explicando el efecto del texto en el lector a partir de su experiencia y contexto.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                131
+              ],
+              "printedPages": [
+                131
+              ]
+            },
+            "pdfPage": 131,
+            "printedPage": 131
+          }
+        ]
       },
       "sourceRef": {
-        "document": "Programa Curricular de Educación Secundaria — MINEDU, 2016 (R.M. N.° 649-2016-MINEDU)",
+        "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
         "pdfPages": [
+          127,
           128,
           129,
           130,
-          131,
-          132,
-          133,
-          134,
-          135,
-          136,
-          137,
-          138,
-          139,
-          140,
-          141,
-          142,
-          143,
-          144,
-          145,
-          146
+          131
+        ],
+        "printedPages": [
+          127,
+          128,
+          129,
+          130,
+          131
         ]
       },
-      "verificationStatus": "label-extracted-pending-curricular-extraction",
-      "extractionNotes": "Nombre normalizado en primera pasada OCR; capacidades, estándares y desempeños pendientes de transcripción y cotejo visual."
+      "verificationStatus": "extracted-from-draft-pdf-text-layer-pending-final-rm649-audit",
+      "extractionNotes": "Extraído de capa de texto digital del Documento de trabajo (217 pp.)."
     },
     {
       "id": "ESCRIBE_DIVERSOS_TEXTOS_INGLES",
@@ -129,50 +1067,427 @@
         4,
         5
       ],
-      "capacities": [],
+      "capacities": [
+        {
+          "id": "ESCRIBE_DIVERSOS_TEXTOS_INGLES_CAP_01",
+          "name": "Adecúa el texto en inglés a la situación comunicativa",
+          "description": "El estudiante considera el propósito, destinatario, tipo de texto, género discursivo y registro que utilizará al escribir los textos, así como los contextos socioculturales que enmarcan la comunicación escrita.",
+          "sourceRef": {
+            "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+            "pdfPages": [
+              132
+            ],
+            "printedPages": [
+              132
+            ]
+          }
+        },
+        {
+          "id": "ESCRIBE_DIVERSOS_TEXTOS_INGLES_CAP_02",
+          "name": "Organiza y desarrolla las ideas en inglés de forma coherente y cohesionada",
+          "description": "El estudiante ordena lógicamente las ideas en torno a un tema, ampliándolas y complementándolas, estableciendo relaciones de cohesión entre ellas y utilizando un vocabulario pertinente.",
+          "sourceRef": {
+            "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+            "pdfPages": [
+              132
+            ],
+            "printedPages": [
+              132
+            ]
+          }
+        },
+        {
+          "id": "ESCRIBE_DIVERSOS_TEXTOS_INGLES_CAP_03",
+          "name": "Utiliza convenciones del lenguaje escrito en inglés de forma pertinente",
+          "description": "El estudiante usa de forma apropiada recursos textuales para garantizar la claridad, el uso estético del lenguaje y el sentido del texto escrito.",
+          "sourceRef": {
+            "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+            "pdfPages": [
+              132
+            ],
+            "printedPages": [
+              132
+            ]
+          }
+        },
+        {
+          "id": "ESCRIBE_DIVERSOS_TEXTOS_INGLES_CAP_04",
+          "name": "Reflexiona y evalúa la forma, el contenido y contexto del texto escrito en inglés",
+          "description": "El estudiante se distancia del texto que ha escrito para revisar de manera permanente el contenido, la coherencia, cohesión y adecuación a la situación comunicativa con la finalidad de mejorarlo. También implica analizar, comparar y contrastar las características de los usos del lenguaje escrito y sus posibilidades, así como su repercusión en otras personas o su relación con otros textos según el contexto sociocultural.",
+          "sourceRef": {
+            "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+            "pdfPages": [
+              132
+            ],
+            "printedPages": [
+              132
+            ]
+          }
+        }
+      ],
       "standardsByCycle": {
-        "VI": null,
-        "VII": null
+        "VI": {
+          "description": "Escribe diversos tipos de textos de mediana extensión en inglés. Adecúa su texto al destinatario, propósito y registro a partir de su experiencia previa y fuentes de información básica. Organiza y desarrolla sus ideas en torno a un tema central y los estructura en uno o dos párrafos. Relaciona sus ideas a través del uso de algunos recursos cohesivos (sinónimos, pronominalización y conectores aditivos, adversativos, temporales y causales) con vocabulario cotidiano y pertinente y construcciones gramaticales simples y de mediana complejidad. Utiliza recursos ortográficos que permiten claridad en sus textos. Reflexiona sobre el contenido del texto y evalúa el uso de algunos recursos formales.",
+          "sourceRef": {
+            "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+            "pdfPages": [
+              133
+            ],
+            "printedPages": [
+              133
+            ]
+          },
+          "verificationStatus": "extracted-from-pdf-text-layer-draft-documento-de-trabajo"
+        },
+        "VII": {
+          "description": "Escribe diversos tipos de textos de amplia extensión de forma reflexiva en inglés. Adecúa su texto al destinatario, propósito y registro a partir de su experiencia previa y fuentes de información variada. Organiza y desarrolla sus ideas alrededor de un tema central y las estructura en párrafos y subtítulos. Relaciona sus ideas a través del uso de algunos recursos cohesivos (sinónimos, antónimos, pronominalización y conectores aditivos, adversativos, temporales, condicionales, disyuntivos y causales) con vocabulario variado y pertinente a la temática tratada y construcciones gramaticales de mediana complejidad. Utiliza recursos ortográficos que permiten claridad en sus textos. Reflexiona sobre el texto que escribe y evalúa los usos del lenguaje con la finalidad de mejorar el texto que escribe en inglés.",
+          "sourceRef": {
+            "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+            "pdfPages": [
+              133
+            ],
+            "printedPages": [
+              133
+            ]
+          },
+          "verificationStatus": "extracted-from-pdf-text-layer-draft-documento-de-trabajo"
+        }
       },
       "performancesByGrade": {
-        "1": null,
-        "2": null,
-        "3": null,
-        "4": null,
-        "5": null
+        "1": [
+          {
+            "id": "ESCRIBE_DIVERSOS_TEXTOS_INGLES_G1_01",
+            "text": "Escribe textos de mediana complejidad en inglés de una extensión de 90 a 100 palabras adecuando su texto al destinatario, propósito comunicativo y tipo de texto, distinguiendo el registro formal e informal utilizando vocabulario cotidiano y pertinente.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                134
+              ],
+              "printedPages": [
+                134
+              ]
+            },
+            "pdfPage": 134,
+            "printedPage": 134
+          },
+          {
+            "id": "ESCRIBE_DIVERSOS_TEXTOS_INGLES_G1_02",
+            "text": "Desarrolla sus ideas con coherencia en torno a un tema central ampliando la información de acuerdo al propósito comunicativo. Organiza y jerarquiza sus ideas en párrafos cortos estableciendo relaciones lógicas entre éstas en especial de adición, contraste, secuencia, causa y consecuencia utilizando conectores apropiados y vocabula rio cotidiano y pertinente que contribuyen a dar sentido al texto.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                134
+              ],
+              "printedPages": [
+                134
+              ]
+            },
+            "pdfPage": 134,
+            "printedPage": 134
+          },
+          {
+            "id": "ESCRIBE_DIVERSOS_TEXTOS_INGLES_G1_03",
+            "text": "Utiliza convenciones del lenguaje escrito tal como diversos recursos ortográficos así como construcciones gramaticales determinadas en su mayoría estructuras de mediana complejidad.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                134
+              ],
+              "printedPages": [
+                134
+              ]
+            },
+            "pdfPage": 134,
+            "printedPage": 134
+          },
+          {
+            "id": "ESCRIBE_DIVERSOS_TEXTOS_INGLES_G1_04",
+            "text": "Reflexiona sobre el texto que escribe en inglés, revisando si se adecúa al destinatario, propósito y tema verificando la coherencia entre las ideas, el uso de algunos conectores, el vocabulario empleado, así como los recursos ortográficos usados para mejorar y dar sentido al texto.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                134
+              ],
+              "printedPages": [
+                134
+              ]
+            },
+            "pdfPage": 134,
+            "printedPage": 134
+          }
+        ],
+        "2": [
+          {
+            "id": "ESCRIBE_DIVERSOS_TEXTOS_INGLES_G2_01",
+            "text": "Escribe textos de mediana complejidad en inglés de una extensión de 90 a 100 palabras, adecuando su texto al destinatario, propósito comunicativo y tipo de texto, distinguiendo el registro formal e informal incorporando vocabulario cotidiano y pertinente.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                134
+              ],
+              "printedPages": [
+                134
+              ]
+            },
+            "pdfPage": 134,
+            "printedPage": 134
+          },
+          {
+            "id": "ESCRIBE_DIVERSOS_TEXTOS_INGLES_G2_02",
+            "text": "Desarrolla sus ideas con coherencia en torno a un tema central ampliando la información de acuerdo al propósito comunicativo de forma pertinente. Organiza y jerarquiza sus ideas en párrafos cortos estableciendo relaciones lógicas entre éstas en especial de contraste, secuencia, causa, consecuencia y comparación a través de conectores coordinados y subordinados e incorporando vocabulario cotidiano y pertinente que contribuyen a dar sentido al texto.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                134
+              ],
+              "printedPages": [
+                134
+              ]
+            },
+            "pdfPage": 134,
+            "printedPage": 134
+          },
+          {
+            "id": "ESCRIBE_DIVERSOS_TEXTOS_INGLES_G2_03",
+            "text": "Utiliza convenciones del lenguaje escrito tal como diversos recursos ortográficos a sí como construcciones gramaticales determinadas en su mayoría estructuras de mediana complejidad con la finalidad contribuir a la claridad del texto.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                134
+              ],
+              "printedPages": [
+                134
+              ]
+            },
+            "pdfPage": 134,
+            "printedPage": 134
+          },
+          {
+            "id": "ESCRIBE_DIVERSOS_TEXTOS_INGLES_G2_04",
+            "text": "Reflexiona sobre el texto que escribe en inglés, revisando si se adecúa al destinatario, propósito, tema y registro verificando la coherencia entre las ideas, el uso de algunos conectores, el vocabulario adecuado, las estructuras usadas así como los recursos ortográficos utilizados para mejorar y dar sentido al texto.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                134
+              ],
+              "printedPages": [
+                134
+              ]
+            },
+            "pdfPage": 134,
+            "printedPage": 134
+          }
+        ],
+        "3": [
+          {
+            "id": "ESCRIBE_DIVERSOS_TEXTOS_INGLES_G3_01",
+            "text": "Escribe textos variados en inglés de una extensión de 100 a 140 palabras adecuando su texto al destinatario, propósito comunicativo, registro formal e informal, tipo de texto, seleccionando el formato y soporte adecuados y utilizando vocabulario variado y pertinente.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                135
+              ],
+              "printedPages": [
+                135
+              ]
+            },
+            "pdfPage": 135,
+            "printedPage": 135
+          },
+          {
+            "id": "ESCRIBE_DIVERSOS_TEXTOS_INGLES_G3_02",
+            "text": "Desarrolla sus ideas con coherencia en torno a un tema central ampliando la información de acuerdo al propósito comunicativo de forma pertinente. Or ganiza y jerarquiza sus ideas en párrafos de mediana extensión estableciendo relaciones lógicas entre éstas en especial de contraste, secuencia, causa, consecuencia, comparación y disyunción a través de conectores coordinados y subordinados e incorporando vocabulario variado y pertinente que contribuyen a dar sentido al texto.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                135
+              ],
+              "printedPages": [
+                135
+              ]
+            },
+            "pdfPage": 135,
+            "printedPage": 135
+          },
+          {
+            "id": "ESCRIBE_DIVERSOS_TEXTOS_INGLES_G3_03",
+            "text": "Utiliza convenciones del lenguaje escrito tal como diversos recursos ortográficos así como construcciones gramaticales determinadas y pertinentes en su mayoría estructuras de mediana complejidad y complejas con la finalidad contribuir a la claridad del texto.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                135
+              ],
+              "printedPages": [
+                135
+              ]
+            },
+            "pdfPage": 135,
+            "printedPage": 135
+          },
+          {
+            "id": "ESCRIBE_DIVERSOS_TEXTOS_INGLES_G3_04",
+            "text": "Reflexiona y evalúa el texto que escribe en inglés, revisando si se adecúa a la situación comunicativa verificando la coherencia entre las ideas, el uso apropiado de conectores, el vocabulario adecuado, las estructuras apropiadas usadas así como los recursos ortográficos utilizados para mejorar y garantizar el sentido del texto.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                135
+              ],
+              "printedPages": [
+                135
+              ]
+            },
+            "pdfPage": 135,
+            "printedPage": 135
+          }
+        ],
+        "4": [
+          {
+            "id": "ESCRIBE_DIVERSOS_TEXTOS_INGLES_G4_01",
+            "text": "Escribe textos variados en inglés de una extensión de 100 a 140 palabras adecuando su texto al destinatario, diferentes propósitos comunicativos y tipos de texto, usando registros formales e informales según el contexto, seleccionando el formato y soporte adecuados y empleando vocabulario variado y pertinente que permiten claridad en sus textos.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                135
+              ],
+              "printedPages": [
+                135
+              ]
+            },
+            "pdfPage": 135,
+            "printedPage": 135
+          },
+          {
+            "id": "ESCRIBE_DIVERSOS_TEXTOS_INGLES_G4_02",
+            "text": "Desarrolla sus ideas con coherencia en torno a un tema central ampliando la información de acuerdo al propósito comunicativo de forma pertinente. Organiza y jerarquiza sus ideas en párrafos de mediana extensión estableciendo relaciones lógicas entre éstas a través de un conjunto de diferentes conectores coordinados, subordinados y otros referentes e incorporando vocabulario variado y pertinente que contribuyen a dar sentido al texto.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                135
+              ],
+              "printedPages": [
+                135
+              ]
+            },
+            "pdfPage": 135,
+            "printedPage": 135
+          },
+          {
+            "id": "ESCRIBE_DIVERSOS_TEXTOS_INGLES_G4_03",
+            "text": "Utiliza diversas estrategias discursivas del lenguaje escrito tal como recursos ortográficos variados así como construcciones gramaticales determinadas y pertinentes en su mayoría estructuras de mediana complejidad y complejas con la finalidad contribuir a la claridad del texto.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                135
+              ],
+              "printedPages": [
+                135
+              ]
+            },
+            "pdfPage": 135,
+            "printedPage": 135
+          },
+          {
+            "id": "ESCRIBE_DIVERSOS_TEXTOS_INGLES_G4_04",
+            "text": "Reflexiona y evalúa el texto que escribe en inglés de forma permanente, revisando si se ade cúa a la situación comunicativa verificando la coherencia entre las ideas, el uso apropiado de recursos cohesivos, el vocabulario adecuado, las estructuras apropiadas usadas así como los recursos ortográficos utilizados para mejorar y garantizar el sentido del texto.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                135
+              ],
+              "printedPages": [
+                135
+              ]
+            },
+            "pdfPage": 135,
+            "printedPage": 135
+          }
+        ],
+        "5": [
+          {
+            "id": "ESCRIBE_DIVERSOS_TEXTOS_INGLES_G5_01",
+            "text": "Escribe diversos tipos de textos en inglés de una extensión de 100 a 140 palabras, adecuándose al destinatario, diferentes propósitos comunicativos, tipos de textos, registros formales e informales según el contexto, seleccionando el formato y soporte adecuados y empleando vocabulario variado y pertinente de acuerdo a la temática tratada que permiten claridad en sus textos",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                136
+              ],
+              "printedPages": [
+                136
+              ]
+            },
+            "pdfPage": 136,
+            "printedPage": 136
+          },
+          {
+            "id": "ESCRIBE_DIVERSOS_TEXTOS_INGLES_G5_02",
+            "text": "Desarrolla sus ideas con coherencia y cohesión en torno a un tema central ampliando la información de acuerdo al propósito comunicativo de forma pertinente. Organiza y jerarquiza sus ideas en párrafos de diversa extensión estableciendo diferentes relaciones lógicas entre éstas a través de un variado uso de diferentes conectores incorporando vocabulario variado y especializado que contribuyen a dar sentido al texto.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                136
+              ],
+              "printedPages": [
+                136
+              ]
+            },
+            "pdfPage": 136,
+            "printedPage": 136
+          },
+          {
+            "id": "ESCRIBE_DIVERSOS_TEXTOS_INGLES_G5_03",
+            "text": "Utiliza diversas estrategias discursivas del lenguaje escrito tal como recursos ortográficos variados así como construcciones gramaticales determinadas y pertinentes en su mayoría estructuras compuestas y complejas con la finalidad contribuir a la claridad del texto.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                136
+              ],
+              "printedPages": [
+                136
+              ]
+            },
+            "pdfPage": 136,
+            "printedPage": 136
+          },
+          {
+            "id": "ESCRIBE_DIVERSOS_TEXTOS_INGLES_G5_04",
+            "text": "Reflexiona y evalúa el texto que escribe en inglés de forma permanente, revisando si se adecúa a la situación comunicativa verificando la coherencia entre las ideas, el uso apropiado de recursos cohesivos, el vocabulario variado y adecuado, las diferentes estructuras usadas así como los recursos ortográficos utilizados para mejorar y garantizar el sentido del texto.",
+            "sourceRef": {
+              "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+              "pdfPages": [
+                136
+              ],
+              "printedPages": [
+                136
+              ]
+            },
+            "pdfPage": 136,
+            "printedPage": 136
+          }
+        ]
       },
       "sourceRef": {
-        "document": "Programa Curricular de Educación Secundaria — MINEDU, 2016 (R.M. N.° 649-2016-MINEDU)",
+        "document": "Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
         "pdfPages": [
-          128,
-          129,
-          130,
-          131,
           132,
           133,
           134,
           135,
-          136,
-          137,
-          138,
-          139,
-          140,
-          141,
-          142,
-          143,
-          144,
-          145,
-          146
+          136
+        ],
+        "printedPages": [
+          132,
+          133,
+          134,
+          135,
+          136
         ]
       },
-      "verificationStatus": "label-extracted-pending-curricular-extraction",
-      "extractionNotes": "Nombre normalizado en primera pasada OCR; capacidades, estándares y desempeños pendientes de transcripción y cotejo visual."
+      "verificationStatus": "extracted-from-draft-pdf-text-layer-pending-final-rm649-audit",
+      "extractionNotes": "Extraído de capa de texto digital del Documento de trabajo (217 pp.)."
     }
   ],
   "auditNotes": [
-    "Primera pasada OCR.",
-    "Capacidades, estándares y desempeños pendientes de extracción y cotejo visual.",
-    "Este archivo conserva las competencias identificadas, pero capacidades, estándares y desempeños permanecen pendientes.",
-    "No usar como catálogo completo ni habilitar generación documental curricular con estos registros hasta completar la extracción y auditoría visual."
+    "Extraído directamente de la capa de texto digital del PDF adjunto (Programa Curricular de Educación Secundaria — MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)), páginas 114–136.",
+    "El PDF fuente corresponde a la versión \"Documento de trabajo\" (217 pp., marca de agua vectorial); mantiene pending-visual-audit respecto al PDF final escaneado R.M. N.° 649-2016-MINEDU (259 pp.)."
   ]
 }

@@ -491,6 +491,11 @@ export function validateSecundariaSelection(input: SecundariaSelectionInput): Se
           }
         }
       }
+      if (comp.capacities.length === 0) {
+        warnings.push(
+          `Capacidades oficiales pendientes de carga documental para "${comp.name}"${comp.areaId === 'educacion-religiosa' ? ' (en proceso de ajuste por la ONDEC, p. 200 del Documento de trabajo)' : ''}.`
+        );
+      }
       if (!comp.standardsByCycle[input.cycle]?.description) {
         warnings.push(`Estándar del Ciclo ${input.cycle} pendiente de carga documental para "${comp.name}".`);
       }
