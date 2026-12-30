@@ -499,6 +499,30 @@ export async function fetchUserWorkspaceAndDocuments(): Promise<{
   return parseJsonResponse(res, 'No se pudieron cargar tus planificaciones desde tu cuenta.');
 }
 
+export interface RemoteWorkspacesPage {
+  workspaces: RemoteWorkspace[];
+  pagination: {
+    page: number;
+    limit: number;
+    total: number;
+    totalPages: number;
+    hasNextPage: boolean;
+    hasPreviousPage: boolean;
+  };
+}
+
+export async function fetchWorkspacesPage(
+  page = 1,
+  limit = 10
+): Promise<RemoteWorkspacesPage> {
+  const params = new URLSearchParams({
+    page: String(page),
+    limit: String(limit),
+  });
+  const res = await fetchPersistence(`/api/workspaces?${params.toString()}`, { method: 'GET' });
+  return parseJsonResponse(res, 'No se pudieron cargar los espacios de trabajo.');
+}
+
 export async function saveWorkspaceStateRemote(
   clientWorkspaceId: string,
   state: WorkspaceRemoteState,

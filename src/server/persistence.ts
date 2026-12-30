@@ -462,20 +462,58 @@ router.get('/workspace', requireAuthenticatedSession, async (req: AuthedRequest,
 
 /**
  * GET /api/workspaces
- * Lists all workspaces owned by the authenticated user.
+ * Lists workspaces owned by the authenticated user using server-side pagination.
+ * Query params: page (default 1), limit (default 10, max 50).
  */
 router.get('/workspaces', requireAuthenticatedSession, async (req: AuthedRequest, res: Response) => {
   try {
     const userId = req.authUser!.id;
-    const result = await pool.query<DbWorkspaceRow>(
-      `SELECT id, client_workspace_id, state, created_at, updated_at
-         FROM workspaces
-        WHERE user_id = $1
-        ORDER BY updated_at DESC`,
-      [userId]
-    );
+    const rawPage = req.query.page === undefined ? '1' : String(req.query.page);
+    const rawLimit = req.query.limit === undefined ? '10' : String(req.query.limit);
+    if (!/^\\d+$/.test(rawPage) || !/^\\d+$/.test(rawLimit)) {
+      return res.status(400).json({ error: 'Los parámetros page y limit deben ser números enteros positivos.' });
+    }
+
+    const page = Number(rawPage);
+    const limit = Number(rawLimit);
+    if (!Number.isSafeInteger(page) || page < 1 || !Number.isSafeInteger(limit) || limit < 1 || limit > 50) {
+      return res.status(400).json({ error: 'La paginación solicitada no es válida. Usa page >= 1 y limit entre 1 y 50.' });
+    }
+
+    const offset = (page - 1) * limit;
+    if (!Number.isSafeInteger(offset)) {
+      return res.status(400).json({ error: 'La página solicitada está fuera del rango permitido.' });
+    }
+
+    const [countResult, result] = await Promise.all([
+      pool.query<{ total: string }>(
+        `SELECT COUNT(*)::text AS total
+           FROM workspaces
+          WHERE user_id = $1`,
+        [userId]
+      ),
+      pool.query<DbWorkspaceRow>(
+        `SELECT id, client_workspace_id, state, created_at, updated_at
+           FROM workspaces
+          WHERE user_id = $1
+          ORDER BY updated_at DESC, id DESC
+          LIMIT $2 OFFSET $3`,
+        [userId, limit, offset]
+      ),
+    ]);
+
+    const total = Number(countResult.rows[0]?.total || 0);
+    const totalPages = Math.max(1, Math.ceil(total / limit));
     return res.json({
       workspaces: result.rows.map(serializeWorkspace),
+      pagination: {
+        page,
+        limit,
+        total,
+        totalPages,
+        hasNextPage: page < totalPages,
+        hasPreviousPage: page > 1,
+      },
     });
   } catch (error) {
     return handlePersistenceError('WORKSPACES_LIST', error, res, 'No se pudieron listar tus espacios de trabajo.');

@@ -69615,6 +69615,12 @@ var documentSyncLimiter = createUserRateLimiter({
 function isPlainObject(value) {
   return Boolean(value) && typeof value === "object" && !Array.isArray(value);
 }
+function readOptionalBoolean(body, key) {
+  if (!Object.prototype.hasOwnProperty.call(body, key)) {
+    return { valid: true, value: false };
+  }
+  return typeof body[key] === "boolean" ? { valid: true, value: body[key] } : { valid: false };
+}
 function isValidClientId(value) {
   if (typeof value !== "string") return false;
   const trimmed = value.trim();
@@ -69986,7 +69992,14 @@ router2.put(
         return res.status(400).json({ error: "El estado del espacio de trabajo debe ser un objeto JSON v\xE1lido." });
       }
       const expectedUpdatedAt = body && typeof body.expectedUpdatedAt === "string" ? body.expectedUpdatedAt.trim() : null;
-      const forceOverwrite = Boolean(body?.forceOverwrite);
+      if (body && body.expectedUpdatedAt !== void 0 && expectedUpdatedAt === null) {
+        return res.status(400).json({ error: "La versi\xF3n esperada del espacio de trabajo no es v\xE1lida." });
+      }
+      const forceOverwriteResult = body ? readOptionalBoolean(body, "forceOverwrite") : { valid: true, value: false };
+      if (!forceOverwriteResult.valid) {
+        return res.status(400).json({ error: "forceOverwrite debe ser un valor booleano." });
+      }
+      const forceOverwrite = forceOverwriteResult.value;
       const client = await pool.connect();
       try {
         await client.query("BEGIN");
@@ -70195,7 +70208,10 @@ router2.post(
       if (!body) {
         return res.status(400).json({ error: "Solicitud de sincronizaci\xF3n no v\xE1lida." });
       }
-      const rawDocs = Array.isArray(body.documents) ? body.documents : [];
+      if (!Array.isArray(body.documents)) {
+        return res.status(400).json({ error: "documents debe ser una lista de documentos." });
+      }
+      const rawDocs = body.documents;
       if (rawDocs.length > MAX_SYNC_BATCH) {
         return res.status(400).json({
           error: `Se permite sincronizar un m\xE1ximo de ${MAX_SYNC_BATCH} documentos por lote.`
@@ -70209,7 +70225,10 @@ router2.post(
       if (body.workspaceState !== void 0 && !workspaceState) {
         return res.status(400).json({ error: "El estado del espacio de trabajo no es v\xE1lido." });
       }
-      const conflictStrategy = body.conflictStrategy === "overwrite" || body.conflictStrategy === "keep_remote" ? body.conflictStrategy : "reject";
+      const conflictStrategy = body.conflictStrategy === void 0 ? "reject" : body.conflictStrategy;
+      if (!["reject", "overwrite", "keep_remote"].includes(String(conflictStrategy))) {
+        return res.status(400).json({ error: "Estrategia de conflicto no v\xE1lida." });
+      }
       const client = await pool.connect();
       try {
         await client.query("BEGIN");
@@ -70404,7 +70423,14 @@ router2.post(
       const content = isPlainObject(body.content) ? body.content : null;
       const projectId = typeof body.projectId === "string" && body.projectId.trim() ? body.projectId.trim() : null;
       const expectedUpdatedAt = typeof body.expectedUpdatedAt === "string" && body.expectedUpdatedAt.trim() ? body.expectedUpdatedAt.trim() : null;
-      const forceOverwrite = Boolean(body.forceOverwrite);
+      if (body.expectedUpdatedAt !== void 0 && expectedUpdatedAt === null) {
+        return res.status(400).json({ error: "La versi\xF3n esperada del documento no es v\xE1lida." });
+      }
+      const forceOverwriteResult = readOptionalBoolean(body, "forceOverwrite");
+      if (!forceOverwriteResult.valid) {
+        return res.status(400).json({ error: "forceOverwrite debe ser un valor booleano." });
+      }
+      const forceOverwrite = forceOverwriteResult.value;
       if (!isValidClientId(clientDocumentId)) {
         return res.status(400).json({ error: "Identificador del documento no v\xE1lido." });
       }
@@ -70417,7 +70443,7 @@ router2.post(
       if (!content) {
         return res.status(400).json({ error: "El contenido del documento debe ser un objeto JSON v\xE1lido." });
       }
-      if (projectId && !isValidClientId(projectId)) {
+      if (projectId && (!isValidClientId(projectId) || isMalformedUuidCandidate(projectId))) {
         return res.status(400).json({ error: "Identificador de proyecto no v\xE1lido." });
       }
       const title = cleanTitle(body.title, documentType);
@@ -70604,7 +70630,10 @@ router2.get(
         if (!["Inicial", "Primaria", "Secundaria"].includes(level)) return res.status(400).json({ error: "Nivel educativo no v\xE1lido." });
         conditions.push(`d.educational_level = ${add(level)}`);
       }
-      const q = typeof req.query.q === "string" ? req.query.q.trim().slice(0, 120) : "";
+      const q = typeof req.query.q === "string" ? req.query.q.trim() : "";
+      if (q.length > 120) {
+        return res.status(400).json({ error: "La b\xFAsqueda no puede superar los 120 caracteres." });
+      }
       if (q) {
         const term = add(`%${q}%`);
         conditions.push(`(d.title ILIKE ${term} OR d.client_document_id ILIKE ${term} OR COALESCE(h.summary, '') ILIKE ${term})`);
@@ -70734,7 +70763,14 @@ router2.put(
         return res.status(400).json({ error: "Datos de actualizaci\xF3n no v\xE1lidos." });
       }
       const expectedUpdatedAt = typeof body.expectedUpdatedAt === "string" && body.expectedUpdatedAt.trim() ? body.expectedUpdatedAt.trim() : null;
-      const forceOverwrite = Boolean(body.forceOverwrite);
+      if (body.expectedUpdatedAt !== void 0 && expectedUpdatedAt === null) {
+        return res.status(400).json({ error: "La versi\xF3n esperada del documento no es v\xE1lida." });
+      }
+      const forceOverwriteResult = readOptionalBoolean(body, "forceOverwrite");
+      if (!forceOverwriteResult.valid) {
+        return res.status(400).json({ error: "forceOverwrite debe ser un valor booleano." });
+      }
+      const forceOverwrite = forceOverwriteResult.value;
       const client = await pool.connect();
       try {
         await client.query("BEGIN");
@@ -70777,7 +70813,7 @@ router2.put(
           return res.status(400).json({ error: "El contenido del documento debe ser un objeto JSON v\xE1lido." });
         }
         const nextProjectId = body.projectId !== void 0 ? typeof body.projectId === "string" && body.projectId.trim() ? body.projectId.trim() : null : existing.project_id;
-        if (nextProjectId && !isValidClientId(nextProjectId)) {
+        if (nextProjectId && (!isValidClientId(nextProjectId) || isMalformedUuidCandidate(nextProjectId))) {
           await client.query("ROLLBACK");
           return res.status(400).json({ error: "Identificador de proyecto no v\xE1lido." });
         }
@@ -70941,6 +70977,34 @@ async function startServer() {
   });
   app.use("/api/auth", auth_default);
   app.use("/api", persistence_default);
+  app.use((error, req, res, next) => {
+    const parserError = error;
+    if (!req.path.startsWith("/api/")) {
+      return next(error);
+    }
+    if (parserError?.type === "entity.too.large" || parserError?.status === 413 || parserError?.statusCode === 413) {
+      return res.status(413).json({
+        error: "La solicitud supera el tama\xF1o permitido. Reduce el contenido e int\xE9ntalo nuevamente.",
+        code: "PAYLOAD_TOO_LARGE"
+      });
+    }
+    if (parserError instanceof SyntaxError && "body" in parserError) {
+      return res.status(400).json({
+        error: "El cuerpo de la solicitud no contiene JSON v\xE1lido.",
+        code: "INVALID_JSON"
+      });
+    }
+    console.error("[API] Error no controlado", {
+      method: req.method,
+      path: req.path,
+      status: parserError?.status || parserError?.statusCode || 500,
+      type: parserError?.type || "UNKNOWN"
+    });
+    return res.status(500).json({
+      error: "No se pudo completar la solicitud. Int\xE9ntalo nuevamente.",
+      code: "API_INTERNAL_ERROR"
+    });
+  });
   app.get("/health", (_req, res) => {
     res.status(200).send("OK");
   });
