@@ -10,7 +10,8 @@
 
 import 'dotenv/config';
 import express from 'express';
-import authRouter, { createUserRateLimiter, validateOrigin } from './src/server/auth.ts';
+import { randomUUID } from 'node:crypto';
+import authRouter, { createUserRateLimiter, validateOrigin, pool } from './src/server/auth.ts';
 import persistenceRouter, { requireAuthenticatedSession } from './src/server/persistence.ts';
 import fs from 'fs';
 import path from 'path';
@@ -81,6 +82,28 @@ async function startServer() {
     if (isProd && (req.secure || proto === 'https')) {
       res.setHeader('Strict-Transport-Security', 'max-age=31536000; includeSubDomains');
     }
+    next();
+  });
+
+  // Observabilidad HTTP: ID de correlación propio y métricas por petición.
+  // No se registran cookies, tokens, cuerpos, query strings, emails ni user_id.
+  app.use((req, res, next) => {
+    const requestId = randomUUID();
+    const startedAt = Date.now();
+    res.setHeader('X-Request-ID', requestId);
+
+    res.on('finish', () => {
+      if (!req.path.startsWith('/api/')) return;
+      console.info(JSON.stringify({
+        type: 'http_request',
+        requestId,
+        method: req.method,
+        path: req.path,
+        status: res.statusCode,
+        durationMs: Date.now() - startedAt,
+        outcome: res.statusCode >= 500 ? 'error' : res.statusCode >= 400 ? 'rejected' : 'success',
+      }));
+    });
     next();
   });
 
@@ -164,6 +187,23 @@ async function startServer() {
 
   app.get(['/healthz', '/_ah/health'], (_req, res) => {
     res.status(200).send('OK');
+  });
+
+  // Readiness: comprueba que el proceso puede obtener respuesta de PostgreSQL.
+  // /health permanece como liveness para no reiniciar instancias por fallos transitorios de DB.
+  app.get('/ready', async (_req, res) => {
+    try {
+      await pool.query('SELECT 1');
+      return res.status(200).json({ status: 'ready', database: 'available' });
+    } catch (error) {
+      const err = error as { code?: string; name?: string } | null;
+      console.error(JSON.stringify({
+        type: 'readiness_check',
+        status: 'not_ready',
+        databaseErrorCode: err?.code || err?.name || 'UNKNOWN',
+      }));
+      return res.status(503).json({ status: 'not_ready', database: 'unavailable' });
+    }
   });
 
   // 2. Validación explícita del contrato PCA V2 (protegida por sesión autenticada).

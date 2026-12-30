@@ -470,7 +470,7 @@ router.get('/workspaces', requireAuthenticatedSession, async (req: AuthedRequest
     const userId = req.authUser!.id;
     const rawPage = req.query.page === undefined ? '1' : String(req.query.page);
     const rawLimit = req.query.limit === undefined ? '10' : String(req.query.limit);
-    if (!/^\\d+$/.test(rawPage) || !/^\\d+$/.test(rawLimit)) {
+    if (!/^\d+$/.test(rawPage) || !/^\d+$/.test(rawLimit)) {
       return res.status(400).json({ error: 'Los parámetros page y limit deben ser números enteros positivos.' });
     }
 

@@ -67679,6 +67679,7 @@ var init_pca_v1_to_v2_adapter = __esm({
 // server.ts
 import "dotenv/config";
 import express from "express";
+import { randomUUID } from "node:crypto";
 
 // src/server/auth.ts
 import { Router } from "express";
@@ -69924,15 +69925,48 @@ router2.get("/workspace", requireAuthenticatedSession, async (req, res) => {
 router2.get("/workspaces", requireAuthenticatedSession, async (req, res) => {
   try {
     const userId = req.authUser.id;
-    const result = await pool.query(
-      `SELECT id, client_workspace_id, state, created_at, updated_at
-         FROM workspaces
-        WHERE user_id = $1
-        ORDER BY updated_at DESC`,
-      [userId]
-    );
+    const rawPage = req.query.page === void 0 ? "1" : String(req.query.page);
+    const rawLimit = req.query.limit === void 0 ? "10" : String(req.query.limit);
+    if (!/^\\d+$/.test(rawPage) || !/^\\d+$/.test(rawLimit)) {
+      return res.status(400).json({ error: "Los par\xE1metros page y limit deben ser n\xFAmeros enteros positivos." });
+    }
+    const page = Number(rawPage);
+    const limit = Number(rawLimit);
+    if (!Number.isSafeInteger(page) || page < 1 || !Number.isSafeInteger(limit) || limit < 1 || limit > 50) {
+      return res.status(400).json({ error: "La paginaci\xF3n solicitada no es v\xE1lida. Usa page >= 1 y limit entre 1 y 50." });
+    }
+    const offset = (page - 1) * limit;
+    if (!Number.isSafeInteger(offset)) {
+      return res.status(400).json({ error: "La p\xE1gina solicitada est\xE1 fuera del rango permitido." });
+    }
+    const [countResult, result] = await Promise.all([
+      pool.query(
+        `SELECT COUNT(*)::text AS total
+           FROM workspaces
+          WHERE user_id = $1`,
+        [userId]
+      ),
+      pool.query(
+        `SELECT id, client_workspace_id, state, created_at, updated_at
+           FROM workspaces
+          WHERE user_id = $1
+          ORDER BY updated_at DESC, id DESC
+          LIMIT $2 OFFSET $3`,
+        [userId, limit, offset]
+      )
+    ]);
+    const total = Number(countResult.rows[0]?.total || 0);
+    const totalPages = Math.max(1, Math.ceil(total / limit));
     return res.json({
-      workspaces: result.rows.map(serializeWorkspace)
+      workspaces: result.rows.map(serializeWorkspace),
+      pagination: {
+        page,
+        limit,
+        total,
+        totalPages,
+        hasNextPage: page < totalPages,
+        hasPreviousPage: page > 1
+      }
     });
   } catch (error) {
     return handlePersistenceError("WORKSPACES_LIST", error, res, "No se pudieron listar tus espacios de trabajo.");
@@ -70941,6 +70975,24 @@ async function startServer() {
     }
     next();
   });
+  app.use((req, res, next) => {
+    const requestId = randomUUID();
+    const startedAt = Date.now();
+    res.setHeader("X-Request-ID", requestId);
+    res.on("finish", () => {
+      if (!req.path.startsWith("/api/")) return;
+      console.info(JSON.stringify({
+        type: "http_request",
+        requestId,
+        method: req.method,
+        path: req.path,
+        status: res.statusCode,
+        durationMs: Date.now() - startedAt,
+        outcome: res.statusCode >= 500 ? "error" : res.statusCode >= 400 ? "rejected" : "success"
+      }));
+    });
+    next();
+  });
   const generateDocumentLimiter = createUserRateLimiter({
     name: "generar_documento",
     windowMs: 10 * 60 * 1e3,
@@ -71010,6 +71062,20 @@ async function startServer() {
   });
   app.get(["/healthz", "/_ah/health"], (_req, res) => {
     res.status(200).send("OK");
+  });
+  app.get("/ready", async (_req, res) => {
+    try {
+      await pool.query("SELECT 1");
+      return res.status(200).json({ status: "ready", database: "available" });
+    } catch (error) {
+      const err = error;
+      console.error(JSON.stringify({
+        type: "readiness_check",
+        status: "not_ready",
+        databaseErrorCode: err?.code || err?.name || "UNKNOWN"
+      }));
+      return res.status(503).json({ status: "not_ready", database: "unavailable" });
+    }
   });
   app.post("/api/validar-pca-v2", validateOrigin(true), requireAuthenticatedSession, validatePcaV2Limiter, async (req, res) => {
     try {
