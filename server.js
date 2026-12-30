@@ -69927,7 +69927,7 @@ router2.get("/workspaces", requireAuthenticatedSession, async (req, res) => {
     const userId = req.authUser.id;
     const rawPage = req.query.page === void 0 ? "1" : String(req.query.page);
     const rawLimit = req.query.limit === void 0 ? "10" : String(req.query.limit);
-    if (!/^\\d+$/.test(rawPage) || !/^\\d+$/.test(rawLimit)) {
+    if (!/^\d+$/.test(rawPage) || !/^\d+$/.test(rawLimit)) {
       return res.status(400).json({ error: "Los par\xE1metros page y limit deben ser n\xFAmeros enteros positivos." });
     }
     const page = Number(rawPage);

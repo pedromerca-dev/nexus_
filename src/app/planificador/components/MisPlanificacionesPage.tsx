@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import {
   AlertCircle,
   BookOpen,
@@ -205,6 +205,12 @@ export function MisPlanificacionesPage({
   }, [historial, busqueda, filtroNivel]);
 
   const totalPaginas = Math.max(1, Math.ceil(proyectos.length / proyectosPorPagina));
+
+  // Mantener la página actual válida cuando se eliminan proyectos o cambian los filtros.
+  useEffect(() => {
+    setPagina((paginaActual) => Math.min(Math.max(1, paginaActual), totalPaginas));
+  }, [totalPaginas]);
+
   const proyectosVisibles = proyectos.slice((pagina - 1) * proyectosPorPagina, pagina * proyectosPorPagina);
 
   return (
@@ -284,7 +290,7 @@ export function MisPlanificacionesPage({
               <button
                 key={n}
                 type="button"
-                onClick={() => setFiltroNivel(n)}
+                onClick={() => { setFiltroNivel(n); setPagina(1); }}
                 className={`shrink-0 whitespace-nowrap min-h-[38px] sm:min-h-[32px] rounded-lg px-3.5 sm:px-3 py-1.5 text-xs font-semibold transition cursor-pointer ${
                   filtroNivel === n
                     ? n === 'Inicial'
