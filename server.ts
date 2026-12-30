@@ -219,6 +219,7 @@ async function startServer() {
             success: false,
             error: 'Datos de planificación de Jardín (Inicial Ciclo II) incompletos o inválidos.',
             detalles: validacionJardin.errores,
+            erroresCampos: validacionJardin.erroresCampos || {},
           });
           return;
         }
@@ -246,6 +247,43 @@ async function startServer() {
         return;
       }
 
+      // Rama independiente exclusiva: Educación Secundaria (Ciclos VI y VII: PCA, UNIDAD, SESION)
+      if (routeMod.esSolicitudSecundaria(req.body)) {
+        const validacionSecundaria = routeMod.validarPayloadSecundaria(req.body);
+        if (!validacionSecundaria.valido || !validacionSecundaria.datos) {
+          res.status(400).json({
+            ok: false,
+            success: false,
+            error: 'Datos de planificación de Educación Secundaria incompletos o inválidos.',
+            detalles: validacionSecundaria.errores,
+            erroresCampos: validacionSecundaria.erroresCampos || {},
+          });
+          return;
+        }
+        const { documento, advertencias } = await routeMod.generarDocumentoSecundariaCore(
+          validacionSecundaria.datos
+        );
+        const verificacionSecundaria = routeMod.validarDocumentoSecundaria(documento);
+        if (!verificacionSecundaria.valido) {
+          res.status(422).json({
+            ok: false,
+            success: false,
+            code: 'CURRICULAR_VALIDATION_FAILED',
+            error: 'El documento generado no cumplió la integridad estructural de Educación Secundaria.',
+            detalles: verificacionSecundaria.errores,
+          });
+          return;
+        }
+        res.status(200).json({
+          ok: true,
+          success: true,
+          documento,
+          data: documento,
+          advertencias: Array.from(new Set([...validacionSecundaria.advertencias, ...advertencias])),
+        });
+        return;
+      }
+
       const {
         generarDocumentoCurricularCore,
         validarDocumentoCurricularCompleto,
@@ -259,6 +297,7 @@ async function startServer() {
           success: false,
           error: 'Datos de planificación incompletos o inválidos.',
           detalles: validacion.errores,
+          erroresCampos: validacion.erroresCampos || {},
         });
         return;
       }

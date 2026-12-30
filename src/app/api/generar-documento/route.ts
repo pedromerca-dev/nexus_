@@ -2877,7 +2877,7 @@ export function validarDocumentoSecundaria(doc: DocumentoCurricularCNEB): {
   return { valido: errores.length === 0, errores };
 }
 
-function esSolicitudSecundaria(body: unknown): boolean {
+export function esSolicitudSecundaria(body: unknown): boolean {
   if (!body || typeof body !== 'object') return false;
   const raw = body as Record<string, unknown>;
   const nivel = String(raw.nivel || raw.nivelEducativo || '').trim().toLowerCase();

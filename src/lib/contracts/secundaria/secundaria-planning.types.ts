@@ -7,6 +7,7 @@ import type {
 export type TipoDocumentoSecundaria = 'PCA' | 'UNIDAD' | 'SESION';
 
 export interface SecundariaPerformanceSelectionV1 {
+  id?: string;
   text: string;
   example?: string;
   examples?: string[];

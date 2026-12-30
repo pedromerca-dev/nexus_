@@ -22,6 +22,13 @@ import {
   formatAgesMonthsLabel,
   validateContextPlanningPayload,
 } from '../../../lib/contracts/inicial/context-planning.validator';
+import {
+  alternarId,
+  deduplicarIds,
+  filtrarDesempenosInicialCicloIPorEdades,
+  type ItemDesempenoSeleccionable,
+} from '../../../lib/curriculum/desempenos-seleccion';
+import { ListaDesempenosSeleccionables } from './ListaDesempenosSeleccionables';
 
 interface ModalPlanificacionContextoInicialProps {
   open: boolean;
@@ -151,6 +158,7 @@ export function ModalPlanificacionContextoInicial({
   const [erroresGenerales, setErroresGenerales] = useState<string[]>([]);
   const [competenciaCnebId, setCompetenciaCnebId] = useState<string>('');
   const [capacidadesCnebIds, setCapacidadesCnebIds] = useState<string[]>([]);
+  const [desempenosCnebIds, setDesempenosCnebIds] = useState<string[]>([]);
   const contentScrollRef = useRef<HTMLDivElement | null>(null);
   const pendingFocusIdRef = useRef<string | null>(null);
 
@@ -195,6 +203,7 @@ export function ModalPlanificacionContextoInicial({
     pendingFocusIdRef.current = null;
     setCompetenciaCnebId('');
     setCapacidadesCnebIds([]);
+    setDesempenosCnebIds([]);
   }, [open]);
 
   useLayoutEffect(() => {
@@ -210,12 +219,35 @@ export function ModalPlanificacionContextoInicial({
     [competenciasCicloI, competenciaCnebId]
   );
 
-  const guardarReferenciasCneb = (competenciaId: string, capacidadIds: string[]) => {
+  const desempenosCicloIFiltrados = useMemo(() => {
+    if (!competenciaCnebSeleccionada) return [];
+    return filtrarDesempenosInicialCicloIPorEdades(
+      competenciaCnebSeleccionada.performancesByAge || [],
+      form.edadesMeses,
+      {
+        competencyId: competenciaCnebSeleccionada.id,
+        competencyName: competenciaCnebSeleccionada.name,
+      }
+    );
+  }, [competenciaCnebSeleccionada, form.edadesMeses]);
+
+  const guardarReferenciasCneb = (
+    competenciaId: string,
+    capacidadIds: string[],
+    desempenoIds: string[],
+    edadesBase: number[] = form.edadesMeses
+  ) => {
     const competencia = competenciasCicloI.find((item) => item.id === competenciaId);
     if (!competencia) {
       updateField('referenciasCatalogoSeleccionadas', []);
       return;
     }
+    const perfsCompatibles = filtrarDesempenosInicialCicloIPorEdades(
+      competencia.performancesByAge || [],
+      edadesBase,
+      { competencyId: competencia.id, competencyName: competencia.name }
+    );
+    const seleccionPerfsSet = new Set(desempenoIds);
     const referencias: ContextCatalogReference[] = [
       {
         catalogId: 'CNEB-INICIAL',
@@ -235,14 +267,37 @@ export function ModalPlanificacionContextoInicial({
           itemType: 'capacity' as const,
           label: capacidad.name,
         })),
+      ...perfsCompatibles
+        .filter((perf) => seleccionPerfsSet.has(perf.key))
+        .map((perf) => ({
+          catalogId: 'CNEB-INICIAL' as const,
+          catalogVersion: catalog.version,
+          status: catalog.status,
+          itemId: perf.id || perf.key,
+          itemType: 'performance' as const,
+          label: `${competencia.name} (${perf.ageOrGradeLabel || 'Ciclo I'})`,
+          officialText: perf.text,
+        })),
     ];
     updateField('referenciasCatalogoSeleccionadas', referencias);
   };
 
+  useEffect(() => {
+    if (!open || !competenciaCnebId) return;
+    const permitidos = new Set(desempenosCicloIFiltrados.map((item) => item.key));
+    const podados = desempenosCnebIds.filter((id) => permitidos.has(id));
+    if (podados.length !== desempenosCnebIds.length) {
+      setDesempenosCnebIds(podados);
+      guardarReferenciasCneb(competenciaCnebId, capacidadesCnebIds, podados, form.edadesMeses);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [open, competenciaCnebId, desempenosCicloIFiltrados, form.edadesMeses]);
+
   const seleccionarCompetenciaCneb = (competenciaId: string) => {
     setCompetenciaCnebId(competenciaId);
     setCapacidadesCnebIds([]);
-    guardarReferenciasCneb(competenciaId, []);
+    setDesempenosCnebIds([]);
+    guardarReferenciasCneb(competenciaId, [], []);
   };
 
   const alternarCapacidadCneb = (capacidadId: string) => {
@@ -250,7 +305,24 @@ export function ModalPlanificacionContextoInicial({
       ? capacidadesCnebIds.filter((id) => id !== capacidadId)
       : [...capacidadesCnebIds, capacidadId];
     setCapacidadesCnebIds(next);
-    guardarReferenciasCneb(competenciaCnebId, next);
+    guardarReferenciasCneb(competenciaCnebId, next, desempenosCnebIds);
+  };
+
+  const alternarDesempenoCneb = (item: ItemDesempenoSeleccionable) => {
+    const next = alternarId(desempenosCnebIds, item.key);
+    setDesempenosCnebIds(next);
+    guardarReferenciasCneb(competenciaCnebId, capacidadesCnebIds, next);
+  };
+
+  const seleccionarTodosDesempenosCneb = () => {
+    const next = deduplicarIds(desempenosCicloIFiltrados.map((item) => item.key));
+    setDesempenosCnebIds(next);
+    guardarReferenciasCneb(competenciaCnebId, capacidadesCnebIds, next);
+  };
+
+  const deseleccionarTodosDesempenosCneb = () => {
+    setDesempenosCnebIds([]);
+    guardarReferenciasCneb(competenciaCnebId, capacidadesCnebIds, []);
   };
 
   if (!open) return null;
@@ -407,6 +479,7 @@ export function ModalPlanificacionContextoInicial({
     if (paso === 3) {
       setCompetenciaCnebId('');
       setCapacidadesCnebIds([]);
+      setDesempenosCnebIds([]);
     }
     setNuevaEdadMeses('');
     setNuevoProposito('');
@@ -1078,9 +1151,9 @@ export function ModalPlanificacionContextoInicial({
                 <div className="space-y-4 animate-in fade-in duration-200">
                   <section className="rounded-xl border border-[#2457E8]/20 bg-white p-4 sm:p-5 space-y-4">
                     <div>
-                      <h3 className="text-sm font-bold text-[#101D49]">ALINEACIÓN CNEB</h3>
+                      <h3 className="text-sm font-bold text-[#101D49]">Alineación CNEB · Ciclo I</h3>
                       <p className="mt-0.5 text-[11px] text-[#64748B]">
-                        Educación Inicial · Ciclo I · Cuna. Referencias curriculares vinculables a tus observaciones ({catalog.areas.length} áreas · {catalog.competencies.length} competencias).
+                        Selecciona una competencia y los desempeños correspondientes a las edades elegidas ({formatAgesMonthsLabel(form.edadesMeses)}).
                       </p>
                     </div>
 
@@ -1101,22 +1174,23 @@ export function ModalPlanificacionContextoInicial({
                     </div>
 
                     {competenciaCnebSeleccionada ? (
-                      <div className="space-y-3">
+                      <div className="space-y-3.5">
                         <div className="rounded-lg border border-[#E5EAF3] bg-[#F8FAFD] p-3">
-                          <p className="text-[10px] font-bold uppercase tracking-wide text-[#64748B]">Competencia seleccionada</p>
-                          <p className="mt-1 text-xs font-semibold text-[#101D49]">{competenciaCnebSeleccionada.name}</p>
-                          <p className="mt-1 text-[10px] text-[#64748B]">
-                            Área: {competenciaCnebSeleccionada.areaName} · Referencia: {competenciaCnebSeleccionada.sourceRef?.document || 'Programa Curricular de Educación Inicial'}
+                          <p className="text-[10px] font-bold uppercase tracking-wide text-[#64748B]">
+                            {competenciaCnebSeleccionada.areaName}
+                          </p>
+                          <p className="mt-0.5 text-xs font-semibold text-[#101D49]">
+                            {competenciaCnebSeleccionada.name}
                           </p>
                         </div>
 
                         <div>
-                          <p className={labelCls}>Capacidades relacionadas</p>
+                          <p className={labelCls}>Capacidades</p>
                           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                             {competenciaCnebSeleccionada.capacities.map((capacidad) => (
                               <label
                                 key={capacidad.id}
-                                className="flex items-start gap-2 rounded-lg border border-[#E5EAF3] bg-white p-3 text-xs text-[#334155] cursor-pointer hover:border-[#2457E8]/40"
+                                className="flex items-start gap-2 rounded-lg border border-[#E5EAF3] bg-white p-2.5 text-xs text-[#334155] cursor-pointer hover:border-[#2457E8]/40"
                               >
                                 <input
                                   type="checkbox"
@@ -1130,31 +1204,44 @@ export function ModalPlanificacionContextoInicial({
                           </div>
                         </div>
 
-                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                          <div className="rounded-lg border border-dashed border-[#D7DFEC] p-3">
-                            <p className="text-[10px] font-bold uppercase tracking-wide text-[#64748B]">Estándar de ciclo</p>
-                            <p className="mt-1 text-[11px] leading-relaxed text-[#64748B]">
-                              {competenciaCnebSeleccionada.standard?.text || 'Sin estándar asignado para esta competencia.'}
+                        {competenciaCnebSeleccionada.standard?.text && (
+                          <div className="rounded-lg border border-[#E5EAF3] bg-[#F8FAFD] p-3">
+                            <p className="text-[10px] font-bold uppercase tracking-wide text-[#64748B]">
+                              Estándar · Ciclo I
+                            </p>
+                            <p className="mt-1 text-[11px] leading-relaxed text-[#475569]">
+                              {competenciaCnebSeleccionada.standard.text}
                             </p>
                           </div>
-                          <div className="rounded-lg border border-dashed border-[#D7DFEC] p-3">
-                            <p className="text-[10px] font-bold uppercase tracking-wide text-[#64748B]">Desempeños por edad</p>
-                            <p className="mt-1 text-[11px] leading-relaxed text-[#64748B]">
-                              {competenciaCnebSeleccionada.performancesByAge?.length
-                                ? `${competenciaCnebSeleccionada.performancesByAge.length} referencias disponibles.`
-                                : 'Sin desempeños específicos por edad asignados automáticamente.'}
-                            </p>
-                          </div>
+                        )}
+
+                        <div className="border-t border-[#EEF1F6] pt-3">
+                          <ListaDesempenosSeleccionables
+                            items={desempenosCicloIFiltrados}
+                            selectedKeys={desempenosCnebIds}
+                            onToggle={alternarDesempenoCneb}
+                            onSelectAll={seleccionarTodosDesempenosCneb}
+                            onClearAll={deseleccionarTodosDesempenosCneb}
+                            disabled={isGenerating}
+                            tituloSeccion={`Desempeños por edad (${formatAgesMonthsLabel(form.edadesMeses)})`}
+                            mostrarCompetencia={false}
+                            mostrarEtiquetaEdadOGrado={form.edadesMeses.length > 1}
+                            emptyMessage={
+                              form.edadesMeses.length === 0
+                                ? 'Selecciona al menos una edad en meses en el Paso 1 para ver los desempeños correspondientes.'
+                                : 'No hay desempeños literales para las edades seleccionadas (el CNEB Ciclo I publica hitos en 9, 18, 24 y 36 meses).'
+                            }
+                          />
                         </div>
                       </div>
                     ) : (
                       <p className="rounded-lg border border-dashed border-[#D7DFEC] bg-[#FAFBFE] px-3 py-3 text-xs text-[#64748B]">
-                        Selecciona una competencia para consultar sus capacidades y referencias disponibles.
+                        Selecciona una competencia para elegir sus capacidades y desempeños.
                       </p>
                     )}
 
-                    <p className="text-[10px] text-[#64748B]">
-                      Referencias seleccionadas: {(form.referenciasCatalogoSeleccionadas || []).length}. Se vincularán como referencia en la planificación.
+                    <p className="text-[10.5px] text-[#64748B]">
+                      Referencias vinculadas: <strong className="text-[#101D49]">{(form.referenciasCatalogoSeleccionadas || []).length}</strong>
                     </p>
                   </section>
 

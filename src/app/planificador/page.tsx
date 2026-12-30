@@ -60,6 +60,11 @@ import {
   filtrarAdvertenciasParaDocente,
 } from '../../lib/curriculum/herencia-curricular';
 import {
+  type SnapshotValidacionPCA,
+  inferirCampoDesdeMensajeBackend,
+  normalizarNombreCampoModal,
+} from '../../lib/curriculum/validacion-campos-pca';
+import {
   descargarDocumentoCurricularPDF,
   normalizarNombreArchivoPDF,
 } from '../../lib/pdf-generator';
@@ -459,7 +464,81 @@ export default function PlanificadorCurricularPage() {
     detalles?: string[];
     erroresCampos?: Record<string, string>;
     timestamp: number;
+    requestId?: number;
+    valoresEnviados?: SnapshotValidacionPCA;
   } | null>(null);
+  const configuradorRequestSeqRef = useRef<number>(0);
+
+  const limpiarErrorCampoModalConfigurador = (campo: string) => {
+    const campoNorm = normalizarNombreCampoModal(campo);
+    setErrorModalConfigurador((prev) => {
+      if (!prev) return prev;
+      let cambio = false;
+      const mensajesRemovidos = new Set<string>();
+      let nextErroresCampos = prev.erroresCampos;
+
+      if (prev.erroresCampos) {
+        const copia: Record<string, string> = {};
+        for (const [k, v] of Object.entries(prev.erroresCampos)) {
+          if (normalizarNombreCampoModal(k) === campoNorm) {
+            cambio = true;
+            if (typeof v === 'string' && v.trim()) {
+              mensajesRemovidos.add(v.trim());
+            }
+          } else {
+            copia[k] = v;
+          }
+        }
+        if (cambio) {
+          nextErroresCampos = Object.keys(copia).length > 0 ? copia : undefined;
+        }
+      }
+
+      let nextDetalles = prev.detalles;
+      if (Array.isArray(prev.detalles) && prev.detalles.length > 0) {
+        const filtrados = prev.detalles.filter((d) => {
+          const texto = typeof d === 'string' ? d.trim() : '';
+          if (!texto) return false;
+          if (mensajesRemovidos.has(texto)) return false;
+          const campoInferido = inferirCampoDesdeMensajeBackend(texto);
+          if (campoInferido && normalizarNombreCampoModal(campoInferido) === campoNorm) {
+            return false;
+          }
+          return true;
+        });
+        if (filtrados.length !== prev.detalles.length) {
+          cambio = true;
+          nextDetalles = filtrados.length > 0 ? filtrados : undefined;
+        }
+      }
+
+      let nextMensaje = prev.mensaje ?? null;
+      if (nextMensaje) {
+        const msgLimpio = nextMensaje.trim();
+        const campoMensaje = inferirCampoDesdeMensajeBackend(msgLimpio);
+        if (
+          mensajesRemovidos.has(msgLimpio) ||
+          (campoMensaje && normalizarNombreCampoModal(campoMensaje) === campoNorm)
+        ) {
+          nextMensaje = null;
+          cambio = true;
+        }
+      }
+
+      if (!cambio) return prev;
+      const quedanErrores =
+        Boolean(nextErroresCampos && Object.keys(nextErroresCampos).length > 0) ||
+        Boolean(nextDetalles && nextDetalles.length > 0) ||
+        Boolean(nextMensaje && nextMensaje.trim());
+      if (!quedanErrores) return null;
+      return {
+        ...prev,
+        mensaje: nextMensaje,
+        detalles: nextDetalles,
+        erroresCampos: nextErroresCampos,
+      };
+    });
+  };
   const [debugErrorDetalle, setDebugErrorDetalle] = useState<string | null>(null);
   const [avisoExito, setAvisoExito] = useState<string | null>(null);
   const [mostrarAjustesContexto, setMostrarAjustesContexto] = useState<boolean>(false);
@@ -1874,6 +1953,12 @@ export default function PlanificadorCurricularPage() {
       return;
     }
 
+    const requestId = ++configuradorRequestSeqRef.current;
+    const valoresEnviados: SnapshotValidacionPCA = {
+      diagnostico: diagnostico.trim(),
+      contexto: contexto.trim(),
+      periodo: periodo.trim(),
+    };
     setIsGenerating(true);
     setErrorNotificacion(null);
     setErrorModalConfigurador(null);
@@ -1951,6 +2036,8 @@ export default function PlanificadorCurricularPage() {
       setProyectosExpandidos(nextExpandidos);
       // Mantener la vista de origen como fondo y abrir el documento recién generado.
       setDocumentoEnfocadoId(docPCA.id);
+      configuradorRequestSeqRef.current += 1;
+      setErrorModalConfigurador(null);
       setModalConfiguradorAbierto(false);
       setPanelDocumentoAbierto(true);
       setPanelDocumentoExpandido(true);
@@ -1966,18 +2053,22 @@ export default function PlanificadorCurricularPage() {
         nextProyectosExpandidos: nextExpandidos,
       });
     } catch (err) {
-      const errApi = err as Error & {
-        detalles?: string[];
-        erroresCampos?: Record<string, string>;
-      };
-      const mensaje =
-        err instanceof Error ? err.message : MENSAJE_ALTA_DEMANDA_503;
-      setErrorModalConfigurador({
-        mensaje,
-        detalles: errApi?.detalles,
-        erroresCampos: errApi?.erroresCampos,
-        timestamp: Date.now(),
-      });
+      if (configuradorRequestSeqRef.current === requestId) {
+        const errApi = err as Error & {
+          detalles?: string[];
+          erroresCampos?: Record<string, string>;
+        };
+        const mensaje =
+          err instanceof Error ? err.message : MENSAJE_ALTA_DEMANDA_503;
+        setErrorModalConfigurador({
+          mensaje,
+          detalles: errApi?.detalles,
+          erroresCampos: errApi?.erroresCampos,
+          timestamp: Date.now(),
+          requestId,
+          valoresEnviados,
+        });
+      }
     } finally {
       setIsGenerating(false);
       setProgresoGeneracionTexto(null);
@@ -2084,6 +2175,12 @@ export default function PlanificadorCurricularPage() {
 
   const handleGenerarDocumentoInicialJardin = async (payload: JardinPlanningInputV1) => {
     if (isGenerating || bloqueoRetroalimentacionActivo) return;
+    const requestId = ++configuradorRequestSeqRef.current;
+    const valoresEnviados: SnapshotValidacionPCA = {
+      diagnostico: payload.necesidadesAprendizaje.trim(),
+      contexto: payload.contexto.trim(),
+      periodo: payload.periodo.trim(),
+    };
     setErrorNotificacion(null);
     setErrorModalConfigurador(null);
     setIsGenerating(true);
@@ -2177,6 +2274,8 @@ export default function PlanificadorCurricularPage() {
       setConversacionActivaId(nuevoProyectoId);
       setProyectosExpandidos(nextExpandidos);
       setDocumentoEnfocadoId(docJardin.id);
+      configuradorRequestSeqRef.current += 1;
+      setErrorModalConfigurador(null);
       setModalConfiguradorAbierto(false);
       setPanelDocumentoAbierto(true);
       setPanelDocumentoExpandido(true);
@@ -2192,19 +2291,23 @@ export default function PlanificadorCurricularPage() {
         nextProyectosExpandidos: nextExpandidos,
       });
     } catch (err) {
-      const errApi = err as Error & {
-        detalles?: string[];
-        erroresCampos?: Record<string, string>;
-      };
-      setErrorModalConfigurador({
-        mensaje:
-          err instanceof Error
-            ? err.message
-            : 'No se pudo generar la planificación de Jardín (Inicial · Ciclo II).',
-        detalles: errApi?.detalles,
-        erroresCampos: errApi?.erroresCampos,
-        timestamp: Date.now(),
-      });
+      if (configuradorRequestSeqRef.current === requestId) {
+        const errApi = err as Error & {
+          detalles?: string[];
+          erroresCampos?: Record<string, string>;
+        };
+        setErrorModalConfigurador({
+          mensaje:
+            err instanceof Error
+              ? err.message
+              : 'No se pudo generar la planificación de Jardín (Inicial · Ciclo II).',
+          detalles: errApi?.detalles,
+          erroresCampos: errApi?.erroresCampos,
+          timestamp: Date.now(),
+          requestId,
+          valoresEnviados,
+        });
+      }
     } finally {
       setIsGenerating(false);
       setProgresoGeneracionTexto(null);
@@ -2213,6 +2316,12 @@ export default function PlanificadorCurricularPage() {
 
   const handleGenerarDocumentoSecundaria = async (payload: SecundariaPlanningInputV1) => {
     if (isGenerating || bloqueoRetroalimentacionActivo) return;
+    const requestId = ++configuradorRequestSeqRef.current;
+    const valoresEnviados: SnapshotValidacionPCA = {
+      diagnostico: payload.necesidadesAprendizaje.trim(),
+      contexto: payload.contexto.trim(),
+      periodo: payload.periodo.trim(),
+    };
     setErrorNotificacion(null);
     setErrorModalConfigurador(null);
     setIsGenerating(true);
@@ -2306,6 +2415,8 @@ export default function PlanificadorCurricularPage() {
       setConversacionActivaId(nuevoProyectoId);
       setProyectosExpandidos(nextExpandidos);
       setDocumentoEnfocadoId(docSec.id);
+      configuradorRequestSeqRef.current += 1;
+      setErrorModalConfigurador(null);
       setModalConfiguradorAbierto(false);
       setPanelDocumentoAbierto(true);
       setPanelDocumentoExpandido(true);
@@ -2321,19 +2432,23 @@ export default function PlanificadorCurricularPage() {
         nextProyectosExpandidos: nextExpandidos,
       });
     } catch (err) {
-      const errApi = err as Error & {
-        detalles?: string[];
-        erroresCampos?: Record<string, string>;
-      };
-      setErrorModalConfigurador({
-        mensaje:
-          err instanceof Error
-            ? err.message
-            : 'No se pudo generar la planificación de Educación Secundaria.',
-        detalles: errApi?.detalles,
-        erroresCampos: errApi?.erroresCampos,
-        timestamp: Date.now(),
-      });
+      if (configuradorRequestSeqRef.current === requestId) {
+        const errApi = err as Error & {
+          detalles?: string[];
+          erroresCampos?: Record<string, string>;
+        };
+        setErrorModalConfigurador({
+          mensaje:
+            err instanceof Error
+              ? err.message
+              : 'No se pudo generar la planificación de Educación Secundaria.',
+          detalles: errApi?.detalles,
+          erroresCampos: errApi?.erroresCampos,
+          timestamp: Date.now(),
+          requestId,
+          valoresEnviados,
+        });
+      }
     } finally {
       setIsGenerating(false);
       setProgresoGeneracionTexto(null);
@@ -4933,6 +5048,8 @@ export default function PlanificadorCurricularPage() {
         onCambiarNivel={(nuevoNivel) => {
           // Mantener el mismo modal, el mismo tipo de documento y todos los datos generales;
           // actualizar únicamente nivel y opciones curriculares por defecto incompatibles.
+          configuradorRequestSeqRef.current += 1;
+          setErrorModalConfigurador(null);
           setNivel(nuevoNivel);
           if (nuevoNivel === 'Inicial') {
             setGrado('4 años de Inicial');
@@ -4946,6 +5063,7 @@ export default function PlanificadorCurricularPage() {
           }
         }}
         onCerrar={() => {
+          configuradorRequestSeqRef.current += 1;
           setModalConfiguradorAbierto(false);
           setContextoHeredadoModal(null);
           setErrorModalConfigurador(null);
@@ -5006,7 +5124,11 @@ export default function PlanificadorCurricularPage() {
         totalRecomendaciones={RECOMENDACIONES_CNEB_CARGA.length}
         tareaEnfoque={tareaEnfoqueModal}
         errorBackend={errorModalConfigurador}
-        onLimpiarErrorBackend={() => setErrorModalConfigurador(null)}
+        onLimpiarErrorBackend={() => {
+          configuradorRequestSeqRef.current += 1;
+          setErrorModalConfigurador(null);
+        }}
+        onLimpiarErrorCampoBackend={limpiarErrorCampoModalConfigurador}
       />
 
       {/* MODAL INDEPENDIENTE: PLANIFICACIÓN DE CONTEXTO — EDUCACIÓN INICIAL, CICLO I (CUNA) */}

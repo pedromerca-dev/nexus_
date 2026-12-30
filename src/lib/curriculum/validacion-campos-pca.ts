@@ -410,27 +410,160 @@ export function inferirCampoDesdeMensajeBackend(mensaje: string): string | null 
   return null;
 }
 
+export interface SnapshotValidacionPCA {
+  diagnostico?: string;
+  contexto?: string;
+  periodo?: string;
+  [campo: string]: string | undefined;
+}
+
+const MINIMO_POR_CAMPO: Record<string, number> = {
+  diagnostico: MIN_CARACTERES_DIAGNOSTICO,
+  necesidadesAprendizaje: MIN_CARACTERES_DIAGNOSTICO,
+  necesidades: MIN_CARACTERES_DIAGNOSTICO,
+  contexto: MIN_CARACTERES_CONTEXTO,
+  periodo: MIN_CARACTERES_PERIODO,
+};
+
+/**
+ * Determina si un mensaje de error de validación corresponde a la regla de
+ * longitud mínima (por ejemplo, "al menos 20 caracteres").
+ */
+export function esErrorLongitudMinimaCampo(
+  campo: string,
+  mensaje?: string | null
+): boolean {
+  if (!mensaje || !mensaje.trim()) return false;
+  const clave = normalizarNombreCampoModal(campo);
+  if (!(clave in MINIMO_POR_CAMPO)) return false;
+  const texto = mensaje.toLowerCase();
+  if (texto.includes('al menos') && texto.includes('caracteres')) return true;
+  if (clave === 'periodo' && texto.includes('periodo') && texto.includes('obligatorio')) {
+    return true;
+  }
+  return false;
+}
+
+/**
+ * Evalúa si el valor actual cumple el mínimo de caracteres exigido para el campo.
+ */
+export function cumpleLongitudMinimaCampo(campo: string, valor: string): boolean {
+  const clave = normalizarNombreCampoModal(campo);
+  const minimo = MINIMO_POR_CAMPO[clave];
+  if (typeof minimo !== 'number') return true;
+  return valor.trim().length >= minimo;
+}
+
+/**
+ * Fuente única de verdad para decidir si un error guardado debe mostrarse
+ * frente al valor vivo actual del campo.
+ * - Si el error es de longitud mínima y el valor actual ya cumple el mínimo, devuelve undefined.
+ * - Si el error es de otra regla (p. ej. formato/contenido inválido), lo conserva intacto.
+ */
+export function evaluarMensajeErrorCampo(params: {
+  campo: string;
+  valor: string;
+  errorActual?: string | null;
+}): string | undefined {
+  const { campo, valor, errorActual } = params;
+  if (!errorActual || !errorActual.trim()) return undefined;
+  if (
+    esErrorLongitudMinimaCampo(campo, errorActual) &&
+    cumpleLongitudMinimaCampo(campo, valor)
+  ) {
+    return undefined;
+  }
+  return errorActual;
+}
+
+function obtenerValorSnapshot(
+  snapshot: SnapshotValidacionPCA | undefined,
+  campoNormalizado: string
+): string | undefined {
+  if (!snapshot) return undefined;
+  if (typeof snapshot[campoNormalizado] === 'string') return snapshot[campoNormalizado];
+  if (campoNormalizado === 'diagnostico') {
+    if (typeof snapshot.necesidadesAprendizaje === 'string') return snapshot.necesidadesAprendizaje;
+    if (typeof snapshot.necesidades === 'string') return snapshot.necesidades;
+  }
+  return undefined;
+}
+
+/**
+ * Filtra errores de campo provenientes del backend para impedir que una
+ * respuesta antigua/obsoleta reinyecte errores en campos que el usuario ya
+ * modificó después del envío o que ya cumplen la regla de longitud mínima.
+ */
+export function filtrarErroresBackendVigentes(params: {
+  erroresCampos: Record<string, string>;
+  valoresActuales?: SnapshotValidacionPCA;
+  valoresEnviados?: SnapshotValidacionPCA;
+}): Record<string, string> {
+  const { erroresCampos, valoresActuales, valoresEnviados } = params;
+  const vigentes: Record<string, string> = {};
+
+  for (const [rawCampo, rawMensaje] of Object.entries(erroresCampos)) {
+    if (typeof rawMensaje !== 'string' || !rawMensaje.trim()) continue;
+    const campo = normalizarNombreCampoModal(rawCampo);
+    const mensaje = rawMensaje.trim();
+    const valorActual = obtenerValorSnapshot(valoresActuales, campo);
+    const valorEnviado = obtenerValorSnapshot(valoresEnviados, campo);
+
+    // Si conocemos el valor enviado y el docente ya editó ese campo después del envío,
+    // descartamos el error obsoleto sin afectar otros campos.
+    if (
+      typeof valorEnviado === 'string' &&
+      typeof valorActual === 'string' &&
+      valorActual.trim() !== valorEnviado.trim()
+    ) {
+      continue;
+    }
+
+    // Si el error es de longitud mínima y el valor actual ya cumple el mínimo, descartarlo.
+    if (typeof valorActual === 'string') {
+      const evaluado = evaluarMensajeErrorCampo({
+        campo,
+        valor: valorActual,
+        errorActual: mensaje,
+      });
+      if (!evaluado) continue;
+      vigentes[campo] = evaluado;
+      continue;
+    }
+
+    vigentes[campo] = mensaje;
+  }
+
+  return vigentes;
+}
+
 /**
  * Convierte una respuesta de validación del backend en un mapa por campo del modal
  * y un mensaje general únicamente para los errores que no correspondan a un campo específico.
+ * Si se proporcionan `valoresActuales` y/o `valoresEnviados`, descarta errores obsoletos
+ * que ya no correspondan al estado vivo del formulario.
  */
 export function mapearErroresBackendACampos(params: {
   error?: string | null;
   detalles?: string[];
   erroresCampos?: Record<string, string> | null;
+  valoresActuales?: SnapshotValidacionPCA;
+  valoresEnviados?: SnapshotValidacionPCA;
 }): {
   campos: Record<string, string>;
   mensajeGeneral: string | null;
 } {
-  const campos: Record<string, string> = {};
+  const camposRaw: Record<string, string> = {};
   const noMapeados: string[] = [];
+  let tieneErroresCamposExplicitos = false;
 
   if (params.erroresCampos && typeof params.erroresCampos === 'object') {
     for (const [k, v] of Object.entries(params.erroresCampos)) {
       if (typeof v === 'string' && v.trim()) {
         const clave = normalizarNombreCampoModal(k);
         if (clave in MAPA_CAMPO_A_PASO) {
-          campos[clave] = v.trim();
+          camposRaw[clave] = v.trim();
+          tieneErroresCamposExplicitos = true;
         } else {
           noMapeados.push(v.trim());
         }
@@ -444,8 +577,15 @@ export function mapearErroresBackendACampos(params: {
       if (!msg) continue;
       const campo = inferirCampoDesdeMensajeBackend(msg);
       if (campo) {
-        if (!campos[campo]) {
-          campos[campo] = msg;
+        // Evitar que un detalle textual genérico reinyecte errores en campos
+        // distintos cuando el backend ya devolvió erroresCampos estructurado.
+        if (tieneErroresCamposExplicitos) {
+          if (camposRaw[campo]) continue;
+          const esDuplicadoOtroCampo = Object.values(camposRaw).includes(msg);
+          if (esDuplicadoOtroCampo) continue;
+        }
+        if (!camposRaw[campo]) {
+          camposRaw[campo] = msg;
         }
       } else {
         noMapeados.push(msg);
@@ -453,16 +593,25 @@ export function mapearErroresBackendACampos(params: {
     }
   }
 
-  const tieneCampos = Object.keys(campos).length > 0;
+  const tieneCampos = Object.keys(camposRaw).length > 0;
   if (!tieneCampos && noMapeados.length === 0 && params.error && params.error.trim()) {
     const msgError = params.error.trim();
     const campo = inferirCampoDesdeMensajeBackend(msgError);
     if (campo) {
-      campos[campo] = msgError;
+      camposRaw[campo] = msgError;
     } else {
       noMapeados.push(msgError);
     }
   }
+
+  const campos =
+    params.valoresActuales || params.valoresEnviados
+      ? filtrarErroresBackendVigentes({
+          erroresCampos: camposRaw,
+          valoresActuales: params.valoresActuales,
+          valoresEnviados: params.valoresEnviados,
+        })
+      : camposRaw;
 
   const unicos = Array.from(new Set(noMapeados));
   return {

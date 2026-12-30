@@ -32,7 +32,7 @@ export function PanelCurricularInicialJardin({ open, onClose, onPlanificar }: Pr
         <header className="flex items-center justify-between border-b border-[#E5EAF3] px-5 py-4">
           <div>
             <p className="text-xs font-bold uppercase tracking-wide text-[#7654E8]">Educación Inicial · Ciclo II</p>
-            <h2 id="inicial-jardin-title" className="text-xl font-bold text-[#101D49]">Jardín — catálogo curricular CNEB-INICIAL</h2>
+            <h2 id="inicial-jardin-title" className="text-xl font-bold text-[#101D49]">Jardín — referentes curriculares</h2>
           </div>
           <button type="button" onClick={onClose} aria-label="Cerrar" className="rounded-lg p-2 text-slate-500 hover:bg-slate-100 cursor-pointer"><X className="h-5 w-5" /></button>
         </header>
@@ -63,7 +63,7 @@ export function PanelCurricularInicialJardin({ open, onClose, onPlanificar }: Pr
               <>
                 <div>
                   <p className="text-xs text-slate-500">
-                    {selectedArea?.name} · Ciclo II · p. impresa {selected.sourceRef.printedPage} / PDF {selected.sourceRef.pdfPage ?? 's/d'}
+                    {selectedArea?.name} · Ciclo II
                   </p>
                   <h3 className="mt-1 text-lg font-bold text-[#101D49]">{selected.name}</h3>
                 </div>

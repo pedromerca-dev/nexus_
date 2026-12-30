@@ -97,7 +97,7 @@ export function validateSecundariaPlanningPayload(body: unknown): SecundariaVali
     erroresCampos.periodo = msg;
   }
 
-  const necesidades = str(raw.necesidadesAprendizaje || raw.diagnostico);
+  const necesidades = str(raw.necesidadesAprendizaje) || str(raw.diagnostico);
   if (necesidades.length < MIN_CARACTERES_DIAGNOSTICO) {
     const msg = obtenerMensajeDiagnostico('Secundaria');
     errores.push(msg);
@@ -173,18 +173,62 @@ export function validateSecundariaPlanningPayload(body: unknown): SecundariaVali
           : comp.capacities.map((cap) => cap.name)
         : requestedCaps;
 
-    const perfs = getSecundariaPerformancesByGrade(comp.id, gradeNum).map((p) => ({
-      text: p.text,
-      ...(p.example ? { example: p.example } : {}),
-      ...(p.examples ? { examples: p.examples } : {}),
-      ...(p.note ? { note: p.note } : {}),
-      ...(typeof p.printedPage === 'number' ? { printedPage: p.printedPage } : {}),
-      ...(typeof p.pdfPage === 'number' ? { pdfPage: p.pdfPage } : {}),
-    }));
+    const officialPerfs = getSecundariaPerformancesByGrade(comp.id, gradeNum);
+    const hasExplicitPerfs = Array.isArray(obj.performances);
+    const requestedPerfIds = new Set<string>();
+    const requestedPerfTexts = new Set<string>();
+    if (hasExplicitPerfs) {
+      for (const rawPerf of obj.performances as unknown[]) {
+        if (!rawPerf || typeof rawPerf !== 'object') continue;
+        const pObj = rawPerf as Record<string, unknown>;
+        const pId = str(pObj.id);
+        const pText = str(pObj.text)
+          .normalize('NFD')
+          .replace(/[\u0300-\u036f]/g, '')
+          .replace(/\s+/g, ' ')
+          .trim()
+          .toLocaleLowerCase('es');
+        if (pId) requestedPerfIds.add(pId);
+        if (pText) requestedPerfTexts.add(pText);
+      }
+    }
+
+    const seenPerfNorm = new Set<string>();
+    const perfs = officialPerfs
+      .filter((p) => {
+        if (!hasExplicitPerfs) return true;
+        const normText = p.text
+          .normalize('NFD')
+          .replace(/[\u0300-\u036f]/g, '')
+          .replace(/\s+/g, ' ')
+          .trim()
+          .toLocaleLowerCase('es');
+        return (typeof p.id === 'string' && p.id.length > 0 && requestedPerfIds.has(p.id)) || requestedPerfTexts.has(normText);
+      })
+      .filter((p) => {
+        const normText = p.text
+          .normalize('NFD')
+          .replace(/[\u0300-\u036f]/g, '')
+          .replace(/\s+/g, ' ')
+          .trim()
+          .toLocaleLowerCase('es');
+        if (!normText || seenPerfNorm.has(normText)) return false;
+        seenPerfNorm.add(normText);
+        return true;
+      })
+      .map((p) => ({
+        ...(p.id ? { id: p.id } : {}),
+        text: p.text,
+        ...(p.example ? { example: p.example } : {}),
+        ...(p.examples ? { examples: p.examples } : {}),
+        ...(p.note ? { note: p.note } : {}),
+        ...(typeof p.printedPage === 'number' ? { printedPage: p.printedPage } : {}),
+        ...(typeof p.pdfPage === 'number' ? { pdfPage: p.pdfPage } : {}),
+      }));
 
     const std = comp.standardsByCycle[ciclo];
     const sourceAbsenceNote =
-      comp.capacities.length === 0 || !std || perfs.length === 0
+      comp.capacities.length === 0 || !std || officialPerfs.length === 0
         ? `Registros literales pendientes de carga documental verificada para ${comp.name} (${gradeLabel}, Ciclo ${ciclo})${comp.areaId === 'educacion-religiosa' ? ' — en proceso de ajuste por la ONDEC (p. 200 del Documento de trabajo)' : ''}.`
         : undefined;
 

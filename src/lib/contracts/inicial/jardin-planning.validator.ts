@@ -79,7 +79,7 @@ export function validateJardinPlanningPayload(body: unknown): JardinValidationRe
     erroresCampos.periodo = msg;
   }
 
-  const necesidades = str(raw.necesidadesAprendizaje || raw.diagnostico);
+  const necesidades = str(raw.necesidadesAprendizaje) || str(raw.diagnostico);
   if (necesidades.length < MIN_CARACTERES_DIAGNOSTICO) {
     const msg = obtenerMensajeDiagnostico('Inicial');
     errores.push(msg);
@@ -153,12 +153,51 @@ export function validateJardinPlanningPayload(body: unknown): JardinValidationRe
             .map((cap) => cap.name)
         : comp.capacities.map((cap) => cap.name);
 
-    const perfs = getInicialPerformancesByAge(comp.id, edad).map((p) => ({
-      text: p.text,
-      ...(p.example ? { example: p.example } : {}),
-      ...(p.printedPage ? { printedPage: p.printedPage } : {}),
-      ...(p.pdfPage !== undefined ? { pdfPage: p.pdfPage } : {}),
-    }));
+    const officialPerfs = getInicialPerformancesByAge(comp.id, edad);
+    const hasExplicitPerfs = Array.isArray(obj.performances);
+    const requestedPerfTexts = new Set<string>();
+    if (hasExplicitPerfs) {
+      for (const rawPerf of obj.performances as unknown[]) {
+        if (!rawPerf || typeof rawPerf !== 'object') continue;
+        const pText = str((rawPerf as Record<string, unknown>).text)
+          .normalize('NFD')
+          .replace(/[\u0300-\u036f]/g, '')
+          .replace(/\s+/g, ' ')
+          .trim()
+          .toLocaleLowerCase('es');
+        if (pText) requestedPerfTexts.add(pText);
+      }
+    }
+
+    const seenPerfNorm = new Set<string>();
+    const perfs = officialPerfs
+      .filter((p) => {
+        if (!hasExplicitPerfs) return true;
+        const normText = p.text
+          .normalize('NFD')
+          .replace(/[\u0300-\u036f]/g, '')
+          .replace(/\s+/g, ' ')
+          .trim()
+          .toLocaleLowerCase('es');
+        return requestedPerfTexts.has(normText);
+      })
+      .filter((p) => {
+        const normText = p.text
+          .normalize('NFD')
+          .replace(/[\u0300-\u036f]/g, '')
+          .replace(/\s+/g, ' ')
+          .trim()
+          .toLocaleLowerCase('es');
+        if (!normText || seenPerfNorm.has(normText)) return false;
+        seenPerfNorm.add(normText);
+        return true;
+      })
+      .map((p) => ({
+        text: p.text,
+        ...(p.example ? { example: p.example } : {}),
+        ...(p.printedPage ? { printedPage: p.printedPage } : {}),
+        ...(p.pdfPage !== undefined ? { pdfPage: p.pdfPage } : {}),
+      }));
     const absences = getInicialPerformanceAbsences(comp.id, edad);
 
     return {
@@ -172,7 +211,7 @@ export function validateJardinPlanningPayload(body: unknown): JardinValidationRe
       capacities: caps,
       standardText: comp.standard?.text ?? null,
       performances: perfs,
-      ...(perfs.length === 0 && absences[0]?.note ? { sourceAbsenceNote: absences[0].note } : {}),
+      ...(officialPerfs.length === 0 && absences[0]?.note ? { sourceAbsenceNote: absences[0].note } : {}),
     };
   });
 
