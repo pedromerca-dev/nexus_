@@ -52,6 +52,36 @@ export interface RemoteDocumentMeta {
   updatedAt: string | null;
 }
 
+
+export interface DocumentSearchParams {
+  q?: string;
+  type?: 'PCA' | 'UNIDAD' | 'SESION' | 'PLANIFICACION_CONTEXTO';
+  educationalLevel?: 'Inicial' | 'Primaria' | 'Secundaria';
+  projectId?: string;
+  workspaceId?: string;
+  createdFrom?: string;
+  createdTo?: string;
+  updatedFrom?: string;
+  updatedTo?: string;
+  page?: number;
+  limit?: number;
+  sortBy?: 'updatedAt' | 'createdAt' | 'title' | 'type';
+  sortOrder?: 'asc' | 'desc';
+}
+
+export interface DocumentSearchResponse {
+  documents: RemoteDocument[];
+  pagination: {
+    page: number;
+    limit: number;
+    total: number;
+    totalPages: number;
+    hasNextPage: boolean;
+    hasPreviousPage: boolean;
+  };
+  filters: Record<string, string | null>;
+}
+
 export interface RemoteMessageState {
   id: string;
   rol: 'user' | 'assistant';
@@ -481,6 +511,20 @@ export async function saveWorkspaceStateRemote(
     }),
   });
   return parseJsonResponse(res, 'No se pudo guardar el estado de tu espacio de trabajo.');
+}
+
+export async function searchDocumentsRemote(
+  filters: DocumentSearchParams = {}
+): Promise<DocumentSearchResponse> {
+  const params = new URLSearchParams();
+  for (const [key, value] of Object.entries(filters)) {
+    if (value !== undefined && value !== null && String(value).trim() !== '') {
+      params.set(key, String(value).trim());
+    }
+  }
+  const query = params.toString();
+  const res = await fetchPersistence(`/api/documents${query ? `?${query}` : ''}`, { method: 'GET' });
+  return parseJsonResponse(res, 'No se pudieron buscar tus documentos.');
 }
 
 export async function upsertDocumentRemote(

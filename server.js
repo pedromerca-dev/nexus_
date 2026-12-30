@@ -46870,7 +46870,7 @@ function validateJardinPlanningPayload(body) {
     errores.push(msg);
     erroresCampos.periodo = msg;
   }
-  const necesidades = str(raw.necesidadesAprendizaje || raw.diagnostico);
+  const necesidades = str(raw.necesidadesAprendizaje) || str(raw.diagnostico);
   if (necesidades.length < MIN_CARACTERES_DIAGNOSTICO) {
     const msg = obtenerMensajeDiagnostico("Inicial");
     errores.push(msg);
@@ -46923,7 +46923,27 @@ function validateJardinPlanningPayload(body) {
     const comp = getInicialCompetencyById(compId);
     const requestedCaps = Array.isArray(obj.capacities) ? obj.capacities.map((x) => str(x)).filter(Boolean) : [];
     const caps = requestedCaps.length > 0 ? comp.capacities.filter((cap) => requestedCaps.includes(cap.id) || requestedCaps.includes(cap.name)).map((cap) => cap.name) : comp.capacities.map((cap) => cap.name);
-    const perfs = getInicialPerformancesByAge(comp.id, edad).map((p) => ({
+    const officialPerfs = getInicialPerformancesByAge(comp.id, edad);
+    const hasExplicitPerfs = Array.isArray(obj.performances);
+    const requestedPerfTexts = /* @__PURE__ */ new Set();
+    if (hasExplicitPerfs) {
+      for (const rawPerf of obj.performances) {
+        if (!rawPerf || typeof rawPerf !== "object") continue;
+        const pText = str(rawPerf.text).normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/\s+/g, " ").trim().toLocaleLowerCase("es");
+        if (pText) requestedPerfTexts.add(pText);
+      }
+    }
+    const seenPerfNorm = /* @__PURE__ */ new Set();
+    const perfs = officialPerfs.filter((p) => {
+      if (!hasExplicitPerfs) return true;
+      const normText2 = p.text.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/\s+/g, " ").trim().toLocaleLowerCase("es");
+      return requestedPerfTexts.has(normText2);
+    }).filter((p) => {
+      const normText2 = p.text.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/\s+/g, " ").trim().toLocaleLowerCase("es");
+      if (!normText2 || seenPerfNorm.has(normText2)) return false;
+      seenPerfNorm.add(normText2);
+      return true;
+    }).map((p) => ({
       text: p.text,
       ...p.example ? { example: p.example } : {},
       ...p.printedPage ? { printedPage: p.printedPage } : {},
@@ -46941,7 +46961,7 @@ function validateJardinPlanningPayload(body) {
       capacities: caps,
       standardText: comp.standard?.text ?? null,
       performances: perfs,
-      ...perfs.length === 0 && absences[0]?.note ? { sourceAbsenceNote: absences[0].note } : {}
+      ...officialPerfs.length === 0 && absences[0]?.note ? { sourceAbsenceNote: absences[0].note } : {}
     };
   });
   const detRaw = raw.detallesDocumento && typeof raw.detallesDocumento === "object" ? raw.detallesDocumento : void 0;
@@ -63634,7 +63654,7 @@ function validateSecundariaPlanningPayload(body) {
     errores.push(msg);
     erroresCampos.periodo = msg;
   }
-  const necesidades = str2(raw.necesidadesAprendizaje || raw.diagnostico);
+  const necesidades = str2(raw.necesidadesAprendizaje) || str2(raw.diagnostico);
   if (necesidades.length < MIN_CARACTERES_DIAGNOSTICO) {
     const msg = obtenerMensajeDiagnostico("Secundaria");
     errores.push(msg);
@@ -63687,7 +63707,32 @@ function validateSecundariaPlanningPayload(body) {
     const comp = getSecundariaCompetencyById(compId);
     const requestedCaps = Array.isArray(obj.capacities) ? obj.capacities.map((x) => str2(x)).filter(Boolean) : [];
     const caps = comp.capacities.length > 0 ? requestedCaps.length > 0 ? comp.capacities.filter((cap) => requestedCaps.includes(cap.id) || requestedCaps.includes(cap.name)).map((cap) => cap.name) : comp.capacities.map((cap) => cap.name) : requestedCaps;
-    const perfs = getSecundariaPerformancesByGrade(comp.id, gradeNum).map((p) => ({
+    const officialPerfs = getSecundariaPerformancesByGrade(comp.id, gradeNum);
+    const hasExplicitPerfs = Array.isArray(obj.performances);
+    const requestedPerfIds = /* @__PURE__ */ new Set();
+    const requestedPerfTexts = /* @__PURE__ */ new Set();
+    if (hasExplicitPerfs) {
+      for (const rawPerf of obj.performances) {
+        if (!rawPerf || typeof rawPerf !== "object") continue;
+        const pObj = rawPerf;
+        const pId = str2(pObj.id);
+        const pText = str2(pObj.text).normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/\s+/g, " ").trim().toLocaleLowerCase("es");
+        if (pId) requestedPerfIds.add(pId);
+        if (pText) requestedPerfTexts.add(pText);
+      }
+    }
+    const seenPerfNorm = /* @__PURE__ */ new Set();
+    const perfs = officialPerfs.filter((p) => {
+      if (!hasExplicitPerfs) return true;
+      const normText2 = p.text.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/\s+/g, " ").trim().toLocaleLowerCase("es");
+      return typeof p.id === "string" && p.id.length > 0 && requestedPerfIds.has(p.id) || requestedPerfTexts.has(normText2);
+    }).filter((p) => {
+      const normText2 = p.text.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/\s+/g, " ").trim().toLocaleLowerCase("es");
+      if (!normText2 || seenPerfNorm.has(normText2)) return false;
+      seenPerfNorm.add(normText2);
+      return true;
+    }).map((p) => ({
+      ...p.id ? { id: p.id } : {},
       text: p.text,
       ...p.example ? { example: p.example } : {},
       ...p.examples ? { examples: p.examples } : {},
@@ -63696,7 +63741,7 @@ function validateSecundariaPlanningPayload(body) {
       ...typeof p.pdfPage === "number" ? { pdfPage: p.pdfPage } : {}
     }));
     const std = comp.standardsByCycle[ciclo];
-    const sourceAbsenceNote = comp.capacities.length === 0 || !std || perfs.length === 0 ? `Registros literales pendientes de carga documental verificada para ${comp.name} (${gradeLabel}, Ciclo ${ciclo})${comp.areaId === "educacion-religiosa" ? " \u2014 en proceso de ajuste por la ONDEC (p. 200 del Documento de trabajo)" : ""}.` : void 0;
+    const sourceAbsenceNote = comp.capacities.length === 0 || !std || officialPerfs.length === 0 ? `Registros literales pendientes de carga documental verificada para ${comp.name} (${gradeLabel}, Ciclo ${ciclo})${comp.areaId === "educacion-religiosa" ? " \u2014 en proceso de ajuste por la ONDEC (p. 200 del Documento de trabajo)" : ""}.` : void 0;
     return {
       catalogId: "CNEB-SECUNDARIA",
       catalogVersion: meta.catalogVersion,
@@ -64684,6 +64729,7 @@ __export(route_exports, {
   ejecutarConTimeout: () => ejecutarConTimeout,
   esErrorServicioNoDisponible: () => esErrorServicioNoDisponible,
   esErrorSinCreditosOpenAI: () => esErrorSinCreditosOpenAI,
+  esSolicitudSecundaria: () => esSolicitudSecundaria,
   esperarDelay: () => esperarDelay,
   extraerJsonDeRespuestaIA: () => extraerJsonDeRespuestaIA,
   formatearMensajeErrorAmigable: () => formatearMensajeErrorAmigable,
@@ -69999,57 +70045,146 @@ router2.get("/documents", rejectNullBytes, requireAuthenticatedSession, async (r
     const userId = req.authUser.id;
     const conditions = ["d.user_id = $1"];
     const params = [userId];
+    const addParam = (value) => {
+      params.push(value);
+      return `$${params.length}`;
+    };
+    const q = typeof req.query.q === "string" ? req.query.q.trim() : "";
+    if (q.length > 120) {
+      return res.status(400).json({ error: "La b\xFAsqueda no puede superar los 120 caracteres." });
+    }
+    if (q) {
+      const placeholder = addParam(`%${q.replace(/[\\%_]/g, "\\$&")}%`);
+      conditions.push(`(d.title ILIKE ${placeholder} ESCAPE E'\\\\' OR d.content::text ILIKE ${placeholder} ESCAPE E'\\\\')`);
+    }
     if (typeof req.query.type === "string" && req.query.type.trim()) {
       const normalizedType = normalizeDocumentType(req.query.type);
       if (!normalizedType) {
-        return res.status(400).json({ error: "Tipo de documento no v\xE1lido. Usa PCA, UNIDAD o SESION." });
+        return res.status(400).json({ error: "Tipo de documento no v\xE1lido. Usa PCA, UNIDAD, SESION o PLANIFICACION_CONTEXTO." });
       }
-      params.push(normalizedType);
-      conditions.push(`d.document_type = $${params.length}`);
+      conditions.push(`d.document_type = ${addParam(normalizedType)}`);
     }
     if (typeof req.query.educationalLevel === "string" && req.query.educationalLevel.trim()) {
       const normalizedLevel = normalizeEducationalLevel(req.query.educationalLevel);
       if (!normalizedLevel) {
         return res.status(400).json({ error: "Nivel educativo no v\xE1lido. Usa Inicial, Primaria o Secundaria." });
       }
-      params.push(normalizedLevel);
-      conditions.push(`d.educational_level = $${params.length}`);
+      conditions.push(`d.educational_level = ${addParam(normalizedLevel)}`);
     }
     if (typeof req.query.projectId === "string" && req.query.projectId.trim()) {
       const projectId = req.query.projectId.trim();
       if (!isValidClientId(projectId) || isMalformedUuidCandidate(projectId)) {
         return res.status(400).json({ error: "Identificador de proyecto no v\xE1lido." });
       }
-      params.push(projectId);
-      conditions.push(`d.project_id = $${params.length}`);
+      conditions.push(`d.project_id = ${addParam(projectId)}`);
     }
     if (typeof req.query.workspaceId === "string" && req.query.workspaceId.trim()) {
       const wsKey = req.query.workspaceId.trim();
       if (UUID_REGEX.test(wsKey)) {
-        params.push(wsKey);
-        conditions.push(
-          `d.workspace_id IN (SELECT id FROM workspaces WHERE user_id = $1 AND id = $${params.length}::uuid)`
-        );
+        const placeholder = addParam(wsKey);
+        conditions.push(`d.workspace_id IN (SELECT id FROM workspaces WHERE user_id = $1 AND id = ${placeholder}::uuid)`);
       } else if (isValidClientId(wsKey) && !isMalformedUuidCandidate(wsKey)) {
-        params.push(wsKey);
-        conditions.push(
-          `d.workspace_id IN (SELECT id FROM workspaces WHERE user_id = $1 AND client_workspace_id = $${params.length})`
-        );
+        const placeholder = addParam(wsKey);
+        conditions.push(`d.workspace_id IN (SELECT id FROM workspaces WHERE user_id = $1 AND client_workspace_id = ${placeholder})`);
       } else {
         return res.status(400).json({ error: "Identificador de espacio de trabajo no v\xE1lido." });
       }
     }
+    const parseDateFilter = (key) => {
+      const raw = req.query[key];
+      if (raw === void 0 || raw === "") return null;
+      if (typeof raw !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(raw) || Number.isNaN(Date.parse(`${raw}T00:00:00.000Z`)) || (/* @__PURE__ */ new Date(`${raw}T00:00:00.000Z`)).toISOString().slice(0, 10) !== raw) {
+        throw new Error(`La fecha ${key} no es v\xE1lida. Usa el formato YYYY-MM-DD.`);
+      }
+      return raw;
+    };
+    let createdFrom;
+    let createdTo;
+    let updatedFrom;
+    let updatedTo;
+    try {
+      createdFrom = parseDateFilter("createdFrom");
+      createdTo = parseDateFilter("createdTo");
+      updatedFrom = parseDateFilter("updatedFrom");
+      updatedTo = parseDateFilter("updatedTo");
+    } catch (error) {
+      return res.status(400).json({ error: error instanceof Error ? error.message : "Rango de fechas no v\xE1lido." });
+    }
+    if (createdFrom && createdTo && createdFrom > createdTo) {
+      return res.status(400).json({ error: "createdFrom no puede ser posterior a createdTo." });
+    }
+    if (updatedFrom && updatedTo && updatedFrom > updatedTo) {
+      return res.status(400).json({ error: "updatedFrom no puede ser posterior a updatedTo." });
+    }
+    if (createdFrom) conditions.push(`d.created_at >= ${addParam(createdFrom)}::date`);
+    if (createdTo) conditions.push(`d.created_at < (${addParam(createdTo)}::date + INTERVAL '1 day')`);
+    if (updatedFrom) conditions.push(`d.updated_at >= ${addParam(updatedFrom)}::date`);
+    if (updatedTo) conditions.push(`d.updated_at < (${addParam(updatedTo)}::date + INTERVAL '1 day')`);
+    const pageRaw = req.query.page === void 0 ? "1" : String(req.query.page);
+    const limitRaw = req.query.limit === void 0 ? "20" : String(req.query.limit);
+    const page = Number(pageRaw);
+    const limit = Number(limitRaw);
+    if (!/^\d+$/.test(pageRaw) || !Number.isSafeInteger(page) || page < 1 || page > 1e6) {
+      return res.status(400).json({ error: "El par\xE1metro page debe ser un entero positivo." });
+    }
+    if (!/^\d+$/.test(limitRaw) || !Number.isSafeInteger(limit) || limit < 1 || limit > 100) {
+      return res.status(400).json({ error: "El par\xE1metro limit debe estar entre 1 y 100." });
+    }
+    const sortByRaw = typeof req.query.sortBy === "string" ? req.query.sortBy : "updatedAt";
+    const sortColumns = {
+      updatedAt: "d.updated_at",
+      createdAt: "d.created_at",
+      title: "d.title",
+      type: "d.document_type"
+    };
+    const sortColumn = sortColumns[sortByRaw];
+    if (!sortColumn) return res.status(400).json({ error: "sortBy no v\xE1lido. Usa updatedAt, createdAt, title o type." });
+    const sortOrderRaw = typeof req.query.sortOrder === "string" ? req.query.sortOrder.toLowerCase() : "desc";
+    if (sortOrderRaw !== "asc" && sortOrderRaw !== "desc") {
+      return res.status(400).json({ error: "sortOrder debe ser asc o desc." });
+    }
+    const sortOrder = sortOrderRaw.toUpperCase();
+    const whereSql = conditions.join(" AND ");
+    const countResult = await pool.query(
+      `SELECT COUNT(*)::text AS total FROM documents d WHERE ${whereSql}`,
+      params
+    );
+    const total = Number(countResult.rows[0]?.total || 0);
+    const offset = (page - 1) * limit;
+    const listParams = [...params, limit, offset];
     const result = await pool.query(
       `SELECT d.id, d.workspace_id, d.client_document_id, d.project_id,
               d.document_type, d.educational_level, d.title, d.content,
               d.created_at, d.updated_at
          FROM documents d
-        WHERE ${conditions.join(" AND ")}
-        ORDER BY d.updated_at DESC`,
-      params
+        WHERE ${whereSql}
+        ORDER BY ${sortColumn} ${sortOrder}, d.id ASC
+        LIMIT $${listParams.length - 1} OFFSET $${listParams.length}`,
+      listParams
     );
     return res.json({
-      documents: result.rows.map(serializeDocument)
+      documents: result.rows.map(serializeDocument),
+      pagination: {
+        page,
+        limit,
+        total,
+        totalPages: Math.ceil(total / limit),
+        hasNextPage: offset + result.rows.length < total,
+        hasPreviousPage: page > 1
+      },
+      filters: {
+        q: q || null,
+        type: typeof req.query.type === "string" ? req.query.type : null,
+        educationalLevel: typeof req.query.educationalLevel === "string" ? req.query.educationalLevel : null,
+        projectId: typeof req.query.projectId === "string" ? req.query.projectId : null,
+        workspaceId: typeof req.query.workspaceId === "string" ? req.query.workspaceId : null,
+        createdFrom,
+        createdTo,
+        updatedFrom,
+        updatedTo,
+        sortBy: sortByRaw,
+        sortOrder: sortOrderRaw
+      }
     });
   } catch (error) {
     return handlePersistenceError("DOCUMENTS_LIST", error, res, "No se pudieron obtener tus documentos.");
@@ -70088,27 +70223,24 @@ router2.post(
         await client.query("BEGIN");
         let workspaceRow = null;
         if (clientWorkspaceId) {
-          if (workspaceState) {
-            const wsRes = await client.query(
-              `INSERT INTO workspaces (user_id, client_workspace_id, state, updated_at)
-               VALUES ($1, $2, $3::jsonb, NOW())
-               ON CONFLICT (user_id, client_workspace_id)
-               DO UPDATE SET state = EXCLUDED.state,
-                             updated_at = NOW()
-               RETURNING id, client_workspace_id, state, created_at, updated_at`,
-              [userId, clientWorkspaceId, JSON.stringify(workspaceState)]
-            );
-            workspaceRow = wsRes.rows[0];
+          const insertedWorkspace = await client.query(
+            `INSERT INTO workspaces (user_id, client_workspace_id, state)
+             VALUES ($1, $2, '{}'::jsonb)
+             ON CONFLICT (user_id, client_workspace_id) DO NOTHING
+             RETURNING id, client_workspace_id, state, created_at, updated_at`,
+            [userId, clientWorkspaceId]
+          );
+          if (insertedWorkspace.rowCount) {
+            workspaceRow = insertedWorkspace.rows[0];
           } else {
-            const wsRes = await client.query(
-              `INSERT INTO workspaces (user_id, client_workspace_id, state)
-               VALUES ($1, $2, '{}'::jsonb)
-               ON CONFLICT (user_id, client_workspace_id)
-               DO UPDATE SET updated_at = workspaces.updated_at
-               RETURNING id, client_workspace_id, state, created_at, updated_at`,
+            const existingWorkspace = await client.query(
+              `SELECT id, client_workspace_id, state, created_at, updated_at
+                 FROM workspaces
+                WHERE user_id = $1 AND client_workspace_id = $2
+                FOR UPDATE`,
               [userId, clientWorkspaceId]
             );
-            workspaceRow = wsRes.rows[0];
+            workspaceRow = existingWorkspace.rows[0] || null;
           }
         }
         const results = [];
@@ -70223,11 +70355,31 @@ router2.post(
             remote: serializeDocument(existing)
           });
         }
+        const hasConflicts = results.some((item) => item.status === "conflict");
+        if (hasConflicts && conflictStrategy === "reject") {
+          await client.query("ROLLBACK");
+          return res.status(200).json({
+            workspace: workspaceRow ? serializeWorkspace(workspaceRow) : null,
+            results,
+            hasConflicts: true
+          });
+        }
+        if (workspaceRow && workspaceState) {
+          const updatedWorkspace = await client.query(
+            `UPDATE workspaces
+                SET state = $3::jsonb,
+                    updated_at = NOW()
+              WHERE id = $1 AND user_id = $2
+              RETURNING id, client_workspace_id, state, created_at, updated_at`,
+            [workspaceRow.id, userId, JSON.stringify(workspaceState)]
+          );
+          workspaceRow = updatedWorkspace.rows[0] || workspaceRow;
+        }
         await client.query("COMMIT");
         return res.status(200).json({
           workspace: workspaceRow ? serializeWorkspace(workspaceRow) : null,
           results,
-          hasConflicts: results.some((item) => item.status === "conflict")
+          hasConflicts
         });
       } catch (err) {
         await client.query("ROLLBACK").catch(() => {
@@ -70751,7 +70903,8 @@ async function startServer() {
             ok: false,
             success: false,
             error: "Datos de planificaci\xF3n de Jard\xEDn (Inicial Ciclo II) incompletos o inv\xE1lidos.",
-            detalles: validacionJardin.errores
+            detalles: validacionJardin.errores,
+            erroresCampos: validacionJardin.erroresCampos || {}
           });
           return;
         }
@@ -70778,6 +70931,41 @@ async function startServer() {
         });
         return;
       }
+      if (routeMod.esSolicitudSecundaria(req.body)) {
+        const validacionSecundaria = routeMod.validarPayloadSecundaria(req.body);
+        if (!validacionSecundaria.valido || !validacionSecundaria.datos) {
+          res.status(400).json({
+            ok: false,
+            success: false,
+            error: "Datos de planificaci\xF3n de Educaci\xF3n Secundaria incompletos o inv\xE1lidos.",
+            detalles: validacionSecundaria.errores,
+            erroresCampos: validacionSecundaria.erroresCampos || {}
+          });
+          return;
+        }
+        const { documento: documento2, advertencias } = await routeMod.generarDocumentoSecundariaCore(
+          validacionSecundaria.datos
+        );
+        const verificacionSecundaria = routeMod.validarDocumentoSecundaria(documento2);
+        if (!verificacionSecundaria.valido) {
+          res.status(422).json({
+            ok: false,
+            success: false,
+            code: "CURRICULAR_VALIDATION_FAILED",
+            error: "El documento generado no cumpli\xF3 la integridad estructural de Educaci\xF3n Secundaria.",
+            detalles: verificacionSecundaria.errores
+          });
+          return;
+        }
+        res.status(200).json({
+          ok: true,
+          success: true,
+          documento: documento2,
+          data: documento2,
+          advertencias: Array.from(/* @__PURE__ */ new Set([...validacionSecundaria.advertencias, ...advertencias]))
+        });
+        return;
+      }
       const {
         generarDocumentoCurricularCore: generarDocumentoCurricularCore2,
         validarDocumentoCurricularCompleto: validarDocumentoCurricularCompleto2,
@@ -70789,7 +70977,8 @@ async function startServer() {
           ok: false,
           success: false,
           error: "Datos de planificaci\xF3n incompletos o inv\xE1lidos.",
-          detalles: validacion.errores
+          detalles: validacion.errores,
+          erroresCampos: validacion.erroresCampos || {}
         });
         return;
       }

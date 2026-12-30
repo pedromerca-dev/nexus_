@@ -792,34 +792,51 @@ export default function PlanificadorCurricularPage() {
         .trim()
         .slice(0, 300);
 
-      const docRes = await upsertDocumentRemote({
-        clientDocumentId: params.doc.id,
-        projectId: params.proyecto.id,
-        documentType: params.doc.tipoDocumento,
-        educationalLevel: normalizeLevel(
-          params.doc.nivelEducativo ||
-            params.doc.datosInformativos?.nivel ||
-            params.proyecto.parametrosBase.nivel
-        ),
-        title: docTitle,
-        content: params.doc,
+      // Persist document and workspace state in one PostgreSQL transaction.
+      const batchRes = await syncDocumentsBatchRemote({
         clientWorkspaceId: wsId,
-        createWorkspaceIfMissing: true,
-        expectedUpdatedAt: params.expectedUpdatedAt ?? docUpdatedAtMapRef.current[params.doc.id] ?? null,
-        forceOverwrite: Boolean(params.forceOverwrite),
+        workspaceState: wsState,
+        documents: [{
+          clientDocumentId: params.doc.id,
+          projectId: params.proyecto.id,
+          documentType: params.doc.tipoDocumento,
+          educationalLevel: normalizeLevel(
+            params.doc.nivelEducativo ||
+              params.doc.datosInformativos?.nivel ||
+              params.proyecto.parametrosBase.nivel
+          ),
+          title: docTitle,
+          content: params.doc,
+          expectedUpdatedAt:
+            params.expectedUpdatedAt ?? docUpdatedAtMapRef.current[params.doc.id] ?? null,
+        }],
+        conflictStrategy: params.forceOverwrite ? 'overwrite' : 'reject',
       });
-      docUpdatedAtMapRef.current[params.doc.id] = docRes.document.updatedAt || null;
 
-      const wsRes = await saveWorkspaceStateRemote(wsId, wsState, { forceOverwrite: true });
-      workspaceUpdatedAtRef.current = wsRes.workspace.updatedAt || null;
+      const result = batchRes.results.find((item) => item.clientDocumentId === params.doc.id);
+      if (!result || result.status === 'invalid') {
+        throw new Error(result?.error || 'El servidor no confirmó el guardado del documento.');
+      }
+      if (result.status === 'conflict') {
+        throw new PersistenceApiError(
+          'Existe una versión más reciente de este documento en tu cuenta.',
+          409,
+          'DOCUMENT_CONFLICT',
+          result.remote
+        );
+      }
+      if (result.document?.updatedAt) {
+        docUpdatedAtMapRef.current[params.doc.id] = result.document.updatedAt;
+      }
+      if (batchRes.workspace?.updatedAt) {
+        workspaceUpdatedAtRef.current = batchRes.workspace.updatedAt;
+      }
       setSyncStatus('synced');
       setSyncError(null);
       lastFailedSyncActionRef.current = null;
     };
 
     try {
-      // Las escrituras se ejecutan en orden, pero los flujos de generación pueden
-      // continuar sin esperar a la latencia de Neon/workspace.
       const sincronizacionEncolada = sincronizacionEnColaRef.current.then(run, run);
       sincronizacionEnColaRef.current = sincronizacionEncolada.then(
         () => undefined,
