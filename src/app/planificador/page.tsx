@@ -4167,6 +4167,7 @@ export default function PlanificadorCurricularPage() {
             </div>
           </div>
 
+          {vistaPrincipal !== 'historial-documentos' && (
           <nav
             aria-label="Navegación principal"
             className="order-3 md:order-none w-full md:w-auto grid grid-cols-2 md:flex items-center gap-1 rounded-xl bg-[#F6F8FC] p-1 border border-[#E5EAF3] shrink-0 md:justify-self-center"
@@ -4190,6 +4191,7 @@ export default function PlanificadorCurricularPage() {
               Mis planificaciones
             </button>
           </nav>
+          )}
 
           <div className="order-2 md:order-none flex items-center justify-end gap-1.5 sm:gap-2 shrink-0">
             <button
@@ -4447,7 +4449,7 @@ export default function PlanificadorCurricularPage() {
             />
           );
         })()}
-        {vistaPrincipal !== 'mis-planificaciones' && (!conversacionActiva ? (
+        {vistaPrincipal === 'planificador' && (!conversacionActiva ? (
           <main className="flex-1 min-h-0 overflow-y-auto lg:overflow-hidden px-4 sm:px-6 lg:px-8 py-4 sm:py-5 lg:py-3 flex items-center justify-center">
             <section className="w-full max-w-5xl mx-auto flex flex-col justify-center gap-5 sm:gap-6 lg:gap-5">
               <div className="text-center space-y-3 sm:space-y-4">
