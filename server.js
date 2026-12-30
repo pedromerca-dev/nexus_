@@ -68048,7 +68048,6 @@ async function getCurrentUser(req, flow) {
   }
   logStage(flow, "cookie_check", cookieStartedAt, "present");
   ensureDatabaseConfigured();
-  await ensureTeacherProfileGeoColumns();
   const tokenHash = hashToken(token);
   const queryStartedAt = Date.now();
   const result = await pool.query(
@@ -68097,43 +68096,47 @@ function handleAuthError(flow, error, res, fallbackMessage) {
 }
 var ACTION_TOKEN_TTL_MINUTES = 30;
 var MAIL_TIMEOUT_MS = 1e4;
-var MAX_RATE_LIMIT_ENTRIES = 5e3;
+var RATE_LIMIT_TABLE = "nexus_rate_limits";
 function createRateLimiter(options) {
-  const hits = /* @__PURE__ */ new Map();
-  const prune = (now) => {
-    for (const [key, entry] of hits) {
-      if (entry.resetAt <= now) hits.delete(key);
-    }
-    if (hits.size > MAX_RATE_LIMIT_ENTRIES) {
-      const excess = hits.size - MAX_RATE_LIMIT_ENTRIES;
-      let removed = 0;
-      for (const key of hits.keys()) {
-        hits.delete(key);
-        removed += 1;
-        if (removed >= excess) break;
+  const middleware = async (req, res, next) => {
+    try {
+      const rawKey = options.keyGenerator ? options.keyGenerator(req) : sanitizeClientIp(req) || "unknown";
+      const keyHash = createHmac("sha256", ensureSessionSecretConfigured()).update(`${options.name}:${rawKey}`).digest("hex");
+      const result = await pool.query(
+        `INSERT INTO ${RATE_LIMIT_TABLE} (limiter_name, key_hash, window_started_at, window_ends_at, request_count)
+         VALUES ($1, $2, NOW(), NOW() + ($3::bigint * INTERVAL '1 millisecond'), 1)
+         ON CONFLICT (limiter_name, key_hash) DO UPDATE
+           SET window_started_at = CASE
+                 WHEN ${RATE_LIMIT_TABLE}.window_ends_at <= NOW() THEN NOW()
+                 ELSE ${RATE_LIMIT_TABLE}.window_started_at
+               END,
+               window_ends_at = CASE
+                 WHEN ${RATE_LIMIT_TABLE}.window_ends_at <= NOW()
+                   THEN NOW() + ($3::bigint * INTERVAL '1 millisecond')
+                 ELSE ${RATE_LIMIT_TABLE}.window_ends_at
+               END,
+               request_count = CASE
+                 WHEN ${RATE_LIMIT_TABLE}.window_ends_at <= NOW() THEN 1
+                 ELSE ${RATE_LIMIT_TABLE}.request_count + 1
+               END,
+               updated_at = NOW()
+         RETURNING request_count, window_ends_at`,
+        [options.name, keyHash, options.windowMs]
+      );
+      const row = result.rows[0];
+      if (row && Number(row.request_count) > options.max) {
+        const retryAfterSec = Math.max(1, Math.ceil((new Date(row.window_ends_at).getTime() - Date.now()) / 1e3));
+        res.setHeader("Retry-After", String(retryAfterSec));
+        console.warn(`[AUTH][RATE_LIMIT] limiter=${options.name} retryAfterSec=${retryAfterSec}`);
+        return res.status(429).json({
+          error: options.message || "Demasiados intentos en poco tiempo. Espera unos minutos e intenta nuevamente."
+        });
       }
-    }
-  };
-  const middleware = (req, res, next) => {
-    const now = Date.now();
-    if (hits.size > 500) prune(now);
-    const rawKey = options.keyGenerator ? options.keyGenerator(req) : sanitizeClientIp(req) || "unknown";
-    const key = `${options.name}:${rawKey}`;
-    const existing = hits.get(key);
-    if (!existing || existing.resetAt <= now) {
-      hits.set(key, { count: 1, resetAt: now + options.windowMs });
       return next();
+    } catch (error) {
+      console.error(`[AUTH][RATE_LIMIT] limiter=${options.name} storage_error=${getSafeDbErrorCode(error)}`);
+      return res.status(503).json({ error: "No se pudo verificar el l\xEDmite de seguridad. Intenta nuevamente." });
     }
-    if (existing.count >= options.max) {
-      const retryAfterSec = Math.max(1, Math.ceil((existing.resetAt - now) / 1e3));
-      res.setHeader("Retry-After", String(retryAfterSec));
-      console.warn(`[AUTH][RATE_LIMIT] limiter=${options.name} retryAfterSec=${retryAfterSec}`);
-      return res.status(429).json({
-        error: options.message || "Demasiados intentos en poco tiempo. Espera unos minutos e intenta nuevamente."
-      });
-    }
-    existing.count += 1;
-    return next();
   };
   return middleware;
 }
@@ -68147,46 +68150,26 @@ function createUserRateLimiter(options) {
     }
   });
 }
-function createKeyedRateTracker(options) {
-  const hits = /* @__PURE__ */ new Map();
-  return (rawKey) => {
-    const now = Date.now();
-    if (hits.size > 500) {
-      for (const [k, entry] of hits) {
-        if (entry.resetAt <= now) hits.delete(k);
-      }
-      if (hits.size > MAX_RATE_LIMIT_ENTRIES) {
-        const excess = hits.size - MAX_RATE_LIMIT_ENTRIES;
-        let removed = 0;
-        for (const k of hits.keys()) {
-          hits.delete(k);
-          removed += 1;
-          if (removed >= excess) break;
-        }
-      }
-    }
-    const key = `${options.name}:${rawKey}`;
-    const existing = hits.get(key);
-    if (!existing || existing.resetAt <= now) {
-      hits.set(key, { count: 1, resetAt: now + options.windowMs });
-      return { allowed: true, retryAfterSec: 0 };
-    }
-    if (existing.count >= options.max) {
-      return {
-        allowed: false,
-        retryAfterSec: Math.max(1, Math.ceil((existing.resetAt - now) / 1e3))
-      };
-    }
-    existing.count += 1;
-    return { allowed: true, retryAfterSec: 0 };
+async function checkKeyedRateLimit(options, rawKey) {
+  const keyHash = createHmac("sha256", ensureSessionSecretConfigured()).update(`${options.name}:${rawKey}`).digest("hex");
+  const result = await pool.query(
+    `INSERT INTO ${RATE_LIMIT_TABLE} (limiter_name, key_hash, window_started_at, window_ends_at, request_count)
+     VALUES ($1, $2, NOW(), NOW() + ($3::bigint * INTERVAL '1 millisecond'), 1)
+     ON CONFLICT (limiter_name, key_hash) DO UPDATE
+       SET window_started_at = CASE WHEN ${RATE_LIMIT_TABLE}.window_ends_at <= NOW() THEN NOW() ELSE ${RATE_LIMIT_TABLE}.window_started_at END,
+           window_ends_at = CASE WHEN ${RATE_LIMIT_TABLE}.window_ends_at <= NOW() THEN NOW() + ($3::bigint * INTERVAL '1 millisecond') ELSE ${RATE_LIMIT_TABLE}.window_ends_at END,
+           request_count = CASE WHEN ${RATE_LIMIT_TABLE}.window_ends_at <= NOW() THEN 1 ELSE ${RATE_LIMIT_TABLE}.request_count + 1 END,
+           updated_at = NOW()
+     RETURNING request_count, window_ends_at`,
+    [options.name, keyHash, options.windowMs]
+  );
+  const row = result.rows[0];
+  const allowed = Boolean(row && Number(row.request_count) <= options.max);
+  return {
+    allowed,
+    retryAfterSec: allowed || !row ? 0 : Math.max(1, Math.ceil((new Date(row.window_ends_at).getTime() - Date.now()) / 1e3))
   };
 }
-var registerLimiter = createRateLimiter({ name: "register", windowMs: 15 * 60 * 1e3, max: 8 });
-var loginLimiter = createRateLimiter({ name: "login", windowMs: 15 * 60 * 1e3, max: 12 });
-var googleLimiter = createRateLimiter({ name: "google", windowMs: 15 * 60 * 1e3, max: 15 });
-var emailActionLimiter = createRateLimiter({ name: "email_action", windowMs: 15 * 60 * 1e3, max: 5 });
-var tokenVerifyLimiter = createRateLimiter({ name: "token_verify", windowMs: 15 * 60 * 1e3, max: 12 });
-var profileUpdateTracker = createKeyedRateTracker({ name: "profile_update", windowMs: 5 * 60 * 1e3, max: 15 });
 function mapSafePgType(udtName) {
   switch (udtName) {
     case "uuid":
@@ -69434,34 +69417,12 @@ function cleanOptionalText(value, maxLen = 200) {
   const trimmed = value.trim();
   return trimmed ? trimmed.slice(0, maxLen) : null;
 }
-var ensureProfileGeoColumnsPromise = null;
-async function ensureTeacherProfileGeoColumns() {
-  if (!ensureProfileGeoColumnsPromise) {
-    ensureProfileGeoColumnsPromise = (async () => {
-      ensureDatabaseConfigured();
-      const startedAt = Date.now();
-      await pool.query(
-        `ALTER TABLE teacher_profiles
-           ADD COLUMN IF NOT EXISTS pais TEXT,
-           ADD COLUMN IF NOT EXISTS pais_codigo TEXT,
-           ADD COLUMN IF NOT EXISTS ubigeo_region TEXT,
-           ADD COLUMN IF NOT EXISTS ubigeo_provincia TEXT,
-           ADD COLUMN IF NOT EXISTS ubigeo_distrito TEXT`
-      );
-      logStage("schema", "teacher_profiles_geo_columns_ready", startedAt);
-    })().catch((err) => {
-      ensureProfileGeoColumnsPromise = null;
-      throw err;
-    });
-  }
-  return ensureProfileGeoColumnsPromise;
-}
 router.post("/profile", validateOrigin(true), async (req, res) => {
   const startedAt = Date.now();
   try {
     const user = await getCurrentUser(req, "profile");
     if (!user) return res.status(401).json({ error: "Inicia sesi\xF3n para actualizar tu perfil." });
-    const limitCheck = profileUpdateTracker(`user:${String(user.id)}`);
+    const limitCheck = await checkKeyedRateLimit({ name: "profile_update", windowMs: 5 * 60 * 1e3, max: 15 }, `user:${String(user.id)}`);
     if (!limitCheck.allowed) {
       res.setHeader("Retry-After", String(limitCheck.retryAfterSec));
       console.warn(`[AUTH][RATE_LIMIT] limiter=profile_update retryAfterSec=${limitCheck.retryAfterSec}`);
@@ -69469,7 +69430,6 @@ router.post("/profile", validateOrigin(true), async (req, res) => {
         error: "Demasiadas actualizaciones de perfil en poco tiempo. Espera unos minutos e intenta nuevamente."
       });
     }
-    await ensureTeacherProfileGeoColumns();
     const body = req.body && typeof req.body === "object" && !Array.isArray(req.body) ? req.body : {};
     const nombres = typeof body.nombres === "string" ? body.nombres.trim().slice(0, 120) : "";
     const apellidos = typeof body.apellidos === "string" ? body.apellidos.trim().slice(0, 120) : "";
@@ -70573,6 +70533,51 @@ router2.delete(
       }
     } catch (error) {
       return handlePersistenceError("DOCUMENT_DELETE_PROJECT", error, res, "No se pudieron eliminar los documentos del proyecto.");
+    }
+  }
+);
+router2.get(
+  "/documents/:idOrClientId/history",
+  rejectNullBytes,
+  requireAuthenticatedSession,
+  async (req, res) => {
+    try {
+      const userId = req.authUser.id;
+      const key = String(req.params.idOrClientId || "").trim();
+      if (!isValidClientId(key) || isMalformedUuidCandidate(key)) {
+        return res.status(400).json({ error: "Identificador de documento no v\xE1lido." });
+      }
+      const isUuid = UUID_REGEX.test(key);
+      const documentResult = await pool.query(
+        `SELECT id
+           FROM documents
+          WHERE user_id = $1
+            AND (client_document_id = $2 OR ($3::boolean AND id = $4::uuid))
+          LIMIT 1`,
+        [userId, key, isUuid, isUuid ? key : "00000000-0000-0000-0000-000000000000"]
+      );
+      if (!documentResult.rowCount) {
+        return res.status(404).json({ error: "Documento no encontrado." });
+      }
+      const history = await pool.query(
+        `SELECT id, event_type, summary, changed_fields, created_at
+           FROM document_history
+          WHERE document_id = $1 AND user_id = $2
+          ORDER BY created_at DESC, id DESC
+          LIMIT 100`,
+        [documentResult.rows[0].id, userId]
+      );
+      return res.json({
+        history: history.rows.map((row) => ({
+          id: row.id,
+          action: row.event_type,
+          summary: row.summary,
+          changedFields: row.changed_fields || [],
+          createdAt: toIsoString(row.created_at)
+        }))
+      });
+    } catch (error) {
+      return handlePersistenceError("DOCUMENT_HISTORY", error, res, "No se pudo consultar el historial del documento.");
     }
   }
 );

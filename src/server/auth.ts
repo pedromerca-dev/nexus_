@@ -443,6 +443,44 @@ async function checkKeyedRateLimit(options: { name: string; windowMs: number; ma
   };
 }
 
+
+// Limitadores utilizados por las rutas de autenticación y acciones por correo.
+// Las ventanas son compartidas entre instancias mediante nexus_rate_limits.
+const registerLimiter = createRateLimiter({
+  name: 'auth_register',
+  windowMs: 15 * 60 * 1000,
+  max: 5,
+  message: 'Se alcanzó el límite de registros. Intenta nuevamente más tarde.',
+});
+
+const loginLimiter = createRateLimiter({
+  name: 'auth_login',
+  windowMs: 15 * 60 * 1000,
+  max: 10,
+  message: 'Demasiados intentos de inicio de sesión. Intenta nuevamente más tarde.',
+});
+
+const googleLimiter = createRateLimiter({
+  name: 'auth_google',
+  windowMs: 15 * 60 * 1000,
+  max: 20,
+  message: 'Demasiados intentos con Google. Intenta nuevamente más tarde.',
+});
+
+const emailActionLimiter = createRateLimiter({
+  name: 'auth_email_action',
+  windowMs: 15 * 60 * 1000,
+  max: 5,
+  message: 'Se alcanzó el límite de solicitudes por correo. Intenta más tarde.',
+});
+
+const tokenVerifyLimiter = createRateLimiter({
+  name: 'auth_token_verify',
+  windowMs: 15 * 60 * 1000,
+  max: 10,
+  message: 'Demasiados intentos de verificación. Intenta más tarde.',
+});
+
 function mapSafePgType(udtName: string): string {
   switch (udtName) {
     case 'uuid':
