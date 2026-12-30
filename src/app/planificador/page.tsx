@@ -148,6 +148,7 @@ import { ModalSeleccionProyectoRama } from './components/ModalSeleccionProyectoR
 import type { ContextPlanningInputInicialV1 } from '../../lib/contracts/inicial/context-planning.types';
 import { NexusLogo } from './components/NexusLogo';
 import { MisPlanificacionesPage } from './components/MisPlanificacionesPage';
+import { HistorialDocumentosPage } from './components/HistorialDocumentosPage';
 import { NavigationDrawer } from './components/NavigationDrawer';
 import { useAuth, VISTA_PRINCIPAL_SESSION_KEY } from '../../auth/AuthGate';
 
@@ -349,12 +350,12 @@ export default function PlanificadorCurricularPage() {
   // 1. Estado del Sidebar (Escritorio vs Cajón Móvil), Beta y Retroalimentación
   const [sidebarAbierto, setSidebarAbierto] = useState<boolean>(false);
   const [sidebarMovilAbierto, setSidebarMovilAbierto] = useState<boolean>(false);
-  const [vistaPrincipal, setVistaPrincipal] = useState<'planificador' | 'mis-planificaciones'>(
+  const [vistaPrincipal, setVistaPrincipal] = useState<'planificador' | 'mis-planificaciones' | 'historial-documentos'>(
     () => {
       if (typeof window === 'undefined') return 'planificador';
       try {
         const saved = window.sessionStorage.getItem(VISTA_PRINCIPAL_SESSION_KEY);
-        return saved === 'mis-planificaciones' ? 'mis-planificaciones' : 'planificador';
+        return saved === 'mis-planificaciones' || saved === 'historial-documentos' ? saved : 'planificador';
       } catch {
         return 'planificador';
       }
@@ -4121,6 +4122,10 @@ export default function PlanificadorCurricularPage() {
           setMenuGeneralAbierto(false);
           setVistaPrincipal('mis-planificaciones');
         }}
+        onIrAHistorialDocumentos={() => {
+          setMenuGeneralAbierto(false);
+          setVistaPrincipal('historial-documentos');
+        }}
         onRetroalimentacion={() => {
           setMenuGeneralAbierto(false);
           setModalFeedbackAbierto(true);
@@ -4362,6 +4367,10 @@ export default function PlanificadorCurricularPage() {
                 </div>
               </div>
             ) : null;
+
+          if (vistaPrincipal === 'historial-documentos') {
+            return <HistorialDocumentosPage />;
+          }
 
           if (vistaPrincipal !== 'mis-planificaciones') {
             return bannerMigracion ? (

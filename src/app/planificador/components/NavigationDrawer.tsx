@@ -5,6 +5,7 @@ import {
   BookOpen,
   ChevronUp,
   FolderOpen,
+  History,
   Info,
   LogOut,
   MessageSquarePlus,
@@ -12,7 +13,7 @@ import {
   X,
 } from 'lucide-react';
 
-type VistaPrincipal = 'planificador' | 'mis-planificaciones';
+type VistaPrincipal = 'planificador' | 'mis-planificaciones' | 'historial-documentos';
 
 interface NavigationDrawerProps {
   abierto: boolean;
@@ -20,6 +21,7 @@ interface NavigationDrawerProps {
   onCerrar: () => void;
   onIrAPlanificador: () => void;
   onIrAMisPlanificaciones: () => void;
+  onIrAHistorialDocumentos: () => void;
   onRetroalimentacion: () => void;
   onSobreNexus: () => void;
   onConfiguracion?: () => void;
@@ -45,6 +47,7 @@ export function NavigationDrawer({
   onCerrar,
   onIrAPlanificador,
   onIrAMisPlanificaciones,
+  onIrAHistorialDocumentos,
   onRetroalimentacion,
   onSobreNexus,
   onConfiguracion,
@@ -162,6 +165,10 @@ export function NavigationDrawer({
             <button type="button" onClick={onIrAMisPlanificaciones} className={itemClass(vistaActiva === 'mis-planificaciones')}>
               <FolderOpen className="h-4 w-4" />
               Mis planificaciones
+            </button>
+            <button type="button" onClick={onIrAHistorialDocumentos} className={itemClass(vistaActiva === 'historial-documentos')}>
+              <History className="h-4 w-4" />
+              Historial de documentos
             </button>
           </div>
 
