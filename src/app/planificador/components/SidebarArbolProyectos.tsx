@@ -7,6 +7,7 @@
  */
 
 import React, { useState } from 'react';
+import { fetchDocumentHistoryRemote, type RemoteDocumentHistoryEntry } from '../../../lib/persistence-client';
 import {
   BookOpen,
   ChevronDown,
@@ -24,6 +25,8 @@ import {
   Upload,
   X,
   ExternalLink,
+  History,
+  Loader2,
 } from 'lucide-react';
 import { DocumentoCurricularCNEB, ParametrosPlanificacionCNEB } from '../../../lib/prompts';
 import { GOOGLE_FORMS_FEEDBACK_URL } from '../../../lib/feedback-config';
@@ -182,6 +185,28 @@ export function SidebarArbolProyectos({
   onAbrirRetroalimentacion,
 }: SidebarArbolProyectosProps) {
   const [confirmandoLimpiarEspacio, setConfirmandoLimpiarEspacio] = useState<boolean>(false);
+  const [documentoHistorial, setDocumentoHistorial] = useState<{ id: string; titulo: string } | null>(null);
+  const [historialDocumento, setHistorialDocumento] = useState<RemoteDocumentHistoryEntry[]>([]);
+  const [cargandoHistorial, setCargandoHistorial] = useState(false);
+  const [errorHistorial, setErrorHistorial] = useState<string | null>(null);
+
+  const abrirHistorialDocumento = async (documentoId: string, titulo: string, e: React.MouseEvent) => {
+    e.preventDefault();
+    e.stopPropagation();
+    setDocumentoHistorial({ id: documentoId, titulo });
+    setHistorialDocumento([]);
+    setErrorHistorial(null);
+    setCargandoHistorial(true);
+    try {
+      const response = await fetchDocumentHistoryRemote(documentoId);
+      setHistorialDocumento(response.history || []);
+    } catch (error) {
+      setErrorHistorial(error instanceof Error ? error.message : 'No se pudo cargar el historial.');
+    } finally {
+      setCargandoHistorial(false);
+    }
+  };
+
 
   const manejarClickProtegido = (accion: () => void, e?: React.MouseEvent) => {
     if (isGenerating) {
@@ -510,6 +535,7 @@ export function SidebarArbolProyectos({
                     <div className="px-2.5 pb-2.5 pt-1.5 border-t border-slate-100 space-y-1 text-xs">
                       {/* Matriz Maestra PCA */}
                       {arbol.pcaPrincipal && (
+                        <div className="flex items-center gap-1">
                         <button
                           type="button"
                           aria-disabled={isGenerating}
@@ -537,6 +563,10 @@ export function SidebarArbolProyectos({
                           <FileText className="w-3.5 h-3.5 shrink-0 text-[#2457E8]" />
                           <span className="truncate">{arbol.pcaPrincipal.etiqueta}</span>
                         </button>
+                        <button type="button" title="Ver historial" aria-label={`Ver historial de ${arbol.pcaPrincipal.etiqueta}`} onClick={(e) => abrirHistorialDocumento(arbol.pcaPrincipal!.documento.id, arbol.pcaPrincipal!.etiqueta, e)} className="shrink-0 rounded-md p-2 text-slate-400 hover:bg-blue-50 hover:text-blue-700" disabled={isGenerating}>
+                          <History className="h-3.5 w-3.5" />
+                        </button>
+                        </div>
                       )}
 
                       {/* Ramas de Unidades Didácticas y Sub-ramas de Sesiones */}
@@ -548,6 +578,7 @@ export function SidebarArbolProyectos({
 
                         return (
                           <div key={unidad.documento.id} className="space-y-0.5">
+                            <div className="flex items-center gap-1">
                             <button
                               type="button"
                               aria-disabled={isGenerating}
@@ -574,6 +605,10 @@ export function SidebarArbolProyectos({
                               <FileSpreadsheet className="w-3.5 h-3.5 shrink-0 text-[#00A9CF]" />
                               <span className="truncate">{unidad.etiqueta}</span>
                             </button>
+                            <button type="button" title="Ver historial" aria-label={`Ver historial de ${unidad.etiqueta}`} onClick={(e) => abrirHistorialDocumento(unidad.documento.id, unidad.etiqueta, e)} className="shrink-0 rounded-md p-2 text-slate-400 hover:bg-blue-50 hover:text-blue-700" disabled={isGenerating}>
+                              <History className="h-3.5 w-3.5" />
+                            </button>
+                            </div>
 
                             {/* Sesiones Hijas de la Unidad */}
                             {unidad.sesionesHijas.length > 0 && (
@@ -587,8 +622,8 @@ export function SidebarArbolProyectos({
                                     documentoEnfocadoId === sesion.documento.id;
 
                                   return (
+                                    <div key={sesion.documento.id} className="flex items-center gap-1">
                                     <button
-                                      key={sesion.documento.id}
                                       type="button"
                                       aria-disabled={isGenerating}
                                       onClick={(e) =>
@@ -617,6 +652,10 @@ export function SidebarArbolProyectos({
                                       <BookOpen className="w-3 h-3 shrink-0 text-[#5935D8]" />
                                       <span className="truncate">{sesion.etiqueta}</span>
                                     </button>
+                                    <button type="button" title="Ver historial" aria-label={`Ver historial de ${sesion.etiqueta}`} onClick={(e) => abrirHistorialDocumento(sesion.documento.id, sesion.etiqueta, e)} className="shrink-0 rounded-md p-2 text-slate-400 hover:bg-blue-50 hover:text-blue-700" disabled={isGenerating}>
+                                      <History className="h-3.5 w-3.5" />
+                                    </button>
+                                    </div>
                                   );
                                 })}
                               </div>
@@ -631,6 +670,45 @@ export function SidebarArbolProyectos({
             })
           )}
         </div>
+
+        {documentoHistorial && (
+          <div className="fixed inset-0 z-[70] flex items-center justify-center bg-slate-950/40 p-4" role="dialog" aria-modal="true" aria-labelledby="nexus-document-history-title" onClick={() => setDocumentoHistorial(null)}>
+            <section className="w-full max-w-lg rounded-2xl bg-white shadow-2xl border border-slate-200 overflow-hidden" onClick={(e) => e.stopPropagation()}>
+              <header className="flex items-start justify-between gap-3 border-b border-slate-100 px-4 py-3">
+                <div className="min-w-0">
+                  <h2 id="nexus-document-history-title" className="text-sm font-bold text-slate-900">Historial del documento</h2>
+                  <p className="mt-0.5 truncate text-xs text-slate-500">{documentoHistorial.titulo}</p>
+                </div>
+                <button type="button" onClick={() => setDocumentoHistorial(null)} className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-700" aria-label="Cerrar historial"><X className="h-4 w-4" /></button>
+              </header>
+              <div className="max-h-[60vh] overflow-y-auto p-4">
+                {cargandoHistorial ? (
+                  <div className="flex items-center justify-center gap-2 py-8 text-sm text-slate-500"><Loader2 className="h-4 w-4 animate-spin" /> Cargando historial...</div>
+                ) : errorHistorial ? (
+                  <p className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700">{errorHistorial}</p>
+                ) : historialDocumento.length === 0 ? (
+                  <p className="py-8 text-center text-sm text-slate-500">Todavía no hay actividad registrada para este documento.</p>
+                ) : (
+                  <ul className="divide-y divide-slate-100">
+                    {historialDocumento.map((item) => (
+                      <li key={item.id} className="py-3 first:pt-0 last:pb-0">
+                        <div className="flex items-start gap-2">
+                          <span className={`mt-0.5 rounded-full px-2 py-0.5 text-[10px] font-semibold ${item.action === 'created' ? 'bg-emerald-50 text-emerald-700' : 'bg-blue-50 text-blue-700'}`}>{item.action === 'created' ? 'Generado' : 'Modificado'}</span>
+                          <div className="min-w-0 flex-1">
+                            <p className="text-xs font-medium text-slate-800">{item.summary || (item.action === 'created' ? 'Documento generado' : 'Documento modificado')}</p>
+                            <p className="mt-1 text-[11px] text-slate-500">{item.createdAt ? new Date(item.createdAt).toLocaleString('es-PE') : 'Fecha no disponible'}</p>
+                            {item.changedFields?.length > 0 && <p className="mt-1 text-[11px] text-slate-500">Campos: {item.changedFields.join(', ')}</p>}
+                          </div>
+                        </div>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+              <footer className="border-t border-slate-100 px-4 py-2 text-[11px] text-slate-400">Historial informativo. No permite restaurar versiones anteriores.</footer>
+            </section>
+          </div>
+        )}
 
         {/* Pie del sidebar con botón Enviar retroalimentación e identificador de espacio de trabajo */}
         <div className="p-3 border-t border-[#E5EAF3] space-y-2.5 text-[11px] text-[#64748B] shrink-0 bg-[#F6F8FC]">
