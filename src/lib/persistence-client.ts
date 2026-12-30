@@ -527,6 +527,25 @@ export async function searchDocumentsRemote(
   return parseJsonResponse(res, 'No se pudieron buscar tus documentos.');
 }
 
+export interface RemoteDocumentHistoryEntry {
+  id: string;
+  action: 'created' | 'updated';
+  summary: string;
+  changedFields: string[];
+  createdAt: string | null;
+}
+
+/** Returns the read-only activity history for one document. */
+export async function fetchDocumentHistoryRemote(
+  idOrClientId: string
+): Promise<{ history: RemoteDocumentHistoryEntry[] }> {
+  const res = await fetchPersistence(
+    `/api/documents/${encodeURIComponent(idOrClientId)}/history`,
+    { method: 'GET' }
+  );
+  return parseJsonResponse(res, 'No se pudo consultar el historial del documento.');
+}
+
 export async function upsertDocumentRemote(
   payload: DocumentUpsertPayload
 ): Promise<{ status: 'created' | 'updated' | 'unchanged'; document: RemoteDocument }> {

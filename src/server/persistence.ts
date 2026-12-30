@@ -1235,6 +1235,66 @@ router.delete(
 );
 
 /**
+ * GET /api/documents/:idOrClientId/history
+ * Returns a compact, read-only activity history for one owned document.
+ * No endpoint is provided to restore historical content.
+ */
+router.get(
+  '/documents/:idOrClientId/history',
+  rejectNullBytes,
+  requireAuthenticatedSession,
+  async (req: AuthedRequest, res: Response) => {
+    try {
+      const userId = req.authUser!.id;
+      const key = String(req.params.idOrClientId || '').trim();
+      if (!isValidClientId(key) || isMalformedUuidCandidate(key)) {
+        return res.status(400).json({ error: 'Identificador de documento no válido.' });
+      }
+
+      const isUuid = UUID_REGEX.test(key);
+      const documentResult = await pool.query<{ id: string }>(
+        `SELECT id
+           FROM documents
+          WHERE user_id = $1
+            AND (client_document_id = $2 OR ($3::boolean AND id = $4::uuid))
+          LIMIT 1`,
+        [userId, key, isUuid, isUuid ? key : '00000000-0000-0000-0000-000000000000']
+      );
+      if (!documentResult.rowCount) {
+        return res.status(404).json({ error: 'Documento no encontrado.' });
+      }
+
+      const history = await pool.query<{
+        id: string;
+        event_type: 'created' | 'updated';
+        summary: string;
+        changed_fields: string[];
+        created_at: Date | string;
+      }>(
+        `SELECT id, event_type, summary, changed_fields, created_at
+           FROM document_history
+          WHERE document_id = $1 AND user_id = $2
+          ORDER BY created_at DESC, id DESC
+          LIMIT 100`,
+        [documentResult.rows[0].id, userId]
+      );
+
+      return res.json({
+        history: history.rows.map((row) => ({
+          id: row.id,
+          action: row.event_type,
+          summary: row.summary,
+          changedFields: row.changed_fields || [],
+          createdAt: toIsoString(row.created_at),
+        })),
+      });
+    } catch (error) {
+      return handlePersistenceError('DOCUMENT_HISTORY', error, res, 'No se pudo consultar el historial del documento.');
+    }
+  }
+);
+
+/**
  * GET /api/documents/:idOrClientId
  * Retrieves a single document owned by the authenticated user.
  */
