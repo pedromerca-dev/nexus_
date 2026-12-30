@@ -1235,6 +1235,83 @@ router.delete(
 );
 
 /**
+ * GET /api/documents/history
+ * Historial global paginado mediante una sola consulta SQL.
+ */
+router.get(
+  '/documents/history',
+  rejectNullBytes,
+  requireAuthenticatedSession,
+  async (req: AuthedRequest, res: Response) => {
+    try {
+      const userId = req.authUser!.id;
+      const pageRaw = req.query.page === undefined ? '1' : String(req.query.page);
+      const limitRaw = req.query.limit === undefined ? '20' : String(req.query.limit);
+      const page = Number(pageRaw);
+      const limit = Number(limitRaw);
+      if (!/^\d+$/.test(pageRaw) || !Number.isSafeInteger(page) || page < 1 || page > 1000000) {
+        return res.status(400).json({ error: 'El parámetro page debe ser un entero positivo.' });
+      }
+      if (!/^\d+$/.test(limitRaw) || !Number.isSafeInteger(limit) || limit < 1 || limit > 100) {
+        return res.status(400).json({ error: 'El parámetro limit debe estar entre 1 y 100.' });
+      }
+      const conditions = ['h.user_id = $1'];
+      const params: unknown[] = [userId];
+      const add = (value: unknown) => { params.push(value); return `$${params.length}`; };
+      const action = typeof req.query.action === 'string' ? req.query.action : 'all';
+      if (action !== 'all' && action !== 'created' && action !== 'updated') return res.status(400).json({ error: 'Filtro de actividad no válido.' });
+      if (action !== 'all') conditions.push(`h.event_type = ${add(action)}`);
+      const type = typeof req.query.type === 'string' ? req.query.type : 'all';
+      if (type !== 'all') {
+        if (!VALID_DOC_TYPES.has(type)) return res.status(400).json({ error: 'Tipo de documento no válido.' });
+        conditions.push(`d.document_type = ${add(type)}`);
+      }
+      const level = typeof req.query.educationalLevel === 'string' ? req.query.educationalLevel : 'all';
+      if (level !== 'all') {
+        if (!['Inicial', 'Primaria', 'Secundaria'].includes(level)) return res.status(400).json({ error: 'Nivel educativo no válido.' });
+        conditions.push(`d.educational_level = ${add(level)}`);
+      }
+      const q = typeof req.query.q === 'string' ? req.query.q.trim().slice(0, 120) : '';
+      if (q) {
+        const term = add(`%${q}%`);
+        conditions.push(`(d.title ILIKE ${term} OR d.client_document_id ILIKE ${term} OR COALESCE(h.summary, '') ILIKE ${term})`);
+      }
+      const whereSql = conditions.join(' AND ');
+      const count = await pool.query<{ total: string }>(
+        `SELECT COUNT(*)::text AS total FROM document_history h JOIN documents d ON d.id = h.document_id AND d.user_id = h.user_id WHERE ${whereSql}`,
+        params
+      );
+      const total = Number(count.rows[0]?.total || 0);
+      const offset = (page - 1) * limit;
+      const listParams = [...params, limit, offset];
+      const result = await pool.query<{
+        id: string; event_type: 'created' | 'updated'; summary: string; changed_fields: string[];
+        created_at: Date | string; client_document_id: string; title: string; document_type: string; educational_level: string;
+      }>(
+        `SELECT h.id, h.event_type, h.summary, h.changed_fields, h.created_at,
+                d.client_document_id, d.title, d.document_type, d.educational_level
+           FROM document_history h
+           JOIN documents d ON d.id = h.document_id AND d.user_id = h.user_id
+          WHERE ${whereSql}
+          ORDER BY h.created_at DESC, h.id DESC
+          LIMIT $${listParams.length - 1} OFFSET $${listParams.length}`,
+        listParams
+      );
+      return res.json({
+        activities: result.rows.map((row) => ({
+          id: row.id, action: row.event_type, summary: row.summary || '', changedFields: row.changed_fields || [],
+          createdAt: toIsoString(row.created_at), documentId: row.client_document_id, title: row.title,
+          documentType: row.document_type, educationalLevel: row.educational_level,
+        })),
+        pagination: { page, limit, total, totalPages: Math.ceil(total / limit), hasNextPage: offset + result.rows.length < total, hasPreviousPage: page > 1 },
+      });
+    } catch (error) {
+      return handlePersistenceError('DOCUMENT_HISTORY_GLOBAL', error, res, 'No se pudo consultar el historial.');
+    }
+  }
+);
+
+/**
  * GET /api/documents/:idOrClientId/history
  * Returns a compact, read-only activity history for one owned document.
  * No endpoint is provided to restore historical content.

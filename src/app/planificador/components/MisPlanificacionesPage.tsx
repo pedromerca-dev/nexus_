@@ -71,6 +71,8 @@ export function MisPlanificacionesPage({
   localMigrationBanner,
 }: MisPlanificacionesPageProps) {
   const [busqueda, setBusqueda] = useState('');
+  const [pagina, setPagina] = useState(1);
+  const proyectosPorPagina = 10;
   const [filtroNivel, setFiltroNivel] = useState<'Todos' | 'Inicial' | 'Primaria' | 'Secundaria'>('Todos');
   const [confirmacionEliminar, setConfirmacionEliminar] = useState<{
     proyectoId: string;
@@ -201,6 +203,9 @@ export function MisPlanificacionesPage({
         return fechaB - fechaA;
       });
   }, [historial, busqueda, filtroNivel]);
+
+  const totalPaginas = Math.max(1, Math.ceil(proyectos.length / proyectosPorPagina));
+  const proyectosVisibles = proyectos.slice((pagina - 1) * proyectosPorPagina, pagina * proyectosPorPagina);
 
   return (
     <main className="flex-1 min-h-0 overflow-y-auto overflow-x-hidden bg-[#F6F8FC]">
@@ -345,7 +350,7 @@ export function MisPlanificacionesPage({
               <Search className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#94A3B8]" />
               <input
                 value={busqueda}
-                onChange={(event) => setBusqueda(event.target.value)}
+                onChange={(event) => { setBusqueda(event.target.value); setPagina(1); }}
                 placeholder="Buscar por proyecto, grado o área..."
                 className="w-full min-h-[42px] sm:min-h-9 rounded-xl border border-[#E5EAF3] bg-[#F8FAFD] pl-9 pr-3 text-sm text-[#101D49] placeholder:text-[#94A3B8] outline-none transition focus:border-[#2457E8] focus:ring-2 focus:ring-[#2457E8]/10"
                 aria-label="Buscar planificaciones"
@@ -378,7 +383,7 @@ export function MisPlanificacionesPage({
             </div>
           ) : (
             <div className="grid grid-cols-1 gap-3 content-start">
-              {proyectos.map((item) => (
+              {proyectosVisibles.map((item) => (
                 <article
                   key={item.proyecto.id}
                   className="group w-full min-w-0 rounded-xl border border-[#E5EAF3] bg-white p-3 sm:p-4 transition hover:border-[#2457E8]/35 hover:shadow-sm"
@@ -692,6 +697,16 @@ export function MisPlanificacionesPage({
                   </div>
                 </article>
               ))}
+              {proyectos.length > proyectosPorPagina && (
+                <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#E5EAF3] pt-3">
+                  <p className="text-xs text-slate-500">Mostrando {(pagina - 1) * proyectosPorPagina + 1}–{Math.min(pagina * proyectosPorPagina, proyectos.length)} de {proyectos.length} proyectos</p>
+                  <div className="flex items-center gap-2">
+                    <button type="button" disabled={pagina <= 1} onClick={() => setPagina((value) => Math.max(1, value - 1))} className="rounded-lg border border-slate-200 px-3 py-2 text-xs font-semibold text-slate-700 disabled:opacity-40">Anterior</button>
+                    <span className="text-xs tabular-nums text-slate-500">{pagina} / {totalPaginas}</span>
+                    <button type="button" disabled={pagina >= totalPaginas} onClick={() => setPagina((value) => Math.min(totalPaginas, value + 1))} className="rounded-lg border border-slate-200 px-3 py-2 text-xs font-semibold text-slate-700 disabled:opacity-40">Siguiente</button>
+                  </div>
+                </div>
+              )}
             </div>
           )}
         </section>

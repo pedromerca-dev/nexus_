@@ -535,6 +535,30 @@ export interface RemoteDocumentHistoryEntry {
   createdAt: string | null;
 }
 
+export interface RemoteGlobalHistoryEntry extends RemoteDocumentHistoryEntry {
+  documentId: string;
+  title: string;
+  documentType: string;
+  educationalLevel: string;
+}
+
+export interface RemoteGlobalHistoryResponse {
+  activities: RemoteGlobalHistoryEntry[];
+  pagination: DocumentSearchResponse['pagination'];
+}
+
+export async function fetchGlobalDocumentHistoryRemote(filters: {
+  page?: number; limit?: number; q?: string; action?: 'all' | 'created' | 'updated';
+  type?: string; educationalLevel?: string;
+} = {}): Promise<RemoteGlobalHistoryResponse> {
+  const params = new URLSearchParams();
+  Object.entries(filters).forEach(([key, value]) => {
+    if (value !== undefined && value !== null && String(value).trim() !== '') params.set(key, String(value));
+  });
+  const response = await fetchPersistence(`/api/documents/history?${params.toString()}`, { method: 'GET' });
+  return parseJsonResponse(response, 'No se pudo consultar el historial.');
+}
+
 /** Returns the read-only activity history for one document. */
 export async function fetchDocumentHistoryRemote(
   idOrClientId: string
