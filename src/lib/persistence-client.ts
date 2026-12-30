@@ -28,6 +28,7 @@ export interface RemoteWorkspace {
 export interface RemoteDocument {
   id: string;
   workspaceId: string | null;
+  parentDocumentId?: string | null;
   clientDocumentId: string;
   projectId: string | null;
   documentType: 'PCA' | 'UNIDAD' | 'SESION' | 'PLANIFICACION_CONTEXTO';
@@ -42,6 +43,7 @@ export interface RemoteDocument {
 export interface RemoteDocumentMeta {
   id: string;
   workspaceId: string | null;
+  parentDocumentId?: string | null;
   clientDocumentId: string;
   projectId: string | null;
   documentType: 'PCA' | 'UNIDAD' | 'SESION' | 'PLANIFICACION_CONTEXTO';

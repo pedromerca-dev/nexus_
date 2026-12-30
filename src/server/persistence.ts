@@ -62,6 +62,7 @@ interface DbWorkspaceRow {
 interface DbDocumentRow {
   id: string;
   workspace_id: string | null;
+  parent_document_id: string | null;
   client_document_id: string;
   project_id: string | null;
   document_type: string;
@@ -197,7 +198,7 @@ function sameTimestamp(a: Date | string | null | undefined, b: string | null | u
   const da = a instanceof Date ? a.getTime() : Date.parse(a);
   const db = Date.parse(b);
   if (Number.isNaN(da) || Number.isNaN(db)) return false;
-  return Math.abs(da - db) <= 1000;
+  return da === db;
 }
 
 function serializeWorkspace(row: DbWorkspaceRow) {
@@ -214,6 +215,7 @@ function serializeDocument(row: DbDocumentRow) {
   return {
     id: row.id,
     workspaceId: row.workspace_id,
+    parentDocumentId: row.parent_document_id ?? null,
     clientDocumentId: row.client_document_id,
     projectId: row.project_id,
     documentType: row.document_type,
@@ -230,6 +232,7 @@ function serializeDocumentMeta(row: DbDocumentRow) {
   return {
     id: row.id,
     workspaceId: row.workspace_id,
+    parentDocumentId: row.parent_document_id ?? null,
     clientDocumentId: row.client_document_id,
     projectId: row.project_id,
     documentType: row.document_type,
@@ -412,7 +415,7 @@ router.get('/workspace', requireAuthenticatedSession, async (req: AuthedRequest,
 
     if (!wsResult.rowCount) {
       const orphanDocs = await pool.query<DbDocumentRow>(
-        `SELECT id, workspace_id, client_document_id, project_id, document_type,
+        `SELECT id, workspace_id, parent_document_id, client_document_id, project_id, document_type,
                 educational_level, title, content, created_at, updated_at
            FROM documents
           WHERE user_id = $1
@@ -427,7 +430,7 @@ router.get('/workspace', requireAuthenticatedSession, async (req: AuthedRequest,
 
     const workspace = wsResult.rows[0];
     const docsResult = await pool.query<DbDocumentRow>(
-      `SELECT id, workspace_id, client_document_id, project_id, document_type,
+      `SELECT id, workspace_id, parent_document_id, client_document_id, project_id, document_type,
               educational_level, title, content, created_at, updated_at
          FROM documents
         WHERE user_id = $1
@@ -494,7 +497,7 @@ router.get('/workspaces/:clientWorkspaceId', rejectNullBytes, requireAuthenticat
 
     const workspace = wsResult.rows[0];
     const docsResult = await pool.query<DbDocumentRow>(
-      `SELECT id, workspace_id, client_document_id, project_id, document_type,
+      `SELECT id, workspace_id, parent_document_id, client_document_id, project_id, document_type,
               educational_level, title, content, created_at, updated_at
          FROM documents
         WHERE user_id = $1 AND workspace_id = $2
@@ -722,7 +725,7 @@ router.get('/documents', rejectNullBytes, requireAuthenticatedSession, async (re
     const offset = (page - 1) * limit;
     const listParams = [...params, limit, offset];
     const result = await pool.query<DbDocumentRow>(
-      `SELECT d.id, d.workspace_id, d.client_document_id, d.project_id,
+      `SELECT d.id, d.workspace_id, d.parent_document_id, d.client_document_id, d.project_id,
               d.document_type, d.educational_level, d.title, d.content,
               d.created_at, d.updated_at
          FROM documents d
@@ -883,7 +886,7 @@ router.post(
           const incomingHash = computeContentHash(content);
 
           const existingRes = await client.query<DbDocumentRow>(
-            `SELECT id, workspace_id, client_document_id, project_id, document_type,
+            `SELECT id, workspace_id, parent_document_id, client_document_id, project_id, document_type,
                     educational_level, title, content, created_at, updated_at
                FROM documents
               WHERE user_id = $1 AND client_document_id = $2
@@ -897,7 +900,7 @@ router.post(
                  user_id, workspace_id, client_document_id, project_id,
                  document_type, educational_level, title, content, updated_at
                ) VALUES ($1, $2, $3, $4, $5, $6, $7, $8::jsonb, NOW())
-               RETURNING id, workspace_id, client_document_id, project_id, document_type,
+               RETURNING id, workspace_id, parent_document_id, client_document_id, project_id, document_type,
                          educational_level, title, content, created_at, updated_at`,
               [
                 userId,
@@ -942,7 +945,7 @@ router.post(
                       content = $8::jsonb,
                       updated_at = NOW()
                 WHERE id = $1 AND user_id = $2
-                RETURNING id, workspace_id, client_document_id, project_id, document_type,
+                RETURNING id, workspace_id, parent_document_id, client_document_id, project_id, document_type,
                           educational_level, title, content, created_at, updated_at`,
               [
                 existing.id,
@@ -1090,7 +1093,7 @@ router.post(
         }
 
         const existingRes = await client.query<DbDocumentRow>(
-          `SELECT id, workspace_id, client_document_id, project_id, document_type,
+          `SELECT id, workspace_id, parent_document_id, client_document_id, project_id, document_type,
                   educational_level, title, content, created_at, updated_at
              FROM documents
             WHERE user_id = $1 AND client_document_id = $2
@@ -1104,7 +1107,7 @@ router.post(
                user_id, workspace_id, client_document_id, project_id,
                document_type, educational_level, title, content, updated_at
              ) VALUES ($1, $2, $3, $4, $5, $6, $7, $8::jsonb, NOW())
-             RETURNING id, workspace_id, client_document_id, project_id, document_type,
+             RETURNING id, workspace_id, parent_document_id, client_document_id, project_id, document_type,
                        educational_level, title, content, created_at, updated_at`,
             [
               userId,
@@ -1158,7 +1161,7 @@ router.post(
                   content = $8::jsonb,
                   updated_at = NOW()
             WHERE id = $1 AND user_id = $2
-            RETURNING id, workspace_id, client_document_id, project_id, document_type,
+            RETURNING id, workspace_id, parent_document_id, client_document_id, project_id, document_type,
                       educational_level, title, content, created_at, updated_at`,
           [
             existing.id,
@@ -1385,7 +1388,7 @@ router.get('/documents/:idOrClientId', rejectNullBytes, requireAuthenticatedSess
 
     const isUuid = UUID_REGEX.test(key);
     const result = await pool.query<DbDocumentRow>(
-      `SELECT id, workspace_id, client_document_id, project_id, document_type,
+      `SELECT id, workspace_id, parent_document_id, client_document_id, project_id, document_type,
               educational_level, title, content, created_at, updated_at
          FROM documents
         WHERE user_id = $1
@@ -1439,7 +1442,7 @@ router.put(
         const isUuid = UUID_REGEX.test(key);
 
         const existingRes = await client.query<DbDocumentRow>(
-          `SELECT id, workspace_id, client_document_id, project_id, document_type,
+          `SELECT id, workspace_id, parent_document_id, client_document_id, project_id, document_type,
                   educational_level, title, content, created_at, updated_at
              FROM documents
             WHERE user_id = $1
@@ -1509,7 +1512,7 @@ router.put(
                   content = $7::jsonb,
                   updated_at = NOW()
             WHERE id = $1 AND user_id = $2
-            RETURNING id, workspace_id, client_document_id, project_id, document_type,
+            RETURNING id, workspace_id, parent_document_id, client_document_id, project_id, document_type,
                       educational_level, title, content, created_at, updated_at`,
           [
             existing.id,
