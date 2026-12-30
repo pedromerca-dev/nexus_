@@ -12,10 +12,17 @@ import type {
   JardinPlanningInputV1,
   TipoDocumentoJardin,
 } from './jardin-planning.types.ts';
+import {
+  MIN_CARACTERES_CONTEXTO,
+  MIN_CARACTERES_DIAGNOSTICO,
+  obtenerMensajeContexto,
+  obtenerMensajeDiagnostico,
+} from '../../curriculum/validacion-campos-pca.ts';
 
 export interface JardinValidationResult {
   valido: boolean;
   errores: string[];
+  erroresCampos?: Record<string, string>;
   advertencias: string[];
   datos?: JardinPlanningInputV1;
 }
@@ -29,6 +36,7 @@ function str(value: unknown): string {
 
 export function validateJardinPlanningPayload(body: unknown): JardinValidationResult {
   const errores: string[] = [];
+  const erroresCampos: Record<string, string> = {};
   const advertencias: string[] = [];
 
   if (!body || typeof body !== 'object') {
@@ -43,34 +51,46 @@ export function validateJardinPlanningPayload(body: unknown): JardinValidationRe
 
   const rawCiclo = str(raw.ciclo).toUpperCase().replace(/^CICLO\s*/i, '');
   if (rawCiclo && rawCiclo !== 'II') {
-    errores.push('El configurador de Jardín es exclusivo del Ciclo II (3, 4 y 5 años).');
+    const msg = 'El configurador de Jardín es exclusivo del Ciclo II (3, 4 y 5 años).';
+    errores.push(msg);
+    erroresCampos.grado = msg;
   }
 
   const edadRaw = str(raw.edad || raw.grado);
   const edad = normalizeInicialCycleIIAge(edadRaw);
   if (!edad) {
-    errores.push('Selecciona una edad válida para Jardín (Ciclo II): 3 años, 4 años o 5 años.');
+    const msg = 'Selecciona una edad válida para Jardín (Ciclo II): 3 años, 4 años o 5 años.';
+    errores.push(msg);
+    erroresCampos.grado = msg;
   }
 
   const areaInput = str(raw.areaId || raw.area);
   const area = areaInput ? getInicialAreaByIdOrName('II', areaInput) : null;
   if (!area) {
-    errores.push(`El área "${areaInput || '(vacía)'}" no pertenece al catálogo CNEB-INICIAL Ciclo II.`);
+    const msg = `El área "${areaInput || '(vacía)'}" no pertenece al catálogo CNEB-INICIAL Ciclo II.`;
+    errores.push(msg);
+    erroresCampos.area = msg;
   }
 
   const periodo = str(raw.periodo);
   if (periodo.length < 3) {
-    errores.push('El periodo de planificación es obligatorio.');
+    const msg = 'El periodo de planificación es obligatorio.';
+    errores.push(msg);
+    erroresCampos.periodo = msg;
   }
 
   const necesidades = str(raw.necesidadesAprendizaje || raw.diagnostico);
-  if (necesidades.length < 15) {
-    errores.push('Describe las necesidades de aprendizaje del grupo (mínimo 15 caracteres).');
+  if (necesidades.length < MIN_CARACTERES_DIAGNOSTICO) {
+    const msg = obtenerMensajeDiagnostico('Inicial');
+    errores.push(msg);
+    erroresCampos.diagnostico = msg;
   }
 
   const contexto = str(raw.contexto);
-  if (contexto.length < 15) {
-    errores.push('Describe el contexto del aula/comunidad (mínimo 15 caracteres).');
+  if (contexto.length < MIN_CARACTERES_CONTEXTO) {
+    const msg = obtenerMensajeContexto('Inicial');
+    errores.push(msg);
+    erroresCampos.contexto = msg;
   }
 
   if (FORBIDDEN_PRIMARIA_REGEX.test(JSON.stringify(raw))) {
@@ -88,7 +108,9 @@ export function validateJardinPlanningPayload(body: unknown): JardinValidationRe
     : [];
 
   if (selRaw?.catalogId && selRaw.catalogId !== 'CNEB-INICIAL') {
-    errores.push('La selección curricular de Jardín debe provenir exclusivamente de CNEB-INICIAL.');
+    const msg = 'La selección curricular de Jardín debe provenir exclusivamente de CNEB-INICIAL.';
+    errores.push(msg);
+    erroresCampos.competencias = msg;
   }
 
   if (area && edad) {
@@ -105,12 +127,15 @@ export function validateJardinPlanningPayload(body: unknown): JardinValidationRe
       }),
       transversalCompetencyIds: rawTransversals,
     });
+    if (selValidation.errors.length > 0 && !erroresCampos.competencias) {
+      erroresCampos.competencias = selValidation.errors[0];
+    }
     errores.push(...selValidation.errors);
     advertencias.push(...selValidation.warnings);
   }
 
   if (errores.length > 0 || !area || !edad) {
-    return { valido: false, errores, advertencias };
+    return { valido: false, errores, erroresCampos, advertencias };
   }
 
   const meta = getInicialCatalogRefMeta();

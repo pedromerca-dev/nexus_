@@ -75,10 +75,17 @@ import type {
   ContextoLlamadaProveedor,
   OpcionesEnrutadorIA,
 } from '../../../lib/ai/provider-router.ts';
+import {
+  MIN_CARACTERES_CONTEXTO,
+  MIN_CARACTERES_DIAGNOSTICO,
+  obtenerMensajeContexto,
+  obtenerMensajeDiagnostico,
+} from '../../../lib/curriculum/validacion-campos-pca.ts';
 
 export interface ValidacionResultado {
   valido: boolean;
   errores: string[];
+  erroresCampos?: Record<string, string>;
   datos?: ParametrosPlanificacionCNEB;
 }
 
@@ -388,6 +395,7 @@ export function esErrorServicioNoDisponible(error: unknown): boolean {
  */
 export function validarPayloadCurricular(body: unknown): ValidacionResultado {
   const errores: string[] = [];
+  const erroresCampos: Record<string, string> = {};
 
   if (!body || typeof body !== 'object') {
     return {
@@ -407,30 +415,42 @@ export function validarPayloadCurricular(body: unknown): ValidacionResultado {
 
   const gradosPrimariaPermitidos = GRADOS_CNEB.map((g) => g.valor);
   if (!grado || (nivel === 'Primaria' && !gradosPrimariaPermitidos.includes(grado))) {
-    errores.push(
-      `El campo "grado" debe pertenecer exclusivamente a Educación Primaria (${gradosPrimariaPermitidos.join(
-        ', '
-      )}).`
-    );
+    const msg =
+      nivel === 'Primaria'
+        ? `El campo "grado" debe pertenecer exclusivamente a Educación Primaria (${gradosPrimariaPermitidos.join(', ')}).`
+        : nivel === 'Inicial'
+          ? 'Selecciona una edad válida para Educación Inicial (Ciclo II).'
+          : 'Selecciona un grado válido para Educación Secundaria.';
+    errores.push(msg);
+    erroresCampos.grado = msg;
   }
 
   if (!area || area.length < 3) {
-    errores.push('El campo "area" curricular de Educación Primaria es obligatorio.');
+    const msg =
+      nivel === 'Primaria'
+        ? 'El campo "area" curricular de Educación Primaria es obligatorio.'
+        : `El campo "area" curricular de Educación ${nivel} es obligatorio.`;
+    errores.push(msg);
+    erroresCampos.area = msg;
   } else if (nivel === 'Primaria' && !validarAreaCurricular(area)) {
-    errores.push(`El área "${area}" no pertenece al catálogo CNEB v3.8 de Educación Primaria. Verifica el nombre del área.`);
+    const msg = `El área "${area}" no pertenece al catálogo CNEB v3.8 de Educación Primaria. Verifica el nombre del área.`;
+    errores.push(msg);
+    erroresCampos.area = msg;
   }
   if (!periodo || periodo.length < 3) {
-    errores.push('El campo "periodo" lectivo es obligatorio (ej. "Año Lectivo 2026 - I Bimestre").');
+    const msg = 'El campo "periodo" lectivo es obligatorio (ej. "Año Lectivo 2026 - I Bimestre").';
+    errores.push(msg);
+    erroresCampos.periodo = msg;
   }
-  if (!diagnostico || diagnostico.length < 20) {
-    errores.push(
-      'El campo "diagnostico" debe describir las necesidades de aprendizaje del aula de primaria con al menos 20 caracteres.'
-    );
+  if (!diagnostico || diagnostico.length < MIN_CARACTERES_DIAGNOSTICO) {
+    const msg = obtenerMensajeDiagnostico(nivel, MIN_CARACTERES_DIAGNOSTICO);
+    errores.push(msg);
+    erroresCampos.diagnostico = msg;
   }
-  if (!contexto || contexto.length < 20) {
-    errores.push(
-      'El campo "contexto" sociocultural debe describirse con al menos 20 caracteres.'
-    );
+  if (!contexto || contexto.length < MIN_CARACTERES_CONTEXTO) {
+    const msg = obtenerMensajeContexto(nivel, MIN_CARACTERES_CONTEXTO);
+    errores.push(msg);
+    erroresCampos.contexto = msg;
   }
 
   const tiposPermitidos: TipoDocumentoCurricular[] = ['PCA', 'UNIDAD', 'SESION'];
@@ -441,7 +461,7 @@ export function validarPayloadCurricular(body: unknown): ValidacionResultado {
       : 'PCA';
 
   if (errores.length > 0) {
-    return { valido: false, errores };
+    return { valido: false, errores, erroresCampos };
   }
 
   let sesionesSugeridasContexto: SesionSugeridasList | undefined;
@@ -3128,6 +3148,7 @@ export async function POST(request: Request): Promise<Response> {
             success: false,
             error: 'Datos de planificación de Jardín (Inicial Ciclo II) incompletos o inválidos.',
             detalles: validacionJardin.errores,
+            erroresCampos: validacionJardin.erroresCampos || {},
           },
           { status: 400 }
         );
@@ -3155,6 +3176,7 @@ export async function POST(request: Request): Promise<Response> {
             success: false,
             error: 'Datos de planificación de Educación Secundaria incompletos o inválidos.',
             detalles: validacionSecundaria.errores,
+            erroresCampos: validacionSecundaria.erroresCampos || {},
           },
           { status: 400 }
         );
@@ -3181,6 +3203,7 @@ export async function POST(request: Request): Promise<Response> {
           success: false,
           error: 'Datos de planificación incompletos o inválidos.',
           detalles: validacion.errores,
+          erroresCampos: validacion.erroresCampos || {},
         },
         { status: 400 }
       );

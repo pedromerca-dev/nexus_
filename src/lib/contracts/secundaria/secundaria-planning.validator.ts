@@ -14,10 +14,17 @@ import type {
   SecundariaPlanningInputV1,
   TipoDocumentoSecundaria,
 } from './secundaria-planning.types.ts';
+import {
+  MIN_CARACTERES_CONTEXTO,
+  MIN_CARACTERES_DIAGNOSTICO,
+  obtenerMensajeContexto,
+  obtenerMensajeDiagnostico,
+} from '../../curriculum/validacion-campos-pca.ts';
 
 export interface SecundariaValidationResult {
   valido: boolean;
   errores: string[];
+  erroresCampos?: Record<string, string>;
   advertencias: string[];
   datos?: SecundariaPlanningInputV1;
 }
@@ -38,6 +45,7 @@ function normalizeCycleInput(rawCiclo: string, gradeNum: number | null): Secunda
 
 export function validateSecundariaPlanningPayload(body: unknown): SecundariaValidationResult {
   const errores: string[] = [];
+  const erroresCampos: Record<string, string> = {};
   const advertencias: string[] = [];
 
   if (!body || typeof body !== 'object') {
@@ -58,37 +66,49 @@ export function validateSecundariaPlanningPayload(body: unknown): SecundariaVali
   const gradeNum = normalizeSecundariaGradeNumber(gradeRaw);
   const gradeLabel = normalizeSecundariaGradeLabel(gradeRaw);
   if (!gradeNum || !gradeLabel) {
-    errores.push('Selecciona un grado válido para Educación Secundaria (1.° a 5.° de Secundaria).');
+    const msg = 'Selecciona un grado válido para Educación Secundaria (1.° a 5.° de Secundaria).';
+    errores.push(msg);
+    erroresCampos.grado = msg;
   }
 
   const ciclo = normalizeCycleInput(str(raw.ciclo), gradeNum);
   if (!ciclo) {
-    errores.push('El ciclo de Educación Secundaria debe ser Ciclo VI (1.° y 2.°) o Ciclo VII (3.°, 4.° y 5.°).');
+    const msg = 'El ciclo de Educación Secundaria debe ser Ciclo VI (1.° y 2.°) o Ciclo VII (3.°, 4.° y 5.°).';
+    errores.push(msg);
+    erroresCampos.grado = msg;
   } else if (gradeNum && getSecundariaCycleForGrade(gradeNum) !== ciclo) {
-    errores.push(
-      `Inconsistencia de ciclo: ${gradeLabel} corresponde al Ciclo ${getSecundariaCycleForGrade(gradeNum)}, no al Ciclo ${ciclo}.`
-    );
+    const msg = `Inconsistencia de ciclo: ${gradeLabel} corresponde al Ciclo ${getSecundariaCycleForGrade(gradeNum)}, no al Ciclo ${ciclo}.`;
+    errores.push(msg);
+    erroresCampos.grado = msg;
   }
 
   const areaInput = str(raw.areaId || raw.area);
   const area = areaInput ? getSecundariaAreaByIdOrName(areaInput) : null;
   if (!area) {
-    errores.push(`El área "${areaInput || '(vacía)'}" no pertenece al catálogo CNEB-SECUNDARIA.`);
+    const msg = `El área "${areaInput || '(vacía)'}" no pertenece al catálogo CNEB-SECUNDARIA.`;
+    errores.push(msg);
+    erroresCampos.area = msg;
   }
 
   const periodo = str(raw.periodo);
   if (periodo.length < 3) {
-    errores.push('El periodo de planificación es obligatorio.');
+    const msg = 'El periodo de planificación es obligatorio.';
+    errores.push(msg);
+    erroresCampos.periodo = msg;
   }
 
   const necesidades = str(raw.necesidadesAprendizaje || raw.diagnostico);
-  if (necesidades.length < 15) {
-    errores.push('Describe las necesidades de aprendizaje de los estudiantes (mínimo 15 caracteres).');
+  if (necesidades.length < MIN_CARACTERES_DIAGNOSTICO) {
+    const msg = obtenerMensajeDiagnostico('Secundaria');
+    errores.push(msg);
+    erroresCampos.diagnostico = msg;
   }
 
   const contexto = str(raw.contexto);
-  if (contexto.length < 15) {
-    errores.push('Describe el contexto escolar/comunitario (mínimo 15 caracteres).');
+  if (contexto.length < MIN_CARACTERES_CONTEXTO) {
+    const msg = obtenerMensajeContexto('Secundaria');
+    errores.push(msg);
+    erroresCampos.contexto = msg;
   }
 
   if (FORBIDDEN_OTHER_LEVEL_REGEX.test(JSON.stringify(raw))) {
@@ -101,7 +121,9 @@ export function validateSecundariaPlanningPayload(body: unknown): SecundariaVali
       : null;
 
   if (selRaw?.catalogId && selRaw.catalogId !== 'CNEB-SECUNDARIA') {
-    errores.push('La selección curricular de Secundaria debe provenir exclusivamente de CNEB-SECUNDARIA.');
+    const msg = 'La selección curricular de Secundaria debe provenir exclusivamente de CNEB-SECUNDARIA.';
+    errores.push(msg);
+    erroresCampos.competencias = msg;
   }
 
   const rawCompetencies = Array.isArray(selRaw?.competencies) ? selRaw!.competencies : [];
@@ -123,12 +145,15 @@ export function validateSecundariaPlanningPayload(body: unknown): SecundariaVali
       }),
       transversalCompetencyIds: rawTransversals,
     });
+    if (selValidation.errors.length > 0 && !erroresCampos.competencias) {
+      erroresCampos.competencias = selValidation.errors[0];
+    }
     errores.push(...selValidation.errors);
     advertencias.push(...selValidation.warnings);
   }
 
   if (errores.length > 0 || !area || !gradeNum || !gradeLabel || !ciclo) {
-    return { valido: false, errores, advertencias };
+    return { valido: false, errores, erroresCampos, advertencias };
   }
 
   const meta = getSecundariaCatalogRefMeta();

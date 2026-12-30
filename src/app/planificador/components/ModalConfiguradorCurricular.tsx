@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import {
+  AlertCircle,
   ArrowLeft,
   ArrowRight,
   BookOpen,
@@ -33,9 +34,18 @@ import {
   type ContextoHeredadoConfigurador,
   normalizarGradoCanonicoPrimaria,
   sanitizarNotaPedagogica,
-  validarSeleccionCompetenciasArea,
 } from '../../../lib/curriculum/herencia-curricular';
 import { CONFIGURACION_NIVELES, OPCIONES_AREAS_PRIMARIA, OPCIONES_NIVEL, obtenerCicloNivel } from '../../../lib/curriculum/niveles-educativos';
+import {
+  MAPA_CAMPO_A_ELEMENT_ID,
+  MAPA_CAMPO_A_PASO,
+  MIN_CARACTERES_CONTEXTO,
+  MIN_CARACTERES_DIAGNOSTICO,
+  formatearEstadoMinimoCaracteres,
+  generarEjemploPasoConfigurador,
+  mapearErroresBackendACampos,
+  validarPasoConfigurador,
+} from '../../../lib/curriculum/validacion-campos-pca';
 import {
   getInicialCatalog,
   getInicialPerformanceAbsences,
@@ -107,6 +117,14 @@ export interface ModalConfiguradorCurricularProps {
     seleccionPrimaria: SeleccionCurricularPrimaria | null;
     seleccionInicial: SeleccionCurricularInicialCicloII | null;
   }) => Promise<void> | void;
+  // Error de validación o generación devuelto por backend (visible dentro del modal sin cerrarlo)
+  errorBackend?: {
+    mensaje?: string | null;
+    detalles?: string[];
+    erroresCampos?: Record<string, string>;
+    timestamp?: number;
+  } | null;
+  onLimpiarErrorBackend?: () => void;
 }
 
 export const ModalConfiguradorCurricular: React.FC<ModalConfiguradorCurricularProps> = ({
@@ -148,6 +166,8 @@ export const ModalConfiguradorCurricular: React.FC<ModalConfiguradorCurricularPr
   tareaEnfoque = 'pca',
   contextoHeredado = null,
   onConfirmarGeneracionHeredada,
+  errorBackend = null,
+  onLimpiarErrorBackend,
 }) => {
   const modoHeredado = Boolean(contextoHeredado);
   const esSesionDesdeUnidad = contextoHeredado?.modo === 'SESION_DESDE_UNIDAD';
@@ -155,6 +175,7 @@ export const ModalConfiguradorCurricular: React.FC<ModalConfiguradorCurricularPr
   const [pasoActivo, setPasoActivo] = useState<1 | 2 | 3 | 4>(contextoHeredado ? 2 : 1);
   const [tipoLocal, setTipoLocal] = useState<'pca' | 'unidad' | 'sesion'>(tareaEnfoque || 'pca');
   const [erroresCampos, setErroresCampos] = useState<Record<string, string>>({});
+  const [errorGeneralModal, setErrorGeneralModal] = useState<string | null>(null);
   const [detallesDocumento, setDetallesDocumento] = useState({ titulo: '', situacionSignificativa: '', proposito: '', duracion: '', producto: '', criteriosEvaluacion: '', evidencia: '', instrumento: '', recursos: '' });
   const [competenciasSeleccionadas, setCompetenciasSeleccionadas] = useState<
     SeleccionCurricularPrimaria['competencies']
@@ -305,6 +326,7 @@ export const ModalConfiguradorCurricular: React.FC<ModalConfiguradorCurricularPr
   }, [abierto, contextoHeredado]);
 
   const formScrollRef = useRef<HTMLFormElement | null>(null);
+  const pendingFocusIdRef = useRef<string | null>(null);
 
   const resetScrollPaso = useCallback(() => {
     formScrollRef.current?.scrollTo({ top: 0, behavior: 'instant' });
@@ -312,6 +334,7 @@ export const ModalConfiguradorCurricular: React.FC<ModalConfiguradorCurricularPr
 
   useLayoutEffect(() => {
     if (!abierto) return;
+    if (pendingFocusIdRef.current) return;
     resetScrollPaso();
   }, [abierto, pasoActivo, isGenerating, cambiandoNivel, resetScrollPaso]);
 
@@ -488,17 +511,30 @@ export const ModalConfiguradorCurricular: React.FC<ModalConfiguradorCurricularPr
     });
   };
 
-  const enfocarCampo = (elementId: string) => {
-    resetScrollPaso();
-    requestAnimationFrame(() => {
-      resetScrollPaso();
+  const enfocarCampo = useCallback((elementId: string) => {
+    const intentarEnfocar = () => {
       const el = document.getElementById(elementId);
-      if (!el || (formScrollRef.current && !formScrollRef.current.contains(el))) return;
+      if (!el || (formScrollRef.current && !formScrollRef.current.contains(el))) return false;
+      if (typeof el.scrollIntoView === 'function') {
+        el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
       if (typeof (el as HTMLElement).focus === 'function') {
         (el as HTMLElement).focus({ preventScroll: true });
       }
+      return true;
+    };
+    requestAnimationFrame(() => {
+      if (intentarEnfocar()) {
+        pendingFocusIdRef.current = null;
+        return;
+      }
+      // Si el paso acaba de cambiar, reintentar tras el render del nuevo paso.
+      setTimeout(() => {
+        intentarEnfocar();
+        pendingFocusIdRef.current = null;
+      }, 60);
     });
-  };
+  }, []);
 
   const cambiarTipoDocumentoInterno = (nuevoTipo: 'pca' | 'unidad' | 'sesion') => {
     if (nuevoTipo === tipoActual) return;
@@ -519,148 +555,56 @@ export const ModalConfiguradorCurricular: React.FC<ModalConfiguradorCurricularPr
     setErroresCampos({});
   };
 
-  const ejemplosSeccion = useMemo(() => {
-    const esSecundaria = nivel === 'Secundaria';
-    const esInicial = nivel === 'Inicial';
-    const areaTexto = area?.trim() || (esInicial ? 'Personal Social' : esSecundaria ? 'el área curricular' : 'Comunicación');
-    const gradoTexto = grado?.trim() || (esInicial ? '4 años' : esSecundaria ? '1.° de Secundaria' : '4.° de Primaria');
-    const sufijoNivel = esInicial ? 'niños y niñas' : esSecundaria ? 'estudiantes de secundaria' : 'estudiantes';
-
-    return {
-      periodo:
-        tipoActual === 'pca'
-          ? esInicial
-            ? 'Año lectivo 2026'
-            : 'Año lectivo 2026: cuatro bimestres y ocho unidades didácticas.'
-          : 'Año lectivo 2026',
-      titulo:
-        tipoActual === 'unidad'
-          ? esInicial
-            ? 'Exploramos y cuidamos nuestro jardín'
-            : esSecundaria
-              ? `Investigamos el uso sostenible del agua desde ${areaTexto}`
-              : 'Cuidamos el agua y promovemos su uso responsable'
-          : esInicial
-            ? 'Exploramos hojas y semillas del patio'
-            : esSecundaria
-              ? `Analizamos fuentes sobre el uso sostenible del agua (${gradoTexto})`
-              : 'Leemos un texto informativo sobre el cuidado del agua',
-      duracion: tipoActual === 'unidad' ? '3 semanas' : esInicial ? '45 minutos' : '90 minutos',
-      situacionSignificativa:
-        esInicial
-          ? `Durante el juego en el patio, los niños y niñas de ${edadInicial} descubren hojas y semillas de distintas formas y colores y muestran curiosidad por explorarlas.`
-          : tipoActual === 'unidad'
-            ? `En la comunidad se observa el uso ineficiente del agua en distintos espacios. Frente a esta situación, los ${sufijoNivel} de ${gradoTexto} investigarán cómo se utiliza el agua en su entorno y qué acciones sostenibles pueden promover. ¿Qué podemos hacer desde la escuela y el hogar para cuidar este recurso?`
-            : `Los ${sufijoNivel} de ${gradoTexto} han identificado situaciones de desperdicio de agua en la escuela. Para comprender mejor el problema, analizarán una fuente pertinente en ${areaTexto} y recogerán ideas clave que fundamenten acciones de mejora.`,
-      proposito:
-        esInicial
-          ? `Promover la exploración, expresión y participación autónoma de los niños y niñas de ${edadInicial}, respetando sus ritmos.`
-          : tipoActual === 'unidad'
-            ? `Que los ${sufijoNivel} comprendan la importancia del agua en ${areaTexto}, analicen información de su entorno y propongan acciones comunicables para su uso responsable.`
-            : `Analizar información relevante sobre el cuidado del agua en ${areaTexto} para sustentar conclusiones con evidencias.`,
-      producto: esInicial
-        ? 'Galería de exploraciones y producciones de los niños.'
-        : esSecundaria
-          ? 'Informe breve y campaña escolar con propuestas de uso sostenible del agua.'
-          : 'Campaña escolar con afiches y compromisos para el uso responsable del agua.',
-      criteriosEvaluacion: esInicial
-        ? 'Participa con curiosidad en la exploración y expresa sus hallazgos con gestos, palabras o representaciones.'
-        : 'Explica con información pertinente por qué es importante cuidar el agua; propone acciones viables y sustenta sus ideas con claridad.',
-      evidencia: esInicial
-        ? 'Registro de observaciones y producciones de los niños y niñas.'
-        : esSecundaria
-          ? 'Organizador gráfico con evidencias de la fuente y sustentación oral de conclusiones.'
-          : 'Ficha de comprensión resuelta y explicación oral de las ideas principales.',
-      instrumento: esInicial ? 'Cuaderno de campo' : esSecundaria ? 'Rúbrica analítica' : 'Lista de cotejo',
-      recursos: esInicial
-        ? 'Hojas, semillas, cestas, lupas plásticas, papelotes y crayolas gruesas.'
-        : esSecundaria
-          ? 'Textos y fuentes estadísticas impresas, papelotes, fichas de análisis y recursos digitales del aula.'
-          : 'Textos informativos, recibos de agua, papelotes, colores y fichas de observación.',
-      institucion: esInicial ? 'I.E.I. N.° 042 Semillitas de Luz' : 'I.E. N.° 1145 República de Colombia',
-      ugel: 'UGEL 05 San Juan de Lurigancho',
-      docente: 'Lic. María Elena Paredes Rengifo',
-      dre: 'DRE Lima Metropolitana',
-      director: 'Dr. Jorge Luis Mendoza Castro',
-      diagnostico: esInicial
-        ? `En el aula de ${edadInicial} se observa interés por el juego libre, la exploración de materiales concretos y la expresión oral en pequeños grupos. Se requiere acompañar la autonomía, la convivencia respetuosa y la comunicación de sus descubrimientos.`
-        : `En la evaluación diagnóstica de ${areaTexto} (${gradoTexto}), los ${sufijoNivel} muestran avances en la comprensión de información explícita; sin embargo, requieren fortalecer la inferencia, la argumentación y la resolución de situaciones problemáticas. Se observa disposición para aprender mediante actividades colaborativas.`,
-      contexto: esInicial
-        ? 'Aula de Jardín con sectores de juego, biblioteca infantil y acceso a patio escolar. Las familias participan activamente en las experiencias de aprendizaje y cuidado.'
-        : 'La institución educativa se encuentra en una comunidad con actividad comercial y espacios públicos compartidos. Se identifican oportunidades para desarrollar proyectos vinculados al cuidado del ambiente, el uso responsable del agua, la convivencia democrática y la participación de las familias.',
-    };
-  }, [nivel, grado, area, tipoActual, edadInicial]);
-
-  const obtenerErroresPaso = (paso: 1 | 2 | 3 | 4): Array<{ campo: string; id: string; mensaje: string }> => {
-    const lista: Array<{ campo: string; id: string; mensaje: string }> = [];
-    if (paso === 1) {
-      if (tipoActual !== 'pca') {
-        if (!detallesDocumento.titulo.trim()) lista.push({ campo: 'titulo', id: 'cfg-titulo', mensaje: 'Ingresa un título para el documento.' });
-        if (!detallesDocumento.duracion.trim()) lista.push({ campo: 'duracion', id: 'cfg-duracion', mensaje: 'Indica la duración estimada.' });
-        if (!detallesDocumento.situacionSignificativa.trim()) lista.push({ campo: 'situacionSignificativa', id: 'cfg-situacion', mensaje: 'Describe la situación significativa o de aprendizaje.' });
-        if (!detallesDocumento.proposito.trim()) lista.push({ campo: 'proposito', id: 'cfg-proposito', mensaje: 'Indica el propósito de aprendizaje.' });
-        if (tipoActual === 'unidad' && !detallesDocumento.producto.trim()) {
-          lista.push({ campo: 'producto', id: 'cfg-producto', mensaje: 'Indica el producto integrador de la unidad.' });
-        }
-        if (tipoActual === 'sesion') {
-          if (!detallesDocumento.evidencia.trim()) lista.push({ campo: 'evidencia', id: 'cfg-evidencia', mensaje: 'Indica la evidencia observable.' });
-          if (!detallesDocumento.instrumento.trim()) lista.push({ campo: 'instrumento', id: 'cfg-instrumento', mensaje: 'Indica el instrumento de evaluación.' });
-        }
-        if (!detallesDocumento.criteriosEvaluacion.trim()) lista.push({ campo: 'criteriosEvaluacion', id: 'cfg-criterios', mensaje: 'Define los criterios de evaluación.' });
-        if (!detallesDocumento.recursos.trim()) lista.push({ campo: 'recursos', id: 'cfg-recursos', mensaje: 'Indica los recursos y materiales disponibles.' });
-      }
-      if (!grado.trim()) lista.push({ campo: 'grado', id: 'cfg-grado', mensaje: nivel === 'Inicial' ? 'Selecciona una edad de Ciclo II.' : 'Selecciona un grado educativo.' });
-      if (!area.trim()) lista.push({ campo: 'area', id: 'cfg-area', mensaje: 'Selecciona un área curricular.' });
-      if (!periodo.trim() || (nivel === 'Inicial' && periodo.trim().length < 3)) {
-        lista.push({ campo: 'periodo', id: 'cfg-periodo', mensaje: 'Indica el periodo de planificación.' });
-      }
-    } else if (paso === 2) {
-      const check = validarSeleccionCompetenciasArea({
+  const ejemplosSeccion = useMemo(
+    () =>
+      generarEjemploPasoConfigurador({
         nivel,
-        areaValida:
-          nivel === 'Primaria'
-            ? Boolean(areaCatalogo)
-            : nivel === 'Inicial'
-              ? Boolean(areaInicialActual)
-              : Boolean(areaSecundariaActual),
-        competenciasAreaCount:
-          nivel === 'Primaria'
-            ? competenciasSeleccionadas.length
-            : nivel === 'Inicial'
-              ? selectedInicialCompIds.length
-              : selectedSecundariaCompIds.length,
-        todasConCapacidad:
-          nivel === 'Primaria'
-            ? competenciasSeleccionadas.every((c) => c.capacities.length > 0)
-            : nivel === 'Inicial'
-              ? selectedInicialCompIds.every((id) => (capsInicialByComp[id] || []).length > 0)
-              : selectedSecundariaCompIds.every((id) => {
-                  const comp = competenciasSecundariaArea.find((c) => c.id === id);
-                  return !comp || comp.capacities.length === 0 || (capsSecundariaByComp[id] || []).length > 0;
-                }),
-      });
-      if (!check.valida && check.mensaje) {
-        lista.push({ campo: 'competencias', id: 'cfg-competencias', mensaje: check.mensaje });
-      }
-    } else if (paso === 3) {
-      if (!institucion.trim()) lista.push({ campo: 'institucion', id: 'cfg-institucion', mensaje: nivel === 'Inicial' ? 'Ingresa el nombre de la I.E.I.' : 'Ingresa el nombre de la Institución Educativa.' });
-      if (!docente.trim()) lista.push({ campo: 'docente', id: 'cfg-docente', mensaje: 'Ingresa el nombre del docente responsable.' });
-      if (nivel !== 'Inicial') {
-        if (!ugel.trim()) lista.push({ campo: 'ugel', id: 'cfg-ugel', mensaje: 'Ingresa la UGEL correspondiente.' });
-        if (!dre.trim()) lista.push({ campo: 'dre', id: 'cfg-dre', mensaje: 'Ingresa la DRE correspondiente.' });
-        if (!director.trim()) lista.push({ campo: 'director', id: 'cfg-director', mensaje: 'Ingresa el nombre del director(a) de la I.E.' });
-      }
-    } else if (paso === 4) {
-      const minLen = nivel === 'Inicial' ? 15 : 20;
-      if (diagnostico.trim().length < minLen) {
-        lista.push({ campo: 'diagnostico', id: 'cfg-diagnostico', mensaje: `Describe el diagnóstico o necesidades de aprendizaje (mínimo ${minLen} caracteres).` });
-      }
-      if (contexto.trim().length < minLen) {
-        lista.push({ campo: 'contexto', id: 'cfg-contexto', mensaje: `Describe el contexto del aula y local (mínimo ${minLen} caracteres).` });
-      }
-    }
-    return lista;
-  };
+        grado,
+        area,
+        tipoActual,
+        edadInicial,
+      }),
+    [nivel, grado, area, tipoActual, edadInicial]
+  );
+
+  const obtenerErroresPaso = (paso: 1 | 2 | 3 | 4) =>
+    validarPasoConfigurador({
+      paso,
+      tipoActual,
+      nivel,
+      grado,
+      area,
+      periodo,
+      detallesDocumento,
+      areaValidaPaso2:
+        nivel === 'Primaria'
+          ? Boolean(areaCatalogo)
+          : nivel === 'Inicial'
+            ? Boolean(areaInicialActual)
+            : Boolean(areaSecundariaActual),
+      competenciasAreaCount:
+        nivel === 'Primaria'
+          ? competenciasSeleccionadas.length
+          : nivel === 'Inicial'
+            ? selectedInicialCompIds.length
+            : selectedSecundariaCompIds.length,
+      todasConCapacidad:
+        nivel === 'Primaria'
+          ? competenciasSeleccionadas.every((c) => c.capacities.length > 0)
+          : nivel === 'Inicial'
+            ? selectedInicialCompIds.every((id) => (capsInicialByComp[id] || []).length > 0)
+            : selectedSecundariaCompIds.every((id) => {
+                const comp = competenciasSecundariaArea.find((c) => c.id === id);
+                return !comp || comp.capacities.length === 0 || (capsSecundariaByComp[id] || []).length > 0;
+              }),
+      institucion,
+      docente,
+      ugel,
+      dre,
+      director,
+      diagnostico,
+      contexto,
+    });
 
   const validarYMostrarPaso = (paso: 1 | 2 | 3 | 4): boolean => {
     const lista = obtenerErroresPaso(paso);
@@ -671,6 +615,7 @@ export const ModalConfiguradorCurricular: React.FC<ModalConfiguradorCurricularPr
     const mapa: Record<string, string> = {};
     for (const item of lista) mapa[item.campo] = item.mensaje;
     setErroresCampos(mapa);
+    pendingFocusIdRef.current = lista[0].id;
     enfocarCampo(lista[0].id);
     return false;
   };
@@ -752,6 +697,8 @@ export const ModalConfiguradorCurricular: React.FC<ModalConfiguradorCurricularPr
       setCapsInicialByComp({});
       setSelectedInicialTransIds([]);
       setErroresCampos({});
+      setErrorGeneralModal(null);
+      pendingFocusIdRef.current = null;
       setDetallesDocumento({ titulo: '', situacionSignificativa: '', proposito: '', duracion: '', producto: '', criteriosEvaluacion: '', evidencia: '', instrumento: '', recursos: '' });
       return;
     }
@@ -761,7 +708,42 @@ export const ModalConfiguradorCurricular: React.FC<ModalConfiguradorCurricularPr
     setCapsInicialByComp({});
     setSelectedInicialTransIds([]);
     setErroresCampos({});
+    setErrorGeneralModal(null);
   }, [abierto, nivel, contextoHeredado]);
+
+  // Reflejar errores devueltos por el backend dentro del propio modal (sin cerrarlo).
+  useEffect(() => {
+    if (!abierto) return;
+    if (!errorBackend) {
+      setErrorGeneralModal(null);
+      return;
+    }
+    const { campos, mensajeGeneral } = mapearErroresBackendACampos({
+      error: errorBackend.mensaje,
+      detalles: errorBackend.detalles,
+      erroresCampos: errorBackend.erroresCampos,
+    });
+    const claves = Object.keys(campos);
+    if (claves.length > 0) {
+      setErroresCampos((prev) => ({ ...prev, ...campos }));
+      const primerCampo = claves[0];
+      const pasoObjetivo = MAPA_CAMPO_A_PASO[primerCampo];
+      const elementId = MAPA_CAMPO_A_ELEMENT_ID[primerCampo];
+      if (elementId) {
+        pendingFocusIdRef.current = elementId;
+      }
+      if (!modoHeredado && pasoObjetivo) {
+        setPasoActivo((prev) => (prev === pasoObjetivo ? prev : pasoObjetivo));
+      }
+      if (elementId) {
+        enfocarCampo(elementId);
+      }
+    }
+    setErrorGeneralModal(mensajeGeneral);
+    if (!claves.length && mensajeGeneral && formScrollRef.current) {
+      formScrollRef.current.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  }, [abierto, errorBackend, modoHeredado, enfocarCampo]);
 
   useEffect(() => {
     if (!abierto || nivel !== 'Primaria' || contextoHeredado) return;
@@ -1196,6 +1178,8 @@ export const ModalConfiguradorCurricular: React.FC<ModalConfiguradorCurricularPr
   const handleSubmit = (event: React.FormEvent) => {
     event.preventDefault();
     if (cambiandoNivel || isGenerating) return;
+    setErrorGeneralModal(null);
+    onLimpiarErrorBackend?.();
 
     if (contextoHeredado && onConfirmarGeneracionHeredada) {
       if (!mostrarResumenHeredadoSesion) {
@@ -1472,6 +1456,28 @@ export const ModalConfiguradorCurricular: React.FC<ModalConfiguradorCurricularPr
               </div>
             </div>
           ) : <>
+          {errorGeneralModal && (
+            <div
+              role="alert"
+              className="rounded-xl border border-red-300 bg-red-50 px-3.5 py-3 text-xs text-red-900 flex items-start justify-between gap-2.5 shadow-2xs"
+            >
+              <div className="flex items-start gap-2 min-w-0">
+                <AlertCircle className="w-4 h-4 text-red-600 shrink-0 mt-0.5" />
+                <p className="font-medium leading-relaxed break-words">{errorGeneralModal}</p>
+              </div>
+              <button
+                type="button"
+                onClick={() => {
+                  setErrorGeneralModal(null);
+                  onLimpiarErrorBackend?.();
+                }}
+                className="p-0.5 text-red-600 hover:text-red-800 shrink-0 cursor-pointer"
+                aria-label="Cerrar mensaje de error"
+              >
+                <X className="w-3.5 h-3.5" />
+              </button>
+            </div>
+          )}
           {/* SECCIÓN A: CONFIGURACIÓN CURRICULAR (PASO 1) */}
           {pasoActivo === 1 && (
             <div key={`step-1-${nivel}-${tipoActual}`} className="space-y-4 animate-in fade-in duration-200">
@@ -1536,6 +1542,8 @@ export const ModalConfiguradorCurricular: React.FC<ModalConfiguradorCurricularPr
                       id="cfg-grado"
                       value={gradoActivoValido}
                       disabled={isGenerating || cambiandoNivel}
+                      aria-invalid={Boolean(erroresCampos.grado)}
+                      aria-describedby={erroresCampos.grado ? 'cfg-grado-error' : undefined}
                       onChange={(e) => { setGrado(e.target.value); limpiarErrorCampo('grado'); }}
                       className={claseBordeCampo('grado', 'w-full px-3.5 py-2.5 bg-white border rounded-lg text-xs sm:text-sm text-[#101D49] focus:outline-none focus:ring-2 disabled:opacity-60 transition-all shadow-2xs')}
                     >
@@ -1547,7 +1555,7 @@ export const ModalConfiguradorCurricular: React.FC<ModalConfiguradorCurricularPr
                           ))
                         : opcionesNivel.grados.map((g) => <option key={g} value={g}>{g}</option>)}
                     </select>
-                    {erroresCampos.grado && <p className="mt-1 text-[11px] font-medium text-red-600">{erroresCampos.grado}</p>}
+                    {erroresCampos.grado && <p id="cfg-grado-error" role="alert" className="mt-1 text-[11px] font-medium text-red-600">{erroresCampos.grado}</p>}
                   </div>
 
                   <div>
@@ -1560,6 +1568,8 @@ export const ModalConfiguradorCurricular: React.FC<ModalConfiguradorCurricularPr
                       id="cfg-area"
                       value={areaActivaValida}
                       disabled={isGenerating || cambiandoNivel}
+                      aria-invalid={Boolean(erroresCampos.area)}
+                      aria-describedby={erroresCampos.area ? 'cfg-area-error' : undefined}
                       onChange={(e) => {
                         const nuevaArea = e.target.value;
                         if (nivel === 'Secundaria') {
@@ -1596,7 +1606,7 @@ export const ModalConfiguradorCurricular: React.FC<ModalConfiguradorCurricularPr
                         ))
                       )}
                     </select>
-                    {erroresCampos.area && <p className="mt-1 text-[11px] font-medium text-red-600">{erroresCampos.area}</p>}
+                    {erroresCampos.area && <p id="cfg-area-error" role="alert" className="mt-1 text-[11px] font-medium text-red-600">{erroresCampos.area}</p>}
                   </div>
 
                   <div>
@@ -1609,6 +1619,8 @@ export const ModalConfiguradorCurricular: React.FC<ModalConfiguradorCurricularPr
                       type="text"
                       disabled={isGenerating || cambiandoNivel}
                       value={periodo}
+                      aria-invalid={Boolean(erroresCampos.periodo)}
+                      aria-describedby={erroresCampos.periodo ? 'cfg-periodo-error' : undefined}
                       onChange={(e) => {
                         setPeriodo(e.target.value);
                         setEjemplosCargadosNivel((prev) => ({ ...prev, periodo: undefined }));
@@ -1617,7 +1629,7 @@ export const ModalConfiguradorCurricular: React.FC<ModalConfiguradorCurricularPr
                       placeholder={placeholdersNivel.periodo}
                       className={claseBordeCampo('periodo', 'w-full px-3.5 py-2.5 bg-white border rounded-lg text-xs sm:text-sm text-[#101D49] focus:outline-none focus:ring-2 disabled:opacity-60 transition-all shadow-2xs')}
                     />
-                    {erroresCampos.periodo && <p className="mt-1 text-[11px] font-medium text-red-600">{erroresCampos.periodo}</p>}
+                    {erroresCampos.periodo && <p id="cfg-periodo-error" role="alert" className="mt-1 text-[11px] font-medium text-red-600">{erroresCampos.periodo}</p>}
                   </div>
                 </div>
                 <div className="flex flex-wrap items-center gap-x-4 gap-y-1 pt-1 text-[11px] text-[#64748B]">
@@ -1646,28 +1658,28 @@ export const ModalConfiguradorCurricular: React.FC<ModalConfiguradorCurricularPr
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
                       <label htmlFor="cfg-titulo" className="block text-xs font-bold text-[#101D49] mb-1">Título *</label>
-                      <input id="cfg-titulo" value={detallesDocumento.titulo} onChange={e => { setDetallesDocumento(v => ({...v, titulo: e.target.value})); setEjemplosCargadosNivel(prev => ({ ...prev, paso1: undefined })); limpiarErrorCampo('titulo'); }} placeholder={placeholdersNivel.titulo} className={claseBordeCampo('titulo', 'w-full rounded-lg border bg-white p-2.5 text-xs text-[#101D49] focus:outline-none focus:ring-2')} />
-                      {erroresCampos.titulo && <p className="mt-1 text-[11px] font-medium text-red-600">{erroresCampos.titulo}</p>}
+                      <input id="cfg-titulo" value={detallesDocumento.titulo} aria-invalid={Boolean(erroresCampos.titulo)} aria-describedby={erroresCampos.titulo ? 'cfg-titulo-error' : undefined} onChange={e => { setDetallesDocumento(v => ({...v, titulo: e.target.value})); setEjemplosCargadosNivel(prev => ({ ...prev, paso1: undefined })); limpiarErrorCampo('titulo'); }} placeholder={placeholdersNivel.titulo} className={claseBordeCampo('titulo', 'w-full rounded-lg border bg-white p-2.5 text-xs text-[#101D49] focus:outline-none focus:ring-2')} />
+                      {erroresCampos.titulo && <p id="cfg-titulo-error" role="alert" className="mt-1 text-[11px] font-medium text-red-600">{erroresCampos.titulo}</p>}
                     </div>
                     <div>
                       <label htmlFor="cfg-duracion" className="block text-xs font-bold text-[#101D49] mb-1">Duración *</label>
-                      <input id="cfg-duracion" value={detallesDocumento.duracion} onChange={e => { setDetallesDocumento(v => ({...v, duracion: e.target.value})); setEjemplosCargadosNivel(prev => ({ ...prev, paso1: undefined })); limpiarErrorCampo('duracion'); }} placeholder={placeholdersNivel.duracion} className={claseBordeCampo('duracion', 'w-full rounded-lg border bg-white p-2.5 text-xs text-[#101D49] focus:outline-none focus:ring-2')} />
-                      {erroresCampos.duracion && <p className="mt-1 text-[11px] font-medium text-red-600">{erroresCampos.duracion}</p>}
+                      <input id="cfg-duracion" value={detallesDocumento.duracion} aria-invalid={Boolean(erroresCampos.duracion)} aria-describedby={erroresCampos.duracion ? 'cfg-duracion-error' : undefined} onChange={e => { setDetallesDocumento(v => ({...v, duracion: e.target.value})); setEjemplosCargadosNivel(prev => ({ ...prev, paso1: undefined })); limpiarErrorCampo('duracion'); }} placeholder={placeholdersNivel.duracion} className={claseBordeCampo('duracion', 'w-full rounded-lg border bg-white p-2.5 text-xs text-[#101D49] focus:outline-none focus:ring-2')} />
+                      {erroresCampos.duracion && <p id="cfg-duracion-error" role="alert" className="mt-1 text-[11px] font-medium text-red-600">{erroresCampos.duracion}</p>}
                     </div>
                   </div>
 
                   {/* Situación significativa */}
                   <div>
                     <label htmlFor="cfg-situacion" className="block text-xs font-bold text-[#101D49] mb-1">{tipoActual === 'unidad' ? 'Situación significativa o problemática *' : 'Situación de aprendizaje *'}</label>
-                    <textarea id="cfg-situacion" rows={3} value={detallesDocumento.situacionSignificativa} onChange={e => { setDetallesDocumento(v => ({...v, situacionSignificativa: e.target.value})); setEjemplosCargadosNivel(prev => ({ ...prev, paso1: undefined })); limpiarErrorCampo('situacionSignificativa'); }} placeholder={placeholdersNivel.situacion} className={claseBordeCampo('situacionSignificativa', 'w-full rounded-lg border bg-white p-2.5 text-xs text-[#101D49] focus:outline-none focus:ring-2')} />
-                    {erroresCampos.situacionSignificativa && <p className="mt-1 text-[11px] font-medium text-red-600">{erroresCampos.situacionSignificativa}</p>}
+                    <textarea id="cfg-situacion" rows={3} value={detallesDocumento.situacionSignificativa} aria-invalid={Boolean(erroresCampos.situacionSignificativa)} aria-describedby={erroresCampos.situacionSignificativa ? 'cfg-situacion-error' : undefined} onChange={e => { setDetallesDocumento(v => ({...v, situacionSignificativa: e.target.value})); setEjemplosCargadosNivel(prev => ({ ...prev, paso1: undefined })); limpiarErrorCampo('situacionSignificativa'); }} placeholder={placeholdersNivel.situacion} className={claseBordeCampo('situacionSignificativa', 'w-full rounded-lg border bg-white p-2.5 text-xs text-[#101D49] focus:outline-none focus:ring-2')} />
+                    {erroresCampos.situacionSignificativa && <p id="cfg-situacion-error" role="alert" className="mt-1 text-[11px] font-medium text-red-600">{erroresCampos.situacionSignificativa}</p>}
                   </div>
 
                   {/* Propósito de aprendizaje */}
                   <div>
                     <label htmlFor="cfg-proposito" className="block text-xs font-bold text-[#101D49] mb-1">Propósito de aprendizaje *</label>
-                    <textarea id="cfg-proposito" rows={2} value={detallesDocumento.proposito} onChange={e => { setDetallesDocumento(v => ({...v, proposito: e.target.value})); setEjemplosCargadosNivel(prev => ({ ...prev, paso1: undefined })); limpiarErrorCampo('proposito'); }} placeholder={placeholdersNivel.proposito} className={claseBordeCampo('proposito', 'w-full rounded-lg border bg-white p-2.5 text-xs text-[#101D49] focus:outline-none focus:ring-2')} />
-                    {erroresCampos.proposito && <p className="mt-1 text-[11px] font-medium text-red-600">{erroresCampos.proposito}</p>}
+                    <textarea id="cfg-proposito" rows={2} value={detallesDocumento.proposito} aria-invalid={Boolean(erroresCampos.proposito)} aria-describedby={erroresCampos.proposito ? 'cfg-proposito-error' : undefined} onChange={e => { setDetallesDocumento(v => ({...v, proposito: e.target.value})); setEjemplosCargadosNivel(prev => ({ ...prev, paso1: undefined })); limpiarErrorCampo('proposito'); }} placeholder={placeholdersNivel.proposito} className={claseBordeCampo('proposito', 'w-full rounded-lg border bg-white p-2.5 text-xs text-[#101D49] focus:outline-none focus:ring-2')} />
+                    {erroresCampos.proposito && <p id="cfg-proposito-error" role="alert" className="mt-1 text-[11px] font-medium text-red-600">{erroresCampos.proposito}</p>}
                   </div>
 
                   {/* Criterios / Producto / Evidencias */}
@@ -1675,13 +1687,13 @@ export const ModalConfiguradorCurricular: React.FC<ModalConfiguradorCurricularPr
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                       <div>
                         <label htmlFor="cfg-producto" className="block text-xs font-bold text-[#101D49] mb-1">Producto integrador *</label>
-                        <input id="cfg-producto" value={detallesDocumento.producto} onChange={e => { setDetallesDocumento(v => ({...v, producto: e.target.value})); setEjemplosCargadosNivel(prev => ({ ...prev, paso1: undefined })); limpiarErrorCampo('producto'); }} placeholder={placeholdersNivel.producto} className={claseBordeCampo('producto', 'w-full rounded-lg border bg-white p-2.5 text-xs text-[#101D49] focus:outline-none focus:ring-2')} />
-                        {erroresCampos.producto && <p className="mt-1 text-[11px] font-medium text-red-600">{erroresCampos.producto}</p>}
+                        <input id="cfg-producto" value={detallesDocumento.producto} aria-invalid={Boolean(erroresCampos.producto)} aria-describedby={erroresCampos.producto ? 'cfg-producto-error' : undefined} onChange={e => { setDetallesDocumento(v => ({...v, producto: e.target.value})); setEjemplosCargadosNivel(prev => ({ ...prev, paso1: undefined })); limpiarErrorCampo('producto'); }} placeholder={placeholdersNivel.producto} className={claseBordeCampo('producto', 'w-full rounded-lg border bg-white p-2.5 text-xs text-[#101D49] focus:outline-none focus:ring-2')} />
+                        {erroresCampos.producto && <p id="cfg-producto-error" role="alert" className="mt-1 text-[11px] font-medium text-red-600">{erroresCampos.producto}</p>}
                       </div>
                       <div>
                         <label htmlFor="cfg-criterios" className="block text-xs font-bold text-[#101D49] mb-1">Criterios de evaluación *</label>
-                        <textarea id="cfg-criterios" rows={2} value={detallesDocumento.criteriosEvaluacion} onChange={e => { setDetallesDocumento(v => ({...v, criteriosEvaluacion: e.target.value})); setEjemplosCargadosNivel(prev => ({ ...prev, paso1: undefined })); limpiarErrorCampo('criteriosEvaluacion'); }} placeholder={placeholdersNivel.criterios} className={claseBordeCampo('criteriosEvaluacion', 'w-full rounded-lg border bg-white p-2.5 text-xs text-[#101D49] focus:outline-none focus:ring-2')} />
-                        {erroresCampos.criteriosEvaluacion && <p className="mt-1 text-[11px] font-medium text-red-600">{erroresCampos.criteriosEvaluacion}</p>}
+                        <textarea id="cfg-criterios" rows={2} value={detallesDocumento.criteriosEvaluacion} aria-invalid={Boolean(erroresCampos.criteriosEvaluacion)} aria-describedby={erroresCampos.criteriosEvaluacion ? 'cfg-criterios-error' : undefined} onChange={e => { setDetallesDocumento(v => ({...v, criteriosEvaluacion: e.target.value})); setEjemplosCargadosNivel(prev => ({ ...prev, paso1: undefined })); limpiarErrorCampo('criteriosEvaluacion'); }} placeholder={placeholdersNivel.criterios} className={claseBordeCampo('criteriosEvaluacion', 'w-full rounded-lg border bg-white p-2.5 text-xs text-[#101D49] focus:outline-none focus:ring-2')} />
+                        {erroresCampos.criteriosEvaluacion && <p id="cfg-criterios-error" role="alert" className="mt-1 text-[11px] font-medium text-red-600">{erroresCampos.criteriosEvaluacion}</p>}
                       </div>
                     </div>
                   ) : (
@@ -1689,19 +1701,19 @@ export const ModalConfiguradorCurricular: React.FC<ModalConfiguradorCurricularPr
                       <div className="space-y-2.5">
                         <div>
                           <label htmlFor="cfg-evidencia" className="block text-xs font-bold text-[#101D49] mb-1">Evidencia de aprendizaje *</label>
-                          <input id="cfg-evidencia" value={detallesDocumento.evidencia} onChange={e => { setDetallesDocumento(v => ({...v, evidencia: e.target.value})); setEjemplosCargadosNivel(prev => ({ ...prev, paso1: undefined })); limpiarErrorCampo('evidencia'); }} placeholder={placeholdersNivel.evidencia} className={claseBordeCampo('evidencia', 'w-full rounded-lg border bg-white p-2.5 text-xs text-[#101D49] focus:outline-none focus:ring-2')} />
-                          {erroresCampos.evidencia && <p className="mt-1 text-[11px] font-medium text-red-600">{erroresCampos.evidencia}</p>}
+                          <input id="cfg-evidencia" value={detallesDocumento.evidencia} aria-invalid={Boolean(erroresCampos.evidencia)} aria-describedby={erroresCampos.evidencia ? 'cfg-evidencia-error' : undefined} onChange={e => { setDetallesDocumento(v => ({...v, evidencia: e.target.value})); setEjemplosCargadosNivel(prev => ({ ...prev, paso1: undefined })); limpiarErrorCampo('evidencia'); }} placeholder={placeholdersNivel.evidencia} className={claseBordeCampo('evidencia', 'w-full rounded-lg border bg-white p-2.5 text-xs text-[#101D49] focus:outline-none focus:ring-2')} />
+                          {erroresCampos.evidencia && <p id="cfg-evidencia-error" role="alert" className="mt-1 text-[11px] font-medium text-red-600">{erroresCampos.evidencia}</p>}
                         </div>
                         <div>
                           <label htmlFor="cfg-instrumento" className="block text-xs font-bold text-[#101D49] mb-1">Instrumento de evaluación *</label>
-                          <input id="cfg-instrumento" value={detallesDocumento.instrumento} onChange={e => { setDetallesDocumento(v => ({...v, instrumento: e.target.value})); setEjemplosCargadosNivel(prev => ({ ...prev, paso1: undefined })); limpiarErrorCampo('instrumento'); }} placeholder={placeholdersNivel.instrumento} className={claseBordeCampo('instrumento', 'w-full rounded-lg border bg-white p-2.5 text-xs text-[#101D49] focus:outline-none focus:ring-2')} />
-                          {erroresCampos.instrumento && <p className="mt-1 text-[11px] font-medium text-red-600">{erroresCampos.instrumento}</p>}
+                          <input id="cfg-instrumento" value={detallesDocumento.instrumento} aria-invalid={Boolean(erroresCampos.instrumento)} aria-describedby={erroresCampos.instrumento ? 'cfg-instrumento-error' : undefined} onChange={e => { setDetallesDocumento(v => ({...v, instrumento: e.target.value})); setEjemplosCargadosNivel(prev => ({ ...prev, paso1: undefined })); limpiarErrorCampo('instrumento'); }} placeholder={placeholdersNivel.instrumento} className={claseBordeCampo('instrumento', 'w-full rounded-lg border bg-white p-2.5 text-xs text-[#101D49] focus:outline-none focus:ring-2')} />
+                          {erroresCampos.instrumento && <p id="cfg-instrumento-error" role="alert" className="mt-1 text-[11px] font-medium text-red-600">{erroresCampos.instrumento}</p>}
                         </div>
                       </div>
                       <div>
                         <label htmlFor="cfg-criterios" className="block text-xs font-bold text-[#101D49] mb-1">Criterios de evaluación *</label>
-                        <textarea id="cfg-criterios" rows={4} value={detallesDocumento.criteriosEvaluacion} onChange={e => { setDetallesDocumento(v => ({...v, criteriosEvaluacion: e.target.value})); setEjemplosCargadosNivel(prev => ({ ...prev, paso1: undefined })); limpiarErrorCampo('criteriosEvaluacion'); }} placeholder={placeholdersNivel.criterios} className={claseBordeCampo('criteriosEvaluacion', 'w-full rounded-lg border bg-white p-2.5 text-xs text-[#101D49] focus:outline-none focus:ring-2')} />
-                        {erroresCampos.criteriosEvaluacion && <p className="mt-1 text-[11px] font-medium text-red-600">{erroresCampos.criteriosEvaluacion}</p>}
+                        <textarea id="cfg-criterios" rows={4} value={detallesDocumento.criteriosEvaluacion} aria-invalid={Boolean(erroresCampos.criteriosEvaluacion)} aria-describedby={erroresCampos.criteriosEvaluacion ? 'cfg-criterios-error' : undefined} onChange={e => { setDetallesDocumento(v => ({...v, criteriosEvaluacion: e.target.value})); setEjemplosCargadosNivel(prev => ({ ...prev, paso1: undefined })); limpiarErrorCampo('criteriosEvaluacion'); }} placeholder={placeholdersNivel.criterios} className={claseBordeCampo('criteriosEvaluacion', 'w-full rounded-lg border bg-white p-2.5 text-xs text-[#101D49] focus:outline-none focus:ring-2')} />
+                        {erroresCampos.criteriosEvaluacion && <p id="cfg-criterios-error" role="alert" className="mt-1 text-[11px] font-medium text-red-600">{erroresCampos.criteriosEvaluacion}</p>}
                       </div>
                     </div>
                   )}
@@ -1709,8 +1721,8 @@ export const ModalConfiguradorCurricular: React.FC<ModalConfiguradorCurricularPr
                   {/* Recursos y materiales */}
                   <div>
                     <label htmlFor="cfg-recursos" className="block text-xs font-bold text-[#101D49] mb-1">Recursos y materiales *</label>
-                    <input id="cfg-recursos" value={detallesDocumento.recursos} onChange={e => { setDetallesDocumento(v => ({...v, recursos: e.target.value})); setEjemplosCargadosNivel(prev => ({ ...prev, paso1: undefined })); limpiarErrorCampo('recursos'); }} placeholder={placeholdersNivel.recursos} className={claseBordeCampo('recursos', 'w-full rounded-lg border bg-white p-2.5 text-xs text-[#101D49] focus:outline-none focus:ring-2')} />
-                    {erroresCampos.recursos && <p className="mt-1 text-[11px] font-medium text-red-600">{erroresCampos.recursos}</p>}
+                    <input id="cfg-recursos" value={detallesDocumento.recursos} aria-invalid={Boolean(erroresCampos.recursos)} aria-describedby={erroresCampos.recursos ? 'cfg-recursos-error' : undefined} onChange={e => { setDetallesDocumento(v => ({...v, recursos: e.target.value})); setEjemplosCargadosNivel(prev => ({ ...prev, paso1: undefined })); limpiarErrorCampo('recursos'); }} placeholder={placeholdersNivel.recursos} className={claseBordeCampo('recursos', 'w-full rounded-lg border bg-white p-2.5 text-xs text-[#101D49] focus:outline-none focus:ring-2')} />
+                    {erroresCampos.recursos && <p id="cfg-recursos-error" role="alert" className="mt-1 text-[11px] font-medium text-red-600">{erroresCampos.recursos}</p>}
                   </div>
                 </section>
               )}
@@ -1863,7 +1875,12 @@ export const ModalConfiguradorCurricular: React.FC<ModalConfiguradorCurricularPr
                         {selectedSecundariaCompIds.length} de {competenciasSecundariaArea.length} competencias
                       </span>
                     </div>
-                    {erroresCampos.competencias && <p className="text-[11px] font-medium text-red-600">{erroresCampos.competencias}</p>}
+                    {erroresCampos.competencias && (
+                      <p role="alert" className="text-[11px] font-medium text-red-600 flex items-start gap-1.5">
+                        <AlertCircle className="w-3.5 h-3.5 shrink-0 mt-0.5" />
+                        <span>{erroresCampos.competencias}</span>
+                      </p>
+                    )}
 
                     <div className="grid grid-cols-1 lg:grid-cols-2 gap-3">
                       <div className="rounded-xl border border-[#E5EAF3] bg-white p-3 space-y-2">
@@ -2019,7 +2036,12 @@ export const ModalConfiguradorCurricular: React.FC<ModalConfiguradorCurricularPr
                         {selectedInicialCompIds.length} de {competenciasInicialArea.length} competencias
                       </span>
                     </div>
-                    {erroresCampos.competencias && <p className="text-[11px] font-medium text-red-600">{erroresCampos.competencias}</p>}
+                    {erroresCampos.competencias && (
+                      <p role="alert" className="text-[11px] font-medium text-red-600 flex items-start gap-1.5">
+                        <AlertCircle className="w-3.5 h-3.5 shrink-0 mt-0.5" />
+                        <span>{erroresCampos.competencias}</span>
+                      </p>
+                    )}
 
                     <div className="grid grid-cols-1 lg:grid-cols-2 gap-3">
                       <div className="rounded-xl border border-[#E5EAF3] bg-white p-3 space-y-2">
@@ -2196,7 +2218,7 @@ export const ModalConfiguradorCurricular: React.FC<ModalConfiguradorCurricularPr
                     {competenciasSeleccionadas.length} de {areaCatalogo?.competencias.length ?? 0} competencias
                   </span>
                 </div>
-                {erroresCampos.competencias && <p className="text-[11px] font-medium text-red-600">{erroresCampos.competencias}</p>}
+                {erroresCampos.competencias && <p id="cfg-competencias-error" role="alert" className="text-[11px] font-medium text-red-600">{erroresCampos.competencias}</p>}
 
                 {!areaCatalogo ? (
                   <div className="rounded-xl border border-amber-200 bg-amber-50 p-3 text-xs text-amber-800">
@@ -2368,11 +2390,13 @@ export const ModalConfiguradorCurricular: React.FC<ModalConfiguradorCurricularPr
                       type="text"
                       disabled={isGenerating}
                       value={institucion}
+                      aria-invalid={Boolean(erroresCampos.institucion)}
+                      aria-describedby={erroresCampos.institucion ? 'cfg-institucion-error' : undefined}
                       onChange={(e) => { setInstitucion(e.target.value); limpiarErrorCampo('institucion'); }}
                       placeholder={nivel === 'Inicial' ? 'I.E.I. N.° 042 Semillitas de Luz' : 'I.E. N.° 1145 República de Colombia'}
                       className={claseBordeCampo('institucion', 'w-full px-3 py-2 bg-white border rounded-lg text-xs text-[#101D49] focus:outline-none focus:ring-1 disabled:opacity-60 shadow-2xs')}
                     />
-                    {erroresCampos.institucion && <p className="mt-1 text-[11px] font-medium text-red-600">{erroresCampos.institucion}</p>}
+                    {erroresCampos.institucion && <p id="cfg-institucion-error" role="alert" className="mt-1 text-[11px] font-medium text-red-600">{erroresCampos.institucion}</p>}
                   </div>
                   <div>
                     <label htmlFor="cfg-ugel" className="block text-xs font-semibold text-[#101D49] mb-1">{nivel === 'Inicial' ? 'UGEL (opcional)' : 'UGEL *'}</label>
@@ -2381,11 +2405,13 @@ export const ModalConfiguradorCurricular: React.FC<ModalConfiguradorCurricularPr
                       type="text"
                       disabled={isGenerating}
                       value={ugel}
+                      aria-invalid={Boolean(erroresCampos.ugel)}
+                      aria-describedby={erroresCampos.ugel ? 'cfg-ugel-error' : undefined}
                       onChange={(e) => { setUgel(e.target.value); limpiarErrorCampo('ugel'); }}
                       placeholder="UGEL 05 San Juan de Lurigancho"
                       className={claseBordeCampo('ugel', 'w-full px-3 py-2 bg-white border rounded-lg text-xs text-[#101D49] focus:outline-none focus:ring-1 disabled:opacity-60 shadow-2xs')}
                     />
-                    {erroresCampos.ugel && <p className="mt-1 text-[11px] font-medium text-red-600">{erroresCampos.ugel}</p>}
+                    {erroresCampos.ugel && <p id="cfg-ugel-error" role="alert" className="mt-1 text-[11px] font-medium text-red-600">{erroresCampos.ugel}</p>}
                   </div>
                   <div>
                     <label htmlFor="cfg-docente" className="block text-xs font-semibold text-[#101D49] mb-1">
@@ -2396,11 +2422,13 @@ export const ModalConfiguradorCurricular: React.FC<ModalConfiguradorCurricularPr
                       type="text"
                       disabled={isGenerating}
                       value={docente}
+                      aria-invalid={Boolean(erroresCampos.docente)}
+                      aria-describedby={erroresCampos.docente ? 'cfg-docente-error' : undefined}
                       onChange={(e) => { setDocente(e.target.value); limpiarErrorCampo('docente'); }}
                       placeholder="Lic. María Elena Paredes Rengifo"
                       className={claseBordeCampo('docente', 'w-full px-3 py-2 bg-white border rounded-lg text-xs text-[#101D49] focus:outline-none focus:ring-1 disabled:opacity-60 shadow-2xs')}
                     />
-                    {erroresCampos.docente && <p className="mt-1 text-[11px] font-medium text-red-600">{erroresCampos.docente}</p>}
+                    {erroresCampos.docente && <p id="cfg-docente-error" role="alert" className="mt-1 text-[11px] font-medium text-red-600">{erroresCampos.docente}</p>}
                   </div>
                 </div>
 
@@ -2414,11 +2442,13 @@ export const ModalConfiguradorCurricular: React.FC<ModalConfiguradorCurricularPr
                       type="text"
                       disabled={isGenerating}
                       value={dre}
+                      aria-invalid={Boolean(erroresCampos.dre)}
+                      aria-describedby={erroresCampos.dre ? 'cfg-dre-error' : undefined}
                       onChange={(e) => { setDre(e.target.value); limpiarErrorCampo('dre'); }}
                       placeholder="DRE Lima Metropolitana"
                       className={claseBordeCampo('dre', 'w-full px-3 py-2 bg-white border rounded-lg text-xs text-[#101D49] focus:outline-none focus:ring-1 disabled:opacity-60 shadow-2xs')}
                     />
-                    {erroresCampos.dre && <p className="mt-1 text-[11px] font-medium text-red-600">{erroresCampos.dre}</p>}
+                    {erroresCampos.dre && <p id="cfg-dre-error" role="alert" className="mt-1 text-[11px] font-medium text-red-600">{erroresCampos.dre}</p>}
                   </div>
                   <div>
                     <label htmlFor="cfg-director" className="block text-xs font-semibold text-[#101D49] mb-1">
@@ -2429,11 +2459,13 @@ export const ModalConfiguradorCurricular: React.FC<ModalConfiguradorCurricularPr
                       type="text"
                       disabled={isGenerating}
                       value={director}
+                      aria-invalid={Boolean(erroresCampos.director)}
+                      aria-describedby={erroresCampos.director ? 'cfg-director-error' : undefined}
                       onChange={(e) => { setDirector(e.target.value); limpiarErrorCampo('director'); }}
                       placeholder="Dr. Jorge Luis Mendoza Castro"
                       className={claseBordeCampo('director', 'w-full px-3 py-2 bg-white border rounded-lg text-xs text-[#101D49] focus:outline-none focus:ring-1 disabled:opacity-60 shadow-2xs')}
                     />
-                    {erroresCampos.director && <p className="mt-1 text-[11px] font-medium text-red-600">{erroresCampos.director}</p>}
+                    {erroresCampos.director && <p id="cfg-director-error" role="alert" className="mt-1 text-[11px] font-medium text-red-600">{erroresCampos.director}</p>}
                   </div>
                 </div>
               </div>
@@ -2470,9 +2502,29 @@ export const ModalConfiguradorCurricular: React.FC<ModalConfiguradorCurricularPr
                     <label htmlFor="cfg-diagnostico" className="text-xs font-bold text-[#101D49] uppercase tracking-wider block">
                       {nivel === 'Inicial' ? 'Necesidades de Aprendizaje del Aula *' : 'Diagnóstico de Aprendizajes del Aula *'}
                     </label>
-                    <span className="text-[10px] text-[#64748B]">
-                      {nivel === 'Inicial' ? 'Observación del grupo (mín. 15 caracteres)' : 'SIAGIE / Evaluación Diagnóstica (mín. 20 caracteres)'}
-                    </span>
+                    {(() => {
+                      const estadoDiag = formatearEstadoMinimoCaracteres(diagnostico, MIN_CARACTERES_DIAGNOSTICO);
+                      return (
+                        <div className="flex flex-wrap items-center justify-between gap-2 mt-0.5">
+                          <span className="text-[10px] text-[#64748B]">
+                            {nivel === 'Inicial'
+                              ? `Observación del grupo (mín. ${MIN_CARACTERES_DIAGNOSTICO} caracteres, sin límite máximo)`
+                              : `SIAGIE / Evaluación Diagnóstica (mín. ${MIN_CARACTERES_DIAGNOSTICO} caracteres, sin límite máximo)`}
+                          </span>
+                          <span
+                            className={`text-[10px] font-semibold tabular-nums ${
+                              estadoDiag.cumplido
+                                ? 'text-emerald-700'
+                                : erroresCampos.diagnostico
+                                  ? 'text-red-600'
+                                  : 'text-[#64748B]'
+                            }`}
+                          >
+                            {estadoDiag.texto}
+                          </span>
+                        </div>
+                      );
+                    })()}
                   </div>
                   <div className="p-3 rounded-lg bg-[#FAFBFD] border border-[#EEF1F6] text-[11px] text-[#64748B] flex items-start gap-2">
                     <Lightbulb className="w-4 h-4 text-[#2457E8] shrink-0 mt-0.5" />
@@ -2488,15 +2540,23 @@ export const ModalConfiguradorCurricular: React.FC<ModalConfiguradorCurricularPr
                     rows={5}
                     disabled={isGenerating || cambiandoNivel}
                     value={diagnostico}
+                    aria-invalid={Boolean(erroresCampos.diagnostico)}
+                    aria-describedby={erroresCampos.diagnostico ? 'cfg-diagnostico-error' : undefined}
                     onChange={(e) => {
-                      setDiagnostico(e.target.value);
+                      const val = e.target.value;
+                      setDiagnostico(val);
                       setEjemplosCargadosNivel((prev) => ({ ...prev, paso4: undefined }));
                       limpiarErrorCampo('diagnostico');
                     }}
                     placeholder={placeholdersNivel.diagnostico}
                     className={claseBordeCampo('diagnostico', 'w-full px-3.5 py-2.5 bg-white border rounded-lg text-xs text-[#101D49] focus:outline-none focus:ring-2 disabled:opacity-60 leading-relaxed shadow-2xs')}
                   />
-                  {erroresCampos.diagnostico && <p className="text-[11px] font-medium text-red-600">{erroresCampos.diagnostico}</p>}
+                  {erroresCampos.diagnostico && (
+                    <p id="cfg-diagnostico-error" role="alert" className="text-[11px] font-medium text-red-600 flex items-start gap-1.5">
+                      <AlertCircle className="w-3.5 h-3.5 shrink-0 mt-0.5" />
+                      <span>{erroresCampos.diagnostico}</span>
+                    </p>
+                  )}
                 </div>
 
                 {/* Contexto escolar y problemática */}
@@ -2505,9 +2565,27 @@ export const ModalConfiguradorCurricular: React.FC<ModalConfiguradorCurricularPr
                     <label htmlFor="cfg-contexto" className="text-xs font-bold text-[#101D49] uppercase tracking-wider block">
                       {nivel === 'Inicial' ? 'Contexto del Aula y Familias *' : 'Contexto Escolar y Problemática Local *'}
                     </label>
-                    <span className="text-[10px] text-[#64748B]">
-                      Entorno Sociocultural (mín. {nivel === 'Inicial' ? 15 : 20} caracteres)
-                    </span>
+                    {(() => {
+                      const estadoCtx = formatearEstadoMinimoCaracteres(contexto, MIN_CARACTERES_CONTEXTO);
+                      return (
+                        <div className="flex flex-wrap items-center justify-between gap-2 mt-0.5">
+                          <span className="text-[10px] text-[#64748B]">
+                            Entorno Sociocultural (mín. {MIN_CARACTERES_CONTEXTO} caracteres, sin límite máximo)
+                          </span>
+                          <span
+                            className={`text-[10px] font-semibold tabular-nums ${
+                              estadoCtx.cumplido
+                                ? 'text-emerald-700'
+                                : erroresCampos.contexto
+                                  ? 'text-red-600'
+                                  : 'text-[#64748B]'
+                            }`}
+                          >
+                            {estadoCtx.texto}
+                          </span>
+                        </div>
+                      );
+                    })()}
                   </div>
                   <div className="p-3 rounded-lg bg-[#FAFBFD] border border-[#EEF1F6] text-[11px] text-[#64748B] flex items-start gap-2">
                     <Lightbulb className="w-4 h-4 text-[#00A9CF] shrink-0 mt-0.5" />
@@ -2525,15 +2603,23 @@ export const ModalConfiguradorCurricular: React.FC<ModalConfiguradorCurricularPr
                     rows={5}
                     disabled={isGenerating || cambiandoNivel}
                     value={contexto}
+                    aria-invalid={Boolean(erroresCampos.contexto)}
+                    aria-describedby={erroresCampos.contexto ? 'cfg-contexto-error' : undefined}
                     onChange={(e) => {
-                      setContexto(e.target.value);
+                      const val = e.target.value;
+                      setContexto(val);
                       setEjemplosCargadosNivel((prev) => ({ ...prev, paso4: undefined }));
                       limpiarErrorCampo('contexto');
                     }}
                     placeholder={placeholdersNivel.contexto}
                     className={claseBordeCampo('contexto', 'w-full px-3.5 py-2.5 bg-white border rounded-lg text-xs text-[#101D49] focus:outline-none focus:ring-2 disabled:opacity-60 leading-relaxed shadow-2xs')}
                   />
-                  {erroresCampos.contexto && <p className="text-[11px] font-medium text-red-600">{erroresCampos.contexto}</p>}
+                  {erroresCampos.contexto && (
+                    <p id="cfg-contexto-error" role="alert" className="text-[11px] font-medium text-red-600 flex items-start gap-1.5">
+                      <AlertCircle className="w-3.5 h-3.5 shrink-0 mt-0.5" />
+                      <span>{erroresCampos.contexto}</span>
+                    </p>
+                  )}
                 </div>
               </div>
             </div>

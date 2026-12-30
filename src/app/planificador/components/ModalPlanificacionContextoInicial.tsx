@@ -147,26 +147,42 @@ export function ModalPlanificacionContextoInicial({
   const [form, setForm] = useState<ContextPlanningInputInicialV1>(createEmptyForm);
   const [nuevaEdadMeses, setNuevaEdadMeses] = useState<string>('');
   const [nuevoProposito, setNuevoProposito] = useState<string>('');
-  const [errores, setErrores] = useState<string[]>([]);
-  const [camposError, setCamposError] = useState<string[]>([]);
+  const [erroresCampos, setErroresCampos] = useState<Record<string, string>>({});
+  const [erroresGenerales, setErroresGenerales] = useState<string[]>([]);
   const [competenciaCnebId, setCompetenciaCnebId] = useState<string>('');
   const [capacidadesCnebIds, setCapacidadesCnebIds] = useState<string[]>([]);
   const contentScrollRef = useRef<HTMLDivElement | null>(null);
+  const pendingFocusIdRef = useRef<string | null>(null);
 
   const resetScrollPaso = useCallback(() => {
     contentScrollRef.current?.scrollTo({ top: 0, behavior: 'instant' });
   }, []);
 
   const enfocarCampo = useCallback((elementId?: string) => {
-    resetScrollPaso();
     if (!elementId) return;
-    requestAnimationFrame(() => {
-      resetScrollPaso();
+    pendingFocusIdRef.current = elementId;
+    const intentarEnfocar = () => {
       const el = document.getElementById(elementId);
-      if (!el || (contentScrollRef.current && !contentScrollRef.current.contains(el))) return;
-      el.focus({ preventScroll: true });
+      if (!el || (contentScrollRef.current && !contentScrollRef.current.contains(el))) return false;
+      if (typeof el.scrollIntoView === 'function') {
+        el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+      if (typeof (el as HTMLElement).focus === 'function') {
+        (el as HTMLElement).focus({ preventScroll: true });
+      }
+      return true;
+    };
+    requestAnimationFrame(() => {
+      if (intentarEnfocar()) {
+        pendingFocusIdRef.current = null;
+        return;
+      }
+      setTimeout(() => {
+        intentarEnfocar();
+        pendingFocusIdRef.current = null;
+      }, 60);
     });
-  }, [resetScrollPaso]);
+  }, []);
 
   useEffect(() => {
     if (!open) return;
@@ -174,14 +190,16 @@ export function ModalPlanificacionContextoInicial({
     setForm(createEmptyForm());
     setNuevaEdadMeses('');
     setNuevoProposito('');
-    setErrores([]);
-    setCamposError([]);
+    setErroresCampos({});
+    setErroresGenerales([]);
+    pendingFocusIdRef.current = null;
     setCompetenciaCnebId('');
     setCapacidadesCnebIds([]);
   }, [open]);
 
   useLayoutEffect(() => {
     if (!open) return;
+    if (pendingFocusIdRef.current) return;
     resetScrollPaso();
   }, [open, paso, isGenerating, resetScrollPaso]);
 
@@ -237,13 +255,35 @@ export function ModalPlanificacionContextoInicial({
 
   if (!open) return null;
 
+  const limpiarErrorCampo = (campo: string) => {
+    setErroresCampos((prev) => {
+      if (!(campo in prev)) return prev;
+      const next = { ...prev };
+      delete next[campo];
+      return next;
+    });
+  };
+
+  const limpiarErroresCampos = (campos: string[]) => {
+    setErroresCampos((prev) => {
+      let changed = false;
+      const next = { ...prev };
+      for (const campo of campos) {
+        if (campo in next) {
+          delete next[campo];
+          changed = true;
+        }
+      }
+      return changed ? next : prev;
+    });
+  };
+
   const updateField = <K extends keyof ContextPlanningInputInicialV1>(
     key: K,
     value: ContextPlanningInputInicialV1[K]
   ) => {
     setForm((prev) => ({ ...prev, [key]: value }));
-    if (errores.length > 0) setErrores([]);
-    if (camposError.length > 0) setCamposError([]);
+    limpiarErrorCampo(String(key));
   };
 
   const toggleEdadMes = (mes: number) => {
@@ -254,15 +294,16 @@ export function ModalPlanificacionContextoInicial({
         : [...prev.edadesMeses, mes].sort((a, b) => a - b);
       return { ...prev, edadesMeses: next };
     });
-    if (errores.length > 0) setErrores([]);
-    if (camposError.length > 0) setCamposError([]);
+    limpiarErrorCampo('edadesMeses');
   };
 
   const agregarEdadPersonalizada = () => {
     const num = Math.round(Number(nuevaEdadMeses));
     if (!Number.isFinite(num) || num < 0 || num > 36) {
-      setErrores(['Ingresa una edad válida en meses entre 0 y 36 (Ciclo I).']);
-      setCamposError(['edadesMeses']);
+      setErroresCampos((prev) => ({
+        ...prev,
+        edadesMeses: 'Ingresa una edad válida en meses entre 0 y 36 (Ciclo I).',
+      }));
       enfocarCampo('ctx-nueva-edad');
       return;
     }
@@ -272,6 +313,7 @@ export function ModalPlanificacionContextoInicial({
         [...form.edadesMeses, num].sort((a, b) => a - b)
       );
     }
+    limpiarErrorCampo('edadesMeses');
     setNuevaEdadMeses('');
   };
 
@@ -336,8 +378,16 @@ export function ModalPlanificacionContextoInicial({
         acompanamientoAdulto: EJEMPLO_CICLO_I.acompanamientoAdulto,
       }));
     }
-    setErrores([]);
-    setCamposError([]);
+    limpiarErroresCampos(
+      paso === 1
+        ? ['institucionEducativa', 'nombreGrupoAula', 'edadesMeses', 'caracteristicasGrupo']
+        : paso === 2
+          ? ['interesesObservados', 'necesidadesIdentificadas']
+          : paso === 4
+            ? ['espacioEducativo', 'materialesYObjetos']
+            : []
+    );
+    setErroresGenerales([]);
   };
 
   const limpiarCampos = () => {
@@ -360,67 +410,69 @@ export function ModalPlanificacionContextoInicial({
     }
     setNuevaEdadMeses('');
     setNuevoProposito('');
-    setErrores([]);
-    setCamposError([]);
+    limpiarErroresCampos(keys.map(String));
+    setErroresGenerales([]);
   };
 
-  const validarPasoActual = (p: 1 | 2 | 3 | 4): { mensajes: string[]; campos: string[]; primerCampoId?: string } => {
-    const items: Array<{ campo: string; id: string; mensaje: string }> = [];
+  const validarPasoActual = (p: 1 | 2 | 3 | 4): { mapa: Record<string, string>; primerCampoId?: string } => {
+    const mapa: Record<string, string> = {};
+    let primerCampoId: string | undefined;
+    const registrar = (campo: string, id: string, mensaje: string) => {
+      if (!mapa[campo]) mapa[campo] = mensaje;
+      if (!primerCampoId) primerCampoId = id;
+    };
+
     if (p === 1) {
       if (!form.institucionEducativa.trim()) {
-        items.push({ campo: 'institucionEducativa', id: 'ctx-institucion', mensaje: 'Ingresa el nombre de la institución educativa o servicio.' });
+        registrar('institucionEducativa', 'ctx-institucion', 'Ingresa el nombre de la institución educativa o servicio.');
       }
       if (!form.nombreGrupoAula.trim()) {
-        items.push({ campo: 'nombreGrupoAula', id: 'ctx-grupo', mensaje: 'Ingresa el nombre del grupo o aula.' });
+        registrar('nombreGrupoAula', 'ctx-grupo', 'Ingresa el nombre del grupo o aula.');
       }
       if (form.edadesMeses.length === 0) {
-        items.push({ campo: 'edadesMeses', id: 'ctx-edades', mensaje: 'Selecciona al menos una edad en meses (0 a 36).' });
+        registrar('edadesMeses', 'ctx-edades', 'Selecciona al menos una edad en meses (0 a 36).');
       }
       if (!form.caracteristicasGrupo.trim()) {
-        items.push({ campo: 'caracteristicasGrupo', id: 'ctx-caracteristicas', mensaje: 'Describe brevemente las características generales del grupo.' });
+        registrar('caracteristicasGrupo', 'ctx-caracteristicas', 'Describe brevemente las características generales del grupo.');
       }
     } else if (p === 2) {
       if (!form.interesesObservados.trim()) {
-        items.push({ campo: 'interesesObservados', id: 'ctx-intereses', mensaje: 'Describe al menos un interés observado en el grupo.' });
+        registrar('interesesObservados', 'ctx-intereses', 'Describe al menos un interés observado en el grupo.');
       }
       if (!form.necesidadesIdentificadas.trim()) {
-        items.push({ campo: 'necesidadesIdentificadas', id: 'ctx-necesidades', mensaje: 'Describe las necesidades identificadas desde la observación.' });
+        registrar('necesidadesIdentificadas', 'ctx-necesidades', 'Describe las necesidades identificadas desde la observación.');
       }
     } else if (p === 4) {
       if (!form.espacioEducativo.trim()) {
-        items.push({ campo: 'espacioEducativo', id: 'ctx-espacio', mensaje: 'Describe el espacio educativo a organizar.' });
+        registrar('espacioEducativo', 'ctx-espacio', 'Describe el espacio educativo a organizar.');
       }
       if (!form.materialesYObjetos.trim()) {
-        items.push({ campo: 'materialesYObjetos', id: 'ctx-materiales', mensaje: 'Indica los materiales y objetos que dispondrás.' });
+        registrar('materialesYObjetos', 'ctx-materiales', 'Indica los materiales y objetos que dispondrás.');
       }
     }
-    return {
-      mensajes: items.map((i) => i.mensaje),
-      campos: items.map((i) => i.campo),
-      primerCampoId: items[0]?.id,
-    };
+    return { mapa, primerCampoId };
   };
 
   const irSiguiente = () => {
     const res = validarPasoActual(paso);
-    if (res.mensajes.length > 0) {
-      setErrores(res.mensajes);
-      setCamposError(res.campos);
+    if (Object.keys(res.mapa).length > 0) {
+      setErroresCampos(res.mapa);
+      setErroresGenerales([]);
       enfocarCampo(res.primerCampoId);
       return;
     }
-    setErrores([]);
-    setCamposError([]);
+    setErroresCampos({});
+    setErroresGenerales([]);
     if (paso < 4) setPaso((paso + 1) as 1 | 2 | 3 | 4);
   };
 
   const manejarEnvio = async () => {
     for (const p of [1, 2, 4] as const) {
       const res = validarPasoActual(p);
-      if (res.mensajes.length > 0) {
+      if (Object.keys(res.mapa).length > 0) {
         if (paso !== p) setPaso(p);
-        setErrores(res.mensajes);
-        setCamposError(res.campos);
+        setErroresCampos(res.mapa);
+        setErroresGenerales([]);
         enfocarCampo(res.primerCampoId);
         return;
       }
@@ -432,19 +484,19 @@ export function ModalPlanificacionContextoInicial({
       ...form,
     });
     if (!check.valido) {
-      setErrores(check.errores);
+      setErroresGenerales(check.errores);
       resetScrollPaso();
       return;
     }
-    setErrores([]);
-    setCamposError([]);
+    setErroresCampos({});
+    setErroresGenerales([]);
     await onSubmit(form);
   };
 
   const inputCls =
     'w-full px-3.5 py-2.5 bg-white border border-[#E5EAF3] rounded-lg text-xs sm:text-sm text-[#101D49] placeholder:text-[#94A3B8] focus:outline-none focus:border-[#2457E8] focus:ring-2 focus:ring-[#2457E8]/20 disabled:opacity-60 transition-all shadow-2xs';
   const inputErrorCls = (campo: string, base: string) =>
-    camposError.includes(campo)
+    erroresCampos[campo]
       ? `${base} border-red-500 ring-1 ring-red-500/30 focus:border-red-500 focus:ring-red-500/20`
       : base;
   const textareaCls = `${inputCls} leading-relaxed resize-y`;
@@ -518,8 +570,8 @@ export function ModalPlanificacionContextoInicial({
                     disabled={!puedeIr}
                     onClick={() => {
                       if (puedeIr) {
-                        setErrores([]);
-                        setCamposError([]);
+                        setErroresCampos({});
+                        setErroresGenerales([]);
                         setPaso(item.num);
                       }
                     }}
@@ -623,7 +675,7 @@ export function ModalPlanificacionContextoInicial({
                     className="inline-flex items-center gap-2 rounded-lg border border-[#2457E8]/25 bg-[#2457E8]/5 px-3 py-2 text-xs font-semibold text-[#2457E8] hover:bg-[#2457E8]/10 disabled:opacity-50 transition-colors cursor-pointer"
                   >
                     <Lightbulb className="h-3.5 w-3.5" />
-                    Ejemplo del paso
+                    Cargar ejemplo del paso
                   </button>
                   <button
                     type="button"
@@ -637,15 +689,18 @@ export function ModalPlanificacionContextoInicial({
                 </div>
               </div>
 
-              {errores.length > 0 && (
+              {(erroresGenerales.length > 0 || Object.keys(erroresCampos).length > 0) && (
                 <div className="rounded-xl border border-red-200 bg-red-50/80 p-3.5 text-xs text-red-800">
                   <div className="flex items-center gap-2 font-semibold mb-1">
                     <AlertCircle className="h-4 w-4 shrink-0" />
                     Revisa los siguientes campos antes de continuar:
                   </div>
                   <ul className="list-disc pl-5 space-y-0.5 leading-relaxed">
-                    {errores.map((err, i) => (
-                      <li key={i}>{err}</li>
+                    {erroresGenerales.map((err, i) => (
+                      <li key={`gen-${i}`}>{err}</li>
+                    ))}
+                    {Object.entries(erroresCampos).map(([campo, err]) => (
+                      <li key={campo}>{err}</li>
                     ))}
                   </ul>
                 </div>
@@ -668,11 +723,18 @@ export function ModalPlanificacionContextoInicial({
                           id="ctx-institucion"
                           type="text"
                           className={inputErrorCls('institucionEducativa', inputCls)}
-                          aria-invalid={camposError.includes('institucionEducativa') || undefined}
+                          aria-invalid={Boolean(erroresCampos.institucionEducativa)}
+                          aria-describedby={erroresCampos.institucionEducativa ? 'ctx-institucion-error' : undefined}
                           placeholder="Ej. Cuna Jardín N.° 028 Los Peques"
                           value={form.institucionEducativa}
                           onChange={(e) => updateField('institucionEducativa', e.target.value)}
                         />
+                        {erroresCampos.institucionEducativa && (
+                          <p id="ctx-institucion-error" role="alert" className="mt-1 text-[11px] font-medium text-red-600 flex items-start gap-1">
+                            <AlertCircle className="w-3.5 h-3.5 shrink-0 mt-0.5" />
+                            <span>{erroresCampos.institucionEducativa}</span>
+                          </p>
+                        )}
                       </div>
                       <div>
                         <label className={labelCls}>Nombre del grupo o aula *</label>
@@ -680,11 +742,18 @@ export function ModalPlanificacionContextoInicial({
                           id="ctx-grupo"
                           type="text"
                           className={inputErrorCls('nombreGrupoAula', inputCls)}
-                          aria-invalid={camposError.includes('nombreGrupoAula') || undefined}
+                          aria-invalid={Boolean(erroresCampos.nombreGrupoAula)}
+                          aria-describedby={erroresCampos.nombreGrupoAula ? 'ctx-grupo-error' : undefined}
                           placeholder="Ej. Sala Semillitas (Grupo Mixto)"
                           value={form.nombreGrupoAula}
                           onChange={(e) => updateField('nombreGrupoAula', e.target.value)}
                         />
+                        {erroresCampos.nombreGrupoAula && (
+                          <p id="ctx-grupo-error" role="alert" className="mt-1 text-[11px] font-medium text-red-600 flex items-start gap-1">
+                            <AlertCircle className="w-3.5 h-3.5 shrink-0 mt-0.5" />
+                            <span>{erroresCampos.nombreGrupoAula}</span>
+                          </p>
+                        )}
                       </div>
                     </div>
 
@@ -764,7 +833,7 @@ export function ModalPlanificacionContextoInicial({
                     id="ctx-edades"
                     tabIndex={-1}
                     className={`rounded-xl border bg-white p-4 sm:p-5 space-y-3 focus:outline-none ${
-                      camposError.includes('edadesMeses')
+                      erroresCampos.edadesMeses
                         ? 'border-red-500 ring-1 ring-red-500/30'
                         : 'border-[#E5EAF3]'
                     }`}
@@ -784,6 +853,12 @@ export function ModalPlanificacionContextoInicial({
                           : 'Sin edades seleccionadas'}
                       </span>
                     </div>
+                    {erroresCampos.edadesMeses && (
+                      <p role="alert" className="text-[11px] font-medium text-red-600 flex items-start gap-1.5">
+                        <AlertCircle className="w-3.5 h-3.5 shrink-0 mt-0.5" />
+                        <span>{erroresCampos.edadesMeses}</span>
+                      </p>
+                    )}
 
                     <div className="flex flex-wrap gap-2">
                       {EDADES_SUGERIDAS_MESES.map((m) => {
@@ -861,11 +936,18 @@ export function ModalPlanificacionContextoInicial({
                         id="ctx-caracteristicas"
                         rows={3}
                         className={inputErrorCls('caracteristicasGrupo', textareaCls)}
-                        aria-invalid={camposError.includes('caracteristicasGrupo') || undefined}
+                        aria-invalid={Boolean(erroresCampos.caracteristicasGrupo)}
+                        aria-describedby={erroresCampos.caracteristicasGrupo ? 'ctx-caracteristicas-error' : undefined}
                         placeholder="Describe desplazamientos, formas de comunicación, ritmos y dinámicas generales observadas..."
                         value={form.caracteristicasGrupo}
                         onChange={(e) => updateField('caracteristicasGrupo', e.target.value)}
                       />
+                      {erroresCampos.caracteristicasGrupo && (
+                        <p id="ctx-caracteristicas-error" role="alert" className="mt-1 text-[11px] font-medium text-red-600 flex items-start gap-1">
+                          <AlertCircle className="w-3.5 h-3.5 shrink-0 mt-0.5" />
+                          <span>{erroresCampos.caracteristicasGrupo}</span>
+                        </p>
+                      )}
                     </div>
                     <div>
                       <label className={labelCls}>Necesidades particulares (opcional)</label>
@@ -896,11 +978,18 @@ export function ModalPlanificacionContextoInicial({
                         id="ctx-intereses"
                         rows={4}
                         className={inputErrorCls('interesesObservados', textareaCls)}
-                        aria-invalid={camposError.includes('interesesObservados') || undefined}
+                        aria-invalid={Boolean(erroresCampos.interesesObservados)}
+                        aria-describedby={erroresCampos.interesesObservados ? 'ctx-intereses-error' : undefined}
                         placeholder="¿Qué objetos, texturas, sonidos, movimientos o acciones atraen su curiosidad?"
                         value={form.interesesObservados}
                         onChange={(e) => updateField('interesesObservados', e.target.value)}
                       />
+                      {erroresCampos.interesesObservados && (
+                        <p id="ctx-intereses-error" role="alert" className="text-[11px] font-medium text-red-600 flex items-start gap-1">
+                          <AlertCircle className="w-3.5 h-3.5 shrink-0 mt-0.5" />
+                          <span>{erroresCampos.interesesObservados}</span>
+                        </p>
+                      )}
                     </div>
 
                     <div className="rounded-xl border border-[#E5EAF3] bg-white p-4 sm:p-5 space-y-2.5">
@@ -914,11 +1003,18 @@ export function ModalPlanificacionContextoInicial({
                         id="ctx-necesidades"
                         rows={4}
                         className={inputErrorCls('necesidadesIdentificadas', textareaCls)}
-                        aria-invalid={camposError.includes('necesidadesIdentificadas') || undefined}
+                        aria-invalid={Boolean(erroresCampos.necesidadesIdentificadas)}
+                        aria-describedby={erroresCampos.necesidadesIdentificadas ? 'ctx-necesidades-error' : undefined}
                         placeholder="¿Qué apoyos emocionales, motrices, comunicativos o de ambiente requiere el grupo?"
                         value={form.necesidadesIdentificadas}
                         onChange={(e) => updateField('necesidadesIdentificadas', e.target.value)}
                       />
+                      {erroresCampos.necesidadesIdentificadas && (
+                        <p id="ctx-necesidades-error" role="alert" className="text-[11px] font-medium text-red-600 flex items-start gap-1">
+                          <AlertCircle className="w-3.5 h-3.5 shrink-0 mt-0.5" />
+                          <span>{erroresCampos.necesidadesIdentificadas}</span>
+                        </p>
+                      )}
                     </div>
                   </div>
 
@@ -1161,11 +1257,18 @@ export function ModalPlanificacionContextoInicial({
                           id="ctx-espacio"
                           type="text"
                           className={inputErrorCls('espacioEducativo', inputCls)}
-                          aria-invalid={camposError.includes('espacioEducativo') || undefined}
+                          aria-invalid={Boolean(erroresCampos.espacioEducativo)}
+                          aria-describedby={erroresCampos.espacioEducativo ? 'ctx-espacio-error' : undefined}
                           placeholder="Ej. Zona de movimiento libre y exploración en piso"
                           value={form.espacioEducativo}
                           onChange={(e) => updateField('espacioEducativo', e.target.value)}
                         />
+                        {erroresCampos.espacioEducativo && (
+                          <p id="ctx-espacio-error" role="alert" className="mt-1 text-[11px] font-medium text-red-600 flex items-start gap-1">
+                            <AlertCircle className="w-3.5 h-3.5 shrink-0 mt-0.5" />
+                            <span>{erroresCampos.espacioEducativo}</span>
+                          </p>
+                        )}
                       </div>
                       <div>
                         <label className={labelCls}>Organización y disposición (opcional)</label>
@@ -1184,11 +1287,18 @@ export function ModalPlanificacionContextoInicial({
                         id="ctx-materiales"
                         rows={2}
                         className={inputErrorCls('materialesYObjetos', textareaCls)}
-                        aria-invalid={camposError.includes('materialesYObjetos') || undefined}
+                        aria-invalid={Boolean(erroresCampos.materialesYObjetos)}
+                        aria-describedby={erroresCampos.materialesYObjetos ? 'ctx-materiales-error' : undefined}
                         placeholder="Materiales naturales, cotidianos, no estructurados, sensoriales o motrices seguros para la edad..."
                         value={form.materialesYObjetos}
                         onChange={(e) => updateField('materialesYObjetos', e.target.value)}
                       />
+                      {erroresCampos.materialesYObjetos && (
+                        <p id="ctx-materiales-error" role="alert" className="mt-1 text-[11px] font-medium text-red-600 flex items-start gap-1">
+                          <AlertCircle className="w-3.5 h-3.5 shrink-0 mt-0.5" />
+                          <span>{erroresCampos.materialesYObjetos}</span>
+                        </p>
+                      )}
                     </div>
                   </section>
 
@@ -1282,8 +1392,8 @@ export function ModalPlanificacionContextoInicial({
                   type="button"
                   disabled={isGenerating}
                   onClick={() => {
-                    setErrores([]);
-                    setCamposError([]);
+                    setErroresCampos({});
+                    setErroresGenerales([]);
                     setPaso((paso - 1) as 1 | 2 | 3 | 4);
                   }}
                   className="px-4 py-2.5 bg-white hover:bg-[#F6F8FC] border border-[#E5EAF3] rounded-lg text-xs font-semibold text-[#101D49] flex items-center gap-1.5 transition-colors cursor-pointer disabled:opacity-40"

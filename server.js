@@ -46806,12 +46806,35 @@ PRINCIPIOS OBLIGATORIOS (CUMPLE TODOS SIN EXCEPCI\xD3N):
   }
 });
 
+// src/lib/curriculum/validacion-campos-pca.ts
+function obtenerEtiquetaEstudiantesPorNivel(nivel) {
+  return nivel === "Inicial" ? "ni\xF1os del aula" : "estudiantes del aula";
+}
+function obtenerMensajeDiagnostico(nivel, minLen = MIN_CARACTERES_DIAGNOSTICO) {
+  const destinatarios = obtenerEtiquetaEstudiantesPorNivel(nivel);
+  return `Describe las necesidades de aprendizaje de los ${destinatarios} con al menos ${minLen} caracteres.`;
+}
+function obtenerMensajeContexto(nivel, minLen = MIN_CARACTERES_CONTEXTO) {
+  if (nivel === "Inicial") {
+    return `Describe el contexto del aula y las familias con al menos ${minLen} caracteres.`;
+  }
+  return `Describe el contexto escolar y comunitario del aula con al menos ${minLen} caracteres.`;
+}
+var MIN_CARACTERES_DIAGNOSTICO, MIN_CARACTERES_CONTEXTO;
+var init_validacion_campos_pca = __esm({
+  "src/lib/curriculum/validacion-campos-pca.ts"() {
+    MIN_CARACTERES_DIAGNOSTICO = 20;
+    MIN_CARACTERES_CONTEXTO = 20;
+  }
+});
+
 // src/lib/contracts/inicial/jardin-planning.validator.ts
 function str(value) {
   return typeof value === "string" ? value.trim() : "";
 }
 function validateJardinPlanningPayload(body) {
   const errores = [];
+  const erroresCampos = {};
   const advertencias = [];
   if (!body || typeof body !== "object") {
     return { valido: false, errores: ["El payload de Jard\xEDn (Ciclo II) debe ser un objeto JSON v\xE1lido."], advertencias };
@@ -46823,29 +46846,41 @@ function validateJardinPlanningPayload(body) {
   }
   const rawCiclo = str(raw.ciclo).toUpperCase().replace(/^CICLO\s*/i, "");
   if (rawCiclo && rawCiclo !== "II") {
-    errores.push("El configurador de Jard\xEDn es exclusivo del Ciclo II (3, 4 y 5 a\xF1os).");
+    const msg = "El configurador de Jard\xEDn es exclusivo del Ciclo II (3, 4 y 5 a\xF1os).";
+    errores.push(msg);
+    erroresCampos.grado = msg;
   }
   const edadRaw = str(raw.edad || raw.grado);
   const edad = normalizeInicialCycleIIAge(edadRaw);
   if (!edad) {
-    errores.push("Selecciona una edad v\xE1lida para Jard\xEDn (Ciclo II): 3 a\xF1os, 4 a\xF1os o 5 a\xF1os.");
+    const msg = "Selecciona una edad v\xE1lida para Jard\xEDn (Ciclo II): 3 a\xF1os, 4 a\xF1os o 5 a\xF1os.";
+    errores.push(msg);
+    erroresCampos.grado = msg;
   }
   const areaInput = str(raw.areaId || raw.area);
   const area = areaInput ? getInicialAreaByIdOrName("II", areaInput) : null;
   if (!area) {
-    errores.push(`El \xE1rea "${areaInput || "(vac\xEDa)"}" no pertenece al cat\xE1logo CNEB-INICIAL Ciclo II.`);
+    const msg = `El \xE1rea "${areaInput || "(vac\xEDa)"}" no pertenece al cat\xE1logo CNEB-INICIAL Ciclo II.`;
+    errores.push(msg);
+    erroresCampos.area = msg;
   }
   const periodo = str(raw.periodo);
   if (periodo.length < 3) {
-    errores.push("El periodo de planificaci\xF3n es obligatorio.");
+    const msg = "El periodo de planificaci\xF3n es obligatorio.";
+    errores.push(msg);
+    erroresCampos.periodo = msg;
   }
   const necesidades = str(raw.necesidadesAprendizaje || raw.diagnostico);
-  if (necesidades.length < 15) {
-    errores.push("Describe las necesidades de aprendizaje del grupo (m\xEDnimo 15 caracteres).");
+  if (necesidades.length < MIN_CARACTERES_DIAGNOSTICO) {
+    const msg = obtenerMensajeDiagnostico("Inicial");
+    errores.push(msg);
+    erroresCampos.diagnostico = msg;
   }
   const contexto = str(raw.contexto);
-  if (contexto.length < 15) {
-    errores.push("Describe el contexto del aula/comunidad (m\xEDnimo 15 caracteres).");
+  if (contexto.length < MIN_CARACTERES_CONTEXTO) {
+    const msg = obtenerMensajeContexto("Inicial");
+    errores.push(msg);
+    erroresCampos.contexto = msg;
   }
   if (FORBIDDEN_PRIMARIA_REGEX.test(JSON.stringify(raw))) {
     errores.push("No se permiten referencias al cat\xE1logo de Primaria en Educaci\xF3n Inicial Ciclo II.");
@@ -46854,7 +46889,9 @@ function validateJardinPlanningPayload(body) {
   const rawCompetencies = Array.isArray(selRaw?.competencies) ? selRaw.competencies : [];
   const rawTransversals = Array.isArray(selRaw?.transversalCompetencyIds) ? selRaw.transversalCompetencyIds.map((x) => str(x)).filter(Boolean) : [];
   if (selRaw?.catalogId && selRaw.catalogId !== "CNEB-INICIAL") {
-    errores.push("La selecci\xF3n curricular de Jard\xEDn debe provenir exclusivamente de CNEB-INICIAL.");
+    const msg = "La selecci\xF3n curricular de Jard\xEDn debe provenir exclusivamente de CNEB-INICIAL.";
+    errores.push(msg);
+    erroresCampos.competencias = msg;
   }
   if (area && edad) {
     const selValidation = validateInicialSelection({
@@ -46870,11 +46907,14 @@ function validateJardinPlanningPayload(body) {
       }),
       transversalCompetencyIds: rawTransversals
     });
+    if (selValidation.errors.length > 0 && !erroresCampos.competencias) {
+      erroresCampos.competencias = selValidation.errors[0];
+    }
     errores.push(...selValidation.errors);
     advertencias.push(...selValidation.warnings);
   }
   if (errores.length > 0 || !area || !edad) {
-    return { valido: false, errores, advertencias };
+    return { valido: false, errores, erroresCampos, advertencias };
   }
   const meta = getInicialCatalogRefMeta();
   const normalizedCompetencies = rawCompetencies.map((c) => {
@@ -46959,6 +46999,7 @@ var VALID_DOC_TYPES2, FORBIDDEN_PRIMARIA_REGEX;
 var init_jardin_planning_validator = __esm({
   "src/lib/contracts/inicial/jardin-planning.validator.ts"() {
     init_catalog_adapter();
+    init_validacion_campos_pca();
     VALID_DOC_TYPES2 = /* @__PURE__ */ new Set(["PCA", "UNIDAD", "SESION"]);
     FORBIDDEN_PRIMARIA_REGEX = /cneb-primaria|r\.m\.\s*649/i;
   }
@@ -47328,16 +47369,16 @@ var init_metadata2 = __esm({
   "src/lib/catalogs/secundaria/metadata.json"() {
     metadata_default2 = {
       catalogId: "CNEB-SECUNDARIA",
-      version: "0.4.0-draft-pdf-full-extraction",
-      status: "extracted-from-draft-documento-de-trabajo-pending-ondec-and-rm649-audit",
+      version: "0.5.0-complete-with-religion-rm649",
+      status: "complete-31-of-31-pending-visual-audit-of-29-draft-competencies",
       operationalStatus: "ready",
       documentaryAuditStatus: "pending-visual-audit",
       generationEnabled: true,
       source: {
-        title: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp.)",
+        title: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp.) + R.M. N.\xB0 649-2016-MINEDU (259 pp.) para Educaci\xF3n Religiosa",
         pdfFile: "programa-nivel-secundaria-ebr__1__f654c79a.pdf",
         totalPages: 217,
-        normativeReference: "R.M. N.\xB0 649-2016-MINEDU (cotejo final pendiente contra PDF oficial escaneado de 259 pp.)",
+        normativeReference: "R.M. N.\xB0 649-2016-MINEDU (PDF oficial escaneado de 259 pp. utilizado para completar Educaci\xF3n Religiosa pp. 202\u2013213 y confirmar cuadro oficial p. 29; cotejo visual pendiente para las otras 29 competencias)",
         alternateOfficialScannedPdf: "programa-curricular-educacion-secundaria_3f4443dd.pdf",
         cycles: {
           VI: [
@@ -47389,21 +47430,23 @@ var init_metadata2 = __esm({
         areaCompetencies: 29,
         transversalCompetencies: 2,
         totalCompetencies: 31,
-        competenciesWithCapacities: 29,
-        totalCapacities: 106,
-        competenciesWithStandardVI: 29,
-        competenciesWithStandardVII: 29,
-        competenciesWithCycleStandards: 29,
-        totalCycleStandards: 58,
-        competenciesWithGradePerformances: 29,
-        totalGradePerformances: 724,
+        competenciesWithCapacities: 31,
+        totalCapacities: 110,
+        competenciesWithStandardVI: 31,
+        competenciesWithStandardVII: 31,
+        competenciesWithCycleStandards: 31,
+        totalCycleStandards: 62,
+        competenciesWithGradePerformances: 31,
+        totalGradePerformances: 769,
         totalSeparatedExamples: 16
       },
       notes: [
-        "Extracci\xF3n directa desde capa de texto digital del PDF adjunto (Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)): 10 \xE1reas + 2 competencias transversales completas (29/31 competencias, 106 capacidades, 58/62 est\xE1ndares VI/VII, 724 desempe\xF1os por grado 1.\xBA\u20135.\xBA, 16 ejemplos separados).",
-        'Educaci\xF3n Religiosa (p. 200) indica literalmente "EN PROCESO DE AJUSTE POR LA ONDEC" y la exoneraci\xF3n por Ley N.\xB0 29635; sus capacidades, est\xE1ndares y desempe\xF1os permanecen vac\xEDos/nulos sin inventar contenido.',
-        'isReady documental se mantiene honestamente en false (pending-visual-audit) porque la fuente digital adjunta es la versi\xF3n preliminar "Documento de trabajo" (217 pp., marca de agua vectorial) y Educaci\xF3n Religiosa carece de tablas en dicho PDF.',
-        'Erratas editoriales detectadas en el PDF Documento de trabajo y documentadas en cada archivo: p. 13 ("SEGUNDO GRADO 2"), pp. 19\u201320 y 27 ("construye su identidad"), p. 33 (vi\xF1eta vac\xEDa omitida), p. 102 ("ciclo V" en 2.\xBA), pp. 149/151/153/156/158/160/163/165/167 ("cantidad" en encabezados de otras competencias de Matem\xE1tica), p. 165 (est\xE1ndar VI pegado en cabecera VII de Datos \u2014 se tom\xF3 VII de p. 162), p. 179 ("PRIMARIA" en 2.\xBA de CyT), p. 204 ("Ciencias Sociales" en t\xEDtulo TIC), y pp. 207\u2013208 (vi\xF1etas de Ciencia copiadas por error en TIC \u2014 se conservaron las 4 capacidades oficiales de TIC de p. 205).',
+        'Verificaci\xF3n contra el cuadro oficial "VI. \xC1REAS CURRICULARES" (R.M. N.\xB0 649-2016-MINEDU, p. 29): confirma exactamente 11 \xE1reas curriculares y 31 competencias (29 competencias de \xE1rea + 2 competencias transversales). No existen competencias adicionales ausentes.',
+        "Educaci\xF3n Religiosa (2 competencias: CONSTRUYE_IDENTIDAD_PERSONA_HUMANA y ASUME_EXPERIENCIA_ENCUENTRO_DIOS) fue completada mediante transcripci\xF3n visual directa del PDF oficial escaneado y visado R.M. N.\xB0 649-2016-MINEDU (programa-curricular-educacion-secundaria_3f4443dd.pdf, 259 pp., secci\xF3n 6.11 elaborada por la ONDEC, pp. f\xEDsicas e impresas 202\u2013213): +4 capacidades, +4 est\xE1ndares (VI y VII), +45 desempe\xF1os (1.\xBA\u20135.\xBA grado).",
+        "Estado global de completitud: 31/31 competencias (110 capacidades, 62/62 est\xE1ndares VI/VII, 769 desempe\xF1os por grado 1.\xBA\u20135.\xBA, 16 ejemplos separados).",
+        'documentaryAuditStatus se mantiene en "pending-visual-audit" (isReady documental: false) porque las otras 29 competencias proceden del Documento de trabajo digital (217 pp.) y a\xFAn no han sido cotejadas visualmente p\xE1gina por p\xE1gina frente al PDF oficial escaneado R.M. N.\xB0 649-2016-MINEDU (259 pp.).',
+        'Diferencia de denominaci\xF3n observada en el cuadro oficial p. 29 de R.M. N.\xB0 649-2016-MINEDU frente al borrador de 217 pp.: DPCC registra "Convive y participa democr\xE1ticamente en la b\xFAsqueda del bien com\xFAn." (registrada como pendiente de cotejo visual junto con las dem\xE1s 28 competencias).',
+        'Erratas editoriales detectadas en el PDF Documento de trabajo (217 pp.) y documentadas en cada archivo: p. 13 ("SEGUNDO GRADO 2"), pp. 19\u201320 y 27 ("construye su identidad"), p. 33 (vi\xF1eta vac\xEDa omitida), p. 102 ("ciclo V" en 2.\xBA), pp. 149/151/153/156/158/160/163/165/167 ("cantidad" en encabezados de otras competencias de Matem\xE1tica), p. 165 (est\xE1ndar VI pegado en cabecera VII de Datos \u2014 se tom\xF3 VII de p. 162), p. 179 ("PRIMARIA" en 2.\xBA de CyT), p. 204 ("Ciencias Sociales" en t\xEDtulo TIC), y pp. 207\u2013208 (vi\xF1etas de Ciencia copiadas por error en TIC \u2014 se conservaron las 4 capacidades oficiales de TIC de p. 205).',
         'operationalStatus se mantiene en "ready" y generationEnabled en true con aislamiento estricto Ciclo VI/VII y sin fallback a Primaria ni Inicial.'
       ]
     };
@@ -47416,7 +47459,7 @@ var init_catalog2 = __esm({
   "src/lib/catalogs/secundaria/catalog.json"() {
     catalog_default2 = {
       catalogId: "CNEB-SECUNDARIA",
-      version: "0.4.0-draft-pdf-full-extraction",
+      version: "0.5.0-complete-with-religion-rm649",
       level: "Secundaria",
       grades: [
         {
@@ -47666,21 +47709,23 @@ var init_catalog2 = __esm({
         {
           id: "educacion-religiosa",
           name: "Educaci\xF3n Religiosa",
-          section: "2.11",
+          section: "6.11",
           competencyIds: [
             "CONSTRUYE_IDENTIDAD_PERSONA_HUMANA",
             "ASUME_EXPERIENCIA_ENCUENTRO_DIOS"
           ],
           sourceRef: {
-            document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
+            document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU, 2016 (R.M. N.\xB0 649-2016-MINEDU, 259 pp., programa-curricular-educacion-secundaria_3f4443dd.pdf)",
             pdfPages: [
-              200
+              202,
+              213
             ],
             printedPages: [
-              200
+              202,
+              213
             ]
           },
-          status: "pending-ondec-adjustment-in-source-pdf"
+          status: "visually-verified-from-official-rm649-pdf"
         }
       ],
       competencies: [
@@ -47771,7 +47816,7 @@ var init_catalog2 = __esm({
               note: "1 Entendemos metas \xE9ticas de vida como por ejemplo: ser justo, ser responsable, entre otros. | 2 Estas identidades son la familiar, cultural, religiosa, sexual, de g\xE9nero, \xE9tnica, pol\xEDtica, entre otras."
             },
             VII: {
-              description: "Construye su identidad al tomar conciencia de los aspectos que lo hacen \xFAnico, cuando se reconoce a s\xED mismo y valora sus identidades2sus logros y los cambios que se dan en su desarrollo. Se reconoce como parte de un mundo globalizado. Manifiesta sus emociones, sentimientos, logros e ideas distinguiendo el contexto y las personas, y comprendiendo sus causas y consecuencias. Asume una postura \xE9tica frente a una situaci\xF3n de conflicto moral, integrando en su argumentaci\xF3n principios \xE9ticos, los derechos fundamentales, la dignidad de todas las personas. Reflexiona sobre las consecuencias de sus decisiones. Se plantea comportamientos que incluyen elementos \xE9ticos de respeto a los derechos de los dem\xE1s y de b\xFAsqueda de justicia teniendo en cuenta la responsabilidad de cada quien por sus acciones. Se relaciona con los dem\xE1s bajo un marco de derechos, sin discriminar por g\xE9nero u orientaci\xF3n sexual y sin violencia. Desarrolla relaciones afectivas, de amistad o de pareja, basadas en la reciprocidad y el respeto. Identifica situaciones que vulneran los derechos sexuales y reproductivos y propone pautas para prevenirlas y protegerse frente a ellas.",
+              description: "Construye su identidad al tomar conciencia de los aspectos que lo hacen \xFAnico, cuando se reconoce a s\xED mismo y valora sus identidades, sus logros y los cambios que se dan en su desarrollo. Se reconoce como parte de un mundo globalizado. Manifiesta sus emociones, sentimientos, logros e ideas distinguiendo el contexto y las personas, y comprendiendo sus causas y consecuencias. Asume una postura \xE9tica frente a una situaci\xF3n de conflicto moral, integrando en su argumentaci\xF3n principios \xE9ticos, los derechos fundamentales, la dignidad de todas las personas. Reflexiona sobre las consecuencias de sus decisiones. Se plantea comportamientos que incluyen elementos \xE9ticos de respeto a los derechos de los dem\xE1s y de b\xFAsqueda de justicia teniendo en cuenta la responsabilidad de cada quien por sus acciones. Se relaciona con los dem\xE1s bajo un marco de derechos, sin discriminar por g\xE9nero u orientaci\xF3n sexual y sin violencia. Desarrolla relaciones afectivas, de amistad o de pareja, basadas en la reciprocidad y el respeto. Identifica situaciones que vulneran los derechos sexuales y reproductivos y propone pautas para prevenirlas y protegerse frente a ellas.",
               sourceRef: {
                 document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
                 pdfPages: [
@@ -53726,7 +53771,7 @@ var init_catalog2 = __esm({
           ],
           standardsByCycle: {
             VI: {
-              description: "Escribe diversos tipos de textos de forma reflexiva. Adec\xFAa su texto al destinatario, prop\xF3sito y el registro a partir de su experiencia previa y de fuentes de informaci\xF3n complementarias. Organiza y desarrolla l\xF3gicamente las ideas en torno a un tema, y las estructura en p\xE1rrafos y subt\xEDtulos de acuerdo a algunos g\xE9neros discursivos. Establece relaciones entre ideas a trav\xE9s del uso adecuado de varios tipos de conectores, referentes y emplea vocabulario variado. Utiliza recursos ortogr\xE1ficos y textuales para separar y aclarar expresiones e ideas, as\xED como diferenciar el significado de las palabras1 con la intenci\xF3n de darle claridad y sentido a su texto. Reflexiona y eval\xFAa de manera permanente la coherencia y cohesi\xF3n de las ideas en el texto que escribe, as\xED como el uso del lenguaje para argumentar, reforzar o sugerir sentidos y producir diversos efectos en el lector seg\xFAn la situaci\xF3n comunicativa.",
+              description: "Escribe diversos tipos de textos de forma reflexiva. Adec\xFAa su texto al destinatario, prop\xF3sito y el registro a partir de su experiencia previa y de fuentes de informaci\xF3n complementarias. Organiza y desarrolla l\xF3gicamente las ideas en torno a un tema, y las estructura en p\xE1rrafos y subt\xEDtulos de acuerdo a algunos g\xE9neros discursivos. Establece relaciones entre ideas a trav\xE9s del uso adecuado de varios tipos de conectores, referentes y emplea vocabulario variado. Utiliza recursos ortogr\xE1ficos y textuales para separar y aclarar expresiones e ideas, as\xED como diferenciar el significado de las palabras con la intenci\xF3n de darle claridad y sentido a su texto. Reflexiona y eval\xFAa de manera permanente la coherencia y cohesi\xF3n de las ideas en el texto que escribe, as\xED como el uso del lenguaje para argumentar, reforzar o sugerir sentidos y producir diversos efectos en el lector seg\xFAn la situaci\xF3n comunicativa.",
               sourceRef: {
                 document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
                 pdfPages: [
@@ -55508,7 +55553,7 @@ var init_catalog2 = __esm({
               },
               {
                 id: "ESCRIBE_DIVERSOS_TEXTOS_C2L_G4_03",
-                text: "Utiliza diferen tes recursos ortogr\xE1ficos y diversas expresiones formulaicas para que su texto sea claro.",
+                text: "Utiliza diferentes recursos ortogr\xE1ficos y diversas expresiones formulaicas para que su texto sea claro.",
                 sourceRef: {
                   document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
                   pdfPages: [
@@ -56198,7 +56243,7 @@ var init_catalog2 = __esm({
               },
               {
                 id: "SE_COMUNICA_ORALMENTE_INGLES_G5_06",
-                text: "Reflexiona sobre el texto oral que escucha en ingl\xE9s, opinando sobre el tema central, caracter\xEDsticas de personas, animales, objetos, lugares, secuencias temporales, prop\xF3sito comunicativo y relaciones de semejanza y diferencia, relaciones de causa-efecto y conclusiones, hechos, opiniones y posturas del emisor relacionando la informaci\xF3n con sus conocimi entos del tema.",
+                text: "Reflexiona sobre el texto oral que escucha en ingl\xE9s, opinando sobre el tema central, caracter\xEDsticas de personas, animales, objetos, lugares, secuencias temporales, prop\xF3sito comunicativo y relaciones de semejanza y diferencia, relaciones de causa-efecto y conclusiones, hechos, opiniones y posturas del emisor relacionando la informaci\xF3n con sus conocimientos del tema.",
                 sourceRef: {
                   document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
                   pdfPages: [
@@ -57599,7 +57644,7 @@ var init_catalog2 = __esm({
           ],
           standardsByCycle: {
             VI: {
-              description: "Resuelve problemas referidos a interpretar cambios constantes o regularidades entre magnitudes, valores o entre expresiones; traduci\xE9ndolas a patrones num\xE9ricos y gr\xE1ficos32, progresiones aritm\xE9ticas, ecuaciones e inecuaciones con una inc\xF3gnita, funciones lineales y af\xEDn, y relaciones de proporcionalidad directa e inversa. Comprueba si la expresi\xF3n alg\xE9brica usada expres\xF3 o reprodujo las condiciones del problema. Expresa su comprensi\xF3n de: la relaci\xF3n entre funci\xF3n lineal y proporcionalidad directa; las diferencias entre una ecuaci\xF3n e inecuaci\xF3n lineal y sus propiedades; la variable como un valor que cambia; el conjunto de valores que puede tomar un t\xE9rmino desconocido para verificar una inecuaci\xF3n; las usa para interpretar enunciados, expresiones algebraicas o textos diversos de contenido matem\xE1tico. Selecciona, emplea y combina recursos, estrategias, m\xE9todos gr\xE1ficos y procedimientos matem\xE1ticos para determinar el valor de t\xE9rminos desconocidos en una progresi\xF3n aritm\xE9tica, simplificar expresiones algebraicas y dar soluci\xF3n a ecuaciones e inecuaciones lineales, y evaluar funciones lineales. Plantea afirmaciones sobre propiedades de las progresiones aritm\xE9ticas, ecuaciones e inecuaciones as\xED como de una funci\xF3n lineal, lineal af\xEDn con base a sus experiencias, y las justifica mediante ejemplos y propiedades matem\xE1ticas; encuentra errores o vac\xEDos en las argumentaciones propias y las de otros y las corrige.",
+              description: "Resuelve problemas referidos a interpretar cambios constantes o regularidades entre magnitudes, valores o entre expresiones; traduci\xE9ndolas a patrones num\xE9ricos y gr\xE1ficos, progresiones aritm\xE9ticas, ecuaciones e inecuaciones con una inc\xF3gnita, funciones lineales y af\xEDn, y relaciones de proporcionalidad directa e inversa. Comprueba si la expresi\xF3n alg\xE9brica usada expres\xF3 o reprodujo las condiciones del problema. Expresa su comprensi\xF3n de: la relaci\xF3n entre funci\xF3n lineal y proporcionalidad directa; las diferencias entre una ecuaci\xF3n e inecuaci\xF3n lineal y sus propiedades; la variable como un valor que cambia; el conjunto de valores que puede tomar un t\xE9rmino desconocido para verificar una inecuaci\xF3n; las usa para interpretar enunciados, expresiones algebraicas o textos diversos de contenido matem\xE1tico. Selecciona, emplea y combina recursos, estrategias, m\xE9todos gr\xE1ficos y procedimientos matem\xE1ticos para determinar el valor de t\xE9rminos desconocidos en una progresi\xF3n aritm\xE9tica, simplificar expresiones algebraicas y dar soluci\xF3n a ecuaciones e inecuaciones lineales, y evaluar funciones lineales. Plantea afirmaciones sobre propiedades de las progresiones aritm\xE9ticas, ecuaciones e inecuaciones as\xED como de una funci\xF3n lineal, lineal af\xEDn con base a sus experiencias, y las justifica mediante ejemplos y propiedades matem\xE1ticas; encuentra errores o vac\xEDos en las argumentaciones propias y las de otros y las corrige.",
               sourceRef: {
                 document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
                 pdfPages: [
@@ -58690,7 +58735,7 @@ var init_catalog2 = __esm({
               },
               {
                 id: "RESUELVE_PROBLEMAS_DATOS_G1_03",
-                text: "Selecciona y emplea procedimientos para recopilar datos de variables (cualitativas o cuantitativas discretas) pertinentes al estudio en una poblaci\xF3n, mediante encuestas; y las organiza en tablas con el prop\xF3sito de producir informa ci\xF3n.",
+                text: "Selecciona y emplea procedimientos para recopilar datos de variables (cualitativas o cuantitativas discretas) pertinentes al estudio en una poblaci\xF3n, mediante encuestas; y las organiza en tablas con el prop\xF3sito de producir informaci\xF3n.",
                 sourceRef: {
                   document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
                   pdfPages: [
@@ -61351,29 +61396,470 @@ var init_catalog2 = __esm({
             4,
             5
           ],
-          capacities: [],
+          capacities: [
+            {
+              id: "CONSTRUYE_IDENTIDAD_PERSONA_HUMANA_CAP_01",
+              name: "Conoce a Dios y asume su identidad religiosa y espiritual como persona digna, libre y trascendente",
+              description: "El estudiante comprende las distintas manifestaciones de Dios en su vida a partir del encuentro con \xC9l, basado en la tradici\xF3n cristiana, para construir un plan de vida significativo y pleno.",
+              sourceRef: {
+                document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU, 2016 (R.M. N.\xB0 649-2016-MINEDU, 259 pp., programa-curricular-educacion-secundaria_3f4443dd.pdf)",
+                pdfPages: [
+                  204
+                ],
+                printedPages: [
+                  204
+                ]
+              }
+            },
+            {
+              id: "CONSTRUYE_IDENTIDAD_PERSONA_HUMANA_CAP_02",
+              name: "Cultiva y valora las manifestaciones religiosas de su entorno argumentando su fe de manera comprensible y respetuosa",
+              description: "El estudiante conoce, valora y celebra su fe participando de las diferentes manifestaciones religiosas presentes en su comunidad. Asimismo, difunde el patrimonio religioso y cultural dando razones de su fe, y respetando las diversas creencias y expresiones religiosas de los dem\xE1s.",
+              sourceRef: {
+                document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU, 2016 (R.M. N.\xB0 649-2016-MINEDU, 259 pp., programa-curricular-educacion-secundaria_3f4443dd.pdf)",
+                pdfPages: [
+                  204
+                ],
+                printedPages: [
+                  204
+                ]
+              }
+            }
+          ],
           standardsByCycle: {
-            VI: null,
-            VII: null
+            VI: {
+              description: "Argumenta la presencia de Dios en la creaci\xF3n y su manifestaci\xF3n en el Plan de Salvaci\xF3n descritos en la Biblia, como alguien cercano al ser humano, que lo busca, interpela y acoge. Comprende el cumplimiento de la promesa de salvaci\xF3n y la plenitud de la revelaci\xF3n desde las ense\xF1anzas del Evangelio. Propone acciones que favorecen el respeto por la vida humana y la pr\xE1ctica del bien com\xFAn en la sociedad. Participa en las diferentes manifestaciones de fe propias de su comunidad en di\xE1logo con otras creencias religiosas. Demuestra sensibilidad ante las necesidades del pr\xF3jimo desde las ense\xF1anzas del Evangelio y de la Iglesia.",
+              sourceRef: {
+                document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU, 2016 (R.M. N.\xB0 649-2016-MINEDU, 259 pp., programa-curricular-educacion-secundaria_3f4443dd.pdf)",
+                pdfPages: [
+                  205
+                ],
+                printedPages: [
+                  205
+                ]
+              },
+              verificationStatus: "visually-verified-from-official-rm649-pdf"
+            },
+            VII: {
+              description: "Fundamenta la presencia de Dios en la creaci\xF3n, en el Plan de Salvaci\xF3n y en la vida de la Iglesia. Asume a Jesucristo como Redentor y modelo de hombre que le ense\xF1a a vivir bajo la acci\xF3n del Esp\xEDritu Santo, participando en la misi\xF3n evangelizadora en coherencia con su creencia religiosa. Argumenta su fe en di\xE1logo cr\xEDtico con la cultura, la ciencia, otras manifestaciones religiosas y espirituales. Propone alternativas de soluci\xF3n a problemas y necesidades de su comunidad, del pa\xEDs y del mundo, que expresen los valores propios de su tradici\xF3n cristiana y cat\xF3lica, el bien com\xFAn, la promoci\xF3n de la dignidad de la persona y el respeto a la vida humana. Interioriza el mensaje de Jesucristo y las ense\xF1anzas de la Iglesia para actuar en coherencia con su fe.",
+              sourceRef: {
+                document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU, 2016 (R.M. N.\xB0 649-2016-MINEDU, 259 pp., programa-curricular-educacion-secundaria_3f4443dd.pdf)",
+                pdfPages: [
+                  205
+                ],
+                printedPages: [
+                  205
+                ]
+              },
+              verificationStatus: "visually-verified-from-official-rm649-pdf"
+            }
           },
           performancesByGrade: {
-            "1": null,
-            "2": null,
-            "3": null,
-            "4": null,
-            "5": null
-          },
-          sourceRef: {
-            document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
-            pdfPages: [
-              200
+            "1": [
+              {
+                id: "CONSTRUYE_IDENTIDAD_PERSONA_HUMANA_G1_01",
+                text: "Explica que Dios se revela en la Historia de la Salvaci\xF3n descrita en la Biblia comprendiendo que la dignidad de la persona humana reside en el conocimiento y amor a Dios, a s\xED mismo, a los dem\xE1s y a la naturaleza.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU, 2016 (R.M. N.\xB0 649-2016-MINEDU, 259 pp., programa-curricular-educacion-secundaria_3f4443dd.pdf)",
+                  pdfPages: [
+                    206
+                  ],
+                  printedPages: [
+                    206
+                  ]
+                },
+                pdfPage: 206,
+                printedPage: 206
+              },
+              {
+                id: "CONSTRUYE_IDENTIDAD_PERSONA_HUMANA_G1_02",
+                text: "Analiza en las ense\xF1anzas de Jesucristo el cumplimiento de la promesa de salvaci\xF3n y la plenitud de la revelaci\xF3n.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU, 2016 (R.M. N.\xB0 649-2016-MINEDU, 259 pp., programa-curricular-educacion-secundaria_3f4443dd.pdf)",
+                  pdfPages: [
+                    206
+                  ],
+                  printedPages: [
+                    206
+                  ]
+                },
+                pdfPage: 206,
+                printedPage: 206
+              },
+              {
+                id: "CONSTRUYE_IDENTIDAD_PERSONA_HUMANA_G1_03",
+                text: "Promueve la pr\xE1ctica de acciones que fomentan el respeto por la vida humana y el bien com\xFAn.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU, 2016 (R.M. N.\xB0 649-2016-MINEDU, 259 pp., programa-curricular-educacion-secundaria_3f4443dd.pdf)",
+                  pdfPages: [
+                    206
+                  ],
+                  printedPages: [
+                    206
+                  ]
+                },
+                pdfPage: 206,
+                printedPage: 206
+              },
+              {
+                id: "CONSTRUYE_IDENTIDAD_PERSONA_HUMANA_G1_04",
+                text: "Acoge expresiones de fe propias de su identidad cristiana y cat\xF3lica presentes en su comunidad y respetando las diversas creencias religiosas.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU, 2016 (R.M. N.\xB0 649-2016-MINEDU, 259 pp., programa-curricular-educacion-secundaria_3f4443dd.pdf)",
+                  pdfPages: [
+                    206
+                  ],
+                  printedPages: [
+                    206
+                  ]
+                },
+                pdfPage: 206,
+                printedPage: 206
+              },
+              {
+                id: "CONSTRUYE_IDENTIDAD_PERSONA_HUMANA_G1_05",
+                text: "Toma conciencia de las necesidades del pr\xF3jimo para actuar de acuerdo con las ense\xF1anzas del Evangelio y de la Iglesia.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU, 2016 (R.M. N.\xB0 649-2016-MINEDU, 259 pp., programa-curricular-educacion-secundaria_3f4443dd.pdf)",
+                  pdfPages: [
+                    206
+                  ],
+                  printedPages: [
+                    206
+                  ]
+                },
+                pdfPage: 206,
+                printedPage: 206
+              }
             ],
-            printedPages: [
-              200
+            "2": [
+              {
+                id: "CONSTRUYE_IDENTIDAD_PERSONA_HUMANA_G2_01",
+                text: "Argumenta que Dios se revela en la Historia de la Salvaci\xF3n descrita en la Biblia y en su historia personal comprendiendo que la dignidad de la persona humana reside en el conocimiento y amor a Dios, a s\xED mismo, a los dem\xE1s y a la naturaleza.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU, 2016 (R.M. N.\xB0 649-2016-MINEDU, 259 pp., programa-curricular-educacion-secundaria_3f4443dd.pdf)",
+                  pdfPages: [
+                    206
+                  ],
+                  printedPages: [
+                    206
+                  ]
+                },
+                pdfPage: 206,
+                printedPage: 206
+              },
+              {
+                id: "CONSTRUYE_IDENTIDAD_PERSONA_HUMANA_G2_02",
+                text: "Comprende que Jesucristo es la plenitud de la revelaci\xF3n y el cumplimiento de las promesas de salvaci\xF3n, a la luz del Evangelio.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU, 2016 (R.M. N.\xB0 649-2016-MINEDU, 259 pp., programa-curricular-educacion-secundaria_3f4443dd.pdf)",
+                  pdfPages: [
+                    206
+                  ],
+                  printedPages: [
+                    206
+                  ]
+                },
+                pdfPage: 206,
+                printedPage: 206
+              },
+              {
+                id: "CONSTRUYE_IDENTIDAD_PERSONA_HUMANA_G2_03",
+                text: "Propone alternativas de soluci\xF3n a los diferentes problemas y necesidades que afectan la vida y el bien com\xFAn.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU, 2016 (R.M. N.\xB0 649-2016-MINEDU, 259 pp., programa-curricular-educacion-secundaria_3f4443dd.pdf)",
+                  pdfPages: [
+                    206
+                  ],
+                  printedPages: [
+                    206
+                  ]
+                },
+                pdfPage: 206,
+                printedPage: 206
+              },
+              {
+                id: "CONSTRUYE_IDENTIDAD_PERSONA_HUMANA_G2_04",
+                text: "Expresa su fe participando en las celebraciones propias de su comunidad con una actitud de di\xE1logo y respeto mutuo entre las diversas creencias religiosas.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU, 2016 (R.M. N.\xB0 649-2016-MINEDU, 259 pp., programa-curricular-educacion-secundaria_3f4443dd.pdf)",
+                  pdfPages: [
+                    206
+                  ],
+                  printedPages: [
+                    206
+                  ]
+                },
+                pdfPage: 206,
+                printedPage: 206
+              },
+              {
+                id: "CONSTRUYE_IDENTIDAD_PERSONA_HUMANA_G2_05",
+                text: "Act\xFAa de acuerdo con las ense\xF1anzas del Evangelio y de la Iglesia ante las necesidades del pr\xF3jimo y de su entorno.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU, 2016 (R.M. N.\xB0 649-2016-MINEDU, 259 pp., programa-curricular-educacion-secundaria_3f4443dd.pdf)",
+                  pdfPages: [
+                    206
+                  ],
+                  printedPages: [
+                    206
+                  ]
+                },
+                pdfPage: 206,
+                printedPage: 206
+              }
+            ],
+            "3": [
+              {
+                id: "CONSTRUYE_IDENTIDAD_PERSONA_HUMANA_G3_01",
+                text: "Analiza la intervenci\xF3n de Dios en el Plan de Salvaci\xF3n y en la historia de la Iglesia y su presencia en la creaci\xF3n con lo cual encuentra sentido a su vida y a la de la humanidad.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU, 2016 (R.M. N.\xB0 649-2016-MINEDU, 259 pp., programa-curricular-educacion-secundaria_3f4443dd.pdf)",
+                  pdfPages: [
+                    207
+                  ],
+                  printedPages: [
+                    207
+                  ]
+                },
+                pdfPage: 207,
+                printedPage: 207
+              },
+              {
+                id: "CONSTRUYE_IDENTIDAD_PERSONA_HUMANA_G3_02",
+                text: "Reflexiona sobre el mensaje de Jesucristo y las ense\xF1anzas de la Iglesia para un cambio de vida personal.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU, 2016 (R.M. N.\xB0 649-2016-MINEDU, 259 pp., programa-curricular-educacion-secundaria_3f4443dd.pdf)",
+                  pdfPages: [
+                    207
+                  ],
+                  printedPages: [
+                    207
+                  ]
+                },
+                pdfPage: 207,
+                printedPage: 207
+              },
+              {
+                id: "CONSTRUYE_IDENTIDAD_PERSONA_HUMANA_G3_03",
+                text: "Acepta a Jesucristo como Redentor y modelo de hombre para vivir coherentemente con los principios cristianos.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU, 2016 (R.M. N.\xB0 649-2016-MINEDU, 259 pp., programa-curricular-educacion-secundaria_3f4443dd.pdf)",
+                  pdfPages: [
+                    207
+                  ],
+                  printedPages: [
+                    207
+                  ]
+                },
+                pdfPage: 207,
+                printedPage: 207
+              },
+              {
+                id: "CONSTRUYE_IDENTIDAD_PERSONA_HUMANA_G3_04",
+                text: "Da razones de su fe con gestos y acciones que demuestran una convivencia cr\xEDtica con la cultura, la ciencia y otras manifestaciones religiosas y espirituales.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU, 2016 (R.M. N.\xB0 649-2016-MINEDU, 259 pp., programa-curricular-educacion-secundaria_3f4443dd.pdf)",
+                  pdfPages: [
+                    207
+                  ],
+                  printedPages: [
+                    207
+                  ]
+                },
+                pdfPage: 207,
+                printedPage: 207
+              },
+              {
+                id: "CONSTRUYE_IDENTIDAD_PERSONA_HUMANA_G3_05",
+                text: "Analiza la realidad de su entorno a la luz del mensaje del Evangelio que lo lleve a plantear alternativas de cambio coherentes con los valores propios de la tradici\xF3n religiosa.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU, 2016 (R.M. N.\xB0 649-2016-MINEDU, 259 pp., programa-curricular-educacion-secundaria_3f4443dd.pdf)",
+                  pdfPages: [
+                    207
+                  ],
+                  printedPages: [
+                    207
+                  ]
+                },
+                pdfPage: 207,
+                printedPage: 207
+              }
+            ],
+            "4": [
+              {
+                id: "CONSTRUYE_IDENTIDAD_PERSONA_HUMANA_G4_01",
+                text: "Argumenta la acci\xF3n de Dios en la historia y en la vida de la Iglesia y de la humanidad confrontando hechos y acontecimientos presentes en su entorno que permitan su participaci\xF3n en la misi\xF3n de la Iglesia.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU, 2016 (R.M. N.\xB0 649-2016-MINEDU, 259 pp., programa-curricular-educacion-secundaria_3f4443dd.pdf)",
+                  pdfPages: [
+                    207
+                  ],
+                  printedPages: [
+                    207
+                  ]
+                },
+                pdfPage: 207,
+                printedPage: 207
+              },
+              {
+                id: "CONSTRUYE_IDENTIDAD_PERSONA_HUMANA_G4_02",
+                text: "Confronta el mensaje de Jesucristo y las ense\xF1anzas de la Iglesia con sus vivencias personales y comunitarias demostrando una actitud de permanente conversi\xF3n.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU, 2016 (R.M. N.\xB0 649-2016-MINEDU, 259 pp., programa-curricular-educacion-secundaria_3f4443dd.pdf)",
+                  pdfPages: [
+                    207
+                  ],
+                  printedPages: [
+                    207
+                  ]
+                },
+                pdfPage: 207,
+                printedPage: 207
+              },
+              {
+                id: "CONSTRUYE_IDENTIDAD_PERSONA_HUMANA_G4_03",
+                text: "Acoge a Jesucristo como Redentor y modelo de hombre que ense\xF1a a vivir bajo la acci\xF3n del Esp\xEDritu Santo, para expresar en su vida diaria los principios y las ense\xF1anzas de la Iglesia.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU, 2016 (R.M. N.\xB0 649-2016-MINEDU, 259 pp., programa-curricular-educacion-secundaria_3f4443dd.pdf)",
+                  pdfPages: [
+                    207
+                  ],
+                  printedPages: [
+                    207
+                  ]
+                },
+                pdfPage: 207,
+                printedPage: 207
+              },
+              {
+                id: "CONSTRUYE_IDENTIDAD_PERSONA_HUMANA_G4_04",
+                text: "Explica, con argumentos coherentes, su fe en relaci\xF3n arm\xF3nica entre cultura y ciencia, y valorando las diversas manifestaciones religiosas m\xE1s cercanas a su entorno.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU, 2016 (R.M. N.\xB0 649-2016-MINEDU, 259 pp., programa-curricular-educacion-secundaria_3f4443dd.pdf)",
+                  pdfPages: [
+                    207
+                  ],
+                  printedPages: [
+                    207
+                  ]
+                },
+                pdfPage: 207,
+                printedPage: 207
+              },
+              {
+                id: "CONSTRUYE_IDENTIDAD_PERSONA_HUMANA_G4_05",
+                text: "Interpreta la realidad de su entorno local y nacional a la luz del mensaje del Evangelio y la Tradici\xF3n de la Iglesia.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU, 2016 (R.M. N.\xB0 649-2016-MINEDU, 259 pp., programa-curricular-educacion-secundaria_3f4443dd.pdf)",
+                  pdfPages: [
+                    207
+                  ],
+                  printedPages: [
+                    207
+                  ]
+                },
+                pdfPage: 207,
+                printedPage: 207
+              }
+            ],
+            "5": [
+              {
+                id: "CONSTRUYE_IDENTIDAD_PERSONA_HUMANA_G5_01",
+                text: "Fundamenta la presencia de Dios en la historia y vida de la Iglesia y de la humanidad para actuar con responsabilidad frente a todo lo creado.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU, 2016 (R.M. N.\xB0 649-2016-MINEDU, 259 pp., programa-curricular-educacion-secundaria_3f4443dd.pdf)",
+                  pdfPages: [
+                    208
+                  ],
+                  printedPages: [
+                    208
+                  ]
+                },
+                pdfPage: 208,
+                printedPage: 208
+              },
+              {
+                id: "CONSTRUYE_IDENTIDAD_PERSONA_HUMANA_G5_02",
+                text: "Interioriza el mensaje de Jesucristo y las ense\xF1anzas de la Iglesia con sus vivencias personales y comunitarias, actuando en coherencia con su fe.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU, 2016 (R.M. N.\xB0 649-2016-MINEDU, 259 pp., programa-curricular-educacion-secundaria_3f4443dd.pdf)",
+                  pdfPages: [
+                    208
+                  ],
+                  printedPages: [
+                    208
+                  ]
+                },
+                pdfPage: 208,
+                printedPage: 208
+              },
+              {
+                id: "CONSTRUYE_IDENTIDAD_PERSONA_HUMANA_G5_03",
+                text: "Asume en su vida a Jesucristo como Redentor y modelo de hombre que ense\xF1a a vivir bajo la acci\xF3n del Esp\xEDritu Santo en la misi\xF3n evangelizadora.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU, 2016 (R.M. N.\xB0 649-2016-MINEDU, 259 pp., programa-curricular-educacion-secundaria_3f4443dd.pdf)",
+                  pdfPages: [
+                    208
+                  ],
+                  printedPages: [
+                    208
+                  ]
+                },
+                pdfPage: 208,
+                printedPage: 208
+              },
+              {
+                id: "CONSTRUYE_IDENTIDAD_PERSONA_HUMANA_G5_04",
+                text: "Demuestra con convicci\xF3n su fe en di\xE1logo cr\xEDtico entre cultura y ciencia frente a otras manifestaciones religiosas y espirituales.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU, 2016 (R.M. N.\xB0 649-2016-MINEDU, 259 pp., programa-curricular-educacion-secundaria_3f4443dd.pdf)",
+                  pdfPages: [
+                    208
+                  ],
+                  printedPages: [
+                    208
+                  ]
+                },
+                pdfPage: 208,
+                printedPage: 208
+              },
+              {
+                id: "CONSTRUYE_IDENTIDAD_PERSONA_HUMANA_G5_05",
+                text: "Propone alternativas de soluci\xF3n a los problemas locales, nacionales y mundiales a la luz del mensaje del Evangelio y la Tradici\xF3n de la Iglesia.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU, 2016 (R.M. N.\xB0 649-2016-MINEDU, 259 pp., programa-curricular-educacion-secundaria_3f4443dd.pdf)",
+                  pdfPages: [
+                    208
+                  ],
+                  printedPages: [
+                    208
+                  ]
+                },
+                pdfPage: 208,
+                printedPage: 208
+              }
             ]
           },
-          verificationStatus: "pending-ondec-adjustment-no-tables-in-source-pdf",
-          extractionNotes: 'En p. 200 del Documento de trabajo adjunto el \xE1rea indica literalmente "EN PROCESO DE AJUSTE POR LA ONDEC" y cita la Ley N.\xB0 29635 de Libertad Religiosa sobre exoneraci\xF3n. No se incluyen capacidades, est\xE1ndares ni desempe\xF1os; no se invent\xF3 contenido.'
+          sourceRef: {
+            document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU, 2016 (R.M. N.\xB0 649-2016-MINEDU, 259 pp., programa-curricular-educacion-secundaria_3f4443dd.pdf)",
+            pdfPages: [
+              204,
+              205,
+              206,
+              207,
+              208
+            ],
+            printedPages: [
+              204,
+              205,
+              206,
+              207,
+              208
+            ]
+          },
+          verificationStatus: "visually-verified-from-official-rm649-pdf",
+          extractionNotes: 'Transcrito visualmente del PDF oficial escaneado y visado R.M. N.\xB0 649-2016-MINEDU (programa-curricular-educacion-secundaria_3f4443dd.pdf, 259 pp., secci\xF3n 6.11 elaborada por la ONDEC, pp. 202\u2013208). Observaciones editoriales del impreso: en p. 208 el 5.\xBA desempe\xF1o de 5.\xBA grado aparece impreso sin vi\xF1eta; en p. 206 (2.\xBA grado, \xEDtem 5) aparece "de la iglesia" en min\xFAscula y se normaliz\xF3 a "de la Iglesia" por coherencia ortogr\xE1fica con el resto de la secci\xF3n; en la tabla de desempe\xF1os pp. 206\u2013208 el p\xE1rrafo introductorio incluye "m\xE1s cercanas".'
         },
         {
           id: "ASUME_EXPERIENCIA_ENCUENTRO_DIOS",
@@ -61388,29 +61874,395 @@ var init_catalog2 = __esm({
             4,
             5
           ],
-          capacities: [],
+          capacities: [
+            {
+              id: "ASUME_EXPERIENCIA_ENCUENTRO_DIOS_CAP_01",
+              name: "Transforma su entorno desde el encuentro personal y comunitario con Dios y desde la fe que profesa",
+              description: "El estudiante expresa su fe de manera espont\xE1nea y con gratuidad en la construcci\xF3n de una sociedad justa, solidaria y fraterna, a partir de su proyecto de vida integrador y significativo que favorezca la vida arm\xF3nica con los dem\xE1s desde los valores del Evangelio.",
+              sourceRef: {
+                document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU, 2016 (R.M. N.\xB0 649-2016-MINEDU, 259 pp., programa-curricular-educacion-secundaria_3f4443dd.pdf)",
+                pdfPages: [
+                  209
+                ],
+                printedPages: [
+                  209
+                ]
+              }
+            },
+            {
+              id: "ASUME_EXPERIENCIA_ENCUENTRO_DIOS_CAP_02",
+              name: "Act\xFAa coherentemente en raz\xF3n de su fe seg\xFAn los principios de su conciencia moral en situaciones concretas de la vida",
+              description: "El estudiante act\xFAa seg\xFAn los principios de la conciencia \xE9tica y moral cristiana en situaciones concretas de la convivencia humana. Toman decisiones razonables en coherencia con los principios evang\xE9licos.",
+              sourceRef: {
+                document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU, 2016 (R.M. N.\xB0 649-2016-MINEDU, 259 pp., programa-curricular-educacion-secundaria_3f4443dd.pdf)",
+                pdfPages: [
+                  209
+                ],
+                printedPages: [
+                  209
+                ]
+              }
+            }
+          ],
           standardsByCycle: {
-            VI: null,
-            VII: null
+            VI: {
+              description: "Expresa coherencia entre lo que cree, dice y hace en su proyecto de vida personal, a la luz del mensaje b\xEDblico. Comprende su dimensi\xF3n espiritual y religiosa que le permita cooperar en la transformaci\xF3n de s\xED mismo y de su entorno a la luz del Evangelio. Reflexiona el encuentro personal y comunitario con Dios en diversos contextos, con acciones orientadas a la construcci\xF3n de una comunidad de fe guiada por las ense\xF1anzas de Jesucristo. Asume las ense\xF1anzas de Jesucristo y de la Iglesia desempe\xF1ando su rol protag\xF3nico en la transformaci\xF3n de la sociedad.",
+              sourceRef: {
+                document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU, 2016 (R.M. N.\xB0 649-2016-MINEDU, 259 pp., programa-curricular-educacion-secundaria_3f4443dd.pdf)",
+                pdfPages: [
+                  210
+                ],
+                printedPages: [
+                  210
+                ]
+              },
+              verificationStatus: "visually-verified-from-official-rm649-pdf"
+            },
+            VII: {
+              description: "Demuestra coherencia entre lo que cree, dice y hace en su proyecto de vida personal, a la luz del mensaje b\xEDblico y los documentos del Magisterio de la Iglesia. Vivencia su dimensi\xF3n religiosa, espiritual y trascendente, que le permita cooperar en la transformaci\xF3n de s\xED mismo y de su entorno a la luz del Evangelio buscando soluciones a los desaf\xEDos actuales. Promueve el encuentro personal y comunitario con Dios en diversos contextos desde un discernimiento espiritual, con acciones orientadas a la construcci\xF3n de una comunidad de fe guiada por las ense\xF1anzas de Jesucristo y de la Iglesia. Asume su rol protag\xF3nico en la transformaci\xF3n de la sociedad a partir de las ense\xF1anzas de Jesucristo en un marco \xE9tico y moral cristiano.",
+              sourceRef: {
+                document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU, 2016 (R.M. N.\xB0 649-2016-MINEDU, 259 pp., programa-curricular-educacion-secundaria_3f4443dd.pdf)",
+                pdfPages: [
+                  210
+                ],
+                printedPages: [
+                  210
+                ]
+              },
+              verificationStatus: "visually-verified-from-official-rm649-pdf"
+            }
           },
           performancesByGrade: {
-            "1": null,
-            "2": null,
-            "3": null,
-            "4": null,
-            "5": null
-          },
-          sourceRef: {
-            document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU (Documento de trabajo, 217 pp., programa-nivel-secundaria-ebr__1__f654c79a.pdf)",
-            pdfPages: [
-              200
+            "1": [
+              {
+                id: "ASUME_EXPERIENCIA_ENCUENTRO_DIOS_G1_01",
+                text: "Plantea un proyecto de vida personal y comunitario de acuerdo al plan de Dios.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU, 2016 (R.M. N.\xB0 649-2016-MINEDU, 259 pp., programa-curricular-educacion-secundaria_3f4443dd.pdf)",
+                  pdfPages: [
+                    211
+                  ],
+                  printedPages: [
+                    211
+                  ]
+                },
+                pdfPage: 211,
+                printedPage: 211
+              },
+              {
+                id: "ASUME_EXPERIENCIA_ENCUENTRO_DIOS_G1_02",
+                text: "Reconoce su dimensi\xF3n espiritual y religiosa que le permita cooperar en la transformaci\xF3n personal, de su familia y de su escuela a la luz del Evangelio.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU, 2016 (R.M. N.\xB0 649-2016-MINEDU, 259 pp., programa-curricular-educacion-secundaria_3f4443dd.pdf)",
+                  pdfPages: [
+                    211
+                  ],
+                  printedPages: [
+                    211
+                  ]
+                },
+                pdfPage: 211,
+                printedPage: 211
+              },
+              {
+                id: "ASUME_EXPERIENCIA_ENCUENTRO_DIOS_G1_03",
+                text: "Cultiva el encuentro personal y comunitario con Dios valorando momentos de oraci\xF3n y celebraciones propias de su Iglesia y comunidad de fe.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU, 2016 (R.M. N.\xB0 649-2016-MINEDU, 259 pp., programa-curricular-educacion-secundaria_3f4443dd.pdf)",
+                  pdfPages: [
+                    211
+                  ],
+                  printedPages: [
+                    211
+                  ]
+                },
+                pdfPage: 211,
+                printedPage: 211
+              },
+              {
+                id: "ASUME_EXPERIENCIA_ENCUENTRO_DIOS_G1_04",
+                text: "Act\xFAa de manera coherente con la fe seg\xFAn las ense\xF1anzas de Jesucristo para la transformaci\xF3n de la sociedad.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU, 2016 (R.M. N.\xB0 649-2016-MINEDU, 259 pp., programa-curricular-educacion-secundaria_3f4443dd.pdf)",
+                  pdfPages: [
+                    211
+                  ],
+                  printedPages: [
+                    211
+                  ]
+                },
+                pdfPage: 211,
+                printedPage: 211
+              }
             ],
-            printedPages: [
-              200
+            "2": [
+              {
+                id: "ASUME_EXPERIENCIA_ENCUENTRO_DIOS_G2_01",
+                text: "Expresa en su proyecto de vida personal y comunitaria coherencia entre lo que cree, dice y hace a la luz del mensaje b\xEDblico.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU, 2016 (R.M. N.\xB0 649-2016-MINEDU, 259 pp., programa-curricular-educacion-secundaria_3f4443dd.pdf)",
+                  pdfPages: [
+                    211
+                  ],
+                  printedPages: [
+                    211
+                  ]
+                },
+                pdfPage: 211,
+                printedPage: 211
+              },
+              {
+                id: "ASUME_EXPERIENCIA_ENCUENTRO_DIOS_G2_02",
+                text: "Comprende su dimensi\xF3n espiritual y religiosa que le permita cooperar en la transformaci\xF3n personal, de su familia, de su escuela y de su comunidad a la luz del Evangelio.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU, 2016 (R.M. N.\xB0 649-2016-MINEDU, 259 pp., programa-curricular-educacion-secundaria_3f4443dd.pdf)",
+                  pdfPages: [
+                    211
+                  ],
+                  printedPages: [
+                    211
+                  ]
+                },
+                pdfPage: 211,
+                printedPage: 211
+              },
+              {
+                id: "ASUME_EXPERIENCIA_ENCUENTRO_DIOS_G2_03",
+                text: "Interioriza el encuentro personal y comunitario con Dios valorando momentos de silencio, oraci\xF3n y celebraciones propias de su Iglesia y comunidad de fe.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU, 2016 (R.M. N.\xB0 649-2016-MINEDU, 259 pp., programa-curricular-educacion-secundaria_3f4443dd.pdf)",
+                  pdfPages: [
+                    211
+                  ],
+                  printedPages: [
+                    211
+                  ]
+                },
+                pdfPage: 211,
+                printedPage: 211
+              },
+              {
+                id: "ASUME_EXPERIENCIA_ENCUENTRO_DIOS_G2_04",
+                text: "Asume su rol protag\xF3nico en la transformaci\xF3n de la sociedad seg\xFAn las ense\xF1anzas de Jesucristo y de la Iglesia.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU, 2016 (R.M. N.\xB0 649-2016-MINEDU, 259 pp., programa-curricular-educacion-secundaria_3f4443dd.pdf)",
+                  pdfPages: [
+                    211
+                  ],
+                  printedPages: [
+                    211
+                  ]
+                },
+                pdfPage: 211,
+                printedPage: 211
+              }
+            ],
+            "3": [
+              {
+                id: "ASUME_EXPERIENCIA_ENCUENTRO_DIOS_G3_01",
+                text: "Expresa en su proyecto de vida personal coherencia entre lo que cree, dice y hace a la luz del mensaje b\xEDblico y los documentos del Magisterio de la Iglesia.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU, 2016 (R.M. N.\xB0 649-2016-MINEDU, 259 pp., programa-curricular-educacion-secundaria_3f4443dd.pdf)",
+                  pdfPages: [
+                    212
+                  ],
+                  printedPages: [
+                    212
+                  ]
+                },
+                pdfPage: 212,
+                printedPage: 212
+              },
+              {
+                id: "ASUME_EXPERIENCIA_ENCUENTRO_DIOS_G3_02",
+                text: "Cultiva su dimensi\xF3n religiosa, espiritual y trascendente que le permita cooperar en la transformaci\xF3n de s\xED mismo y de su entorno a la luz del Evangelio.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU, 2016 (R.M. N.\xB0 649-2016-MINEDU, 259 pp., programa-curricular-educacion-secundaria_3f4443dd.pdf)",
+                  pdfPages: [
+                    212
+                  ],
+                  printedPages: [
+                    212
+                  ]
+                },
+                pdfPage: 212,
+                printedPage: 212
+              },
+              {
+                id: "ASUME_EXPERIENCIA_ENCUENTRO_DIOS_G3_03",
+                text: "Discierne los acontecimientos de la vida desde el encuentro personal con Dios en su familia y en su escuela, con acciones orientadas a la construcci\xF3n de una comunidad de fe, inspirada en Jesucristo.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU, 2016 (R.M. N.\xB0 649-2016-MINEDU, 259 pp., programa-curricular-educacion-secundaria_3f4443dd.pdf)",
+                  pdfPages: [
+                    212
+                  ],
+                  printedPages: [
+                    212
+                  ]
+                },
+                pdfPage: 212,
+                printedPage: 212
+              },
+              {
+                id: "ASUME_EXPERIENCIA_ENCUENTRO_DIOS_G3_04",
+                text: "Acepta su rol en la transformaci\xF3n de la sociedad a partir de las ense\xF1anzas de Jesucristo.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU, 2016 (R.M. N.\xB0 649-2016-MINEDU, 259 pp., programa-curricular-educacion-secundaria_3f4443dd.pdf)",
+                  pdfPages: [
+                    212
+                  ],
+                  printedPages: [
+                    212
+                  ]
+                },
+                pdfPage: 212,
+                printedPage: 212
+              }
+            ],
+            "4": [
+              {
+                id: "ASUME_EXPERIENCIA_ENCUENTRO_DIOS_G4_01",
+                text: "Expresa en su proyecto de vida personal y comunitario coherencia entre lo que cree, dice y hace, contrast\xE1ndolo con la realidad a la luz del mensaje b\xEDblico y los documentos del Magisterio de la Iglesia.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU, 2016 (R.M. N.\xB0 649-2016-MINEDU, 259 pp., programa-curricular-educacion-secundaria_3f4443dd.pdf)",
+                  pdfPages: [
+                    212
+                  ],
+                  printedPages: [
+                    212
+                  ]
+                },
+                pdfPage: 212,
+                printedPage: 212
+              },
+              {
+                id: "ASUME_EXPERIENCIA_ENCUENTRO_DIOS_G4_02",
+                text: "Cultiva su dimensi\xF3n religiosa, espiritual y trascendente a partir de la celebraci\xF3n de su fe, que le permita cooperar en la transformaci\xF3n de s\xED mismo y de su entorno a la luz del Evangelio buscando soluciones a los desaf\xEDos actuales.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU, 2016 (R.M. N.\xB0 649-2016-MINEDU, 259 pp., programa-curricular-educacion-secundaria_3f4443dd.pdf)",
+                  pdfPages: [
+                    212
+                  ],
+                  printedPages: [
+                    212
+                  ]
+                },
+                pdfPage: 212,
+                printedPage: 212
+              },
+              {
+                id: "ASUME_EXPERIENCIA_ENCUENTRO_DIOS_G4_03",
+                text: "Propone situaciones de encuentro personal con Dios, en su familia, en su escuela y en su comunidad desde un discernimiento espiritual, con acciones orientadas a la construcci\xF3n de una comunidad de fe guiada por las ense\xF1anzas de Jesucristo y de la Iglesia.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU, 2016 (R.M. N.\xB0 649-2016-MINEDU, 259 pp., programa-curricular-educacion-secundaria_3f4443dd.pdf)",
+                  pdfPages: [
+                    212
+                  ],
+                  printedPages: [
+                    212
+                  ]
+                },
+                pdfPage: 212,
+                printedPage: 212
+              },
+              {
+                id: "ASUME_EXPERIENCIA_ENCUENTRO_DIOS_G4_04",
+                text: "Ejerce, desde la \xE9tica y la moral cristiana, su rol protag\xF3nico en la transformaci\xF3n de la sociedad a partir de las ense\xF1anzas de Jesucristo y de la Iglesia.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU, 2016 (R.M. N.\xB0 649-2016-MINEDU, 259 pp., programa-curricular-educacion-secundaria_3f4443dd.pdf)",
+                  pdfPages: [
+                    212
+                  ],
+                  printedPages: [
+                    212
+                  ]
+                },
+                pdfPage: 212,
+                printedPage: 212
+              }
+            ],
+            "5": [
+              {
+                id: "ASUME_EXPERIENCIA_ENCUENTRO_DIOS_G5_01",
+                text: "Demuestra coherencia entre lo que cree, dice y hace en su proyecto de vida personal y comunitario, respondiendo a los desaf\xEDos de la realidad a la luz del mensaje b\xEDblico y los documentos del Magisterio de la Iglesia.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU, 2016 (R.M. N.\xB0 649-2016-MINEDU, 259 pp., programa-curricular-educacion-secundaria_3f4443dd.pdf)",
+                  pdfPages: [
+                    213
+                  ],
+                  printedPages: [
+                    213
+                  ]
+                },
+                pdfPage: 213,
+                printedPage: 213
+              },
+              {
+                id: "ASUME_EXPERIENCIA_ENCUENTRO_DIOS_G5_02",
+                text: "Vive su dimensi\xF3n religiosa, espiritual y trascendente a partir de la celebraci\xF3n comunitaria de su fe, que le permita cooperar en la transformaci\xF3n de s\xED mismo y de su entorno a la luz del Evangelio y de las ense\xF1anzas de la Iglesia proponiendo soluciones a los desaf\xEDos actuales.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU, 2016 (R.M. N.\xB0 649-2016-MINEDU, 259 pp., programa-curricular-educacion-secundaria_3f4443dd.pdf)",
+                  pdfPages: [
+                    213
+                  ],
+                  printedPages: [
+                    213
+                  ]
+                },
+                pdfPage: 213,
+                printedPage: 213
+              },
+              {
+                id: "ASUME_EXPERIENCIA_ENCUENTRO_DIOS_G5_03",
+                text: "Promueve el encuentro personal y comunitario con Dios en diversos contextos desde un discernimiento espiritual, con acciones orientadas a la construcci\xF3n de una comunidad de fe guiada por las ense\xF1anzas de Jesucristo y de la Iglesia.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU, 2016 (R.M. N.\xB0 649-2016-MINEDU, 259 pp., programa-curricular-educacion-secundaria_3f4443dd.pdf)",
+                  pdfPages: [
+                    213
+                  ],
+                  printedPages: [
+                    213
+                  ]
+                },
+                pdfPage: 213,
+                printedPage: 213
+              },
+              {
+                id: "ASUME_EXPERIENCIA_ENCUENTRO_DIOS_G5_04",
+                text: "Asume su rol protag\xF3nico comprometi\xE9ndose \xE9tica y moralmente en la transformaci\xF3n de una sociedad pac\xEDfica, justa, fraterna y solidaria, a partir de las ense\xF1anzas de Jesucristo y de la Iglesia.",
+                sourceRef: {
+                  document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU, 2016 (R.M. N.\xB0 649-2016-MINEDU, 259 pp., programa-curricular-educacion-secundaria_3f4443dd.pdf)",
+                  pdfPages: [
+                    213
+                  ],
+                  printedPages: [
+                    213
+                  ]
+                },
+                pdfPage: 213,
+                printedPage: 213
+              }
             ]
           },
-          verificationStatus: "pending-ondec-adjustment-no-tables-in-source-pdf",
-          extractionNotes: 'En p. 200 del Documento de trabajo adjunto el \xE1rea indica literalmente "EN PROCESO DE AJUSTE POR LA ONDEC" y cita la Ley N.\xB0 29635 de Libertad Religiosa sobre exoneraci\xF3n. No se incluyen capacidades, est\xE1ndares ni desempe\xF1os; no se invent\xF3 contenido.'
+          sourceRef: {
+            document: "Programa Curricular de Educaci\xF3n Secundaria \u2014 MINEDU, 2016 (R.M. N.\xB0 649-2016-MINEDU, 259 pp., programa-curricular-educacion-secundaria_3f4443dd.pdf)",
+            pdfPages: [
+              209,
+              210,
+              211,
+              212,
+              213
+            ],
+            printedPages: [
+              209,
+              210,
+              211,
+              212,
+              213
+            ]
+          },
+          verificationStatus: "visually-verified-from-official-rm649-pdf",
+          extractionNotes: 'Transcrito visualmente del PDF oficial escaneado y visado R.M. N.\xB0 649-2016-MINEDU (programa-curricular-educacion-secundaria_3f4443dd.pdf, 259 pp., secci\xF3n 6.11 elaborada por la ONDEC, pp. 202\u2013203 y 209\u2013213). Observaciones editoriales del impreso: en p. 209 la 2.\xAA capacidad dice literalmente "Toman decisiones razonables..." (se preserv\xF3 verbatim); en p. 210 (est\xE1ndar Ciclo VI) y p. 211 (cabecera Ciclo VI) figura "Reflexiona el encuentro personal y comunitario con Dios..." (preservado verbatim); en p. 212 (4.\xBA grado, \xEDtem 1) aparece "de la iglesia" en min\xFAscula y se normaliz\xF3 a "de la Iglesia" por coherencia ortogr\xE1fica.'
         }
       ],
       transversalCompetencies: [
@@ -62413,7 +63265,7 @@ var init_catalog2 = __esm({
           isTransversal: true
         }
       ],
-      status: "extracted-from-draft-documento-de-trabajo-pending-ondec-and-rm649-audit",
+      status: "complete-31-of-31-pending-visual-audit-of-29-draft-competencies",
       operationalStatus: "ready",
       documentaryAuditStatus: "pending-visual-audit",
       generationEnabled: true,
@@ -62618,6 +63470,11 @@ function validateSecundariaSelection(input) {
           }
         }
       }
+      if (comp.capacities.length === 0) {
+        warnings.push(
+          `Capacidades oficiales pendientes de carga documental para "${comp.name}"${comp.areaId === "educacion-religiosa" ? " (en proceso de ajuste por la ONDEC, p. 200 del Documento de trabajo)" : ""}.`
+        );
+      }
       if (!comp.standardsByCycle[input.cycle]?.description) {
         warnings.push(`Est\xE1ndar del Ciclo ${input.cycle} pendiente de carga documental para "${comp.name}".`);
       }
@@ -62732,6 +63589,7 @@ function normalizeCycleInput(rawCiclo, gradeNum) {
 }
 function validateSecundariaPlanningPayload(body) {
   const errores = [];
+  const erroresCampos = {};
   const advertencias = [];
   if (!body || typeof body !== "object") {
     return {
@@ -62749,39 +63607,53 @@ function validateSecundariaPlanningPayload(body) {
   const gradeNum = normalizeSecundariaGradeNumber(gradeRaw);
   const gradeLabel = normalizeSecundariaGradeLabel(gradeRaw);
   if (!gradeNum || !gradeLabel) {
-    errores.push("Selecciona un grado v\xE1lido para Educaci\xF3n Secundaria (1.\xB0 a 5.\xB0 de Secundaria).");
+    const msg = "Selecciona un grado v\xE1lido para Educaci\xF3n Secundaria (1.\xB0 a 5.\xB0 de Secundaria).";
+    errores.push(msg);
+    erroresCampos.grado = msg;
   }
   const ciclo = normalizeCycleInput(str2(raw.ciclo), gradeNum);
   if (!ciclo) {
-    errores.push("El ciclo de Educaci\xF3n Secundaria debe ser Ciclo VI (1.\xB0 y 2.\xB0) o Ciclo VII (3.\xB0, 4.\xB0 y 5.\xB0).");
+    const msg = "El ciclo de Educaci\xF3n Secundaria debe ser Ciclo VI (1.\xB0 y 2.\xB0) o Ciclo VII (3.\xB0, 4.\xB0 y 5.\xB0).";
+    errores.push(msg);
+    erroresCampos.grado = msg;
   } else if (gradeNum && getSecundariaCycleForGrade(gradeNum) !== ciclo) {
-    errores.push(
-      `Inconsistencia de ciclo: ${gradeLabel} corresponde al Ciclo ${getSecundariaCycleForGrade(gradeNum)}, no al Ciclo ${ciclo}.`
-    );
+    const msg = `Inconsistencia de ciclo: ${gradeLabel} corresponde al Ciclo ${getSecundariaCycleForGrade(gradeNum)}, no al Ciclo ${ciclo}.`;
+    errores.push(msg);
+    erroresCampos.grado = msg;
   }
   const areaInput = str2(raw.areaId || raw.area);
   const area = areaInput ? getSecundariaAreaByIdOrName(areaInput) : null;
   if (!area) {
-    errores.push(`El \xE1rea "${areaInput || "(vac\xEDa)"}" no pertenece al cat\xE1logo CNEB-SECUNDARIA.`);
+    const msg = `El \xE1rea "${areaInput || "(vac\xEDa)"}" no pertenece al cat\xE1logo CNEB-SECUNDARIA.`;
+    errores.push(msg);
+    erroresCampos.area = msg;
   }
   const periodo = str2(raw.periodo);
   if (periodo.length < 3) {
-    errores.push("El periodo de planificaci\xF3n es obligatorio.");
+    const msg = "El periodo de planificaci\xF3n es obligatorio.";
+    errores.push(msg);
+    erroresCampos.periodo = msg;
   }
   const necesidades = str2(raw.necesidadesAprendizaje || raw.diagnostico);
-  if (necesidades.length < 15) {
-    errores.push("Describe las necesidades de aprendizaje de los estudiantes (m\xEDnimo 15 caracteres).");
+  if (necesidades.length < MIN_CARACTERES_DIAGNOSTICO) {
+    const msg = obtenerMensajeDiagnostico("Secundaria");
+    errores.push(msg);
+    erroresCampos.diagnostico = msg;
   }
   const contexto = str2(raw.contexto);
-  if (contexto.length < 15) {
-    errores.push("Describe el contexto escolar/comunitario (m\xEDnimo 15 caracteres).");
+  if (contexto.length < MIN_CARACTERES_CONTEXTO) {
+    const msg = obtenerMensajeContexto("Secundaria");
+    errores.push(msg);
+    erroresCampos.contexto = msg;
   }
   if (FORBIDDEN_OTHER_LEVEL_REGEX.test(JSON.stringify(raw))) {
     errores.push("No se permiten referencias a cat\xE1logos de Primaria o Inicial en Educaci\xF3n Secundaria.");
   }
   const selRaw = raw.seleccionCurricularSecundaria && typeof raw.seleccionCurricularSecundaria === "object" ? raw.seleccionCurricularSecundaria : null;
   if (selRaw?.catalogId && selRaw.catalogId !== "CNEB-SECUNDARIA") {
-    errores.push("La selecci\xF3n curricular de Secundaria debe provenir exclusivamente de CNEB-SECUNDARIA.");
+    const msg = "La selecci\xF3n curricular de Secundaria debe provenir exclusivamente de CNEB-SECUNDARIA.";
+    errores.push(msg);
+    erroresCampos.competencias = msg;
   }
   const rawCompetencies = Array.isArray(selRaw?.competencies) ? selRaw.competencies : [];
   const rawTransversals = Array.isArray(selRaw?.transversalCompetencyIds) ? selRaw.transversalCompetencyIds.map((x) => str2(x)).filter(Boolean) : [];
@@ -62799,11 +63671,14 @@ function validateSecundariaPlanningPayload(body) {
       }),
       transversalCompetencyIds: rawTransversals
     });
+    if (selValidation.errors.length > 0 && !erroresCampos.competencias) {
+      erroresCampos.competencias = selValidation.errors[0];
+    }
     errores.push(...selValidation.errors);
     advertencias.push(...selValidation.warnings);
   }
   if (errores.length > 0 || !area || !gradeNum || !gradeLabel || !ciclo) {
-    return { valido: false, errores, advertencias };
+    return { valido: false, errores, erroresCampos, advertencias };
   }
   const meta = getSecundariaCatalogRefMeta();
   const normalizedCompetencies = rawCompetencies.map((c) => {
@@ -62821,7 +63696,7 @@ function validateSecundariaPlanningPayload(body) {
       ...typeof p.pdfPage === "number" ? { pdfPage: p.pdfPage } : {}
     }));
     const std = comp.standardsByCycle[ciclo];
-    const sourceAbsenceNote = !std || perfs.length === 0 ? `Registros literales pendientes de carga documental verificada para ${comp.name} (${gradeLabel}, Ciclo ${ciclo}).` : void 0;
+    const sourceAbsenceNote = comp.capacities.length === 0 || !std || perfs.length === 0 ? `Registros literales pendientes de carga documental verificada para ${comp.name} (${gradeLabel}, Ciclo ${ciclo})${comp.areaId === "educacion-religiosa" ? " \u2014 en proceso de ajuste por la ONDEC (p. 200 del Documento de trabajo)" : ""}.` : void 0;
     return {
       catalogId: "CNEB-SECUNDARIA",
       catalogVersion: meta.catalogVersion,
@@ -62894,6 +63769,7 @@ var VALID_DOC_TYPES3, FORBIDDEN_OTHER_LEVEL_REGEX;
 var init_secundaria_planning_validator = __esm({
   "src/lib/contracts/secundaria/secundaria-planning.validator.ts"() {
     init_catalog_adapter2();
+    init_validacion_campos_pca();
     VALID_DOC_TYPES3 = /* @__PURE__ */ new Set(["PCA", "UNIDAD", "SESION"]);
     FORBIDDEN_OTHER_LEVEL_REGEX = /cneb-primaria|cneb-inicial|educaci[oó]n\s+inicial\s*—\s*ciclo\s*i\b/i;
   }
@@ -63815,6 +64691,7 @@ __export(route_exports, {
   generarDocumentoInicialJardinCore: () => generarDocumentoInicialJardinCore,
   generarDocumentoSecundariaCore: () => generarDocumentoSecundariaCore,
   generarPlanificacionContextoInicialCore: () => generarPlanificacionContextoInicialCore,
+  normalizarResultadoSecundaria: () => normalizarResultadoSecundaria,
   obtenerEstadoCreditosOpenAI: () => obtenerEstadoCreditosOpenAI,
   registrarErrorProveedorConsola: () => registrarErrorProveedorConsola,
   resetEstadoCreditosOpenAI: () => resetEstadoCreditosOpenAI,
@@ -63940,6 +64817,7 @@ function esErrorServicioNoDisponible(error) {
 }
 function validarPayloadCurricular(body) {
   const errores = [];
+  const erroresCampos = {};
   if (!body || typeof body !== "object") {
     return {
       valido: false,
@@ -63955,34 +64833,38 @@ function validarPayloadCurricular(body) {
   const contexto = typeof raw.contexto === "string" ? raw.contexto.trim() : "";
   const gradosPrimariaPermitidos = GRADOS_CNEB.map((g) => g.valor);
   if (!grado || nivel === "Primaria" && !gradosPrimariaPermitidos.includes(grado)) {
-    errores.push(
-      `El campo "grado" debe pertenecer exclusivamente a Educaci\xF3n Primaria (${gradosPrimariaPermitidos.join(
-        ", "
-      )}).`
-    );
+    const msg = nivel === "Primaria" ? `El campo "grado" debe pertenecer exclusivamente a Educaci\xF3n Primaria (${gradosPrimariaPermitidos.join(", ")}).` : nivel === "Inicial" ? "Selecciona una edad v\xE1lida para Educaci\xF3n Inicial (Ciclo II)." : "Selecciona un grado v\xE1lido para Educaci\xF3n Secundaria.";
+    errores.push(msg);
+    erroresCampos.grado = msg;
   }
   if (!area || area.length < 3) {
-    errores.push('El campo "area" curricular de Educaci\xF3n Primaria es obligatorio.');
+    const msg = nivel === "Primaria" ? 'El campo "area" curricular de Educaci\xF3n Primaria es obligatorio.' : `El campo "area" curricular de Educaci\xF3n ${nivel} es obligatorio.`;
+    errores.push(msg);
+    erroresCampos.area = msg;
   } else if (nivel === "Primaria" && !validarAreaCurricular(area)) {
-    errores.push(`El \xE1rea "${area}" no pertenece al cat\xE1logo CNEB v3.8 de Educaci\xF3n Primaria. Verifica el nombre del \xE1rea.`);
+    const msg = `El \xE1rea "${area}" no pertenece al cat\xE1logo CNEB v3.8 de Educaci\xF3n Primaria. Verifica el nombre del \xE1rea.`;
+    errores.push(msg);
+    erroresCampos.area = msg;
   }
   if (!periodo || periodo.length < 3) {
-    errores.push('El campo "periodo" lectivo es obligatorio (ej. "A\xF1o Lectivo 2026 - I Bimestre").');
+    const msg = 'El campo "periodo" lectivo es obligatorio (ej. "A\xF1o Lectivo 2026 - I Bimestre").';
+    errores.push(msg);
+    erroresCampos.periodo = msg;
   }
-  if (!diagnostico || diagnostico.length < 20) {
-    errores.push(
-      'El campo "diagnostico" debe describir las necesidades de aprendizaje del aula de primaria con al menos 20 caracteres.'
-    );
+  if (!diagnostico || diagnostico.length < MIN_CARACTERES_DIAGNOSTICO) {
+    const msg = obtenerMensajeDiagnostico(nivel, MIN_CARACTERES_DIAGNOSTICO);
+    errores.push(msg);
+    erroresCampos.diagnostico = msg;
   }
-  if (!contexto || contexto.length < 20) {
-    errores.push(
-      'El campo "contexto" sociocultural debe describirse con al menos 20 caracteres.'
-    );
+  if (!contexto || contexto.length < MIN_CARACTERES_CONTEXTO) {
+    const msg = obtenerMensajeContexto(nivel, MIN_CARACTERES_CONTEXTO);
+    errores.push(msg);
+    erroresCampos.contexto = msg;
   }
   const tiposPermitidos = ["PCA", "UNIDAD", "SESION"];
   const tipoDocumento = typeof raw.tipoDocumento === "string" && tiposPermitidos.includes(raw.tipoDocumento) ? raw.tipoDocumento : "PCA";
   if (errores.length > 0) {
-    return { valido: false, errores };
+    return { valido: false, errores, erroresCampos };
   }
   let sesionesSugeridasContexto;
   if (Array.isArray(raw.sesionesSugeridasContexto)) {
@@ -65712,6 +66594,26 @@ function normalizarResultadoSecundaria(parsed, input, base) {
     console.warn("[Secundaria] Se detect\xF3 referencia a otro nivel educativo; usando contingencia oficial de CNEB-SECUNDARIA.");
     return base;
   }
+  const rawPropositos = safeArr(p.propositosAprendizaje, base.propositosAprendizaje);
+  const propositosAprendizaje = base.propositosAprendizaje.map((baseItem, idx) => {
+    const selComp = input.seleccionCurricularSecundaria.competencies[idx];
+    const candidate = rawPropositos[idx] && typeof rawPropositos[idx] === "object" ? rawPropositos[idx] : {};
+    const capsValidas = Array.isArray(candidate.capacidades) ? candidate.capacidades.filter((x) => typeof x === "string" && x.trim().length > 0).map((x) => x.trim()) : [];
+    const desValidas = Array.isArray(candidate.desempenosPrecisados) ? candidate.desempenosPrecisados.filter((x) => typeof x === "string" && x.trim().length > 0).map((x) => x.trim()) : [];
+    const critValidas = Array.isArray(candidate.criteriosEvaluacion) ? candidate.criteriosEvaluacion.filter((x) => typeof x === "string" && x.trim().length > 0).map((x) => x.trim()) : [];
+    const missingCaps = !selComp || selComp.capacities.length === 0;
+    const missingStd = !selComp || !selComp.standardText;
+    const missingPerfs = !selComp || selComp.performances.length === 0;
+    return {
+      competencia: baseItem.competencia,
+      capacidades: missingCaps ? baseItem.capacidades : capsValidas.length > 0 ? capsValidas : baseItem.capacidades,
+      estandarCiclo: missingStd ? baseItem.estandarCiclo : safeStr(candidate.estandarCiclo, baseItem.estandarCiclo),
+      desempenosPrecisados: missingPerfs ? baseItem.desempenosPrecisados : desValidas.length > 0 ? desValidas : baseItem.desempenosPrecisados,
+      criteriosEvaluacion: critValidas.length > 0 ? critValidas : baseItem.criteriosEvaluacion,
+      evidenciaAprendizaje: safeStr(candidate.evidenciaAprendizaje, baseItem.evidenciaAprendizaje),
+      instrumentoEvaluacion: safeStr(candidate.instrumentoEvaluacion, baseItem.instrumentoEvaluacion)
+    };
+  });
   return {
     ...base,
     tituloDocumento: safeStr(p.tituloDocumento, base.tituloDocumento),
@@ -65740,7 +66642,7 @@ function normalizarResultadoSecundaria(parsed, input, base) {
       retoPedagogico: safeStr(sitRaw.retoPedagogico, base.situacionSignificativa.retoPedagogico),
       productoIntegrador: safeStr(sitRaw.productoIntegrador, base.situacionSignificativa.productoIntegrador)
     },
-    propositosAprendizaje: safeArr(p.propositosAprendizaje, base.propositosAprendizaje),
+    propositosAprendizaje,
     competenciasTransversales: safeArr(p.competenciasTransversales, base.competenciasTransversales),
     enfoquesTransversales: safeArr(p.enfoquesTransversales, base.enfoquesTransversales),
     secuenciaDidactica: safeArr(p.secuenciaDidactica, base.secuenciaDidactica),
@@ -65874,7 +66776,8 @@ async function POST(request) {
             ok: false,
             success: false,
             error: "Datos de planificaci\xF3n de Jard\xEDn (Inicial Ciclo II) incompletos o inv\xE1lidos.",
-            detalles: validacionJardin.errores
+            detalles: validacionJardin.errores,
+            erroresCampos: validacionJardin.erroresCampos || {}
           },
           { status: 400 }
         );
@@ -65899,7 +66802,8 @@ async function POST(request) {
             ok: false,
             success: false,
             error: "Datos de planificaci\xF3n de Educaci\xF3n Secundaria incompletos o inv\xE1lidos.",
-            detalles: validacionSecundaria.errores
+            detalles: validacionSecundaria.errores,
+            erroresCampos: validacionSecundaria.erroresCampos || {}
           },
           { status: 400 }
         );
@@ -65923,7 +66827,8 @@ async function POST(request) {
           ok: false,
           success: false,
           error: "Datos de planificaci\xF3n incompletos o inv\xE1lidos.",
-          detalles: validacion.errores
+          detalles: validacion.errores,
+          erroresCampos: validacion.erroresCampos || {}
         },
         { status: 400 }
       );
@@ -65984,6 +66889,7 @@ var init_route = __esm({
     init_secundaria_planning_validator();
     init_secundaria_prompt();
     init_provider_router();
+    init_validacion_campos_pca();
     MODELO_PRINCIPAL_GEMINI = "gemini-3.8-flash";
     MODELOS_GEMINI_NIVEL_1 = ["gemini-3.8-flash"];
     GROQ_BASE_URL = "https://api.groq.com/openai/v1";
