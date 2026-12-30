@@ -68170,6 +68170,36 @@ async function checkKeyedRateLimit(options, rawKey) {
     retryAfterSec: allowed || !row ? 0 : Math.max(1, Math.ceil((new Date(row.window_ends_at).getTime() - Date.now()) / 1e3))
   };
 }
+var registerLimiter = createRateLimiter({
+  name: "auth_register",
+  windowMs: 15 * 60 * 1e3,
+  max: 5,
+  message: "Se alcanz\xF3 el l\xEDmite de registros. Intenta nuevamente m\xE1s tarde."
+});
+var loginLimiter = createRateLimiter({
+  name: "auth_login",
+  windowMs: 15 * 60 * 1e3,
+  max: 10,
+  message: "Demasiados intentos de inicio de sesi\xF3n. Intenta nuevamente m\xE1s tarde."
+});
+var googleLimiter = createRateLimiter({
+  name: "auth_google",
+  windowMs: 15 * 60 * 1e3,
+  max: 20,
+  message: "Demasiados intentos con Google. Intenta nuevamente m\xE1s tarde."
+});
+var emailActionLimiter = createRateLimiter({
+  name: "auth_email_action",
+  windowMs: 15 * 60 * 1e3,
+  max: 5,
+  message: "Se alcanz\xF3 el l\xEDmite de solicitudes por correo. Intenta m\xE1s tarde."
+});
+var tokenVerifyLimiter = createRateLimiter({
+  name: "auth_token_verify",
+  windowMs: 15 * 60 * 1e3,
+  max: 10,
+  message: "Demasiados intentos de verificaci\xF3n. Intenta m\xE1s tarde."
+});
 function mapSafePgType(udtName) {
   switch (udtName) {
     case "uuid":
